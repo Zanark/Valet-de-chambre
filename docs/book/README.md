@@ -2,7 +2,10 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
-Living S234 now follows the owner-reopened current release through actual
+Living S235 adds the renewed whole-website release and reproduced composite
+rating-test failure. Two independent responsibilities retain all assertions
+and30s deadlines; their final actual-public pair passes9.408s/20.171s.
+Replacement full336-case qualification remains pending. S234 preserves actual
 de4c73d/Website51658919496:335 hosted passes/all ten jobs, exact public
 artifact,21live Edge journeys and1206public image hashes/CORS. Final custody
 preserves5772hashes/48indexes and the running localhost. Chapter5 teaches why

@@ -1,5 +1,18 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - One journey, two responsibilities
+
+Living **v217-one-journey-two-responsibilities** follows the repeated full-site
+release into a real failed browser gate. Build/seven shards pass; one long
+rating/migration/export/reopening case times out and deployment is skipped.
+The original live diagnostic and reduced-motion experiment both fail.
+Independent creation/persistence and seeded handoff journeys preserve all
+assertions and30s deadlines; canonical outfitKey corrects the first invalid
+fixture. The final pair passes9.408s/20.171s. Replacement complete336-case
+hosted/public/deployment/custody remains pending, while the original335-case
+public baseline keeps its source and private outputs intact. This is living
+story maintenance, not a newly reviewed PDF or a completed new deployment.
+
 ## 25 December 2026 - A green run was not the release
 
 Living **v216-a-green-run-was-not-the-release** follows the owner's explicit

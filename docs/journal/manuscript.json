@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v216-a-green-run-was-not-the-release",
+  "edition": "v217-one-journey-two-responsibilities",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-25T02:16:51.6155789+05:30",
-  "scopeNote": "Owner explicitly reopens deployment. Older51657122079 passes build/all eight browser shards then correctly rejects stale source. Main is frozen at de4c73d;51658919496 passes all ten jobs/335 hosted cases and actual Pages8829652298 succeeds20:37:15Z. Canonical public index/JS/CSS match the exact artifact;19real public feature journeys134015.964ms plus two Collection journeys16.9s pass. Four final public captures inspected after lazy images decode; initial premature captures retained. Strict candidate comparison initially fails newline bytes;188committed text inputs agree modulo CRLF, not claimed byte identity.1206public rasters309522023bytes verify against deployed Git/CORS; six guards pass.367verified mirrors123975058logical bytes removed,5772protected hashes48indexes unchanged/50nested checkouts protected/plan0.5189serves identical deployed bundles/six current products and real immutable image chains; older hosts untouched. Scoped135-142 and146 public boundaries complete.86dated records are not misrepresented as88; frozen PDFs/37-diagram blocker, pose pause and human acceptance unchanged.",
+  "cutoff": "2026-12-25T03:00:29.7056286+05:30",
+  "scopeNote": "Owner repeats whole-site deploy/monitor/fix02:28:52IST. Fresh43dfacf/51666345178 builds/seven shards pass; shard4 times out in composite personal-rating/migration/export/reopening journey,25pass/oneunexpected/16not run, deploy skipped. Original actual-public diagnostic also times out; reduced motion still fails and is abandoned. Split creation/durable ratings/saves from independent seeded migration/export/reopening with every original assertion/default30s deadline intact. Initial guessed tucked identity fails validation; canonical outfitKey derives valid fixtures. Final pair passes36.452s total/9.408s and20.171s individually. Exact original335-case actual-public baseline remains running in an isolated committed-source workspace; no hot edit, owner-profile automation or host restart. Private dispatch-list, MSYS tar and anchored title-selection failures retained. Replacement full336-case hosted/public/deployment/image/custody pending. Earlier successful release remains history. Living story/source only; frozen PDFs/37-diagram blocker, pose pause and human acceptance unchanged.",
   "sources": [
+    {
+      "id": "one-journey-two-responsibilities",
+      "path": "TODO/147_WHOLE_SITE_RELEASE.todo",
+      "description": "Owner repeats complete-site release. Fresh43dfacf/51666345178 builds/seven shards pass but shard4 has25pass/one30-second composite personal-rating timeout/16not run, deploy skipped. Original live diagnostic and reduced motion both time out; reduced motion abandoned. Split creation/persistence versus seeded legacy migration/export/reopening preserves every assertion/default30s deadline. Initial guessed tucked suffix fails validation; canonical outfitKey corrects fixtures. Final actual-public pair passes9.408s/20.171s,36.452s runner total. New complete336-case qualification/public/Pages/images/custody pending; immutable original335-case public baseline ongoing with isolated outputs and existing hosts protected. Earlier release/frozen PDFs remain separate."
+    },
     {
       "id": "a-green-run-was-not-the-release",
       "path": "TODO/146_CURRENT_SITE_DEPLOYMENT.todo",
@@ -1011,6 +1016,14 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "one-journey-two-responsibilities",
+      "locator": "Repeated owner request, fresh failed full gate, reproduced timeout, failed reduced-motion attempt and focused assertion-preserving split",
+      "entryIds": [
+        "vdc-one-journey-two-responsibilities"
+      ],
+      "note": "Preserve exact run/source and original/reduced-motion/title-selection/fixture failures. Two focused passes establish the repaired boundary, not a successful full release. New336-case hosted/public/deployment/custody outcome remains pending; old public run stays immutable."
+    },
     {
       "sourceId": "a-green-run-was-not-the-release",
       "locator": "Owner's lifted pause, actual stale-source rejection, successful exact-source release and independent public/image/custody proof",
@@ -2805,6 +2818,34 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-one-journey-two-responsibilities",
+      "when": "2026-12-25T03:00:29.7056286+05:30",
+      "heading": "One journey, two responsibilities",
+      "paragraphs": [
+        "The owner asked again: deploy and monitor and fix the whole website. The previous public release was complete, but replaying its green receipt would not perform the new instruction. A fresh full run began from current main43dfacf, with the older public website and every local address left available.",
+        "This run stopped somewhere different. The build and seven browser shards succeeded; the fourth exceeded its30-second deadline in one long ratings journey. That case selected an owned charcoal shirt instead of a reference, rated and saved both hems, restored old records, exported them and reopened each saved identity. Twenty-five other cases in the shard had passed; sixteen were not run after the failure. Deployment was skipped. It would have been wrong to describe the website as newly deployed, or to quietly recycle the earlier335-pass report.",
+        "The same composite case also timed out against the actual public website. Reduced motion was a reasonable experiment, not an established explanation. It still failed, so that change was removed. The useful boundary lay in the test's two responsibilities: create and persist the separate ratings through real controls, then independently migrate, export and reopen those saved identities. Both responsibilities could retain their complete assertions and the original deadline without asking one browser case to carry the whole history.",
+        "The first split exposed a mistake in its own new fixture. A hand-written tucked suffix did not form a valid stored identity, and private-data validation correctly rejected it. Deriving all seeded identities through the application's outfitKey function fixed the fixture instead of loosening validation. The final pair passed in9.408s and20.171s. The first still checked all three durable ratings and three saves; the second retained the legacy records, exported identity checks and independent saved-hem reopening.",
+        "That was a verified repair milestone, not the ending. The complete gate now contained336 cases and still needed a new source-bound release. Meanwhile, the original335-case public run continued in its own committed-source workspace, with separate generated files rather than an edited test appearing halfway through its evidence. Small helper failures along the way remained ordinary recorded failures: recovering the dispatch's exact returned run ID without dispatching twice, using native Windows tar for a Windows artifact path, and removing a title anchor that selected no Playwright cases. None justified changing the application, restarting the owner's local hosts or weakening the release guard."
+      ],
+      "evidence": [
+        {
+          "sourceId": "one-journey-two-responsibilities",
+          "locator": "Actual failed Website51666345178/shard4 report, preserved before/reduced-motion/split-fixture diagnostics and final default-deadline actual-public pair"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Actual control-driven owned/reference rating creation and independent seeded legacy/export/saved-hem reopening pass separately with all original assertions and unchanged30s deadlines."
+        },
+        {
+          "state": "planned",
+          "text": "Replacement complete336-case hosted release, canonical public qualification, source-bound image verification and final protected-file custody remain pending."
+        }
+      ]
+    },
     {
       "id": "vdc-a-green-run-was-not-the-release",
       "when": "2026-12-25T02:16:51.6155789+05:30",

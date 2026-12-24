@@ -1,5 +1,21 @@
 # Current release and historical README qualification
 
+## 25 December03:00: the fresh whole-site run finds a test-boundary failure
+
+The owner repeats **deploy and monitor and fix the whole website** at
+02:28:52IST. New exact43dfacf/Website51666345178 builds and seven browser
+shards pass, but shard4 times out in a composite personal-rating journey;
+deployment is correctly skipped. This is a new failed execution, not a
+relabelled copy of the successful release below.
+
+The original case also times out locally. Reduced motion still fails and
+is abandoned. Separating rating/save creation from independent legacy
+migration/export/reopening keeps every original assertion and default30s
+deadline. Canonical outfitKey corrects an initial invalid seeded tucked
+suffix. The final two actual-public cases pass in9.408s and20.171s.
+The replacement complete336-case release/public/image/custody gate remains
+pending; the earlier public runtime and all local hosts stay intact.
+
 ## 25 December02:16: the complete current website is actually public
 
 **https://zanark.github.io/Valet-de-chambre/** now serves source

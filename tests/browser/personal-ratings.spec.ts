@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fashionDirections } from '../../src/fashion';
 import { initialLife } from '../../src/life';
-import { wardrobe } from '../../src/wardrobe';
+import { outfitKey, wardrobe } from '../../src/wardrobe';
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { bounds, click, enter, openOptions, openStyle, screen, seedPrivateWardrobe, select, tool } from './viewport-helpers';
-import { restoreLegacyOutfit } from './private-fixtures';
+import { privateState, restoreLegacyOutfit } from './private-fixtures';
 
 const current = (page: Page) => page.locator('#look-rating button.personal-rating');
 const dialog = (page: Page) => page.locator('#personal-rating-dialog');
@@ -229,7 +229,7 @@ test('legacy tucked and untucked Henley saves share a card but reopen their sepa
   await useSaved(page, `${base}--untucked`); await expect(current(page)).toContainText('5/5');
 });
 
-test('confirmed charcoal half sleeves keep owned scores, ratings and preserved legacy records separate from references', async ({ page }) => {
+test('confirmed charcoal half sleeves keep owned scores, ratings and saved hems separate from references', async ({ page }) => {
   const legacyKey = 'reference-short-tee--blue-jeans--charcoal';
   await page.addInitScript(() => {
     if (!localStorage.getItem('valet-wardrobe-v1')) {
@@ -286,6 +286,24 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and preserved l
   await click(page, page.locator('#look-rating [data-fashion-score]'));
   await expect(page.locator('#fashion-dialog .score-basis')).toHaveText('Owned pairing / AI editorial');
   await page.getByRole('button', { name: 'Close score', exact: true }).click();
+  await expect.poll(async () => (await privateState(page)).ratings)
+    .toEqual({ [legacyKey]: 2, [key]: 5, [tuckedKey!]: 1 });
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).saved)).toHaveLength(3);
+});
+
+test('owned half-sleeve handoffs preserve legacy records and reload each saved hem with its own rating', async ({ page }) => {
+  const legacy = { topId: 'reference-short-tee', bottomId: 'blue-jeans', shortSleeveColor: 'charcoal' as const };
+  const untucked = { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans', tuck: 'untucked' as const };
+  const tucked = { ...untucked, tuck: 'tucked' as const };
+  const legacyKey = outfitKey(legacy), key = outfitKey(untucked), tuckedKey = outfitKey(tucked);
+  await page.addInitScript(preferences => {
+    if (!localStorage.getItem('valet-wardrobe-v1')) localStorage.setItem('valet-wardrobe-v1', JSON.stringify(preferences));
+  }, { outfit: tucked, theme: 'light', saved: [
+    { ...legacy, id: legacyKey }, { ...untucked, id: key }, { ...tucked, id: tuckedKey },
+  ] });
+  const state = initialLife();
+  state.ratings = { [legacyKey]: 2, [key]: 5, [tuckedKey]: 1 };
+  await seedPrivateWardrobe(page, state);
   await page.locator('[data-nav=tools]').click();
   await restoreLegacyOutfit(page, { topId: 'charcoal-half-sleeve', bottomId: 'blue-jeans', tuck: 'tucked' }, 'Owned half sleeve, tucked.');
   await openOptions(page);
@@ -321,7 +339,8 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and preserved l
   }
   await useSaved(page, key);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await openStyle(page, 'oversized-half-sleeve');
+  const family = await openStyle(page, 'oversized-half-sleeve');
+  const card = family.locator('[data-style=half-denim]');
   await expect(family.getByRole('button', { name: 'Untucked', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(card).toHaveAttribute('data-outfit-key', key);
 });

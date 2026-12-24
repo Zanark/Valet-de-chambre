@@ -51,6 +51,46 @@ application, test, timeout or workflow edit is required to make this release
 pass. The older failure remains a real failed deployment, not a green run
 retold after the fact.
 
+### A repeated release request needs a new execution
+
+At02:28:52IST the owner asks again to **deploy and monitor and fix the whole
+website**. The earlier completed run remains valid history, but is not a new
+execution of that instruction. Main now names the documentary/verified-image
+closeout43dfacf. The fresh full Website run51666345178 therefore binds to
+that source, not the preceding de4c73d release or the tutorial-only Action.
+Keep main frozen and retain the new reports separately. [S235]
+
+A small monitoring failure illustrates a different identity boundary. The
+dispatch returns the new run's exact URL, but the helper's immediate run-list
+lookup does not recover its expected matching row. Sending another dispatch
+would create a second release rather than diagnose the first. Read the
+returned run ID directly, verify its source/event and monitor that identity.
+The direct read confirms the intended43dfacf run; no website repair follows
+from the helper's failed lookup.
+
+The full run then finds a real gate failure: seven browser shards pass, but
+the fourth exceeds30seconds in one composite personal-rating journey and
+deployment is skipped. The same case times out locally. Reduced motion is
+tried, still fails and is not retained. The repair separates actual
+rating/save creation from independent legacy migration, full export and
+reopening. The first still uses the real controls and checks the durable
+three-rating/three-save result; the second seeds that valid starting state
+and retains the original migration/export/reload assertions. Derive fixture
+identities through `outfitKey`, not a guessed tucked suffix: the first seeded
+attempt correctly fails validation. The final pair takes9.408s and20.171s
+under unchanged30-second deadlines. This increases the full gate from335
+to336 cases; it does not drop the late assertions to make a run green.
+
+The broader live check also needs its own filesystem boundary. Tests may use
+disposable browser storage yet still write rendered fixtures to hardcoded
+local paths. A fresh committed-source test workspace, its own generated
+output and the exact build's image fixtures avoid overwriting the earlier
+review's private evidence. Localhost builds and owner browser profiles remain
+outside that workspace. This is preparation for a new actual-public pass,
+not a claim that the pending replacement browser suite or deployment has
+succeeded. Keep the original in-flight public run immutable; later repaired
+coverage must retain its own source and account for every case.
+
 ### Historical pause: do not pretend a suspended gate passed
 
 After the shirt repairs, the owner explicitly asks to publish completed source

@@ -133,6 +133,7 @@ FILES.extend([
     "144_TOOLS_MAINTENANCE_TABS.todo",
     "145_GUIDED_TUTORIAL.todo",
     "146_CURRENT_SITE_DEPLOYMENT.todo",
+    "147_WHOLE_SITE_RELEASE.todo",
 ])
 
 
