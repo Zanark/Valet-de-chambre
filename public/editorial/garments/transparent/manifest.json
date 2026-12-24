@@ -367,6 +367,13 @@
       "width": 600,
       "height": 800,
       "method": "Local black colour derivative of the reviewed brown AI-generated garment-only full button-through photograph. Linear-light luminance modulation preserves photographic shading. Generated near-opaque fabric interiors with source alpha above200 are normalized to255; transparent margins and lower-alpha silhouette edges are retained. No drawn shirt, added button clone or new AI generation is represented. Source1199x1312 generated brown button-through master; cloth-sampled luminance maps to approximate #18191a. Whole-garment proportional Lanczos downsample/placement gives600x800 RGBA; unchanged repository outlined_product helper and lossless WebP settings produce the triple."
+    },
+    {
+      "path": "../sources/dark-maroon-mandarin-collar-shirt-product.png",
+      "sha256": "95577abb3fcbee7899da2675d07c1acb49fd321f598e269fd2c94017c78b3cdb",
+      "width": 600,
+      "height": 800,
+      "method": "Local dark-maroon colour-only derivative of a previously owner-authorized AI-generated brown garment-only photographic master. Retains photographic folds and qualified full button-through, one-pocket construction. No private reference was uploaded, extracted for publication or included in this request. Generated approximation, not an actual owned-garment photograph. Source weave and geometry remain approximate."
     }
   ],
   "garments": [
@@ -1363,6 +1370,18 @@
       "opaqueSourceSHA256": "56d32c0ba0ef66a135042704c46a13488a48dbac7c52b70f2d3fcc80cab13bbd",
       "method": "Local black colour derivative of the reviewed brown AI-generated garment-only full button-through photograph. Linear-light luminance modulation preserves photographic shading. Generated near-opaque fabric interiors with source alpha above200 are normalized to255; transparent margins and lower-alpha silhouette edges are retained. No drawn shirt, added button clone or new AI generation is represented. Source1199x1312 generated brown button-through master; cloth-sampled luminance maps to approximate #18191a. Whole-garment proportional Lanczos downsample/placement gives600x800 RGBA; unchanged repository outlined_product helper and lossless WebP settings produce the triple.",
       "onboardingRequest": "onboarding/requests/black-mandarin-collar-shirt/manifest.json"
+    },
+    {
+      "id": "dark-maroon-mandarin-collar-shirt",
+      "path": "dark-maroon-mandarin-collar-shirt.webp",
+      "sha256": "e47a34f2f8e124e6b0df9f94cbb210bd642b28c63f0961ba5c80476a6dc21d7f",
+      "width": 600,
+      "height": 800,
+      "source": "../sources/dark-maroon-mandarin-collar-shirt-product.png",
+      "sourceSHA256": "95577abb3fcbee7899da2675d07c1acb49fd321f598e269fd2c94017c78b3cdb",
+      "opaqueSourceSHA256": "7da89c51ec53607a9d4b4c05d1015114e2dd9677320d87e4abf50e5c07daef72",
+      "method": "Local dark-maroon colour-only derivative of a previously owner-authorized AI-generated brown garment-only photographic master. Retains photographic folds and qualified full button-through, one-pocket construction. No private reference was uploaded, extracted for publication or included in this request. Generated approximation, not an actual owned-garment photograph. Source weave and geometry remain approximate.",
+      "onboardingRequest": "onboarding/requests/dark-maroon-mandarin-collar-shirt/manifest.json"
     }
   ],
   "visualReview": {

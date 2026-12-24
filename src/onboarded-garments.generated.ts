@@ -24269,5 +24269,395 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "dark-maroon-mandarin-collar-shirt",
+      "name": "Dark Maroon Mandarin Collar Full Sleeve Shirt",
+      "category": "top",
+      "color": "#4b2028",
+      "family": "maroon",
+      "model": "mandarin-shirt",
+      "neckline": "mandarin",
+      "size": null,
+      "detail": "Owner-confirmed dark maroon full-sleeve shirt; low band / Mandarin collar, full button-through front to hem, one wearer-left chest patch pocket, buttoned cuffs and curved / near-straight rounded hem. Same fit as prior Mandarin shirts is an owner comparison, not measured fit. Size, fibre, weight and dimensions unknown. Standalone untucked only; no extra layers or cargo joggers. Photographic product reference is a locally recoloured generated approximation, not an actual garment photograph."
+    },
+    "compositions": {
+      "dark-maroon-mandarin-collar-shirt--blue-jeans": {
+        "recommendation": {
+          "title": "Maroon with a washed-blue interval",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 75/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Washed-blue focus is secondary to owner-requested black, olive, reddish-brown, beige and grey; neither exact colour nor on-person fit is established.",
+          "principle": "Deep muted maroon above washed blue makes a readable warm/cool contrast, but the cooler faded lower half pulls this away from the owner's primary earth-and-neutral Mandarin edit.",
+          "focalPoint": "Lighter blue legs make a clear value break below the dark shirt; they also take more visual light than the intended maroon collar and button line."
+        },
+        "assessment": {
+          "points": [
+            21,
+            15,
+            16,
+            12,
+            11
+          ],
+          "note": "Colour relationship (21/30): Deep muted maroon above washed blue makes a readable warm/cool contrast, but the cooler faded lower half pulls this away from the owner's primary earth-and-neutral Mandarin edit. Value and focal hierarchy (15/20): Lighter blue legs make a clear value break below the dark shirt; they also take more visual light than the intended maroon collar and button line. Silhouette and layering (16/20): A single full-sleeve untucked shirt over straight jeans is straightforward and coherent, while actual shirt length relative to trouser rise remains unmeasured. Texture and detail integration (12/15): A continuous button column, small patch pocket and cuffs provide fine upper details against ordinary washed denim without a second utility-pocket system. Style coherence and character (11/15): The result is a considered everyday shirt-and-denim option rather than this edit's strongest earth-tone character; blue is supported but secondary, not forbidden. Limitation: Washed-blue focus is secondary to owner-requested black, olive, reddish-brown, beige and grey; neither exact colour nor on-person fit is established.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--black-cargos": {
+        "recommendation": {
+          "title": "Oxblood line above black utility",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 83/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Close dark values may flatten the lower shirt edge; reused plain-denim previews do not reconstruct actual cargo pockets.",
+          "principle": "Muted dark maroon supplies the clear chromatic lead over black cargo denim, giving a deliberate red-wine/neutral pairing without treating black as an automatic high score.",
+          "focalPoint": "Both pieces are dark, so the warmer shirt, button line and photographic shading do more separation work than any large light/dark block; focal contrast stays restrained."
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            12,
+            13
+          ],
+          "note": "Colour relationship (26/30): Muted dark maroon supplies the clear chromatic lead over black cargo denim, giving a deliberate red-wine/neutral pairing without treating black as an automatic high score. Value and focal hierarchy (16/20): Both pieces are dark, so the warmer shirt, button line and photographic shading do more separation work than any large light/dark block; focal contrast stays restrained. Silhouette and layering (16/20): The standalone untucked curved shirt and straight utility jeans share a relaxed register, though the hem can obscure upper cargo details at an unknown actual length. Texture and detail integration (12/15): The narrow full button-through axis and compact shirt pocket counter larger cargo-pocket blocks; their differing scale helps, but pockets at both chest and thigh are still a tradeoff. Style coherence and character (13/15): The band collar gives this dark practical pairing a distinct quiet edge consistent with the owner's primary black-bottom edit, without invented footwear or accessories. Limitation: Close dark values may flatten the lower shirt edge; reused plain-denim previews do not reconstruct actual cargo pockets.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--deep-charcoal-cargos": {
+        "recommendation": {
+          "title": "Wine and graphite utility",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 84/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Very dark charcoal still gives limited value separation, and exact utility-pocket placement is not reconstructed in the photographic template.",
+          "principle": "Neutral deep charcoal supports the muted maroon hue without introducing a second coloured field, keeping warmth concentrated in the shirt.",
+          "focalPoint": "Charcoal is slightly lighter than black and gives the dark maroon hem a more legible edge, although both remain low-value areas rather than a graphic light/dark contrast."
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Colour relationship (26/30): Neutral deep charcoal supports the muted maroon hue without introducing a second coloured field, keeping warmth concentrated in the shirt. Value and focal hierarchy (17/20): Charcoal is slightly lighter than black and gives the dark maroon hem a more legible edge, although both remain low-value areas rather than a graphic light/dark contrast. Silhouette and layering (16/20): Straight cargo legs and the single untucked full sleeve form a coherent casual outline; the actual shirt's length and ease cannot be read from a reused model base. Texture and detail integration (12/15): A small chest patch and vertical buttons give ordered fine details against coarser denim utility blocks, without claiming a particular fibre, heavy weight or premium weave. Style coherence and character (13/15): This is a restrained but characterful maroon-and-graphite variant within the primary grey/black direction; it gains clarity rather than an automatic bonus for neutrality. Limitation: Very dark charcoal still gives limited value separation, and exact utility-pocket placement is not reconstructed in the photographic template.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--olive-cargos": {
+        "recommendation": {
+          "title": "Muted maroon on olive denim",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 83/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Olive and maroon are both coloured fields; actual dyes and lighting may reduce their muted balance. Cargo geometry remains a disclosed template approximation.",
+          "principle": "Dusty olive denim and dark maroon create an intentional muted red/green-family relationship; their low chroma prevents a loud opposing-colour effect.",
+          "focalPoint": "The lighter olive lower half separates the dark shirt clearly while the deeper maroon remains the stronger coloured focal area near the collar and button line."
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Colour relationship (25/30): Dusty olive denim and dark maroon create an intentional muted red/green-family relationship; their low chroma prevents a loud opposing-colour effect. Value and focal hierarchy (17/20): The lighter olive lower half separates the dark shirt clearly while the deeper maroon remains the stronger coloured focal area near the collar and button line. Silhouette and layering (16/20): The untucked single shirt and straight cargo jeans keep a relaxed practical silhouette, with unknown hem length and pocket overlap limiting proportion certainty. Texture and detail integration (12/15): The shirt's small chest patch and continuous button line sit above larger utility pockets; the detail scales differ usefully, but neither a cloth weight nor exact visible pocket count is invented. Style coherence and character (13/15): A restrained earth-and-wine utility outfit has readable character and aligns with the owner's primary olive direction rather than relying on model styling. Limitation: Olive and maroon are both coloured fields; actual dyes and lighting may reduce their muted balance. Cargo geometry remains a disclosed template approximation.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--light-grey-jeans": {
+        "recommendation": {
+          "title": "Maroon over pale mineral denim",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 86/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Pale denim can become the brightest focal area; this is a garment-level editorial judgment, not verified personal proportion or exact grey dye.",
+          "principle": "Light neutral grey gives the dark maroon a clean, undistracted chromatic stage, avoiding a second warm hue and keeping the shirt's red-wine character clear.",
+          "focalPoint": "The large dark-shirt/light-trouser break is highly legible; the lighter lower half can attract attention, but the single coloured upper block retains a convincing focal role."
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Colour relationship (27/30): Light neutral grey gives the dark maroon a clean, undistracted chromatic stage, avoiding a second warm hue and keeping the shirt's red-wine character clear. Value and focal hierarchy (18/20): The large dark-shirt/light-trouser break is highly legible; the lighter lower half can attract attention, but the single coloured upper block retains a convincing focal role. Silhouette and layering (16/20): Plain straight jeans under the untucked curved shirt make a clean two-piece outline; actual shirt-to-rise balance and wearer fit remain unknown rather than scored as defects. Texture and detail integration (12/15): Plain denim lets the band collar, full buttons, cuffs and one chest pocket be the small-scale details, with no competing cargo field or invented texture. Style coherence and character (13/15): The restrained maroon-and-grey arrangement has clear intentional character within the owner's primary neutral edit, with less utility busyness than cargo alternatives. Limitation: Pale denim can become the brightest focal area; this is a garment-level editorial judgment, not verified personal proportion or exact grey dye.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--reddish-brown-carpenter-jeans": {
+        "recommendation": {
+          "title": "Wine and rosewood workwear",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 75/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Near red-brown hues and relaxed volume need actual fit/colour confirmation; the plain-denim photo cannot reconstruct carpenter loops, seams or baggy width.",
+          "principle": "The reddish-brown washed carpenter and muted maroon shirt share red warmth, producing an intentional near-tonal palette but less hue distinction than neutral or olive partners.",
+          "focalPoint": "The lighter reddish lower half provides some depth separation, yet similar warm hues can merge into one large red-brown field and weaken the shirt's focal hierarchy."
+        },
+        "assessment": {
+          "points": [
+            22,
+            14,
+            15,
+            12,
+            12
+          ],
+          "note": "Colour relationship (22/30): The reddish-brown washed carpenter and muted maroon shirt share red warmth, producing an intentional near-tonal palette but less hue distinction than neutral or olive partners. Value and focal hierarchy (14/20): The lighter reddish lower half provides some depth separation, yet similar warm hues can merge into one large red-brown field and weaken the shirt's focal hierarchy. Silhouette and layering (15/20): Owner-corrected relaxed/baggy straight carpenter legs, narrower than the wide olive pair, can balance the untucked shirt; unknown shirt length makes excess volume a real reservation. Texture and detail integration (12/15): Front patch pockets, tool pockets and seams give the trousers character while the shirt's smaller patch and button column offer finer order; actual hip-pocket exposure under the hem is unknown. Style coherence and character (12/15): The tonal workwear direction is coherent but deliberately quieter in hierarchy, and less crisp than this maroon shirt with black, grey or beige rather than inherently incompatible. Limitation: Near red-brown hues and relaxed volume need actual fit/colour confirmation; the plain-denim photo cannot reconstruct carpenter loops, seams or baggy width.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--olive-green-carpenter-jeans": {
+        "recommendation": {
+          "title": "Maroon band and dark olive panels",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 80/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Dark-on-dark separation and wide carpenter volume are not verified on the owner; model previews retain narrower plain-denim geometry and lack actual workwear details.",
+          "principle": "Dark muted olive gives the maroon a controlled earth-tone counterpoint with a clear difference in hue, without describing the approximate dyes as calibrated complements.",
+          "focalPoint": "Both garments are fairly dark, so hue and surface order carry more separation than value; the collar can lead, but the lower hem risks losing definition."
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            15,
+            12,
+            13
+          ],
+          "note": "Colour relationship (25/30): Dark muted olive gives the maroon a controlled earth-tone counterpoint with a clear difference in hue, without describing the approximate dyes as calibrated complements. Value and focal hierarchy (15/20): Both garments are fairly dark, so hue and surface order carry more separation than value; the collar can lead, but the lower hem risks losing definition. Silhouette and layering (15/20): Wide straight carpenter legs and broad hems make a more voluminous base than ordinary jeans; a standalone untucked shirt can read coherently, with uncertain actual length the main limitation. Texture and detail integration (12/15): Long front panels, horizontal thigh/knee seams and tool-pocket details create a busier lower field, countered by the shirt's fine continuous buttons and single chest patch rather than added layers. Style coherence and character (13/15): The band-collar shirt over dark olive workwear has deliberate restrained character in the primary olive edit, while remaining less minimal than the plain-denim pair. Limitation: Dark-on-dark separation and wide carpenter volume are not verified on the owner; model previews retain narrower plain-denim geometry and lack actual workwear details.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--beige-pleated-joggers": {
+        "recommendation": {
+          "title": "Claret above warm stone folds",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 87/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Untucked shirt length may conceal the jogger waist; cloth weight, exact hem proportions and personally worn fit remain unknown.",
+          "principle": "Warm light beige supports deep maroon with a restrained warm-neutral relationship, allowing the shirt's wine colour to lead without another saturated region.",
+          "focalPoint": "The dark upper and light lower blocks separate very clearly; beige gives the curved shirt hem an edge, although the bright legs can draw attention below the collar."
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            13,
+            13
+          ],
+          "note": "Colour relationship (27/30): Warm light beige supports deep maroon with a restrained warm-neutral relationship, allowing the shirt's wine colour to lead without another saturated region. Value and focal hierarchy (18/20): The dark upper and light lower blocks separate very clearly; beige gives the curved shirt hem an edge, although the bright legs can draw attention below the collar. Silhouette and layering (16/20): Relaxed straight/wide open-hem joggers and one untucked shirt make a coherent soft casual silhouette, not a claim that the joggers are tailored trousers or fit this wearer precisely. Texture and detail integration (13/15): The full shirt button column and permanently raised front pintuck folds share a vertical direction, while the small chest patch stays secondary; real drawstring-waist construction remains acknowledged. Style coherence and character (13/15): A softly structured maroon-and-stone outfit has strong understated character within the owner's beige priority without rewarding invented dress shoes, a tucked waist or model polish. Limitation: Untucked shirt length may conceal the jogger waist; cloth weight, exact hem proportions and personally worn fit remain unknown.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--black-pleated-joggers": {
+        "recommendation": {
+          "title": "Dark wine with black front folds",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 84/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Low values may hide buttons and folds together; actual ease and the meeting of untucked shirt with the drawstring waist are not measured.",
+          "principle": "Black provides a quiet neutral partner for the dark maroon shirt, preserving a single coloured lead rather than introducing a second accent.",
+          "focalPoint": "Close dark values make this low-key instead of high-contrast; warm maroon and the button/fold structures provide some separation but do not guarantee a sharply visible lower shirt edge."
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            13,
+            13
+          ],
+          "note": "Colour relationship (26/30): Black provides a quiet neutral partner for the dark maroon shirt, preserving a single coloured lead rather than introducing a second accent. Value and focal hierarchy (16/20): Close dark values make this low-key instead of high-contrast; warm maroon and the button/fold structures provide some separation but do not guarantee a sharply visible lower shirt edge. Silhouette and layering (16/20): A single untucked shirt over relaxed straight/wide open-hem joggers is coherent and unfussy, with no layers or tucked variant used to invent a tailored silhouette. Texture and detail integration (13/15): The full vertical button line and black joggers' permanent raised pintuck folds create related structures, while subtle chest-pocket detail avoids the larger utility blocks of cargos. Style coherence and character (13/15): Dark band-collar simplicity with a structured lower fold gives this primary black edit character without claiming black is inherently superior or treating AI points as personal preference. Limitation: Low values may hide buttons and folds together; actual ease and the meeting of untucked shirt with the drawstring waist are not measured.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--navy-blue-pleated-joggers": {
+        "recommendation": {
+          "title": "Maroon against midnight folds",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 75/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Dark maroon/navy distinction may collapse in low light. Navy remains supported rather than excluded, without any personal-rating claim.",
+          "principle": "Dark navy and muted maroon offer a workable warm/cool relationship, but two very deep chromatic blocks give less clean neutrality than black or grey and sit outside the primary earth-neutral colours.",
+          "focalPoint": "Both pieces have very low value, limiting the boundary between the curved maroon hem and navy legs; the colour difference alone may be subtle under indoor light."
+        },
+        "assessment": {
+          "points": [
+            23,
+            13,
+            16,
+            12,
+            11
+          ],
+          "note": "Colour relationship (23/30): Dark navy and muted maroon offer a workable warm/cool relationship, but two very deep chromatic blocks give less clean neutrality than black or grey and sit outside the primary earth-neutral colours. Value and focal hierarchy (13/20): Both pieces have very low value, limiting the boundary between the curved maroon hem and navy legs; the colour difference alone may be subtle under indoor light. Silhouette and layering (16/20): Untucked shirt over relaxed open-hem joggers remains a coherent two-piece silhouette, with actual upper/lower balance unknown and no invented fitted or tailored construction. Texture and detail integration (12/15): Continuous buttons, cuffs and raised front folds supply restrained structure, but their subdued values reduce how much those details can separate the two garments. Style coherence and character (11/15): This is a supported close-dark alternative rather than a leading Mandarin edit; the muted midnight palette is considered but less distinctive than the primary olive, beige or grey options. Limitation: Dark maroon/navy distinction may collapse in low light. Navy remains supported rather than excluded, without any personal-rating claim.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--olive-green-pleated-joggers": {
+        "recommendation": {
+          "title": "Wine over deep moss folds",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 82/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Close dark values need colour/light confirmation; no exact fabric drape, body fit or waistband overlap is established by the reused preview.",
+          "principle": "Deep muted olive and dark maroon make a deliberate earthy hue contrast with neither highly saturated; the shirt stays the clearer warm accent.",
+          "focalPoint": "Both are dark, so hue and the shirt's button line carry the hierarchy more than brightness, with less clear hem separation than the lighter olive cargo partner."
+        },
+        "assessment": {
+          "points": [
+            25,
+            15,
+            16,
+            13,
+            13
+          ],
+          "note": "Colour relationship (25/30): Deep muted olive and dark maroon make a deliberate earthy hue contrast with neither highly saturated; the shirt stays the clearer warm accent. Value and focal hierarchy (15/20): Both are dark, so hue and the shirt's button line carry the hierarchy more than brightness, with less clear hem separation than the lighter olive cargo partner. Silhouette and layering (16/20): Relaxed straight/wide joggers beneath a single untucked shirt form a consistent casual outline while actual shirt ease and length remain unmeasured. Texture and detail integration (13/15): The joggers' raised pintuck folds and full shirt buttons reinforce a vertical structure; the small chest patch does not add the side-pocket mass found in utility denim. Style coherence and character (13/15): The restrained moss-and-wine palette has readable character in the owner's primary olive edit, without confusing permanent front folds with tailored waist pleats. Limitation: Close dark values need colour/light confirmation; no exact fabric drape, body fit or waistband overlap is established by the reused preview.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--brown-pleated-joggers": {
+        "recommendation": {
+          "title": "Deep wine and warm walnut folds",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 81/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Two warm hues may feel visually dense; actual shades, cloth weight and the shirt/jogger volume relationship remain approximate.",
+          "principle": "Warm muted brown supports maroon with a related earthy temperature, although two warm coloured blocks provide less crisp hue hierarchy than grey or beige.",
+          "focalPoint": "The medium brown lower half is lighter than the dark shirt and gives a useful value step, more legible than the navy or black close-dark versions without becoming graphic."
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            16,
+            13,
+            12
+          ],
+          "note": "Colour relationship (24/30): Warm muted brown supports maroon with a related earthy temperature, although two warm coloured blocks provide less crisp hue hierarchy than grey or beige. Value and focal hierarchy (16/20): The medium brown lower half is lighter than the dark shirt and gives a useful value step, more legible than the navy or black close-dark versions without becoming graphic. Silhouette and layering (16/20): A single untucked full sleeve with relaxed open-hem joggers has coherent casual volume; actual shirt length and trouser rise remain unknown. Texture and detail integration (13/15): Front raised folds and the full shirt button column share a quiet vertical order, with the compact chest pocket secondary and no invented textured outer to earn extra points. Style coherence and character (12/15): The warm wine-and-walnut direction is intentional within the primary brown family, though less sharply focused than the maroon and pale-neutral alternatives. Limitation: Two warm hues may feel visually dense; actual shades, cloth weight and the shirt/jogger volume relationship remain approximate.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--grey-pleated-joggers": {
+        "recommendation": {
+          "title": "Maroon and cool mineral folds",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 87/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. This grey garment's colour is an acknowledged approximation without its own supplied grey reference; exact drape and personal fit remain unverified.",
+          "principle": "Neutral medium-light grey leaves maroon as the sole chromatic lead, producing a controlled warm/neutral relationship with no second saturated area.",
+          "focalPoint": "The grey legs give the dark shirt a readable boundary and moderate light/dark contrast, letting the wine upper block lead through colour rather than brightness alone."
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            13,
+            13
+          ],
+          "note": "Colour relationship (27/30): Neutral medium-light grey leaves maroon as the sole chromatic lead, producing a controlled warm/neutral relationship with no second saturated area. Value and focal hierarchy (18/20): The grey legs give the dark shirt a readable boundary and moderate light/dark contrast, letting the wine upper block lead through colour rather than brightness alone. Silhouette and layering (16/20): Relaxed straight/wide open-hem joggers and the standalone untucked shirt make a coherent soft silhouette, with actual shirt length and wearer proportions explicitly unknown. Texture and detail integration (13/15): Permanent raised front pintucks contrast with the shirt's full button line, cuffs and small patch pocket, giving distinct upper and lower structures without imagined material quality. Style coherence and character (13/15): The maroon-and-mineral pairing is a clear, restrained primary grey option; it earns character through palette and described construction, not accessories, face or backdrop. Limitation: This grey garment's colour is an acknowledged approximation without its own supplied grey reference; exact drape and personal fit remain unverified.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Wine against indigo utility",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 76/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. These are actual cargo jeans, not joggers; their wide legs and patch/flap pockets are not reconstructed by the reused plain-denim photograph.",
+          "principle": "Deep indigo and muted maroon create a workable warm/cool pairing with two coloured dark fields, less aligned to the owner's primary earth-and-neutral shirt direction than olive or black.",
+          "focalPoint": "Both garments are dark, leaving limited value contrast at the untucked hem; warmth and the approximate denim wash provide some distinction but not a bright focal step."
+        },
+        "assessment": {
+          "points": [
+            23,
+            14,
+            15,
+            12,
+            12
+          ],
+          "note": "Colour relationship (23/30): Deep indigo and muted maroon create a workable warm/cool pairing with two coloured dark fields, less aligned to the owner's primary earth-and-neutral shirt direction than olive or black. Value and focal hierarchy (14/20): Both garments are dark, leaving limited value contrast at the untucked hem; warmth and the approximate denim wash provide some distinction but not a bright focal step. Silhouette and layering (15/20): Actual indigo cargo jeans have relaxed wide straight open hems, giving a larger lower volume under the shirt; unknown shirt length prevents a confident proportion claim. Texture and detail integration (12/15): Envelope-flap thigh pockets, front patch pockets and contrast stitching give the denim substantial detail, while the narrow shirt button column and smaller chest pocket offer upper order. Style coherence and character (12/15): The band collar with wide denim utility has coherent casual character, but its close-dark palette and busy lower detail make it a secondary supported option rather than an automatic recommendation. Limitation: These are actual cargo jeans, not joggers; their wide legs and patch/flap pockets are not reconstructed by the reused plain-denim photograph.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      },
+      "dark-maroon-mandarin-collar-shirt--blue-grey-carpenter-jeans": {
+        "recommendation": {
+          "title": "Maroon above slate carpenter panels",
+          "mood": "minimal",
+          "status": "held",
+          "score": 0,
+          "reason": "Supported for manual selection; held independently of the 82/100 authored fashion score. No curated recommendation promotion or personal stars are inferred. Actual installed blue-grey carpenter is supported, not future inventory; the reused denim model base still does not reconstruct its tool pockets, hammer loop or baggy width.",
+          "principle": "Muted slate blue-grey supports the maroon's warmth without the stronger blue field of washed denim, retaining a controlled cool-neutral/earth-accent balance.",
+          "focalPoint": "The mid-dark slate lower half gives a useful value step below deep maroon, preserving the shirt as chromatic lead while keeping its curved hem readable."
+        },
+        "assessment": {
+          "points": [
+            25,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Colour relationship (25/30): Muted slate blue-grey supports the maroon's warmth without the stronger blue field of washed denim, retaining a controlled cool-neutral/earth-accent balance. Value and focal hierarchy (17/20): The mid-dark slate lower half gives a useful value step below deep maroon, preserving the shirt as chromatic lead while keeping its curved hem readable. Silhouette and layering (15/20): Owner-confirmed relaxed/baggy straight carpenter legs make a roomy lower half beneath the untucked shirt; actual shirt length and ease remain the main proportion uncertainty. Texture and detail integration (12/15): Utility pockets, hammer loop and seams give the carpenter specific workwear detail while the single shirt patch and continuous button column are finer and more restrained. Style coherence and character (13/15): The band-collar maroon and muted slate workwear have intentional character within the grey-oriented priority, without treating this installed blue-grey item as plain blue jeans. Limitation: Actual installed blue-grey carpenter is supported, not future inventory; the reused denim model base still does not reconstruct its tool pockets, hammer loop or baggy width.",
+          "version": "valet-fashion-dark-maroon-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot; underlying model identity unavailable in this agent context",
+          "evidence": "Independently authored metadata-led exact untucked owned-pairing editorial assessments. Actual owner photograph inspected locally for full button-through band collar, one wearer-left patch pocket, cuffs and hem. Owner-confirmed dark maroon controls over warm red household lighting. Source inventory is actual published e2a16a626662beb19aa5bcf7991374afc222dc73 including installed blue-grey carpenter. Unknown size, fibre, dimensions and personal fit. Reused photographic previews approximate dye, weave, pockets and volume; no personal ratings, model appearance, accessories or photographic polish contribute."
+        }
+      }
+    }
   }
 ];
