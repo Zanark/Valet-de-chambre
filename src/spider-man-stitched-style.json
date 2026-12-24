@@ -2,14 +2,15 @@
   "id": "spider-man-stitched",
   "name": "Spider-Man stitched sleeves",
   "garmentId": "spider-man-stitched-top",
-  "styleId": "minimal",
-  "hems": ["untucked", "tucked"],
+  "styleId": "grunge",
+  "hems": ["untucked"],
+  "retiredHems": ["tucked"],
   "defaultBottomId": "black-cargos",
   "bottomIds": ["black-cargos", "deep-charcoal-cargos", "black-cargo-joggers"],
   "label": "One integrated black/red full-sleeve top",
-  "styling": "One integrated twofer top with permanently attached red full sleeves; tucked or untucked, no separate inner or additional outer",
-  "description": "Standalone black/red full-sleeve top with a red front spider emblem and permanently stitched bright red sleeves beneath its oversized black short-sleeve silhouette. This is ONE owned garment, not a removable red inner. Plain black back. Existing black or deep-charcoal cargo jeans and black cargo joggers remain selectable, tucked or untucked at the owner's direction. The existing untucked fictional-model photograph recolours only the bottoms; red sleeves and unmasked pixels remain unchanged. A separate tucked model photograph is not available; its garment board and exact styling identity remain usable. Retained straight denim geometry is approximate for joggers. Shoes are presentation styling, not inventory.",
+  "styling": "One integrated twofer top with permanently attached red full sleeves; untucked only, no separate inner or additional outer",
+  "description": "Standalone black/red full-sleeve top with a red front spider emblem and permanently stitched bright red sleeves beneath its oversized black short-sleeve silhouette. This is ONE owned garment, not a removable red inner. Plain black back. Select it inside the existing Skater fashion clothing dropdown, untucked only, with existing black or deep-charcoal cargo jeans or black cargo joggers. The fictional-model photograph recolours only the bottoms; red sleeves and unmasked pixels remain unchanged. Retained straight denim geometry is approximate for joggers. Shoes are presentation styling, not inventory.",
   "previewNote": "Reusable bottom-only colour template: the black torso, red emblem and permanently attached red sleeves stay unchanged. Straight cargo-denim geometry is retained for joggers; selected product boards show the actual chosen bottoms.",
   "scoreScope": "one owned integrated black/red stitched-sleeve top and selected owned black or charcoal cargo bottoms, untucked, without a separate inner",
-  "note": "The owner classifies this as a standalone full sleeve, not Cosplay, and explicitly permits tucked and untucked variants. Bright red sleeves are permanently stitched into the black top: one inventory item with red chest spider and plain back, never a selectable inner. Existing black cargo jeans, deep-charcoal cargo jeans and black cargo joggers remain the allowed bottoms; no new bottom or layering permission is inferred. Untucked previews retain the existing bottom-only masked photograph; a separate tucked photograph has not been created, and untucked pixels must not impersonate a tucked hem. Garment boards and separate exact hem identities remain available. Size, fibre, weight, dimensions and personal fit are unknown. Pose-uniqueness checks remain paused."
+  "note": "The owner's latest direction places this existing garment inside Skater fashion dropdowns, without another style or variant card, and withdraws active tucked styling. Historical tucked private records retain their exact identities and assessments for recovery only; they are not current catalogue choices. Bright red sleeves are permanently stitched into the black top: one inventory item with red chest spider and plain back, never a selectable inner. Existing black cargo jeans, deep-charcoal cargo jeans and black cargo joggers remain the allowed bottoms; no new bottom or layering permission is inferred. Untucked previews retain the existing bottom-only masked photograph. Size, fibre, weight, dimensions and personal fit are unknown. Pose-uniqueness checks remain paused."
 }

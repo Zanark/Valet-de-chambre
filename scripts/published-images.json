@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "f08120dc9337229aded386af46ab21111a5fa07d",
-  "verifiedAt": "2026-12-24T00:56:13.324Z",
+  "sourceCommit": "fa9e729d6f35a9287b0e706abe06adc4e4ec3f5b",
+  "verifiedAt": "2026-12-24T01:31:22.088Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -3443,6 +3443,12 @@
       "sha256": "1397f5acc0a58c148968f273c0397dc6bcdf024d50f8433c18f14b342f4e39ec"
     },
     {
+      "path": "editorial/garments/dark-maroon-mandarin-collar-shirt.webp",
+      "blob": "4ca56d3e7590362f3419bf556e5704646f7c6647",
+      "bytes": 189636,
+      "sha256": "7da89c51ec53607a9d4b4c05d1015114e2dd9677320d87e4abf50e5c07daef72"
+    },
+    {
       "path": "editorial/garments/deep-black-oversized-tee.webp",
       "blob": "753175e17329e83e8cf6858500e25d8f9d3c1a6e",
       "bytes": 188152,
@@ -3795,6 +3801,12 @@
       "blob": "3bb246793dcab3752ccfb031707968d13707bc97",
       "bytes": 144774,
       "sha256": "5b964571495540c2b39c3947549c4eb647ff955cf31cef6a6485a47c0103fb78"
+    },
+    {
+      "path": "editorial/garments/outlined/dark-maroon-mandarin-collar-shirt.webp",
+      "blob": "58f251a927204d18db106f0d0b832c4492ec3970",
+      "bytes": 217572,
+      "sha256": "0bbe866a0eb4a72918284fbd5b093d1b47779dca1d63ce548c4055f6fe7bed60"
     },
     {
       "path": "editorial/garments/outlined/deep-black-oversized-tee.webp",
@@ -4439,6 +4451,12 @@
       "sha256": "6f3c9c324ccfebf4b4ce84c513bec132522ca69251c8628d81a3ab2fab5d8270"
     },
     {
+      "path": "editorial/garments/sources/dark-maroon-mandarin-collar-shirt-product.png",
+      "blob": "7aa237df45d34b7de8623f1008281414c0a31a9a",
+      "bytes": 334685,
+      "sha256": "95577abb3fcbee7899da2675d07c1acb49fd321f598e269fd2c94017c78b3cdb"
+    },
+    {
       "path": "editorial/garments/sources/deep-black-oversized-tee-product.png",
       "blob": "ff28eb2ba94b5bc09077b7ef08d0b3f0d4fa1a65",
       "bytes": 309694,
@@ -4857,6 +4875,12 @@
       "blob": "c8e2b1fb41f744bdef9ce1f2442b5a7bdf0414c2",
       "bytes": 145008,
       "sha256": "5d519d436d2134db5698b592f2463b1595baa2bc88ec09857cb735b0379272ac"
+    },
+    {
+      "path": "editorial/garments/transparent/dark-maroon-mandarin-collar-shirt.webp",
+      "blob": "05d49764e903e0df87c06636b30ed792beb3e490",
+      "bytes": 198650,
+      "sha256": "e47a34f2f8e124e6b0df9f94cbb210bd642b28c63f0961ba5c80476a6dc21d7f"
     },
     {
       "path": "editorial/garments/transparent/deep-black-oversized-tee.webp",

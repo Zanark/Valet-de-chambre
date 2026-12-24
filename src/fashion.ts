@@ -59,7 +59,8 @@ function shirtsFor(outfit: Outfit) {
 export function fashionShirts(style: FashionDirection) {
   if (style.id === 'psuedo-pleats') return wardrobe.filter(garment => garment.category === 'top'
     && ['long-sleeve', 'short-sleeve', 'sweatshirt'].includes(garment.model) && !cosplayGarmentIds.has(garment.id));
-  return shirtsFor(style.variants[0].outfit);
+  const shirts = shirtsFor(style.variants[0].outfit);
+  return style.id === spiderManStitched.styleId ? [...shirts, getGarment(spiderManStitched.garmentId)] : shirts;
 }
 
 export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
@@ -90,7 +91,7 @@ const blueIvoryDirections: FashionDirection[] = wardrobe.filter(garment => garme
     }),
   }));
 export const fashionDirections: FashionDirection[] = [
-  { id: 'grunge', name: 'Skater fashion', note: 'Denim leads with white waffle over lilac. Charcoal and olive alternatives remain available.',
+  { id: 'grunge', name: 'Skater fashion', note: 'Denim leads with white waffle over lilac. Charcoal and olive alternatives remain available. The existing Spider-Man stitched-sleeve top is a dropdown option: one integrated garment, untucked only, with its three allowed cargo bottoms and no added layer.',
     overviewOutfit: { topId: 'sand-tee', bottomId: 'black-cargos', layered: true, shortSleeveColor: 'charcoal' },
     overviewArt: { name: 'styles/skater-flip-cargo-v2', alt: 'Fictional adult model performing an airborne skateboard flip in an outdoor skate park, with his full body and skateboard visible. Charcoal half sleeves over sand full sleeves, black cargo trousers with a single outer-thigh pocket per leg and plain lower legs, and white sneakers. The skateboard is a styling prop, not owned inventory.' },
     variants: [
@@ -105,8 +106,6 @@ export const fashionDirections: FashionDirection[] = [
     variants: [
       { id: 'minimal', name: 'Cargo variant', outfit: { topId: 'white-tee', bottomId: 'black-cargos' } },
       { id: 'normcore', name: 'Denim variant', outfit: { topId: 'white-tee', bottomId: 'blue-jeans' } },
-      { id: spiderManStitched.id, name: spiderManStitched.name,
-        outfit: { topId: spiderManStitched.garmentId, bottomId: spiderManStitched.defaultBottomId } },
     ] },
   { id: 'texture', name: 'Henley casual', note: 'The distinct buttoned neckline keeps its existing style. Choose shirt, trousers and hem inside its variants.',
     overviewArt: { name: 'styles/henley-metro-cargo-v2', alt: 'Fictional adult Indian model wearing spectacles and reading an open book in one hand inside a metro, the other hand gripping an overhead hanging handhold. Full body and both shoes visible; brown waffle Henley, black cargos with a single outer-thigh pocket per leg and plain lower legs, and white sneakers. Spectacles and book are styling props, not inventory.' },

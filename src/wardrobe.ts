@@ -12,7 +12,7 @@ import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import coloredShirtsStyle from './colored-shirts-style.json' with { type: 'json' };
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
-import { standaloneCosplayFor, standaloneCosplayLooks, standaloneHems } from './standalone-cosplay';
+import { standaloneCosplayFor, standaloneCosplayLooks, standaloneHems, standaloneStoredHems } from './standalone-cosplay';
 import { cosplayHems } from './cosplay-hems';
 import { pleatedJoggerIds } from './pleated-jogger-data';
 import { carpenterJeansIds, carpenterOuterColours } from './carpenter-jeans-data';
@@ -283,12 +283,12 @@ export function shacketCombinations(): Outfit[] {
   }))));
 }
 
-export function cosplayCombinations(): Outfit[] {
+export function cosplayCombinations(includeRetired = false): Outfit[] {
   return [...cosplayStyle.looks.flatMap(look => look.innerIds.flatMap(topId =>
     look.bottomIds.flatMap(bottomId => cosplayHems(look).map(hem => ({
       topId, outerId: look.outerId, bottomId, ...(hem === 'tucked' ? { tuck: hem } : {}),
     }))))),
-    ...standaloneCosplayLooks.flatMap(look => look.bottomIds.flatMap(bottomId => standaloneHems(look).map(hem => ({
+    ...standaloneCosplayLooks.flatMap(look => look.bottomIds.flatMap(bottomId => (includeRetired ? standaloneStoredHems(look) : standaloneHems(look)).map(hem => ({
       topId: look.garmentId, bottomId, ...(hem === 'tucked' ? { tuck: hem } : {}),
     }))))];
 }
@@ -342,7 +342,7 @@ export function validOutfit(value: unknown): value is Outfit {
   if (standalone) {
     return standalone.bottomIds.some(id => id === outfit.bottomId)
       && outfit.outerId === undefined && outfit.layered === undefined && outfit.shortSleeveColor === undefined
-      && (outfit.tuck === undefined || standaloneHems(standalone).some(hem => hem === outfit.tuck));
+      && (outfit.tuck === undefined || standaloneStoredHems(standalone).some(hem => hem === outfit.tuck));
   }
   const cosplay = cosplayLookFor(outfit.outerId);
   if (cosplay) {
@@ -436,7 +436,7 @@ export function outfitGarmentIds(outfit: Outfit): string[] {
 
 export function outfitTuck(outfit: Outfit): 'tucked' | 'untucked' | null {
   const standalone = standaloneCosplayFor(outfit.topId);
-  if (standalone) return outfit.tuck === 'tucked' && standaloneHems(standalone).includes('tucked') ? 'tucked' : 'untucked';
+  if (standalone) return outfit.tuck === 'tucked' && standaloneStoredHems(standalone).includes('tucked') ? 'tucked' : 'untucked';
   if (outfitMode(outfit) === 'colored-shirts') return outfit.tuck ?? 'tucked';
   if (outfit.topId === blueIvoryCheckId) return 'untucked';
   if (isCosplayOutfit(outfit)) return outfit.tuck === 'tucked' && cosplayLookFor(outfit.outerId)
@@ -501,7 +501,7 @@ export function outfitEditorialTitle(outfit: Outfit): string {
   return coverTitles[outfitImage(outfit)] ?? describeOutfit(outfit).title;
 }
 
-export function outfitCombinations(): Outfit[] {
+export function outfitCombinations(includeRetired = false): Outfit[] {
   return [...wardrobe.filter(g => g.category === 'bottom' && g.model !== 'cargo-jogger' && g.model !== 'pleated-jogger' && g.model !== 'carpenter-jeans').flatMap<Outfit>(bottom => [
     ...[...wardrobe, ...historicalGarments].filter(g => g.model === 'long-sleeve').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
@@ -533,7 +533,7 @@ export function outfitCombinations(): Outfit[] {
     ...(bottom.model === 'jeans' || bottom.id === cargoDenim.id ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
   ]), ...wardrobe.filter(top => top.id === blueIvoryCheckId).flatMap(top =>
     wardrobe.filter(blueIvoryBottom).map(bottom => ({ topId: top.id, bottomId: bottom.id }))),
-  ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...cosplayCombinations()].filter(look =>
+  ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...cosplayCombinations(includeRetired)].filter(look =>
     look.bottomId !== cargoDenim.id && look.topId !== konohaLeafId || validOutfit(look));
 }
 

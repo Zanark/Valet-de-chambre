@@ -5,7 +5,7 @@ import { fashionDirections, fashionOutfit } from './fashion';
 import { garmentImageName } from './garment-art';
 import { carpenterCombinations, coloredShirtCombinations, coloredShirtTops, cosplayCombinations, isCosplayOutfit, mandarinCombinations, mandarinTops, outfitEditorialTitle } from './wardrobe';
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
-import { standaloneCosplayFor } from './standalone-cosplay';
+import { standaloneCosplayFor, standaloneHems } from './standalone-cosplay';
 import { konohaLeafId } from './konoha-leaf-data';
 import { blueIvoryCheckId, blueIvoryBottom } from './blue-ivory-check';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
@@ -23,9 +23,9 @@ function imageReference(name: string) {
   };
 }
 
-export function outfitImageCoverage() {
+export function outfitImageCoverage(includeRetired = false) {
   const supported = new Map<string, { outfit: Outfit; privateKeys: Set<string> }>();
-  for (const outfit of outfitCombinations().filter(outfit => !outfitUsesReference(outfit))) {
+  for (const outfit of outfitCombinations(includeRetired).filter(outfit => !outfitUsesReference(outfit))) {
     const key = coverageKey(outfitGarmentIds(outfit), outfitTuck(outfit));
     const existing = supported.get(key);
     if (existing && outfitImage(existing.outfit) !== outfitImage(outfit)) throw new Error(`Ambiguous image coverage: ${key}`);
@@ -38,7 +38,9 @@ export function outfitImageCoverage() {
     const cosplay = garmentIds.length === 3 ? cosplayLookFor(garmentIds[1]) : standalone;
     const available = !!match && hasOutfitArtwork(match.outfit);
     const construction: { outerId?: string; styling?: string } = standalone
-      ? { styling: standalone.styling }
+      ? { styling: hem && !standaloneHems(standalone).includes(hem)
+        ? `Historical ${hem} styling, retired from current choices. Preserved for private-record recovery only.`
+        : standalone.styling }
       : match && isCosplayOutfit(match.outfit)
       ? { outerId: garmentIds[1]!, styling: `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${hem}` }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
@@ -87,7 +89,7 @@ export function outfitImageCoverage() {
     ...sweatshirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...mandarinCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...coloredShirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
-    ...cosplayCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
+    ...cosplayCombinations(includeRetired).map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...[...new Map(carpenterCombinations().map(outfit =>
       [coverageKey(outfitGarmentIds(outfit), outfitTuck(outfit)), outfit] as const)).values()]
       .map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),

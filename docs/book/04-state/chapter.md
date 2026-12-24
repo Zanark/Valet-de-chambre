@@ -49,6 +49,30 @@ deploy the wardrobe? No: it authors static evidence for a later qualified
 source; publication remains a separate operation. SourceS209 records this
 post-freeze change; older rendered editions keep their original cutoff.
 
+### Retiring a choice must not erase a saved decision
+
+The stitched Spider-Man top supplies a different state boundary (S218).
+The latest owner direction offers it only inside existing Skater dropdowns,
+untucked. The existing cargo card changes composition; no new family or
+variant card is created. Three retired tucked choices disappear from the
+active catalogue, Compare and current export choices, but remain valid
+stored records with separate keys and unchanged assessments.
+
+`outfitCombinations()` therefore enumerates current choices. Its explicit
+`includeRetired` argument is reserved for private validation and exact
+historical board lookup. `validOutfit` still recognizes retained stored hems,
+and `outfitTuck` must not collapse their `--tucked` keys into untucked ratings.
+A historical lookup can show missing photography; it cannot invent a tuck
+using an untucked image. Browsing the current dropdown starts from an active
+untucked selection without rewriting the saved historical record.
+
+**Retry CH04-RETIRED-CHOICE.** Restore an old backup with three tucked ratings
+and a tucked plan. Should validation reject the whole backup, or should those
+ratings become untucked? Neither. Keep the records intact, then separately
+offer only the three current untucked combinations. The focused regression
+round-trips both scopes; sourceS218 distinguishes that compatibility proof
+from deployment and human acceptance.
+
 The browser's `localStorage` stores a JSON representation under
 `valet-wardrobe-v1`. Local storage is scoped to the website origin and browser
 profile. A different browser, another device, cleared website data or private

@@ -228,9 +228,8 @@ test('the garment rail includes unpictured combinations and keeps the selected e
   for (const top of wardrobe.filter(garment => garment.model === 'sweatshirt')) {
     await expect(list.locator(`[data-garment-look="${top.id}--deep-charcoal-cargos"]`)).toHaveCount(1);
   }
-  await expect(list.locator('[data-template-key]')).toHaveCount(wardrobeCounts.trouserLooks - 1);
-  await expect(list.locator('[data-garment-look="spider-man-stitched-top--deep-charcoal-cargos--tucked"] .style-preview-pending'))
-    .toContainText('Tucked model preview not available');
+  await expect(list.locator('[data-template-key]')).toHaveCount(wardrobeCounts.trouserLooks);
+  await expect(list.locator('[data-garment-look="spider-man-stitched-top--deep-charcoal-cargos--tucked"]')).toHaveCount(0);
   await expect(list.locator('[data-template-key]').first()).toHaveAttribute('data-template-ready', 'true');
   await expect(list.locator('.outfit-board')).toHaveCount(0);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
@@ -524,7 +523,9 @@ test('one overview per style discloses variants by keyboard without selecting an
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /grey-ribbed--black-cargos--untucked/);
   await click(page, skater.getByRole('button', { name: 'Olive green', exact: true }));
   await expect(inner).toHaveValue('white-tee');
-  await expect(inner).toBeDisabled();
+  await expect(inner).toBeEnabled();
+  expect(await inner.locator('option').evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value))).toEqual(['white-tee', 'spider-man-stitched-top']);
   await click(page, skater.getByRole('button', { name: 'Charcoal', exact: true }));
   await expect(inner).toHaveValue('grey-ribbed');
   await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);

@@ -1,5 +1,20 @@
 # Fashion directions for this wardrobe
 
+## Spider-Man is a Skater dropdown choice
+
+The owner's latest correction moves the existing black/red stitched-sleeve top
+out of Full-sleeve casual and into Skater fashion's shirt dropdown. It reuses
+the existing cargo card, not another style or variant card. Its permanently
+attached red sleeves are not a removable inner: choosing it hides ordinary
+outer-layer controls and offers just black cargo jeans, deep-charcoal cargo
+jeans or black cargo joggers, **untucked only**. Selecting a normal shirt
+returns the existing layered Skater controls.
+
+The three retired tucked identities and their existing assessments remain
+readable in private history; current catalogue choices and exports do not
+offer them. This is classification and eligibility, not new outfit production,
+a score refresh or permission to replace existing photographs.
+
 ## Colored Shirts
 
 The new independently requested **Colored Shirts** family begins with the

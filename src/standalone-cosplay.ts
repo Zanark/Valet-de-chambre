@@ -10,5 +10,8 @@ export const standaloneCostumeLooks = standaloneCosplayLooks.filter(look => !('s
 export function standaloneHems(look: typeof standaloneCosplayLooks[number]): ('tucked' | 'untucked')[] {
   return 'hems' in look ? look.hems as ('tucked' | 'untucked')[] : ['untucked'];
 }
+export function standaloneStoredHems(look: typeof standaloneCosplayLooks[number]): ('tucked' | 'untucked')[] {
+  return [...standaloneHems(look), ...('retiredHems' in look ? look.retiredHems as ('tucked' | 'untucked')[] : [])];
+}
 export const standaloneCosplayFor = (garmentId: unknown) =>
   standaloneCosplayLooks.find(look => look.garmentId === garmentId);

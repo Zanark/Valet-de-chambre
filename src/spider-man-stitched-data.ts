@@ -35,7 +35,7 @@ export const spiderManStitchedEntries: OnboardedEntry[] = [{
   garment: {
     id: style.garmentId, name: 'Spider-Man black/red stitched-sleeve top',
     category: 'top', model: 'stitched-top', family: 'black', color: '#18191b', neckline: 'crew', size: null,
-    detail: 'ONE owned standalone full-sleeve twofer top · Owner explicitly confirms bright RED full sleeves permanently stitched into black oversized half-sleeve silhouette · Red front spider emblem · Plain black back · Dropped shoulders, round crew neck, loose straight hem · Smooth fine-knit appearance, fibre unconfirmed · No separate selectable inner · Scoped black/charcoal cargo bottoms only, owner-authorized tucked and untucked variants · Size, weight, dimensions and personal fit unknown · Listing cap, accessories and striped model pants are not inventory',
+    detail: 'ONE owned standalone full-sleeve twofer top · Owner explicitly confirms bright RED full sleeves permanently stitched into black oversized half-sleeve silhouette · Red front spider emblem · Plain black back · Dropped shoulders, round crew neck, loose straight hem · Smooth fine-knit appearance, fibre unconfirmed · No separate selectable inner · Skater fashion dropdown option, untucked only with scoped black/charcoal cargo bottoms · Historical tucked records preserved, not offered as current choices · Size, weight, dimensions and personal fit unknown · Listing cap, accessories and striped model pants are not inventory',
   },
   compositions: Object.fromEntries(style.bottomIds.map(bottomId => {
     const judgment = judgments[bottomId];

@@ -38,7 +38,7 @@ const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const list = (v: unknown, max: number, check: (v: unknown) => boolean): boolean => Array.isArray(v) && v.length <= max && v.every(check);
 const supportedGarments = [...wardrobe, ...historicalGarments];
 const garmentId = (v: unknown): v is string => supportedGarments.some(g => g.id === v);
-const pairKeys = new Set(outfitCombinations().map(outfitKey));
+const pairKeys = new Set(outfitCombinations(true).map(outfitKey));
 // Historical base capsules stay valid; explicit owned shacket compositions retain all three pieces.
 const ownedPairKeys = new Set(outfitCombinations().filter(o => o.outerId || (outfitMode(o) !== 'layered'
   && o.topId !== 'reference-short-tee' && (!o.tuck || (outfitMode(o) === 'short' && o.tuck === 'tucked'))

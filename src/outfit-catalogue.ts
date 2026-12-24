@@ -16,7 +16,7 @@ for (const variant of variants) {
 export const outfitCatalogue = (): OutfitCombination[] => [...groups.values()];
 export function outfitComposition(recipe: OutfitVariant): string {
   const standalone = standaloneCosplayFor(recipe.garmentIds[0]);
-  return standalone && 'styleId' in standalone ? 'long' : recipe.cosplayId ? 'cosplay' : recipe.mode;
+  return standalone && 'styleId' in standalone ? standalone.styleId === 'grunge' ? 'skater' : 'long' : recipe.cosplayId ? 'cosplay' : recipe.mode;
 }
 export const combinationKeys: ReadonlySet<string> = new Set(groups.keys());
 

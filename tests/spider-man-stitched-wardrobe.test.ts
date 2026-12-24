@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import style from '../src/spider-man-stitched-style.json';
 import { garmentCollectionType } from '../src/collection-filters';
 import { combinationRequest, garmentLooks, matchCollection } from '../src/collection-builder';
-import { fashionDirections, fashionOutfit, halfSleeveColours } from '../src/fashion';
+import { fashionDirections, fashionShirts, halfSleeveColours } from '../src/fashion';
 import { fashionReview } from '../src/fashion-score';
 import { garmentImageName } from '../src/garment-art';
 import { editorialPath, editorialRevision } from '../src/editorial-assets';
@@ -18,16 +18,15 @@ import { getGarment, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, out
 
 describe('Spider-Man integrated standalone full sleeve', () => {
   const looks = style.bottomIds.map(bottomId => ({ topId: style.garmentId, bottomId }));
-  const allLooks = looks.flatMap(look => [look, { ...look, tuck: 'tucked' as const }]);
-  it('admits both hems with exactly three genuine black or charcoal cargo bottoms, without ordinary layering leakage', () => {
+  it('offers only untucked looks with exactly three genuine black or charcoal cargo bottoms, without ordinary layering leakage', () => {
     expect(style.bottomIds).toEqual(['black-cargos', 'deep-charcoal-cargos', 'black-cargo-joggers']);
     expect(wardrobe.filter(g => g.id === style.garmentId)).toHaveLength(1);
     expect(getGarment(style.garmentId)).toMatchObject({ category: 'top', model: 'stitched-top', size: null, neckline: 'crew' });
     expect(getGarment(style.garmentId).detail).toContain('permanently stitched');
     expect(garmentCollectionType(getGarment(style.garmentId))).toBe('oversized-full-sleeves');
-    expect(outfitCombinations().filter(look => outfitGarmentIds(look).includes(style.garmentId))).toEqual(allLooks);
+    expect(outfitCombinations().filter(look => outfitGarmentIds(look).includes(style.garmentId))).toEqual(looks);
     expect(ownedCombinations().filter(look => look.topId === style.garmentId)).toEqual(looks);
-    expect(garmentLooks(style.garmentId)).toEqual(allLooks);
+    expect(garmentLooks(style.garmentId)).toEqual(looks);
     expect(halfSleeveColours().some(g => g.id === style.garmentId)).toBe(false);
     for (const bottom of wardrobe.filter(g => g.category === 'bottom')) {
       const look = { topId: style.garmentId, bottomId: bottom.id };
@@ -50,17 +49,18 @@ describe('Spider-Man integrated standalone full sleeve', () => {
     }
   });
   it('joins complete exact boards, immutable red-sleeve templates, five-component v36 reviews and both exports', () => {
-    const family = fashionDirections.find(direction => direction.id === 'minimal')!;
-    const variant = family.variants.find(item => item.id === style.id)!;
-    expect(fashionDirections.find(direction => direction.id === 'cosplay')!.variants.some(item => item.id === style.id)).toBe(false);
+    const family = fashionDirections.find(direction => direction.id === 'grunge')!;
+    expect(fashionShirts(family).some(garment => garment.id === style.garmentId)).toBe(true);
+    expect(family.variants.map(item => item.id)).toEqual(['grunge', 'skater', 'skater-pleated', 'skater-carpenter']);
+    expect(fashionDirections.flatMap(direction => direction.variants).some(item => item.id === style.id)).toBe(false);
+    expect(fashionShirts(fashionDirections.find(direction => direction.id === 'minimal')!).some(garment => garment.id === style.garmentId)).toBe(false);
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] });
-    expect(handoff.outfitChoices.filter(choice => choice.outfit.topId === style.garmentId)).toHaveLength(6);
+    expect(handoff.outfitChoices.filter(choice => choice.outfit.topId === style.garmentId)).toHaveLength(3);
     const groups = outfitCatalogue().filter(group => group.variants.some(recipe => recipe.garmentIds.includes(style.garmentId)));
     expect(groups.map(group => group.key)).toEqual(looks.map(outfitKey));
-    expect(groups.flatMap(group => group.variants).every(recipe => outfitComposition(recipe) === 'long')).toBe(true);
+    expect(groups.flatMap(group => group.variants).every(recipe => outfitComposition(recipe) === 'skater')).toBe(true);
     for (const look of looks) {
       const ids = [style.garmentId, look.bottomId];
-      expect(fashionOutfit(variant, true, 'charcoal', look.bottomId)).toEqual(look);
       expect(matchCollection(ids)).toEqual(look);
       expect(hasOutfitArtwork(look)).toBe(false);
       const review = fashionReview(look);
@@ -88,14 +88,17 @@ describe('Spider-Man integrated standalone full sleeve', () => {
     const bytes = readFileSync(new URL(`../public/${path}`, import.meta.url));
     expect(editorialRevision(garmentImageName(style.garmentId))).toBe(createHash('sha256').update(bytes).digest('hex').slice(0, 12));
   });
-  it('keeps new tucked keys, reviews and exports distinct without substituting an untucked or red-torso photograph', () => {
-    const variant = fashionDirections.find(direction => direction.id === 'minimal')!.variants.find(item => item.id === style.id)!;
+  it('preserves retired tucked private keys and reviews without offering them as current choices or substituting a photograph', () => {
+    const life = initialLife();
+    const saved = [];
     for (const look of looks) {
       const tucked = { ...look, tuck: 'tucked' as const };
-      expect(fashionOutfit(variant, false, 'charcoal', look.bottomId)).toEqual(tucked);
+      rateOutfit(life, tucked, 3);
+      life.plans.push({ ...tucked, date: `2026-12-${25 + saved.length}`, note: 'Retired fixture' });
+      saved.push({ ...tucked, id: outfitKey(tucked) });
       expect(outfitKey(tucked)).toBe(`${outfitKey(look)}--tucked`);
       expect(outfitTuck(tucked)).toBe('tucked');
-      expect(matchCollection([style.garmentId, look.bottomId], tucked)).toEqual(tucked);
+      expect(matchCollection([style.garmentId, look.bottomId], tucked)).toEqual(look);
       const review = fashionReview(tucked);
       expect(review.edition).toBe('valet-fashion-v38-spider-man-stitched-tucked');
       expect(review.basis).not.toContain('reassessment pending');
@@ -113,11 +116,14 @@ describe('Spider-Man integrated standalone full sleeve', () => {
       expect(request.selection.requestedHem).toBe('tucked');
       expect(request.assessment!.edition).toBe('valet-fashion-v38-spider-man-stitched-tucked');
       const handoff = preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] });
-      expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(tucked))).toMatchObject({
-        artworkAvailable: false, personalRating: null, template: null,
-        fashionAssessment: { edition: 'valet-fashion-v38-spider-man-stitched-tucked' },
-      });
+      expect(handoff.outfitChoices.some(choice => choice.key === outfitKey(tucked))).toBe(false);
     }
+    expect(validateLife(JSON.parse(JSON.stringify(life)))).toEqual(life);
+    const preferences = { ...initialPreferences(), outfit: saved[0], saved };
+    expect(loadPreferences({ getItem: () => JSON.stringify(preferences) })).toEqual(preferences);
+    const handoff = preferenceExport({ preferences, privateData: life, session: {}, storageWarnings: [] });
+    expect(handoff.preferences.saved).toEqual(saved);
+    expect(handoff.privateTools.ratings).toEqual(life.ratings);
   });
   it('round-trips separate exact ratings, Saved, plans and product overrides without inventing a red inner', () => {
     const life = initialLife();
@@ -131,6 +137,6 @@ describe('Spider-Man integrated standalone full sleeve', () => {
     expect(restored.saved).toHaveLength(3);
     const handoff = preferenceExport({ preferences, privateData: life, session: {}, storageWarnings: [] }, true);
     expect(handoff.privateTools.photos[style.garmentId]).toBe(life.photos[style.garmentId]);
-    expect(handoff.outfitChoices.filter(choice => choice.outfit.topId === style.garmentId).map(choice => choice.personalRating)).toEqual([3, null, 4, null, 5, null]);
+    expect(handoff.outfitChoices.filter(choice => choice.outfit.topId === style.garmentId).map(choice => choice.personalRating)).toEqual([3, 4, 5]);
   });
 });

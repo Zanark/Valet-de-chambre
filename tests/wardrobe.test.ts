@@ -708,7 +708,7 @@ describe('warm sand half-sleeve onboarding', () => {
 });
 
 describe('one garment combination with hem variants', () => {
-  it('routes photographed variants to exact style-and-hem masks and discloses the three unphotographed tucked stitched variants', () => {
+  it('routes current variants to exact style-and-hem masks without offering retired tucked stitched variants', () => {
     const bases = new Map<string, ReturnType<typeof photoTemplateFor>>();
     const pending: string[] = [];
     for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
@@ -732,7 +732,7 @@ describe('one garment combination with hem variants', () => {
         expect(base.family).toBe(`mandarin-${descriptor.construction}${descriptor.fixedTop ? `-${kind}` : ''}`);
       } else if (recipe.mode !== 'layered') expect(base.family).toContain(recipe.hem ?? 'tucked');
     }
-    expect(pending.sort()).toEqual(spiderManStitched.bottomIds.map(id => `${spiderManStitched.garmentId}--${id}--tucked`).sort());
+    expect(pending).toEqual([]);
     expect(new Set([...bases.values()].map(base => base.family))).toEqual(new Set([
       'full-tucked', 'full-untucked', 'henley-tucked', 'henley-untucked',
       'half-tucked', 'half-untucked', 'skater', 'skater-henley',

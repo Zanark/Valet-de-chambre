@@ -1,18 +1,21 @@
-# Move the stitched Spider-Man top into full sleeves with both hems
+# Keep the stitched Spider-Man top inside Skater dropdowns, untucked only
 
 Status: IN_PROGRESS
-Milestone: Locally verified source3670d9c pushed; actual Website failure blocks deployment, coupled third-variant fixture corrected
-Dependencies: Existing stitched-sleeve garment, exact private identities, full-sleeve Styles and board grouping
-Purpose: Respect the owner's standalone full-sleeve classification without confusing this black/red integrated garment with the separate red-webbed layered costume.
+Milestone: Latest owner correction passes isolated74-item build,195domains and10affected Edge journeys; source/publication follow-up pending
+Dependencies: Existing stitched-sleeve garment, exact private identities and existing Skater clothing dropdown/card
+Purpose: Supersede the earlier full-sleeve/both-hem grouping without adding a Skater card or confusing this integrated garment with the separate red-webbed layered costume.
 Tasks:
-- [x] Move Collection, Styles, Compare and board filtering to full sleeves.
-- [x] Preserve three original untucked keys and add separately assessed tucked variants over the same three allowed cargo bottoms.
+- [x] Remove the separate Full-sleeve casual variant and expose this garment in the existing Skater shirt dropdown.
+- [x] Reuse the existing cargo card; selecting this integrated top hides other trouser-type cards and removable-layer controls without adding a card or family.
+- [x] Offer only the original three untucked keys/current exports over exactly the same three allowed cargo bottoms.
+- [x] Retain retired tucked keys, private ratings/Saved/plans and historical assessments without offering them in current catalogue choices.
 - [x] Preserve attached red sleeves, original product/photo routes, ratings, Saved, plans and exports.
-- [x] Show an explicit missing tucked-photo state instead of substituting an untucked or different red-torso photo.
-- [ ] Publish the verified source with its directly coupled Look fixes and track deployment separately.
-Acceptance criteria: Three garment combinations, six hem identities, no new bottom/layer permission, no lost old stars or fabricated tucked pixels. New unrated dedicated editorials remain ineligible; pose verification stays paused.
-Completion evidence: Root build and176 domain cases pass before actual blue installation; after its safe fast-forward, build and all11 combined disposable Edge journeys pass, including exact pixel-mask protection, full-sleeve grouping, both exports, saved tucked rating/reload and unavailable-photo disclosure. The final combined source now passes build184/184domains and15/15 affected Edge journeys, including both stitched cases. Fresh v38 tucked assessments do not falsely inherit the historical denim-cut warning; their scope explicitly says metadata-led/model photograph unavailable rather than claiming an untucked photographed hem. No points or personal ratings changed. No new tucked photograph, public UI deployment or human acceptance is claimed.
+- [x] Keep historical tucked photography explicitly unavailable, never relabel the original untucked image.
+- [ ] Publish this newly qualified correction and track actual deployment separately.
+Acceptance criteria: Four existing Skater cards and two ordinary full-sleeve cards remain declared; Spider-Man is a dropdown choice using the existing cargo card only, with three current untucked combinations. No new bottom/layer permission, lost private history or fabricated tucked pixels. Dedicated-editorial and paused-pose boundaries stay unchanged.
+Completion evidence: On the safely adopted74-itemfa9e729 source, isolated npm build,195/195domains and10/10affected disposable Edge journeys pass at unchanged deadlines. Tests cover dropdown-only selection, no extra card, three allowed bottoms, attached-red-sleeve and outside-mask pixel protection, current-only board/Compare/exports, rating/save/reload, returning to normal Skater layers and1440/390/320/landscape layouts. Explicit domain regressions retain all three retired tucked ratings/plans/Saved identities and their v38 assessments while current exports contain only untucked choices. No points or image bytes changed. Publication remains a separate next gate.
 Completion log:
+- 2026-12-24T07:03:38.6699479+05:30 - Owner explicitly supersedes full-sleeve grouping/both hems with existing Skater dropdowns and untucked only. Earlier source and review history remain below, not current requirements. Initial domain run finds four coupled old count/pending/matching expectations; update them to the new active/retained boundary. Actual Edge runs expose obsolete disabled-dropdown expectation, a case-sensitive option-label assumption and a pre-reload default assumption; correct those exact fixtures without longer deadlines. Final74-item build195domains/all10affected Edge journeys pass. Separate maroon51479188754 completes through Pages atfa9e729 and is safely fast-forwarded without losing this work; no independent new public UI acceptance is inferred.
 - 2026-12-24 - Source3670d9c is pushed, but Website51453489998 attempt2 fails before deployment. One actual Styles failure still assumes two minimal variants after the explicit stitched regrouping adds a third. The corrected test checks the complete actual declared variant IDs/count, preserving all old shirt/hem/private assertions. Public release remains pending, not supplied by the earlier15 local passes.
 - 2026-12-24T03:55:23.4380491+05:30 - Recording checkpoint after exact-version disclosure regressions and complete combined build/domain/affected-browser pass; existing old-cut reviews retain their warning.
 - 2026-12-24 - Owner moves the single stitched-sleeve top out of Cosplay and explicitly permits tucked/untucked variants. Local implementation retains old unsuffixed keys, adds three tucked v38 assessments and keeps the separate layered red Spider-Man costume unchanged.

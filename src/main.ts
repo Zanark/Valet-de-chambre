@@ -35,7 +35,8 @@ import './tools-layout.css';
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { isCosplayOutfit } from './wardrobe';
-import { standaloneCosplayFor, standaloneCosplayLooks, standaloneHems } from './standalone-cosplay';
+import { standaloneCosplayFor, standaloneCosplayLooks, standaloneCostumeLooks, standaloneHems } from './standalone-cosplay';
+import spiderManStitched from './spider-man-stitched-style.json' with { type: 'json' };
 import { cosplayHems } from './cosplay-hems';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -108,8 +109,12 @@ let blueIvoryOpen = preferences.outfit.outerId === blueIvoryCheckId;
 const cosplaySelections: Record<string, Outfit> = Object.fromEntries(cosplayStyle.looks.map(look =>
   [look.id, preferences.outfit.outerId === look.outerId ? { ...preferences.outfit }
     : { topId: look.defaultInnerId, outerId: look.outerId, bottomId: look.defaultBottomId }]));
-for (const look of standaloneCosplayLooks) cosplaySelections[look.id] = preferences.outfit.topId === look.garmentId
-  ? { ...preferences.outfit } : { topId: look.garmentId, bottomId: look.defaultBottomId };
+for (const look of standaloneCosplayLooks) {
+  const { tuck, ...stored } = preferences.outfit;
+  cosplaySelections[look.id] = preferences.outfit.topId === look.garmentId
+    ? { ...stored, ...(tuck && standaloneHems(look).includes(tuck) ? { tuck } : {}) }
+    : { topId: look.garmentId, bottomId: look.defaultBottomId };
+}
 let galleryOuter: GalleryOuter = isGalleryOuter(preferences.outfit.shortSleeveColor) ? preferences.outfit.shortSleeveColor
   : outfitMode(preferences.outfit) === 'layered' ? 'charcoal' : 'cloud-white';
 for (const style of fashionDirections) {
@@ -137,6 +142,9 @@ for (const style of fashionDirections) {
 }
 
 function galleryLook(styleId: string, variant: FashionVariant): Outfit {
+  if (styleId === spiderManStitched.styleId && galleryShirts[styleId] === spiderManStitched.garmentId) {
+    return cosplaySelections[spiderManStitched.id];
+  }
   if (styleId === 'cosplay' || standaloneCosplayFor(variant.outfit.topId)) return cosplaySelections[variant.id];
   if (styleId === 'blue-ivory-checked-shirt') {
     const bottomId = galleryBottoms[styleId]?.[trouserKind(variant.outfit.bottomId)] ?? variant.outfit.bottomId;
@@ -157,7 +165,7 @@ function galleryShirtChoices(style: FashionDirection) {
   if (style.id === 'blue-ivory-checked-shirt') return blueIvoryOpen ? wardrobe.filter(blueIvoryInner) : [getGarment(blueIvoryCheckId)];
   const fixed = style.id === 'grunge' && (galleryOuter === 'cloud-white' || galleryOuter === 'light-olive')
     ? galleryOuter === 'cloud-white' ? 'lilac-tee' : 'white-tee' : undefined;
-  return fashionShirts(style).filter(garment => fixed === undefined || garment.id === fixed);
+  return fashionShirts(style).filter(garment => fixed === undefined || garment.id === fixed || garment.id === spiderManStitched.garmentId);
 }
 
 function styleMatchesOutfit(style: FashionDirection, outfit: Outfit): boolean {
@@ -177,12 +185,12 @@ function styleMatchesOutfit(style: FashionDirection, outfit: Outfit): boolean {
 function fashionVariantControls(style: FashionDirection): string {
   if (style.id === 'cosplay') return '';
   const kinds = [...new Set(style.variants.map(variant => trouserKind(variant.outfit.bottomId)))];
-  const shirt = `<label><span>${style.id === 'autumn-shacket' ? 'Smooth crew-neck inner' : style.id === 'grunge' ? 'Full-sleeve inner' : 'Shirt colour / texture'}</span><select data-gallery-shirt="${style.id}" aria-label="${style.name} ${style.id === 'autumn-shacket' ? 'inner' : 'shirt'}"${style.id === 'oversized-half-sleeve' ? ' data-gallery-half-sleeve' : ''}>${galleryShirtChoices(style).map(garment =>
+  const shirt = `<label><span>${style.id === 'autumn-shacket' ? 'Smooth crew-neck inner' : style.id === 'grunge' ? 'Full-sleeve inner / integrated top' : 'Shirt colour / texture'}</span><select data-gallery-shirt="${style.id}" aria-label="${style.name} ${style.id === 'autumn-shacket' ? 'inner' : 'shirt'}"${style.id === 'oversized-half-sleeve' ? ' data-gallery-half-sleeve' : ''}>${galleryShirtChoices(style).map(garment =>
     `<option value="${garment.id}"${galleryShirts[style.id] === garment.id ? ' selected' : ''}>${garment.name}${garment.texture === 'vertical-rib' ? ' (rib texture)' : ''}</option>`).join('')}</select></label>`;
   const outer = style.variants[0].outfit.outerId ? `<label><span>Open outer / fit</span><select data-gallery-outerwear="${style.id}" aria-label="${style.name} outer">${shacketOuters().filter(garment => garment.id !== blueIvoryCheckId).map(garment => `<option value="${garment.id}"${galleryOuterwear[style.id] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>` : '';
   return `<div class="gallery-trouser-options">${shirt}${outer}${kinds.map(kind =>
     `<label><span>${kind === 'carpenter-jeans' ? 'Carpenter jeans / construction' : kind === 'pleated-jogger' ? 'Pleated Joggers' : kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? 'Cargo jeans' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'carpenter-jeans' ? 'carpenter construction' : kind === 'pleated-jogger' ? 'pleated jogger' : kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
-      `<option value="${garment.id}"${galleryBottoms[style.id][kind] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>`).join('')}</div>`;
+      `<option value="${garment.id}"${galleryBottoms[style.id][kind] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>`).join('')}${style.id === spiderManStitched.styleId ? `<label data-skater-stitched-controls hidden><span>Spider-Man cargo bottoms</span><select data-skater-stitched-bottom aria-label="Spider-Man stitched sleeves bottoms">${spiderManStitched.bottomIds.map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>` : ''}</div>`;
 }
 
 function fashionTuckControls(style: FashionDirection): string {
@@ -242,7 +250,7 @@ function fashionFamily(style: FashionDirection): string {
       const card = `<button class="style-card" data-style="${variant.id}" data-outfit-key="${outfitKey(outfit)}" aria-pressed="false" aria-label="${fashionCardLabel(style, variant, outfit)}">${fashionCardContent(style, variant, outfit)}</button>`;
       const recipe = cosplayLookFor(outfit.outerId);
       const standalone = standaloneCosplayFor(outfit.topId);
-      if (standalone) return `<article class="${style.id === 'cosplay' ? 'cosplay-choice' : 'standalone-choice'}">${card}<div class="gallery-trouser-options">
+      if (standalone && style.id === 'cosplay') return `<article class="cosplay-choice">${card}<div class="gallery-trouser-options">
         <label><span>Owned bottoms / no inner layer</span><select data-cosplay-bottom="${standalone.id}" aria-label="${standalone.name} bottoms">${standalone.bottomIds.map(id => `<option value="${id}"${outfit.bottomId === id ? ' selected' : ''}>${getGarment(id).name}</option>`).join('')}</select></label>
         ${standaloneHems(standalone).length > 1 ? `<label><span>Shirt hem</span><select data-cosplay-hem="${standalone.id}" aria-label="${standalone.name} hem">${standaloneHems(standalone).map(hem => `<option value="${hem}"${outfitTuck(outfit) === hem ? ' selected' : ''}>${hem === 'tucked' ? 'Tucked' : 'Untucked'}</option>`).join('')}</select></label>` : ''}
         </div></article>`;
@@ -725,11 +733,13 @@ function renderOutfit(): void {
 
 function renderCombinations(): void {
   const look = preferences.outfit;
+  const stitchedSkater = galleryShirts[spiderManStitched.styleId] === spiderManStitched.garmentId;
   const pending = collectionSelection !== undefined && !matchCollection(collectionSelection, look);
   for (const style of fashionDirections) for (const variant of style.variants) {
     const outfit = galleryLook(style.id, variant);
     const card = document.querySelector<HTMLButtonElement>(`[data-style="${variant.id}"]`)!;
-    card.hidden = style.id === 'grunge' && galleryOuter === 'cloud-white' && !['jeans', 'carpenter-jeans'].includes(trouserKind(variant.outfit.bottomId))
+    card.hidden = style.id === 'grunge' && (stitchedSkater ? variant.id !== 'grunge'
+      : galleryOuter === 'cloud-white' && !['jeans', 'carpenter-jeans'].includes(trouserKind(variant.outfit.bottomId)))
       || variant.id === 'skater-carpenter' && getGarment(galleryShirts[style.id]).neckline === 'henley';
     if (card.dataset.outfitKey !== outfitKey(outfit)) {
       card.innerHTML = fashionCardContent(style, variant, outfit);
@@ -748,6 +758,9 @@ function renderCombinations(): void {
   });
   document.querySelectorAll<HTMLButtonElement>('[data-gallery-outer]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.galleryOuter === galleryOuter)));
+  document.querySelector<HTMLElement>('[aria-label="Skater fashion outer colour"]')!.hidden = stitchedSkater;
+  document.querySelector<HTMLElement>('[data-skater-stitched-controls]')!.hidden = !stitchedSkater;
+  document.querySelector<HTMLSelectElement>('[data-skater-stitched-bottom]')!.value = cosplaySelections[spiderManStitched.id].bottomId;
   document.querySelectorAll<HTMLButtonElement>('[data-blue-ivory-mode]').forEach(button =>
     button.setAttribute('aria-pressed', String((button.dataset.blueIvoryMode === 'open') === blueIvoryOpen)));
   for (const style of fashionDirections) {
@@ -758,7 +771,7 @@ function renderCombinations(): void {
         const hem = document.querySelector<HTMLSelectElement>(`[data-cosplay-hem="${recipe.id}"]`);
         if (hem) hem.value = outfitTuck(cosplaySelections[recipe.id])!;
       }
-      for (const recipe of standaloneCosplayLooks) {
+      for (const recipe of standaloneCostumeLooks) {
         document.querySelector<HTMLSelectElement>(`[data-cosplay-bottom="${recipe.id}"]`)!.value = cosplaySelections[recipe.id].bottomId;
         const hem = document.querySelector<HTMLSelectElement>(`[data-cosplay-hem="${recipe.id}"]`);
         if (hem) hem.value = outfitTuck(cosplaySelections[recipe.id])!;
@@ -774,12 +787,13 @@ function renderCombinations(): void {
     select.value = selected;
     select.disabled = choices.length === 1;
     const limit = document.querySelector<HTMLElement>(`[data-style-family="${style.id}"] [data-layer-limit]`)!;
-    limit.hidden = style.id !== 'grunge' || galleryOuter !== 'cloud-white';
+    limit.hidden = style.id !== 'grunge' || stitchedSkater || galleryOuter !== 'cloud-white';
   }
   document.querySelectorAll<HTMLSelectElement>('[data-gallery-bottom]').forEach(select => {
     const kind = select.dataset.trouserKind;
     if (kind === 'cargo' || kind === 'jeans' || kind === 'cargo-jogger' || kind === 'pleated-jogger' || kind === 'carpenter-jeans') {
       select.value = galleryBottoms[select.dataset.galleryBottom!][kind]!;
+      select.closest('label')!.hidden = select.dataset.galleryBottom === spiderManStitched.styleId && stitchedSkater;
       select.disabled = select.dataset.galleryBottom === 'grunge' && galleryOuter === 'cloud-white' && kind === 'cargo';
     }
   });
@@ -792,6 +806,11 @@ function renderCombinations(): void {
 
 function wear(outfit: Outfit, keepCollectionSelection = false): void {
   if (!validOutfit(outfit)) throw new Error('Choose a supported outfit before replacing the current look.');
+  const standalone = standaloneCosplayFor(outfit.topId);
+  if (standalone) {
+    const { tuck, ...stored } = outfit;
+    cosplaySelections[standalone.id] = { ...stored, ...(tuck && standaloneHems(standalone).includes(tuck) ? { tuck } : {}) };
+  }
   if (outfit.topId === blueIvoryCheckId || outfit.outerId === blueIvoryCheckId) {
     blueIvoryOpen = outfit.outerId === blueIvoryCheckId;
   }
@@ -806,11 +825,9 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
     if (style.id === 'cosplay') {
       const recipe = cosplayLookFor(outfit.outerId);
       if (recipe) cosplaySelections[recipe.id] = { ...outfit };
-      const standalone = standaloneCosplayFor(outfit.topId);
-      if (standalone) cosplaySelections[standalone.id] = { ...outfit };
       continue;
     }
-    if (isCosplayOutfit(outfit)) continue;
+    if (isCosplayOutfit(outfit) && !styleMatchesOutfit(style, outfit)) continue;
     if (style.id === 'blue-ivory-checked-shirt' && styleMatchesOutfit(style, outfit)) {
       galleryShirts[style.id] = outfit.topId;
       galleryBottoms[style.id][trouserKind(outfit.bottomId)] = outfit.bottomId;
@@ -1071,6 +1088,12 @@ app.addEventListener('change', event => {
       throw new Error('Choose a registered owned shirt for this style.');
     }
     galleryShirts[style.id] = select.value;
+    renderCombinations();
+    return;
+  }
+  if (select.hasAttribute('data-skater-stitched-bottom')) {
+    if (!spiderManStitched.bottomIds.includes(select.value)) throw new Error('Choose an allowed Spider-Man cargo bottom.');
+    cosplaySelections[spiderManStitched.id] = { topId: spiderManStitched.garmentId, bottomId: select.value };
     renderCombinations();
     return;
   }

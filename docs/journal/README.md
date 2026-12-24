@@ -1,5 +1,20 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - A choice, not another card
+
+Living **v196-a-choice-not-another-card** has219scenes/180sources/
+209coverage rows through07:03:38.6699479IST. The owner's latest correction
+places stitched Spider-Man inside the existing Skater dropdown/cargo card,
+untucked only. Three retired tucked private identities remain readable,
+not offered in the active catalogue. Isolated74-item build195domains and
+all10affected Edge journeys pass; actual earlier fixture failures remain
+recorded without weakened limits.
+
+Separate maroon51479188754 completes through Pages/sourcefa9e729 and is
+safely adopted without losing the correction.1129actual public rasters
+and six custody guards pass. Correction publication/final cleanup remain
+next at this source cutoff. Frozen editions below stay unchanged.
+
 ## 24 December 2026 - The next shirt kept its own run
 
 Living **v195-the-next-shirt-kept-its-own-run** has218 scenes/179 sources/
