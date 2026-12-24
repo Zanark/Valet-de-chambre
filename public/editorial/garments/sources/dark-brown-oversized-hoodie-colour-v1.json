@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "dark-brown-oversized-hoodie",
+  "createdAt": "2026-12-24T21:29:17.861997+05:30",
+  "ownerEvidence": "Owner explicitly confirms a newly owned dark-brown hoodie, same fit as existing hoodies.",
+  "targetHex": "#49352b",
+  "method": "Local linear-light colour derivative of the existing reviewed smooth same-fit pink hoodie product, not new AI generation or a photograph of the owner's actual hoodie. Approximate dark brown #49352b; luminance shading exponent0.8, median opaque-cloth reference, bounded Reinhard channel mapping. Original alpha, folds, seams, hood, drawstrings, kangaroo pocket and cuff/hem ribs retained; neutral metal aglets protected in two bounded tip regions. No fabric blur, invented construction or person.",
+  "source": {
+    "path": "revisions/pink-oversized-hoodie-clean-v2-transparent.webp",
+    "sha256": "a0fffe893fb477056ab7a41f10d7173b1f69d00e158737c34d75d29c3fe74140",
+    "opaquePath": "revisions/pink-oversized-hoodie-clean-v2.webp",
+    "opaqueSHA256": "bc768651e87872e32ec539e6f684c413032b530c1ba87a9a6f849329decfc007",
+    "upstreamReceipt": "sources/pink-oversized-hoodie-clean-v2.json",
+    "nativeMaster": "sources/hoodies-clean-v2-master.png",
+    "nativeMasterSHA256": "d929b6aaa8c10702ebae79781ca8182f9d088595cdbca872b8b2d22d6059c57e"
+  },
+  "derivative": {
+    "path": "sources/dark-brown-oversized-hoodie-colour-v1.png",
+    "sha256": "408297c005cf5cb2ccb72a99aec5e65b8e938ff3de5e80c16e171afd7a0219f7",
+    "width": 600,
+    "height": 800,
+    "alphaUnchanged": true,
+    "metalAgletsPreserved": true,
+    "oldProductFilesPreserved": 366
+  },
+  "assets": {
+    "opaque": {
+      "id": "dark-brown-oversized-hoodie",
+      "path": "dark-brown-oversized-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "f04ab7d378916dade83c61159208e90e3502db12ffd3d0a5e00f2813fbbc5003",
+      "source": "sources/dark-brown-oversized-hoodie-colour-v1.png",
+      "sourceSHA256": "408297c005cf5cb2ccb72a99aec5e65b8e938ff3de5e80c16e171afd7a0219f7",
+      "method": "Local linear-light colour derivative of the existing reviewed smooth same-fit pink hoodie product, not new AI generation or a photograph of the owner's actual hoodie. Approximate dark brown #49352b; luminance shading exponent0.8, median opaque-cloth reference, bounded Reinhard channel mapping. Original alpha, folds, seams, hood, drawstrings, kangaroo pocket and cuff/hem ribs retained; neutral metal aglets protected in two bounded tip regions. No fabric blur, invented construction or person."
+    },
+    "transparent": {
+      "id": "dark-brown-oversized-hoodie",
+      "path": "dark-brown-oversized-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "92f975c7de0dcab18814adb0d74d88adb21de33b0c65a0fb88896270d30986fa",
+      "source": "../sources/dark-brown-oversized-hoodie-colour-v1.png",
+      "sourceSHA256": "408297c005cf5cb2ccb72a99aec5e65b8e938ff3de5e80c16e171afd7a0219f7",
+      "opaqueSourceSHA256": "f04ab7d378916dade83c61159208e90e3502db12ffd3d0a5e00f2813fbbc5003",
+      "method": "Local linear-light colour derivative of the existing reviewed smooth same-fit pink hoodie product, not new AI generation or a photograph of the owner's actual hoodie. Approximate dark brown #49352b; luminance shading exponent0.8, median opaque-cloth reference, bounded Reinhard channel mapping. Original alpha, folds, seams, hood, drawstrings, kangaroo pocket and cuff/hem ribs retained; neutral metal aglets protected in two bounded tip regions. No fabric blur, invented construction or person."
+    },
+    "outlined": {
+      "id": "dark-brown-oversized-hoodie",
+      "path": "dark-brown-oversized-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "84c550aa239d6ed95ac68065c3f617f7ebe2a311e8ff7d529cadc3bbee43bbd0",
+      "source": "../transparent/dark-brown-oversized-hoodie.webp",
+      "sourceSHA256": "92f975c7de0dcab18814adb0d74d88adb21de33b0c65a0fb88896270d30986fa"
+    }
+  },
+  "review": {
+    "state": "agent-product-review-complete",
+    "reviewedAt": "2026-12-24",
+    "scope": "Actual same-fit pink transparent product and original1086x1448 photographic master inspected, followed by all three complete dark-brown600x800 outputs on product-contact-sheet.png. Full hood, strings and metal tips, smooth torso, kangaroo pocket seams, dropped shoulders, both sleeves, ribbed cuffs and hem retained. Brown remains warm and dark without black clipping hiding the pocket; no person, letters or invented pockets. Transparent extraction on dark and opaque on white reviewed. Smoothed white contour clean and fully inside the frame. Photographic folds and seam shadows remain visible; colour and physical construction remain approximations. No pose checks.",
+    "humanAcceptance": "not requested or established"
+  },
+  "limits": [
+    "Colour approximate; no calibrated actual-owned reference supplied.",
+    "Generated-source photographic product colour variant, not a photograph of the actual garment.",
+    "Owner confirms same fit; size, fibre, weight, dimensions and personal fit remain unknown.",
+    "No new model editorial, personal rating, pose check or publication."
+  ]
+}

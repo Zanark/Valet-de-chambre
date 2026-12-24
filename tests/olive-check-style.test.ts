@@ -70,7 +70,8 @@ describe('olive-check dual-use construction', () => {
     }
     const openStyle = fashionDirections.find(style => style.id === 'olive-check-open')!;
     expect(fashionOuterwear(openStyle).map(outer => outer.id)).toEqual([id]);
-    expect(fashionOuterwear(fashionDirections.find(style => style.id === 'autumn-shacket')!).some(outer => outer.id === id)).toBe(false);
+    expect(fashionOuterwear(fashionDirections.find(style => style.id === 'autumn-shacket')!).some(outer => outer.id === id)).toBe(true);
+    expect(openStyle.familyId).toBe('autumn-shacket');
     expect(oliveCheckInners()).toHaveLength(9);
     expect(fashionOutfit(fashionDirections.find(style => style.id === 'olive-check-shirt')!.variants[0], true)).toEqual(closed);
   });

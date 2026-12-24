@@ -92,12 +92,16 @@ const hoodieColours = {
   'beige-cargo-joggers': ['#d8cbb5', 'sand'],
   'brown-cargo-joggers': ['#493b35', 'brown'],
 };
+const qualifiedHoodieStyle = {
+  garmentIds: hoodieStyle.garmentIds.filter(id => Object.hasOwn(hoodieColours, id)),
+  bottomIds: hoodieStyle.bottomIds.filter(id => Object.hasOwn(hoodieColours, id)),
+};
 function qualifiedHoodieConstruction(garment) {
   const colour = hoodieColours[garment.id];
   if (!colour || garment.color !== colour[0] || garment.family !== colour[1] || garment.texture !== undefined) return false;
-  return hoodieStyle.garmentIds.includes(garment.id)
+  return qualifiedHoodieStyle.garmentIds.includes(garment.id)
     ? garment.category === 'top' && garment.model === 'hoodie' && garment.neckline === 'hooded'
-    : hoodieStyle.bottomIds.includes(garment.id) && garment.category === 'bottom'
+    : qualifiedHoodieStyle.bottomIds.includes(garment.id) && garment.category === 'bottom'
       && garment.model === 'cargo-jogger' && garment.neckline === undefined;
 }
 const fields = (value, names, label) => {
@@ -265,8 +269,8 @@ export function recipes(garment, owned) {
   }
   if (garment.model === 'hoodie' || garment.model === 'cargo-jogger') {
     if (!qualifiedHoodieConstruction(garment)) fail('Unsupported Hoodie Fever construction.');
-    return all.filter(top => hoodieStyle.garmentIds.includes(top.id) && qualifiedHoodieConstruction(top))
-      .flatMap(top => all.filter(bottom => hoodieStyle.bottomIds.includes(bottom.id)
+    return all.filter(top => qualifiedHoodieStyle.garmentIds.includes(top.id) && qualifiedHoodieConstruction(top))
+      .flatMap(top => all.filter(bottom => qualifiedHoodieStyle.bottomIds.includes(bottom.id)
         && qualifiedHoodieConstruction(bottom)).map(bottom => ({
         key: `${top.id}--${bottom.id}`,
         outfit: { topId: top.id, bottomId: bottom.id }, hem: 'untucked',
@@ -377,7 +381,7 @@ export function validateManifest(manifest, owned) {
   fields(manifest.review.outputs, ['opaque', 'transparent', 'outlined', 'templates'], 'reviewed output hashes');
   for (const name of ['opaque', 'transparent', 'outlined', 'templates']) if (!hashPattern.test(manifest.review.outputs[name])) fail(`Actual reviewed ${name} output hash is required; run draft preparation first.`);
   const expected = recipes(garment, owned);
-  if (hoodie && expected.length !== (garment.model === 'hoodie' ? hoodieStyle.bottomIds : hoodieStyle.garmentIds).length) {
+  if (hoodie && expected.length !== (garment.model === 'hoodie' ? qualifiedHoodieStyle.bottomIds : qualifiedHoodieStyle.garmentIds).length) {
     fail('Hoodie Fever requires every explicitly owned partner in the same reviewed batch or registered inventory.');
   }
   if (!expected.length) fail('Unsupported construction: no qualified Actions recipes.');
@@ -412,7 +416,7 @@ export function request(id, base = root) {
     return { manifest, registered, inventory: owned, recipes: recipes(manifest.garment, owned), manifestSha256: registered.manifestSha256 };
   }
   if (['hoodie', 'cargo-jogger'].includes(manifest.garment.model)) {
-    const pending = [...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds]
+    const pending = [...qualifiedHoodieStyle.garmentIds, ...qualifiedHoodieStyle.bottomIds]
       .filter(partner => partner !== id && !owned.some(item => item.id === partner))
       .map(partner => {
         const path = join(base, 'onboarding/requests', partner, 'manifest.json');
@@ -473,7 +477,7 @@ export function validateBatch(packages, owned = inventory()) {
   }
   if (hoodieBatch && constructions.size) {
     const available = new Set([...owned.map(item => item.id), ...packages.map(entry => entry.manifest.garment.id)]);
-    if ([...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].some(id => !available.has(id))) {
+    if ([...qualifiedHoodieStyle.garmentIds, ...qualifiedHoodieStyle.bottomIds].some(id => !available.has(id))) {
       fail('Incomplete Hoodie Fever batch: all new hoodie and jogger partner requests must be selected together.');
     }
     const compositions = new Map();

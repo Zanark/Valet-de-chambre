@@ -1,5 +1,34 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - A fifth hoodie is not a ninth request
+
+Living **v211-a-fifth-hoodie-is-not-a-ninth-request** records the successful
+87-item canonical integration: build,206 domains, environment1,
+garment/inventory24 and Tools1. Both exact hoodie browser journeys pass and all
+four actual previews are reviewed. Earlier missing source registrations,
+nonexistent manual Actions fixtures and exact contour-route omissions remain
+visible. A new controller regression separates the expanded runtime selector
+from the closed historical eight-request/sixteen-pair Actions authority;
+41 Actions,13 onboarding and six image guards pass. The separate44-case
+affected browser run passes805678ms without skips/errors/flaky outcomes.
+A new protected5186 responds with fifteen exact verified files, preserving
+older hosts/rootdist. Public deployment and final custody are not inferred
+at22:23:03.0558441IST. Frozen PDFs stay
+unchanged.
+
+## 24 December 2026 - Coats, not new Styles
+
+Living **v210-coats-not-new-styles** adds the owner's shared Autumn selector,
+Business Casual/office-party thumbnail, open-front checked products and
+parallel same-fit dark-brown hoodie request through21:55:07.0658063IST.
+Four focused desktop/phone journeys pass. The first combined build passes;
+203/206 domains pass before old grouping/name assertions and missing product
+source registrations stop the gate. The precise correction is running,
+not a completed qualification. Reviewed products are distinct from the pending
+four actual hoodie previews. Cancelled Website51615729193, first alpha/copy
+assertion failures, protected old local builds and public-delivery gap remain
+explicit. Existing frozen editions and the book's diagram blocker are unchanged.
+
 ## 24 December 2026 - The caption ate the photograph
 
 Living **v209-the-caption-ate-the-photograph** has232scenes/193sources/

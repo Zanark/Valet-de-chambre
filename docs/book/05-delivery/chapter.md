@@ -9,6 +9,74 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A presentation family is not an outfit identity
+
+An olive checked piece does not become a new Style merely because it can be
+worn closed. The owner's corrected navigation puts both recently added checked
+garments in Autumn Shacket's existing selector. Their construction rules,
+however, are deliberately different: olive offers one closed-tucked choice and
+nine open layers with black cargo jeans; blue/ivory offers six closed-untucked
+choices and54 open layers with its qualified denim partners. [S230]
+
+Keep the specialized directions as internal construction panels and give them
+`familyId: 'autumn-shacket'`. Only directions without a parent render overview
+cards. The shared picker activates one panel; it does not put a blue checked
+outer into the generic Pleated Joggers recipe, or lend the olive piece a blue
+bottom choice. Existing outfit and construction keys therefore survive the
+navigation correction without a private-data migration.
+
+Try the changed condition: select navy corduroy, then blue/ivory, then olive.
+The first panel retains its normal choices, the second offers its own denim
+types, and the third only black cargo jeans. Switching olive to closed exposes
+its tucked-only card, not a generic untucked control. Why keep those internal
+IDs when the extra overview cards disappear? Because a display grouping can
+change without renaming the recipes already used by ratings, Saved and exports.
+
+The same boundary applies to pictures. Business Casual keeps its
+`colored-shirts` internal identity and existing photographic hem bases while a
+separate office-party raster changes only its category thumbnail. New open-front
+checked product editions replace product routing through the shared revision
+resolver, not by overwriting historical files. Four focused desktop/phone
+journeys verify the presentation and exact10/60 sets; they do not prove the
+subsequent full release, public deployment or human acceptance.
+
+The next same-fit extension is the dark-brown oversized hoodie. It joins the
+existing Hoodie Fever selector, not another overview. Its four declared cargo
+joggers yield four untucked exact pairs; denim, tucked and layered variants
+remain excluded. The four newly authored rubric totals81/86/90/75 do not change
+their held curation status or invent personal ratings. Existing photographic
+hoodie construction and masks provide the previews; three locally recoloured
+garment products retain the original pullover geometry and public provenance.
+The first coordinated domain run catches missing source registrations, even
+though lightweight new-item tests pass. That is why the full registered
+source-byte and exported-reference checks belong in the integration gate.
+The corrected canonical gate subsequently passes build,206 domains,
+environment1, garment/inventory24 and Tools1. Both exact hoodie journeys pass,
+and the four actual browser-rendered previews are visually reviewed. These
+results still do not turn eighty-seven implemented records into a release.
+
+### A runtime selector does not expand production authority
+
+The fifth runtime hoodie exposes a different boundary. Actions originally
+qualified four specific hoodie colours with four specific cargo joggers.
+Reading the expanded runtime list for dependency counts now demands a fifth
+partner, even though its construction was never admitted to that pipeline.
+It can also try opening a request manifest that does not exist. [S230]
+
+Intersect the runtime IDs with the existing explicit reviewed Actions palette
+before deriving recipes, partner counts or complete-batch dependencies. The
+manual hoodie remains selectable in the application, while the historical
+eight-request batch still contains sixteen ordered pairs. A focused regression
+also checks that regenerating the registry preserves the manual garment's
+authored import and exactly one spread. All41 Actions guards pass.
+
+Predict the changed condition: a sixth manually integrated hoodie joins the
+runtime selector but not the reviewed Actions palette. Does a jogger request
+now require six hoodie partners? No: catalogue coverage and pipeline authority
+have different owners. Expanding one is not evidence that the other has been
+qualified. Conversely, silently admitting the new colour to make a count pass
+would change production scope rather than fix the coupling.
+
 ### A readable caption still needs a nonzero photograph
 
 The recovered complete run distinguishes seven failures from its299 passes.

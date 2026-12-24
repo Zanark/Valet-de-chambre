@@ -16,7 +16,10 @@ const shacket = {
   color: '#161827', family: 'navy', model: 'shacket', texture: 'corduroy', neckline: 'spread',
   detail: 'Open oversized corduroy outer with two flap pockets. Size and fit unknown.', size: null,
 };
-const hoodieStyle = JSON.parse(readFileSync(new URL('../src/hoodie-style.json', import.meta.url), 'utf8'));
+const hoodieStyle = {
+  garmentIds: ['black-oversized-hoodie', 'pink-oversized-hoodie', 'green-oversized-hoodie', 'light-blue-oversized-hoodie'],
+  bottomIds: ['black-cargo-joggers', 'grey-cargo-joggers', 'beige-cargo-joggers', 'brown-cargo-joggers'],
+};
 const hoodieRequests = [...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].map(id =>
   JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8')));
 const preHoodieInventory = inventory().filter(item =>
@@ -213,6 +216,18 @@ test('Hoodie Fever closes the eight-request dependency set and agrees on all six
   const conflict = structuredClone(packages);
   Object.values(conflict[0].manifest.compositions)[0].assessment.points[0]--;
   assert.throws(() => validateBatch(conflict, preHoodieInventory), /Conflicting shared/);
+});
+
+test('a later manual hoodie neither expands the reviewed Actions batch nor disappears on regeneration', () => {
+  const manual = inventory().find(garment => garment.id === 'dark-brown-oversized-hoodie');
+  assert(manual);
+  assert.throws(() => recipes(manual, inventory()), /Unsupported Hoodie Fever construction/);
+  const original = hoodieRequests.map(manifest => ({ manifest }));
+  assert.doesNotThrow(() => validateBatch(original, preHoodieInventory.filter(garment => garment.id !== manual.id)));
+  const source = readFileSync(new URL('../src/onboarded-garments.generated.ts', import.meta.url), 'utf8');
+  const regenerated = generatedEntriesSource([], source);
+  assert.match(regenerated, /import \{ darkBrownHoodieEntries \} from '\.\/dark-brown-hoodie-data';/);
+  assert.equal((regenerated.match(/\.\.\.darkBrownHoodieEntries/g) ?? []).length, 1);
 });
 
 test('Hoodie Fever rejects construction aliases, missing partners and invented colours without expanding legacy recipes', () => {

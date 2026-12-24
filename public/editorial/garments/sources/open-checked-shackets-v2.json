@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "reviewed": "2026-12-24",
+  "authority": "Owner: update ivory-blue and olive-green shacket garment thumbnails to look like shackets; rename Colored Shirts to Business Casual and show a casual office party.",
+  "masters": {
+    "blueSHA256": "10caa722a68552ed1400fa97901d54d1049e4801275d3e7468203094f4f2e305",
+    "oliveSHA256": "1ff02afb5b5ba2203ea5b35221c1d00b4a16ba1b9b0a1cbc6438585823d4ad11",
+    "officePartySHA256": "84599de34531f61be4a58183d928252e667d283274c8c399bb49c2d197f320cf"
+  },
+  "sourcesUnchanged": {
+    "editorial/garments/blue-ivory-checked-shacket.webp": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c",
+    "editorial/garments/olive-black-checked-shacket.webp": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c"
+  },
+  "outputs": {
+    "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2.webp": "99f153d0da1ed88bbc382cfe4e9b82f2155e78bde3916f1dce9bd2f2f236fae5",
+    "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2-transparent.webp": "02441b5be8866ac89735e0defc4238b0bc6f301b4a715564a426e10845935d11",
+    "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2-outlined.webp": "72d4726484638c0e7e0578252bc3f91c537b75bebadacc33ba22c79ebde0bbd7",
+    "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2.webp": "89d61bb2a13a2b8d8f11fba9e6f483957f757d5540ad8bab320b18fe55ef31b4",
+    "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2-transparent.webp": "f3a39705ad00cc0ccc2f02fb35b22bd209655985114e61f7f63bcfefeb4927c4",
+    "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2-outlined.webp": "097b3cb90e5cd0f6af8139e111c709446d34f05e3f09cff9fad5b6b52b511508",
+    "editorial/styles/business-casual-office-party-v1.webp": "d8efe33af392d10d28cd7198d96b940bccbfbd8b6b7d726366b3f7b4f886bf48"
+  },
+  "method": "Reference-conditioned image generation; white connected-background extraction and existing smoothed white-contour product renderer. Office-party native pixels remain unchanged, with64px nearest-edge background extension on each side to fit3:4 without cropping face or complete shoes.",
+  "reviewScope": "Generated masters visually checked for open fronts, respective twin-flap/single-patch pockets, colours, whole garments, no people; party checked for adult fictional model, short three-button placket, plausible anatomy, full face/shoes and office-party scene. Derivative contact sheet reviewed separately.",
+  "limits": "Generated approximations, not actual owned-product photography or fit evidence. Office-party raster is Styles-thumbnail-only, never an exact outfit editorial, template or product. Existing outfit photos/templates, ratings, ownership and legal combinations unchanged. Pose-uniqueness verification remains paused."
+}

@@ -60,7 +60,7 @@ describe('Colored Shirts closed construction', () => {
       { initialLife, validateLife, todayPickCandidates }, { combinationRequest, matchCollection },
       { preferenceExport }, { initialPreferences, loadPreferences }, { wardrobeCounts }] = modules;
     const family = fashionDirections.find(direction => direction.id === 'colored-shirts')!;
-    expect(family.name).toBe('Colored Shirts');
+    expect(family.name).toBe('Business Casual');
     expect(family.variants).toHaveLength(3);
     expect(fashionShirts(family).map(top => top.id)).toEqual([id]);
     expect(fashionTrouserColours(family, 'pleated-jogger')).toEqual([]);

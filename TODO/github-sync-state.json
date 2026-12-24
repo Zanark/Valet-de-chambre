@@ -952,6 +952,34 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUok7U",
       "bodyHash": "6711fbe6c9581f192dd273e229fb6a16b3cacbc7ee71e9378be1d95567b6d48e",
       "status": "In Progress"
+    },
+    "139_AUTUMN_SHACKET_GROUPING.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/138",
+      "number": 138,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUwdfc",
+      "bodyHash": "e33ac4cd3959282291e8b54a9ef0c46899b69fee6aa4f7732ffe72de9c4817fc",
+      "status": "In Progress"
+    },
+    "140_BUSINESS_CASUAL_STYLE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/139",
+      "number": 139,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUwdkg",
+      "bodyHash": "e721393160b109cf95451fb06fee1a41f2986232bc323128238330cb75fafe63",
+      "status": "In Progress"
+    },
+    "142_OPEN_CHECKED_SHACKET_PRODUCTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/140",
+      "number": 140,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUwdpo",
+      "bodyHash": "d28a1b7a94fd89cd759d65eaae049a29fd11ffc87bd2eacd1af71d8255f50082",
+      "status": "In Progress"
+    },
+    "141_DARK_BROWN_HOODIE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/141",
+      "number": 141,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUwhXw",
+      "bodyHash": "9d90f4093717e0fe4d39fd31a4219ace8ff7faa3ccf9324b27524d222040a073",
+      "status": "In Progress"
     }
   },
   "project": {

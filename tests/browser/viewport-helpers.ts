@@ -99,6 +99,13 @@ export async function click(page: Page, locator: Locator): Promise<void> {
   await (await screen(page, locator)).click();
 }
 export async function openStyle(page: Page, id: string): Promise<Locator> {
+  if (['blue-ivory-checked-shirt', 'olive-check-open', 'olive-check-shirt'].includes(id)) {
+    const autumn = await openStyle(page, 'autumn-shacket');
+    await autumn.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(
+      id === 'blue-ivory-checked-shirt' ? 'blue-ivory-checked-shacket' : 'olive-black-checked-shacket');
+    if (id.startsWith('olive-check-')) await autumn.locator(`[data-olive-check-mode="${id === 'olive-check-open' ? 'open' : 'closed'}"]`).click();
+    return page.locator(`[data-style-family="${id}"]`);
+  }
   const family = page.locator(`[data-style-family="${id}"]`);
   const summary = family.locator(':scope>summary');
   await screen(page, summary);
@@ -147,7 +154,7 @@ export async function chooseShacket(page: Page, outerId: string, topId = 'white-
   if (olive && bottom !== 'cargo') throw new Error('Olive checks support black cargo jeans only.');
   const style = olive ? 'olive-check-open' : 'autumn-shacket';
   const family = await openStyle(page, style);
-  const outer = family.locator(`[data-gallery-outerwear="${style}"]`);
+  const outer = page.locator('[data-gallery-outerwear="autumn-shacket"]');
   if (olive) await expect(outer).toHaveValue(outerId);
   else await outer.selectOption(outerId);
   await family.locator(`[data-gallery-shirt="${style}"]`).selectOption(topId);

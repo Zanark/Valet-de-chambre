@@ -79,6 +79,7 @@ export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind
 }
 
 export function fashionOuterwear(style: FashionDirection) {
+  if (style.id === 'autumn-shacket') return shacketOuters();
   return shacketOuters().filter(outer => style.id === 'olive-check-open'
     ? outer.id === oliveCheckStyle.garment.id : outer.id !== oliveCheckStyle.garment.id && outer.id !== blueIvoryCheckId);
 }
@@ -86,13 +87,14 @@ export function fashionOuterwear(style: FashionDirection) {
 export type FashionVariant = { id: string; name: string; outfit: Outfit };
 export type FashionDirection = {
   id: string; name: string; note: string; variants: FashionVariant[];
+  familyId?: string;
   overviewOutfit?: Outfit;
   overviewArt?: { name: string; alt: string };
   plannedVariants?: { id: string; name: string; note: string; owned?: boolean }[];
 };
 
 const blueIvoryDirections: FashionDirection[] = wardrobe.filter(garment => garment.id === blueIvoryCheckId).map(garment => ({
-    id: 'blue-ivory-checked-shirt', name: 'Checked shirt / open shacket',
+    id: 'blue-ivory-checked-shirt', familyId: 'autumn-shacket', name: 'Blue / ivory checked shacket',
     note: 'One owned light-blue and pale ivory twin-flap-pocket piece, worn closed as an untucked shirt or open over a qualified tucked crew, including retained Konoha Leaf colour-block construction. Ivory has a very faint yellow tint, not clean white. Owned denim only, excluding reddish and green shades. No additional hem, inner ownership or accessories are inferred.',
     variants: ['jeans', 'cargo', 'carpenter-jeans'].flatMap(kind => {
       const bottom = wardrobe.find(item => blueIvoryBottom(item) && item.model === kind);
@@ -139,7 +141,7 @@ export const fashionDirections: FashionDirection[] = [
     ] },
   ...shacketOuters().filter(outer => outer.id !== oliveCheckStyle.garment.id && outer.id !== blueIvoryCheckId).slice(0, 1).map(outer => ({
     id: 'autumn-shacket', name: 'Autumn shacket',
-    note: 'An eligible crew inner tucked beneath an open untucked shacket or overshirt: the existing smooth crews or the multicolour Konoha Leaf oversized full sleeve. Choose navy or deep-black oversized corduroy, checked cotton or the denim-look outer. Black corduroy uses an approximate colour-variant construction; its pockets, collar and fibre are unconfirmed. This open-layer edit excludes other inner constructions and closed-shirt styling, not universally incompatible outfits. Cotton and feel are owner descriptions; fit clearance remains approximate.',
+    note: 'Choose an owned corduroy, checked or denim-look shacket. Open layers use an eligible tucked crew, including Konoha Leaf. The blue / ivory and olive / black checked pieces also offer their separately qualified closed-shirt constructions below; their own bottom, inner and hem limits remain unchanged. Black corduroy uses approximate colour-variant construction; pockets, collar and fibre are unconfirmed. Cotton and feel are owner descriptions; fit clearance remains approximate.',
     overviewOutfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id },
     overviewArt: { name: 'styles/shacket-autumn-coffee', alt: 'Style preview: a fictional adult Indian male walking and drinking coffee in a cold autumn park, wearing an open navy corduroy shacket over a tucked white smooth full-sleeve crew and wide washed-blue jeans. Coffee and accessories are styling props, not owned inventory. Reused style preview, not a dedicated outfit editorial.' },
     variants: [
@@ -149,12 +151,12 @@ export const fashionDirections: FashionDirection[] = [
     ],
   })),
   ...(oliveCheckGarment() ? [{
-    id: 'olive-check-shirt', name: 'Checked button-through shirt',
+    id: 'olive-check-shirt', familyId: 'autumn-shacket', name: 'Olive / black checked shacket, closed',
     note: `${oliveCheckStyle.limits} Closed front, tucked only. The owner excludes the unpictured closed-untucked look.`,
     overviewOutfit: { topId: oliveCheckStyle.garment.id, bottomId: 'black-cargos' },
     variants: [{ id: 'olive-check-closed', name: 'Black cargo jeans', outfit: { topId: oliveCheckStyle.garment.id, bottomId: 'black-cargos' } }],
   }, {
-    id: 'olive-check-open', name: 'Olive check shacket',
+    id: 'olive-check-open', familyId: 'autumn-shacket', name: 'Olive / black checked shacket, open',
     note: `${oliveCheckStyle.limits} ${oliveCheckStyle.excluded}`,
     overviewOutfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: oliveCheckStyle.garment.id },
     variants: [{ id: 'olive-check-open', name: 'Black cargo jeans', outfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: oliveCheckStyle.garment.id } }],
@@ -185,7 +187,7 @@ export const fashionDirections: FashionDirection[] = [
     id: coloredShirtsStyle.styleId, name: coloredShirtsStyle.name,
     note: `${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}`,
     overviewOutfit: { topId: top.id, bottomId: coloredShirtBottoms().find(bottom => bottom.id === 'black-cargos')?.id ?? coloredShirtBottoms()[0].id },
-    overviewArt: { name: 'templates/colored-shirts/popover-tucked', alt: 'Colored Shirts reused fictional adult Indian male style base: deep-black spread-collar three-button short-placket popover tucked into neutral straight denim. Complete face and shoes visible; not an exact owned-outfit editorial, personal likeness or fit evidence.' },
+    overviewArt: { name: 'styles/business-casual-office-party-v1', alt: 'Business Casual Styles thumbnail only: a fictional adult Indian male at a casual office party, laughing with a soft drink, wearing a deep-black spread-collar three-button short-placket popover tucked into light-grey jeans. Complete face and shoes visible. Colleagues, refreshments and decorations are scenery, not owned inventory. Not an exact-combination editorial, personal likeness or fit evidence.' },
     variants: (['jeans', 'cargo', 'carpenter-jeans'] as const).flatMap(kind => {
       const bottom = coloredShirtBottoms().find(bottom => bottom.model === kind);
       return bottom ? [{ id: `colored-shirts-${kind}`, name: kind === 'carpenter-jeans' ? 'Carpenter jeans'

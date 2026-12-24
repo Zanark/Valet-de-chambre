@@ -1,0 +1,21 @@
+# Show the two checked garments as open shackets in product thumbnails
+
+Status: IN_PROGRESS
+Milestone: Both reference-conditioned open-front product masters and six immutable product editions visually reviewed; focused Collection/Styles routing passes on desktop/phone, full delivery pending
+Dependencies: Existing garment IDs, product resolver, private photo overrides and smoothed contour renderer
+Purpose: Make the ivory/blue and olive/black Collection products visibly read as shackets, without replacing them with people, drawings or a new garment.
+Tasks:
+- [x] Generate open-front garment-only photographic approximations from the existing respective product references.
+- [x] Retain blue/pale-ivory checks and twin flap pockets; olive/black checks and single wearer-left patch pocket.
+- [x] Extract transparent margins and render the established white-contour editions; visually inspect all six outputs.
+- [x] Route existing product identities to new hash-revisioned immutable assets across shared UI and exports; preserve historical bytes and private photo overrides.
+- [x] Verify the new actual product URLs and decoded600x800 images at1440/390px.
+- [x] Finish both-export and image/provenance guard checks against the complete candidate.
+- [ ] Publish, verify public bytes and finish protected-local promotion/custody.
+Acceptance criteria: Complete garment-only raster products, open fronts, no person/inner garment/new ownership. Existing closed/open outfit identities, photo templates, authored scores and private data remain unchanged. Failures stay visible.
+Completion evidence: public/editorial/garments/sources/open-checked-shackets-v2.json binds both generated master hashes, six output hashes and unchanged historical sources. Outlined blue SHA-25672d4726484638c0e7e0578252bc3f91c537b75bebadacc33ba22c79ebde0bbd7; olive097b3cb90e5cd0f6af8139e111c709446d34f05e3f09cff9fad5b6b52b511508. Actual derivative contact sheet inspected. Four new desktop/phone browser journeys pass; publication is still pending.
+Completion log:
+- 2026-12-24T22:18:57.2194441+05:30 - Canonical combined build/206 domains/environment1/garment24/Tools1 passes, including exact product bytes/provenance, contour routes and both exports; six image guards also pass. Initial missing source registrations and exact contour allowlist omissions remain recorded. Broader44-case Styles/formatting run and actual deployment/public/local custody remain separate.
+- 2026-12-24 - Owner asks to update ivory-blue and olive-green shacket garment thumbnails to look like shackets. Two independent generated open-front products preserve each reference's separate colour/check/pocket construction. First extraction failed because Pillow flood-fill did not mutate the read-only array-backed image; copying the mask fixes the actual alpha, retaining the failed attempt.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/140

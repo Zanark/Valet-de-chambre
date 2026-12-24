@@ -5,6 +5,8 @@ import { onboardedEntries } from '../../src/onboarded-garments.generated';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { outfitKey } from '../../src/wardrobe';
 import { blueIvoryCheckId as id } from '../../src/blue-ivory-check';
+import { editorialPath } from '../../src/editorial-assets';
+import { garmentImageName } from '../../src/garment-art';
 import { click, enter, openOptions, openStyle } from './viewport-helpers';
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
@@ -21,7 +23,7 @@ if (entry && (!requested.size || requested.has(id))) {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto('./'); await enter(page);
       await expect(page.locator(`#garments [data-garment="${id}"] img`))
-        .toHaveAttribute('src', new RegExp(`/garments/outlined/${id}\\.webp\\?v=`));
+        .toHaveAttribute('src', new RegExp(`${editorialPath(garmentImageName(id)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
       await page.getByRole('button', { name: 'All outfits', exact: true }).click();
       await page.locator('#board-garment').selectOption(id);
       expect(variants).toHaveLength(60);
@@ -67,7 +69,7 @@ if (entry && (!requested.size || requested.has(id))) {
         expect(exported.selection.layerOrder).toEqual(variant.garmentIds.slice(0, -1));
         expect(exported.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
         expect(exported.selection.pieces.find((piece: { id: string }) => piece.id === id).reference.repositoryPath)
-          .toBe(`public/editorial/garments/outlined/${id}.webp`);
+          .toBe(`public/${editorialPath(garmentImageName(id))}`);
         await click(page, page.locator('#board-close'));
       }
       await page.getByRole('button', { name: 'Compare', exact: true }).click();

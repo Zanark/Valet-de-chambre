@@ -45,6 +45,7 @@ test('all355 combination boards decode every exact garment using only21 reusable
       for (const [position, image] of board.images.entries()) {
         const id = board.pieces[position];
         expect(image.src).toContain(id === 'pink-clay-sweatshirt' ? `/editorial/garments/revisions/${id}-light-v3-outlined.webp`
+          : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(id) ? `/editorial/garments/revisions/${id}-open-shacket-v2-outlined.webp`
           : id === 'reddish-brown-carpenter-jeans' ? `/editorial/garments/revisions/${id}-relaxed-v2-outlined.webp`
           : id === 'olive-green-mandarin-collar-shirt' ? `/editorial/garments/revisions/${id}-full-button-v3-outlined.webp`
           : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',

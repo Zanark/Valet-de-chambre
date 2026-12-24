@@ -363,5 +363,15 @@
   "templates/mandarin/olive-full-button-jeans-top-v3": "209a7bfe0bc0",
   "templates/mandarin/olive-full-button-pleated-v3": "69c86df7e741",
   "templates/mandarin/olive-full-button-pleated-top-v3": "5a2980a2ded2",
-  "styles/mandarin-table-tennis-v3": "a902bcd52600"
+  "styles/mandarin-table-tennis-v3": "a902bcd52600",
+  "garments/revisions/blue-ivory-checked-shacket-open-shacket-v2": "99f153d0da1e",
+  "garments/revisions/blue-ivory-checked-shacket-open-shacket-v2-transparent": "02441b5be886",
+  "garments/revisions/blue-ivory-checked-shacket-open-shacket-v2-outlined": "72d472648463",
+  "garments/revisions/olive-black-checked-shacket-open-shacket-v2": "89d61bb2a13a",
+  "garments/revisions/olive-black-checked-shacket-open-shacket-v2-transparent": "f3a39705ad00",
+  "garments/revisions/olive-black-checked-shacket-open-shacket-v2-outlined": "097b3cb90e5c",
+  "styles/business-casual-office-party-v1": "d8efe33af392",
+  "garments/dark-brown-oversized-hoodie": "f04ab7d37891",
+  "garments/transparent/dark-brown-oversized-hoodie": "92f975c7de0d",
+  "garments/outlined/dark-brown-oversized-hoodie": "84c550aa239d"
 }

@@ -6,10 +6,10 @@ vi.mock('../src/onboarded-garments.generated', async importOriginal => {
   const original = await importOriginal<typeof import('../src/onboarded-garments.generated')>();
   const { default: style } = await import('../src/hoodie-style.json', { with: { type: 'json' } });
   const hoodies = style.garmentIds.map((id, index): Garment => ({
-    id, name: `${['Black', 'Pink', 'Green', 'Light blue'][index]} oversized hoodie`, category: 'top',
+    id, name: `${['Black', 'Pink', 'Green', 'Light blue', 'Dark brown'][index]} oversized hoodie`, category: 'top',
     model: 'hoodie', neckline: 'hooded', size: null,
-    color: ['#171719', '#cb969b', '#153f36', '#5f8fb3'][index],
-    family: (['black', 'pink', 'green', 'blue'] as const)[index],
+    color: ['#171719', '#cb969b', '#153f36', '#5f8fb3', '#49352b'][index],
+    family: (['black', 'pink', 'green', 'blue', 'brown'] as const)[index],
     detail: 'Smooth oversized dropped-shoulder pullover; drawstrings, kangaroo pocket and ribbed cuffs/hem. Test fixture.',
   }));
   const joggers = style.bottomIds.map((id, index): Garment => ({
@@ -70,7 +70,7 @@ const key = 'pink-oversized-hoodie--grey-cargo-joggers';
 const expectedKeys = style.garmentIds.flatMap(id => style.bottomIds.map(bottom => `${id}--${bottom}`));
 
 describe('Hoodie Fever owned construction', () => {
-  it('enumerates exactly sixteen untucked standalone keys, excluding all old trousers and other-top jogger styles', () => {
+  it('enumerates every scoped untucked standalone key, excluding all old trousers and other-top jogger styles', () => {
     expect(hoodieTops().map(top => top.id)).toEqual(style.garmentIds);
     expect(hoodieBottoms().map(bottom => bottom.id)).toEqual(style.bottomIds);
     expect(hoodieCombinations().map(outfitKey)).toEqual(expectedKeys);
@@ -153,12 +153,12 @@ describe('Hoodie Fever owned construction', () => {
     expect(() => fashionOutfit(direction.variants[0], false, 'charcoal', look.bottomId, 'white-tee')).toThrow();
   });
 
-  it('adds only sixteen single-variant boards and routes every exact pair to one top-and-jogger photographic base', () => {
+  it('adds only scoped single-variant boards and routes every exact pair to one top-and-jogger photographic base', () => {
     const coverage = outfitImageCoverage();
     expect(coverage.summary).toMatchObject({ garmentCombinations: wardrobeCounts.groups,
       styledPhotoTarget: wardrobeCounts.variants, supportedStyledCombinations: wardrobeCounts.supported,
       requiresAppSupport: wardrobeCounts.prospective });
-    expect(coverage.inventory).toMatchObject({ hoodies: 4, bottoms: wardrobeCounts.bottoms, garments: wardrobeCounts.garments });
+    expect(coverage.inventory).toMatchObject({ hoodies: style.garmentIds.length, bottoms: wardrobeCounts.bottoms, garments: wardrobeCounts.garments });
     for (const outfit of hoodieCombinations()) {
       const ids = outfitGarmentIds(outfit), group = outfitCatalogue().find(candidate => candidate.key === ids.join('--'))!;
       const recipe = boardForOutfit(outfit)!;
@@ -174,7 +174,7 @@ describe('Hoodie Fever owned construction', () => {
       expect(matchCollection(ids, outfit)).toEqual(outfit);
     }
     expect(garmentLooks(look.topId)).toHaveLength(4);
-    expect(garmentLooks(look.bottomId)).toHaveLength(4 + wardrobeCounts.sweatshirts + wardrobeCounts.cosplayGreyJoggerLooks);
+    expect(garmentLooks(look.bottomId)).toHaveLength(style.garmentIds.length + wardrobeCounts.sweatshirts + wardrobeCounts.cosplayGreyJoggerLooks);
     expect(matchCollection(['white-tee', look.bottomId])).toBeUndefined();
     expect(boardForOutfit({ topId: 'white-tee', bottomId: look.bottomId })).toBeUndefined();
   });

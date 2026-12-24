@@ -172,7 +172,7 @@ for (const size of [
               await select.selectOption(last!);
             }
             await capture(`${theme}/style-${id}-alternate-options`);
-            await family.locator(':scope>summary').click();
+            await family.locator('xpath=ancestor-or-self::details[contains(@class,"style-family")]/summary').click();
           }
         }
         if (panel === 'boards') {

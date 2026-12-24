@@ -40,7 +40,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
     await expect(preview).toHaveAttribute('data-template-ready', 'true');
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
-  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.length);
+  await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.filter(style => !style.familyId).length);
   await click(page, cargo);
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--light-olive');
   await expect(page.locator('#current-description')).toHaveText('Half sleeve over full sleeve.');

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "styleId": "colored-shirts",
-  "name": "Colored Shirts",
+  "name": "Business Casual",
   "garment": {
     "id": "deep-black-collared-popover-shirt",
     "color": "#141516",

@@ -1,5 +1,87 @@
 # Current release and historical README qualification
 
+## 24 December: checked pieces belong in Autumn, not extra Styles
+
+The owner corrects the presentation before the pending release can deploy:
+both olive/black and blue/ivory checked pieces belong in the existing Autumn
+Shacket selector. The separate Colored Shirts overview becomes **Business
+Casual**, with a casual-office-party thumbnail. A later request adds a
+same-fit dark-brown hoodie on a parallel implementation thread and asks the
+two checked product thumbnails to visibly read as shackets.
+
+Website51615729193/source42a2fb0 is actually **cancelled**, not failed or
+deployed: build and seven browser shards succeed; shard8 and deployment are
+cancelled. The protected5184/5185 builds remain untouched and do not yet
+contain these later requests.
+
+Autumn now has one overview and one owned-outer selector. Construction panels
+retain their old internal IDs so closed/open choices never leak through the
+generic shacket cross-product. Olive keeps exactly ten choices, blue/ivory
+sixty; their own bottom, inner and hem limits remain unchanged. The Business
+Casual rename retains internal `colored-shirts` identity and all eighteen
+existing recipes. Long construction notes stay inside the expanded options.
+
+Two reference-conditioned garment-only products show the checked pieces open,
+with blue/ivory twin flap pockets and olive/black's single left patch pocket.
+Six immutable opaque/transparent/outlined editions and the office-party
+thumbnail are visually reviewed. Historical products and photographic outfit
+templates remain unchanged; local photo overrides still win. The party is
+thumbnail-only, not a new exact-combination editorial or inventory.
+
+All four focused1440/390px Styles/product journeys pass. The first run passes
+shared selector/recipe checks, then a summary-text assertion incorrectly
+includes the hidden failure span's descriptive image text; scoping that copy
+assertion to the actual visible information block fixes the test, not the
+artwork. The first alpha-extraction attempt also fails rather than publishing
+opaque margins; copying Pillow's array-backed flood mask makes it mutable.
+New local promotion, source publication, actual public follow-through and
+final image custody remain pending.
+
+The parallel hoodie implementation is now frozen for coordination:
+`dark-brown-oversized-hoodie` adds four untucked cargo-jogger pairs, four
+authored v52 assessments and three reviewed same-fit photographic product
+colour derivatives. Inventory is87. No new exact model editorials are
+produced; current durable personal-rating and production-authority gates stay
+intact. The parent's two exact-ID desktop/phone journeys now pass, and all four
+actual browser-rendered previews have been visually reviewed for the brown
+hoodie, four bottom palettes, plausible anatomy, complete face and shoes.
+Outside-mask equality retains every unmasked pixel; pose checks remain paused.
+
+The first coordinated build passes; domains stop at203pass/3fail. Old family
+and name expectations need the owner's new grouping; the full product-byte
+check catches three missing source registrations. Correcting those exact
+expectations and registering preserved reference/new derivative sources keeps
+all hash, export, previous-source and construction checks. The corrected
+coordinated gate was running at21:55. It subsequently catches a nonexistent
+Actions fixture for this manually integrated hoodie and an old contour URL
+allowlist. Excluding only the manual derivative from Actions-fixture cases
+retains its own two full journeys; extending exact new product routes retains
+all image decoding, contour and export checks.
+
+The frozen canonical integration succeeds at22:08:14IST: production build,
+all206 domains, environment1, garment/inventory24 and Tools1. Its receipt input
+is `c9840a0753ac50704f663a1b33548d8d4ea4b767f6375ba82501eb8080fa3a04`.
+A separate44-case affected Styles/private/export/full-format run also passes
+in805678ms, with zero skipped, unexpected, flaky or runner errors. Actual
+issues138–141 and Project22 membership/In Progress
+readback succeed for TODO139–142. These are local results, not deployment.
+
+One further controller regression appears before publication: the historical
+eight-request Actions batch mistakenly derives partner counts from the newly
+expanded runtime hoodie selector. Restrict its recipes, counts and dependencies
+to the existing explicit reviewed palette, not every runtime hoodie. The
+original four-by-four Actions scope remains sixteen pairs; the manual brown
+hoodie stays outside that authority, and regeneration retains its authored
+import/spread. All41 Action guards,13 onboarding guards and six image guards
+pass against this controller/test follow-up. The canonical fingerprint above
+predates that follow-up and is not relabelled as its input identity.
+
+A complete new protected local build is responsive at
+`http://127.0.0.1:5186/Valet-de-chambre/`. Its index, JS/CSS and twelve new or
+historical raster responses match the actual reviewed build and receipts
+(fifteen files total). Existing5184/5185 and rootdist remain untouched.
+Source publication and actual public verification remain pending at22:23IST.
+
 ## 24 December: a long caption must not erase the photograph
 
 The shutdown-recovery run finishes with299 passes and seven failures, not a

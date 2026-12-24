@@ -845,14 +845,18 @@
     },
     {
       "id": "blue-ivory-checked-shacket",
-      "path": "blue-ivory-checked-shacket.webp",
-      "sha256": "145c766c17d53488db705ec0efa3bfdaa54be080beccb304c5b14e1fe80a5f84",
+      "path": "../revisions/blue-ivory-checked-shacket-open-shacket-v2-outlined.webp",
+      "sha256": "72d4726484638c0e7e0578252bc3f91c537b75bebadacc33ba22c79ebde0bbd7",
       "width": 600,
       "height": 800,
-      "source": "../transparent/blue-ivory-checked-shacket.webp",
-      "sourceSHA256": "4d178f98bce63d74587c0ea040bc2f8bd8e1fd73d0fd9abbf1de0014c1443536",
-      "method": "Independent owner-authorized image generation from a text construction brief only. No identifying retail photograph was uploaded. Generated magenta-background garment-only master, local chroma extraction, proportional 600x800 RGBA framing. Approximation, not a photograph of the actual owned garment.",
-      "onboardingRequest": "onboarding/requests/blue-ivory-checked-shacket/manifest.json"
+      "source": "../revisions/blue-ivory-checked-shacket-open-shacket-v2-transparent.webp",
+      "sourceSHA256": "02441b5be8866ac89735e0defc4238b0bc6f301b4a715564a426e10845935d11",
+      "method": "Owner-requested reference-conditioned AI open-front shacket product; no person or inner garment. White-background extraction,600x800 resampling and existing smoothed contour; construction/colour approximation, not an actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/blue-ivory-checked-shacket/manifest.json",
+      "previousEdition": {
+        "path": "blue-ivory-checked-shacket.webp",
+        "sha256": "145c766c17d53488db705ec0efa3bfdaa54be080beccb304c5b14e1fe80a5f84"
+      }
     },
     {
       "id": "deep-black-collared-popover-shirt",
@@ -878,14 +882,27 @@
     },
     {
       "id": "olive-black-checked-shacket",
-      "path": "olive-black-checked-shacket.webp",
-      "sha256": "4b8f398ac92fdd712ffdacaed9c284b81a58fd41316e212cf4b00be2caa2ecb1",
+      "path": "../revisions/olive-black-checked-shacket-open-shacket-v2-outlined.webp",
+      "sha256": "097b3cb90e5cd0f6af8139e111c709446d34f05e3f09cff9fad5b6b52b511508",
       "width": 600,
       "height": 800,
-      "source": "../transparent/olive-black-checked-shacket.webp",
-      "sourceSHA256": "d577aaaa8a456fb67bd7cd9c886c583d6717e5d0e12871a0687b7d37e822d121",
-      "method": "Independently AI-generated realistic garment-only reference from a textual construction description, not an actual owned-garment photograph. Private supplied original inspected locally, never uploaded or included. White background removed locally and transparent raster normalized to 600x800; generated pocket, check scale, fabric and fit are approximations.",
-      "onboardingRequest": "onboarding/requests/olive-black-checked-shacket/manifest.json"
+      "source": "../revisions/olive-black-checked-shacket-open-shacket-v2-transparent.webp",
+      "sourceSHA256": "f3a39705ad00cc0ccc2f02fb35b22bd209655985114e61f7f63bcfefeb4927c4",
+      "method": "Owner-requested reference-conditioned AI open-front shacket product; no person or inner garment. White-background extraction,600x800 resampling and existing smoothed contour; construction/colour approximation, not an actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/olive-black-checked-shacket/manifest.json",
+      "previousEdition": {
+        "path": "olive-black-checked-shacket.webp",
+        "sha256": "4b8f398ac92fdd712ffdacaed9c284b81a58fd41316e212cf4b00be2caa2ecb1"
+      }
+    },
+    {
+      "id": "dark-brown-oversized-hoodie",
+      "path": "dark-brown-oversized-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "84c550aa239d6ed95ac68065c3f617f7ebe2a311e8ff7d529cadc3bbee43bbd0",
+      "source": "../transparent/dark-brown-oversized-hoodie.webp",
+      "sourceSHA256": "92f975c7de0dcab18814adb0d74d88adb21de33b0c65a0fb88896270d30986fa"
     }
   ],
   "review": {

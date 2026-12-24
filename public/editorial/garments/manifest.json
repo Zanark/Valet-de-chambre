@@ -15,6 +15,13 @@
   "cropConvention": "Integer source pixels [left, top, right, bottom], right and bottom exclusive; manually selected after inspecting actual generated layout, not assumed equal cells or quadrants.",
   "sources": [
     {
+      "path": "sources/dark-brown-oversized-hoodie-colour-v1.png",
+      "sha256": "408297c005cf5cb2ccb72a99aec5e65b8e938ff3de5e80c16e171afd7a0219f7",
+      "width": 600,
+      "height": 800,
+      "method": "Local photographic colour derivative of the existing same-fit hoodie product. Source, retained alpha/hardware and approximate dark-brown dye are documented in sources/dark-brown-oversized-hoodie-colour-v1.json; not new AI generation or an actual owned-product photograph."
+    },
+    {
       "path": "sources/smooth-tops.png",
       "sha256": "7eeb3b392743c54ad258b642c1aad1c31ec372dffc5cdc2133ee785266b7c1fe",
       "width": 1536,
@@ -625,6 +632,20 @@
       "width": 600,
       "height": 800,
       "method": "Owner-corrected full-button construction: photographic brown-shirt geometry, reference-led dark green, locally lightened full-length buttons excluded from recolouring. Approximation, not an actual owned-garment photograph."
+    },
+    {
+      "path": "blue-ivory-checked-shacket.webp",
+      "sha256": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c",
+      "width": 600,
+      "height": 800,
+      "method": "Preserved garment-only construction reference for the new reference-conditioned open-front product, not its direct pixel source. Generated master hashes are recorded in sources/open-checked-shackets-v2.json."
+    },
+    {
+      "path": "olive-black-checked-shacket.webp",
+      "sha256": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c",
+      "width": 600,
+      "height": 800,
+      "method": "Preserved garment-only construction reference for the new reference-conditioned open-front product, not its direct pixel source. Generated master hashes are recorded in sources/open-checked-shackets-v2.json."
     }
   ],
   "garments": [
@@ -1767,14 +1788,18 @@
     },
     {
       "id": "blue-ivory-checked-shacket",
-      "path": "blue-ivory-checked-shacket.webp",
-      "sha256": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c",
+      "path": "revisions/blue-ivory-checked-shacket-open-shacket-v2.webp",
+      "sha256": "99f153d0da1ed88bbc382cfe4e9b82f2155e78bde3916f1dce9bd2f2f236fae5",
       "width": 600,
       "height": 800,
-      "source": "sources/blue-ivory-checked-shacket-product.png",
-      "sourceSHA256": "9e4b0c967147bc933e6e608b73f08a3c3892f388cfc81b69c1dac1378f790568",
-      "method": "Independent owner-authorized image generation from a text construction brief only. No identifying retail photograph was uploaded. Generated magenta-background garment-only master, local chroma extraction, proportional 600x800 RGBA framing. Approximation, not a photograph of the actual owned garment.",
-      "onboardingRequest": "onboarding/requests/blue-ivory-checked-shacket/manifest.json"
+      "source": "blue-ivory-checked-shacket.webp",
+      "sourceSHA256": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c",
+      "method": "Owner-requested reference-conditioned AI open-front shacket product; no person or inner garment. White-background extraction,600x800 resampling and existing smoothed contour; construction/colour approximation, not an actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/blue-ivory-checked-shacket/manifest.json",
+      "previousEdition": {
+        "path": "blue-ivory-checked-shacket.webp",
+        "sha256": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c"
+      }
     },
     {
       "id": "deep-black-collared-popover-shirt",
@@ -1800,14 +1825,28 @@
     },
     {
       "id": "olive-black-checked-shacket",
-      "path": "olive-black-checked-shacket.webp",
-      "sha256": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c",
+      "path": "revisions/olive-black-checked-shacket-open-shacket-v2.webp",
+      "sha256": "89d61bb2a13a2b8d8f11fba9e6f483957f757d5540ad8bab320b18fe55ef31b4",
       "width": 600,
       "height": 800,
-      "source": "sources/olive-black-checked-shacket-product.png",
-      "sourceSHA256": "8aa069ccd00248ecf7363982d41a5d2e3c8f3292ab57814f30623a445fde8def",
-      "method": "Independently AI-generated realistic garment-only reference from a textual construction description, not an actual owned-garment photograph. Private supplied original inspected locally, never uploaded or included. White background removed locally and transparent raster normalized to 600x800; generated pocket, check scale, fabric and fit are approximations.",
-      "onboardingRequest": "onboarding/requests/olive-black-checked-shacket/manifest.json"
+      "source": "olive-black-checked-shacket.webp",
+      "sourceSHA256": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c",
+      "method": "Owner-requested reference-conditioned AI open-front shacket product; no person or inner garment. White-background extraction,600x800 resampling and existing smoothed contour; construction/colour approximation, not an actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/olive-black-checked-shacket/manifest.json",
+      "previousEdition": {
+        "path": "olive-black-checked-shacket.webp",
+        "sha256": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c"
+      }
+    },
+    {
+      "id": "dark-brown-oversized-hoodie",
+      "path": "dark-brown-oversized-hoodie.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "f04ab7d378916dade83c61159208e90e3502db12ffd3d0a5e00f2813fbbc5003",
+      "source": "sources/dark-brown-oversized-hoodie-colour-v1.png",
+      "sourceSHA256": "408297c005cf5cb2ccb72a99aec5e65b8e938ff3de5e80c16e171afd7a0219f7",
+      "method": "Local linear-light colour derivative of the existing reviewed smooth same-fit pink hoodie product, not new AI generation or a photograph of the owner's actual hoodie. Approximate dark brown #49352b; luminance shading exponent0.8, median opaque-cloth reference, bounded Reinhard channel mapping. Original alpha, folds, seams, hood, drawstrings, kangaroo pocket and cuff/hem ribs retained; neutral metal aglets protected in two bounded tip regions. No fabric blur, invented construction or person."
     }
   ],
   "visualReview": {

@@ -9,12 +9,16 @@ import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
 import shacketCrop from '../../src/shacket-photo-crop.json' with { type: 'json' };
 import { konohaLeafId } from '../../src/konoha-leaf-data';
+import { editorialPath } from '../../src/editorial-assets';
+import { garmentImageName } from '../../src/garment-art';
+import { darkBrownHoodieId } from '../../src/dark-brown-hoodie-data';
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
 const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId, ...standaloneCosplayLooks.map(look => look.garmentId)]);
-// Manual sweatshirts, named cosplay, Konoha Leaf and pleated-only requests have no qualified Actions fixtures.
+// Manual colour derivatives, sweatshirts, named cosplay, Konoha Leaf and pleated-only requests have no Actions fixtures.
 for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id)
-  && entry.garment.id !== konohaLeafId && entry.garment.id !== 'blue-ivory-checked-shacket' && !namedCosplayIds.has(entry.garment.id)
+  && entry.garment.id !== darkBrownHoodieId && entry.garment.id !== konohaLeafId
+  && entry.garment.id !== 'blue-ivory-checked-shacket' && !namedCosplayIds.has(entry.garment.id)
   && entry.garment.model !== 'pleated-jogger' && entry.garment.model !== 'sweatshirt')) {
   const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(entry.garment.id)));
   const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
@@ -39,7 +43,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
-    await expect(page.locator(`#garments [data-garment="${id}"] img`)).toHaveAttribute('src', new RegExp(`/garments/outlined/${id}\\.webp\\?v=`));
+    await expect(page.locator(`#garments [data-garment="${id}"] img`)).toHaveAttribute('src', new RegExp(`${editorialPath(garmentImageName(id)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
     if (shacket) {
       await click(page, page.locator('[data-category="top"]'));
       await click(page, page.locator('[data-collection-type="shackets"]'));
@@ -193,7 +197,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       }
       expect(request.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
       expect(request.selection.pieces.find((piece: { id: string }) => piece.id === id).reference.repositoryPath)
-        .toBe(`public/editorial/garments/outlined/${id}.webp`);
+        .toBe(`public/${editorialPath(garmentImageName(id))}`);
       expect(entry.compositions[outfitKey(variant.outfit!)]).toBeDefined();
       await click(page, page.locator('#board-close'));
     }
@@ -204,7 +208,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await expect(closed.locator('[data-style="olive-check-closed"]')).toHaveAttribute('data-outfit-key', `${id}--black-cargos`);
       const family = await openStyle(page, 'olive-check-open');
       await family.locator('[data-gallery-shirt="olive-check-open"]').selectOption('white-tee');
-      await expect(family.locator('[data-gallery-outerwear="olive-check-open"]')).toHaveValue(id);
+      await expect(page.locator('[data-gallery-outerwear="autumn-shacket"]')).toHaveValue(id);
       await expect(family.locator('[data-style="olive-check-open"]')).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
       await click(page, family.locator('[data-style="olive-check-open"]'));
       await page.locator('.panel-tabs [data-panel=preview]').click();

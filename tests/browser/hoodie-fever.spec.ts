@@ -11,7 +11,9 @@ test('clean hoodie products decode their new editions and preserve selected-piec
   for (const id of style.garmentIds) {
     const image = page.locator(`#garments [data-garment="${id}"] img`);
     await image.scrollIntoViewIfNeeded();
-    await expect(image).toHaveAttribute('src', new RegExp(`revisions/${id}-clean-v2-outlined\\.webp\\?v=[a-f0-9]{12}$`));
+    await expect(image).toHaveAttribute('src', new RegExp(id === 'dark-brown-oversized-hoodie'
+      ? `garments/outlined/${id}\\.webp\\?v=[a-f0-9]{12}$`
+      : `revisions/${id}-clean-v2-outlined\\.webp\\?v=[a-f0-9]{12}$`));
     await expect.poll(() => image.evaluate(node => [(node as HTMLImageElement).naturalWidth, (node as HTMLImageElement).naturalHeight]))
       .toEqual([600, 800]);
   }
@@ -24,7 +26,7 @@ test('clean hoodie products decode their new editions and preserve selected-piec
 
 test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only and rejects unsupported mixed styles', async ({ page }) => {
   test.skip(![...style.garmentIds, ...style.bottomIds].every(id => wardrobe.some(garment => garment.id === id)),
-    'The eight reviewed Hoodie Fever Actions entries have not all been installed.');
+    'The scoped reviewed Hoodie Fever entries have not all been installed.');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
@@ -70,7 +72,8 @@ test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only 
   await page.locator('.topbar [data-nav=studio]').click();
 
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
-  expect(await page.locator('#compare-left optgroup[label=Hoodies] option').count()).toBe(16);
+  expect(await page.locator('#compare-left optgroup[label=Hoodies] option').count())
+    .toBe(style.garmentIds.length * style.bottomIds.length);
   await page.locator('#compare-left').selectOption(`${key}--untucked`);
   await expect(page.locator('#compare-left-hem-label')).toBeHidden();
   await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
