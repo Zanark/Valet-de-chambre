@@ -852,14 +852,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/123",
       "number": 123,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd-_k",
-      "bodyHash": "c4bc9a8c483ec70fc2c2cd97a0855c9a7877555866493813e181490902551579",
+      "bodyHash": "d4630e922cd7088cca53cb11fb0514d01d56924d56fd972b3a7ff51835fc3722",
       "status": "In Progress"
     },
     "125_BLUE_IVORY_CHECK_SHACKET.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/124",
       "number": 124,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd_GE",
-      "bodyHash": "88b491bb68f2997b16dff6d2b1882028e20cb58a5cb19febb44d89f5cbea3626",
+      "bodyHash": "239861f9b06f7689136a8d1ff86c0070a6956091ec5fe9d16cf8f079b1540ded",
       "status": "In Progress"
     },
     "126_MAROON_MANDARIN_ACTION.todo": {
@@ -873,14 +873,14 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/126",
       "number": 126,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd_R4",
-      "bodyHash": "4953d305b3f896c1f5ef640cf99ba08e6b824f07ee3121aa0380f8ae10e5a4ff",
+      "bodyHash": "735600457ef86d44b4a0ac8acb78413386ce459ab71fc5a5ae294663ce2bafc2",
       "status": "In Progress"
     },
     "128_SLUB_MANDARIN_POPOVER.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/127",
       "number": 127,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd_Y8",
-      "bodyHash": "af251d3a4f18904190eeef36fd3afcbae7bc4419dda26c7d4832ec8b2e9dc0d3",
+      "bodyHash": "8abe8dd85cdb58cfb4617ddc796197fa2297156c74a7d9114698686005e3a5cf",
       "status": "In Progress"
     },
     "129_NAVY_STRIPED_MANDARIN.todo": {
@@ -937,6 +937,20 @@
       "number": 135,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUn3bM",
       "bodyHash": "88a05f1e37dcb4eefd2f626238586adc941dc5c97e92e88ba555de6a7776574e",
+      "status": "In Progress"
+    },
+    "137_MANDARIN_STYLE_OVERVIEW.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/136",
+      "number": 136,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUok20",
+      "bodyHash": "f0ea5fe9b3ca9a0f94e622cd67f7e2e3ed807d0f9cfcc84adc589558f192b150",
+      "status": "In Progress"
+    },
+    "138_CURRENT_ONLINE_ADDITION_DATES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/137",
+      "number": 137,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUok7U",
+      "bodyHash": "a880ab8237d719cbf0cfe47b749c55e93f9a9ffe0ff2c7e218730c653add40d7",
       "status": "In Progress"
     }
   },

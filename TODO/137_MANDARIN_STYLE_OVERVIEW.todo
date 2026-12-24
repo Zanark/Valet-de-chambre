@@ -1,0 +1,20 @@
+# Keep the Mandarin Styles overview concise and active
+
+Status: IN_PROGRESS
+Milestone: Owner rejects long overview disclaimers and requests activity for the thumbnail only; source and reviewed native image prepared
+Dependencies: Existing photographic outfit previews and exact product/private identities remain unchanged
+Purpose: Match the other short Styles cards without removing the detailed limits from expanded options.
+Tasks:
+- [x] Record the owner's concise-overview preference in contributor instructions.
+- [x] Remove overview-only template-note paragraphs and shorten the Mandarin description.
+- [x] Generate and inspect one thumbnail-only table-tennis activity image.
+- [x] Preserve its1086x1448 native master privately and bind the pixel-exact public WebP/hash.
+- [x] Pass desktop/phone overview and unchanged-outfit-preview regressions.
+- [ ] Publish and independently verify the actual updated website.
+Acceptance criteria: Short overview, activity image only in the thumbnail, expanded limits retained; no new garment, exact-outfit editorial, rating, pose-verification claim or replacement of product/template assets.
+Completion evidence: Corrected native masterdad4da6771beba59d5706f9cf78f475fd0f45746f199eb1f7fbc487814056c2a and public01286e69068572a3844dc68a88d8c47ed6223a23f00741478b602265aa81035f are pixel-identical after lossless conversion. Actual corrected image inspected for olive short-placket Mandarin construction, black cargo denim, anatomy/framing/complete shoes. Initial button-through/plain-jeans candidate is superseded and remains private; no historical published image is overwritten. Native repository-memory service rejected this repository; durable instruction is written in AGENTS.md instead, not falsely reported stored there.
+Completion log:
+- 2026-12-24 - Owner explicitly selects black cargo jeans and the olive-green Mandarin shirt for this thumbnail. Corrected the generated activity image using both actual public-safe product references; no outfit-preview/template/product replacement or new exact-editorial coverage.
+- 2026-12-24 - Owner says the Mandarin overview has unnecessary text, points to other short Styles cards, asks to remember this, then requests a model activity for the thumbnail only. No new exact-outfit image authority or personal rating is inferred.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/136

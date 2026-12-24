@@ -175,6 +175,7 @@ export const fashionDirections: FashionDirection[] = [
     id: mandarinStyle.styleId, name: mandarinStyle.name,
     note: mandarinStyle.limits,
     overviewOutfit: { topId: top.id, bottomId: mandarinBottoms().find(bottom => bottom.id === 'black-cargos')?.id ?? mandarinBottoms()[0].id },
+    overviewArt: { name: 'styles/mandarin-table-tennis-v2', alt: 'Mandarin Styles thumbnail only: fictional adult Indian male playing table tennis in an approximate olive-green Mandarin popover shirt and black cargo jeans in a leafy courtyard. Paddle, ball, table and shoes are scenery, not owned inventory. Not an exact-fit preview or dedicated outfit editorial.' },
     variants: (['jeans', 'cargo', 'carpenter-jeans', 'pleated-jogger'] as const).flatMap(kind => {
       const bottom = mandarinBottoms().find(bottom => bottom.model === kind);
       return bottom ? [{ id: `mandarin-${kind}`, name: kind === 'pleated-jogger' ? 'Pleated Joggers'

@@ -27,6 +27,14 @@ Construction, fabric and size descriptions belong in Tools Inventory, not
 gallery paragraphs, numbered labels or text badges. Preserve accessible
 selection state, description-based search and visible image failures.
 
+Styles overview cards stay concise and consistent: name, short description
+and View variants. Keep construction/support/approximation explanations in
+the expanded options or relevant detail view, not long overview paragraphs.
+The Mandarin table-tennis activity thumbnail uses the olive-green Mandarin
+popover shirt and black cargo jeans, at the owner's explicit direction.
+It is thumbnail-only; never substitute
+it for outfit previews, product photographs or exact-combination artwork.
+
 The complete All outfits catalogue assembles photographic garment boards from
 the existing owned-product raster assets; do not generate or store a new raster
 for every combination. Keep all scoped recipes, exact pieces and layer order

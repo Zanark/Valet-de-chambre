@@ -1,0 +1,18 @@
+# Keep newest-online sorting aligned with real website publications
+
+Status: IN_PROGRESS
+Milestone: Actual successful Pages history resolves all82 installed garments with no missing or unreadable snapshots; runtime/browser regression pending
+Dependencies: Successful deployment history, stable owned IDs and existing newest-online default
+Purpose: Stop today's published shirts from appearing below older garments merely because their online-date index is stale.
+Tasks:
+- [x] Diagnose the gap:73 dated records for82 actually installed garments.
+- [x] Refresh dates from111 actual Pages deployments; resolve82/82 with zero skipped sources.
+- [x] Add an independent real-publication chronology regression for navy stripes, baby pink, mint, maroon and an older shirt.
+- [x] Verify desktop/phone actual Collection ordering.
+- [ ] Deploy and verify the corrected date index; refresh again after later garment publications.
+Acceptance criteria: Dates are actual first successful website publications, never file/purchase/request dates. Both ascending/descending order work; unknown dates stay visibly honest, not invented.
+Completion evidence: Actual refresh receipt2026-12-24T08:21:50.397Z at27cedbc reads111 deployments and writes82 records, missing[]/skipped[]. Newest first among the reported shirts is navy stripes07:46:22Z, baby pink07:32:37Z, mint07:16:35Z, maroon01:17:42Z. Other newly published sweatshirts also receive their real first successful dates.
+Completion log:
+- 2026-12-24 - Owner correctly reports today's new shirts at the bottom under newest-online. The sorter intentionally puts unknown dates last; the fault is the unmaintained publication index, not their purchase date or an incorrect owner expectation.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/137

@@ -9,6 +9,32 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A stopped release protects the catalogue
+
+The first combined run51542203074 did not publish. All three Windows packages
+prepared correctly; qualification stopped when the exhaustive garment-board
+test still expected the old olive-shirt product URL. The application correctly
+used the newly versioned greener product. Correct that one expected route,
+then run the same complete decode, identity and reusable-resource assertions;
+do not remove the test merely because the UI appears right [S224].
+
+The owner's next observations expose two other data boundaries. Newest-online
+sorting cannot infer publication from an image's date: its73-record index had
+fallen behind82 installed garments. Reconstruct the actual first successful
+Pages publications, require readable historical inventories, and test the
+real navy/pink/mint/maroon chronology independently of the sorter itself.
+Future newly installed garments need another history refresh after successful
+publication, not fabricated future dates.
+
+An activity thumbnail has a different boundary. The owner chooses olive-green
+Mandarin popover and black cargo jeans for a table-tennis category picture,
+not replacements for every outfit preview. Route the reviewed versioned image
+only through `overviewArt`; leave product photographs, masks, outfit identities,
+ratings and exact-editorial counts untouched. The short overview describes
+the family; expanded controls retain construction limitations. Mechanical
+pixel equality confirms the lossless public conversion, not human acceptance
+or the paused pose-uniqueness review.
+
 ### Batch the work, not the publication evidence
 
 The owner found mint, baby pink and other already-requested garments absent

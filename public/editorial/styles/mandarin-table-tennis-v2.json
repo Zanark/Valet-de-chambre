@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "path": "editorial/styles/mandarin-table-tennis-v2.webp",
+  "sha256": "01286e69068572a3844dc68a88d8c47ed6223a23f00741478b602265aa81035f",
+  "width": 1086,
+  "height": 1448,
+  "sourceSHA256": "dad4da6771beba59d5706f9cf78f475fd0f45746f199eb1f7fbc487814056c2a",
+  "references": ["editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2.webp", "editorial/garments/black-cargos.webp"],
+  "method": "Owner-directed edit of the new fictional-model table-tennis thumbnail, using both exact owned-garment product approximations to correct the olive popover construction and black cargo denim. Native generated portrait, pixel-exact lossless WebP conversion.",
+  "reviewed": "2026-12-24",
+  "reviewer": "Copilot gpt-6.1-sol",
+  "review": "Actual corrected generated portrait inspected: adult fictional model playing table tennis, olive-green band collar, short chest placket rather than full-length buttons, chest patch pocket, full sleeves/cuffs/curved untucked hem; black denim cargo jeans with thigh and knee-side pockets and straight open hems, not joggers. Full face and both complete shoes visible. Hands and paddle plausible; no text or border. Not human appearance acceptance.",
+  "scope": "Mandarin Styles overview thumbnail only. No outfit-template, product, rating, exact-editorial or inventory replacement. Paddle, ball, table and shoes are scenery props, not owned inventory.",
+  "limits": "Generated approximation, not an actual garment photograph, exact fit, personal likeness or dedicated exact-outfit editorial.",
+  "poseUniqueness": "Paused; not checked."
+}

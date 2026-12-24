@@ -12,6 +12,11 @@
       "sourceCommit": "1a6fd312c627f8719b3ed8d5f4bc13d02380ded8",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8736364133"
     },
+    "baby-pink-textured-mandarin-shirt": {
+      "addedAt": "2026-12-24T07:32:37Z",
+      "sourceCommit": "45d8b1a341dc5afabba8b457cebef585a6b9e159",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8814701486"
+    },
     "beige-cargo-joggers": {
       "addedAt": "2026-12-21T21:57:07Z",
       "sourceCommit": "6d021d6a66a47e913caacd4452f2f18589ce65c1",
@@ -107,10 +112,20 @@
       "sourceCommit": "824cca955655ab5913ec6183394119b31278d15f",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8778538849"
     },
+    "brown-sweatshirt": {
+      "addedAt": "2026-12-24T05:30:28Z",
+      "sourceCommit": "130559eb1e16800a90a5e69342d241f6a5a6f075",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8812606710"
+    },
     "brown-waffle": {
       "addedAt": "2026-12-16T18:34:52Z",
       "sourceCommit": "2a39cf61717d149c5a948423edb6e33431e7b425",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8609567611"
+    },
+    "burgundy-sweatshirt": {
+      "addedAt": "2026-12-24T05:30:28Z",
+      "sourceCommit": "130559eb1e16800a90a5e69342d241f6a5a6f075",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8812606710"
     },
     "camel-ribbed": {
       "addedAt": "2026-12-21T18:45:31Z",
@@ -131,6 +146,16 @@
       "addedAt": "2026-12-15T17:55:48Z",
       "sourceCommit": "fc7c00972a1a0c1f9dec80e5d92e3f2d48a7c3d1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8576145175"
+    },
+    "dark-brown-sweatshirt": {
+      "addedAt": "2026-12-24T05:30:28Z",
+      "sourceCommit": "130559eb1e16800a90a5e69342d241f6a5a6f075",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8812606710"
+    },
+    "dark-maroon-mandarin-collar-shirt": {
+      "addedAt": "2026-12-24T01:17:42Z",
+      "sourceCommit": "fa9e729d6f35a9287b0e706abe06adc4e4ec3f5b",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8808424589"
     },
     "deep-black-oversized-tee": {
       "addedAt": "2026-12-21T17:10:49Z",
@@ -212,6 +237,11 @@
       "sourceCommit": "6d021d6a66a47e913caacd4452f2f18589ce65c1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8740248047"
     },
+    "light-green-sweatshirt": {
+      "addedAt": "2026-12-24T05:30:28Z",
+      "sourceCommit": "130559eb1e16800a90a5e69342d241f6a5a6f075",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8812606710"
+    },
     "light-grey-jeans": {
       "addedAt": "2026-12-18T00:42:34Z",
       "sourceCommit": "2139b6cf26728e25b313ec91d58520e4995fcbcb",
@@ -231,6 +261,11 @@
       "addedAt": "2026-12-21T22:29:02Z",
       "sourceCommit": "bd1f3c40c07d29f7fb0814bc72a896e6123c3864",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8740954842"
+    },
+    "mint-mandarin-popover-shirt": {
+      "addedAt": "2026-12-24T07:16:35Z",
+      "sourceCommit": "8e696435642bce93c828922140a4565174658b55",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8814410977"
     },
     "mocha-bisque-sweatshirt": {
       "addedAt": "2026-12-22T13:42:56Z",
@@ -252,6 +287,11 @@
       "sourceCommit": "824cca955655ab5913ec6183394119b31278d15f",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8778538849"
     },
+    "navy-blue-sweatshirt": {
+      "addedAt": "2026-12-24T05:30:28Z",
+      "sourceCommit": "130559eb1e16800a90a5e69342d241f6a5a6f075",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8812606710"
+    },
     "navy-corduroy-shacket": {
       "addedAt": "2026-12-21T20:11:59Z",
       "sourceCommit": "99884617f4e522f3375dc4b68df5188cfcff2fc9",
@@ -261,6 +301,11 @@
       "addedAt": "2026-12-21T14:19:18Z",
       "sourceCommit": "d0a44ff18827bbb36a587943d962c8cb9ea9b16d",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8729135345"
+    },
+    "navy-striped-mandarin-shirt": {
+      "addedAt": "2026-12-24T07:46:22Z",
+      "sourceCommit": "7086b998aa35e1e663548bf51b5f5bd416a3c9dd",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8814938909"
     },
     "olive-cargos": {
       "addedAt": "2026-12-18T00:42:34Z",

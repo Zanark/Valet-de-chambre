@@ -4,6 +4,13 @@ import { getGarment, wardrobe } from '../src/wardrobe';
 import { sortCollection } from '../src/collection-sort';
 
 describe('Collection browsing categories', () => {
+  it('orders newly deployed Mandarin garments by their successful publications rather than leaving them behind older pieces', () => {
+    const newest = ['navy-striped-mandarin-shirt', 'baby-pink-textured-mandarin-shirt',
+      'mint-mandarin-popover-shirt', 'dark-maroon-mandarin-collar-shirt', 'white-tee'];
+    const items = [...newest].reverse().map(getGarment);
+    expect(sortCollection(items, 'added', 'desc').map(item => item.id)).toEqual(newest);
+    expect(sortCollection(items, 'added', 'asc').map(item => item.id)).toEqual([...newest].reverse());
+  });
   it('sorts recorded online additions in either direction and leaves unknown dates last without changing inventory', () => {
     const items = ['white-tee', 'blue-jeans', 'brown-waffle'].map(getGarment);
     const dates = { 'white-tee': { addedAt: '2026-12-15T17:55:48Z' },

@@ -1,5 +1,20 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The thumbnail was not the outfit
+
+Living **v204-the-thumbnail-was-not-the-outfit** has227scenes/188sources/
+217coverage rows through14:12:18.4484704IST. The first combined Action
+actually fails qualification and skips publication/deployment. Its stale
+olive product-path expectation is corrected without weakening the exhaustive
+board check. Actual successful history resolves82/82 online dates. The owner
+chooses concise Styles copy and an activity thumbnail in olive-green Mandarin
+popover/black cargo denim only; outfit templates remain unchanged. Final build,
+seven Collection journeys and five further desktop/phone Styles/olive/board
+checks pass. Zero-selected and offscreen lazy-image test attempts are retained,
+not relabelled successes. The olive-check scope is deliberately ten available
+looks including Konoha, with integration still pending. No new deployment,
+frozen PDF, human acceptance or pose check is claimed.
+
 ## 24 December 2026 - One batch, not three more waits
 
 Living **v203-one-batch-not-three-more-waits** has226scenes/187sources/
