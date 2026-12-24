@@ -887,22 +887,22 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/128",
       "number": 128,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd_f0",
-      "bodyHash": "aec90a34e94dad0208af217165678d750eb84d5413075b56e655163c973f52be",
-      "status": "In Progress"
+      "bodyHash": "71651bc1b1a92e0102fe45121d3c0c595d11dcbaf5f525f7827ba4b20ff91782",
+      "status": "Done"
     },
     "130_BABY_PINK_TEXTURED_MANDARIN.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/129",
       "number": 129,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd_nQ",
-      "bodyHash": "fbc814feb60a5ebabad2b9b2a91661075c846ecabd762135d1f05429fd1ae788",
-      "status": "In Progress"
+      "bodyHash": "95cfdc92e6079f882941f3e1a76b4e941a50de6754f90c5d63863d1cd78c4ac5",
+      "status": "Done"
     },
     "131_MINT_MANDARIN_POPOVER.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/130",
       "number": 130,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd_tI",
-      "bodyHash": "d61e6e29c4a18156c4a2b449bea129b0a4436aac0345bdf779970580083289aa",
-      "status": "In Progress"
+      "bodyHash": "8f6170b85fdad6ded2da01311f9b7a1ea51e3d8306476733566429bb4cbc0508",
+      "status": "Done"
     },
     "132_COLLECTION_SORTING.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/131",
@@ -924,6 +924,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUkfvU",
       "bodyHash": "188f42347343c17728a8a347d2b717f44b714d0bbb86a896b465b0fe7041cfb8",
       "status": "Done"
+    },
+    "135_COMPACT_COLLECTION_CONTROLS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/134",
+      "number": 134,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUn3Vo",
+      "bodyHash": "7600c92d3d7565f0020a24d1a3d1c9a60528d6161c711098f404cc8b62cd3b6b",
+      "status": "In Progress"
+    },
+    "136_GREENER_OLIVE_MANDARIN.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/135",
+      "number": 135,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUn3bM",
+      "bodyHash": "88a05f1e37dcb4eefd2f626238586adc941dc5c97e92e88ba555de6a7776574e",
+      "status": "In Progress"
     }
   },
   "project": {

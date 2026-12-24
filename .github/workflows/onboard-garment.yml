@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       request:
-        description: Request ID (empty selects every pending request)
+        description: Request ID or comma-separated IDs (empty selects every pending request)
         required: false
         type: string
       publish:

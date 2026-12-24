@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import style from '../src/mandarin-style.json' with { type: 'json' };
+import oliveColour from '../src/olive-mandarin-colour.json' with { type: 'json' };
 import type { Garment } from '../src/wardrobe';
 import type { OnboardedEntry } from '../src/garment-onboarding';
 
@@ -139,7 +140,6 @@ describe('Action-installed mandarin construction', () => {
 
   it.each([
     ['brown-mandarin-collar-shirt', 'mandarin-brown-private-v1'],
-    ['olive-green-mandarin-collar-shirt', 'valet-fashion-2026-12-24-olive-mandarin-untucked'],
     ['black-mandarin-collar-shirt', 'valet-fashion-mandarin-black-v2-button-through'],
     ['dark-maroon-mandarin-collar-shirt', 'valet-fashion-dark-maroon-mandarin-v1'],
     ['light-brown-slub-mandarin-shirt', 'light-brown-ivory-slub-v1'],
@@ -156,6 +156,29 @@ describe('Action-installed mandarin construction', () => {
     expect(review.scope).not.toContain('pre-correction snapshot');
     expect(fashionReview({ topId: 'black-henley', bottomId: 'black-cargos' }).basis)
       .toBe('Owned pairing / denim reassessment pending');
+  });
+
+  it('updates all fifteen olive colour reviews while preserving exact keys, immutable request facts and recommendation eligibility', async () => {
+    await installMockEntries();
+    const domain = await import('../src/wardrobe');
+    const { fashionReview } = await import('../src/fashion-score');
+    const { onboardedEntries } = await import('../src/onboarded-garments.generated');
+    const original = onboardedEntries.find(entry => entry.garment.id === oliveColour.garmentId)!;
+    expect(original.garment.color).toBe('#292d25');
+    expect(domain.getGarment(oliveColour.garmentId).color).toBe(oliveColour.color);
+    const looks = domain.mandarinCombinations().filter(look => look.topId === oliveColour.garmentId);
+    expect(looks.map(look => look.bottomId).sort()).toEqual(Object.keys(oliveColour.reviews).sort());
+    for (const look of looks) {
+      expect(domain.outfitKey(look)).toBe(`${oliveColour.garmentId}--${look.bottomId}`);
+      const review = fashionReview(look);
+      expect(review.edition).toBe(oliveColour.edition.version);
+      expect(review.total).toBe(review.points.reduce((sum, point) => sum + point, 0));
+      expect(review.scope).not.toContain('pre-correction snapshot');
+      expect(domain.describeOutfit(look).status).toBe(original.compositions[domain.outfitKey(look)].recommendation.status);
+      expect(domain.describeOutfit(look).score).toBe(original.compositions[domain.outfitKey(look)].recommendation.score);
+    }
+    expect(domain.getGarment('mint-mandarin-popover-shirt').color)
+      .toBe(style.garments.find(garment => garment.id === 'mint-mandarin-popover-shirt')!.color);
   });
 
   it('retains the denim warning for an unrecognized Mandarin review instead of exempting the whole family', async () => {

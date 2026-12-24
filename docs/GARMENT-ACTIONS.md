@@ -1,12 +1,34 @@
 # Reviewed garment onboarding through GitHub Actions
 
+## Batch preparation, one publication
+
+The owner's later24 December correction replaces the per-garment queue for the
+remaining reviewed additions. Dispatch one explicit comma-separated selection,
+for example `light-brown-slub-mandarin-shirt,deep-black-collared-popover-shirt,blue-ivory-checked-shacket`.
+The existing Windows matrix prepares up to four packages concurrently; all
+selected packages then share one integration, build/domain/browser qualification,
+frozen source publication and Pages deployment. Do not start several publishers
+against the same planned main, or restart an already-running garment request.
+
+The mixed batch is deliberately limited to independently qualified Mandarin,
+Colored Shirts and shacket constructions. Every manifest is revalidated against
+the combined owned inventory, and its complete recipe objects must remain
+identical to its independently reviewed scope. This is not permission to omit
+cross-garment combinations: mixed new long/short sleeves and new bottom
+dependencies still require deliberate complete support. All actual reviewed
+hashes, exact garment browser cases, stale-main and publication gates remain.
+An incomplete or refused-image packet is not admitted simply to fill a batch.
+Earlier separate-request instructions below describe their original boundary,
+not the owner's later batch correction.
+
 The later isolated light-brown ivory-slub Mandarin request deliberately extends
 the closed construction registry with `short-slub-popover` and `texture: slub`;
 this is not generic permission for arbitrary shirts. Its fixed photographic
 top preserves white yarns, the very short upper-chest closure and chest pocket.
 Only selected trousers are recoloured. See the [construction contract](MANDARIN-CONTRACT.md).
 The fifteen installed partners include blue-grey carpenter jeans. The parent
-must promote reviewed support and run this one request separately; a private
+must promote reviewed support before dispatch. The owner's later batch
+correction above supersedes its original separate-run instruction; a private
 prepared package is not an Action dispatch or a successful publication.
 
 This is the owner's **separate onboarding experiment**, routed by

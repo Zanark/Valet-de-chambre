@@ -1,5 +1,5 @@
 import { getGarment, historicalGarments, isCosplayOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, shortSleeveColors, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
-import { currentReviewRows, reviewBottomNotes, reviewBottomOrder, scoreEdition, scoreReviewAdditions, scoreRubric } from './fashion-score-data';
+import { currentReviewRows, oliveMandarinColourReview, reviewBottomNotes, reviewBottomOrder, scoreEdition, scoreReviewAdditions, scoreRubric } from './fashion-score-data';
 import { onboardedEntries } from './onboarded-garments.generated';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { isRaimonOutfit } from './raimon-data';
@@ -26,7 +26,9 @@ export function fashionReview(outfit: Outfit) {
   const row = currentReviewRows[rowKey];
   const onboarded = onboardedEntries.find(entry => entry.compositions[key])
     ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
-  const authored = onboarded?.compositions[key]?.assessment;
+  const correctedReviews: Record<string, { points: number[]; note: string }> = oliveMandarinColourReview.reviews;
+  const corrected = outfit.topId === oliveMandarinColourReview.garmentId ? correctedReviews[outfit.bottomId] : undefined;
+  const authored = corrected ? { ...oliveMandarinColourReview.edition, ...corrected } : onboarded?.compositions[key]?.assessment;
   if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];
@@ -57,6 +59,7 @@ export function fashionReview(outfit: Outfit) {
     && authored?.version !== 'valet-fashion-v37-konoha-leaf'
     && authored?.version !== 'mandarin-brown-private-v1'
     && authored?.version !== 'valet-fashion-2026-12-24-olive-mandarin-untucked'
+    && authored?.version !== 'valet-fashion-v50-greener-olive-mandarin'
     && authored?.version !== 'valet-fashion-mandarin-black-v2-button-through'
     && authored?.version !== 'valet-fashion-dark-maroon-mandarin-v1'
     && authored?.version !== 'valet-fashion-baby-pink-basketweave-v1'

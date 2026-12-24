@@ -430,10 +430,22 @@ function preparedEntries(directory) {
   });
 }
 export function validateBatch(packages, owned = inventory()) {
-  const constructions = new Set(packages.filter(entry => !entry.registered && entry.manifest.mode === 'add')
-    .map(entry => entry.manifest.garment.model));
+  const additions = packages.filter(entry => !entry.registered && entry.manifest.mode === 'add');
+  const constructions = new Set(additions.map(entry => entry.manifest.garment.model));
   const hoodieBatch = [...constructions].every(model => ['hoodie', 'cargo-jogger'].includes(model));
-  if (constructions.size > 1 && !hoodieBatch) fail('New garment constructions require separate runs so their cross-layer assessments can be reviewed against the updated inventory.');
+  if (constructions.size > 1 && !hoodieBatch) {
+    const independent = additions.every(({ manifest: { garment } }) =>
+      qualifiedMandarin(garment) || qualifiedColoredShirt(garment) || qualifiedShacket(garment));
+    if (!independent) fail('New garment constructions require separate runs so their cross-layer assessments can be reviewed against the updated inventory.');
+    const combined = [...owned, ...additions.map(entry => entry.manifest.garment)];
+    for (const { manifest } of additions) {
+      const partners = combined.filter(garment => garment.id !== manifest.garment.id);
+      const expected = validateManifest(manifest, partners);
+      if (JSON.stringify(expected) !== JSON.stringify(recipes(manifest.garment, owned))) {
+        fail(`Batch changes reviewed recipes for ${manifest.garment.id}; prepare complete cross-garment coverage first.`);
+      }
+    }
+  }
   if (hoodieBatch && constructions.size) {
     const available = new Set([...owned.map(item => item.id), ...packages.map(entry => entry.manifest.garment.id)]);
     if ([...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].some(id => !available.has(id))) {
@@ -513,7 +525,10 @@ function main(args) {
     console.log(JSON.stringify(request(values.request))); return;
   }
   if (command === 'plan') {
-    const ids = values.request ? [values.request] : readdirSync(join(root, 'onboarding/requests'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
+    const ids = values.request ? values.request.split(',').map(id => id.trim())
+      : readdirSync(join(root, 'onboarding/requests'), { withFileTypes: true }).filter(entry => entry.isDirectory()).map(entry => entry.name);
+    if (ids.some(id => !idPattern.test(id)) || new Set(ids).size !== ids.length) fail('Select unique request IDs separated by commas; empty entries are not allowed.');
+    ids.sort();
     const pending = ids.map(id => request(id)).filter(entry => !entry.registered);
     validateBatch(pending);
     const selected = pending.map(entry => entry.manifest.garment.id);

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { readOwnedInventory } from '../scripts/read-owned-inventory.mjs';
 import { generatedEntriesSource, inventory, qualificationArgs, recipes, request, validateBatch, validateManifest } from '../scripts/onboard-garment.mjs';
 
@@ -341,6 +343,38 @@ test('mixed new sleeve constructions fail before integration instead of omitting
   assert.throws(() => validateBatch([short, long]), /separate runs/);
   assert.doesNotThrow(() => validateBatch([short, { ...long, registered: true }]));
   assert.doesNotThrow(() => validateBatch([short, short]));
+});
+
+test('one reviewed batch admits independent Mandarin, Colored Shirts and shacket requests without changing any recipes', () => {
+  const ids = ['light-brown-slub-mandarin-shirt', 'deep-black-collared-popover-shirt', 'blue-ivory-checked-shacket'];
+  const packages = ids.map(id => ({
+    manifest: JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8')),
+  }));
+  const current = inventory().filter(item => !ids.includes(item.id));
+  assert.doesNotThrow(() => validateBatch(packages, current));
+  const combined = [...current, ...packages.map(entry => entry.manifest.garment)];
+  for (const { manifest: value } of packages) {
+    assert.deepEqual(recipes(value.garment, combined), recipes(value.garment, current));
+  }
+  const incomplete = structuredClone(packages);
+  delete incomplete[0].manifest.compositions[Object.keys(incomplete[0].manifest.compositions)[0]];
+  assert.throws(() => validateBatch(incomplete, current), /Missing exact/);
+  const unsupported = structuredClone(packages);
+  unsupported[1].manifest.garment.neckline = 'crew';
+  assert.throws(() => validateBatch(unsupported, current), /separate runs/);
+});
+
+test('explicit comma-separated planning produces one complete deterministic matrix and rejects malformed selections', () => {
+  const ids = ['light-brown-slub-mandarin-shirt', 'deep-black-collared-popover-shirt', 'blue-ivory-checked-shacket'];
+  const script = fileURLToPath(new URL('../scripts/onboard-garment.mjs', import.meta.url));
+  const plan = JSON.parse(execFileSync(process.execPath, [script, 'plan', '--request', ids.join(', ')], { encoding: 'utf8' }));
+  assert.deepEqual(plan.ids, ids.filter(id => !registered.has(id)).sort());
+  assert.equal(plan.rehearsal, false);
+  for (const selection of ['../private,light-brown-slub-mandarin-shirt', `${ids[0]},${ids[0]}`, `${ids[0]},`]) {
+    const result = spawnSync(process.execPath, [script, 'plan', '--request', selection], { encoding: 'utf8' });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, /unique request IDs/);
+  }
 });
 
 test('new oversized outer retains both hems and its qualified long-inner/trouser identities, not restricted Konoha layers', () => {

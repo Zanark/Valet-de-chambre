@@ -1,5 +1,34 @@
 # Current release and historical README qualification
 
+## 24 December: three missing shirts delivered; one combined remainder prepared
+
+Mint51532502409, baby pink51534829712 and navy-striped51537010831 each
+complete their actual preparation, qualification, source publication and Pages
+deployment. Independent page/bundle/three-product hashes match each run's
+frozen artifact; the latest actual deployed source is82-item
+`7086b998aa35e1e663548bf51b5f5bd416a3c9dd`. See the
+[scoped delivery receipt](releases/actions-missing-garments-20261224.json).
+
+The owner's later correction stops the serial queue. The remaining light-brown
+slub Mandarin, deep-black collared popover and blue/ivory checked shirt-shacket
+must share one explicit combined Action, not another succession of dispatches.
+Their complete independently reviewed recipe objects remain identical against
+the combined inventory;38 controller/package/publisher guards pass. The
+olive/black checked shacket still lacks its complete required image package
+and is not included.
+
+The prepared source also compacts Collection controls while retaining44px
+phone targets and corrects the existing olive Mandarin to greener muted olive.
+Three versioned photographic products and fifteen authored colour reviews
+preserve old URLs, private identities, recommendations and mint. An isolated
+production build/typecheck and197 domains pass; seven real responsive
+Collection journeys and two final desktop/phone green-product/jeans/pleated
+pixel cases pass without longer deadlines. The first hidden-mobile-panel
+test failure is retained, not counted as a pass. These changes are not yet
+deployed at this checkpoint. The owner's5183/root dist and frozen PDFs remain
+unchanged; no new image inspection, pose verification or human acceptance is
+claimed.
+
 ## 24 December:79-garment release independently verified
 
 The deployed application is

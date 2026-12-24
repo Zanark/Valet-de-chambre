@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "site": "https://zanark.github.io/Valet-de-chambre/",
+  "policy": "The owner's later correction stops the old serial dispatch queue. The already-running navy request was allowed to finish; the three remaining complete requests must use one explicit combined Action.",
+  "completed": [
+    {
+      "id": "mint-mandarin-popover-shirt",
+      "run": "https://github.com/Zanark/Valet-de-chambre/actions/runs/51532502409",
+      "source": "8e696435642bce93c828922140a4565174658b55",
+      "verifiedAt": "2026-12-24T07:20:00.397049+00:00",
+      "hosted": "plan, prepare, validate, publish and deploy succeeded",
+      "public": "index, derived JavaScript/CSS and all three product editions match the run's frozen artifact"
+    },
+    {
+      "id": "baby-pink-textured-mandarin-shirt",
+      "run": "https://github.com/Zanark/Valet-de-chambre/actions/runs/51534829712",
+      "source": "45d8b1a341dc5afabba8b457cebef585a6b9e159",
+      "verifiedAt": "2026-12-24T07:33:43.925744+00:00",
+      "hosted": "plan, prepare, validate, publish and deploy succeeded",
+      "public": "index, derived JavaScript/CSS and all three product editions match the run's frozen artifact"
+    },
+    {
+      "id": "navy-striped-mandarin-shirt",
+      "run": "https://github.com/Zanark/Valet-de-chambre/actions/runs/51537010831",
+      "source": "7086b998aa35e1e663548bf51b5f5bd416a3c9dd",
+      "verifiedAt": "2026-12-24T07:49:58.318893+00:00",
+      "hosted": "plan, prepare, validate, publish and deploy succeeded",
+      "public": "index, derived JavaScript/CSS and all three product editions match the run's frozen artifact"
+    }
+  ],
+  "remainingBatch": [
+    "blue-ivory-checked-shacket",
+    "deep-black-collared-popover-shirt",
+    "light-brown-slub-mandarin-shirt"
+  ],
+  "blocked": {
+    "id": "olive-black-checked-shacket",
+    "reason": "Incomplete required photographic construction package; no substitution, retry or incomplete publication authorized."
+  },
+  "limits": "Actual public bytes and hosted qualification are distinct from a new public browser journey or human appearance approval. Remaining batch publication, final image custody and new frozen document production are not established by this checkpoint."
+}

@@ -1,6 +1,7 @@
 import publishedCoverTitles from './editorial-cover-catalogue.json' with { type: 'json' };
 import { onboardedEntries } from './onboarded-garments.generated';
 import garmentDetailCorrections from './garment-detail-corrections.json' with { type: 'json' };
+import oliveMandarinColour from './olive-mandarin-colour.json' with { type: 'json' };
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import blueIvoryStyle from './blue-ivory-check-style.json' with { type: 'json' };
 import { blueIvoryCheckId, blueIvoryBottom, blueIvoryInner } from './blue-ivory-check';
@@ -20,6 +21,7 @@ import carpenterContract from './carpenter-jeans-contract.json' with { type: 'js
 import { konohaLeafId } from './konoha-leaf-data';
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
+const oliveMandarinReviews: Record<string, { note: string }> = oliveMandarinColour.reviews;
 const detailCorrections: Record<string, string> = garmentDetailCorrections;
 
 export type Category = 'top' | 'bottom' | 'outerwear';
@@ -59,7 +61,11 @@ export const wardrobe: Garment[] = [
   { id: 'deep-charcoal-cargos', name: 'Deep charcoal cargo jeans', category: 'bottom', color: '#444444', family: 'charcoal', detail: 'Owner-confirmed cargo jeans · Very dark grey denim, lighter than black · Same utility-pocket, straight-leg design as black cargo jeans · Fibre, weight and dimensions unknown', size: null, model: 'cargo', texture: 'denim' },
   { id: 'olive-cargos', name: 'Olive-green cargo jeans', category: 'bottom', color: '#737653', family: 'olive', detail: 'Owner-confirmed cargo jeans · Olive-green denim · Construction approximate · Fibre, weight and dimensions unknown', size: null, model: 'cargo', texture: 'denim' },
   { id: 'light-grey-jeans', name: 'Light-grey plain denim', category: 'bottom', color: '#b8b9b7', family: 'grey', detail: 'Light grey · Plain denim · Straight fit · Construction approximate', size: null, model: 'jeans' },
-  ...onboardedEntries.map(({ garment }) => ({ ...garment, detail: detailCorrections[garment.id] ?? garment.detail })),
+  ...onboardedEntries.map(({ garment }) => ({
+    ...garment,
+    ...(garment.id === oliveMandarinColour.garmentId ? { color: oliveMandarinColour.color, detail: oliveMandarinColour.detail }
+      : { detail: detailCorrections[garment.id] ?? garment.detail }),
+  })),
 ];
 
 // Decode old private records without continuing to assert withdrawn ownership.
@@ -222,7 +228,8 @@ export function mandarinTops(): Garment[] {
   return wardrobe.filter(top => top.category === 'top' && top.model === 'mandarin-shirt' && top.neckline === 'mandarin'
     && mandarinStyle.garments.some(descriptor => descriptor.id === top.id
       && ('texture' in descriptor ? descriptor.texture === top.texture : top.texture === undefined)
-      && descriptor.color === top.color && descriptor.family === top.family));
+      && (top.id === oliveMandarinColour.garmentId ? oliveMandarinColour.color : descriptor.color) === top.color
+      && descriptor.family === top.family));
 }
 
 export function mandarinBottoms(): Garment[] {
@@ -598,6 +605,14 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   if (onboarded) {
     const composition = onboarded.compositions[key];
     if (!composition) throw new Error('The onboarded garment is missing its exact composition assessment.');
+    if (outfit.topId === oliveMandarinColour.garmentId) {
+      const corrected = oliveMandarinReviews[outfit.bottomId];
+      if (!corrected) throw new Error('The corrected olive shirt needs its exact current colour review.');
+      return { ...outfit, ...composition.recommendation,
+        title: `Olive green / ${getGarment(outfit.bottomId).name}`,
+        reason: corrected.note, principle: 'A visible muted olive-green upper field with the selected owned trousers',
+        focalPoint: 'The olive-green band-collar shirt and short chest placket' };
+    }
     return { ...outfit, ...composition.recommendation };
   }
   if (outfit.outerId !== undefined) throw new Error('The shacket requires its exact authored composition recommendation.');

@@ -5,7 +5,7 @@ import { collectionAddedDates, sortCollection } from '../../src/collection-sort'
 import { enter, openOptions, openPanel, setTheme } from './viewport-helpers';
 
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
-  test(`Collection types wrap and filter within the selected parent at ${viewport.width}x${viewport.height}`, async ({ page }, testInfo) => {
+  test(`Collection types wrap and filter within the selected parent at ${viewport.width}x${viewport.height}`, { tag: '@onboarding-inventory' }, async ({ page }, testInfo) => {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
@@ -65,7 +65,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
           && [...root.children].every(child => {
             const rect = child.getBoundingClientRect();
             const style = getComputedStyle(child);
-            return rect.width >= 44 && rect.height >= 44 && rect.left >= box.left - 1
+            return rect.width >= 44 && rect.height >= (innerWidth <= 1050 ? 44 : 38) && rect.left >= box.left - 1
               && rect.right <= box.right + 1 && rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1
               && style.borderTopLeftRadius === '0px' && style.borderTopRightRadius === '0px'
               && style.borderBottomLeftRadius === '0px' && style.borderBottomRightRadius === '0px';
@@ -133,7 +133,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
 }
 
 for (const width of [1440, 390, 320]) {
-  test(`Collection sorting defaults to newest online and keeps independent accessible controls at ${width}px`, async ({ page }, testInfo) => {
+  test(`Collection sorting defaults to newest online and keeps independent accessible controls at ${width}px`, { tag: '@onboarding-inventory' }, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page); await openPanel(page, 'wardrobe');
@@ -182,9 +182,10 @@ for (const width of [1440, 390, 320]) {
         const menu = control.querySelector('.collection-sort-options')!.getBoundingClientRect();
         return { aligned: Math.abs(method.top - toggle.top) < 1 && Math.abs(method.height - toggle.height) < 1,
           inside: box.left >= row.left && box.right <= row.right + 1 && menu.left >= 0 && menu.right <= innerWidth,
-          targets: toggle.width >= 44 && toggle.height >= 44 };
+          targets: toggle.width >= (innerWidth <= 1050 ? 44 : 36) && toggle.height >= (innerWidth <= 1050 ? 44 : 36),
+          compact: box.width <= (innerWidth <= 360 ? 148 : 174) };
       });
-      expect(bounds).toEqual({ aligned: true, inside: true, targets: true });
+      expect(bounds).toEqual({ aligned: true, inside: true, targets: true, compact: true });
       await page.screenshot({ path: testInfo.outputPath(`collection-sort-${theme}.png`) });
       await label.click();
     }

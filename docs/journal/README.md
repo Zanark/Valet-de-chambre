@@ -1,5 +1,17 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - One batch, not three more waits
+
+Living **v203-one-batch-not-three-more-waits** has226scenes/187sources/
+216coverage rows through13:33:37.8683443IST. Mint, baby pink and navy stripes
+actually deploy with exact public artifact/product readback. The owner stops
+the serial queue; the remaining three complete packets must share one Action.
+Compact controls and greener existing olive products/fifteen re-authored
+reviews pass isolated build197domains, seven Collection journeys and two
+final green-product/jeans/pleated pixel checks. The first failed checks retain
+their own evidence. Combined dispatch/publication and final custody remain
+pending; frozen PDFs, paused poses and the37-diagram blocker are unchanged.
+
 ## 24 December 2026 - This time, the site really changed
 
 Living **v202-this-time-the-site-really-changed** has225scenes/186sources/

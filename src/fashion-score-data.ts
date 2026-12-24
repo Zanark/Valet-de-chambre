@@ -1,4 +1,7 @@
 import type { ShortSleeveColor } from './wardrobe';
+import oliveMandarinColourReview from './olive-mandarin-colour.json' with { type: 'json' };
+
+export { oliveMandarinColourReview };
 
 export const scoreEdition = {
   version: 'valet-fashion-v9-context-and-colour',

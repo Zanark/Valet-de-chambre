@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v202-this-time-the-site-really-changed",
+  "edition": "v203-one-batch-not-three-more-waits",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T11:07:53.0277567+05:30",
-  "scopeNote": "Final source130559eb1e16800a90a5e69342d241f6a5a6f075/Website51514238606 actually succeeds at build/all eight browser shards/deployment with main held through source-bound verification. Exact public18-file/artifact hashes and six actual live Edge journeys verify79garments, sorting and Spending controls plus dropdown-only untucked stitched correction.1144public images288439874bytes/six guards and final2288-mirror576879748logical-byte custody pass; all1415freshly protected hashes/rootdist/46nested checkouts unchanged, actual absence and four root/Pages old/new302-to-pinned200/CORS/hash chains verified. Owned5191stopped/owner5183untouched. Original failed run, first34px audit and rejected47d9173 header regression remain historical, not relabelled. Frozen documents/37-diagram blocker and paused pose/human acceptance boundaries remain separate.",
+  "cutoff": "2026-12-24T13:33:37.8683443+05:30",
+  "scopeNote": "Mint, baby pink and navy-striped shirt Actions actually deploy with independent public artifact/product hashes verified. The owner's explicit correction stops the old serial queue: remaining three complete packets must share one combined Action; olive/black remains image-blocked. Prepared batch controller passes38 guards, compact controls preserve44px phone targets, greener existing olive retains historical requests/URLs/private identities and has fifteen new authored reviews. Isolated production build197domains, seven Collection journeys and two final green-product/jeans/pleated pixel cases pass. New issues134/135 open In Progress, delivered-shirt issues128-130 closed/Done verified. Earlier failed checks, frozen PDFs,37-diagram production blocker and paused pose/human acceptance remain separate. Combined dispatch/deployment/final image custody are still pending at this source cutoff.",
   "sources": [
+    {
+      "id": "one-batch-not-three-more-waits",
+      "path": "docs/CURRENT-RELEASE.md",
+      "description": "24December checkpoint: actual mint51532502409/8e696435, baby pink51534829712/45d8b1a and navy51537010831/7086b998 successful deployment with exact public page/bundle/three-product hashes. Owner stops serial dispatches and requests one combined remaining batch, smaller Collection controls and greener existing olive.38 controller guards and exact independent CSV plan pass. Current olive correction preserves historical request/products/alpha/mint/private ranks and has fifteen new authored reviews. Isolated production build197domains pass; seven real responsive Collection journeys and two final desktop/phone green-product/jeans/pleated pixel cases pass. Retain mistaken historical-word assertion, unbounded Vitest diagnostic stopped before continuing, two directly dependent old domain assumptions and initial hidden-mobile-panel test failure. Actual issues128-130 closed/Done and134-135 open/In Progress verified13:33:37.8683443IST. No new image inspection, owner acceptance, combined run or final custody claimed."
+    },
     {
       "id": "this-time-the-site-really-changed",
       "path": "TODO/134_WEBSITE_DEPLOYMENT_REPAIR.todo",
@@ -941,6 +946,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "one-batch-not-three-more-waits",
+      "locator": "Owner's batch correction, actual three-shirt delivery and locally qualified compact/greener-olive changes",
+      "entryIds": ["vdc-one-batch-not-three-more-waits"],
+      "note": "The earlier release did not install all pending packets. Preserve the stopped serial strategy and real local failures, and distinguish implemented batching from its still-pending dispatch and public delivery."
+    },
     {
       "sourceId": "this-time-the-site-really-changed",
       "locator": "Final complete hosted release, six actual-public Edge journeys, exact public assets and protected-byte cleanup",
@@ -2651,6 +2662,24 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-one-batch-not-three-more-waits",
+      "when": "2026-12-24T13:33:37.8683443+05:30",
+      "heading": "One batch, not three more waits",
+      "paragraphs": [
+        "The site repair was real, but it had not installed every garment that had been prepared earlier. The owner could not find mint, baby pink and the other waiting shirts. Mint and baby pink then reached the public site, followed by navy stripes; each delivery was checked against its own tested page, bundles and product images. That still left a frustrating process: the owner could see only one garment moving through the portal at a time.",
+        "The correction was explicit: prepare the remainder and send it together. The old serial queue stopped. The three complete remaining packages could use the existing parallel preparation stage and then share one qualification, publication and deployment. This needed a real independence check, not just a comma in the input: adding the other selected garments must leave every reviewed recipe unchanged. The incomplete olive/black shacket stayed out instead of acquiring a substitute photograph just to make the list shorter.",
+        "Meanwhile the Collection controls became smaller without sacrificing phone tap targets. The existing olive Mandarin also became visibly greener, retaining its short chest placket and its own identity rather than borrowing mint. New product routes and fifteen fresh written assessments kept the old URLs and private ratings intact. The first phone check tried to type into a panel that was not open; fixing that interaction, rather than its deadline, let both the jeans and pleated previews prove their green cloth and unchanged surroundings. The build, domain tests and targeted browser checks now passed. The next combined Action still had to earn the public result; no launch or appearance approval was invented to get ahead of it."
+      ],
+      "evidence": [
+        {"sourceId": "one-batch-not-three-more-waits", "locator": "Actual delivery receipt, owner correction, preserved local failures and exact checkpoint qualification"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Mint, baby pink and navy-striped shirts are publicly delivered with exact artifact and product readback."},
+        {"state": "verified", "text": "One explicit independent mixed batch, compact controls and greener current olive products/previews are locally qualified."},
+        {"state": "limited", "text": "The remaining combined run/public delivery, final mirror custody and blocked olive/black image package are not resolved by local tests."}
+      ]
+    },
     {
       "id": "vdc-this-time-the-site-really-changed",
       "when": "2026-12-24T11:07:53.0277567+05:30",

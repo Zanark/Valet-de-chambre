@@ -227,6 +227,18 @@
     "garments/outlined/ben-10-alien-force-jacket": {
       "path": "editorial/garments/outlined/ben-10-alien-force-jacket.webp",
       "sha256": "300eb3329f312ff092d783254b459142415cbe30e24b3be165c5c1ae544fde9d"
+    },
+    "garments/olive-green-mandarin-collar-shirt": {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2.webp",
+      "sha256": "e7a782f358800953c1a6dc918bd00187545aad89aa7634e5b95a386c207e255c"
+    },
+    "garments/transparent/olive-green-mandarin-collar-shirt": {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
+      "sha256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d"
+    },
+    "garments/outlined/olive-green-mandarin-collar-shirt": {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2-outlined.webp",
+      "sha256": "4f575f04196d1049c4fc38fcf457189e490d08a7cb91ec9d25127039fba4c115"
     }
   },
   "receipts": [

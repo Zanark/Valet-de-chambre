@@ -726,14 +726,18 @@
     },
     {
       "id": "olive-green-mandarin-collar-shirt",
-      "path": "olive-green-mandarin-collar-shirt.webp",
-      "sha256": "ab5309a083b4afa4a4e2d2b3bd9e3efa7ff091e751bfdb4059105c5b6082a2a8",
+      "path": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-outlined.webp",
+      "sha256": "4f575f04196d1049c4fc38fcf457189e490d08a7cb91ec9d25127039fba4c115",
       "width": 600,
       "height": 800,
-      "source": "../transparent/olive-green-mandarin-collar-shirt.webp",
-      "sourceSHA256": "8f7d54fb362053ee8f9b8b7df09272d785f9084b632ffeca3608cc29b8642ac1",
-      "method": "Authorized generated garment-only photographic approximation, based on the owner's flat garment reference; local photographic collar-button correction, white-exterior alpha extraction and uniform whole-garment downsample. No person, private reference or original label is in this source.",
-      "onboardingRequest": "onboarding/requests/olive-green-mandarin-collar-shirt/manifest.json"
+      "source": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
+      "sourceSHA256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d",
+      "method": "Owner-directed greener olive correction of the existing photographic product; linear-light colour-only derivative, unchanged geometry and alpha, not a new actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/olive-green-mandarin-collar-shirt/manifest.json",
+      "supersedes": {
+        "path": "olive-green-mandarin-collar-shirt.webp",
+        "sha256": "ab5309a083b4afa4a4e2d2b3bd9e3efa7ff091e751bfdb4059105c5b6082a2a8"
+      }
     },
     {
       "id": "black-mandarin-collar-shirt",
@@ -845,6 +849,15 @@
       "id": "ben-10-alien-force-jacket",
       "reviewed": "2026-12-23",
       "scope": "Agent inspection of actual generated master and three raster editions: green jacket, black stand collar/zipper, wearer-left white stripe/10 applique, two wearer-right forearm bands, full cuffs/hem, no person. Unknown sizing/fibre/fit; not human acceptance."
+    }
+  ],
+  "sources": [
+    {
+      "path": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
+      "sha256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-directed greener olive correction of the existing photographic product; linear-light colour-only derivative, unchanged geometry and alpha, not a new actual garment photograph."
     }
   ]
 }

@@ -1,19 +1,20 @@
 # Onboard the navy striped full-button Mandarin shirt
 
-Status: IN_PROGRESS
-Milestone: Dedicated parallel Agency task active; true-colour and stripe-qualified packet pending
+Status: DONE
+Milestone: Existing51537010831 completed deployment at7086b998; actual public artifact and all three products verified.
 Dependencies: Full button-through striped Mandarin support, colour-reference precedence and actual eligible partners
 Purpose: Use the owner's nominated full-shirt colour reference while using colour-shifted closeups only for construction and fabric.
 Tasks:
 - [x] Start a separate isolated task.
-- [ ] Preserve navy/deep-blue ground and grouped narrow light-blue vertical stripes.
-- [ ] Preserve woven surface, band collar, full buttons, patch pocket and subtle tonal detail.
-- [ ] Clean/press the presentation without erasing texture or copying closeup colour casts.
-- [ ] Complete untucked family recipes, authored assessments, faithful templates and scoped private/export qualification.
-- [ ] Publish the separate reviewed request and verify its actual GitHub Action.
+- [x] Preserve navy/deep-blue ground and grouped narrow light-blue vertical stripes.
+- [x] Preserve woven surface, band collar, full buttons, patch pocket and subtle tonal detail.
+- [x] Clean/press the presentation without erasing texture or copying closeup colour casts.
+- [x] Complete untucked family recipes, authored assessments, faithful templates and scoped private/export qualification.
+- [x] Publish the separate reviewed request and verify its actual GitHub Action.
 Acceptance criteria: Primary full-shirt photo controls colour; closeups control texture/detail only. No flattened solid shirt, shortened placket, cargo joggers or invented fibres/stars.
-Completion evidence: Independent task launched; actual faithful outputs/package/integration/deployment pending.
+Completion evidence: Actual51537010831 succeeds at plan/prepare/validate/publish/deploy and installs source7086b998aa35e1e663548bf51b5f5bd416a3c9dd. Independent public index/derived JS/CSS/all three product editions match its frozen artifact at2026-12-24T07:49:58.318893+00:00. See docs/releases/actions-missing-garments-20261224.json. The owner stops future single-item dispatches while this run is already active; it is allowed to finish, not cancelled or dispatched twice.
 Completion log:
+- 2026-12-24 - Existing run actually completes; verified final publication receipt, unchanged planned parent/trailer and public bytes before safe fast-forward. Remaining three complete packets move to one combined Action.
 - 2026-12-24 - Owner explicitly labels the first photograph true colour and the remaining two colour-shifted texture references; buttons extend all the way down.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/128

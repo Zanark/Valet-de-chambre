@@ -1,0 +1,20 @@
+# Make the existing olive Mandarin shirt visibly greener
+
+Status: IN_PROGRESS
+Milestone: Runtime colour, three versioned photographic products and all fifteen reviews updated; build197domains and both actual product/jeans/pleated pixel cases pass; hosted/public checks pending.
+Dependencies: Existing olive-green-mandarin-collar-shirt, registered top masks, immutable historical request and product routes
+Purpose: Correct the existing shirt's almost-charcoal approximation to visibly muted olive green without adding or confusing it with the separate mint shirt.
+Tasks:
+- [x] Preserve identity, short four-button chest placket, chest pocket, construction, size uncertainty, exact private keys and original request bytes.
+- [x] Apply an explicit current colour/detail correction while retaining valid Mandarin family membership.
+- [x] Create three new lossless photographic product editions with preserved geometry/alpha and immutable old URLs; bind current manifests and exports.
+- [x] Author fifteen exact five-component v50 reviews and current descriptions without changing recommendation eligibility or private ratings.
+- [x] Pass production build/typecheck and all197 domain cases, including exact private/export compatibility and product hashes.
+- [x] Pass both jeans/pleated masked-preview browser cases at1440/390px with exact unmasked pixels.
+- [ ] Publish the corrected products/previews through the combined release and verify actual public bytes.
+Acceptance criteria: Existing olive shirt reads greener in Collection, selected products and masked style previews; mint is unchanged. Current export assets/hashes and current reviews agree. Unmasked photographic pixels and original alpha remain exact. No generated dedicated editorial, new pose check, fabricated visual acceptance or overwritten historical request.
+Completion evidence: Approximate current swatch#4e633b, three immutable greener-v2 raster routes and fifteen independently authored v50 judgments. Historical three product hashes, alpha and fully transparent pixels unchanged. Isolated build and197 domains pass; final actual1440px product/jeans and390px product/pleated green-pixel checks pass with zero changed unmasked pixels. Initial390px test tried a hidden mobile panel; its interaction is corrected without raising deadlines. Hosted/public checks remain pending. No new visual inspection is claimed; the continuous chat's image-view budget is exhausted.
+Completion log:
+- 2026-12-24 - Owner asks for more green in Olive Green Mandarin Collar Full Sleeve Shirt. Preserve the published#292d25 request as historical evidence, use an explicit current correction and re-review rather than silently retaining near-black rationale. Initial new test rejected its own accurate historical comparison; remove that mistaken text assertion. Two old domain assumptions are updated for the deliberate new review/product revisions; final197 domains pass.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/135

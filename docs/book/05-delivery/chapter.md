@@ -9,6 +9,34 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### Batch the work, not the publication evidence
+
+The owner found mint, baby pink and other already-requested garments absent
+after a successful website repair. That repair had delivered its own source,
+not every prepared request. Three shirt Actions subsequently completed with
+independently verified page, bundle and product bytes. When the owner saw
+another single-shirt run, they explicitly rejected that serial queue [S223].
+
+The useful concurrency boundary was already present: up to four Windows
+package preparers feed one integration and one qualifier, publisher and Pages
+artifact. Extend selection to an explicit comma-separated list rather than
+launching competing publishers. For the remaining Mandarin, collared-popover
+and checked-shacket requests, re-derive every complete recipe object against
+the combined inventory and require equality with its independently reviewed
+scope. This is safe independence, not permission to miss new inner/outer
+cross-products. Mixed new long/short sleeves retain their earlier rejection;
+an incomplete olive/black package does not become eligible through batching.
+
+The same checkpoint illustrates why an appearance correction is not a request
+rewrite. Greener current olive products and top-masked previews need an explicit
+current colour and fifteen new authored reviews. Preserve the old request,
+historical raster URLs and private keys; version the replacement product routes
+and current manifest hashes. Keep unchanged ranks and ratings separate from the
+new editorial reasoning. Pixel equality outside masks establishes preservation,
+not correct fit or a new human review. Seven compact-control journeys and two
+green-product/jeans/pleated checks qualify the prepared behavior; only the later
+hosted run and public readback can establish delivery.
+
 ### Keep the tested source current until deployment ends
 
 The five-colour source reached the Website workflow, but that run did not
