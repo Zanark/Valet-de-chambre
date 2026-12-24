@@ -2,6 +2,18 @@
 
 ## 24 December: failed five-colour Website repair
 
+The first replacement
+[Website51511283668](https://github.com/Zanark/Valet-de-chambre/actions/runs/51511283668)
+tests source `47d9173aa413ab5197d45cb6bb14ddfb3b3bf44d`, but cannot deploy:
+shard1 finds that its new narrow sort row makes the collapsed Collection
+header427.171875px tall against420px. Six other completed shards pass;
+shard8 is still active at this checkpoint. The final correction keeps the
+card on the same row at160px, preserving the disclosure's68px and44px arrow.
+Fresh build/all nine expanded Collection/sort/narrow/landscape formatting
+journeys pass without relaxed limits. The subsequent complete final domain
+rerun passes all197 cases/19files. Another exact-source hosted release and
+public verification remain required.
+
 [Website51493055514](https://github.com/Zanark/Valet-de-chambre/actions/runs/51493055514)
 did not deploy source `8f34fd08941b1b8b3219a63f1ce3579adb69115a`.
 Build and five browser shards succeeded; shards1,5,8 failed on an incorrect

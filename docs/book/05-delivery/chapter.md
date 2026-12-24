@@ -22,10 +22,18 @@ its deadlines to make these failures disappear [S220].
 
 The broader local audit then reached a screen the hidden dropdown had masked:
 at320px, the neighbouring sort card left the Garment types target only34px
-wide. This was not another assertion to relax. At360px and below, the quiet
-right-aligned sort card now takes its own flow row, preserving both its
-independent arrow and the disclosure's full target. Keep the failed first
-audit; a new build and complete affected run must earn their own result.
+wide. This was not another assertion to relax. A separate sort row passed
+twelve affected local journeys, but the first replacement Website exposed
+its cost: the collapsed Collection header became427.171875px tall against
+an unchanged420px budget. That was a regression in the repair [S221].
+
+The final narrow-only rule keeps one row: a160px sort card,12px separation
+and68px remaining for the disclosure within240px. The arrow remains44px.
+Fresh Collection/filter/sorting and narrow/landscape formatting checks pass
+without changing either the header budget or the minimum target. The worked
+retry changes the layout, not the test: inspect both horizontal hit regions
+and vertical space rather than assuming that a safe target guarantees a
+usable header. Keep both rejected attempts with their own results.
 
 There is a second boundary even after every browser shard passes. The deploy
 job compares the tested SHA with current `main`. A documentation-only push

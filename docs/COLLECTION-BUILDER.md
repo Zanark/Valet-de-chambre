@@ -43,13 +43,14 @@ refuses source writes if an unreadable historical snapshot could conceal an
 earlier publication.
 
 The later deployment-repair audit found that the same remaining-width rule
-made the type target only34px at320px. At360px and below, the right-aligned
-sorting card now takes its own flow row; wider layouts keep the existing
-side-by-side placement. Both controls retain their native actions and the
-arrow remains a separate44px target. Fresh build197domains/all12affected
-Edge journeys pass, including all three real sorting widths and the seven
-complete-interface viewports. The initial local320px failure remains recorded;
-these checks are not a claim that the replacement Website has deployed.
+made the type target only34px at320px. A separate flow row passed twelve
+affected local cases, but replacement Website51511283668 exposed its real
+header-height regression:427.171875px against420px. At360px and below,
+the final card instead narrows to160px on the same row, leaving68px for the
+type disclosure and12px separation within240px. The independent arrow keeps
+its44px target; wider layouts are unchanged. Fresh build/all nine expanded
+Collection/sorting/narrow/landscape formatting cases pass at unchanged
+limits. Both rejected attempts remain recorded; public delivery is separate.
 
 ## 24 December: listed pieces constrain the explorer
 

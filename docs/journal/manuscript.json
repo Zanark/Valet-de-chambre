@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v200-the-release-needed-more-than-a-trigger",
+  "edition": "v201-the-second-row-cost-too-much",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T10:10:04.6449810+05:30",
-  "scopeNote": "The owner reports the triggered Website failed. Actual51493055514 has three failed browser shards and skipped deployment, distinct from older four-failure history. Bounded Spending width plus exact photographic-route/current-control test repairs expose another real320px Collection target defect in the first local audit. Its seven passes/one failure/one not-run remain; narrow-only flow layout repairs the target. Fresh isolated build197domains/all12affected Edge journeys pass with unchanged deadlines and zero skips-unexpected-flaky;36 Action/six image guards pass. Actual issue133/Project22 open In Progress. Replacement publication, complete hosted gate, public verification and final custody remain pending. Hold main unchanged through deployment and source-bound image verification. Earlier five-colour product/preview/input/custody scenes and all frozen PDF cutoffs remain intact; no new visual/pose/human acceptance or rendered edition is inferred.",
+  "cutoff": "2026-12-24T10:29:23.4662951+05:30",
+  "scopeNote": "First repair47d9173 is published and actual51511283668 runs. Its build and six completed other shards pass, but shard1 finds the added sort row's real427.171875px-versus420px header regression; shard8 remains active. Keep the earlier local12-pass receipt at its own source. Final narrow-only160px same-row card preserves68px disclosure/12px gap/44px arrow. Fresh isolated build/all nine expanded Collection/sort/narrow/landscape Edge cases pass with unchanged limits and no skips-unexpected-flaky; full final domain rerun is active. Another exact-source hosted/public release and final custody remain pending. Original three-failure run and first local audit failure stay distinct, as do all earlier scenes/frozen documents and paused pose/human acceptance boundaries.",
   "sources": [
+    {
+      "id": "the-second-row-cost-too-much",
+      "path": "TODO/134_WEBSITE_DEPLOYMENT_REPAIR.todo",
+      "description": "Actual source47d9173/Website51511283668 after the local12-pass repair. Shard1 job159193785812 reports Collection header427.171875px against unchanged420px at320px; six other completed shards pass and shard8 remains active at10:29:23.4662951IST. Regression caused by repair's extra narrow sort row. Final narrow-only160px same-row card preserves68px disclosure/12px gap/44px arrow, with wider styles unchanged. Fresh isolated build/all nine expanded Collection/filter/sort/narrow/landscape Edge cases172595.515ms pass with zero skips-unexpected-flaky/unchanged limits. Final full domain rerun active; no replacement deployment or public success inferred."
+    },
     {
       "id": "the-release-needed-more-than-a-trigger",
       "path": "TODO/134_WEBSITE_DEPLOYMENT_REPAIR.todo",
@@ -931,6 +936,14 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "the-second-row-cost-too-much",
+      "locator": "Actual first replacement's header-height regression and corrected nine-case local gate",
+      "entryIds": [
+        "vdc-the-second-row-cost-too-much"
+      ],
+      "note": "The extra row was the repair's regression, not an obsolete height budget. Preserve both limits and earlier passes without combining them into a successful hosted release."
+    },
     {
       "sourceId": "the-release-needed-more-than-a-trigger",
       "locator": "Actual failed Website, first local audit failure and complete corrected12-case browser run",
@@ -2625,6 +2638,32 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-second-row-cost-too-much",
+      "when": "2026-12-24T10:29:23.4662951+05:30",
+      "heading": "The second row cost too much",
+      "paragraphs": [
+        "The first repair was published and its replacement Website run began. The original photograph, Spending and hidden-dropdown checks could now continue. A different Collection check caught the cost of the new phone layout: moving sorting onto another row made the collapsed header427.171875px tall, beyond the existing420px budget. The local twelve-case success had been real, but it had not exercised that separate header assertion. This regression belonged to the repair.",
+        "The next correction kept one row instead of asking the test to permit a taller header. On the narrow phone, a160px sorting card and12px gap left68px for Garment types, rather than the original34px. The arrow still had its own44px target, and wider screens kept their previous layout. A fresh build and nine expanded Collection, sorting, narrow-phone and landscape formatting journeys passed without changing either limit.",
+        "Six other completed hosted shards had passed and the last was still running, but the failed shard already meant this source could not deploy. The final domain rerun and another complete exact-source release were still required. The rejected second row and both earlier local results stayed in the record rather than disappearing behind the next attempt."
+      ],
+      "evidence": [
+        {
+          "sourceId": "the-second-row-cost-too-much",
+          "locator": "Actual shard1 failure log and final same-row nine-case browser report"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The final compact same-row candidate passes build and all nine affected header, filter, sorting and narrow/landscape checks."
+        },
+        {
+          "state": "limited",
+          "text": "The first replacement cannot deploy; final domain, next hosted release and public verification remain separate."
+        }
+      ]
+    },
     {
       "id": "vdc-the-release-needed-more-than-a-trigger",
       "when": "2026-12-24T10:10:04.6449810+05:30",

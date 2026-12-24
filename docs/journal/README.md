@@ -1,5 +1,16 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The second row cost too much
+
+Living **v201-the-second-row-cost-too-much** has224scenes/185sources/
+214coverage rows through10:29:23.4662951IST. First replacement51511283668
+finds a real regression in the extra narrow sort row:427.171875px header
+against420px. Six other completed shards pass; the last is still active.
+The final same-row160px card preserves both target and header limits;
+fresh build/all nine expanded Collection/sort/narrow/landscape cases pass.
+Final domain rerun and another full hosted/public release remain pending.
+Earlier local successes and rejected attempts retain their own source cutoffs.
+
 ## 24 December 2026 - The release needed more than a trigger
 
 Living **v200-the-release-needed-more-than-a-trigger** has223scenes/

@@ -692,8 +692,8 @@
 #app.editorial-ui .collection-sort-options button:hover { background: var(--glass-selected); }
 #app.editorial-ui .collection-sort-options p { margin: 6px 10px; font-size: 10px; line-height: 1.5; color: var(--muted); }
 @media (max-width: 360px) {
-  #app.editorial-ui .collection-browse-controls .collection-type-picker > summary { width: 100%; }
-  #app.editorial-ui .collection-sort-control { position: relative; top: auto; width: min(194px, 100%); margin: 4px 0 0 auto; }
+  #app.editorial-ui .collection-browse-controls .collection-type-picker > summary { width: calc(100% - 172px); }
+  #app.editorial-ui .collection-sort-control { width: 160px; }
 }
 #app.editorial-ui .wardrobe .collection-status {
   padding: 6px 24px;
