@@ -55,6 +55,16 @@ environment1, garment/inventory24 and Tools1. Both exact hoodie journeys pass,
 and the four actual browser-rendered previews are visually reviewed. These
 results still do not turn eighty-seven implemented records into a release.
 
+The hosted run proves that distinction: source `de3c991` passes build and six
+browser shards, but two old test assumptions stop deployment. A broad Konoha
+option query now includes a nested construction panel; an image census omits
+the exact new product revisions and counts child directions as overviews.
+Narrow only those expectations, retaining every recipe, decoded-image and
+internal-panel assertion. Both complete failing cases pass against the
+actual protected5186 build in36.1s. Publication still needs a replacement run.
+The owner's old localhost tab also remains old: preparing a different port
+without communicating its address is not a completed local handover. [S230]
+
 ### A runtime selector does not expand production authority
 
 The fifth runtime hoodie exposes a different boundary. Actions originally

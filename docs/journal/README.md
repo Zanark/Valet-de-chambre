@@ -1,5 +1,18 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The address is part of delivery
+
+Living **v212-the-address-is-part-of-delivery** records the owner's stale-localhost
+complaint and the missing handover of the already verified5186 address.
+Source de3c991 is pushed, but exact Website51629447873 fails two browser
+shards and skips deployment. Precise nested-selector/product-route/parent-only
+overview expectations retain every underlying check; both complete cases pass
+actual5186 in36.1s. Fresh HTTP/bundle readback confirms the shirt changes.
+Replacement delivery precedes the new same-fit mauve jogger request; neither
+public success nor new garment completion is claimed. Frozen PDFs stay unchanged.
+The owner's later instruction pauses all public/Actions investigation: push
+the completed source and continue implementation until explicitly redirected.
+
 ## 24 December 2026 - A fifth hoodie is not a ninth request
 
 Living **v211-a-fifth-hoodie-is-not-a-ninth-request** records the successful

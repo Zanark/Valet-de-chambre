@@ -1,5 +1,34 @@
 # Current release and historical README qualification
 
+## 24 December: the local address is part of delivery
+
+Source `de3c991a3d837f05b4e2e69b6742af2e81c3458c` is committed and pushed,
+but Website51629447873 finishes **failure**: build and six browser shards
+pass; shards1/3 fail and deployment is skipped. Konoha's broad descendant
+selector now sees both the generic Autumn picker and a nested checked panel.
+The Collection photograph census also omits the two reviewed checked-v2
+product routes and still counts child directions as overview photographs.
+Scope the picker, add those exact routes and count only parent overviews;
+retain all construction-panel, image-decoding and exact nine-route checks.
+Both complete failing cases then pass against the actual protected5186
+build in36.1s, without changed timeouts or skipped assertions.
+
+The owner rightly points out that their localhost still looks old. A new
+port was prepared, but not clearly handed over: the current reviewed address
+is `http://127.0.0.1:5186/Valet-de-chambre/`, not an automatically updated
+older tab. A fresh HTTP readback confirms its actual bundle contains Business
+Casual, the party thumbnail, corrected checked products and dark-brown hoodie.
+The earlier protected hosts remain unchanged. Deliver the shirt repair before
+the newly requested same-fit mauve cargo-jogger colour. At22:45IST replacement
+source publication/public delivery and jogger implementation remain pending;
+neither the new local address nor a push is called a deployment.
+
+The owner then explicitly pauses public-release/Actions investigation: publish
+the completed work and continue implementation first. Do not monitor, repair
+or wait for hosted checks until asked again. The new jogger proceeds without
+that public gate; completed local qualification and source publication remain
+separate from any unverified deployment.
+
 ## 24 December: checked pieces belong in Autumn, not extra Styles
 
 The owner corrects the presentation before the pending release can deploy:

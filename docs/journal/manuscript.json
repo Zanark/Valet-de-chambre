@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v211-a-fifth-hoodie-is-not-a-ninth-request",
+  "edition": "v212-the-address-is-part-of-delivery",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T22:23:03.0558441+05:30",
+  "cutoff": "2026-12-24T22:46:45.0648797+05:30",
   "scopeNote": "Actual four-request51560965492 deploys86-item sourcef57c7f7 and public artifact/products verify.112 histories resolve86 real dates, but two later Websites fail. Owner reiterates olive Mandarin must use brown-shirt cut and full light buttons: supersede earlier mistaken popover interpretation with immutable v3 products/protected-button bases/activity thumbnail, reference-led#3c4739 and fifteen authored v51 reviews. Production build202domains/18 affected Edge/46 support guards pass. Both actual rendered olive previews inspected; initial local desktop40.3px target failure retained and fixed without wider cards, extra rows or raised deadlines. Corrected Website/public journeys/final custody pending; no new exact editorial, personal stars, pose check, human approval or frozen PDF inferred.",
   "sources": [
+    {
+      "id": "the-address-is-part-of-delivery",
+      "path": "docs/CURRENT-RELEASE.md",
+      "description": "Source de3c991 is committed/pushed; exact Website51629447873 finishes failure: build/six browser shards pass, shards1/3 fail, deploy skipped. Narrow Konoha's generic Autumn picker, register the two exact checked-v2 routes in the image expectation and count parent-only overview photographs while preserving all construction panels. Both complete failing cases pass actual5186 in36.1s. Fresh HTTP200/bundle readback confirms Business Casual/party/checked products/brown hoodie. Owner reports stale localhost; the separate updated port had not been clearly handed over. Shirt delivery takes priority over the new same-fit mauve cargo-jogger colour. Replacement publication/public proof and jogger implementation remain pending; old hosts preserved."
+    },
     {
       "id": "a-fifth-hoodie-is-not-a-ninth-request",
       "path": "docs/CURRENT-RELEASE.md",
@@ -986,6 +991,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "the-address-is-part-of-delivery",
+      "locator": "Exact failed Website, two complete repaired journeys and actual current-local address",
+      "entryIds": ["vdc-the-address-is-part-of-delivery"],
+      "note": "Preserve failed hosted delivery and the owner's stale-localhost complaint; distinguish the verified new port from a changed older tab or actual public deployment."
+    },
     {
       "sourceId": "a-fifth-hoodie-is-not-a-ninth-request",
       "locator": "Canonical receipt, actual preview review and closed Actions-scope regression",
@@ -2750,6 +2761,24 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-address-is-part-of-delivery",
+      "when": "2026-12-24T22:45:21.4452785+05:30",
+      "heading": "The address is part of delivery",
+      "paragraphs": [
+        "The owner then set the immediate boundary explicitly: stop checking the public release, publish everything completed so far and continue the remaining work. Actions repair would wait until they asked for it. That instruction superseded the proposed public-shirt-first sequence; the new jogger could proceed after the completed source was pushed, without waiting for or investigating another hosted run.",
+        "The owner asked when the shirts would arrive. Even localhost still looked old. That complaint exposed a delivery gap that a test receipt could not excuse: a complete updated build was running on5186, but the older protected hosts had deliberately stayed unchanged, and the new address had not been clearly handed over. Reading the actual5186 bundle confirmed Business Casual, its party thumbnail, the checked shacket products and the brown hoodie. It did not update whichever older tab the owner was using.",
+        "The public website had a separate, real failure. Source de3c991 was already committed and pushed, but Website51629447873 finished with two failed browser shards and a skipped deployment. Grouping Autumn had made a broad descendant query see two Konoha options. The photograph census also lacked the two new immutable checked-product routes and still expected overview photographs for child construction directions. Those were precise test assumptions to repair, not reasons to remove recipe, image or private-data checks.",
+        "Both complete failing journeys then passed against the actual protected local build in36.1seconds. The six other hosted browser shards had passed, but that did not turn the failed release green. The owner had also supplied a mauve jogger and clarified that only its colour differed from the existing construction. That new garment would follow the shirt delivery, not become another reason to postpone handing over work already built."
+      ],
+      "evidence": [
+        {"sourceId": "the-address-is-part-of-delivery", "locator": "Website51629447873, hosted-scope-repair receipt and actual5186 HTTP/bundle readback"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Both complete hosted-failure journeys pass locally; the communicated5186 address serves the reviewed shirt changes."},
+        {"state": "implemented", "text": "Replacement source/public delivery and same-fit mauve jogger integration remain pending; older protected hosts and failed release evidence remain intact."}
+      ]
+    },
     {
       "id": "vdc-a-fifth-hoodie-is-not-a-ninth-request",
       "when": "2026-12-24T22:23:03.0558441+05:30",

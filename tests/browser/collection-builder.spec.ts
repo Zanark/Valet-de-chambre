@@ -289,7 +289,7 @@ test('Collection shows garments without models while outfit editorials keep thei
   await expect(garments).toHaveCount(wardrobeCounts.garments);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
   for (const image of await garments.all()) {
-    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|reddish-brown-carpenter-jeans-relaxed-v2|olive-green-mandarin-collar-shirt-full-button-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|reddish-brown-carpenter-jeans-relaxed-v2|olive-green-mandarin-collar-shirt-full-button-v3|(?:blue-ivory|olive-black)-checked-shacket-open-shacket-v2)-outlined)\.webp\?v=[a-f0-9]{12}$/);
     await expect(image).toHaveAttribute('alt', /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;
@@ -303,11 +303,12 @@ test('Collection shows garments without models while outfit editorials keep thei
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/grey-ribbed--black-cargos--(?:tucked|untucked)\.webp/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  const photographed = fashionDirections.filter(style => style.overviewArt
+  const overviewStyles = fashionDirections.filter(style => !style.familyId);
+  const photographed = overviewStyles.filter(style => style.overviewArt
     || hasOutfitArtwork(style.overviewOutfit ?? style.variants[0].outfit));
   await expect(page.locator('[data-style-family]')).toHaveCount(fashionDirections.length);
   await expect(page.locator('.style-overview img')).toHaveCount(photographed.length);
-  for (const style of fashionDirections.filter(style => !photographed.includes(style))) {
+  for (const style of overviewStyles.filter(style => !photographed.includes(style))) {
     await expect(page.locator(`[data-style-family="${style.id}"] .style-overview [data-template-key]`))
       .toHaveAttribute('data-template-ready', 'true');
   }
