@@ -15,6 +15,7 @@ import { konohaLeafEntries, konohaLeafId } from '../src/konoha-leaf-data';
 import mandarinStyle from '../src/mandarin-style.json' with { type: 'json' };
 import { blueIvoryCheckId } from '../src/blue-ivory-check';
 import sweatshirtColours from '../src/sweatshirt-colours.json' with { type: 'json' };
+import oliveMandarin from '../src/olive-mandarin-colour.json' with { type: 'json' };
 
 const entry = onboardedEntries.find(entry => entry.garment.id === 'indigo-cargo-jeans');
 describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
@@ -49,7 +50,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
         expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
       }
       expect(fashionReview(look)).toMatchObject({
-        edition: look.topId === 'olive-green-mandarin-collar-shirt' ? 'valet-fashion-v50-greener-olive-mandarin' : shirtEntries.find(entry => entry.garment.id === look.topId)?.compositions[outfitKey(look)]?.assessment.version ?? (sweatshirtColours.products.some(product => product.id === look.topId) ? sweatshirtColours.version : look.topId === blueIvoryCheckId || look.outerId === blueIvoryCheckId ? 'valet-fashion-blue-ivory-check-v1' : look.topId === 'ben-10-alien-force-jacket' ? 'valet-fashion-v37-ben-10-alien-force' : look.topId === 'yuji-itadori-hoodie' ? 'valet-fashion-v35-yuji-itadori' : look.topId === 'raimon-jersey' ? 'valet-fashion-v31-raimon' : look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
+        edition: look.topId === oliveMandarin.garmentId ? oliveMandarin.edition.version : shirtEntries.find(entry => entry.garment.id === look.topId)?.compositions[outfitKey(look)]?.assessment.version ?? (sweatshirtColours.products.some(product => product.id === look.topId) ? sweatshirtColours.version : look.topId === blueIvoryCheckId || look.outerId === blueIvoryCheckId ? 'valet-fashion-blue-ivory-check-v1' : look.topId === 'ben-10-alien-force-jacket' ? 'valet-fashion-v37-ben-10-alien-force' : look.topId === 'yuji-itadori-hoodie' ? 'valet-fashion-v35-yuji-itadori' : look.topId === 'raimon-jersey' ? 'valet-fashion-v31-raimon' : look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : getGarment(look.topId).model === 'sweatshirt' ? 'valet-fashion-v26-sweatshirts'
           : look.outerId === 'black-corduroy-shacket' ? 'valet-fashion-v25-black-corduroy' : 'valet-fashion-v24-indigo-cargo-denim'), reference: false,
       });
     }

@@ -1,5 +1,19 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The same cut, not just the colour
+
+Living **v206-the-same-cut-not-just-the-colour** has229scenes/190sources/
+219coverage rows through16:41:37.7382302IST. Four-request51560965492 really
+deploys86-item sourcef57c7f7 with independent public artifact/product proof;
+two later date Websites fail. The owner corrects the olive Mandarin's cut:
+same as brown, full light buttons, reference-led dark green. Immutable v3
+products, protected-button bases, thumbnail-only activity art and fifteen
+v51 reviews pass build202domains/18 affected Edge/46 support guards.
+The first local40.3px target failure remains in the story; compact same-row
+44px targets pass all original formatting limits. Both actual rendered
+previews are inspected. Corrected deployment/public UI/custody remain pending;
+no new frozen PDF, exact editorial, pose review or human approval.
+
 ## 24 December 2026 - Ten looks without a shortcut
 
 Living **v205-ten-looks-without-a-shortcut** has228scenes/189sources/

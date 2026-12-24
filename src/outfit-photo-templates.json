@@ -1142,5 +1142,25 @@
       "bottom": "editorial/templates/olive-check/open-konoha-bottom-mask.png"
     },
     "limits": "Separate generated photographic construction base, edited once to correct an initially untucked inner. Open olive/black checked shacket and tucked multicolour Konoha Leaf crew retained unchanged without top or outer recolouring; only black denim is masked. Cream panel, taupe yoke, forest-green collar, curved stitching and abstract leaf-like embroidered motif are approximate, not exact licensed artwork, garment photography or fit evidence. Clean neatly pressed presentation retains actual check weave, seams and natural drape. Complete face and shoes reviewed; pose uniqueness remains paused."
+  },
+  "mandarin-olive-button-through-jeans": {
+    "family": "mandarin-button-through",
+    "photo": "editorial/templates/mandarin/olive-full-button-jeans-v3.webp",
+    "sha256": "5dd2956f32ef13cb2251ce49ad6f8ae30479778b6d78acb5cf7bc0efb4e2aea7",
+    "masks": {
+      "top": "editorial/templates/mandarin/olive-full-button-jeans-top-v3.png",
+      "bottom": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png"
+    },
+    "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused. Owner-corrected olive uses the brown shirt's full-button geometry, not a short placket. Only the small button disks were lightened in this reusable base; the dedicated top mask excludes their complete faces. Existing brown and other shirt photographs/masks are unchanged. Latest supplied colour reference has a pointed collar, which this retained band-collar interpretation does not reproduce."
+  },
+  "mandarin-olive-button-through-pleated": {
+    "family": "mandarin-button-through",
+    "photo": "editorial/templates/mandarin/olive-full-button-pleated-v3.webp",
+    "sha256": "69c86df7e741ca0c0ccab6e0fedd2a87c17273b9b637d9899319fdac00280028",
+    "masks": {
+      "top": "editorial/templates/mandarin/olive-full-button-pleated-top-v3.png",
+      "bottom": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png"
+    },
+    "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused. Owner-corrected olive uses the brown shirt's full-button geometry, not a short placket. Only the small button disks were lightened in this reusable base; the dedicated top mask excludes their complete faces. Existing brown and other shirt photographs/masks are unchanged. Latest supplied colour reference has a pointed collar, which this retained band-collar interpretation does not reproduce."
   }
 }

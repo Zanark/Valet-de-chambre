@@ -31,7 +31,10 @@ Styles overview cards stay concise and consistent: name, short description
 and View variants. Keep construction/support/approximation explanations in
 the expanded options or relevant detail view, not long overview paragraphs.
 The Mandarin table-tennis activity thumbnail uses the olive-green Mandarin
-popover shirt and black cargo jeans, at the owner's explicit direction.
+full-button shirt with light buttons and black cargo jeans, at the owner's
+explicit correction. Its construction matches the brown Mandarin shirt,
+not the earlier short-placket popover; use the latest supplied dark-green
+reference rather than the superseded brighter olive correction.
 It is thumbnail-only; never substitute
 it for outfit previews, product photographs or exact-combination artwork.
 

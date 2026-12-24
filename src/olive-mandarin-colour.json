@@ -1,73 +1,73 @@
 {
   "garmentId": "olive-green-mandarin-collar-shirt",
-  "color": "#4e633b",
-  "detail": "Olive-green woven popover shirt, corrected to read visibly greener rather than charcoal-olive · Upright band / mandarin collar · Short four-button chest placket, not a full button-through front · Wearer-left patch chest pocket · Full sleeves with buttoned cuffs and sleeve roll-tab/button detail · Curved hip-length hem · Fine woven texture · Colour approximation; size, fibre, weight, dimensions and personal fit unknown",
+  "color": "#3c4739",
+  "detail": "Owner-corrected dark muted olive / forest-green shirt, with the same full-button cut as Brown Mandarin Collar Full Sleeve Shirt · Light neutral buttons run down the entire front, not a short chest placket · Full sleeves and curved untucked hem · Product interpretation retains the brown shirt's band collar, pocket and cuff geometry; the latest colour reference's pointed collar is not reproduced · Reference-led colour approximation, not calibrated dye or exact personal fit · Size, fibre, weight and dimensions unknown",
   "edition": {
-    "version": "valet-fashion-v50-greener-olive-mandarin",
+    "version": "valet-fashion-v51-olive-full-button-reference",
     "reviewed": "2026-12-24",
     "reviewer": "Copilot / gpt-6.1-sol",
-    "evidence": "New metadata-led review of all fifteen exact untucked pairings after the owner requested a greener Olive Green Mandarin Collar Full Sleeve Shirt. Approximate muted olive-green #4e633b replaces the previous near-charcoal #292d25 in current presentation, not in immutable historical request packets. Each five-component tuple and explanation is individually authored, not computed from RGB distance or copied recommendation rank. Construction, admitted bottoms, recommendation eligibility and personal ratings remain unchanged. No new photograph inspection, calibrated dye, personal fit, model, footwear, backdrop or pose judgment."
+    "evidence": "Fresh individually authored review of all fifteen existing untucked pairings after the owner corrects the olive shirt to the brown shirt's full-button cut, light buttons down the entire front and the supplied dark muted-green colour. Bounded actual reference inspection and four native fabric-patch medians inform approximate #3c4739, not calibrated dye measurement. The reference has a pointed collar; retained brown-family band-collar and pocket geometry are disclosed approximations. The previous #4e633b short-popover interpretation is superseded, not erased from Git history. Exact keys, admitted bottoms, curation ranks and private ratings remain unchanged. No model, body, footwear, backdrop or pose scoring."
   },
   "reviews": {
     "blue-jeans": {
-      "points": [25, 17, 15, 11, 12],
-      "note": "The clearer olive green and washed blue create a restrained earth/cool relationship, with the green shirt now the chromatic focus. Lighter denim separates the free curved hem without becoming an unrelated bright accent. The short placket and plain straight denim keep the casual line coherent; the woven shirt and denim provide modest surface contrast. The untucked shirt length and actual trouser drape remain unknown."
+      "points": [26, 18, 15, 12, 12],
+      "note": "Dark muted green and washed blue form a restrained earth/cool pair. The lighter denim separates the untucked hem, while the full line of light buttons gives the otherwise quiet upper field a focal rhythm. A straight shirt over plain denim is coherent without extra layers; fine weave and denim provide modest texture contrast. Actual shirt length and trouser drape remain unknown."
     },
     "black-cargos": {
-      "points": [27, 18, 16, 12, 13],
-      "note": "Muted olive green leads above quiet black denim instead of disappearing into a near-black field. The clearer upper/lower value break gives the band collar and short placket an intelligible focal area. A free woven-shirt hem and utility pockets support relaxed casual structure; denim adds texture without another competing hue. Actual shirt length, pocket scale and fit remain approximate."
+      "points": [26, 16, 16, 13, 13],
+      "note": "Dark olive green and black denim make a deliberate low-value utility palette. Separation is subtler than the superseded brighter-green study: light neutral buttons now supply the clearest upper-body detail. The full front and cargo pockets provide compatible structure without another hue. A long untucked hem could obscure pocket detail; real lengths and bulk remain unverified."
     },
     "deep-charcoal-cargos": {
-      "points": [26, 16, 16, 12, 12],
-      "note": "The greener olive field supplies deliberate colour against charcoal denim while keeping saturation controlled. Their middle-dark values are still fairly close, so hue rather than a dramatic light-dark break carries the hierarchy. The band collar, free hem and cargo pockets make a coherent utility-casual combination, with modest weave/denim separation. Real drape and pocket bulk cannot be judged from these swatches."
+      "points": [25, 15, 16, 12, 12],
+      "note": "Muted forest green is chromatically distinct from charcoal but their dark values remain close. The continuous light-button line gives the shirt a readable focus instead of relying on exaggerated contrast. Full-button woven construction and utility denim are coherent casual pieces; two restrained surfaces offer limited texture variety. Actual dye separation and pocket bulk remain approximate."
     },
     "olive-cargos": {
-      "points": [25, 15, 16, 12, 12],
-      "note": "The shirt's clearer olive green and lighter khaki-olive cargo denim form an intentional earth-tonal palette, not a claimed matching set. Reduced value distance makes the boundary softer than the black-denim option. The short placket and utility pockets give the quiet colours some structure; two woven surfaces remain fairly subdued. A different dye temperature or unknown untucked hem length could make the separation less clear."
+      "points": [25, 16, 16, 12, 12],
+      "note": "The darker forest-olive shirt sits above lighter khaki-olive cargo denim as an earth-tonal combination, not a claimed matching set. Lighter legs and neutral buttons keep the large green fields from merging completely. The straight full-button front and utility pockets share a practical casual direction. Different real dye temperatures or excessive untucked length could weaken that balance."
     },
     "light-grey-jeans": {
-      "points": [28, 18, 16, 12, 13],
-      "note": "Pale neutral-grey denim leaves the greener olive shirt as the single clear colour field. The light lower half separates the curved untucked edge without introducing a second accent hue. A band collar and simple straight denim keep the composition calm, while woven shirt grain and denim prevent complete flatness. The actual grey wash and shirt-to-trouser proportions remain approximate."
+      "points": [28, 19, 16, 13, 13],
+      "note": "Pale grey denim gives the dark muted-green shirt an unusually clear value boundary without adding another colour accent. The light buttons connect small upper details to the light lower field. A full-button shirt and simple straight denim keep the silhouette calm; woven grain and denim add restrained variety. Exact wash, hem clearance and personal fit remain unknown."
     },
     "reddish-brown-carpenter-jeans": {
       "points": [27, 17, 15, 12, 13],
-      "note": "The clearer muted green has an earthy counterpoint in washed reddish-brown denim; restrained saturation keeps the warm/cool tension considered rather than festive. The brown legs and green torso remain individually readable. A free curved shirt hem over relaxed carpenter legs is coherent but depends on unknown length and volume. Shirt weave and denim support the workwear direction; tool-pocket detail should not compete with the chest pocket."
+      "note": "Dark muted green and washed reddish-brown denim make a considered earthy warm/cool contrast. The brown legs remain distinct beneath the dark torso, with light buttons giving a small secondary focal line rather than a new saturated accent. Relaxed carpenter volume suits an informal full-button shirt, though an overly long hem could compete with tool-pocket structure. Actual volume and fabric weight are unverified."
     },
     "olive-green-carpenter-jeans": {
-      "points": [24, 14, 15, 12, 12],
-      "note": "Greener olive over darker olive carpenter denim gives a deliberate tonal direction without proving matching dyes. The shirt is more readable than the previous near-charcoal approximation, but close green fields still lack a strong independent focal boundary. Woven texture and carpenter pocket structure add interest. The relaxed legs and curved untucked hem need actual length and drape evidence before their volume can be called balanced."
+      "points": [24, 13, 15, 12, 12],
+      "note": "Close dark greens create a deliberate but understated tonal study. Light buttons offer local upper-body hierarchy, yet they do not solve the weak boundary between two large similar-value fields. Straight shirt structure and carpenter detailing are compatible, with weave and denim supplying modest texture contrast. Unknown dyes, shirt length and leg volume make this less resolved than the pale-grey alternative."
     },
     "beige-pleated-joggers": {
-      "points": [28, 18, 17, 12, 14],
-      "note": "Warm pale beige supports the greener olive shirt in a clear, restrained earth palette. Light trousers give a soft but legible break below the free curved hem, keeping the band collar and green upper field prominent. Relaxed open hems and vertical pintucks suit the casual shirt better than a claim of tailoring. Fine shirt weave and fold detail are complementary; actual fabric weight and hem clearance remain unknown."
+      "points": [28, 19, 17, 13, 14],
+      "note": "Pale warm beige supports the dark muted-green shirt in a legible earth palette. Light buttons echo that softer lower field without becoming an unrelated bright decoration. The full-button vertical line and relaxed front pintucks reinforce one clean direction, while the untucked curved hem keeps it informal. Exact cloth weight, waist bulk and hem clearance remain unknown rather than presumed tailored."
     },
     "black-pleated-joggers": {
-      "points": [27, 18, 17, 12, 13],
-      "note": "Quiet black lets the corrected olive green lead without another chromatic accent. The new upper/lower value separation is clearer than the previous almost-black shirt study. The short placket, relaxed straight open hems and vertical pintucks create a coherent casual line; folds add restrained detail under the woven upper field. Real waist bulk and the curved shirt's length remain unverified."
+      "points": [26, 16, 17, 13, 13],
+      "note": "Quiet black and dark olive make a coherent low-value pairing with the buttons as its main small light accents. The full front and vertical pintucks provide structure where colour contrast is restrained. Relaxed open hems suit the untucked woven shirt without suggesting formal tailoring. Actual upper/lower separation, waist bulk and shirt length still need real-wear evidence."
     },
     "navy-blue-pleated-joggers": {
-      "points": [25, 16, 17, 11, 12],
-      "note": "Clear muted olive green above deep navy creates a considered earth/cool palette, not an exact complementary pairing. A greener, lighter upper field gives more separation than the older near-charcoal shirt, though both pieces remain dark enough to need clear edges. The short placket and relaxed pintuck line suit the casual construction. Similar subdued surfaces offer limited texture contrast; actual dyes and fabric weight remain approximate."
+      "points": [25, 14, 17, 12, 12],
+      "note": "Dark muted green and deep navy form a restrained earth/cool palette, but neither supplies a strong value break. Light buttons and vertical pintucks give the composition direction without making its large dark fields more distinct. A straight full-button shirt works with relaxed open hems; subdued surfaces keep the texture conversation quiet. Actual dyes, weight and drape remain approximate."
     },
     "olive-green-pleated-joggers": {
-      "points": [24, 14, 17, 12, 12],
-      "note": "The corrected shirt and darker olive-green joggers keep a purposeful tonal palette without assuming a matching dye. Some upper/lower value separation returns, but green remains spread across both large fields rather than concentrated in one focal area. The band collar and vertical pintucks give the relaxed silhouette a clean direction. Weave and folds provide detail; exact drape, waist bulk and hem clearance are unknown."
+      "points": [24, 13, 17, 12, 12],
+      "note": "The shirt and olive joggers are a tonal proposal rather than an assumed matching set. Close dark values soften the hem boundary, with the line of light buttons providing only a local focal area. Full-button structure and sewn pintucks create a coherent vertical rhythm; fine weave and folds prevent complete flatness. Different real green temperatures and unknown hem clearance are the main reservations."
     },
     "brown-pleated-joggers": {
-      "points": [28, 17, 17, 12, 13],
-      "note": "Muted brown supports the greener olive as an earthy warm/cool counterpoint rather than a second bright accent. The lighter brown legs remain distinct under the curved hem, while the olive torso supplies the colour focus. A band collar with relaxed open-hem pintucks gives a coherent informal line. Fine shirt texture and vertical folds work together, with unknown cloth weight and actual proportions the main reservation."
+      "points": [28, 18, 17, 13, 13],
+      "note": "Warm brown trousers support the dark muted-green shirt as a quiet earthy counterpoint. The lighter lower field and neutral buttons produce a more readable hierarchy than two dark greens. A full-button front and relaxed vertical pintucks share an informal structured direction, with weave and folds contributing restrained detail. Real dye, cloth weight and proportions remain unknown."
     },
     "grey-pleated-joggers": {
-      "points": [27, 18, 17, 12, 13],
-      "note": "Neutral mid-light grey frames the corrected olive green without competing for hue. Lighter legs clarify the untucked hem and leave the band collar and green field as the focal area. Relaxed open hems and front pintucks support the woven shirt's casual line, with modest texture/detail variation. Grey has no supplied garment photograph, so its dye and the real fabric relationship remain explicitly approximate."
+      "points": [27, 19, 17, 13, 13],
+      "note": "Mid-light neutral grey leaves dark muted green as the sole chromatic field. The lower brightness and small light-button line clarify the shirt rather than competing for colour attention. Relaxed open hems and pintucks work with the straight full-button construction, and folds add surface interest. Grey lacks a supplied garment photograph, so its real dye and the fabric relationship are explicitly approximate."
     },
     "indigo-cargo-jeans": {
-      "points": [26, 17, 16, 12, 13],
-      "note": "The clearer olive green contrasts deliberately with restrained dark indigo, preserving the quiet earth/cool direction. A more readable green upper field improves separation from the dark denim without relying on accessories. The short placket, free hem and utility pockets keep the look recognizably casual. Weave and denim provide enough surface difference; actual shirt length and cargo volume remain uncertain."
+      "points": [26, 15, 16, 13, 13],
+      "note": "Dark forest-olive and dark indigo make a considered earth/cool pair with restrained value separation. Light buttons give the upper field a distinct repeated detail, while the full front and utility pockets maintain a practical casual direction. Shirt weave and denim provide some surface difference without another accent hue. Real hem length and cargo volume remain uncertain."
     },
     "blue-grey-carpenter-jeans": {
-      "points": [26, 15, 16, 12, 13],
-      "note": "Muted blue-grey denim offers a restrained cool counterpoint to the corrected olive green. Their middle-dark values are fairly close, so colour distinction and the band collar carry more hierarchy than strong brightness contrast. The curved free hem and relaxed straight carpenter legs make a plausible casual silhouette, while weave and denim tool details supply structure. Real leg volume, pocket placement and shirt length remain approximate."
+      "points": [26, 16, 16, 13, 13],
+      "note": "Muted blue-grey denim is a quiet cool counterpoint to dark forest-olive. Some leg-to-torso value separation and the continuous light-button line establish hierarchy without brightening the actual reference colour. A straight full-button shirt and relaxed carpenter legs share a coherent casual silhouette; weave and tool details add measured structure. Pocket placement, shirt length and personal fit remain approximate."
     }
   }
 }

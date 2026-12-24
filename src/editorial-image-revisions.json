@@ -355,5 +355,13 @@
   "garments/outlined/light-brown-slub-mandarin-shirt": "199883e22c3d",
   "garments/olive-black-checked-shacket": "fb6f78c7cc93",
   "garments/transparent/olive-black-checked-shacket": "d577aaaa8a45",
-  "garments/outlined/olive-black-checked-shacket": "4b8f398ac92f"
+  "garments/outlined/olive-black-checked-shacket": "4b8f398ac92f",
+  "garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3": "e90c8d283218",
+  "garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-transparent": "f5ef1a9cf730",
+  "garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-outlined": "c57851f8df62",
+  "templates/mandarin/olive-full-button-jeans-v3": "5dd2956f32ef",
+  "templates/mandarin/olive-full-button-jeans-top-v3": "209a7bfe0bc0",
+  "templates/mandarin/olive-full-button-pleated-v3": "69c86df7e741",
+  "templates/mandarin/olive-full-button-pleated-top-v3": "5a2980a2ded2",
+  "styles/mandarin-table-tennis-v3": "a902bcd52600"
 }

@@ -229,16 +229,16 @@
       "sha256": "300eb3329f312ff092d783254b459142415cbe30e24b3be165c5c1ae544fde9d"
     },
     "garments/olive-green-mandarin-collar-shirt": {
-      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2.webp",
-      "sha256": "e7a782f358800953c1a6dc918bd00187545aad89aa7634e5b95a386c207e255c"
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3.webp",
+      "sha256": "e90c8d28321800648d90efcdd2ebdd6b73af428415f8db4015c27efc8dbefe6e"
     },
     "garments/transparent/olive-green-mandarin-collar-shirt": {
-      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
-      "sha256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d"
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-transparent.webp",
+      "sha256": "f5ef1a9cf7308a64cefaecb8ba3490481d45494d8ac6d23f5a6484288cdbe80d"
     },
     "garments/outlined/olive-green-mandarin-collar-shirt": {
-      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2-outlined.webp",
-      "sha256": "4f575f04196d1049c4fc38fcf457189e490d08a7cb91ec9d25127039fba4c115"
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-outlined.webp",
+      "sha256": "c57851f8df628c009bd93dcea65db32238ec460e0ac1b4d478b3b42287f587d0"
     }
   },
   "receipts": [
@@ -252,6 +252,7 @@
     "public/editorial/garments/sources/green-oversized-hoodie-clean-v2.json",
     "public/editorial/garments/sources/light-blue-oversized-hoodie-clean-v2.json",
     "public/editorial/garments/sources/konoha-leaf-long-sleeve-product.json",
-    "public/editorial/garments/sources/reddish-brown-carpenter-jeans-relaxed-v2.json"
+    "public/editorial/garments/sources/reddish-brown-carpenter-jeans-relaxed-v2.json",
+    "public/editorial/garments/sources/olive-mandarin-full-button-v3.json"
   ]
 }

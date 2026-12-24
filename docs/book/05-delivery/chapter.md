@@ -9,6 +9,43 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A colour correction can actually be a construction correction
+
+"The same fit as Brown Mandarin" is not satisfied by recolouring the wrong
+popover. The owner's repeated clarification changes the construction evidence:
+the olive shirt needs the brown photograph's cut and a full line of light
+buttons [S226]. Reuse that photographic silhouette for the product and the
+two reusable preview bases. Preserve the original request and old image URLs;
+current routing, not history, selects the immutable replacement edition.
+
+Buttons introduce a second mask boundary. A top mask that includes a light
+button turns it green along with the fabric. Lighten only the authored button
+disks in an olive-specific base, exclude their complete faces from its new
+top mask, and leave the brown base unchanged. The product test compares every
+alpha value with brown and checks eight light buttons; the actual denim and
+pleated canvases compare all unmasked pixels with their respective registered
+bases. These checks establish preservation, not accurate personal fit. Inspect
+the rendered clothing, anatomy, framing and complete shoes separately.
+
+**Changed condition.** Suppose the supplied colour photograph has a pointed
+collar but the owner explicitly asks for the existing brown Mandarin cut.
+Do not silently claim both. Retain the requested brown band-collar geometry
+and disclose what it does not reproduce. The nominal green is a lighting-
+dependent sRGB approximation, not a calibrated measurement of garment dye.
+Fresh authored assessments follow the corrected composition without changing
+personal ratings or making a thumbnail count as a dedicated editorial.
+
+The deployment boundary is independent again. The four-garment Action really
+delivers86 garments, while two later date-maintenance Websites fail. Their
+passing preparation cannot publish a failed Website's date data. Repair stale
+product and photograph-only fixtures, then retain the entire interface census.
+Its first local completion exposes real40.3px desktop sorting targets.
+Preserve the compact card width but restore44px method/direction targets on
+the same row; do not trade the earlier420px narrow header limit for a new row.
+The next17 focused journeys and exhaustive exact-board case pass with the
+same180s formatting limit. Only a later source-bound hosted/public readback
+can establish delivery of that repaired correction.
+
 ### An explicit smaller scope is not an incomplete package
 
 The olive-check request originally required eleven looks, but only ten had

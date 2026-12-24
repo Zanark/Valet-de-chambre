@@ -132,7 +132,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
   });
 }
 
-for (const width of [1440, 390, 320]) {
+for (const width of [2457, 1440, 390, 320]) {
   test(`Collection sorting defaults to newest online and keeps independent accessible controls at ${width}px`, { tag: '@onboarding-inventory' }, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -182,7 +182,7 @@ for (const width of [1440, 390, 320]) {
         const menu = control.querySelector('.collection-sort-options')!.getBoundingClientRect();
         return { aligned: Math.abs(method.top - toggle.top) < 1 && Math.abs(method.height - toggle.height) < 1,
           inside: box.left >= row.left && box.right <= row.right + 1 && menu.left >= 0 && menu.right <= innerWidth,
-          targets: toggle.width >= (innerWidth <= 1050 ? 44 : 36) && toggle.height >= (innerWidth <= 1050 ? 44 : 36),
+          targets: toggle.width >= 44 && toggle.height >= 44 && method.height >= 44,
           compact: box.width <= (innerWidth <= 360 ? 148 : 174) };
       });
       expect(bounds).toEqual({ aligned: true, inside: true, targets: true, compact: true });

@@ -28,12 +28,43 @@
       "public": "index, derived JavaScript/CSS and all three product editions match the run's frozen artifact"
     }
   ],
-  "remainingBatch": [
-    "blue-ivory-checked-shacket",
-    "deep-black-collared-popover-shirt",
-    "light-brown-slub-mandarin-shirt",
-    "olive-black-checked-shacket"
+  "remainingBatch": [],
+  "combinedDelivery": {
+    "run": "https://github.com/Zanark/Valet-de-chambre/actions/runs/51560965492",
+    "source": "f57c7f733deef63ef589eac3fc1fb73a2e229720",
+    "verifiedAt": "2026-12-24T10:18:33.555440Z",
+    "firstPublishedAt": "2026-12-24T10:17:41Z",
+    "inventory": 86,
+    "recipes": {
+      "light-brown-slub-mandarin-shirt": 15,
+      "deep-black-collared-popover-shirt": 18,
+      "blue-ivory-checked-shacket": 60,
+      "olive-black-checked-shacket": 10
+    },
+    "hosted": "Plan, four parallel preparations, qualification, publication and Pages deployment succeeded.",
+    "public": "Actual index, derived JavaScript/CSS and all twelve product editions match the run's source-bound artifact.",
+    "limits": "Independent public UI journeys remain separate; this delivery does not establish deployment of later online dates or olive full-button corrections."
+  },
+  "laterWebsiteFailures": [
+    {
+      "run": 51565541475,
+      "source": "1e38faa8b8fb8fb8689d82ae8d1a58a8567c3814",
+      "result": "Stale onboarding-domain-list expectation; deployment skipped."
+    },
+    {
+      "run": 51566146693,
+      "source": "c3a9f4126908468665a3ee55ea6761de98696300",
+      "result": "Five browser shards pass; Collection product allowlist, Today photograph-only assumption and exhaustive formatting timeout fail; deployment skipped."
+    }
   ],
+  "oliveCorrection": {
+    "status": "locally-qualified-not-yet-deployed",
+    "construction": "Same photographic cut as brown Mandarin, with full-length light buttons; not a popover.",
+    "color": "#3c4739",
+    "provenance": "public/editorial/garments/sources/olive-mandarin-full-button-v3.json",
+    "qualification": "Production build, 202 domain tests, 18 affected Edge journeys and 46 image/Action guards pass. Both actual rendered model previews inspected; pose uniqueness remains paused.",
+    "limits": "Retained brown fabric and geometry are approximate, not personal fit; existing dedicated editorials/private identities remain unchanged."
+  },
   "historicalBlockedScope": {
     "id": "olive-black-checked-shacket",
     "reason": "Original eleven-look request lacked its closed-untucked photograph. Retain the failed attempt; no retry or substitute image.",
@@ -45,5 +76,5 @@
     "result": "Plan and three preparations succeeded; validation failed on the stale olive Mandarin product URL expectation. Publication and deployment were skipped.",
     "repair": "Correct the exact revised asset expectation without dropping exhaustive board assertions; qualify all four reviewed packages together."
   },
-  "limits": "Actual public bytes and hosted qualification are distinct from a new public browser journey or human appearance approval. Remaining batch publication, final image custody and new frozen document production are not established by this checkpoint."
+  "limits": "Actual combined delivery is verified, not inferred from preparation. Later dates/full-button correction, final image custody, public UI journeys and new frozen document production still have their separate gates. No human appearance approval is inferred."
 }

@@ -62,6 +62,7 @@ export function fashionReview(outfit: Outfit) {
     && authored?.version !== 'mandarin-brown-private-v1'
     && authored?.version !== 'valet-fashion-2026-12-24-olive-mandarin-untucked'
     && authored?.version !== 'valet-fashion-v50-greener-olive-mandarin'
+    && authored?.version !== 'valet-fashion-v51-olive-full-button-reference'
     && authored?.version !== 'valet-fashion-mandarin-black-v2-button-through'
     && authored?.version !== 'valet-fashion-dark-maroon-mandarin-v1'
     && authored?.version !== 'valet-fashion-baby-pink-basketweave-v1'

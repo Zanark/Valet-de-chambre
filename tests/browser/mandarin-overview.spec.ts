@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import revisions from '../../src/editorial-image-revisions.json' with { type: 'json' };
 import { boardCard, click, enter, openPanel, openStyle } from './viewport-helpers';
 
 for (const width of [1440, 390]) {
@@ -20,7 +21,7 @@ for (const width of [1440, 390]) {
       await expect(summary).not.toContainText('Construction support is not inventory');
       await expect(summary.locator('canvas')).toHaveCount(0);
       const image = summary.locator('img');
-      await expect(image).toHaveAttribute('src', /styles\/mandarin-table-tennis-v2\.webp\?v=01286e690685$/);
+      await expect(image).toHaveAttribute('src', new RegExp(`styles/mandarin-table-tennis-v3\\.webp\\?v=${revisions['styles/mandarin-table-tennis-v3']}$`));
       await summary.scrollIntoViewIfNeeded();
       expect(await image.evaluate(async (image: HTMLImageElement) => {
         await image.decode(); return [image.naturalWidth, image.naturalHeight];

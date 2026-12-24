@@ -726,17 +726,21 @@
     },
     {
       "id": "olive-green-mandarin-collar-shirt",
-      "path": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-outlined.webp",
-      "sha256": "4f575f04196d1049c4fc38fcf457189e490d08a7cb91ec9d25127039fba4c115",
+      "path": "../revisions/olive-green-mandarin-collar-shirt-full-button-v3-outlined.webp",
+      "sha256": "c57851f8df628c009bd93dcea65db32238ec460e0ac1b4d478b3b42287f587d0",
       "width": 600,
       "height": 800,
-      "source": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
-      "sourceSHA256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d",
-      "method": "Owner-directed greener olive correction of the existing photographic product; linear-light colour-only derivative, unchanged geometry and alpha, not a new actual garment photograph.",
+      "source": "../revisions/olive-green-mandarin-collar-shirt-full-button-v3-transparent.webp",
+      "sourceSHA256": "f5ef1a9cf7308a64cefaecb8ba3490481d45494d8ac6d23f5a6484288cdbe80d",
+      "method": "Owner-corrected full-button construction: photographic brown-shirt geometry, reference-led dark green, locally lightened full-length buttons excluded from recolouring. Approximation, not an actual owned-garment photograph.",
       "onboardingRequest": "onboarding/requests/olive-green-mandarin-collar-shirt/manifest.json",
       "supersedes": {
         "path": "olive-green-mandarin-collar-shirt.webp",
         "sha256": "ab5309a083b4afa4a4e2d2b3bd9e3efa7ff091e751bfdb4059105c5b6082a2a8"
+      },
+      "previousEdition": {
+        "path": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-outlined.webp",
+        "sha256": "4f575f04196d1049c4fc38fcf457189e490d08a7cb91ec9d25127039fba4c115"
       }
     },
     {
@@ -902,6 +906,13 @@
       "width": 600,
       "height": 800,
       "method": "Owner-directed greener olive correction of the existing photographic product; linear-light colour-only derivative, unchanged geometry and alpha, not a new actual garment photograph."
+    },
+    {
+      "path": "../revisions/olive-green-mandarin-collar-shirt-full-button-v3-transparent.webp",
+      "sha256": "f5ef1a9cf7308a64cefaecb8ba3490481d45494d8ac6d23f5a6484288cdbe80d",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-corrected full-button construction: photographic brown-shirt geometry, reference-led dark green, locally lightened full-length buttons excluded from recolouring. Approximation, not an actual owned-garment photograph."
     }
   ]
 }

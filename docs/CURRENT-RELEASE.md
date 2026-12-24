@@ -1,6 +1,39 @@
 # Current release and historical README qualification
 
-## 24 December: three missing shirts delivered; one combined remainder prepared
+## 24 December:86 garments delivered; olive brown-cut correction qualified locally
+
+The four remaining garments are genuinely deployed together:
+[Action51560965492](https://github.com/Zanark/Valet-de-chambre/actions/runs/51560965492),
+source`f57c7f733deef63ef589eac3fc1fb73a2e229720`. Plan, four preparations,
+qualification, publication and Pages succeed; actual public artifact/product
+bytes independently verify at10:18:33.555440Z. Slub15, black collared18,
+blue/ivory60 and olive-check10 are installed, not just prepared. The separate
+public UI follow-through is not silently counted complete.
+
+The owner then corrects an earlier misunderstanding: the existing olive
+Mandarin has the **same cut as the brown Mandarin**, with light buttons all
+the way down. New immutable v3 products derive from that exact photographed
+silhouette. Two olive-specific brown-cut bases exclude their light buttons
+from recolouring; the current reference-led dark green is approximately
+`#3c4739`. Fifteen independently authored v51 assessments retain private keys,
+recommendations and ratings. The category-only table-tennis thumbnail is
+corrected too; it remains separate from exact outfit editorials.
+
+The actual112-deployment history now resolves86/86 first-online dates. Neither
+date Website51565541475 nor replacement51566146693 deploys: the former has an
+old domain-list expectation, the latter three browser failures. Their repairs
+retain exhaustive image/canvas and formatting checks. The first local census
+also catches actual40.3px desktop sorting targets; compact same-row controls
+now provide44px targets without widening the174/148px card.
+
+Final isolated production build,202 domains,18 affected Edge journeys and46
+image/Action guards pass. Both actual rendered olive previews are inspected
+for clothing, plausible anatomy, framing and complete face/shoes; no pose
+uniqueness or human acceptance is claimed. Corrected Website deployment,
+independent public journeys and final image custody remain next. The owner's
+5183/root dist and frozen book/journal editions are untouched.
+
+## 24 December: three missing shirts delivered; one combined remainder prepared (historical)
 
 Mint51532502409, baby pink51534829712 and navy-striped51537010831 each
 complete their actual preparation, qualification, source publication and Pages

@@ -644,7 +644,7 @@ export function describeOutfit(outfit: Outfit): Recommendation {
       return { ...outfit, ...composition.recommendation,
         title: `Olive green / ${getGarment(outfit.bottomId).name}`,
         reason: corrected.note, principle: 'A visible muted olive-green upper field with the selected owned trousers',
-        focalPoint: 'The olive-green band-collar shirt and short chest placket' };
+        focalPoint: 'The dark olive-green shirt and full line of light buttons' };
     }
     return { ...outfit, ...composition.recommendation };
   }

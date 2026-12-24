@@ -51,22 +51,25 @@ export async function openPanel(page: Page, panel: string): Promise<void> {
 
 export async function screen(page: Page, locator: Locator): Promise<Locator> {
   await locator.waitFor({ state: 'attached' });
-  const panel = await locator.evaluate(element =>
-    element.closest('.wardrobe') ? 'wardrobe' : element.closest('.combinations') ? 'combinations' : element.closest('.stylist') ? 'stylist'
-      : element.closest('.outfit-desk') ? 'preview' : undefined);
-  if (panel && !await locator.evaluate(element => element.closest('section,aside')?.checkVisibility())) {
-    await openPanel(page, panel);
-  }
-  const family = await locator.evaluate(element => {
+  const context = await locator.evaluate(element => {
     const details = element.closest<HTMLDetailsElement>('details.style-family');
-    return details && !details.open && !element.closest('summary') ? details.dataset.styleFamily : undefined;
+    return {
+      panel: element.closest('.wardrobe') ? 'wardrobe' : element.closest('.combinations') ? 'combinations'
+        : element.closest('.stylist') ? 'stylist' : element.closest('.outfit-desk') ? 'preview' : undefined,
+      visiblePanel: element.closest('section,aside')?.checkVisibility(),
+      family: details && !details.open && !element.closest('summary') ? details.dataset.styleFamily : undefined,
+      collectionTypes: !!element.closest('#collection-types'),
+      tool: !!element.closest('.tool-content'),
+      scroll: !!element.closest('#garments,#combination-pages,.tool-content'),
+    };
   });
-  if (family) await page.locator(`[data-style-family="${family}"]>summary`).click();
-  if (await locator.evaluate(element => !!element.closest('#collection-types'))) {
+  if (context.panel && !context.visiblePanel) await openPanel(page, context.panel);
+  if (context.family) await page.locator(`[data-style-family="${context.family}"]>summary`).click();
+  if (context.collectionTypes) {
     const picker = page.locator('#collection-type-picker');
     if (!await picker.evaluate(element => (element as HTMLDetailsElement).open)) await picker.locator('summary').click();
   }
-  if (await locator.evaluate(element => !!element.closest('.tool-content'))) {
+  if (context.tool) {
     for (const summary of (await locator.locator('xpath=ancestor::details[not(@open)]/summary').all()).reverse()) {
       await summary.click();
     }
@@ -82,7 +85,7 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
   });
   if (place) await page.locator(`${place.navigation} select`).selectOption(place.page);
   await expect(locator).toBeVisible();
-  if (await locator.evaluate(element => !!element.closest('#garments,#combination-pages,.tool-content'))) await locator.scrollIntoViewIfNeeded();
+  if (context.scroll) await locator.scrollIntoViewIfNeeded();
   return locator;
 }
 

@@ -13,7 +13,9 @@
       "id": "olive-green-mandarin-collar-shirt",
       "color": "#292d25",
       "family": "olive",
-      "construction": "popover"
+      "construction": "button-through",
+      "templatePrefix": "mandarin-olive-button-through",
+      "previewLimits": "Owner correction: same full-button shirt cut as the brown Mandarin, with light neutral buttons all the way down and dark muted green from the supplied reference. Reuses the brown shirt's photographed band collar, pocket, cuffs and curved hem; the latest colour reference has a pointed collar, which this band-collar interpretation does not reproduce. Colour, pocket details, fabric and personal fit remain approximate. Light buttons are excluded from shirt recolouring."
     },
     {
       "id": "black-mandarin-collar-shirt",

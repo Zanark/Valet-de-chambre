@@ -158,11 +158,13 @@ describe('Action-installed mandarin construction', () => {
       .toBe('Owned pairing / denim reassessment pending');
   });
 
-  it('updates all fifteen olive colour reviews while preserving exact keys, immutable request facts and recommendation eligibility', async () => {
+  it('routes all fifteen corrected olive looks through brown-cut full-button bases without changing private keys, immutable request facts or eligibility', async () => {
     await installMockEntries();
     const domain = await import('../src/wardrobe');
     const { fashionReview } = await import('../src/fashion-score');
     const { onboardedEntries } = await import('../src/onboarded-garments.generated');
+    const { outfitCatalogue } = await import('../src/outfit-catalogue');
+    const { photoTemplateFor } = await import('../src/outfit-template');
     const original = onboardedEntries.find(entry => entry.garment.id === oliveColour.garmentId)!;
     expect(original.garment.color).toBe('#292d25');
     expect(domain.getGarment(oliveColour.garmentId).color).toBe(oliveColour.color);
@@ -176,6 +178,12 @@ describe('Action-installed mandarin construction', () => {
       expect(review.scope).not.toContain('pre-correction snapshot');
       expect(domain.describeOutfit(look).status).toBe(original.compositions[domain.outfitKey(look)].recommendation.status);
       expect(domain.describeOutfit(look).score).toBe(original.compositions[domain.outfitKey(look)].recommendation.score);
+      expect(domain.describeOutfit(look).focalPoint).toContain('full line of light buttons');
+      const recipe = outfitCatalogue().flatMap(group => group.variants)
+        .find(recipe => recipe.garmentIds.join('--') === domain.outfitKey(look))!;
+      const kind = domain.getGarment(look.bottomId).model === 'pleated-jogger' ? 'pleated' : 'jeans';
+      expect(photoTemplateFor(recipe).photo).toBe(`editorial/templates/mandarin/olive-full-button-${kind}-v3.webp`);
+      expect(photoTemplateFor(recipe).family).toBe('mandarin-button-through');
     }
     expect(domain.getGarment('mint-mandarin-popover-shirt').color)
       .toBe(style.garments.find(garment => garment.id === 'mint-mandarin-popover-shirt')!.color);

@@ -1,0 +1,28 @@
+{
+  "garmentId": "olive-green-mandarin-collar-shirt",
+  "color": "#3c4739",
+  "reviewed": "2026-12-24",
+  "authority": "Owner: same cut as Brown Mandarin Collar Full Sleeve Shirt; buttons all the way down and light coloured; supplied photograph establishes current dark green.",
+  "referenceSHA256": "d877f55f4ccb90ae71386c2e8c072bdf252853fadb6bf9f6856fc8d192fec4df",
+  "sourcesUnchanged": {
+    "editorial/garments/transparent/brown-mandarin-collar-shirt.webp": "5ef6dd12f60067f39e9a500772873e7f8682ea8e26ed155e14bb5d9b54344733",
+    "editorial/templates/mandarin/mandarin-button-through-jeans.webp": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+    "editorial/templates/mandarin/mandarin-button-through-jeans-top.png": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da",
+    "editorial/templates/mandarin/mandarin-button-through-pleated.webp": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760",
+    "editorial/templates/mandarin/mandarin-button-through-pleated-top.png": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+  },
+  "outputs": {
+    "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3.webp": "e90c8d28321800648d90efcdd2ebdd6b73af428415f8db4015c27efc8dbefe6e",
+    "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-transparent.webp": "f5ef1a9cf7308a64cefaecb8ba3490481d45494d8ac6d23f5a6484288cdbe80d",
+    "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-outlined.webp": "c57851f8df628c009bd93dcea65db32238ec460e0ac1b4d478b3b42287f587d0",
+    "editorial/templates/mandarin/olive-full-button-jeans-v3.webp": "5dd2956f32ef13cb2251ce49ad6f8ae30479778b6d78acb5cf7bc0efb4e2aea7",
+    "editorial/templates/mandarin/olive-full-button-jeans-top-v3.png": "209a7bfe0bc0ebbf6549af9afaf05e226543e4d6476a85e81ad521a93d4c1188",
+    "editorial/templates/mandarin/olive-full-button-pleated-v3.webp": "69c86df7e741ca0c0ccab6e0fedd2a87c17273b9b637d9899319fdac00280028",
+    "editorial/templates/mandarin/olive-full-button-pleated-top-v3.png": "5a2980a2ded2f6a237216bb6ec3ec7a761bdbf84a04e0e0dc7a3868df8faf923",
+    "editorial/styles/mandarin-table-tennis-v3.webp": "a902bcd5260089e453d7a204c973f84c39430dbe7450277390cae8374a2d410d"
+  },
+  "thumbnailMasterSHA256": "66fb7bcd0d5ec5bd099ed935c62f2d19e2678e61b327b816f65d198bed85c1a1",
+  "method": "Photographic brown-product recolouring with separately lightened buttons; brown full-button reusable bases receive button-only lightening and dedicated button-excluding masks. Separately authorized AI edit corrects only the Styles activity-thumbnail brief.",
+  "reviewScope": "Actual product, both model bases and rendered olive previews require visual review; hashes alone are not review or owner acceptance.",
+  "limits": "Brown-shirt band collar, pocket and cuff geometry retained; latest colour-reference pointed collar is not reconstructed. Reference-led sRGB approximation, not calibrated garment dye, actual fit or likeness. No new exact-outfit editorial, pose-uniqueness check or personal rating."
+}

@@ -1,6 +1,8 @@
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
-import { wardrobe } from '../../src/wardrobe';
+import { hasOutfitArtwork, outfitCombinations, outfitKey, wardrobe } from '../../src/wardrobe';
+import { boardForOutfit } from '../../src/outfit-boards';
+import { photoTemplateFor } from '../../src/outfit-template';
 import { fashionDirections } from '../../src/fashion';
 import { expect, test } from '@playwright/test';
 import { bounds, choosePieces, click, enter, excludedWardrobe, openOptions, openPanel, openStyle, screen, seedPrivateWardrobe, setTheme } from './viewport-helpers';
@@ -897,12 +899,24 @@ test("today's pick draws owned catalogue looks without immediate repeats and ope
     await page.locator('#random-pick').click();
     await expect(page.locator('#random-pick')).toBeEnabled();
     const mode = await page.locator('#random-view').getAttribute('data-mode');
-    expect(await page.locator('#random-view').getAttribute('data-outfit')).not.toBe(first);
+    const selectedKey = await page.locator('#random-view').getAttribute('data-outfit');
+    expect(selectedKey).not.toBe(first);
     await expect(page.locator('#random-result')).not.toContainText('Your outer colour is unconfirmed');
     await expect(page.locator('#random-result')).not.toContainText('only a silhouette reference');
-    await expect(page.locator('#random-image img')).toHaveAttribute('src', /combinations\/editorial\//);
+    const selected = outfitCombinations().find(look => outfitKey(look) === selectedKey)!;
+    expect(selected).toBeDefined();
+    if (hasOutfitArtwork(selected)) {
+      await expect(page.locator('#random-image img')).toHaveAttribute('src', /combinations\/editorial\//);
+      await expect.poll(() => page.locator('#random-image img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(600);
+    } else {
+      const recipe = boardForOutfit(selected)!;
+      const preview = page.locator('#random-image [data-template-key]');
+      await expect(preview).toHaveAttribute('data-template-key', recipe.key);
+      await expect(preview).toHaveAttribute('data-template-photo', photoTemplateFor(recipe).photo);
+      await expect(preview).toHaveAttribute('data-template-ready', 'true');
+      expect(await preview.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.width)).toBe(600);
+    }
     await expect(page.locator('#random-result .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
-    await expect.poll(() => page.locator('#random-image img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(600);
     await bounds(page);
     await page.locator('#random-open').click();
     await expect(page.locator('#random-view')).toBeHidden();
