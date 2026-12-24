@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "e2a16a626662beb19aa5bcf7991374afc222dc73",
-  "verifiedAt": "2026-12-23T21:25:15.097Z",
+  "sourceCommit": "d1b9e7f395821a341baf2877145df50069a46993",
+  "verifiedAt": "2026-12-24T00:12:22.259Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -3395,6 +3395,12 @@
       "sha256": "8c32ed660528cb5c1edc8b5b77ca60b0893ca3d991bab361c3099d2337f88255"
     },
     {
+      "path": "editorial/garments/brown-mandarin-collar-shirt.webp",
+      "blob": "b7b5a21c237aeb39db8765f1c054e55fa21ee90f",
+      "bytes": 202634,
+      "sha256": "eec8d7a5d6cc6d5b456a3ba3ddd6d3b71ebef989d5ec732087f87aa3baa37b32"
+    },
+    {
       "path": "editorial/garments/brown-pleated-joggers.webp",
       "blob": "0ac93f788d38fa36ad2fc09c45ae1d0473aa02a3",
       "bytes": 86846,
@@ -3729,6 +3735,12 @@
       "blob": "e585891783f93ffa914a18b8fe894a552dd952b4",
       "bytes": 214508,
       "sha256": "c102f5692878e220ebb23dcaf49a9ca150c9a173abbe317e6780f39ad67950e7"
+    },
+    {
+      "path": "editorial/garments/outlined/brown-mandarin-collar-shirt.webp",
+      "blob": "4169ceb02e025d0a4f24ae9591f375b71fbdee49",
+      "bytes": 228520,
+      "sha256": "a06bfe1de38442de0cc4fd076dff153fb77608ceda786d01d79e061e440f142c"
     },
     {
       "path": "editorial/garments/outlined/brown-pleated-joggers.webp",
@@ -4355,6 +4367,12 @@
       "sha256": "f9afa73e8f1bab71c4680e6a1b7467cb5d1061a6da9c7a3a31f1d748ad9d6019"
     },
     {
+      "path": "editorial/garments/sources/brown-mandarin-collar-shirt-product.png",
+      "blob": "67f15cc8282f4e04d720212584aae66ed1a74bfc",
+      "bytes": 357092,
+      "sha256": "1174882ff8e0a9fb0156c261509feedf26bf4ee72b449dd8ae276fef1db74adc"
+    },
+    {
       "path": "editorial/garments/sources/camel-ribbed-product.png",
       "blob": "1998904a9544c8a6dcf7270d423ed6ecb18ac77a",
       "bytes": 268974,
@@ -4755,6 +4773,12 @@
       "blob": "f23409e5b96f2281a13fc99fbc158e93223fe65e",
       "bytes": 204590,
       "sha256": "51cc8ff5df3e27fdec7b1e61d4a31c3a3da38cc03ad9f3c476a40a2bbdbd0d9e"
+    },
+    {
+      "path": "editorial/garments/transparent/brown-mandarin-collar-shirt.webp",
+      "blob": "0c7f1f776c64110321f7cac6fedce524f49205db",
+      "bytes": 227046,
+      "sha256": "5ef6dd12f60067f39e9a500772873e7f8682ea8e26ed155e14bb5d9b54344733"
     },
     {
       "path": "editorial/garments/transparent/brown-pleated-joggers.webp",
@@ -5819,6 +5843,114 @@
       "sha256": "9422ecb55395175a46bfd13eb32e75ce44985abacdc2b579888d6ed6523ee0e0"
     },
     {
+      "path": "editorial/templates/blue-ivory-check/closed-cargo-bottom.png",
+      "blob": "bb3c1d97e7b9351bd6ee86fa8e27f5b3c881df2c",
+      "bytes": 1969,
+      "sha256": "3aea89cf83d178741d0098700061ef27e0de43f089167b755bac7689c6d1fd6c"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/closed-cargo.webp",
+      "blob": "ca2ea503f16eec17cd27896160572135a7746eb9",
+      "bytes": 388052,
+      "sha256": "d1c29ba7ade34b691a37ff890b4a13ab629ee73b3df9018b1caf418b5c594844"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/closed-carpenter-bottom.png",
+      "blob": "b91766bf6e75894ad31f2611c36b5c46a7afd5e7",
+      "bytes": 1993,
+      "sha256": "d5a66507e4baedc872059372c86927cbbca8c9b05142cb9e4234b1e4bec7c9a3"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/closed-carpenter.webp",
+      "blob": "6d43a06a4a2ffd78648cade424b540ed9d55d26f",
+      "bytes": 394886,
+      "sha256": "1af66dd80b48ea0e16b65c37c2a5c8b880fee1681aceba09258e47ed30b5bd93"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/closed-jeans-bottom.png",
+      "blob": "7b96b0e3c5c090034d6dd4faa9880ed525955bd4",
+      "bytes": 1945,
+      "sha256": "2a6d19d77ea4b957f3a1aa882e35d84dce27af2901cbce08318abdd0b2f146c7"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/closed-jeans.webp",
+      "blob": "374c33baad4cde8f46df391f088d3bd10df9071a",
+      "bytes": 377004,
+      "sha256": "d0b636e2894217c26bcd28cb95dac3331c721d069dbbe7b8dabfec8f62579333"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+      "blob": "b2511eaf12fabcbeb0292e54d408dc0bf479b5e7",
+      "bytes": 2011,
+      "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+      "blob": "cbb7d4a9f4f3991484bc327412124f2c530f64cf",
+      "bytes": 1076,
+      "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "blob": "6d377e276b537cecee173b729e95ab4aa5e812a4",
+      "bytes": 346324,
+      "sha256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+      "blob": "8d9e35809c1060fd66d2b2a147d756b2c54f283d",
+      "bytes": 2052,
+      "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+      "blob": "9463c90a76db6ac9d5003af85bfa4b0365c08046",
+      "bytes": 1074,
+      "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "blob": "5db19529059b5ed50332ea6f6292aad7f41a1038",
+      "bytes": 353588,
+      "sha256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+      "blob": "ba3c3243602e795a6e24cff2e5813878f8b00da1",
+      "bytes": 2064,
+      "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+      "blob": "5ebf039d7a575ee260633b0115c2c1b74e5fc060",
+      "bytes": 1054,
+      "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "blob": "1ac31b033f8306a4c3c1cb179894ea0ef3d05154",
+      "bytes": 337728,
+      "sha256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-konoha-cargo.webp",
+      "blob": "86a1f361ebde3860578ed463d90b5527055691ec",
+      "bytes": 346344,
+      "sha256": "99263cab47055dc39793abb5f3ee8630445853ea3b0b0900f526beab29f57cb5"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-konoha-carpenter.webp",
+      "blob": "cd3b4068659ec40d6bbb8623d5877a4ea0eb9ae5",
+      "bytes": 353386,
+      "sha256": "aaaad33cca7f2c529de33592a7dba2bf5dac3265aefe99a3511b9ceecdba95dc"
+    },
+    {
+      "path": "editorial/templates/blue-ivory-check/open-konoha-jeans.webp",
+      "blob": "f7c99b25081fbf09897f54935f15b2ab4215dcb2",
+      "bytes": 337486,
+      "sha256": "83bf74c91660f15b921b88563da736449138f19b4988fe7b1f91cb9103c8df92"
+    },
+    {
       "path": "editorial/templates/carpenter-jeans/regular-half-tucked-bottom.png",
       "blob": "616c767e2b99f2839c5cbf1a0e156e6f8e314afa",
       "bytes": 6508,
@@ -5939,6 +6071,30 @@
       "sha256": "74a2de0e6155dd0759f18cdd30f1150898c8d73fa14895e39622002b59b63db1"
     },
     {
+      "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+      "blob": "dbd60b2d1304b485512ab4805abfb6e55d0c93ea",
+      "bytes": 7848,
+      "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+    },
+    {
+      "path": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "blob": "5bea7550c41b31e614ffe26e6a70bd154594daa6",
+      "bytes": 411524,
+      "sha256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9"
+    },
+    {
+      "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+      "blob": "a5d16bf79e658503ef28f516385b81bbb417cd07",
+      "bytes": 7105,
+      "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+    },
+    {
+      "path": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "blob": "4fac1e188c379199113e9cef7ebbedcf05b11073",
+      "bytes": 408722,
+      "sha256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c"
+    },
+    {
       "path": "editorial/templates/cosplay/ben-10-alien-force-native-big-chill-v4.webp",
       "blob": "cbfa0b901ba4b8143d0d8f8854981d2bdb855dba",
       "bytes": 1775474,
@@ -5999,6 +6155,30 @@
       "sha256": "386105ab1857b32094dbd7b7654fb268f54d0644fe4f0415f5e6bbbbc89f8259"
     },
     {
+      "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+      "blob": "23aaeadad00abb5cc718208c0e52ce4520ae2212",
+      "bytes": 3291,
+      "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+    },
+    {
+      "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "blob": "079ee67dc9f815e1dd1b5c9ff8a3a846e6a7a744",
+      "bytes": 413138,
+      "sha256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85"
+    },
+    {
+      "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated-top.png",
+      "blob": "5675f54f555ee7091d205056728f0efafd571817",
+      "bytes": 3191,
+      "sha256": "a44d929c12e48801397fcc555955f55f1a57a265a9f4c2fe63cf6e60f88ab0db"
+    },
+    {
+      "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated.webp",
+      "blob": "56e64a8427bde4d2a2ca35d660c2bd4097f5f82f",
+      "bytes": 380884,
+      "sha256": "04bd52b61ad3781ab05f320eaf6d41d042d88d0dddffe1ee1241165b19b25127"
+    },
+    {
       "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
       "blob": "3182cdfafce414a7723ec33180b3321e3aa4085f",
       "bytes": 3055,
@@ -6035,6 +6215,18 @@
       "sha256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760"
     },
     {
+      "path": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "blob": "84f21497e94b4e2488eb3ad400495642155a75fa",
+      "bytes": 427336,
+      "sha256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-pleated.webp",
+      "blob": "63a9c8db2817f940993a0e707cf1a78ede7942b1",
+      "bytes": 394660,
+      "sha256": "bdde70a9213f7f125c8c94c0f3c8560ed70fb98a9fe184015e4d859042704aad"
+    },
+    {
       "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
       "blob": "921d2d3218a66b05eac1c747bfc6f94def16a9c1",
       "bytes": 2129,
@@ -6069,6 +6261,42 @@
       "blob": "01ffd1c6dd66bdbecb03ed0dd328b2de0c6cf20f",
       "bytes": 551378,
       "sha256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+      "blob": "98bd301aefc4db168ea4eea933596e01101e2ebd",
+      "bytes": 4250,
+      "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "blob": "45a79484ada008fb9d64718801bda205f29293e0",
+      "bytes": 418576,
+      "sha256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated-bottom.png",
+      "blob": "2fd891d82c7c21ea0084cd31cf899e6830597813",
+      "bytes": 4089,
+      "sha256": "d12216f3bc60ddcd9b472dbf089c67314af48b59df54edeba110fef9a860783c"
+    },
+    {
+      "path": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated.webp",
+      "blob": "dfca48512c721f1fe8b9ce9b775d52ae85ee78c9",
+      "bytes": 380234,
+      "sha256": "8c470eb25513fa496351b15dc6831b21c81d3d0268e04087c133da4a68e71095"
+    },
+    {
+      "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+      "blob": "721a3551592e2c28911e3b37675e77d4c28c7c55",
+      "bytes": 3719,
+      "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+    },
+    {
+      "path": "editorial/templates/mandarin/mint-popover-pleated-top-v2.png",
+      "blob": "356d55a2551d9566dc575a7f772d3805d4cddc3c",
+      "bytes": 3684,
+      "sha256": "ff80d4bcf476a7f7c870165e4aa0c6b5587c58417000073b22d7741766fc3878"
     },
     {
       "path": "editorial/templates/pleated-joggers/full-tucked-bottom-pintuck-v2.png",

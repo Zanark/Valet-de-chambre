@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-24T05:51:16.1567445+05:30",
+  "garmentId": "brown-mandarin-collar-shirt",
+  "runUrl": "https://github.com/Zanark/Valet-de-chambre/actions/runs/51468085558",
+  "sourceSha": "d1b9e7f395821a341baf2877145df50069a46993",
+  "hosted": {
+    "plan": "success",
+    "prepare": "success",
+    "validate": "success",
+    "publish": "success",
+    "deploy": "success"
+  },
+  "publicReadback": {
+    "checkedAt": "2026-12-24T00:15:49.131Z",
+    "url": "https://zanark.github.io/Valet-de-chambre/",
+    "matchesFrozenPublicationArtifact": true,
+    "sha256": {
+      "index.html": "718cda11e67af9f66709e222aeafe908f87acfc95cbf67cf5fecc65dec6a07ab",
+      "assets/index-BpQTFc7Z.js": "b23124625f4bb891fe21b803bbe1f5cd456d4d312b6d6cc1b0fe7a656442b6b9",
+      "assets/index-CF7N0nqG.css": "b372300849fa84548a5c070f4a3ae051f762559f5123969479feb3fbec0c825c",
+      "editorial/garments/brown-mandarin-collar-shirt.webp": "eec8d7a5d6cc6d5b456a3ba3ddd6d3b71ebef989d5ec732087f87aa3baa37b32",
+      "editorial/garments/outlined/brown-mandarin-collar-shirt.webp": "a06bfe1de38442de0cc4fd076dff153fb77608ceda786d01d79e061e440f142c"
+    },
+    "disposableEdgeWidths": [1440, 390],
+    "installedGarments": 71,
+    "brownPresent": true,
+    "defaultSort": "Date added online",
+    "defaultDirection": "descending",
+    "independentDirectionClick": "pass",
+    "reloadDefault": "pass"
+  },
+  "onlineDateMaintenance": {
+    "firstSuccessfulPagesPublication": "2026-12-24T00:08:18Z",
+    "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8807196932",
+    "resolvedInventoryDates": 71,
+    "historicalDeploymentsRead": 104,
+    "localBuild": "pass",
+    "localDomains": { "passed": 193, "intentionallyUninstalledMaroonSkipped": 2 },
+    "localCollectionBrowserCases": 7,
+    "deployedAtThisRecordingCheckpoint": false
+  },
+  "publishedImages": { "verified": 1117, "bytes": 282043801 },
+  "limits": [
+    "The public artifact proves the default control, but brown's newly derived online date is a later maintenance change.",
+    "This receipt does not install any of the nine remaining requests or publish their private 80-item composite.",
+    "No full-suite, human appearance acceptance, new dedicated editorial or pose-uniqueness claim."
+  ]
+}
