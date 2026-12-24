@@ -823,6 +823,17 @@
       "sourceSHA256": "9fd7ce36accaebeb66eb5ac13b2a871b9008b749d4f275ecf4bd770e64874d0a",
       "method": "Owner-authorized generated garment-only photographic approximation, authored from locally inspected garment facts. No private source photograph or surroundings uploaded. Pure-white generated background locally segmented; proportional 600x800 RGBA product retains genuine generated fine weave and natural drape. Existing smoothed white-contour renderer supplies the public contour edition. Not a photograph of the actual owned garment.",
       "onboardingRequest": "onboarding/requests/baby-pink-textured-mandarin-shirt/manifest.json"
+    },
+    {
+      "id": "navy-striped-mandarin-shirt",
+      "path": "navy-striped-mandarin-shirt.webp",
+      "sha256": "0c4a5cf822b817bec455c052349f7eda3b2b6dfc7957ca9ee8c1be88f3fe21e5",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/navy-striped-mandarin-shirt.webp",
+      "sourceSHA256": "72f6a1977f828d4ada0172c5b00ff199d411df6c2b031b02b2596c7927cd9ebf",
+      "method": "AI-generated garment-only approximation conditioned solely on an authorized locally sanitized non-identifying garment-only derivative. Raw owner photographs, hanger, room, labels and closeups were not uploaded. True-colour navy source governed colour; shifted closeups informed only construction. Locally extracted and downsampled to transparent 600x800 RGBA; clean pressed weave and grouped stripes retained. Not an actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/navy-striped-mandarin-shirt/manifest.json"
     }
   ],
   "review": {

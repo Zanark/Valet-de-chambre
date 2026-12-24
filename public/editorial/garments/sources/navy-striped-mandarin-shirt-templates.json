@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "navy-striped-mandarin-shirt",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "navy-striped-mandarin-shirt--blue-jeans",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "d0e9247fcdaf42fdcdaec375199faa47872b3167829c3443bec0fee901aa2ed0",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--black-cargos",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "6ebbd4ab606050169a472d1c6ab55e90ad46857ce28bd8f7fffb07dbf2e96d96",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--deep-charcoal-cargos",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "4659b62e4d1dfc783f635c5ded6298324ce39ddd73d0fc5fb3a6e8e9e3671672",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--olive-cargos",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "061589e34f86ff4897a15f55e639e3d421c3292ce9618efcbd6dce2f418f8e67",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--light-grey-jeans",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "085947c6efe8f9371d22e2ba9cdf142d2a3bf83c9c176ff986e68dcabe900a12",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--reddish-brown-carpenter-jeans",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "reddish-brown-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "74d0bafa7f45496c015c696881384306ad1e64616f796acc7d9efcdc04369b15",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--olive-green-carpenter-jeans",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "olive-green-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "dd8e52a2fa57abf2480c8972bc56c2f94060937a72f435781cd27794d187ecb7",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--beige-pleated-joggers",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "beige-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-pleated.webp",
+      "photoSHA256": "bdde70a9213f7f125c8c94c0f3c8560ed70fb98a9fe184015e4d859042704aad",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "592b1904740bc4e734b3623b491854c15c47607333ee8d2ea8c6b7300a377437",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--black-pleated-joggers",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "black-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-pleated.webp",
+      "photoSHA256": "bdde70a9213f7f125c8c94c0f3c8560ed70fb98a9fe184015e4d859042704aad",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "001d0bb69a7d40eb3b5e9b70211ec32dfae8f7363040448e1f6bc515ea4b0a9e",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--navy-blue-pleated-joggers",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "navy-blue-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-pleated.webp",
+      "photoSHA256": "bdde70a9213f7f125c8c94c0f3c8560ed70fb98a9fe184015e4d859042704aad",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "20db3816552d6c0b1a8656f7bc12ac44e9d3b763008dfc7096e837147a9c3472",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--olive-green-pleated-joggers",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "olive-green-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-pleated.webp",
+      "photoSHA256": "bdde70a9213f7f125c8c94c0f3c8560ed70fb98a9fe184015e4d859042704aad",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "288471207a2cd655251f8438b6264ab2add2df5db6f97e496a2cc19a02b9f743",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--brown-pleated-joggers",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "brown-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-pleated.webp",
+      "photoSHA256": "bdde70a9213f7f125c8c94c0f3c8560ed70fb98a9fe184015e4d859042704aad",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "d85f7c5d8812e55c38343bd518c4c3580d04e612650027328f1af99f36a56158",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--grey-pleated-joggers",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "grey-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-pleated.webp",
+      "photoSHA256": "bdde70a9213f7f125c8c94c0f3c8560ed70fb98a9fe184015e4d859042704aad",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "033281adee266aad21414fc41e8a78b8deb884d8686d450322f51638f848f840",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--indigo-cargo-jeans",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "8770f5f852b69cf174308b266911e2063f9527603847d3be94da279dee5b765b",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    },
+    {
+      "key": "navy-striped-mandarin-shirt--blue-grey-carpenter-jeans",
+      "garmentIds": [
+        "navy-striped-mandarin-shirt",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-grouped-stripe-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-grouped-stripe-button-through-jeans.webp",
+      "photoSHA256": "4360d12fbeaac8fbc9289cdef27e1cd2793bf99c8633765d0af32f5511b77722",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "8d5c6b1ae009be3ab33fa8e6b05ae5c35accd644ed0d74894255c3f3f3714e4d",
+      "limits": "Reviewed public-safe navy product raster fabric transferred only within the native button-through shirt mask. Grouped narrow blue stripes and woven shading are retained unchanged by runtime and Actions preparation, not flattened into a solid recolour. Native band collar, full shirt-length buttons, single patch chest pocket, cuff and untucked hem remain photographic construction. Stripe spacing, direction at seams, embroidery, weave, dimensions and personal fit are approximations, not an actual owned-garment photograph. Only trousers are recoloured. New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused.",
+      "preserveTopPattern": true
+    }
+  ]
+}

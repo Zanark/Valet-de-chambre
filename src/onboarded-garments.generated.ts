@@ -25440,5 +25440,396 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "navy-striped-mandarin-shirt",
+      "name": "Navy grouped-stripe Mandarin collar shirt",
+      "category": "top",
+      "color": "#283d60",
+      "family": "navy",
+      "size": null,
+      "model": "mandarin-shirt",
+      "neckline": "mandarin",
+      "texture": "grouped-stripes",
+      "detail": "Deep navy / deep blue ground with spaced groups of fine narrow light-blue vertical stripes and visible woven texture. Upright Mandarin band collar, full sleeves and button cuffs, FULL button-through placket to the hem, one wearer-left patch chest pocket with a small tonal embroidered detail. Clean pressed presentation preserves genuine weave, stripes, seams and natural drape, not temporary ironing creases. Fibre, size, weight, dimensions and personal fit unknown. Generated garment-only reference is approximate, not an actual garment photograph. Standalone untucked only; owned denim, carpenter jeans or Pleated Joggers. No cargo joggers or layers."
+    },
+    "compositions": {
+      "navy-striped-mandarin-shirt--blue-jeans": {
+        "recommendation": {
+          "title": "Blue Hour Lines",
+          "mood": "everyday",
+          "reason": "Considered casual rather than a lead recommendation: the owner's documented dark-top/washed-blue reservation applies. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            23,
+            16,
+            16,
+            13,
+            12
+          ],
+          "note": "Colour: Navy and washed blue form a related cool palette, with the lighter grouped stripes linking the two blue values. Value: The lighter lower half makes the shirt readable but does not create the strong light-top hierarchy the owner prefers with blue denim. Silhouette: Straight denim gives the untucked shirt a calm lower line; exact hem-to-rise balance is unknown. Texture/detail: Fine stripe groups give the woven shirt one clear motif beside quiet denim grain. Character: Considered casual rather than a lead recommendation: the owner's documented dark-top/washed-blue reservation applies. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--black-cargos": {
+        "recommendation": {
+          "title": "Midnight Blueprint",
+          "mood": "everyday",
+          "reason": "Strong quiet utility character, but its low-value separation is a real reservation rather than automatic approval for black. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            12,
+            13
+          ],
+          "note": "Colour: Black anchors the muted navy without introducing a competing hue, so the narrow light-blue groups remain the only accent. Value: Both large fields are dark; the stripe rhythm separates the torso rather than a bright top-bottom boundary. Silhouette: Straight cargo denim supports the casual untucked shirt, while actual proportions remain unknown. Texture/detail: Utility pockets and the shirt's patch pocket add detail below and above the waist; the fine stripe scale prevents a second bold motif. Character: Strong quiet utility character, but its low-value separation is a real reservation rather than automatic approval for black. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--deep-charcoal-cargos": {
+        "recommendation": {
+          "title": "Graphite Pinlines",
+          "mood": "everyday",
+          "reason": "Strong restrained casual character, with close dark values and unknown garment dimensions limiting certainty. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            12,
+            13
+          ],
+          "note": "Colour: Neutral charcoal keeps the deep blue and its lighter stripe groups dominant without another colour accent. Value: The somewhat lighter charcoal provides a modest lower boundary, still less distinct than light-grey denim. Silhouette: Straight utility denim and a curved untucked shirt hem describe a coherent casual arrangement, not a fit claim. Texture/detail: Cargo pockets and chest-pocket stitching share the detail budget with the fine woven stripes; the quiet lower colour helps. Character: Strong restrained casual character, with close dark values and unknown garment dimensions limiting certainty. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--olive-cargos": {
+        "recommendation": {
+          "title": "Olive Signal Lines",
+          "mood": "everyday",
+          "reason": "Intentional understated utility character, conditional on keeping the stripes visually fine rather than treating olive as a universal neutral. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            25,
+            16,
+            16,
+            11,
+            13
+          ],
+          "note": "Colour: Muted olive introduces an earthy counterweight to the cool navy while the blue stripe groups remain the smaller accent. Value: The middle-value olive separates the lower half from the darker shirt without bright competing blocks. Silhouette: Straight cargo denim supports the untucked band-collar shirt's casual line; actual width and length relationships are unmeasured. Texture/detail: Utility pockets and woven stripes can coexist, but both the chest pocket and leg pockets make this busier than plain denim. Character: Intentional understated utility character, conditional on keeping the stripes visually fine rather than treating olive as a universal neutral. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--light-grey-jeans": {
+        "recommendation": {
+          "title": "Silver Rule",
+          "mood": "everyday",
+          "reason": "The clearest graphic casual arrangement in this edit; it is restrained rather than unusually adventurous. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            13
+          ],
+          "note": "Colour: Light neutral grey gives the navy a clean frame and lets the light-blue grouped stripes read as an intentional small accent. Value: A clear light lower field separates the dark torso; the stripe groups hold the focal interest at the shirt. Silhouette: Straight plain denim avoids competing volume beneath the untucked shirt, although personal fit is not known. Texture/detail: Quiet denim grain supports the shirt weave, chest pocket and narrow stripes without another prominent construction motif. Character: The clearest graphic casual arrangement in this edit; it is restrained rather than unusually adventurous. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--reddish-brown-carpenter-jeans": {
+        "recommendation": {
+          "title": "Oxide Ruler",
+          "mood": "everyday",
+          "reason": "Characterful workwear-casual mix, held rather than promoted because the detailed lower and narrow-striped upper need real proportion review. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            24,
+            16,
+            15,
+            11,
+            13
+          ],
+          "note": "Colour: Muted reddish brown gives cool navy a warm counterweight; the light-blue stripe groups remain a small cool accent. Value: Both garments have substantial depth, so hue and stripe rhythm carry more separation than light-dark contrast. Silhouette: Owner-corrected relaxed baggy straight carpenter legs add volume below an untucked shirt; actual shirt width and clearance are unknown. Texture/detail: Carpenter patch/tool pockets and a hammer loop compete somewhat with the chest pocket and woven stripe rhythm. Character: Characterful workwear-casual mix, held rather than promoted because the detailed lower and narrow-striped upper need real proportion review. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--olive-green-carpenter-jeans": {
+        "recommendation": {
+          "title": "Forest Drafting",
+          "mood": "everyday",
+          "reason": "A conditional graphic utility look with a clear detail-and-volume reservation, not evidence that the actual garments fit poorly. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            14,
+            11,
+            12
+          ],
+          "note": "Colour: Dark muted olive and deep navy make a low-saturation earthy-cool pair with the blue stripe groups as the small highlight. Value: Close dark values limit the waist boundary; stripes supply upper structure but do not solve the low-value merge. Silhouette: The wider straight legs and broad hems make this the most bottom-heavy described carpenter option; the shirt's actual cut is unknown. Texture/detail: Long front panels, horizontal seams, tool pockets and the shirt's stripe groups use several competing lines. Character: A conditional graphic utility look with a clear detail-and-volume reservation, not evidence that the actual garments fit poorly. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--beige-pleated-joggers": {
+        "recommendation": {
+          "title": "Sand Ledger",
+          "mood": "everyday",
+          "reason": "Strong soft smart-casual character, qualified by unknown fabric weight and the concealed waistband rather than an invented tailored fit. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            13,
+            13
+          ],
+          "note": "Colour: Soft warm beige balances the cool navy and lets the light-blue grouped stripes remain a restrained accent. Value: The light lower field clearly separates the darker shirt while stripe groups direct attention to the torso. Silhouette: Relaxed straight or wide open hems support a casual untucked shirt; these are drawstring joggers, not tailored waist-pleated trousers. Texture/detail: Permanent sewn front pintucks echo the vertical stripe direction without introducing a competing print. Character: Strong soft smart-casual character, qualified by unknown fabric weight and the concealed waistband rather than an invented tailored fit. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--black-pleated-joggers": {
+        "recommendation": {
+          "title": "Nocturne Columns",
+          "mood": "everyday",
+          "reason": "Strong subdued evening-casual direction, limited by low-value separation and unknown actual drape. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            16,
+            13,
+            13
+          ],
+          "note": "Colour: Neutral black gives the navy stripe groups sole colour leadership without adding a third hue. Value: Black and deep navy stay close in value; the lighter grouped stripes supply torso definition but the waist boundary remains quiet. Silhouette: Relaxed open-hem pintuck joggers and the untucked shirt form a casual line, not a tucked tailored look. Texture/detail: Long raised sewn pintucks echo the vertical groups, while the chest pocket supplies a small interruption. Character: Strong subdued evening-casual direction, limited by low-value separation and unknown actual drape. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--navy-blue-pleated-joggers": {
+        "recommendation": {
+          "title": "Indigo Register",
+          "mood": "everyday",
+          "reason": "Considered tonal casual with a clear contrast reservation, not a matching-set or exact dye claim. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            24,
+            13,
+            16,
+            12,
+            12
+          ],
+          "note": "Colour: A darker navy lower repeats the shirt's blue family; light-blue stripe groups prevent a completely uniform colour field. Value: The two dark blue blocks merge at the waist, and the fine stripes cannot substitute for a clear hem boundary. Silhouette: Relaxed open-hem joggers support the untucked shirt, but dimensions and shirt-to-trouser volume are unknown. Texture/detail: Vertical pintucks and grouped stripes share direction; their distinction relies on the shirt's finer spacing and woven detail. Character: Considered tonal casual with a clear contrast reservation, not a matching-set or exact dye claim. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--olive-green-pleated-joggers": {
+        "recommendation": {
+          "title": "Field Notation",
+          "mood": "everyday",
+          "reason": "Intentional muted casual character, held because low value contrast and unknown drape remain genuine tradeoffs. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            25,
+            14,
+            16,
+            12,
+            13
+          ],
+          "note": "Colour: Dark earthy olive offsets the cool navy without a bright hue competing against the blue stripe groups. Value: Both principal fields are dark; subtle hue difference and the stripes carry separation rather than a light waist boundary. Silhouette: Relaxed open-hem joggers and a standalone untucked shirt describe a coherent casual silhouette with unknown actual clearance. Texture/detail: Sewn front pintucks repeat vertical direction while the patch pocket interrupts the stripes; no tailored waist pleats are inferred. Character: Intentional muted casual character, held because low value contrast and unknown drape remain genuine tradeoffs. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--brown-pleated-joggers": {
+        "recommendation": {
+          "title": "Umber Margins",
+          "mood": "everyday",
+          "reason": "Strong warm-cool casual direction, with exact weight, drape and pocket construction not established by the preview. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            12,
+            13
+          ],
+          "note": "Colour: Muted brown adds warm depth below the cool navy; narrow light-blue groups remain the restrained upper accent. Value: Brown is lighter than the shirt ground, creating a readable but not stark top-bottom division. Silhouette: Relaxed straight or wide open hems support an untucked shirt; concealed drawstring construction remains casual rather than tailored. Texture/detail: Permanent pintucks echo the stripes, with warm lower cloth giving the linear details a separate field. Character: Strong warm-cool casual direction, with exact weight, drape and pocket construction not established by the preview. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--grey-pleated-joggers": {
+        "recommendation": {
+          "title": "Pewter Index",
+          "mood": "everyday",
+          "reason": "Strong restrained composition, but no grey garment photograph was supplied and its dye/fabric appearance remains an explicit approximation. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            13,
+            13
+          ],
+          "note": "Colour: Neutral middle-light grey supports the deep blue and its light-blue grouped stripes without another hue. Value: The lighter joggers give a distinct lower boundary so the striped shirt remains the focal area. Silhouette: Relaxed straight or wide open hems keep the band-collar shirt casual; no tucked or tailored variant is credited. Texture/detail: Sewn front pintucks echo the stripe direction at a broader scale and leave the finer upper weave readable. Character: Strong restrained composition, but no grey garment photograph was supplied and its dye/fabric appearance remains an explicit approximation. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Deepwater Grid",
+          "mood": "everyday",
+          "reason": "Conditional tonal utility casual, not a matching-set claim or a reason to override the owner's dark-top/blue-denim reservation. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            23,
+            13,
+            15,
+            11,
+            12
+          ],
+          "note": "Colour: Dark indigo denim repeats the navy ground closely; the lighter grouped stripes provide the small blue accent. Value: Two deep blue fields have limited waist separation, so neither the stripe rhythm nor pocket stitching warrants a high hierarchy score. Silhouette: Relaxed wide straight cargo legs add lower volume beneath the untucked shirt; actual width and length balance is unknown. Texture/detail: Envelope-flap thigh pockets and contrasting stitching compete with the chest pocket and stripe groups more than plain denim. Character: Conditional tonal utility casual, not a matching-set claim or a reason to override the owner's dark-top/blue-denim reservation. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      },
+      "navy-striped-mandarin-shirt--blue-grey-carpenter-jeans": {
+        "recommendation": {
+          "title": "Slate Survey",
+          "mood": "everyday",
+          "reason": "Coherent cool utility casual, with unknown true weave and pocket/leg reconstruction in the reused preview remaining material limits. Held at rank zero pending the existing curation policy; authored rubric points are not a personal rating.",
+          "score": 0,
+          "status": "held",
+          "principle": "A fine grouped-stripe torso needs one quiet lower colour and a readable untucked boundary.",
+          "focalPoint": "Navy band-collar shirt with grouped light-blue stripes and a full button-through front."
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            15,
+            12,
+            13
+          ],
+          "note": "Colour: Muted blue-grey relates to the navy and lighter stripe groups without repeating the shirt's exact dark blue. Value: Slate is lighter than the navy ground, offering a controlled lower boundary while the striped torso leads. Silhouette: Relaxed baggy straight legs offer more volume than the plain-denim base; the untucked hem relationship remains an approximation. Texture/detail: Carpenter pockets and hammer loop add utility detail, but a quiet slate field keeps their competition with fine stripes manageable. Character: Coherent cool utility casual, with unknown true weave and pocket/leg reconstruction in the reused preview remaining material limits. Fibre, size, actual drape and personal fit remain unknown. Temporary reference creases are not scored as garment design.",
+          "version": "navy-grouped-stripe-mandarin-v1",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot (runtime model identity not exposed to this worker)",
+          "evidence": "Bounded review of the owner-designated true-colour reference and detail-only closeups, public-safe reconstructed product and actual pattern-preserving photographic previews; bottom construction from current owned metadata. No skin, body, pose, accessories or backdrop is scored."
+        }
+      }
+    }
   }
 ];
