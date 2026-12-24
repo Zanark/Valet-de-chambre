@@ -15,7 +15,7 @@ import { spendingView } from './spending-ui';
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const tabs = { daily: 'For you', pairings: 'Pairings', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', inventory: 'Inventory', colour: 'Colour guide', spending: 'Spending' };
+const tabs = { daily: 'For you', pairings: 'Pairings', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', inventory: 'Inventory', colour: 'Colour guide', spending: 'Spending', photos: 'Garment photographs', backup: 'Backup & storage' };
 const checkedFacts: Record<string, { fit: string; feel: string }> = checkedOvershirts;
 type Tab = keyof typeof tabs;
 const field = (data: FormData, name: string): string => String(data.get(name) ?? '').trim();
@@ -48,6 +48,7 @@ export class WardrobeTools {
   private spendingFilter = 'all';
   private spendingReturnFocus = 'spending-overview';
   private spendingFocusTags = false;
+  private maintenancePanels?: { photos: HTMLDetailsElement; backup: HTMLDetailsElement };
 
   constructor(private root: HTMLElement, private current: () => Outfit,
     private choose: (look: Outfit) => void, private changed: () => void,
@@ -67,6 +68,7 @@ export class WardrobeTools {
         return;
       }
       if (target.hasAttribute('data-open-backup')) {
+        this.tab = 'backup'; this.page = 0; this.render();
         const heading = this.root.querySelector<HTMLElement>('#backup-heading');
         const details = heading?.closest('details');
         if (heading && details) {
@@ -119,7 +121,13 @@ export class WardrobeTools {
     return structuredClone({
       data: this.state, storageWarning: this.notice,
       session: { notice: this.notice, error: this.error, message: this.message, activeTool: this.tab,
-        inputPolicy: 'owned-garments-and-outfit-ratings', automatic: true, formDrafts: captureFormDrafts(this.root) },
+        inputPolicy: 'owned-garments-and-outfit-ratings', automatic: true, formDrafts: {
+          ...captureFormDrafts(this.root),
+          ...(this.maintenancePanels ? {
+            ...captureFormDrafts(this.maintenancePanels.photos),
+            ...captureFormDrafts(this.maintenancePanels.backup),
+          } : {}),
+        } },
     });
   }
   ratingFor(look: Outfit): { value?: number; ready: boolean; temporary: boolean } {
@@ -282,7 +290,7 @@ export class WardrobeTools {
       ${pages > 1 ? `<nav class="tool-pages" aria-label="Outfit suggestion pages">${this.page ? action('previous-page', 'Previous looks') : ''}<span>Page ${this.page + 1} of ${pages}</span>${this.page + 1 < pages ? action('next-page', 'More looks') : ''}</nav>` : ''}`;
   }
   private view(): string {
-    if (this.tab === 'pairings') return '';
+    if (this.tab === 'pairings' || this.tab === 'photos' || this.tab === 'backup') return '';
     if (this.tab === 'inventory') return `${this.intro('Your garment inventory.', 'Construction, fabric and size notes for the clothes you own. Collection stays focused on garment images and names; these descriptions are not measured fit or calibrated colour.')}
       <section class="tool-card-grid" aria-label="Owned garment inventory">${wardrobe.map(item => {
         const checked = checkedFacts[item.id];
@@ -329,7 +337,7 @@ export class WardrobeTools {
   private maintenance(): string {
     return `<details class="tool-details"><summary>Garment photographs (optional)</summary><p>These replace pictures of existing owned garments only. New inventory is added through the wardrobe-update workflow. Your photos are resized locally and never uploaded.</p>
       <form id="garment-photo-form" class="tool-form"><label>Garment<select name="garment">${wardrobe.map(g => `<option value="${g.id}">${escape(g.name)}</option>`).join('')}</select></label><label>Garment photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label><button class="primary-button">Keep garment photo locally</button></form>
-      <div class="tool-actions">${wardrobe.filter(g => this.photoFor(g.id)).map(g => action('remove-photo', `Remove local ${g.name} photo`, `garment:${g.id}`)).join('')}</div></details>
+      <div class="tool-actions" data-photo-actions></div></details>
       <details class="tool-details" data-maintenance="backup"><summary id="backup-heading">Private backup, restore and storage limits</summary><p>Optional recovery, not a daily chore. Ratings, optional garment spending and shopping links, and photos stay in this browser&apos;s IndexedDB, do not sync and can be lost when browser data is cleared. Personal 1-5 ratings and all legacy diary, laundry, blocked-pair, calendar, board, reference and capsule records are retained in backups. Legacy records no longer guide automatic suggestions. Older backups without spending restore with no spending tags; blank costs remain unknown, not zero.</p>
       <p>Up to 40 photos; JPEG/PNG/WebP input, 12 MB and 32 MP each, resized locally to 1,200 pixels and recompressed without original metadata. Browser quota still applies. Backups include personal images: keep them private. Existing Saved outfits have their separate export.</p>
       <div class="tool-actions">${action('backup', 'Download private tools backup')}</div>
@@ -351,10 +359,32 @@ export class WardrobeTools {
     }));
     this.root.setAttribute('aria-busy', String(this.busy || !this.ready));
     this.root.innerHTML = `<header class="tools-heading"><p class="eyebrow">YOUR WARDROBE / ON AUTOPILOT</p><h2>Only clothes.<br><em>Only ratings.</em></h2><p>No diary, questionnaires or routine admin. The tools do the rest, without claiming to know what you wore.</p></header>
-      <nav class="tool-tabs" aria-label="Wardrobe tools">${Object.entries(tabs).map(([id, label]) => `<button data-tool="${id}" aria-pressed="${id === this.tab}" ${!this.ready ? 'disabled' : ''}>${label}</button>`).join('')}<button type="button" data-open-backup>Backup &amp; restore</button></nav>
+      <nav class="tool-tabs" aria-label="Wardrobe tools">${Object.entries(tabs).map(([id, label]) => `<button data-tool="${id}" aria-pressed="${id === this.tab}" ${!this.ready ? 'disabled' : ''}>${label}</button>`).join('')}</nav>
       <div class="tool-picker"><select id="tool-picker" aria-label="Wardrobe tool">${Object.entries(tabs).map(([id, label]) => `<option value="${id}" ${id === this.tab ? 'selected' : ''}>${label}</option>`).join('')}</select><button type="button" data-open-backup>Backup &amp; restore</button></div>
       <p class="notice" role="status" ${this.notice ? '' : 'hidden'}>${escape(this.notice)}</p><p class="tool-error" role="alert" ${this.error ? '' : 'hidden'}>${escape(this.error)}</p><p class="tool-message" role="status" ${this.message ? '' : 'hidden'}>${escape(this.message)}</p>
-      <div class="tool-content" id="tool-${this.tab}" tabindex="0" role="region" aria-label="${tabs[this.tab]} workspace"><div class="tool-body">${this.ready ? this.view() : '<p role="status">Opening your private wardrobe tools...</p>'}${this.ready ? this.maintenance() : ''}</div></div>`;
+      <div class="tool-content" id="tool-${this.tab}" tabindex="0" role="region" aria-label="${tabs[this.tab]} workspace"><div class="tool-body">${this.ready ? this.view() : '<p role="status">Opening your private wardrobe tools...</p>'}</div></div>`;
+    if (this.ready) {
+      // Reuse optional forms so switching tools retains selected files and recovery drafts.
+      if (!this.maintenancePanels) {
+        const container = document.createElement('div');
+        container.innerHTML = this.maintenance();
+        const [photos, backup] = container.querySelectorAll<HTMLDetailsElement>(':scope > details');
+        this.maintenancePanels = { photos, backup };
+      }
+      this.maintenancePanels.photos.querySelector('[data-photo-actions]')!.innerHTML =
+        wardrobe.filter(g => this.photoFor(g.id)).map(g => action('remove-photo', `Remove local ${g.name} photo`, `garment:${g.id}`)).join('');
+      for (const panel of Object.values(this.maintenancePanels)) {
+        for (const form of panel.querySelectorAll<HTMLFormElement>('form')) {
+          if (this.resetForms.has(form.id)) form.reset();
+        }
+        panel.querySelectorAll('button').forEach(button => { button.disabled = this.busy; });
+      }
+      if (this.tab === 'photos' || this.tab === 'backup') {
+        const panel = this.maintenancePanels[this.tab];
+        panel.open = true;
+        this.root.querySelector('.tool-body')!.append(panel);
+      }
+    }
     // Keep the original controls and pager alive across tool changes.
     this.pairings.element.hidden = this.tab !== 'pairings' || !this.ready;
     this.root.querySelector('.tool-body')!.prepend(this.pairings.element);

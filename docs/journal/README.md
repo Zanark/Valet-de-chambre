@@ -1,5 +1,23 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - Maintenance needed an address
+
+Living **v214-maintenance-needed-an-address** follows the owner's screenshot
+of the same two optional panels beneath every Tools workspace. Garment
+photographs and Backup & storage become independent destinations, while
+retained panel elements protect unfinished file selections. Export still
+reports draft metadata without including unsubmitted file contents. Recovery
+remains reachable when ratings cannot be read. The first run catches a missed
+navigation; the next exposes retained backup buttons that never unlock after
+a download. Explicit busy-state synchronization repairs that real defect.
+Final build208domains/67 affected Edge cases pass; the fresh complete address
+is **http://127.0.0.1:5188/Valet-de-chambre/** and seven actual-host journeys
+pass52.1s. Light desktop/phone captures are inspected.1144verified mirrors
+are removed with5270protected hashes/47indexes/older hosts/rootdist unchanged;
+final plan0 and actual immutable image routes verified. Reviewed source
+publication follows; this is not resumed public-release investigation.
+Frozen editions and the existing diagram-production blocker remain unchanged.
+
 ## 24 December 2026 - Same fit does not mean the same record
 
 Living **v213-same-fit-new-colour** follows the mauve cargo-jogger request after

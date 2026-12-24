@@ -349,6 +349,7 @@ test('shared pictures keep separate personal ratings and private backups validat
   await useSaved(page, charcoal); await expect(current(page)).toContainText('Rate outfit');
   await click(page, current(page)); await rate(page, 4);
   await page.locator('[data-nav=tools]').click();
+  await tool(page, 'backup');
   const pending = page.waitForEvent('download');
   await click(page, page.getByRole('button', { name: 'Download private tools backup', includeHidden: true }));
   const filename = await (await pending).path(); if (!filename) throw new Error('No private backup download.');

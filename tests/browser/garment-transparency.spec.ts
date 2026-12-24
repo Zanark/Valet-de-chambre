@@ -178,6 +178,7 @@ test('model photographs and stored local photo overrides retain their source and
     await expect(page.locator('#compare-left-result .garment-wallpaper')).toHaveCount(0);
   }
   await page.locator('.topbar [data-nav=tools]').click();
+  await tool(page, 'photos');
   const fixture = await page.evaluate(() => {
     const canvas = document.createElement('canvas'); canvas.width = canvas.height = 64;
     const context = canvas.getContext('2d')!;

@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { initialLife, validateLife, type LifeState } from '../../src/life';
 import type { Outfit } from '../../src/wardrobe';
-import { click, screen } from './viewport-helpers';
+import { click, screen, tool } from './viewport-helpers';
 
 export async function readStored(page: Page): Promise<unknown> {
   return page.evaluate(async () => {
@@ -21,6 +21,8 @@ export async function privateState(page: Page): Promise<LifeState> {
 }
 export async function restorePrivate(page: Page, data: LifeState): Promise<void> {
   const revision = (await privateState(page)).revision;
+  const previous = await page.locator('[data-tool][aria-pressed=true]').getAttribute('data-tool');
+  await tool(page, 'backup');
   await (await screen(page, page.locator('#restore-form [name=backup]'))).setInputFiles({
     name: 'legacy-private-fixture.json', mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ format: 'valet-private-tools', version: 1, data: validateLife(data) })),
@@ -29,6 +31,7 @@ export async function restorePrivate(page: Page, data: LifeState): Promise<void>
   await click(page, page.getByRole('button', { name: 'Restore private tools backup', exact: true }));
   await expect.poll(async () => (await privateState(page)).revision).toBe(revision + 1);
   await expect(page.locator('.tool-message')).toContainText('restored');
+  if (previous && previous !== 'backup') await tool(page, previous);
 }
 export async function restoreLegacyOutfit(page: Page, look: Outfit, note: string): Promise<void> {
   const data = await privateState(page);

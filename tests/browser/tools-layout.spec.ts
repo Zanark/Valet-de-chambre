@@ -95,9 +95,9 @@ test('automatic Tools preserve complete imagery, disclosure navigation and uncra
       await page.locator('[data-palette]').first().locator('summary').click();
       await expect(page.locator('[data-palette]').first()).toContainText('Watch for:');
       await bounds(page);
-      const backup = page.locator(size.width <= 700 ? '.tool-picker [data-open-backup]' : '.tool-tabs [data-open-backup]');
+      const backup = page.locator(size.width <= 700 ? '.tool-picker [data-open-backup]' : '.tool-tabs [data-tool=backup]');
       await backup.focus(); await page.keyboard.press('Enter');
-      await expect(page.locator('#backup-heading')).toBeFocused();
+      await expect(size.width <= 700 ? page.locator('#backup-heading') : page.locator('[data-tool=backup]')).toBeFocused();
       await expect(page.locator('#restore-form')).toBeVisible();
       await bounds(page);
     }

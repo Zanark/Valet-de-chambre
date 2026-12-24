@@ -67,6 +67,7 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
   await page.locator('#search').fill('ribbed');
   await page.locator('[data-category=top]').click();
   await page.locator('[data-nav=tools]').click();
+  await tool(page, 'photos');
   await select(page, page.locator('#garment-photo-form [name=garment]'), 'grey-ribbed');
   await (await screen(page, page.locator('#garment-photo-form [name=photo]'))).setInputFiles({
     name: 'pending-fixture.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('UNSUBMITTED-PHOTO-CONTENTS'),

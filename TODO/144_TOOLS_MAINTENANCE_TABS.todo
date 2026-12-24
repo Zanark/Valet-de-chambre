@@ -1,0 +1,23 @@
+# Optional maintenance gets its own Tools workspaces
+
+Status: IN_PROGRESS
+Milestone: Independent destinations qualified by build/208 domains/67 affected Edge cases and seven actual5188 journeys; reviewed source publication next
+Dependencies: Existing Tools navigation, private garment-photo overrides, version1 private backups and preference handoff
+Purpose: Stop repeating the optional photo and recovery sections under every Tools workspace. The owner's screenshot identifies these as separate destinations, not ongoing outfit inputs.
+Tasks:
+- [x] Add both destinations to shared desktop/mobile navigation and remove the unconditional maintenance footer.
+- [x] Keep only the selected maintenance panel mounted, preserving native file selections and confirmation drafts between tools.
+- [x] Preserve draft metadata in preference exports, existing photo limits/processing, legacy backup records and explicit restore confirmation.
+- [x] Keep recovery available when private ratings cannot be read; retain the mobile recovery shortcut and accessible selected state.
+- [x] Pass affected browser checks, including independent panels, uploads, downloads, restore, export, storage failures, keyboard navigation and responsive bounds.
+- [x] Verify and hand over a complete fresh protected local address without restarting an existing host.
+- [ ] Update living book/journal, actual issue/Project tracking, reviewed source publication and final verified-image custody.
+Acceptance criteria: Normal tools contain neither maintenance form. Each new destination contains only its own form and disclosures. Leaving and returning retains unfinished file selections without committing them. Submitting or removing a photo updates existing consumers; restoring explicitly replaces only private-tools data. Personal ratings, Saved, theme and historical records retain existing boundaries. Build/domain/affected Edge checks pass at unchanged deadlines. Local/source delivery is separate from the owner's paused Actions/public-release follow-up.
+Completion evidence: src/tools.ts; tests/browser/tools.spec.ts, preferences-export.spec.ts, private-fixtures.ts and directly affected consumer/layout journeys. Isolated final build208domains/67 affected browsers pass; actual http://127.0.0.1:5188/Valet-de-chambre/ serves exact tested index/JS/CSS, listener48952, and seven selected real-host journeys pass52.1s, zero skipped/unexpected/flaky/errors. Actual light desktop/phone maintenance captures inspected. Eleven app/test files match candidate bytes.1144 verified mirrors/288439874logical bytes removed,5270 protected hashes/47 nested indexes unchanged; final plan0, actual old-image absence and both root/Pages302-to-pinned200/CORS*/hash verified. Private current-task receipts stay in .local/tools-maintenance-tabs; prior mauve qualification and frozen book/journal editions remain unchanged.
+Completion log:
+- 2026-12-25T00:46:53.2329106+05:30 - Final67-case affected Edge gate passes13.6m; new isolated protected5188 and all seven actual-host photo/backup/export/draft/recovery/keyboard cases pass52.1s. Post-validation custody confirms every planned file absent and all5270 protected hashes unchanged. BookS232/journalv214 updated; issue143/Project22 remain In Progress until source publication is independently verified. Existing5187/older hosts/rootdist untouched; public/Actions pause remains.
+- 2026-12-25T00:33:09.0098358+05:30 - The next browser run finds retained backup buttons still disabled after action locking. Explicitly synchronize retained buttons with busy state; fresh build208domains and all six focused workspace/draft/recovery/removal/keyboard cases pass. Final67 affected browser cases running; first35-pass interrupted attempt and initial missed-navigation failure remain separate.
+- 2026-12-25T00:07:18.737+05:30 - Owner asks for independent tabs for the two optional sections repeated throughout Tools.
+- 2026-12-25T00:21:48.1859914+05:30 - Isolated production build and208 domain checks pass. First affected browser attempt exposes one missed photo-workspace navigation in the transparency fixture; retained failure, precise fixture correction and fresh complete83-case run. No deadline relaxation, active-host replacement or public/Actions investigation.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/143

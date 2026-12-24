@@ -1,7 +1,7 @@
 import { wardrobeCounts } from '../wardrobe-counts';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { bounds, click, enter, screen, select, setTheme } from './viewport-helpers';
+import { bounds, click, enter, screen, select, setTheme, tool } from './viewport-helpers';
 
 test('Compare follows The look before All outfits and changes only the chosen side without saving an outfit', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
@@ -46,6 +46,7 @@ test('comparison defaults to recoloured models for unpictured layers and preserv
   expect(await page.locator('#compare-left-result [data-board-piece]').evaluateAll(nodes =>
     nodes.map(node => (node as HTMLElement).dataset.boardPiece))).toEqual(['red-tee', 'white-half-sleeve', 'black-cargos']);
   await page.locator('[data-nav=tools]').first().click();
+  await tool(page, 'photos');
   await select(page, page.locator('#garment-photo-form select'), 'red-tee');
   await (await screen(page, page.locator('#garment-photo-form input'))).setInputFiles(
     path.join(process.cwd(), 'public', 'editorial', 'garments', 'transparent', 'red-tee.webp'));

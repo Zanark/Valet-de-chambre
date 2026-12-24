@@ -1,5 +1,42 @@
 # Current release and historical README qualification
 
+## 25 December: optional maintenance has its own destinations
+
+The owner's screenshot identifies the repeated photo and recovery panels under
+every Tools workspace. **Garment photographs** and **Backup & storage** now have
+their own desktop buttons and mobile-picker entries. Only the selected panel
+is mounted; ordinary tools contain neither form. The mobile recovery shortcut
+selects the genuine backup workspace and focuses its disclosure.
+
+The two retained panel elements preserve unsubmitted file selections and
+replacement confirmation across tool changes. Successful submissions reset
+their form, and photo-removal controls reflect current private state. Preference
+handoffs include metadata from detached drafts, never their pending file bytes.
+Recovery remains available before the private-ratings readability gate.
+Existing local photos, version1 backups, legacy records, Saved and theme keep
+their separate existing contracts. No data migration or questionnaire is added.
+
+The first browser attempt catches a missed transparency-fixture navigation.
+The next finds a real retained-button bug: the old renderer had relied on
+recreating disabled controls to unlock them after a backup download.
+Explicit busy-state synchronization fixes it. Both failures remain recorded.
+Final production build,208 domain checks and all67 affected Edge cases pass,
+with zero skipped/unexpected/flaky/errors and unchanged deadlines.
+
+The fresh complete local address is
+**http://127.0.0.1:5188/Valet-de-chambre/**, listener48952, serving the
+protected tools-maintenance-tabs-v1 build. Its exact index/JS/CSS and seven
+actual-host draft/photo/backup/export/recovery/keyboard journeys pass52.1s.
+Actual light desktop/phone maintenance captures are inspected. All eleven
+changed app/test files byte-match the qualified candidate.1144 verified
+mirror files/288439874logical bytes are removed; all5270 protected hashes
+and47 existing nested indexes remain unchanged. Final plan0, physical old
+image absence and both root/Pages302-to-immutable200/CORS*/hash are verified.
+Existing5187/older hosts and rootdist remain untouched. TODO144/actual
+issue143/Project22 stay In Progress until reviewed source publication.
+Actions/public investigation remains explicitly paused; no deployment,
+human acceptance or new frozen PDF is claimed.
+
 ## 24 December: same fit, a new mauve identity
 
 Completed repair source `27c577c1bfca25f98cee86fd34cd1833ae53a396`

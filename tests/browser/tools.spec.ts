@@ -42,14 +42,14 @@ test('colour guide exposes contextual research, exact scores and keyboard-return
   expect(externalRequests).toEqual([]);
 });
 
-test('all tools work without questionnaires and only optional garment or recovery forms remain', { tag: '@onboarding-inventory' }, async ({ page }) => {
+test('automatic tools contain neither questionnaires nor repeated optional maintenance forms', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await openTools(page);
   await expect(page.locator('#tool-daily .tool-card')).toHaveCount(6);
   await expect(page.locator('#tool-daily')).toContainText('even before your first rating');
   for (const id of ['board', 'diary', 'daily', 'inspiration', 'capsule', 'purchase', 'colour']) {
     await tool(page, id);
     expect(await page.locator('.tool-content form').evaluateAll(forms => forms.map(form => form.id).sort()))
-      .toEqual(['garment-photo-form', 'restore-form']);
+      .toEqual([]);
     await expect(page.locator('.tool-content input[type=date],.tool-content textarea,.tool-content input[type=number]')).toHaveCount(0);
     await expect(page.locator('.tool-content [data-laundry]')).toHaveCount(0);
   }
@@ -58,6 +58,41 @@ test('all tools work without questionnaires and only optional garment or recover
   await expect(page.locator('.automatic-stats')).toContainText(String(wardrobeCounts.groups));
   expect((await privateState(page)).diary).toEqual([]);
 });
+
+for (const width of [1440, 390]) {
+  test(`photos and backup have exclusive Tools workspaces and retain unsubmitted drafts at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 }); await openTools(page);
+    await tool(page, 'photos');
+    await expect(page.locator('[data-tool=photos]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-picker')).toHaveValue('photos');
+    await expect(page.locator('#garment-photo-form')).toBeVisible();
+    await expect(page.locator('#restore-form')).toHaveCount(0);
+    await select(page, page.locator('#garment-photo-form select'), 'sand-tee');
+    await page.locator('#garment-photo-form input').setInputFiles(photo);
+    await bounds(page);
+    await tool(page, 'backup');
+    await expect(page.locator('[data-tool=backup]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#tool-picker')).toHaveValue('backup');
+    await expect(page.locator('#restore-form')).toBeVisible();
+    await expect(page.locator('#garment-photo-form')).toHaveCount(0);
+    await page.locator('#restore-form [name=backup]').setInputFiles({
+      name: 'pending-backup.json', mimeType: 'application/json', buffer: Buffer.from('{}'),
+    });
+    await (await screen(page, page.locator('#restore-form [name=confirm]'))).check();
+    await bounds(page);
+    for (const id of ['daily', 'pairings', 'combinations', 'diary', 'board', 'inspiration', 'capsule', 'purchase', 'inventory', 'colour', 'spending']) {
+      await tool(page, id);
+      await expect(page.locator('#garment-photo-form,#restore-form')).toHaveCount(0);
+    }
+    await tool(page, 'photos');
+    await expect(page.locator('#garment-photo-form select')).toHaveValue('sand-tee');
+    expect(await page.locator('#garment-photo-form input').evaluate((input: HTMLInputElement) => input.files?.[0]?.name)).toBe('sand-tee.webp');
+    await tool(page, 'backup');
+    await expect(page.locator('#restore-form [name=confirm]')).toBeChecked();
+    expect(await page.locator('#restore-form [name=backup]').evaluate((input: HTMLInputElement) => input.files?.[0]?.name)).toBe('pending-backup.json');
+    expect((await privateState(page)).photos).toEqual({});
+  });
+}
 
 test('rating a suggestion updates personal ordering and exclusion without changing AI scores or losing keyboard focus', async ({ page }) => {
   await openTools(page);
@@ -150,11 +185,12 @@ test('legacy diary, blocks, laundry and plans survive but cannot suppress curren
 });
 
 test('actual garment-photo overrides persist across the automatic tools, Collection and all-outfit boards', async ({ page }) => {
-  await openTools(page); await tool(page, 'board');
+  await openTools(page); await tool(page, 'photos');
   await select(page, page.locator('#garment-photo-form select'), 'sand-tee');
   await (await screen(page, page.locator('#garment-photo-form input'))).setInputFiles(photo);
   await click(page, page.locator('#garment-photo-form button'));
   await expect(page.locator('.tool-message')).toHaveText('Garment photo kept in this browser.');
+  await tool(page, 'board');
   await expect(page.locator('.automatic-board [data-board-piece=sand-tee] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
   await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click(); await tool(page, 'board');
   await expect(page.locator('.automatic-board [data-board-piece=sand-tee] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
@@ -165,6 +201,23 @@ test('actual garment-photo overrides persist across the automatic tools, Collect
   await expect(page.locator('#board-grid [data-board-piece=sand-tee] img').first()).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
   await page.locator('#board-grid [data-open-board]').first().click();
   await expect(page.locator('#board-detail [data-board-piece=sand-tee] img')).toHaveAttribute('src', /^data:image\/jpeg;base64,/);
+});
+
+test('photo workspace clears submitted files and refreshes local-photo removal controls', async ({ page }) => {
+  await openTools(page); await tool(page, 'photos');
+  await select(page, page.locator('#garment-photo-form select'), 'sand-tee');
+  await page.locator('#garment-photo-form input').setInputFiles(photo);
+  await click(page, page.locator('#garment-photo-form button'));
+  await expect(page.locator('.tool-message')).toContainText('kept in this browser');
+  await expect(page.locator('#garment-photo-form input')).toHaveValue('');
+  await expect(page.locator('#garment-photo-form button')).toBeEnabled();
+  const remove = page.locator('[data-action=remove-photo][data-id="garment:sand-tee"]');
+  await click(page, remove);
+  await expect(page.locator('.tool-message')).toContainText('removed');
+  await expect(remove).toHaveCount(0);
+  expect((await privateState(page)).photos['garment:sand-tee']).toBeUndefined();
+  await tool(page, 'board');
+  await expect(page.locator('.automatic-board [data-board-piece=sand-tee] img')).not.toHaveAttribute('src', /^data:/);
 });
 
 test('late image loads retain native scroll and focus, and paging returns focus to a usable control', async ({ page }) => {
@@ -206,6 +259,7 @@ test('backups preserve legacy records and reject remote-image replacement withou
   await openTools(page);
   await restoreLegacyOutfit(page, { topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' }, 'Retained history');
   const before = await privateState(page);
+  await tool(page, 'backup');
   const pending = page.waitForEvent('download');
   await click(page, page.getByRole('button', { name: 'Download private tools backup', exact: true, includeHidden: true }));
   const filename = await (await pending).path(); if (!filename) throw new Error('No backup download.');
@@ -227,12 +281,15 @@ test('unreadable private storage pauses personalised tools without breaking the 
   await expect(page.locator('#tools-view .notice')).toContainText('Existing data was not replaced');
   await expect(page.locator('#tool-daily')).toContainText('suggestions are paused');
   await expect(page.locator('#tool-daily .tool-card')).toHaveCount(0);
+  await tool(page, 'backup');
+  await expect(page.locator('#restore-form')).toBeVisible();
+  await expect(page.locator('#garment-photo-form')).toHaveCount(0);
   await page.locator('.tabs [data-nav=studio]').click(); await click(page, page.locator('#save-look'));
   await expect(page.locator('#save-look')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('SVG garment input is rejected and photo quota failures remain visibly unsaved', async ({ page }) => {
-  await openTools(page);
+  await openTools(page); await tool(page, 'photos');
   await (await screen(page, page.locator('#garment-photo-form input'))).setInputFiles({
     name: 'bad.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"/>'),
   });
@@ -247,7 +304,10 @@ test('SVG garment input is rejected and photo quota failures remain visibly unsa
 
 test('a stale second tab cannot overwrite a committed first-tab garment photo', async ({ page, context }) => {
   await openTools(page); const other = await context.newPage(); await openTools(other);
-  for (const target of [page, other]) await (await screen(target, target.locator('#garment-photo-form input'))).setInputFiles(photo);
+  for (const target of [page, other]) {
+    await tool(target, 'photos');
+    await (await screen(target, target.locator('#garment-photo-form input'))).setInputFiles(photo);
+  }
   await click(page, page.locator('#garment-photo-form button'));
   await expect(page.locator('.tool-message')).toContainText('in this browser');
   const before = await privateState(page);
@@ -258,6 +318,7 @@ test('a stale second tab cannot overwrite a committed first-tab garment photo', 
 
 test('optional photo requirements and backup navigation retain keyboard focus', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 }); await openTools(page);
+  await tool(page, 'photos');
   await click(page, page.locator('#garment-photo-form button'));
   await expect(page.locator('#garment-photo-form input')).toBeFocused();
   await expect(page.locator('.tool-message')).toBeHidden();
@@ -278,6 +339,7 @@ test('corrupt private state is not replaced by a visit-only photo change', async
   });
   await page.reload(); await enter(page); await page.locator('[data-nav=tools]').click();
   await expect(page.locator('#tools-view .notice')).toContainText('Existing data was not replaced');
+  await tool(page, 'photos');
   await (await screen(page, page.locator('#garment-photo-form input'))).setInputFiles(photo);
   await click(page, page.locator('#garment-photo-form button'));
   await expect(page.locator('.tool-message')).toContainText('not saved');

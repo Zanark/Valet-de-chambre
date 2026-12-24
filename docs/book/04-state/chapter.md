@@ -84,6 +84,47 @@ private tools. Chapter 6 adds a separate IndexedDB snapshot with photos,
 revision checks and deliberately confirmed private-backup replacement. Its
 restore does not import or replace these legacy Saved outfits.
 
+## A destination can change without discarding its draft
+
+Optional maintenance is not an outfit input. The owner noticed that garment
+photographs and private recovery appeared beneath every tool. Both now have
+their own destinations in the shared desktop buttons and mobile picker:
+**Garment photographs** and **Backup & storage**. Ordinary tools mount neither
+form, and each maintenance workspace mounts only its own panel. [S232]
+
+Moving markup alone would introduce a different failure. A file input owns
+its selected `File` objects; rebuilding an empty form after every tab change
+would lose an unfinished upload or restore selection. `WardrobeTools` instead
+retains the two panel elements and mounts the selected one. Successful
+submission explicitly resets the appropriate form, while photo-removal actions
+are regenerated from the current private state. Retained buttons also need an
+explicit busy-state update: the old renderer unlocked actions by replacing
+their disabled elements, so keeping those elements initially left backup
+controls disabled after a download. The repeated download/restore regression
+caught that real failure. This changes presentation,
+not the IndexedDB schema, garment identity or backup format.
+
+**Worked example CH04-MAINTENANCE-DRAFT.** Select a sand T-shirt photo, open
+Backup & storage and select a backup with its replacement checkbox checked.
+Visit an ordinary tool, then return to each maintenance destination. Both
+file selections must survive; no private record should have been written.
+The comprehensive preference handoff reads metadata from both retained
+panels, including the detached one. It describes pending files but never
+exports their unsubmitted contents.
+
+**Changed condition CH04-MAINTENANCE-RECOVERY.** IndexedDB cannot be read.
+Should recovery disappear with personalized suggestions? No. The two
+maintenance destinations are selected before the saved-ratings availability
+gate. Storage failures remain visible, and the mobile recovery shortcut now
+selects the genuine backup workspace before focusing its disclosure. It
+does not promise that blocked browser storage can accept a restore.
+
+**Check your model.** Is a retained upload a saved photograph? No: it is
+transient state until successful submission. Is a downloaded comprehensive
+handoff a restore file? Still no: version1 private-tools backup and explicitly
+confirmed restore retain their separate existing contract. The source change
+and its scoped tests do not establish deployment or human acceptance.
+
 ## Optional spending belongs to the private snapshot
 
 The Spending tab adds information about an already owned garment, not a way

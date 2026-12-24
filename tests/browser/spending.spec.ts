@@ -120,6 +120,7 @@ test('private backup and preference handoff include finance and every legacy fie
   await page.locator('#spending-save').click();
   await expect(page.locator('.tool-message')).toContainText('in this browser');
   const kept = await privateState(page);
+  await tool(page, 'backup');
   const backupPending = page.waitForEvent('download');
   await click(page, page.getByRole('button', { name: 'Download private tools backup', exact: true }));
   const backup = await backupPending, backupPath = (await backup.path())!;

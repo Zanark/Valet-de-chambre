@@ -228,6 +228,7 @@ for (const size of [
         }
       }
       for (const id of ['garment-photo-form', 'restore-form']) {
+        await tool(page, id === 'garment-photo-form' ? 'photos' : 'backup');
         await screen(page, page.locator(`#${id}`));
         await capture(`${theme}/${id}`);
       }
@@ -291,6 +292,7 @@ test('storage, image, maintenance and export failures keep readable layouts and 
         await page.locator('[data-nav=tools]').first().click();
         await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
         census.push(await inspect(page, `${label}/storage-unreadable`));
+        await tool(page, 'backup');
         await (await screen(page, page.locator('#restore-form [name=backup]'))).setInputFiles({
           name: 'invalid-private-tools-backup.json', mimeType: 'application/json', buffer: Buffer.from('{}'),
         });

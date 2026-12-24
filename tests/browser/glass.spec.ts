@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { fashionDirections } from '../../src/fashion';
 import { wardrobe } from '../../src/wardrobe';
 import jpeg from 'jpeg-js';
-import { bounds, choosePieces, click, enter, openOptions, openPanel, screen, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, openPanel, screen, setTheme, tool } from './viewport-helpers';
 
 async function material(page: Page) {
   return page.locator('.wardrobe').evaluate(element => {
@@ -724,6 +724,7 @@ test('cards, controls and preview use the same material without extra opaque fra
     expect(presentation.wall).not.toBe('#e9e8e3');
     if (theme === 'dark') expect(Number.parseInt(presentation.wall.slice(1, 3), 16)).toBeLessThan(140);
     await page.locator('[data-nav=tools]').click();
+    await tool(page, 'photos');
     const field = page.locator('#garment-photo-form select');
     await expect(field).toBeAttached();
     await screen(page, field);
