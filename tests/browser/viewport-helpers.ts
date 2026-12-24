@@ -49,40 +49,46 @@ export async function openPanel(page: Page, panel: string): Promise<void> {
   }
 }
 
+function screenContext(element: Element) {
+  const details = element.closest<HTMLDetailsElement>('details.style-family');
+  const summary = element.closest('summary');
+  let closedToolAncestor = false;
+  for (let ancestor = summary?.parentElement?.parentElement ?? element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+    if (ancestor.matches('details:not([open])')) closedToolAncestor = true;
+  }
+  const unit = element.closest<HTMLElement>('[data-screen]');
+  const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,.tool-content');
+  const navigation = host?.id === 'garments' ? '#inventory-pages'
+    : host?.id === 'saved-grid' ? '#saved-pages'
+    : host?.id === 'stylist-pages' ? '#stylist-navigation'
+    : host?.id === 'about-pages' ? '#about-navigation' : '#tools-view .screen-pager';
+  return {
+    panel: element.closest('.wardrobe') ? 'wardrobe' : element.closest('.combinations') ? 'combinations'
+      : element.closest('.stylist') ? 'stylist' : element.closest('.outfit-desk') ? 'preview' : undefined,
+    visiblePanel: element.closest('section,aside')?.checkVisibility(),
+    family: details && !details.open && !summary ? details.dataset.styleFamily : undefined,
+    collectionTypes: !!element.closest('#collection-types') && !document.querySelector<HTMLDetailsElement>('#collection-type-picker')?.open,
+    tool: !!element.closest('.tool-content') && closedToolAncestor,
+    summary: !!summary,
+    scroll: !!element.closest('#garments,#combination-pages,.tool-content'),
+    place: unit ? { page: unit.dataset.screen!, navigation } : undefined,
+  };
+}
+
 export async function screen(page: Page, locator: Locator): Promise<Locator> {
   await locator.waitFor({ state: 'attached' });
-  const context = await locator.evaluate(element => {
-    const details = element.closest<HTMLDetailsElement>('details.style-family');
-    return {
-      panel: element.closest('.wardrobe') ? 'wardrobe' : element.closest('.combinations') ? 'combinations'
-        : element.closest('.stylist') ? 'stylist' : element.closest('.outfit-desk') ? 'preview' : undefined,
-      visiblePanel: element.closest('section,aside')?.checkVisibility(),
-      family: details && !details.open && !element.closest('summary') ? details.dataset.styleFamily : undefined,
-      collectionTypes: !!element.closest('#collection-types'),
-      tool: !!element.closest('.tool-content'),
-      scroll: !!element.closest('#garments,#combination-pages,.tool-content'),
-    };
-  });
+  const context = await locator.evaluate(screenContext);
+  const changed = (context.panel && !context.visiblePanel) || context.family || context.collectionTypes || context.tool;
   if (context.panel && !context.visiblePanel) await openPanel(page, context.panel);
   if (context.family) await page.locator(`[data-style-family="${context.family}"]>summary`).click();
-  if (context.collectionTypes) {
-    const picker = page.locator('#collection-type-picker');
-    if (!await picker.evaluate(element => (element as HTMLDetailsElement).open)) await picker.locator('summary').click();
-  }
+  if (context.collectionTypes) await page.locator('#collection-type-picker>summary').click();
   if (context.tool) {
-    for (const summary of (await locator.locator('xpath=ancestor::details[not(@open)]/summary').all()).reverse()) {
-      await summary.click();
-    }
+    const ancestors = context.summary
+      ? 'xpath=ancestor-or-self::summary/parent::details/ancestor::details[not(@open)]/summary'
+      : 'xpath=ancestor::details[not(@open)]/summary';
+    for (const summary of (await locator.locator(ancestors).all()).reverse()) await summary.click();
   }
-  const place = await locator.evaluate(element => {
-    const unit = element.closest<HTMLElement>('[data-screen]');
-    const host = unit?.closest('#garments,#saved-grid,#stylist-pages,#about-pages,.tool-content');
-    const navigation = host?.id === 'garments' ? '#inventory-pages'
-      : host?.id === 'saved-grid' ? '#saved-pages'
-      : host?.id === 'stylist-pages' ? '#stylist-navigation'
-      : host?.id === 'about-pages' ? '#about-navigation' : '#tools-view .screen-pager';
-    return unit ? { page: unit.dataset.screen!, navigation } : undefined;
-  });
+  const place = changed ? (await locator.evaluate(screenContext)).place : context.place;
   if (place) await page.locator(`${place.navigation} select`).selectOption(place.page);
   await expect(locator).toBeVisible();
   if (context.scroll) await locator.scrollIntoViewIfNeeded();

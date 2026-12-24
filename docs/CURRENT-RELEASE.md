@@ -1,5 +1,25 @@
 # Current release and historical README qualification
 
+## 24 December: hosted timing failures repaired without dropping coverage
+
+Source`2d20859b48b499d7b699ca0f1e8b593f0a1500b8` does not deploy:
+[Website51573600968](https://github.com/Zanark/Valet-de-chambre/actions/runs/51573600968)
+passes build and six browser shards, but glass persistence exceeds30s and
+the2457px exhaustive formatting journey exceeds180s. Deployment is skipped.
+
+The test-navigation helper was opening a disclosure's own summary before
+the caller clicked it closed. Exclude that owning disclosure, reuse one DOM
+snapshot unless structural navigation changes it, and explicitly require
+every Colour guide disclosure open. Native keyboard tests retain one-step
+ArrowRight coverage and use PageUp for the midpoint instead of100 separately
+awaited presses. No application behavior, timeout, viewport or surface is removed.
+
+Six focused Edge cases pass, including both native keyboard/persistence tests
+and complete2457/320/844px formatting in68.875/63.499/66.799s. Ten further
+navigation, sorting, full-button pixel, thumbnail, Today and visible-failure
+journeys pass. These are local results for the harness repair, not another
+hosted success. Public delivery and final custody remain pending.
+
 ## 24 December:86 garments delivered; olive brown-cut correction qualified locally
 
 The four remaining garments are genuinely deployed together:

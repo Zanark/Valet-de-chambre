@@ -9,6 +9,31 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A helper must not reverse the interaction being tested
+
+The next Website passes build and six browser shards but stops on two timing
+limits [S227]. Its exhaustive audit reaches the dark Colour guide before180s;
+completed surfaces show no formatting defects. That is evidence to inspect
+navigation cost, not permission to increase the deadline or call unvisited
+surfaces correct.
+
+The shared helper opens closed ancestors so a target becomes reachable.
+For a summary, however, its own disclosure is not an ancestor that must be
+opened. Opening it before the caller clicks reverses the intended action:
+the caller closes the content the audit meant to inspect. Exclude the owning
+disclosure, then assert the final expanded state explicitly. Reuse a single
+DOM/pagination snapshot only when opening panels or ancestors has not changed
+the structure. This reduces browser round trips without substituting text
+matches for a real interaction.
+
+The glass test has a different avoidable cost:100 individually awaited native
+ArrowRight presses merely reach the midpoint. Keep a one-step assertion,
+return Home, and use native PageUp to reach100. Retain all0/100/200 values,
+themes, reloads and pixel/style invariants. Six focused cases and ten dependent
+journeys pass locally, with all three full formatting viewports below69s.
+The unchanged30s/180s hosted limits and all-shard deployment gate still decide
+whether that repair can reach visitors.
+
 ### A colour correction can actually be a construction correction
 
 "The same fit as Brown Mandarin" is not satisfied by recolouring the wrong

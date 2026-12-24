@@ -1,5 +1,17 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The helper closed the door
+
+Living **v207-the-helper-closed-the-door** has230scenes/191sources/
+220coverage rows through17:16:36.2012016IST. Website51573600968 really fails
+two timing gates and skips deployment. The navigation helper was opening the
+target disclosure before its caller closed it; own-summary exclusion and an
+explicit all-open assertion correct that interaction. Batched DOM context and
+native midpoint keyboard navigation remove avoidable round trips. Six focused
+and ten dependent Edge journeys pass without raised30s/180s limits or omitted
+surfaces. Replacement hosted/public/custody gates remain pending. No new frozen
+PDF or human acceptance is claimed.
+
 ## 24 December 2026 - The same cut, not just the colour
 
 Living **v206-the-same-cut-not-just-the-colour** has229scenes/190sources/

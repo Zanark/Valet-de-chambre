@@ -114,7 +114,15 @@ for (const size of [
   test.setTimeout(180_000);
   await page.setViewportSize(size);
   const census: Census[] = [];
-  const capture = async (label: string) => { census.push(await inspect(page, label)); };
+  const timings: { surface: string; elapsed: number; measurement: number }[] = [];
+  let previousCapture = Date.now();
+  const capture = async (label: string) => {
+    const started = Date.now();
+    census.push(await inspect(page, label));
+    const finished = Date.now();
+    timings.push({ surface: label, elapsed: finished - previousCapture, measurement: finished - started });
+    previousCapture = finished;
+  };
   try {
     await page.goto('./');
     await capture('entrance');
@@ -213,8 +221,10 @@ for (const size of [
         if (id === 'colour') {
           await page.locator('#colour-context').selectOption('all');
           for (const summary of await page.locator('.tool-content details>summary').all()) {
-            await (await screen(page, summary)).click();
+            await screen(page, summary);
+            if (!await summary.evaluate(element => (element.parentElement as HTMLDetailsElement).open)) await summary.click();
           }
+          await expect(page.locator('.tool-content details:not([open])')).toHaveCount(0);
           await capture(`${theme}/colour-all-expanded`);
         }
       }
@@ -245,6 +255,7 @@ for (const size of [
     }
   } finally {
     await info.attach('interface-census', { body: JSON.stringify(census, null, 2), contentType: 'application/json' });
+    await info.attach('interface-timings', { body: JSON.stringify(timings, null, 2), contentType: 'application/json' });
   }
   const issues = census.flatMap(entry => entry.issues.map(issue => `${entry.surface}: ${issue}`));
   expect(issues, `${issues.length} measured formatting defects; full per-surface census attached`).toEqual([]);

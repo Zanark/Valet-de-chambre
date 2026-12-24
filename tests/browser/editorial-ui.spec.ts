@@ -344,7 +344,12 @@ test('0%, default 100% and 200% change only glass strength and survive reloads i
       await range.focus();
       await page.keyboard.press('Home');
       if (value === 200) await page.keyboard.press('End');
-      if (value === 100) for (let i = 0; i < 100; i++) await page.keyboard.press('ArrowRight');
+      if (value === 100) {
+        await page.keyboard.press('ArrowRight');
+        await expect(range).toHaveValue('1');
+        await page.keyboard.press('Home');
+        for (let i = 0; i < 5; i++) await page.keyboard.press('PageUp');
+      }
       await expect(range).toHaveValue(String(value));
       await expect(range).toHaveAttribute('aria-valuetext', `${value}%${value === 100 ? ', default' : ''}`);
       await expect(page.locator('.editorial-glass-setting output')).toHaveText(`${value}%`);
@@ -389,7 +394,12 @@ test('garment transparency fades only the grainy backing, keeps white cloth opaq
     await slider.focus();
     await page.keyboard.press('Home');
     if (value === 200) await page.keyboard.press('End');
-    if (value === 100) for (let i = 0; i < 100; i++) await page.keyboard.press('ArrowRight');
+    if (value === 100) {
+      await page.keyboard.press('ArrowRight');
+      await expect(slider).toHaveValue('1');
+      await page.keyboard.press('Home');
+      for (let i = 0; i < 5; i++) await page.keyboard.press('PageUp');
+    }
     await expect(slider).toHaveValue(String(value));
     const styles = await page.locator('[data-garment=white-tee] .garment-product').evaluate(node => ({
       backing: getComputedStyle(node, '::before').opacity,

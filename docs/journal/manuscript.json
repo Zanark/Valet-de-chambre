@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v206-the-same-cut-not-just-the-colour",
+  "edition": "v207-the-helper-closed-the-door",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T16:41:37.7382302+05:30",
+  "cutoff": "2026-12-24T17:16:36.2012016+05:30",
   "scopeNote": "Actual four-request51560965492 deploys86-item sourcef57c7f7 and public artifact/products verify.112 histories resolve86 real dates, but two later Websites fail. Owner reiterates olive Mandarin must use brown-shirt cut and full light buttons: supersede earlier mistaken popover interpretation with immutable v3 products/protected-button bases/activity thumbnail, reference-led#3c4739 and fifteen authored v51 reviews. Production build202domains/18 affected Edge/46 support guards pass. Both actual rendered olive previews inspected; initial local desktop40.3px target failure retained and fixed without wider cards, extra rows or raised deadlines. Corrected Website/public journeys/final custody pending; no new exact editorial, personal stars, pose check, human approval or frozen PDF inferred.",
   "sources": [
+    {
+      "id": "the-helper-closed-the-door",
+      "path": "docs/CURRENT-RELEASE.md",
+      "description": "Actual Website51573600968/source2d20859 fails glass30s and2457px formatting180s, while build/six browser shards pass and deploy is skipped. Three-file harness repair excludes own summary from closed ancestors, conditionally reuses batched DOM context, asserts all Colour guide disclosures open and replaces100 individually awaited ArrowRight presses with one-step assertion/Home/five native PageUp. Six focused cases pass252769.73ms, including glass23125ms and full2457/320/844 formatting68875/63499/66799ms. Ten separate helper/olive/Styles/sort/Today/visible-failure cases pass. Same deadlines, all surfaces/themes/reload/pixel invariants; replacement hosted/public/custody still pending."
+    },
     {
       "id": "the-same-cut-not-just-the-colour",
       "path": "TODO/136_GREENER_OLIVE_MANDARIN.todo",
@@ -961,6 +966,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "the-helper-closed-the-door",
+      "locator": "Actual hosted failure, inverted disclosure helper and locally verified keyboard/navigation repair",
+      "entryIds": ["vdc-the-helper-closed-the-door"],
+      "note": "Preserve failed deployment and distinguish local16-case repair evidence from a successful replacement release. Explicit expanded-state coverage is stronger, not dropped for speed."
+    },
     {
       "sourceId": "the-same-cut-not-just-the-colour",
       "locator": "Actual four-garment delivery, two later failed Websites, repeated brown-fit clarification and full-button photographic correction",
@@ -2695,6 +2706,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-helper-closed-the-door",
+      "when": "2026-12-24T17:16:36.2012016+05:30",
+      "heading": "The helper closed the door",
+      "paragraphs": [
+        "The corrected shirt reached GitHub, but it still had not reached the website. Build and six browser shards passed; the other two exhausted their unchanged time limits. One repeatedly checked the glass slider through both themes and reloads. The other had reached the dark Colour guide near the end of the full interface audit. Passing the surfaces before that point did not turn the unfinished journey green.",
+        "The navigation helper had a small inversion hidden inside its helpfulness. To make a control reachable it opened closed disclosures, including the very disclosure whose summary the caller was about to click. The caller then closed it again. The repair left that owning disclosure alone and added an explicit check that every Colour guide disclosure really was open. A single DOM snapshot could also carry screen and pagination context unless opening something changed the structure. Less protocol work did not have to mean less visible coverage.",
+        "The slider had its own unnecessary journey: one hundred separately awaited arrow presses just to reach the middle. One native arrow press still proved the small step, then Home and five native PageUp presses reached the same asserted100. Every endpoint, theme, reload and opacity invariant remained. Six focused browser cases passed, with all three full formatting viewports below69seconds; ten more dependent journeys passed too. The deadlines stayed where they were. A replacement hosted release, actual public checks and final image custody were still owed to the owner."
+      ],
+      "evidence": [{"sourceId": "the-helper-closed-the-door", "locator": "Exact failed run and both local focused/helper regression receipts"}],
+      "capabilities": [
+        {"state": "verified", "text": "Sixteen affected local Edge journeys pass with unchanged deadlines and explicit all-open disclosure coverage."},
+        {"state": "limited", "text": "Replacement hosted deployment, independent public verification and final custody remain pending; frozen PDFs are unchanged."}
+      ]
+    },
     {
       "id": "vdc-the-same-cut-not-just-the-colour",
       "when": "2026-12-24T16:41:37.7382302+05:30",
