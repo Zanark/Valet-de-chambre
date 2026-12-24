@@ -37,11 +37,23 @@ inputs byte-match the qualified candidate. Pruning removes2288 then1144
 verified raster mirrors across the two build phases; final5605 protected
 hashes/48nested indexes, older hosts and rootdist remain unchanged.
 
-The new tutorial Action's hosted result and reviewed source publication are
-not yet claimed at this checkpoint. The owner's unrelated public-release
-investigation pause remains intact. Living bookS233 and journalv215 are
-maintained separately from unchanged frozen PDFs and the existing37-diagram
-production blocker; no human appearance acceptance is inferred.
+Reviewed25-path source **a46f5f191b093a366a86fff617c0761e89dba40b** is
+committed/pushed as verified Zanark with required trailers; independent remote
+equality is confirmed. The newly requested tutorial Action
+**[51657122131](https://github.com/Zanark/Valet-de-chambre/actions/runs/51657122131)**
+succeeds in1m35s. Its downloaded guide matches all26runtime steps and nine
+exact committed-source hashes. All five hosted Chromium cases pass with no
+skips/errors/flaky outcomes; the actual offline HTML opens and navigates to
+the final topic with zero HTTP requests. Final image plan0 and all5605
+protected hashes remain unchanged after final actual-host validation.
+
+TODO145 completes at the verified local/source/new tutorial Action boundary;
+actual issue144/Project22 closure is synchronized separately from older
+public-release follow-ups. No unrelated release run or public site is
+investigated. Living bookS233/journalv215 strictly validates238entries/
+199sources/228coverage joins; frozen PDFs and the existing37-diagram
+production blocker remain unchanged. No public deployment or human
+appearance acceptance is inferred.
 
 ## 25 December: optional maintenance has its own destinations
 

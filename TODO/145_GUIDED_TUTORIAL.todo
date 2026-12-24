@@ -1,7 +1,7 @@
 # A guided tour with its own source-bound preparation Action
 
-Status: IN_PROGRESS
-Milestone: Local tour and source-bound preparation qualified; reviewed source publication and new Action hosted readback next
+Status: DONE
+Milestone: Read-only26-topic tutorial delivered locally/source; separate exact-source tutorial Action and downloadable reader independently verified
 Dependencies: Existing main/panel/Tools navigation, native dialogs, retained private drafts and scoped GitHub publication
 Purpose: Take the owner through the complete website and keep the guide ready when supported features are added, without inventing instructions or running private actions.
 Tasks:
@@ -10,11 +10,12 @@ Tasks:
 - [x] Keep tutorial navigation read-only and restore the starting view and unfinished Tools controls.
 - [x] Add a separate source-bound GitHub Action that prepares reading artifacts and runs tutorial coverage/browser checks.
 - [x] Qualify build, domain, preparation and affected browser behavior, including private-state preservation.
-- [ ] Maintain book/journal/tracking and publish reviewed source plus a fresh protected localhost address.
+- [x] Maintain book/journal/tracking and publish reviewed source plus a fresh protected localhost address.
 Acceptance criteria: The burger menu starts a complete, replayable guided tutorial. Every main/panel/Tools destination has authored coverage; new routes without copy fail preparation. No tutorial action rates/saves/uploads/downloads/generates an outfit. Private pending forms and starting navigation return intact. Keyboard/reduced-motion/narrow layouts work. The separate Action automatically prepares and qualifies its exact-source guide on relevant main changes or manual dispatch, without modifying main, deploying, using runtime AI or repairing unrelated paused Actions.
-Completion evidence: Production build208domains/three preparation tests/17 affected Edge cases pass. Actual protected http://127.0.0.1:5189/Valet-de-chambre/ listener53848 and five actual-host journeys pass28.8s; exact index/bundles, three final responsive light/dark captures,15byte-matching inputs and immutable image routes verified. Initial functional green failed visual review; sharp backdrop/aligned highlight/visible footer now regress. Two-phase2288+1144verified mirror removals preserve final5605protected hashes/48indexes/rootdist/older hosts. Living bookS233/journalv215 maintained; source publication/new Action hosted result/tracking closure pending. Frozen PDFs and unrelated public-release repair pause unchanged.
+Completion evidence: Production build208domains/three preparation tests/17 affected Edge cases pass. Actual protected http://127.0.0.1:5189/Valet-de-chambre/ listener53848 and five actual-host journeys pass28.8s; exact index/bundles, three final responsive light/dark captures,15byte-matching inputs and immutable image routes verified. Initial functional green failed visual review; sharp backdrop/aligned highlight/visible footer now regress. Two-phase2288+1144verified mirror removals preserve final5605protected hashes/48indexes/rootdist/older hosts; final plan0. Reviewed25-path sourcea46f5f191b093a366a86fff617c0761e89dba40b committed/pushed as verified Zanark with required trailers and independent remote equality. Dedicated tutorial Action51657122131 succeeds; downloaded artifact matches all26 runtime steps/nine exact Git-source hashes, all five hosted browser cases pass with no skips/errors/flaky outcomes. Actual offline HTML navigation passes with zero HTTP requests. Living bookS233/journalv215 strictly validates238entries199sources228joins. Frozen PDFs and unrelated public-release repair pause unchanged; this workstream closes at local/source/new tutorial Action boundary, not a public-site deployment.
 Completion log:
 - 2026-12-25T00:54:25.189+05:30 - Owner requests a guided tutorial in the burger menu and a separate GitHub Action to keep it ready after new website additions. Existing public-release repair pause remains separate.
 - 2026-12-25T01:24:04.1735663+05:30 - Final local qualification and actual-host visual/draft verification complete. Import warning, compiler guard, old keyboard/backup fixture failures and actual rejected blurred/offset/clipped first tour retained; no weaker deadlines or assertions. Reviewed source/new tutorial Action follow-through next.
+- 2026-12-25T01:30:27.9080731+05:30 - Reviewed25-path sourcea46f5f1 is published; exact dedicated Action https://github.com/Zanark/Valet-de-chambre/actions/runs/51657122131 succeeds in1m35s. Independent downloaded guide/hash/browser/offline-reader verification passes. No unrelated release run or public-site investigation. Actual issue144/Project22 closure is synchronized at this local/source/new Action completion boundary.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/144

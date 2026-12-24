@@ -15,9 +15,12 @@ Final build208domains/three package checks/17affected Edge cases pass.
 The fresh protected5189 address passes all five actual-host journeys28.8s;
 light desktop, dark phone and short-landscape captures are inspected.
 Final5605protected hashes/48indexes remain unchanged after two-phase
-mirror pruning. Source publication/new tutorial Action's hosted result
-remain pending at this source cutoff. The unrelated release pause and
-frozen PDFs/37-diagram blocker are not silently changed.
+mirror pruning. Reviewed25-path sourcea46f5f1 is published with exact remote
+equality; dedicated Action51657122131 succeeds in1m35s. Downloaded26topics/
+nine committed-source hashes/five hosted passes and actual offline reader
+navigation with zero HTTP requests are independently verified. TODO145/actual
+issue144/Project22 close at this local/source/new Action boundary. The unrelated
+release pause and frozen PDFs/37-diagram blocker are not silently changed.
 
 ## 25 December 2026 - Maintenance needed an address
 
