@@ -53,9 +53,20 @@ skip-ci documentation commit advance `main` before deployment?
 tested source's identity. This project's stale-source guard must reject the
 older SHA; publishing a receipt early cannot supply the missing deployment.
 Keep the branch unchanged until that release and its source-bound readback
-finish. This is the repository's inspected mechanism, not a claim that the
-replacement release has already passed.
+finish. This is the repository's inspected mechanism; the answer alone
+cannot establish that any particular release passed.
 [Return to the question.](#ch05-q-stale-docs)
+
+The eventual correction supplies the missing evidence rather than another
+promise. Source130559e/Website51514238606 passes build, all eight browser
+shards and deployment while main stays fixed. Independently fetched index,
+bundles and fifteen new product images match its artifact; six fresh live
+Edge journeys exercise the delivered controls. Only afterward are all1144
+public images verified against that source and recoverable local mirrors
+pruned. An absent local file followed by an actual302-to-pinned200/CORS/hash
+check distinguishes remote-backed development from merely copying a localhost
+URL. None of these checks establishes photographic fit, human appearance
+approval or a newly reviewed book edition [S222].
 
 ### A source push and a collected test are different boundaries
 

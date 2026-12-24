@@ -1,6 +1,26 @@
 # Current release and historical README qualification
 
-## 24 December: failed five-colour Website repair
+## 24 December:79-garment release independently verified
+
+The deployed application is
+`130559eb1e16800a90a5e69342d241f6a5a6f075` /
+[Website51514238606](https://github.com/Zanark/Valet-de-chambre/actions/runs/51514238606).
+Build, all eight required browser shards and deployment succeed. The actual
+public index, JavaScript, CSS and all fifteen new sweatshirt product editions
+match that run's artifact. Six disposable live Edge journeys verify Collection,
+newest-online sorting at1440/390/320px, phone Spending in both themes and the
+dropdown-only untucked stitched Skater correction.
+
+All1144 public images/288439874bytes verify against that deployed SHA while
+main stays unchanged. After the last validation,2288 verified mirrors/
+576879748logical bytes are pruned; all1415 freshly protected hashes, root
+dist and46 nested checkouts remain unchanged. Actual absent old/new files
+resolve through both localhost URL forms to immutable130559e GitHub bytes,
+with200/CORS*/matching hashes. The temporary server is stopped; the owner's
+5183 preview is not restarted or promoted. The frozen book/journal editions
+and the separately reported37-diagram production blocker remain unchanged.
+
+## 24 December: failed five-colour repair attempts (historical)
 
 The first replacement
 [Website51511283668](https://github.com/Zanark/Valet-de-chambre/actions/runs/51511283668)
@@ -25,12 +45,13 @@ TODO134 owns the actual deployment follow-through. The repair constrains the
 filter label to its parent's width and updates only the two directly dependent
 test assumptions. The first local audit passes seven cases, then finds a real
 34px Garment types target at320px; the final landscape case does not run.
-On narrow phones the quiet sorting card now takes its own flow row instead
-of squeezing that target. Fresh build/typecheck and197 domain cases pass;
+The first repair put the quiet sorting card on its own flow row instead
+of squeezing that target; the later header assertion rejected that layout.
+Fresh build/typecheck and197 domain cases passed at that local cutoff;
 twelve affected browser journeys, including real sorting actions, all pass
 with zero skips, unexpected or flaky cases and unchanged deadlines.
 No replacement deployment or public
-success is claimed yet. All eight hosted browser shards and the stale-source
+success was established at that checkpoint. All eight hosted browser shards and the stale-source
 guard remain required. Hold `main` unchanged until actual deployment and
 source-bound public-image verification; even a skip-ci documentation push
 would invalidate the tested source.

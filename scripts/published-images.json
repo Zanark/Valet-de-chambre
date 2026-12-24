@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "fa9e729d6f35a9287b0e706abe06adc4e4ec3f5b",
-  "verifiedAt": "2026-12-24T01:31:22.088Z",
+  "sourceCommit": "130559eb1e16800a90a5e69342d241f6a5a6f075",
+  "verifiedAt": "2026-12-24T05:34:45.573Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -3413,10 +3413,22 @@
       "sha256": "05565f51a42970113d9c7bc1a8ce266105239b6df0f398596c7c63eeccf2d12e"
     },
     {
+      "path": "editorial/garments/brown-sweatshirt.webp",
+      "blob": "b443eb6b94ffa503578e579f9e71b56388f0559c",
+      "bytes": 294348,
+      "sha256": "ff8ce5a104be4e157ae0bd306a0cc9c2c9c6f73d89f2d0ca1ad3e7bc7383e554"
+    },
+    {
       "path": "editorial/garments/brown-waffle.webp",
       "blob": "e66c7a99571615ccdaf3afa41d95914a96dfb588",
       "bytes": 61804,
       "sha256": "30461663f92137e12639bca2c53ea45d955d22e0b1b6c19d0199a9f261b1985b"
+    },
+    {
+      "path": "editorial/garments/burgundy-sweatshirt.webp",
+      "blob": "edb264eb6933745fe87701237ef2795688e520b6",
+      "bytes": 275098,
+      "sha256": "0478861db4a6ff610fa9fa2d756b739e01722b68cb2d82e2cc90261ff85f9286"
     },
     {
       "path": "editorial/garments/camel-ribbed.webp",
@@ -3441,6 +3453,12 @@
       "blob": "88ede8d095a498873bc3fbae0c1f035e0ce4485a",
       "bytes": 34484,
       "sha256": "1397f5acc0a58c148968f273c0397dc6bcdf024d50f8433c18f14b342f4e39ec"
+    },
+    {
+      "path": "editorial/garments/dark-brown-sweatshirt.webp",
+      "blob": "37e7f0e660aa02fa11d8099228e691a965e46c8a",
+      "bytes": 251586,
+      "sha256": "522778b9cd277388c85e171f6206db2959159ad56e8d03c11e2c87719bb032d9"
     },
     {
       "path": "editorial/garments/dark-maroon-mandarin-collar-shirt.webp",
@@ -3545,6 +3563,12 @@
       "sha256": "c171d91d81ea6832bc77fff7259dbfe04bf14cbeac4f4dbcff3b38571afbab14"
     },
     {
+      "path": "editorial/garments/light-green-sweatshirt.webp",
+      "blob": "e127d89197e9183d2d06c8bb4a069be17c97648a",
+      "bytes": 322358,
+      "sha256": "0c62aeea8c6332aaf56b4756ef61ef1492d86a0a13e240eda424cc0a6c49440a"
+    },
+    {
       "path": "editorial/garments/light-grey-jeans.webp",
       "blob": "702178e0a0ff1d8539e040c79007c2b8479dad11",
       "bytes": 65556,
@@ -3591,6 +3615,12 @@
       "blob": "b7637f0f12d5d644b8e5a452b7e932556d51a689",
       "bytes": 71336,
       "sha256": "48028d2a2c77342588529f92a24f373faf25362aeee748811decf44a67312d92"
+    },
+    {
+      "path": "editorial/garments/navy-blue-sweatshirt.webp",
+      "blob": "749e474763e3e28a1f79ed7ebb368968fabbdcf1",
+      "bytes": 273084,
+      "sha256": "37b4f1b25bfd77009edc017d914b4619c51ab70063ac020fa327df9da9d617e0"
     },
     {
       "path": "editorial/garments/navy-corduroy-shacket.webp",
@@ -3773,10 +3803,22 @@
       "sha256": "676ba50ba334d09c315f058bac80bb30cb5eb1d0856856a2f6b7a7d0fdf38d53"
     },
     {
+      "path": "editorial/garments/outlined/brown-sweatshirt.webp",
+      "blob": "0efcb6b6b71026b8e882ec5bf8227a60b47f43c8",
+      "bytes": 193248,
+      "sha256": "e73b79dd875c65b5bf817454de28b547c0102949c1ab2776c6f187c010bc8af3"
+    },
+    {
       "path": "editorial/garments/outlined/brown-waffle.webp",
       "blob": "5eb7a41113e96868bc99aa0e1fda6aa6e1f54bba",
       "bytes": 225894,
       "sha256": "b3df54470bc05261b0eb74828cbbbde9739e6802a460950e07457378767068d4"
+    },
+    {
+      "path": "editorial/garments/outlined/burgundy-sweatshirt.webp",
+      "blob": "a3f24f7f85f29bfbde1ee8c57483eed148b7d2cf",
+      "bytes": 178362,
+      "sha256": "0bf04472c07ad19e05dc0ee1837f5cb7b5e55cf9680af8efac77a62991891993"
     },
     {
       "path": "editorial/garments/outlined/camel-ribbed.webp",
@@ -3801,6 +3843,12 @@
       "blob": "3bb246793dcab3752ccfb031707968d13707bc97",
       "bytes": 144774,
       "sha256": "5b964571495540c2b39c3947549c4eb647ff955cf31cef6a6485a47c0103fb78"
+    },
+    {
+      "path": "editorial/garments/outlined/dark-brown-sweatshirt.webp",
+      "blob": "85170349c286ef2e9a2af2b634fda76086694d54",
+      "bytes": 157190,
+      "sha256": "b7f442f240cc8fcbb2933d757fbed9a44d57e2b543c216f797982a8f836b1dd2"
     },
     {
       "path": "editorial/garments/outlined/dark-maroon-mandarin-collar-shirt.webp",
@@ -3905,6 +3953,12 @@
       "sha256": "d7c63b7e8d85c582cb694a761ac9fed99dad35a02b57c10f350894a803f1e6f6"
     },
     {
+      "path": "editorial/garments/outlined/light-green-sweatshirt.webp",
+      "blob": "1c45c1868e5caf496108cfe5ff32071ca73b0559",
+      "bytes": 214554,
+      "sha256": "e2f24f7e67f77dd6241a2c39e5ccdefb6fa0c37ff295b73d515835896f92c687"
+    },
+    {
       "path": "editorial/garments/outlined/light-grey-jeans.webp",
       "blob": "c1a6464fe35466238f94e88c6dfae45f3b9b5355",
       "bytes": 189674,
@@ -3951,6 +4005,12 @@
       "blob": "e671435c0994e99da70108da280e811a5cbc97d3",
       "bytes": 90452,
       "sha256": "02d06a0e4867ed4a699b526d026613e1e9e830885b84b1fb4e69e4ecdf7bc894"
+    },
+    {
+      "path": "editorial/garments/outlined/navy-blue-sweatshirt.webp",
+      "blob": "0f041fac217ee36e773d0b15f4ee49db33dc6bfd",
+      "bytes": 176068,
+      "sha256": "f43754256bd8f888e7dd5231484683fd47e9db2b15041f238b452f4426609b3f"
     },
     {
       "path": "editorial/garments/outlined/navy-corduroy-shacket.webp",
@@ -4847,10 +4907,22 @@
       "sha256": "697167f1accf8914d1060e46e82b84ee002b45b875cf78437e00ef49ff5108e7"
     },
     {
+      "path": "editorial/garments/transparent/brown-sweatshirt.webp",
+      "blob": "3b1721dc3844252ef004417f4de6ee66e2d61235",
+      "bytes": 294618,
+      "sha256": "bfb598433ee67736db30d9e84918f7495a6487e39e741e8f658117a1063d8d56"
+    },
+    {
       "path": "editorial/garments/transparent/brown-waffle.webp",
       "blob": "e10f0c5b3dee288260eb1242bd3b6777a61e37d4",
       "bytes": 244598,
       "sha256": "8fb078b89d02242981d7d2da31e08f5f593529744dcccbdbc10c55fc654fcf93"
+    },
+    {
+      "path": "editorial/garments/transparent/burgundy-sweatshirt.webp",
+      "blob": "aae2cf87e83de36b70e735568fb726bc9321b88b",
+      "bytes": 275966,
+      "sha256": "143e79f2c72b4c78a7059669afa85fccf43a676fa507e296c2c1c91e7cb96aa5"
     },
     {
       "path": "editorial/garments/transparent/camel-ribbed.webp",
@@ -4875,6 +4947,12 @@
       "blob": "c8e2b1fb41f744bdef9ce1f2442b5a7bdf0414c2",
       "bytes": 145008,
       "sha256": "5d519d436d2134db5698b592f2463b1595baa2bc88ec09857cb735b0379272ac"
+    },
+    {
+      "path": "editorial/garments/transparent/dark-brown-sweatshirt.webp",
+      "blob": "f4799f5ff6927eaf8a13c07dc92b4d9e8eb3edec",
+      "bytes": 252176,
+      "sha256": "24aacac56fbb65e4a0157e4dd025c21a6aa65c5b21529cc0ee6889b7ef0a6f4f"
     },
     {
       "path": "editorial/garments/transparent/dark-maroon-mandarin-collar-shirt.webp",
@@ -4979,6 +5057,12 @@
       "sha256": "f50436e78c24cddc2630aee3b42f41b84601c481812b71695a413f6328f2704e"
     },
     {
+      "path": "editorial/garments/transparent/light-green-sweatshirt.webp",
+      "blob": "91cfc059e17c12161885e13b2f630e6f49e6a3c1",
+      "bytes": 320398,
+      "sha256": "2485f58d171012a3e00804567a9302116e742fcd720d5072da67e15d5871475a"
+    },
+    {
       "path": "editorial/garments/transparent/light-grey-jeans.webp",
       "blob": "a4f464681460bde0d637f84d5ba77247d36231c1",
       "bytes": 196388,
@@ -5025,6 +5109,12 @@
       "blob": "73e35a038c6eb3182864ad979f99d935e75296c4",
       "bytes": 237574,
       "sha256": "70b47c81b15a5c853185baadfbe597ffb3d25998e7a291b922a5607f6a48eabc"
+    },
+    {
+      "path": "editorial/garments/transparent/navy-blue-sweatshirt.webp",
+      "blob": "6b1421d2a74bd917d84d343f53f9910459be91d0",
+      "bytes": 273722,
+      "sha256": "11971cf65786754290a01f3a6919c456424064accaf2db86216dbe7354c77065"
     },
     {
       "path": "editorial/garments/transparent/navy-corduroy-shacket.webp",

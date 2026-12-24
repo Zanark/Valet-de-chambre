@@ -1,5 +1,16 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - This time, the site really changed
+
+Living **v202-this-time-the-site-really-changed** has225scenes/186sources/
+215coverage rows through11:07:53.0277567IST. Source130559e and actual
+Website51514238606 pass build/all eight browser shards/deployment. Exact
+public artifact files and six live Edge journeys verify the delivered
+79-garment wardrobe and quiet controls. All1144 public image hashes and
+final protected-byte/remote-route custody pass; main stays frozen until
+verification finishes. Earlier failed attempts and frozen editions keep
+their own cutoffs; no new PDF, pose check or human approval is inferred.
+
 ## 24 December 2026 - The second row cost too much
 
 Living **v201-the-second-row-cost-too-much** has224scenes/185sources/

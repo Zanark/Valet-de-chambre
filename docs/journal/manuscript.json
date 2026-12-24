@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v201-the-second-row-cost-too-much",
+  "edition": "v202-this-time-the-site-really-changed",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T10:29:23.4662951+05:30",
-  "scopeNote": "First repair47d9173 is published and actual51511283668 runs. Its build and six completed other shards pass, but shard1 finds the added sort row's real427.171875px-versus420px header regression; shard8 remains active. Keep the earlier local12-pass receipt at its own source. Final narrow-only160px same-row card preserves68px disclosure/12px gap/44px arrow. Fresh isolated build/all nine expanded Collection/sort/narrow/landscape Edge cases pass with unchanged limits and no skips-unexpected-flaky; full final domain rerun is active. Another exact-source hosted/public release and final custody remain pending. Original three-failure run and first local audit failure stay distinct, as do all earlier scenes/frozen documents and paused pose/human acceptance boundaries.",
+  "cutoff": "2026-12-24T11:07:53.0277567+05:30",
+  "scopeNote": "Final source130559eb1e16800a90a5e69342d241f6a5a6f075/Website51514238606 actually succeeds at build/all eight browser shards/deployment with main held through source-bound verification. Exact public18-file/artifact hashes and six actual live Edge journeys verify79garments, sorting and Spending controls plus dropdown-only untucked stitched correction.1144public images288439874bytes/six guards and final2288-mirror576879748logical-byte custody pass; all1415freshly protected hashes/rootdist/46nested checkouts unchanged, actual absence and four root/Pages old/new302-to-pinned200/CORS/hash chains verified. Owned5191stopped/owner5183untouched. Original failed run, first34px audit and rejected47d9173 header regression remain historical, not relabelled. Frozen documents/37-diagram blocker and paused pose/human acceptance boundaries remain separate.",
   "sources": [
+    {
+      "id": "this-time-the-site-really-changed",
+      "path": "TODO/134_WEBSITE_DEPLOYMENT_REPAIR.todo",
+      "description": "Actual final source130559eb1e16800a90a5e69342d241f6a5a6f075/Website51514238606 has all ten jobs successful, including eight required browser shards and actual deploy. Independent actual-public index/JS/CSS/15new product editions match that run's artifact; six disposable live Edge journeys pass in53752.782ms with zero skipped/unexpected/flaky, covering79-item Collection, sort1440/390/320, Spending phone/both themes and dropdown-only untucked stitched behavior.1144public rasters288439874bytes verify against deployed source while main stays unchanged; six image guards pass. Final2288verified mirrors576879748logical bytes removed,1415freshly protected hashes/rootdist/46nested checkouts unchanged, all planned paths absent. Four actual root/Pages old/new302-to-immutable130559e200/CORS*/hash chains pass. Owned5191stopped; owner5183/frozen PDFs untouched. Original failure and repair regression retained; no new images, pose checks, human approval or new PDF inferred."
+    },
     {
       "id": "the-second-row-cost-too-much",
       "path": "TODO/134_WEBSITE_DEPLOYMENT_REPAIR.todo",
@@ -936,6 +941,14 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "this-time-the-site-really-changed",
+      "locator": "Final complete hosted release, six actual-public Edge journeys, exact public assets and protected-byte cleanup",
+      "entryIds": [
+        "vdc-this-time-the-site-really-changed"
+      ],
+      "note": "The earned public outcome follows, rather than replaces, the original failed run and repair regression. Preserve source freeze through verification and keep human approval/frozen editions separate."
+    },
     {
       "sourceId": "the-second-row-cost-too-much",
       "locator": "Actual first replacement's header-height regression and corrected nine-case local gate",
@@ -2638,6 +2651,32 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-this-time-the-site-really-changed",
+      "when": "2026-12-24T11:07:53.0277567+05:30",
+      "heading": "This time, the site really changed",
+      "paragraphs": [
+        "The next release kept the compact sorting card on the same row. Its build passed, then all eight browser runners passed, and finally deployment succeeded. This time there was no need to describe a pushed source as if it were the finished website. The branch stayed unchanged until the public checks were complete.",
+        "A fresh browser opened the actual site, not the rehearsal. Collection loaded its79 garment photographs; sorting worked at desktop and both phone widths, Spending remained usable in both themes, and the stitched Spider-Man top appeared only through the existing untucked Skater choice. The six live journeys passed. Separately downloaded page, script, stylesheet and all fifteen new sweatshirt product editions matched the exact artifact those hosted runners had tested.",
+        "The local cleanup came last. All1144 published images were checked against that deployed source before2288 recoverable copies were removed. The protected preview output, private sources and nested checkouts kept their bytes. Missing old and new files really redirected to immutable remote images through both localhost URL forms, and the temporary checking server was stopped without restarting the owner's preview. The earlier failed releases and the second-row mistake stayed in the notebook: the final success did not make those attempts successful retroactively."
+      ],
+      "evidence": [
+        {
+          "sourceId": "this-time-the-site-really-changed",
+          "locator": "Actual successful source-bound release, independent public artifact/UI and final custody verification"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The79-garment application, five new sweatshirt colours, quiet controls and untucked dropdown-only stitched correction are delivered and independently checked on the actual site."
+        },
+        {
+          "state": "limited",
+          "text": "Human appearance approval, paused pose checks, remaining garment Actions and new frozen document production are not supplied by this deployment."
+        }
+      ]
+    },
     {
       "id": "vdc-the-second-row-cost-too-much",
       "when": "2026-12-24T10:29:23.4662951+05:30",
