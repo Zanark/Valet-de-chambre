@@ -1,5 +1,39 @@
 # Current release and historical README qualification
 
+## 25 December04:02: the deployed release exposes a second test boundary
+
+Source **3b4302f904a4c5605c7f8121d2cc7ee66e90b9a2** really deploys through
+[Website51670962805](https://github.com/Zanark/Valet-de-chambre/actions/runs/51670962805):
+all ten jobs and336exact downloaded hosted cases pass. Actual Pages8830830285
+succeeds21:51:24Z. Canonical public index/bundles, four inspected decoded
+desktop/phone captures and all1206public rasters309522023bytes/Git/CORS verify.
+One503is retained; an independent exact-byte200 and unchanged full retry pass.
+
+The expanded public audit preserves three stopped runs, not three complete
+passes. Installed Edge denies the HTTPS-to-loopback fixture before a request;
+normal local-network permission also fails. The unchanged fixture passes on
+identical protected5189/default permissions13.3s, while the actual-public
+immutable-Git counterpart verifies27cross-origin responses/palette/canvas.
+Two sequential bulk audits pass unchanged on the exact artifact24.3s;
+all343required rasters and both actual public manifests independently match.
+The agent-only temporary5190lane is stopped, not an owner listener.
+
+The next public segment reaches72passes before a restored multi-day history
+case exceeds30seconds. The standalone case also times out; a DOM-ready reload
+experiment fails and is removed. Four independent first/next-day fresh/restored
+cases retain real picks/reloads, eligibility, recent-day exclusion, complete
+key-set and unavoidable-repeat assertions at the same30s deadlines. Each also
+checks the actual durably saved date/key after reload. They pass16.752s,
+20.255s,15.806s and20.191s. This is a test-boundary repair, not an invented
+recommendation algorithm or browser-security change.
+
+The current standard gate now has338cases. Exact identity accounting retains
+292current ordinary-public passes;43still-unexecuted cases run separately.
+Three environment-specific original fixtures remain explicitly local, with
+independent actual-public resource/CORS proof. Replacement full hosted/Pages
+qualification and final mirror cleanup/custody remain pending. The historical
+335-case and336-case releases below keep their actual sources and dates.
+
 ## 25 December03:00: the fresh whole-site run finds a test-boundary failure
 
 The owner repeats **deploy and monitor and fix the whole website** at

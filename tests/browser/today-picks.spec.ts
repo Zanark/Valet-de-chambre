@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { outfitKey } from '../../src/wardrobe';
 import { bounds, enter, excludedWardrobe, seedPrivateWardrobe, setTheme } from './viewport-helpers';
+import { privateState } from './private-fixtures';
 
 test("Today's Pick gives the whole photograph and grouped notes room on large screens", async ({ page }) => {
   test.setTimeout(90000);
@@ -79,9 +80,10 @@ for (const fixture of [
   }
 });
 
-for (const phase of ['fresh', 'restored'] as const) test(`unrated and 3-5-star looks survive reload, avoid recent days and label unavoidable repeats with ${phase} history`, async ({ page }) => {
+for (const phase of ['fresh', 'restored'] as const) for (const offset of [0, 1] as const) test(`unrated and 3-5-star looks survive reload, avoid recent days and label unavoidable repeats with ${phase} history on the ${offset === 0 ? 'first' : 'next'} day`, async ({ page }) => {
   const firstDay = phase === 'fresh' ? 18 : 20;
-  await page.clock.setFixedTime(new Date(`2026-12-${firstDay}T12:00:00Z`));
+  const day = firstDay + offset, historyCount = (phase === 'fresh' ? 0 : 2) + offset;
+  await page.clock.setFixedTime(new Date(`2026-12-${day}T12:00:00Z`));
   await page.addInitScript(() => { Math.random = () => 0; });
   const state = excludedWardrobe();
   const keys = ['white-tee--black-cargos', 'brown-waffle--blue-jeans--untucked',
@@ -89,27 +91,27 @@ for (const phase of ['fresh', 'restored'] as const) test(`unrated and 3-5-star l
   keys.slice(0, phase === 'fresh' ? 2 : 3).forEach((key, index) => { state.ratings[key] = index + 3; });
   if (phase === 'restored') {
     delete state.ratings[keys[3]];
-    state.recommendationHistory = keys.slice(0, 2).map((key, index) => ({ date: `2026-12-${18 + index}`, key }));
   }
+  state.recommendationHistory = keys.slice(0, historyCount).map((key, index) => ({ date: `2026-12-${day - historyCount + index}`, key }));
   await test.step('Seed the complete rating-only eligibility fixture', async () => seedPrivateWardrobe(page, state));
-  const seen = new Set(phase === 'fresh' ? [] : keys.slice(0, 2));
-  for (let day = firstDay; day <= firstDay + 1; day++) {
-    await test.step(`Pick and reload day ${day}`, async () => {
-      await page.clock.setFixedTime(new Date(`2026-12-${day}T12:00:00Z`));
-      await page.locator('[data-nav=random]').click();
-      await page.locator('#random-pick').click();
-      await expect(page.locator('#random-pick')).toBeEnabled();
-      const key = await page.locator('#random-view').getAttribute('data-outfit');
-      expect(keys).toContain(key); expect(seen.has(key!)).toBe(false); seen.add(key!);
-      await expect(page.locator('#random-status')).not.toContainText('This is a repeat');
-      await expect(page.locator('#random-result .personal-rating')).not.toContainText(/1\/5|2\/5/);
-      await page.reload(); await enter(page);
-    });
+  const seen = new Set(keys.slice(0, historyCount));
+  await test.step(`Pick and reload day ${day}`, async () => {
+    await page.locator('[data-nav=random]').click();
+    await page.locator('#random-pick').click();
+    await expect(page.locator('#random-pick')).toBeEnabled();
+    const key = await page.locator('#random-view').getAttribute('data-outfit');
+    expect(keys).toContain(key); expect(seen.has(key!)).toBe(false); seen.add(key!);
+    await expect(page.locator('#random-status')).not.toContainText('This is a repeat');
+    await expect(page.locator('#random-result .personal-rating')).not.toContainText(/1\/5|2\/5/);
+    await page.reload(); await enter(page);
+    expect((await privateState(page)).recommendationHistory).toContainEqual({ date: `2026-12-${day}`, key });
+  });
+  if (offset === 1) {
+    expect([...seen].sort()).toEqual((phase === 'fresh' ? keys.slice(0, 2) : keys).sort());
+    await page.locator('[data-nav=random]').click();
+    await page.locator('#random-pick').click();
+    await expect(page.locator('#random-status')).toContainText('This is a repeat');
   }
-  expect([...seen].sort()).toEqual((phase === 'fresh' ? keys.slice(0, 2) : keys).sort());
-  await page.locator('[data-nav=random]').click();
-  await page.locator('#random-pick').click();
-  await expect(page.locator('#random-status')).toContainText('This is a repeat');
 });
 
 test('all disliked looks yield an honest empty state rather than a replacement or stale photograph', async ({ page }) => {

@@ -91,6 +91,50 @@ not a claim that the pending replacement browser suite or deployment has
 succeeded. Keep the original in-flight public run immutable; later repaired
 coverage must retain its own source and account for every case.
 
+### A day is also a test boundary
+
+The replacement3b4302f release really passes336exact hosted cases and deploys
+through Website51670962805/Pages8830830285. Its public index and bundles match
+the artifact;1206public raster hashes/CORS and decoded responsive captures
+verify. The broader public audit then distinguishes three different kinds
+of failure. They do not all justify application changes. [S236]
+
+An HTTPS page cannot send the test's image redirect to a loopback fixture in
+installed Edge: the console records address-space permission denial before
+the server receives a request. Granting ordinary local-network permission
+still fails. Keep browser security intact. The unchanged fixture passes on
+the identical protected local artifact, while a separate actual-public
+counterpart follows immutable Git redirects and checks palette/canvas reads
+with default permissions. CORS permission and loopback permission are not
+the same boundary.
+
+A bulk audit sequentially checks178historical cutouts and26mask sources;
+the adjacent case decodes114paired photographs. Both unchanged cases pass
+on the exact downloaded deployment artifact. Independently comparing the
+two actual-public manifests and all343required raster hashes/CORS establishes
+their public resource identity. This is an explicit mixed-environment asset
+qualification, not a claim that either stopped public run completely passed.
+
+The next failure belongs to the test's temporal structure. One case seeds
+history, recommends on two artificial days, reloads after each, then asks
+for an unavoidable repeat. The original standalone public case also exceeds
+30seconds. A DOM-ready reload experiment does not fix it and is removed.
+Instead, qualify the first and next days independently from valid dated
+history fixtures. Retain the real pick/reload, eligibility, recent-key
+exclusion, complete eligible-key set and final repeat assertions; additionally
+read the actual saved date/key after reload. The four fresh/restored cases
+take16.752s,20.255s,15.806s and20.191s, each under the original30s deadline.
+
+**Changed condition CH05-DAYS.** Does a successful first-day case prove the
+next-day handoff? No. The next-day fixture must contain valid dated prior
+keys, and its real new choice must avoid them, survive reload and exhaust
+the expected eligible set before the repeat is labelled. Nor can an old
+passing fresh-history case be counted as one of its replacements. The exact
+current inventory becomes338standard cases;292current ordinary public
+passes and43remaining cases are accounted for separately from three explicit
+local-environment fixtures. Full replacement hosted/deployment qualification
+and final custody are still pending at this source checkpoint.
+
 ### Historical pause: do not pretend a suspended gate passed
 
 After the shirt repairs, the owner explicitly asks to publish completed source

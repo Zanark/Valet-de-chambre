@@ -2,10 +2,15 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
-Living S235 adds the renewed whole-website release and reproduced composite
-rating-test failure. Two independent responsibilities retain all assertions
-and30s deadlines; their final actual-public pair passes9.408s/20.171s.
-Replacement full336-case qualification remains pending. S234 preserves actual
+Living S236 follows actual3b4302f/Website51670962805/Pages8830830285:
+336exact hosted cases/current public bytes/1206image hashes-CORS verify.
+Expanded public auditing distinguishes loopback permissions, bulk pixel work
+and a second oversized multi-day test. Four independent day cases preserve
+all original assertions/30s deadlines and add durable date/key readback;
+16.752/20.255/15.806/20.191s pass. New standard gate338/replacement full release
+pending;292current ordinary public cases qualified/exact43running, three
+unchanged environment-specific fixtures explicitly local. S235 preserves
+the first composite-rating repair. S234 preserves actual
 de4c73d/Website51658919496:335 hosted passes/all ten jobs, exact public
 artifact,21live Edge journeys and1206public image hashes/CORS. Final custody
 preserves5772hashes/48indexes and the running localhost. Chapter5 teaches why

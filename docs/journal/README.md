@@ -1,5 +1,19 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - A day needed its own page
+
+Living **v218-a-day-needed-its-own-page** follows the real3b4302f release
+through336hosted passes/Pages/current public bytes/1206images, then preserves
+the wider public audit's distinct failures. Loopback permissions are not CORS;
+bulk pixel audits are not ordinary visitor latency. A second oversized
+multi-day history case still times out alone, and DOM-ready reload does not
+help. Four independent first/next-day fresh/restored journeys retain the
+original assertions/30s deadlines, add durable date/key readback and pass
+16.752/20.255/15.806/20.191s. Exact current standard gate338;292ordinary public
+cases qualified/43running and three explicitly local-environment fixtures
+separately qualified. Replacement full release/final custody remain pending.
+This is living source/story maintenance, not a new frozen PDF or acceptance.
+
 ## 25 December 2026 - One journey, two responsibilities
 
 Living **v217-one-journey-two-responsibilities** follows the repeated full-site

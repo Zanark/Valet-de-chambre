@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v217-one-journey-two-responsibilities",
+  "edition": "v218-a-day-needed-its-own-page",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-25T03:00:29.7056286+05:30",
-  "scopeNote": "Owner repeats whole-site deploy/monitor/fix02:28:52IST. Fresh43dfacf/51666345178 builds/seven shards pass; shard4 times out in composite personal-rating/migration/export/reopening journey,25pass/oneunexpected/16not run, deploy skipped. Original actual-public diagnostic also times out; reduced motion still fails and is abandoned. Split creation/durable ratings/saves from independent seeded migration/export/reopening with every original assertion/default30s deadline intact. Initial guessed tucked identity fails validation; canonical outfitKey derives valid fixtures. Final pair passes36.452s total/9.408s and20.171s individually. Exact original335-case actual-public baseline remains running in an isolated committed-source workspace; no hot edit, owner-profile automation or host restart. Private dispatch-list, MSYS tar and anchored title-selection failures retained. Replacement full336-case hosted/public/deployment/image/custody pending. Earlier successful release remains history. Living story/source only; frozen PDFs/37-diagram blocker, pose pause and human acceptance unchanged.",
+  "cutoff": "2026-12-25T04:02:11.0189926+05:30",
+  "scopeNote": "Actual3b4302f/Website51670962805/Pages8830830285 delivers336hosted cases/current public bytes/four decoded captures/1206raster hashes-CORS. Preserve transient503/independent exact200/full retry and three stopped public segments. Edge loopback denial precedes requests; unchanged local fixture and default-permission real-public immutable counterpart qualify separately. Two unchanged bulk pixel audits pass24.3s on exact artifact;343public raster hashes-CORS/two manifests match. Third public segment72passes then restored-history30s timeout; standalone and DOM-ready experiment also fail, latter removed. Four independent first/next-day fresh/restored cases preserve original assertions/30s deadlines, add actual durable date/key checks, pass16.752/20.255/15.806/20.191s. Exact current standard gate338/292ordinary public qualified/43running; three explicit local-environment fixtures. Replacement full hosted/Pages/image/final custody pending. Earlier sources/frozen PDFs/37-diagram blocker/pose pause/human acceptance retain their cutoffs.",
   "sources": [
+    {
+      "id": "a-day-needed-its-own-page",
+      "path": "TODO/147_WHOLE_SITE_RELEASE.todo",
+      "description": "Actual3b4302f/51670962805/Pages8830830285/336hosted/current public artifact/1206image hashes-CORS. Preserved public loopback denial and failed normal permission experiment; exact local fixture/default-permission immutable-public counterpart. Bulk audits pass24.3s locally on exact deployed artifact,343public raster hashes/two manifest bytes match. Public tail72passes then restored-history30s timeout; standalone original and DOM-ready experiment fail, latter removed. Four independent fresh/restored first/next-day cases retain real reloads/eligibility/recency/full-key-set/repeat assertions/30s limits, add actual durable date/key readback, pass16.752/20.255/15.806/20.191s. Exact current collection338;292ordinary public qualified/43running. New full deployment/final custody pending; earlier results not relabelled."
+    },
     {
       "id": "one-journey-two-responsibilities",
       "path": "TODO/147_WHOLE_SITE_RELEASE.todo",
@@ -1016,6 +1021,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "a-day-needed-its-own-page",
+      "locator": "Actual repaired deployment, three retained public stops, exact local-environment/resource proof and focused four-day assertion-preserving repair",
+      "entryIds": ["vdc-a-day-needed-its-own-page"],
+      "note": "Distinguish loopback permission, public CORS, bulk pixel audits and multi-day test scope. Preserve the failed DOM-ready idea and old fresh-history pass without recounting it. New338-case full release and custody remain pending; no timeout/security/runtime change or human/frozen-PDF qualification."
+    },
     {
       "sourceId": "one-journey-two-responsibilities",
       "locator": "Repeated owner request, fresh failed full gate, reproduced timeout, failed reduced-motion attempt and focused assertion-preserving split",
@@ -2818,6 +2829,24 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-a-day-needed-its-own-page",
+      "when": "2026-12-25T04:02:11.0189926+05:30",
+      "heading": "A day needed its own page",
+      "paragraphs": [
+        "The first repair did earn a real release. Source3b4302f passed all ten Website jobs and336exact downloaded browser cases; Pages recorded success at21:51:24Z. The actual public index and bundles matched the artifact, four decoded desktop and phone captures were inspected, and all1,206public raster hashes and canvas CORS verified. One image briefly returned503. Its independent recheck returned the exact expected bytes before the unchanged full verifier passed. That failure stayed in the evidence instead of becoming a fictional application patch.",
+        "Checking the whole public website uncovered boundaries that the hosted runners did not share. The first public segment passed138cases before Edge refused an image redirected from public HTTPS to a local fixture server. The console identified the loopback address-space restriction, and the fixture received no request. Ordinary local-network permission did not help. Disabling browser security would have answered the wrong question. The unchanged fixture passed against the identical local artifact, while a separate real-public check read the editorial palette and masked canvas through27actual immutable Git redirects with default permissions.",
+        "The next segment passed79cases before a bulk pixel audit reached its deadline. It checked178historical cutouts and26mask sources in sequence; the adjacent audit decoded114paired clean and cover photographs. Both unchanged cases passed in24.3seconds against the exact downloaded deployment artifact. Separately, both actual public manifests and all343required raster hashes and CORS matched. The temporary agent-owned5190address was stopped afterward; the owner's six existing hosts were not. Neither public segment was called a complete pass.",
+        "A third segment reached72passes before the restored recommendation-history case exceeded30seconds. Running that original case alone also failed. Changing reload readiness to DOM content was tried, did not solve it, and was removed. The case was still asking one browser to seed history, visit two artificial days, reload after each and then force a repeat. The useful unit was a day, not the whole miniature calendar.",
+        "Fresh and restored histories now each had an independent first-day and next-day journey. Valid dated prior keys supplied the continuation fixture. The real controls still had to choose an eligible look, avoid recent keys, exclude low ratings and retain the complete expected key set before announcing an unavoidable repeat. Every actual choice still reloaded, and the test additionally read its durably saved date and key afterward. All four passed:16.752,20.255,15.806and20.191seconds, each under the same30-second deadline. No recommendation algorithm, browser-security setting or retry allowance changed.",
+        "The ending was still conditional at this checkpoint. The standard gate now contained338cases. Exact accounting retained292current ordinary-public passes and identified43still-unexecuted cases, running separately in the isolated workspace. The obsolete old fresh-history pass was preserved but not counted as either replacement. Three environment-specific fixtures remained explicitly local, supported by separate public resource and CORS checks. A new complete source-bound hosted release and final mirror cleanup still had to follow. The earlier real deployment remained real, without being borrowed as proof of the next one."
+      ],
+      "evidence": [{"sourceId": "a-day-needed-its-own-page", "locator": "Actual336-case deployment/public bytes/images; preserved loopback, bulk and history failures; exact local/public resource proof and four default-deadline public day cases"}],
+      "capabilities": [
+        {"state": "verified", "text": "Actual3b4302f deployment/336hosted cases/current public artifact/1206images; four independent day-history public cases preserve original assertions/30s limits and add durable date/key verification."},
+        {"state": "planned", "text": "Replacement complete338-case hosted deployment, final43ordinary-public cases and post-validation image custody remain pending; explicit local-environment fixtures are not relabelled as unchanged public passes."}
+      ]
+    },
     {
       "id": "vdc-one-journey-two-responsibilities",
       "when": "2026-12-25T03:00:29.7056286+05:30",
