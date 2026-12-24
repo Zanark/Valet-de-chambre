@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v212-the-address-is-part-of-delivery",
+  "edition": "v213-same-fit-new-colour",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T22:46:45.0648797+05:30",
-  "scopeNote": "Actual four-request51560965492 deploys86-item sourcef57c7f7 and public artifact/products verify.112 histories resolve86 real dates, but two later Websites fail. Owner reiterates olive Mandarin must use brown-shirt cut and full light buttons: supersede earlier mistaken popover interpretation with immutable v3 products/protected-button bases/activity thumbnail, reference-led#3c4739 and fifteen authored v51 reviews. Production build202domains/18 affected Edge/46 support guards pass. Both actual rendered olive previews inspected; initial local desktop40.3px target failure retained and fixed without wider cards, extra rows or raised deadlines. Corrected Website/public journeys/final custody pending; no new exact editorial, personal stars, pose check, human approval or frozen PDF inferred.",
+  "cutoff": "2026-12-24T23:48:47.1164385+05:30",
+  "scopeNote": "Completed repair27c577c is pushed; owner explicitly pauses Actions/public investigation while local implementation/source publication continue. Same-fit dusty-mauve jogger adds16 untucked rows and independent v53 reviews, taking inventory88/private keys3441/groups3014/variants3356 while preserving every old identity/garment/composition and57 existing editorials. Three product editions/all16 actual previews visually reviewed; old-review/fixture/copy/filter failures retained. Final frozen0fa43305 gate passes build208domains/environment1/garment27/Tools1; protected5187 exact index/bundles/products and both actual desktop/phone journeys pass after thinning.3432 verified mirrors/865319622logical bytes removed,5087 protected hashes unchanged and old-image immutable redirects/CORS/hash checked. Actual issue142/Project22 initially open/In Progress. Source publication/final tracking closure next; no hosted/public success, human approval, pose check, full-suite or new frozen PDF inferred.",
   "sources": [
+    {
+      "id": "same-fit-new-colour",
+      "path": "docs/CURRENT-RELEASE.md",
+      "description": "Completed repair27c577c published; owner explicitly pauses public/Actions investigation. New same-fit dusty-mauve cargo jogger adds sixteen untucked rows, three reviewed photographic product derivatives and v53 assessments. Exact audit preserves all old keys/garments/compositions;88items/3441keys/3014groups/3356variants/57editorials. Historical-review orders remain frozen. Initial domain-count/edition/duplicate-mock failures, broad file filter, nonexistent manual Actions fixture, zero-test regex and phone-copy mismatch retained. All sixteen rendered canvases inspected with outside-mask equality. Final0fa43305 canonical build208domains/environment1/garment27/Tools1 passes350563.9486ms; actual protected5187 exact index/bundles/products and both desktop/phone journeys pass30.9s after thinning.3432verified mirrors removed/5087protected hashes unchanged; missing old image/root+Pages immutable302-to200/CORS/hash verified. Actual issue142/Project22 initially open/In Progress; source publication/final closure next. No new dedicated editorial, private stars, pose check, public verification, human approval or new frozen PDF."
+    },
     {
       "id": "the-address-is-part-of-delivery",
       "path": "docs/CURRENT-RELEASE.md",
@@ -991,6 +996,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "same-fit-new-colour",
+      "locator": "Owner's colour-only construction clarification, exact source/product audit, final frozen-input canonical receipt and actual protected5187 journeys",
+      "entryIds": ["vdc-same-fit-new-colour"],
+      "note": "Preserve the temporary public/Actions pause, historical-review coupling and actual failed attempts; distinguish the successful canonical/local handover from pending source publication and unverified hosted/public delivery."
+    },
     {
       "sourceId": "the-address-is-part-of-delivery",
       "locator": "Exact failed Website, two complete repaired journeys and actual current-local address",
@@ -2761,6 +2772,25 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-same-fit-new-colour",
+      "when": "2026-12-24T23:48:47.1164385+05:30",
+      "heading": "Same fit does not mean the same record",
+      "paragraphs": [
+        "The owner made the jogger request simpler and more precise: it looked like the others; only the colour was different. The commercial pictures supplied a dusty mauve direction, not a reason to copy a different pocket arrangement. The new product therefore retained the existing baggy gathered legs, waist drawstrings and three cargo flaps. Its muted purple-grey remained an approximation, with actual dye, material and dimensions unknown.",
+        "Before that work continued, the completed shirt-test repairs were pushed as27c577c. The owner had drawn a different boundary for the rest of the session: finish implementation and stop investigating Actions or the public release until asked. That did not make the failed public release successful. It meant that local progress no longer waited on it.",
+        "One new bottom affected more than a picture. Five hoodies, ten sweatshirts and the standalone Raimon jersey produced sixteen new untucked combinations. The older named costumes kept their restricted palettes. Each new pair received its own title and clothing assessment, but no personal stars or new dedicated model photograph. The inventory grew to88 while the existing57 editorials stayed57.",
+        "The useful failure was in the old review builders. A selector could gain a ninth bottom, but a table of eight historical judgments could not invent a ninth judgment with it. Freezing the older review order, and letting Raimon's old dictionary retain its own ten entries, kept the earlier work intact. The new bottom owned the sixteen new reviews. Comparing actual before-and-after records confirmed that none of the older garments, exact keys or authored compositions had changed.",
+        "Tests exposed the same distinction in smaller forms: old colour editions were still asserted for new mauve pairs; one mocked bottom retained a duplicate hoodie review; a generic Actions fixture tried to treat a manual colour derivative as the original closed hoodie batch. Those assumptions were corrected without changing the historical production palette. A mistaken broad test filter also entered ignored old rehearsals, and an anchored browser-title filter selected nothing. Those were failed invocations, not application qualification.",
+        "The actual product sheet and all sixteen rendered previews were then inspected. Mauve kept its muted direction across the reused hoodie, two sweatshirt constructions and the Fire Tornado jersey scene; complete faces and shoes remained visible. The preview checks preserved every unmasked pixel. The desktop/export and full Raimon journeys passed, while the phone test first expected a generic message instead of the existing explicit cargo-style boundary. At23:32 the final run and handover were still unfinished. After that precise correction, the isolated build,208 domain tests and29 scoped browser checks passed together.",
+        "The address was part of the finished local work this time: http://127.0.0.1:5187/Valet-de-chambre/. Both real desktop and phone journeys passed there after verified image duplicates were removed. All sixteen previews, exact saved ratings and both exports worked, and the actual served bundles and three product hashes matched the qualified build. The older local servers and their files stayed intact. The implementation could now be handed over without waiting for hosted checks; source publication and final issue closure were the next separate steps, not an already completed public release."
+      ],
+      "evidence": [{"sourceId": "same-fit-new-colour", "locator": "Exact integration-audit, product hashes/review, retained failed receipts and sixteen actual rendered canvases"}],
+      "capabilities": [
+        {"state": "implemented", "text": "Sixteen new same-fit mauve rows, exact v53 reviews, photographic previews and hash-revisioned products; all earlier garment and authored composition records preserved."},
+        {"state": "verified", "text": "Three product editions/all sixteen actual rendered previews inspected. Frozen canonical build208domains/29browser checks and both actual protected5187 journeys pass, including saved ratings/exports/failure paths. Source publication/final closure follows; public/Actions investigation remains paused."}
+      ]
+    },
     {
       "id": "vdc-the-address-is-part-of-delivery",
       "when": "2026-12-24T22:45:21.4452785+05:30",

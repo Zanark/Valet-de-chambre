@@ -17,15 +17,16 @@ import cargoDenim from '../src/cargo-denim-style.json';
 import { pleatedJoggerIds } from '../src/pleated-jogger-data';
 import { carpenterJeansIds } from '../src/carpenter-jeans-data';
 import colours from '../src/sweatshirt-colours.json';
+import { mauveJoggerEdition, mauveJoggerId } from '../src/mauve-jogger-data';
 
 const colourIds = new Set(colours.products.map(product => product.id));
-const reviewEdition = (topId: string, bottomId: string) => colourIds.has(topId) ? colours.version
+const reviewEdition = (topId: string, bottomId: string) => bottomId === mauveJoggerId ? mauveJoggerEdition : colourIds.has(topId) ? colours.version
   : topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottomId)
     ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts';
 
 describe('owned Sweatshirts construction boundary', () => {
   const looks = sweatshirtCombinations().filter(look => style.bottomIds.includes(look.bottomId));
-  it('covers every current untucked crew across four cargo joggers and cargo denim, without inventing fibre or layers', () => {
+  it('covers every current untucked crew across the scoped cargo joggers and cargo denim, without inventing fibre or layers', () => {
     const expected = style.garmentIds.flatMap(topId => style.bottomIds.map(bottomId => `${topId}--${bottomId}`));
     expect(sweatshirtTops().map(top => top.id)).toEqual(style.garmentIds);
     expect(sweatshirtBottoms().filter(bottom => style.bottomIds.includes(bottom.id)).map(bottom => bottom.id)).toEqual(style.bottomIds);
@@ -51,7 +52,7 @@ describe('owned Sweatshirts construction boundary', () => {
       }
       expect(hasOutfitArtwork(look)).toBe(false);
       expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
-      expect(garmentLooks(look.topId).filter(look => style.bottomIds.includes(look.bottomId))).toHaveLength(8);
+      expect(garmentLooks(look.topId).filter(look => style.bottomIds.includes(look.bottomId))).toHaveLength(style.bottomIds.length);
       const recipe = boardForOutfit(look)!;
       expect(outfitCatalogue().find(group => group.key === outfitKey(look))!.variants).toEqual([recipe]);
       expect(recipe).toMatchObject({ mode: 'sweatshirt', hem: 'untucked', supportedByApp: true, imageStatus: 'missing' });
@@ -67,7 +68,8 @@ describe('owned Sweatshirts construction boundary', () => {
 
   it('updates only eight light-pink judgments, preserves the other reviews and keeps rating eligibility distinct', () => {
     expect(sweatshirtEntries.flatMap(entry => Object.keys(entry.compositions))
-      .filter(key => looks.some(look => outfitKey(look) === key)).sort()).toEqual(looks.map(outfitKey).sort());
+      .filter(key => looks.some(look => outfitKey(look) === key)).sort())
+      .toEqual(looks.filter(look => look.bottomId !== mauveJoggerId).map(outfitKey).sort());
     for (const look of looks) {
       const review = fashionReview(look);
       expect(review).toMatchObject({ edition: reviewEdition(look.topId, look.bottomId), reference: false });

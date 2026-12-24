@@ -1,5 +1,22 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - Same fit does not mean the same record
+
+Living **v213-same-fit-new-colour** follows the mauve cargo-jogger request after
+completed repair source27c577c is pushed. The owner pauses public/Actions
+investigation, not local implementation. Sixteen new untucked rows join the
+existing five hoodies, ten crews and Raimon; historical judgments must not grow
+implicitly with a selector. Three products and all sixteen actual rendered
+previews are reviewed, with unknown material/fit and repeated photographic
+template construction disclosed. First domain/fixture/copy failures remain in
+the narrative. Final canonical build/208domains/29 scoped browser checks pass;
+the complete new address is http://127.0.0.1:5187/Valet-de-chambre/. Both actual
+desktop/phone journeys pass after thinning, with all sixteen previews and both
+exports. Old hosts/rootdist/5087 protected hashes are unchanged;3432 verified
+mirror files are removed. Source publication/final issue closure follows this
+local checkpoint, without hosted/public investigation. Frozen book/journal
+editions are unchanged, not rerendered or recertified by these living sources.
+
 ## 24 December 2026 - The address is part of delivery
 
 Living **v212-the-address-is-part-of-delivery** records the owner's stale-localhost

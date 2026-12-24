@@ -12,8 +12,10 @@ import { carpenterJeansEntries } from './carpenter-jeans-data';
 import { konohaLeafEntries } from './konoha-leaf-data';
 import { ben10AlienForceEntries } from './ben-10-alien-force-data';
 import { darkBrownHoodieEntries } from './dark-brown-hoodie-data';
+import { mauveJoggerEntries } from './mauve-jogger-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
+  ...mauveJoggerEntries,
   ...darkBrownHoodieEntries,
   ...konohaLeafEntries,
   ...ben10AlienForceEntries,

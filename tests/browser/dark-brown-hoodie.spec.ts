@@ -4,7 +4,7 @@ import { darkBrownHoodieEdition, darkBrownHoodieId } from '../../src/dark-brown-
 import style from '../../src/hoodie-style.json' with { type: 'json' };
 import { bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
 
-test('dark-brown-oversized-hoodie onboarding joins all four exact untucked pairs, masked previews, ratings, Compare and both exports', async ({ page }) => {
+test('dark-brown-oversized-hoodie onboarding joins all scoped exact untucked pairs, masked previews, ratings, Compare and both exports', async ({ page }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -79,7 +79,7 @@ test('dark-brown-oversized-hoodie onboarding joins all four exact untucked pairs
 
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption(darkBrownHoodieId);
-  await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(4);
+  await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(style.bottomIds.length);
   await expect(page.locator('#board-grid canvas,#board-grid [data-template-key],#board-grid .outfit-editorial-frame')).toHaveCount(0);
   await click(page, page.locator(`[data-open-board="${exactKeys[3]}--untucked"]`));
   const requestPending = page.waitForEvent('download');
@@ -100,7 +100,7 @@ test('dark-brown-oversized-hoodie onboarding joins all four exact untucked pairs
   expect(choices.every((choice: { personalRating: number; artworkAvailable: boolean; template: { style: string; hem: string } }) =>
     choice.personalRating === 4 && !choice.artworkAvailable
       && choice.template.style === 'hoodie-untucked' && choice.template.hem === 'untucked')).toBe(true);
-  expect(handoff.preferences.saved).toContainEqual({ topId: darkBrownHoodieId, bottomId: style.bottomIds[3], id: exactKeys[3] });
+  expect(handoff.preferences.saved).toContainEqual({ topId: darkBrownHoodieId, bottomId: style.bottomIds.at(-1), id: exactKeys.at(-1) });
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 390, height: 844 });
   await bounds(page);

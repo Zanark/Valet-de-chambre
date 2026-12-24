@@ -903,6 +903,15 @@
       "sha256": "84c550aa239d6ed95ac68065c3f617f7ebe2a311e8ff7d529cadc3bbee43bbd0",
       "source": "../transparent/dark-brown-oversized-hoodie.webp",
       "sourceSHA256": "92f975c7de0dcab18814adb0d74d88adb21de33b0c65a0fb88896270d30986fa"
+    },
+    {
+      "id": "mauve-cargo-joggers",
+      "path": "mauve-cargo-joggers.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "c3fef28ecca44bb95c668a1898d45179c0a691bc21e0d3f8ddf2037150eb6319",
+      "source": "../transparent/mauve-cargo-joggers.webp",
+      "sourceSHA256": "5235835d2f244c6218ee176e57ba6126b5a506accf779f5af6f68ed68fbe0e75"
     }
   ],
   "review": {

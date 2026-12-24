@@ -42,16 +42,90 @@ import mandarinStyle from '../src/mandarin-style.json' with { type: 'json' };
 import { blueIvoryCheckId } from '../src/blue-ivory-check';
 import { darkBrownHoodieEdition, darkBrownHoodieEntries, darkBrownHoodieId } from '../src/dark-brown-hoodie-data';
 import hoodieStyle from '../src/hoodie-style.json' with { type: 'json' };
+import sweatshirtStyle from '../src/sweatshirt-style.json' with { type: 'json' };
+import { mauveJoggerEdition, mauveJoggerEntries, mauveJoggerId } from '../src/mauve-jogger-data';
 
 const originalCosplay = cosplay.looks.filter(recipe => !('hems' in recipe));
 const cosplayVariantCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.innerIds.length * recipe.bottomIds.length * cosplayHems(recipe).length, 0)
   + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length * standaloneHems(look).length, 0);
 
+describe('same-fit mauve cargo joggers', () => {
+  const topIds = [...hoodieStyle.garmentIds, ...sweatshirtStyle.garmentIds, raimon.garmentId];
+  const keys = topIds.map(topId => `${topId}--${mauveJoggerId}`);
+
+  it('mauve-cargo-joggers onboarding joins every declared hoodie, sweatshirt and standalone jersey without expanding restricted cosplay palettes', () => {
+    expect(wardrobe.filter(garment => garment.id === mauveJoggerId)).toHaveLength(1);
+    expect(getGarment(mauveJoggerId)).toMatchObject({ category: 'bottom', model: 'cargo-jogger',
+      family: 'lilac', color: '#8c7686', size: null });
+    expect(outfitCombinations().filter(look => look.bottomId === mauveJoggerId).map(outfitKey)).toEqual(keys);
+    expect(Object.keys(mauveJoggerEntries[0].compositions)).toEqual(keys);
+    const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(mauveJoggerId));
+    expect(groups.map(group => group.key)).toEqual(keys);
+    expect(groups.every(group => group.variants.length === 1 && group.variants[0].hem === 'untucked'
+      && group.variants[0].supportedByApp && !group.variants[0].images)).toBe(true);
+    for (const top of wardrobe.filter(garment => garment.category === 'top')) {
+      expect(validOutfit({ topId: top.id, bottomId: mauveJoggerId })).toBe(topIds.includes(top.id));
+    }
+    for (const look of cosplay.looks) for (const topId of look.innerIds) {
+      expect(validOutfit({ topId, outerId: look.outerId, bottomId: mauveJoggerId })).toBe(false);
+    }
+    for (const topId of topIds) {
+      const look = { topId, bottomId: mauveJoggerId };
+      expect(validOutfit({ ...look, tuck: 'tucked' })).toBe(false);
+      expect(validOutfit({ ...look, outerId: 'navy-corduroy-shacket' })).toBe(false);
+      const review = fashionReview(look);
+      expect(review).toMatchObject({ edition: mauveJoggerEdition, reference: false });
+      expect(review.points.every((point, index) => Number.isInteger(point) && point >= 0
+        && point <= scoreRubric[index].maximum)).toBe(true);
+      expect(review.note).toMatch(/mauve/i);
+      expect(describeOutfit(look)).toMatchObject({ score: 0, status: 'held' });
+      expect(hasOutfitArtwork(look)).toBe(false);
+      const recipe = boardForOutfit(look)!;
+      expect(photoTemplateFor(recipe).masks.bottom).toBeTruthy();
+      expect(matchCollection([topId, mauveJoggerId], look)).toEqual(look);
+    }
+    expect(new Set(topIds.map(topId => outfitEditorialTitle({ topId, bottomId: mauveJoggerId }))).size).toBe(keys.length);
+  });
+
+  it('mauve-cargo-joggers onboarding preserves exact ratings, local photos, source hashes and both exported product references', () => {
+    const state = initialLife();
+    const looks = topIds.map(topId => ({ topId, bottomId: mauveJoggerId }));
+    const old = { topId: 'black-oversized-hoodie', bottomId: 'brown-cargo-joggers' };
+    for (const look of looks) rateOutfit(state, look, 4);
+    rateOutfit(state, old, 2);
+    state.photos[`garment:${mauveJoggerId}`] = 'data:image/jpeg;base64,AAAA';
+    const preferences = { ...initialPreferences(), outfit: looks[0], saved: [
+      { ...old, id: outfitKey(old) }, { ...looks[0], id: keys[0] },
+    ] };
+    expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
+    const handoff = preferenceExport({ preferences, privateData: state, session: {}, storageWarnings: [] }, true);
+    expect(handoff.outfitChoices.filter(choice => choice.outfit.bottomId === mauveJoggerId).map(choice => choice.key)).toEqual(keys);
+    expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(old))?.personalRating).toBe(2);
+    expect(handoff.privateTools?.photos[`garment:${mauveJoggerId}`]).toBe(state.photos[`garment:${mauveJoggerId}`]);
+    const revision = editorialRevision(garmentImageName(mauveJoggerId));
+    const bytes = readFileSync(`public/editorial/garments/outlined/${mauveJoggerId}.webp`);
+    expect(createHash('sha256').update(bytes).digest('hex').slice(0, 12)).toBe(revision);
+    for (const look of looks) {
+      const request = combinationRequest(outfitGarmentIds(look), 'https://example.com/Valet-de-chambre/', undefined, look);
+      expect(request.assessment?.edition).toBe(mauveJoggerEdition);
+      expect(request.selection.pieces[1].reference.url).toBe(`https://example.com/Valet-de-chambre/editorial/garments/outlined/${mauveJoggerId}.webp?v=${revision}`);
+      expect(request.template).toMatchObject({ hem: 'untucked', generatedImageFiles: 0 });
+      const choice = handoff.outfitChoices.find(choice => choice.key === outfitKey(look))!;
+      expect(choice).toMatchObject({ personalRating: 4, artworkAvailable: false });
+      expect(outfitBoard(boardForOutfit(look)!, id => id === mauveJoggerId
+        ? state.photos[`garment:${id}`] : undefined)).toContain('data:image/jpeg;base64,AAAA');
+    }
+    expect(todayPickCandidates(state).some(look => look.bottomId === mauveJoggerId)).toBe(false);
+    expect(wardrobeInsights(Object.fromEntries(keys.map(key => [key, 5])))
+      .filter(entry => entry.look.bottomId === mauveJoggerId).map(entry => outfitKey(entry.look)).sort()).toEqual([...keys].sort());
+  });
+});
+
 describe('dark brown same-fit hoodie integration', () => {
   const looks = hoodieStyle.bottomIds.map(bottomId => ({ topId: darkBrownHoodieId, bottomId }));
   const expectedKeys = looks.map(outfitKey);
 
-  it('dark-brown-oversized-hoodie onboarding enumerates precisely four untucked jogger recipes and excludes every other owned partner', () => {
+  it('dark-brown-oversized-hoodie onboarding enumerates every scoped untucked jogger recipe and excludes every other owned partner', () => {
     expect(wardrobe.filter(garment => garment.id === darkBrownHoodieId)).toHaveLength(1);
     expect(getGarment(darkBrownHoodieId)).toMatchObject({
       category: 'top', model: 'hoodie', neckline: 'hooded', size: null, family: 'brown', color: '#49352b',
@@ -88,22 +162,23 @@ describe('dark brown same-fit hoodie integration', () => {
     for (const look of looks) expect(fashionOutfit(style.variants[0], false, 'charcoal', look.bottomId, darkBrownHoodieId)).toEqual(look);
   });
 
-  it('dark-brown-oversized-hoodie onboarding keeps four independent authored judgments separate from old hoodie ranks and personal ratings', () => {
-    expect(Object.keys(darkBrownHoodieEntries[0].compositions)).toEqual(expectedKeys);
-    expect(new Set(looks.map(outfitEditorialTitle)).size).toBe(4);
+  it('dark-brown-oversized-hoodie onboarding keeps its original judgments and separately authored new-colour review independent from personal ratings', () => {
+    expect(Object.keys(darkBrownHoodieEntries[0].compositions)).toEqual(expectedKeys.filter(key => !key.endsWith(mauveJoggerId)));
+    expect(new Set(looks.map(outfitEditorialTitle)).size).toBe(looks.length);
     for (const look of looks) {
-      const exact = darkBrownHoodieEntries[0].compositions[outfitKey(look)];
+      const exact = onboardedEntries.find(entry => entry.compositions[outfitKey(look)])!.compositions[outfitKey(look)];
       const review = fashionReview(look);
-      expect(review).toMatchObject({ edition: darkBrownHoodieEdition, points: exact.assessment.points, reference: false });
+      expect(review).toMatchObject({ edition: look.bottomId === mauveJoggerId ? mauveJoggerEdition : darkBrownHoodieEdition,
+        points: exact.assessment.points, reference: false });
       expect(review.total).toBe(exact.assessment.points.reduce((sum, value) => sum + value, 0));
       expect(review.points.every((point, index) => Number.isInteger(point) && point >= 0 && point <= scoreRubric[index].maximum)).toBe(true);
       expect(review.note).toMatch(/brown/i);
       expect(describeOutfit(look)).toMatchObject({ score: 0, status: 'held', title: exact.recommendation.title });
       expect(recommendations().map(outfitKey)).not.toContain(outfitKey(look));
       expect(fashionReview({ topId: 'pink-oversized-hoodie', bottomId: look.bottomId }).edition)
-        .toBe('valet-fashion-v20-hoodie-joggers');
+        .toBe(look.bottomId === mauveJoggerId ? mauveJoggerEdition : 'valet-fashion-v20-hoodie-joggers');
     }
-    expect(looks.map(look => fashionReview(look).total)).toEqual([81, 86, 90, 75]);
+    expect(looks.map(look => fashionReview(look).total)).toEqual([81, 86, 90, 75, 86]);
   });
 
   it('dark-brown-oversized-hoodie onboarding preserves exact private records, overridden photos, both exports and rating-led tool identities', () => {
@@ -116,7 +191,7 @@ describe('dark brown same-fit hoodie integration', () => {
     savePreferences({ setItem: (_key, value) => { raw = value; } }, preferences);
     expect(loadPreferences({ getItem: () => raw })).toEqual(preferences);
     rateOutfit(state, old, 3);
-    for (const [index, look] of looks.entries()) rateOutfit(state, look, index + 2);
+    for (const [index, look] of looks.entries()) rateOutfit(state, look, index % 4 + 2);
     rateCombination(state, expectedKeys[0], 5);
     state.photos[`garment:${darkBrownHoodieId}`] = 'data:image/jpeg;base64,AAAA';
     state.laundry.push(darkBrownHoodieId);
@@ -124,13 +199,13 @@ describe('dark brown same-fit hoodie integration', () => {
     state.diary.push({ ...looks[0], id: 'hoodie-test-history', date: '2026-12-24', occasion: '', note: '',
       verdict: 'again', favorite: true, photo: `garment:${darkBrownHoodieId}` });
     state.capsules.push({ id: 'hoodie-test-capsule', name: 'Historical fixture', garments: [darkBrownHoodieId, ...hoodieStyle.bottomIds],
-      outfits: looks, requested: 4, possible: 4 });
+      outfits: looks, requested: looks.length, possible: looks.length });
     state.recommendationHistory.push({ date: '2026-12-24', key: outfitKey(old) });
     expect(validateLife(JSON.parse(JSON.stringify(state)))).toEqual(state);
     const handoff = preferenceExport({ preferences, privateData: state, session: {}, storageWarnings: [] }, true);
     const choices = handoff.outfitChoices.filter(choice => choice.outfit.topId === darkBrownHoodieId);
     expect(choices.map(choice => choice.key)).toEqual(expectedKeys);
-    expect(choices.map(choice => choice.personalRating)).toEqual([2, 3, 4, 5]);
+    expect(choices.map(choice => choice.personalRating)).toEqual([2, 3, 4, 5, 2]);
     expect(choices[0].effectivePersonalRating).toBe(5);
     expect(handoff.privateTools).toEqual(state);
     expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(old))?.personalRating).toBe(3);
@@ -139,7 +214,7 @@ describe('dark brown same-fit hoodie integration', () => {
       const request = combinationRequest(ids, 'https://example.com/Valet-de-chambre/', '2026-12-24T00:00:00Z', look);
       expect(request.selection).toMatchObject({ garmentIds: ids, requestedHem: 'untucked',
         matchedOutfitKey: expectedKeys[index], layerOrder: [darkBrownHoodieId] });
-      expect(request.assessment?.edition).toBe(darkBrownHoodieEdition);
+      expect(request.assessment?.edition).toBe(look.bottomId === mauveJoggerId ? mauveJoggerEdition : darkBrownHoodieEdition);
       expect(request.template).toMatchObject({ style: 'hoodie-untucked', garmentIds: ids, hem: 'untucked', generatedImageFiles: 0 });
       expect(choices[index].template).toMatchObject({ style: 'hoodie-untucked', garmentIds: ids, hem: 'untucked', generatedImageFiles: 0 });
       expect(outfitBoard(recipe, id => id === darkBrownHoodieId ? state.photos[`garment:${id}`] : undefined))
@@ -342,7 +417,7 @@ describe('standalone Raimon Cosplay', () => {
       expect(outfitUsesReference(look)).toBe(false);
       expect(fashionOutfit(variant, false, 'charcoal', look.bottomId)).toEqual(look);
       const review = fashionReview(look);
-      expect(review.edition).toBe('valet-fashion-v31-raimon');
+      expect(review.edition).toBe(look.bottomId === mauveJoggerId ? mauveJoggerEdition : 'valet-fashion-v31-raimon');
       expect(review.scope).toContain('without an inner layer');
       expect(review.scope).not.toContain('require reassessment');
       expect(review.total).toBe(review.points.reduce((sum, point) => sum + point, 0));
@@ -373,7 +448,7 @@ describe('standalone Raimon Cosplay', () => {
       const request = combinationRequest(board.garmentIds, 'https://zanark.github.io/Valet-de-chambre/', '2026-12-22T18:00:00Z', look);
       expect(request.selection).toMatchObject({ garmentIds: [raimon.garmentId, bottomId], matchedOutfitKey: outfitKey(look), requestedHem: 'untucked', layerOrder: [raimon.garmentId] });
       expect(request.selection.pieces[0].reference.url).toContain(editorialRevision(garmentImageName(raimon.garmentId))!);
-      expect(request.assessment!.edition).toBe('valet-fashion-v31-raimon');
+      expect(request.assessment!.edition).toBe(bottomId === mauveJoggerId ? mauveJoggerEdition : 'valet-fashion-v31-raimon');
       expect(exported.outfitChoices.find(choice => choice.key === outfitKey(look))).toMatchObject({ garmentIds: board.garmentIds, artworkAvailable: false, template: { style: base.family } });
     }
     expect(wardrobe.filter(g => g.id === raimon.garmentId)).toHaveLength(1);

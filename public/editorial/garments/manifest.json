@@ -646,6 +646,13 @@
       "width": 600,
       "height": 800,
       "method": "Preserved garment-only construction reference for the new reference-conditioned open-front product, not its direct pixel source. Generated master hashes are recorded in sources/open-checked-shackets-v2.json."
+    },
+    {
+      "path": "sources/mauve-cargo-joggers-colour-v1.png",
+      "sha256": "1a3549bb99f5a1be5d9389cb2da20c3a94233df79f86f1151299b96a1234c5b8",
+      "width": 600,
+      "height": 800,
+      "method": "Local linear-light colour-only derivative of the reviewed grey cargo-jogger product, not new AI generation or an actual-owned photograph. Owner confirms existing fit; supplied pictures establish colour only. Approximate dusty mauve #8c7686, median opaque-cloth luminance, exponent0.8 and bounded channel mapping. Baggy two-plus-one pockets, drawstring waist, gathered cuffs, folds, seams, original alpha and bounded neutral aglet highlights retained. No blur, vector art, person or invented construction."
     }
   ],
   "garments": [
@@ -1847,6 +1854,16 @@
       "source": "sources/dark-brown-oversized-hoodie-colour-v1.png",
       "sourceSHA256": "408297c005cf5cb2ccb72a99aec5e65b8e938ff3de5e80c16e171afd7a0219f7",
       "method": "Local linear-light colour derivative of the existing reviewed smooth same-fit pink hoodie product, not new AI generation or a photograph of the owner's actual hoodie. Approximate dark brown #49352b; luminance shading exponent0.8, median opaque-cloth reference, bounded Reinhard channel mapping. Original alpha, folds, seams, hood, drawstrings, kangaroo pocket and cuff/hem ribs retained; neutral metal aglets protected in two bounded tip regions. No fabric blur, invented construction or person."
+    },
+    {
+      "id": "mauve-cargo-joggers",
+      "path": "mauve-cargo-joggers.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "45bb965d5aaf6e635ba63c72f8019adb6573f4dd895bfb9cd1fb76251f203d7e",
+      "source": "sources/mauve-cargo-joggers-colour-v1.png",
+      "sourceSHA256": "1a3549bb99f5a1be5d9389cb2da20c3a94233df79f86f1151299b96a1234c5b8",
+      "method": "Local linear-light colour-only derivative of the reviewed grey cargo-jogger product, not new AI generation or an actual-owned photograph. Owner confirms existing fit; supplied pictures establish colour only. Approximate dusty mauve #8c7686, median opaque-cloth luminance, exponent0.8 and bounded channel mapping. Baggy two-plus-one pockets, drawstring waist, gathered cuffs, folds, seams, original alpha and bounded neutral aglet highlights retained. No blur, vector art, person or invented construction."
     }
   ],
   "visualReview": {

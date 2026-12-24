@@ -9,6 +9,37 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### Pause the release gate without pretending it passed
+
+After the shirt repairs, the owner explicitly asks to publish completed source
+and finish implementation before returning to Actions or the public release.
+Commit27c577c publishes the precise test repairs and this boundary. Do not
+watch, diagnose or repair another hosted run under that paused scope. Local
+garment qualification and authorized source publication continue; an automatic
+trigger is not a successful deployment. The older failure and the last actual
+public verification retain their own evidence. [S231]
+
+The mauve jogger then adds sixteen exact rows, taking the implemented inventory
+to88, private identities to3441 and the ordered catalogue to3014 groups /
+3356 styling variants. Existing57 editorials /114 files do not increase.
+Three colour-derived product rasters and four reused photographic constructions
+cover the new item without manufacturing new model editorials. Actual rendered
+canvases, not the unrecoloured bases, establish the review scope. New local
+delivery must include the actual address; silently preparing another port would
+repeat the handover mistake described below.
+
+The final isolated gate qualifies input0fa43305: build,208 domains and29 scoped
+browser checks, not the optional full audit. The separately protected address
+`http://127.0.0.1:5187/Valet-de-chambre/` then serves matching index/bundles and
+all three new product hashes. Both real desktop/phone journeys pass after
+thinning, including every new masked preview and both exports. This second
+check has a different purpose: the first proves the frozen integration;
+the second proves the address being handed over actually serves it with
+remote-backed historical images. Neither establishes Pages delivery. Removing
+3432 verified duplicate rasters leaves5087 protected file hashes unchanged.
+Normal local assets still win; registered missing images use an independently
+checked immutable redirect. Source publication remains a separate operation.
+
 ### A presentation family is not an outfit identity
 
 An olive checked piece does not become a new Style merely because it can be

@@ -105,7 +105,7 @@ test(`${config.garmentId} onboarding keeps one unchanged photo across black carg
 });
 }
 
-test('raimon-jersey onboarding preserves all ten standalone Fire Tornado previews, private ratings and exact exports', async ({ page }) => {
+test('raimon-jersey onboarding preserves all scoped standalone Fire Tornado previews, private ratings and exact exports', async ({ page }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
@@ -175,7 +175,7 @@ test('raimon-jersey onboarding preserves all ten standalone Fire Tornado preview
   await page.locator('#download-preferences').click();
   const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
   expect(handoff.preferences.saved).toContainEqual(expect.objectContaining({ topId: raimon.garmentId, bottomId: raimon.defaultBottomId }));
-  expect(handoff.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === raimon.garmentId)).toHaveLength(10);
+  expect(handoff.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === raimon.garmentId)).toHaveLength(raimon.bottomIds.length);
   await page.keyboard.press('Escape');
   await setTheme(page, 'dark');
   await bounds(page);

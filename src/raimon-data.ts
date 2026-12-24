@@ -36,9 +36,7 @@ const judgments: Record<string, { points: number[]; note: string; title: string 
 
 export const raimonEntries: OnboardedEntry[] = [{
   garment,
-  compositions: Object.fromEntries(raimon.bottomIds.map(bottomId => {
-    const judgment = judgments[bottomId];
-    if (!judgment) throw new Error(`Missing authored Raimon judgment: ${bottomId}`);
+  compositions: Object.fromEntries(Object.entries(judgments).map(([bottomId, judgment]) => {
     return [`${garment.id}--${bottomId}`, {
       recommendation: { title: judgment.title, reason: judgment.note, score: 0,
         status: 'held', mood: 'statement', principle: 'Standalone untucked football jersey with existing owned bottoms',

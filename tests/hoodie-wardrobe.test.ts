@@ -13,10 +13,10 @@ vi.mock('../src/onboarded-garments.generated', async importOriginal => {
     detail: 'Smooth oversized dropped-shoulder pullover; drawstrings, kangaroo pocket and ribbed cuffs/hem. Test fixture.',
   }));
   const joggers = style.bottomIds.map((id, index): Garment => ({
-    id, name: `${['Black', 'Grey', 'Beige', 'Brown'][index]} heavy-duty baggy cargo joggers`, category: 'bottom',
+    id, name: `${['Black', 'Grey', 'Beige', 'Brown', 'Mauve'][index]} heavy-duty baggy cargo joggers`, category: 'bottom',
     model: 'cargo-jogger', size: null,
-    color: ['#202326', '#788589', '#d8cbb5', '#493b35'][index],
-    family: (['black', 'grey', 'sand', 'brown'] as const)[index],
+    color: ['#202326', '#788589', '#d8cbb5', '#493b35', '#8c7686'][index],
+    family: (['black', 'grey', 'sand', 'brown', 'lilac'] as const)[index],
     detail: 'Owner-fit baggy including ankles; two stacked flap cargo pockets on one leg and one cargo pocket on the opposite leg (three total), ordinary hip pockets, elastic drawstring waist and gathered cuffs. Test fixture.',
   }));
   const fixtures: OnboardedEntry[] = hoodies.map(garment => ({
@@ -33,7 +33,11 @@ vi.mock('../src/onboarded-garments.generated', async importOriginal => {
       },
     } as OnboardedEntry['compositions'][string]])),
   }));
-  fixtures.push(...joggers.map(garment => ({ garment, compositions: {} })));
+  fixtures.push(...joggers.map(garment => ({ garment,
+    compositions: Object.fromEntries(Object.entries(original.onboardedEntries.find(entry =>
+      entry.garment.id === garment.id)?.compositions ?? {}).filter(([key]) =>
+      !style.garmentIds.some(id => key.startsWith(`${id}--`)))),
+  })));
   const ids = new Set([...style.garmentIds, ...style.bottomIds]);
   return { onboardedEntries: [...original.onboardedEntries.filter(entry => !ids.has(entry.garment.id)), ...fixtures] };
 });
@@ -173,7 +177,7 @@ describe('Hoodie Fever owned construction', () => {
         .toContain('data:image/jpeg;base64,AAAA');
       expect(matchCollection(ids, outfit)).toEqual(outfit);
     }
-    expect(garmentLooks(look.topId)).toHaveLength(4);
+    expect(garmentLooks(look.topId)).toHaveLength(style.bottomIds.length);
     expect(garmentLooks(look.bottomId)).toHaveLength(style.garmentIds.length + wardrobeCounts.sweatshirts + wardrobeCounts.cosplayGreyJoggerLooks);
     expect(matchCollection(['white-tee', look.bottomId])).toBeUndefined();
     expect(boardForOutfit({ topId: 'white-tee', bottomId: look.bottomId })).toBeUndefined();

@@ -12,6 +12,7 @@ import { initialPreferences, loadPreferences, savePreferences } from '../src/sto
 import { initialLife, rateOutfit, validateLife } from '../src/life';
 import { preferenceExport } from '../src/preferences-export';
 import { automaticCapsule, wardrobeInsights } from '../src/wardrobe-insights';
+import { mauveJoggerEdition, mauveJoggerId } from '../src/mauve-jogger-data';
 
 describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
   const ids = new Set(colours.products.map(product => product.id));
@@ -19,8 +20,10 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
   it('joins every legal partner to its own review, template and hash-revisioned product, without adopting reference clothing', () => {
     const expected = colours.products.flatMap(product => sweatshirtBottoms().map(bottom => `${product.id}--${bottom.id}`));
     expect(looks.map(outfitKey).sort()).toEqual(expected.sort());
-    expect(looks).toHaveLength(85);
-    expect(sweatshirtColourEntries.flatMap(entry => Object.keys(entry.compositions)).sort()).toEqual(expected.sort());
+    expect(looks).toHaveLength(90);
+    const originalKeys = sweatshirtColourEntries.flatMap(entry => Object.keys(entry.compositions));
+    expect(originalKeys).toHaveLength(85);
+    expect(originalKeys.sort()).toEqual(expected.filter(key => !key.endsWith(mauveJoggerId)).sort());
     const originalScope = sweatshirtBottoms().map(bottom => bottom.id);
     for (const product of colours.products) {
       const garment = getGarment(product.id);
@@ -35,7 +38,8 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
         expect(validOutfit({ ...look, ...extra })).toBe(false);
       }
       const review = fashionReview(look);
-      expect(review).toMatchObject({ edition: colours.version, reference: false, basis: 'Owned pairing / AI editorial' });
+      expect(review).toMatchObject({ edition: look.bottomId === mauveJoggerId ? mauveJoggerEdition : colours.version,
+        reference: false, basis: 'Owned pairing / AI editorial' });
       expect(review.scope).not.toContain('reassessment pending');
       review.points.forEach((point, index) => expect(Number.isInteger(point) && point >= 0 && point <= scoreRubric[index].maximum).toBe(true));
       expect(review.note.length).toBeGreaterThan(250);
@@ -43,7 +47,7 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
       expect(recipe).toMatchObject({ hem: 'untucked', supportedByApp: true, imageStatus: 'missing' });
       expect(photoTemplateFor(recipe).masks).toMatchObject({ top: expect.any(String), bottom: expect.any(String) });
       const request = combinationRequest([look.topId, look.bottomId], 'https://zanark.github.io/Valet-de-chambre/', '2026-12-24T01:47:40.415Z', look);
-      expect(request.assessment!.edition).toBe(colours.version);
+      expect(request.assessment!.edition).toBe(look.bottomId === mauveJoggerId ? mauveJoggerEdition : colours.version);
       expect(request.selection).toMatchObject({ requestedHem: 'untucked', layerOrder: [look.topId] });
       const piece = request.selection.pieces.find(piece => piece.id === look.topId)!;
       const bytes = readFileSync(piece.reference.repositoryPath);
@@ -53,7 +57,7 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
     }
   });
 
-  it('round-trips each new private identity independently and exports all85 choices without automatic editorial eligibility', () => {
+  it('round-trips each new private identity independently and exports every scoped choice without automatic editorial eligibility', () => {
     const selected = colours.products.map(product => ({ topId: product.id, bottomId: 'black-cargos' }));
     const preferences = { ...initialPreferences(), outfit: selected[0], saved: selected.map(look => ({ ...look, id: outfitKey(look) })) };
     const values = new Map<string, string>();
@@ -75,7 +79,7 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
     for (const choice of choices) expect(choice.template).toMatchObject({ hem: 'untucked', approximate: true, generatedImageFiles: 0 });
     const insights = wardrobeInsights(life.ratings);
     const newInsights = insights.filter(entry => ids.has(entry.look.topId));
-    expect(newInsights).toHaveLength(85);
+    expect(newInsights).toHaveLength(looks.length);
     expect(newInsights.filter(entry => entry.rating !== undefined)).toHaveLength(5);
     expect(newInsights.filter(entry => entry.excluded)).toHaveLength(2);
     expect(automaticCapsule(insights).outfits.every(entry => validOutfit(entry.look))).toBe(true);

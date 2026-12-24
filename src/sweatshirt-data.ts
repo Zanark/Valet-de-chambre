@@ -65,6 +65,9 @@ const products = [
   { id: 'pink-clay-sweatshirt', name: 'Pink clay sweatshirt', color: '#efd0d6', family: 'pink' as const },
 ];
 
+const reviewedBottomIds = ['black-cargo-joggers', 'grey-cargo-joggers', 'beige-cargo-joggers',
+  'brown-cargo-joggers', 'indigo-cargo-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos'];
+
 export const sweatshirtEntries: OnboardedEntry[] = [...products.map<OnboardedEntry>(product => ({
   garment: {
     ...product, category: 'top', model: 'sweatshirt', neckline: 'crew', size: null,
@@ -72,7 +75,7 @@ export const sweatshirtEntries: OnboardedEntry[] = [...products.map<OnboardedEnt
       ? 'Owner-confirmed same grey/black construction · Oversized drop shoulders · Round rib crew neck · Rib cuffs and hem · “Heavy fleece” per listing, not independently verified · Size, fibre, weight and personal fit unknown'
       : 'Separate supplied crew-sweatshirt construction · Slightly dropped shoulder seams · Smooth-looking fine-knit face · Ribbed round neckline, cuffs and straight hem · No assumed fibre, weight, size or personal fit'),
   },
-  compositions: Object.fromEntries(sweatshirtStyle.bottomIds.map((bottomId, index) => {
+  compositions: Object.fromEntries(reviewedBottomIds.map((bottomId, index) => {
     const [points, title, note] = judgments[product.id][index];
     const correctedDenim = cargoDenim.ownerCorrectedIds.includes(bottomId);
     const lightPink = product.id === 'pink-clay-sweatshirt';

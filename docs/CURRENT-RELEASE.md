@@ -1,5 +1,54 @@
 # Current release and historical README qualification
 
+## 24 December: same fit, a new mauve identity
+
+Completed repair source `27c577c1bfca25f98cee86fd34cd1833ae53a396`
+is committed and pushed. Per the owner's explicit instruction, subsequent
+Actions/public-release investigation is paused. Implementation continues,
+without calling a push a deployment or waiting for hosted checks.
+
+The newly owned **Dusty mauve cargo joggers** retain the existing baggy,
+drawstring-waist, gathered-cuff, two-plus-one cargo-pocket construction.
+The owner's clarification makes the supplied commercial pictures colour
+references, not authority to replace that cut. Approximate#8c7686 is not
+calibrated dye; size, fibre and dimensions remain unknown.
+
+Exactly sixteen new untucked standalone rows join five hoodies, ten sweatshirts
+and Raimon. Their names and five-component v53 reviews are independently
+authored, with held/rank0 recommendation dispositions. Existing restricted
+cosplay palettes and generic shirt/layer/hem exclusions do not expand.
+The actual source audit finds88 garments,3441 private keys,3014 groups and3356
+variants, with all earlier keys, garment facts and authored rows unchanged.
+Existing dedicated art remains57 editorials /114 files.
+
+The new opaque, transparent and white-contour product derivatives have been
+inspected, as have all sixteen actual browser-rendered mauve previews.
+Every preview changes bottom-mask pixels and preserves all unmasked pixels.
+This is agent colour/construction review, not exact-fit or human acceptance.
+The first full local domain run exposes coupled historical-version/count and
+duplicate-mock assumptions; precise repairs retain original judgment sets.
+A generic Actions-fixture browser case also wrongly picks up this manual
+derivative; exclude only that manual identity, retaining its dedicated complete
+journeys. The focused real desktop/export and Raimon journeys pass; the phone
+case initially expects generic copy rather than the explicit cargo-style
+exclusion. After that correction, the final frozen-input canonical gate passes
+build,208 domains, environment1, garment/inventory27 and Tools1 in350563.9486ms.
+Input0fa43305d947457e3a1e9af687ba2f43631668f7ebf14b18611663738dd7eee8
+is retained with the original failed receipts; this is not an unfiltered audit.
+
+The complete current local address is
+**http://127.0.0.1:5187/Valet-de-chambre/**. It includes the earlier shirt,
+Autumn Shacket, Business Casual and brown-hoodie changes as well as mauve.
+Exact index/JS/CSS/three product responses match the qualified build. Both
+actual-host desktop/export/all-sixteen-preview and phone/failure journeys pass
+in30.9s after image thinning. Earlier5184-5186 hosts and rootdist remain
+unchanged.3432 verified raster mirrors/865319622logical bytes are removed,
+5087 protected hashes are unchanged, and actual root/Pages old-image redirects
+reach pinned130559e bytes with anonymous CORS. New products stay local.
+Book/journal sources and actual issue142/Project22 are updated; authorized
+source publication/final closure follows this checkpoint. No hosted run or
+current public site is inspected under the owner's pause.
+
 ## 24 December: the local address is part of delivery
 
 Source `de3c991a3d837f05b4e2e69b6742af2e81c3458c` is committed and pushed,

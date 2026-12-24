@@ -9,6 +9,34 @@ predict what happens when two filters have no common result.
 
 ## The Cartesian product is enough
 
+### A longer selector must not rewrite an older review
+
+The24 December dusty-mauve jogger provides a useful extension test. Its owner
+confirms the existing cargo-jogger fit, with only colour changed. The new
+bottom joins five hoodies, ten sweatshirts and the standalone Raimon jersey:
+sixteen untucked recipes, not every top in the inventory. Restricted costume
+palettes remain restricted. The new rows receive their own authored v53
+reviews; a shared cut does not make an older colour assessment applicable. [S231]
+
+There are two different ordered collections here. A runtime selector describes
+what can be chosen now. A published review table describes judgments already
+made. Originally, the sweatshirt builder zipped eight bottom IDs with eight
+judgment tuples. Appending a ninth selector item must not make that historical
+builder consume a nonexistent ninth tuple. `sweatshirt-data.ts` therefore keeps
+its reviewed bottom order explicit. Raimon's original ten judgments iterate
+their own dictionary, not the now-eleven-item selector. The new bottom's entry
+owns all sixteen exact additions, and exact-key dispatch finds it independently.
+
+Changed-condition exercise: add another supported jogger colour. Which sets
+grow, and which records must remain unchanged? The legal recipe and selector
+sets grow only where deliberately authorized; fresh authored rows must cover
+those additions. The old review tuples, titles, private keys and saved ratings
+do not change. Check the set differences and compare historical records, rather
+than treating a larger count or the absence of an exception as preservation.
+This is also why a hoodie-only test fixture must not retain a second duplicate
+hoodie assessment inside a mocked bottom: deleting the intended exact review
+would otherwise find that duplicate instead of exercising the missing-row error.
+
 A Cartesian product lists every choice from one collection paired with every
 choice from another. Here there are eight current owned tops and two bottoms,
 so the complete candidate set has eight times two, or sixteen, elements. Every candidate contains

@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { mauveJoggerEdition, mauveJoggerId } from '../../src/mauve-jogger-data';
 import style from '../../src/sweatshirt-style.json' with { type: 'json' };
 import cargoDenim from '../../src/cargo-denim-style.json' with { type: 'json' };
 import colours from '../../src/sweatshirt-colours.json' with { type: 'json' };
@@ -123,7 +124,7 @@ for (const id of style.garmentIds) {
       await click(page, page.locator('#board-export'));
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       expect(request.selection).toMatchObject({ garmentIds: [id, bottom], requestedHem: 'untucked', layerOrder: [id] });
-      expect(request.assessment.edition).toBe(newColour ? colours.version : id === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottom)
+      expect(request.assessment.edition).toBe(bottom === mauveJoggerId ? mauveJoggerEdition : newColour ? colours.version : id === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottom)
         ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
       expect(request.template).toMatchObject({ garmentIds: [id, bottom], hem: 'untucked', approximate: true, generatedImageFiles: 0 });
       expect(request.template.sourceSHA256).toMatch(/^[a-f0-9]{64}$/);
