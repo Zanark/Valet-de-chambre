@@ -14,8 +14,10 @@ Final build208domains/67 affected Edge cases pass; the fresh complete address
 is **http://127.0.0.1:5188/Valet-de-chambre/** and seven actual-host journeys
 pass52.1s. Light desktop/phone captures are inspected.1144verified mirrors
 are removed with5270protected hashes/47indexes/older hosts/rootdist unchanged;
-final plan0 and actual immutable image routes verified. Reviewed source
-publication follows; this is not resumed public-release investigation.
+final plan0 and actual immutable image routes verified. Reviewed21-path
+sourcee1fc0f68ce1fd36bfd098218610232f26947b991 is committed/pushed,
+with independent remote equality; actual issue143 closes/Project22 Done at
+the local/source boundary. This is not resumed public-release investigation.
 Frozen editions and the existing diagram-production blocker remain unchanged.
 
 ## 24 December 2026 - Same fit does not mean the same record

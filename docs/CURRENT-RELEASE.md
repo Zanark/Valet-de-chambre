@@ -32,10 +32,15 @@ changed app/test files byte-match the qualified candidate.1144 verified
 mirror files/288439874logical bytes are removed; all5270 protected hashes
 and47 existing nested indexes remain unchanged. Final plan0, physical old
 image absence and both root/Pages302-to-immutable200/CORS*/hash are verified.
-Existing5187/older hosts and rootdist remain untouched. TODO144/actual
-issue143/Project22 stay In Progress until reviewed source publication.
-Actions/public investigation remains explicitly paused; no deployment,
-human acceptance or new frozen PDF is claimed.
+Existing5187/older hosts and rootdist remain untouched. Reviewed21-path
+source **e1fc0f68ce1fd36bfd098218610232f26947b991** is committed/pushed
+as verified Zanark with required trailers; independent remote main equality
+is confirmed. TODO144 completes at this verified local/source boundary;
+actual issue143 is CLOSED and Project22 Done. Documentary closeout changes
+no qualified runtime, tests or image bytes. Actions/public investigation
+remains explicitly paused; no deployment, human acceptance or new frozen
+PDF is claimed. Living bookS232 and journalv214 retain their distinct
+source cutoff and unchanged frozen-edition/37-diagram production boundary.
 
 ## 24 December: same fit, a new mauve identity
 
