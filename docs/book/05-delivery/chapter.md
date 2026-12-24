@@ -77,6 +77,16 @@ A fresh80-item canonical run is still required after this last runtime change;
 the earlier32-case success is retained with its own source fingerprint, not
 silently assigned to the changed source. [S213]
 
+The fresh run subsequently earns its own result: build,195 domain cases and
+thirty-three browser journeys, including that newly shared actual tucked
+download. Its fingerprint begins `f1fd7994`, distinct from the earlier green.
+Support source `39f0971` is also pushed, but the root inventory still has70
+garments. An intentional skip-ci marker prevents automatic mixed-pending
+selection; the explicit brown-only Action passes planning and preparation
+and is validating at readback. Neither fact is deployment. Keep each
+subsequent request serialized against the actual updated main, and derive
+new online dates only after successful Pages publications. [S214]
+
 ### A golden image can expose disagreement before deployment
 
 The blue carpenter request supplies a small worked failure. The first hosted
@@ -4585,3 +4595,65 @@ See [the Actions contract](../../GARMENT-ACTIONS.md),
 [Mandarin boundaries](../../MANDARIN-CONTRACT.md). Frozen earlier PDFs retain
 their original cutoff; this living addition has not yet been rendered into a
 new reviewed edition.
+
+### A deployed control can still need publication evidence
+
+The later brown-only Action51468085558 succeeds through publication and Pages.
+Independent public readback matches five frozen artifact hashes and exercises
+the requested default, separate direction arrow and reload at desktop/phone
+widths. The public wardrobe really contains71 garments. This supersedes the
+pending run state above, without pretending that the earlier scene knew its
+outcome. [S215]
+
+There is a useful changed condition: the date list was built before this
+garment's first successful deployment. The delivered sort control is correct,
+but brown has an unknown online date and remains after known dates. Refreshing
+104 actual Pages records resolves71 identities, including brown's00:08:18Z
+first success. The separate maintenance source6576188 passes build/domain and
+seven Collection journeys, then is pushed before the next olive-only run
+starts. A pushed evidence list is not yet a deployed list. Neither preparation
+time nor a pending request can stand in for the missing successful publication.
+
+Production checks need the same specificity. The206-page book candidate passes
+native text bounds and loads eight embedded image assets offline, yet native
+page131 prints Mermaid source instead of a diagram. Its37 unrendered blocks
+were not counted by that image assertion. The candidate stays blocked and
+requires a new locally rendered edition; the separate530-page diary's bounded
+review does not qualify it. Old PDFs, hashes and source cutoffs remain intact.
+This is a later living lesson, not a claim that the frozen S214 edition already
+contains the deployment or its own later production finding.
+
+The next separate olive release closes brown's date-maintenance boundary.
+Actual880d699 public bytes match the frozen artifact, and fresh desktop/phone
+contexts find72 garments with brown first under the requested reload default.
+Olive's own publication is newer than that built list, so its date is still
+unknown. Completing the requested control does not eliminate the later
+evidence frontier for every future addition. The next black-only request is
+validated against72 real garments before dispatch; a started run is not yet a
+seventy-third installed garment. [S216]
+
+Restore-and-prune has an equally concrete completion condition. After1121
+public rasters verify, the reviewed cleanup removes13120 exact disposable
+mirror files while1393 protected hashes, including46 nested Git indexes and
+the owner's served build, remain unchanged. Two preliminary snapshot failures
+stop before deletion; handling retained path strings and actual linked-index
+locations fixes the custody probe rather than broadening its write scope.
+Physical absence plus both localhost URL forms'302-to-immutable200 response,
+anonymous CORS and exact image hash establish where the bytes come from.
+A copied localhost address or a logical removed-byte total cannot establish
+that result or measured physical free space.
+
+Black's later standalone run actually deploysf08120d; five exact public hashes
+and fresh desktop/phone contexts verify73 installed garments. The maintenance
+helper can now resolve all73 dates from106 actual publications. Its isolated
+build,193 domain cases and nine affected browser journeys pass; two maroon
+cases remain intentionally absent because that garment is not installed.
+Keep the first no-tests-selected Windows-regex command and the earlier image
+HTTP503 as failures, not successful attempts. A basename test selector and an
+unchanged registry retry produce the actual earned results. [S217]
+
+The final restore-and-prune pass follows that last validation:1125 rasters are
+verified,1133 new exact mirrors are removed and protected hashes/indexes/live
+output remain unchanged. The later date list still needs publication; neither
+its local green nor the successful black deployment can make it part of an
+earlier public artifact.

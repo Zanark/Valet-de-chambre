@@ -2,6 +2,13 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+The newer206-page private request-boundaries **candidate is blocked**, not a
+replacement reviewed edition. Native/offline/text/hash checks pass, but
+actual page131 inspection reveals37 Mermaid blocks printed as source rather
+than diagrams. See the [candidate receipt](REVIEW-20261224-REQUEST-BOUNDARIES.md)
+for exact paths, hash, inspected pages and required next production step.
+Its S214 freeze is unchanged by later S215-S217 brown/olive/black public evidence.
+
 New private reviewed edition: **198 pages/185 bookmarks**, directory
 `C:\devdesk\homedesk\Valet-de-chambre\.local\book-editions\v6-konoha-alien-force-2`.
 Its PDF/offline reader, exact hashes, native/actual visual scope and remaining

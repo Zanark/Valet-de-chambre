@@ -817,22 +817,22 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/118",
       "number": 118,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcRrM",
-      "bodyHash": "7f2cab320e15c922235632a8bf84d209b936b82aa70dc3d767418c9ca4feed49",
-      "status": "In Progress"
+      "bodyHash": "ad85058313de176b68c8d8e9af72b04e97a14e43c7cf1d2f5db095de948c9e6d",
+      "status": "Done"
     },
     "120_OLIVE_MANDARIN_ACTION.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/119",
       "number": 119,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcRxg",
-      "bodyHash": "6d2a0cdef895ecae70212907610129815082517857b0b6690ef67bc08fe8bede",
-      "status": "In Progress"
+      "bodyHash": "137f0de87cede6dcb5217d4543fcd75db52aa16b48ebb2d72e1e99435f247633",
+      "status": "Done"
     },
     "121_BLACK_MANDARIN_ACTION.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/120",
       "number": 120,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUcR5A",
-      "bodyHash": "1e1741ecc5bc38ca8cab27d90dc654b87afcec7beba549a6e018000340a007b1",
-      "status": "In Progress"
+      "bodyHash": "6e7a3b012c4cd7bd282778e17a460be6d99cd338b59bce6d5a0c7b3ef3f9ce9a",
+      "status": "Done"
     },
     "122_LOCAL_MONITOR_AND_PREVIEW_REPAIR.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/121",
@@ -859,7 +859,7 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/124",
       "number": 124,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd_GE",
-      "bodyHash": "f1ff11903b4e4955fae864350886cfe2b07c5d0385ec8a957072b153862bde98",
+      "bodyHash": "88b491bb68f2997b16dff6d2b1882028e20cb58a5cb19febb44d89f5cbea3626",
       "status": "In Progress"
     },
     "126_MAROON_MANDARIN_ACTION.todo": {
@@ -908,8 +908,8 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/131",
       "number": 131,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUequQ",
-      "bodyHash": "c31322fb05e1494df8d23da641524341020e31d98883b24cbd992d9b758c64df",
-      "status": "In Progress"
+      "bodyHash": "e75b4df1e5c3eb225554d6fc778c62014b4e49471e8e046f37929e6eecf9a756",
+      "status": "Done"
     }
   },
   "project": {

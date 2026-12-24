@@ -1,5 +1,66 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The next shirt kept its own run
+
+Living **v195-the-next-shirt-kept-its-own-run** has218 scenes/179 sources/
+208 coverage rows through06:32:41.3765891IST. Black-only51474721786 deploysf08120d;
+five frozen/public artifact hashes and disposable desktop/phone controls verify
+73garments.106actual deployment records resolve all73online dates; isolated
+maintenance build193domain passes/two uninstalled maroon skips/nine Edge cases
+pass. The later date list is not yet deployed at this cutoff.
+
+The original registry503 and Windows-regex/no-tests attempt remain recorded.
+Unchanged retry verifies1125public images; final post-validation1133mirror
+pruning preserves1393protected hashes/46indexes/rootdist and proves actual
+missing-file/root/Pages immutable200/CORS/hash routing. Frozen PDFs and the
+book's37raw-diagram blocker remain unchanged; no new render or human acceptance.
+
+## 24 December 2026 - The date reached the website
+
+Living **v194-the-date-reached-the-website** has217 scenes/178 sources/
+207 coverage rows through06:15:02.735IST. Olive-only51472500967 deploys880d699;
+five frozen/public artifact hashes and disposable Edge1440/390 verify72garments,
+the newest-online default/independent arrow/reload and brown's actual date now
+delivered. Olive's own later date is still unknown. Black-only51474721786 starts
+separately against the real72-item inventory; completion is not inferred.
+
+Verified-image custody removes13120exact disposable mirror files while1393
+protected hashes,46nested Git indexes and rootdist remain unchanged. Actual
+file absence and root/Pages302-to-immutable200/CORS/hash chains pass. Temporary
+5191stops; owner5183 stays untouched. Frozen530-page diary and blocked206-page
+book retain their exact prior bytes/cutoffs; no new render or human acceptance.
+
+## 24 December 2026 - The website finally caught up
+
+Living **v193-the-website-finally-caught-up** has216 scenes/177 sources through
+05:54:18.3068152IST. Brown-only51468085558 succeeds through publication and
+deployment atd1b9e7f; independent public readback matches five frozen artifact
+hashes and verifies71 garments/default newest-online/toggle/reload at1440/390px.
+The actual brown online date is a later qualified maintenance source6576188,
+not part of that readback. Olive-only51472500967 is started separately; no
+outcome is inferred. Other requests remain uninstalled.
+
+The new private530-page/215-scene journal is rendered and receives bounded
+native/actual visual review; see its
+[exact-byte receipt](REVIEW-20261224-REQUEST-BOUNDARIES.md).
+The separate206-page book candidate is blocked by37 unrendered Mermaid blocks,
+not rescued by passing text/bounds checks. Earlier editions stay unchanged.
+This later living scene is not retroactively included in either frozen PDF.
+
+## 24 December 2026 - The second green kept its fingerprint
+
+Living **v192-the-second-green-kept-its-fingerprint** has215 scenes/176 sources
+through05:29:52.9251813IST. The final complete ten-ID local gate passes
+build195domains/environment1/garment31/tools1, including the newly shared
+actual tucked-download regression. Its input isf1fd7994; the earlier32-case
+receipt remains attached to its earlier source.
+
+Reviewed support39f0971 is pushed, not an installed80-item release. Actual
+brown-only Action51468085558 passes plan/preparation and is validating at
+readback. Separate source publication, garment installation, deployment and
+online-addition dates remain distinct. A new private documentation edition
+is being prepared; the earlier frozen PDFs below remain unchanged.
+
 ## 24 December 2026 - The request did not need a photograph
 
 Living **v191-the-request-did-not-need-a-photograph** has214 scenes/175 sources

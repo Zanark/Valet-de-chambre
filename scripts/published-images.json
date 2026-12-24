@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "d1b9e7f395821a341baf2877145df50069a46993",
-  "verifiedAt": "2026-12-24T00:12:22.259Z",
+  "sourceCommit": "f08120dc9337229aded386af46ab21111a5fa07d",
+  "verifiedAt": "2026-12-24T00:56:13.324Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -3353,6 +3353,12 @@
       "sha256": "db7009cebeb46b8e0f9ad6df761293152b2fa83890c520629d836897f4b9c583"
     },
     {
+      "path": "editorial/garments/black-mandarin-collar-shirt.webp",
+      "blob": "4f3b3216f0b216bc1a017c896e878ede9ae0632e",
+      "bytes": 124120,
+      "sha256": "56d32c0ba0ef66a135042704c46a13488a48dbac7c52b70f2d3fcc80cab13bbd"
+    },
+    {
       "path": "editorial/garments/black-oversized-hoodie.webp",
       "blob": "21985236d97a9f5eade63811c73414580e83ae56",
       "bytes": 117766,
@@ -3605,6 +3611,12 @@
       "sha256": "e442ae4ac52757b09334cf57db94a908e47ddb62a9e6b323dad8ae1f52a41290"
     },
     {
+      "path": "editorial/garments/olive-green-mandarin-collar-shirt.webp",
+      "blob": "5da9e69e909c1e65c7777f6bef27597271bf04fa",
+      "bytes": 219554,
+      "sha256": "4b5190dd6b82d27fbdc5837d0f97fa31fb6eacbf1dec5e4df28f913912026fe8"
+    },
+    {
       "path": "editorial/garments/olive-green-pleated-joggers.webp",
       "blob": "75976e391d7181691f407e3db6592b3268df859f",
       "bytes": 76636,
@@ -3693,6 +3705,12 @@
       "blob": "a30a95d07501bbe3be4e21ede88f6bcbd984dd89",
       "bytes": 146832,
       "sha256": "a8287f80552a6d903bbe81bcf5411b4bc2fb4bcb7b7491106ec9ad5657eba2ff"
+    },
+    {
+      "path": "editorial/garments/outlined/black-mandarin-collar-shirt.webp",
+      "blob": "11a8394c815d7d27e8faf0843de2121cffdf5703",
+      "bytes": 149362,
+      "sha256": "76d928460977089c39bb9891e36b0da65273d696a552af9875a0b225603f711d"
     },
     {
       "path": "editorial/garments/outlined/black-oversized-hoodie.webp",
@@ -3945,6 +3963,12 @@
       "blob": "1b0bf0a26fe2d34951737e8a2c22f8c0d2e72c90",
       "bytes": 229110,
       "sha256": "abf4a6937f91d7e079c6b1e31b86a3bda42d8544369d6d20348d24a049ccd65e"
+    },
+    {
+      "path": "editorial/garments/outlined/olive-green-mandarin-collar-shirt.webp",
+      "blob": "dfbf119dbb2e5b6c023bde790c7f43fc15f4e847",
+      "bytes": 244070,
+      "sha256": "ab5309a083b4afa4a4e2d2b3bd9e3efa7ff091e751bfdb4059105c5b6082a2a8"
     },
     {
       "path": "editorial/garments/outlined/olive-green-pleated-joggers.webp",
@@ -4325,6 +4349,12 @@
       "sha256": "dc79c6cdaff6f0dc6252214ea85e919aea00984a30ee515d1a4458427c946333"
     },
     {
+      "path": "editorial/garments/sources/black-mandarin-collar-shirt-product.png",
+      "blob": "03aabeb4cb612f1eb9071ebeeb8600fe7eace448",
+      "bytes": 225754,
+      "sha256": "f4671526ed81adf576514fd41950186c66341813fd3a5651986373e38ba52fb1"
+    },
+    {
       "path": "editorial/garments/sources/black-oversized-hoodie-clean-v2.png",
       "blob": "9e315b041aaf49d2223bf58990a1f9a407e01f24",
       "bytes": 237867,
@@ -4541,6 +4571,12 @@
       "sha256": "42717008bd991a3c61396df0218826246b739e8ed7fadd816c01091445c09517"
     },
     {
+      "path": "editorial/garments/sources/olive-green-mandarin-collar-shirt-product.png",
+      "blob": "aacd420c556512f8e6fbc8d71e388fc45dec576f",
+      "bytes": 375152,
+      "sha256": "9af3cbd442d34374b7b92b1167d8008eaa418666e80aee7c179180c2e301c8f7"
+    },
+    {
       "path": "editorial/garments/sources/olive-green-ribbed-product.png",
       "blob": "6e7b7805620da0c157fe5f70f1ebc6ac91ef7e58",
       "bytes": 247829,
@@ -4731,6 +4767,12 @@
       "blob": "5ed7ed51bb5fab373f1828b9770da839b3dfe796",
       "bytes": 138876,
       "sha256": "14680b9a6053d8e0ddb78080bfb0cb3a3ce4c8ddc0715d79714152d840c65d08"
+    },
+    {
+      "path": "editorial/garments/transparent/black-mandarin-collar-shirt.webp",
+      "blob": "001974fea88c94dd1f3c31aa4f65442fc656c7b3",
+      "bytes": 130940,
+      "sha256": "3b5aa29b83162255f750bacf541fd9ad0e1b4274e818258054eba041c6a475c3"
     },
     {
       "path": "editorial/garments/transparent/black-oversized-hoodie.webp",
@@ -4983,6 +5025,12 @@
       "blob": "72141a40ab93d7751277df82248904023cbb1b63",
       "bytes": 218834,
       "sha256": "015f680603e467bf7de6d2daa3db15df15f8d66936ada01cd84735308ffcde4a"
+    },
+    {
+      "path": "editorial/garments/transparent/olive-green-mandarin-collar-shirt.webp",
+      "blob": "cf695134cab20059201d70682e88942c55c61de4",
+      "bytes": 233802,
+      "sha256": "8f7d54fb362053ee8f9b8b7df09272d785f9084b632ffeca3608cc29b8642ac1"
     },
     {
       "path": "editorial/garments/transparent/olive-green-pleated-joggers.webp",

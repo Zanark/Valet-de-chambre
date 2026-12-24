@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-24T06:15:02.735+05:30",
+  "garmentId": "olive-green-mandarin-collar-shirt",
+  "runUrl": "https://github.com/Zanark/Valet-de-chambre/actions/runs/51472500967",
+  "sourceSha": "880d6995713b6ab920149d9f4ebbec87704379d6",
+  "hosted": {
+    "plan": "success",
+    "prepare": "success",
+    "validate": "success",
+    "publish": "success",
+    "deploy": "success"
+  },
+  "publicReadback": {
+    "checkedAt": "2026-12-24T00:40:50.557Z",
+    "url": "https://zanark.github.io/Valet-de-chambre/",
+    "matchesFrozenPublicationArtifact": true,
+    "sha256": {
+      "index.html": "77cfe7475350c81db8542eccdb0f4f17f4aebca55db147f49ecc42a24ffdbf3f",
+      "assets/index-CF7N0nqG.css": "b372300849fa84548a5c070f4a3ae051f762559f5123969479feb3fbec0c825c",
+      "assets/index-C_3G3cMt.js": "1c1488e2aa39a3963da8bdbb86ce6ef5c6ed20ff162383266696d464fb8feddc",
+      "editorial/garments/olive-green-mandarin-collar-shirt.webp": "4b5190dd6b82d27fbdc5837d0f97fa31fb6eacbf1dec5e4df28f913912026fe8",
+      "editorial/garments/outlined/olive-green-mandarin-collar-shirt.webp": "ab5309a083b4afa4a4e2d2b3bd9e3efa7ff091e751bfdb4059105c5b6082a2a8"
+    },
+    "disposableEdgeWidths": [1440, 390],
+    "installedGarments": 72,
+    "olivePresent": true,
+    "defaultSort": "Date added online",
+    "defaultDirection": "descending",
+    "independentDirectionClick": "pass",
+    "reloadDefault": "pass",
+    "brownPublicationDateDelivered": true,
+    "firstGarment": "brown-mandarin-collar-shirt"
+  },
+  "publishedImages": { "verified": 1121, "bytes": 283116379 },
+  "localImageCustody": {
+    "removedVerifiedMirrorFiles": 13120,
+    "removedLogicalBytes": 3335911553,
+    "protectedHashesUnchanged": 1393,
+    "nestedGitIndexesPreserved": 46,
+    "rootDistPreserved": true,
+    "physicalAbsenceVerified": true,
+    "pagesAndRootRelativeRedirects": "302 to immutable source, then 200 with anonymous CORS and exact image hash"
+  },
+  "limits": [
+    "Olive's own successful-publication date requires later static-ledger maintenance; unknown dates intentionally remain last.",
+    "Separate black-only Action51474721786 has started; its outcome is not established by this receipt.",
+    "The private 80-item composite is not public inventory.",
+    "No full-suite, human appearance acceptance, new dedicated editorial or pose-uniqueness claim.",
+    "Mirror byte totals are logical file sizes, not a measured physical free-space increase."
+  ]
+}

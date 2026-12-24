@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-24T06:23:39.431+05:30",
+  "garmentId": "black-mandarin-collar-shirt",
+  "runUrl": "https://github.com/Zanark/Valet-de-chambre/actions/runs/51474721786",
+  "sourceSha": "f08120dc9337229aded386af46ab21111a5fa07d",
+  "hosted": {
+    "plan": "success",
+    "prepare": "success",
+    "validate": "success",
+    "publish": "success",
+    "deploy": "success"
+  },
+  "publicReadback": {
+    "checkedAt": "2026-12-24T00:53:39.431Z",
+    "url": "https://zanark.github.io/Valet-de-chambre/",
+    "matchesFrozenPublicationArtifact": true,
+    "sha256": {
+      "index.html": "1bf308c4425946bee818aaf200cd8748ebe7085b76a676be3a9083213c3ede86",
+      "assets/index-CF7N0nqG.css": "b372300849fa84548a5c070f4a3ae051f762559f5123969479feb3fbec0c825c",
+      "assets/index-TDQVqVj1.js": "7cd178afe9d2b7e2e00d1a1b40286aabdceafa8415a96b86845c5b27a73ce5f8",
+      "editorial/garments/black-mandarin-collar-shirt.webp": "56d32c0ba0ef66a135042704c46a13488a48dbac7c52b70f2d3fcc80cab13bbd",
+      "editorial/garments/outlined/black-mandarin-collar-shirt.webp": "76d928460977089c39bb9891e36b0da65273d696a552af9875a0b225603f711d"
+    },
+    "disposableEdgeWidths": [1440, 390],
+    "installedGarments": 73,
+    "blackPresent": true,
+    "defaultSort": "Date added online",
+    "defaultDirection": "descending",
+    "independentDirectionClick": "pass"
+  },
+  "onlineDateMaintenance": {
+    "historicalDeploymentsRead": 106,
+    "resolvedInventoryDates": 73,
+    "skippedSnapshots": 0,
+    "localBuild": "pass",
+    "localDomains": { "passed": 193, "intentionallyUninstalledMaroonSkipped": 2 },
+    "localBrowserCases": 9,
+    "collectionCasesWithinBrowserSelection": 7,
+    "deployedAtThisRecordingCheckpoint": false
+  },
+  "publishedImages": { "verified": 1125, "bytes": 283746555 },
+  "finalLocalImageCustody": {
+    "removedVerifiedMirrorFiles": 1133,
+    "removedLogicalBytes": 285006907,
+    "protectedHashesUnchanged": 1393,
+    "nestedGitIndexesPreserved": 46,
+    "rootDistPreserved": true,
+    "physicalAbsenceVerified": true,
+    "pagesAndRootRelativeRedirects": "302 to immutable f08120d, then 200 with anonymous CORS and exact black image hash"
+  },
+  "limits": [
+    "The earlier mistaken popover packet remains rejected; this is the corrected button-through construction.",
+    "Olive and black actual publication dates are derived and locally qualified but not in the independently verified f08120d artifact.",
+    "An initial whole-registry verification encountered an actual Pages 503 for historical red-tee transparent imagery. The unchanged retry verifies all 1125 images; six image-custody guards pass separately.",
+    "No full-suite, human appearance acceptance, new dedicated editorial or pose-uniqueness claim.",
+    "The remaining seven reviewed requests and blocked olive-black checked shacket are not installed by this receipt."
+  ]
+}
