@@ -374,6 +374,13 @@
       "width": 600,
       "height": 800,
       "method": "Local dark-maroon colour-only derivative of a previously owner-authorized AI-generated brown garment-only photographic master. Retains photographic folds and qualified full button-through, one-pocket construction. No private reference was uploaded, extracted for publication or included in this request. Generated approximation, not an actual owned-garment photograph. Source weave and geometry remain approximate."
+    },
+    {
+      "path": "../sources/mint-mandarin-popover-shirt-product.png",
+      "sha256": "c4061fbb0d062153c516fcea27c8a0eb1f304c248afb25e41bfec454296e3e37",
+      "width": 600,
+      "height": 800,
+      "method": "Text-only AI-generated realistic garment reference, not a photograph of the actual owned shirt. No private original supplied to image generation. Local connected-white-background extraction and resize; original cloth retained. Pressed pale sage/mint, short light-button chest placket, band collar, single angular wearer-left pocket with tonal emblem, rolled full sleeves and curved high-low hem. Size and fibre unknown."
     }
   ],
   "garments": [
@@ -1437,6 +1444,18 @@
       "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
       "base": "olive-sweatshirt.webp",
       "baseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "mint-mandarin-popover-shirt",
+      "path": "mint-mandarin-popover-shirt.webp",
+      "sha256": "5d33ebdd59f10434edc567db50fd0e41b028691bd6893d9478071bba97e99131",
+      "width": 600,
+      "height": 800,
+      "source": "../sources/mint-mandarin-popover-shirt-product.png",
+      "sourceSHA256": "c4061fbb0d062153c516fcea27c8a0eb1f304c248afb25e41bfec454296e3e37",
+      "opaqueSourceSHA256": "73bbf62b9b044867746d5c698d05591442cb20fe0e398d01b8fa7a64611adb65",
+      "method": "Text-only AI-generated realistic garment reference, not a photograph of the actual owned shirt. No private original supplied to image generation. Local connected-white-background extraction and resize; original cloth retained. Pressed pale sage/mint, short light-button chest placket, band collar, single angular wearer-left pocket with tonal emblem, rolled full sleeves and curved high-low hem. Size and fibre unknown.",
+      "onboardingRequest": "onboarding/requests/mint-mandarin-popover-shirt/manifest.json"
     }
   ],
   "visualReview": {

@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "mint-mandarin-popover-shirt",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "mint-mandarin-popover-shirt--blue-jeans",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "efd17700df6e1428e3e8020ff4fc68c72a094d1b75e1835a7011005b6a306e02",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--black-cargos",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "43f68e56de525de38247a619a875890e74db9b72d18fd5747faa511b6770d07a",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--deep-charcoal-cargos",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "aed11ff4b1bb2edcb227d8122ddc80b411ba43ec60912aaace59c38a1ed348dc",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--olive-cargos",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "7473e40785c83da74fa119fac76644989d8ab4bdd1787d2fe3f77e784e9c19a3",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--light-grey-jeans",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "a6ff3bf08a5ce29467f940fc538ee1e84f536e7c189f198c85630a54bd7a5ecd",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--reddish-brown-carpenter-jeans",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "reddish-brown-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "8232ca660204dc001970ef74090d16d66e844670e1c6ce5067dbc8ea4fa2503c",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--olive-green-carpenter-jeans",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "olive-green-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "9e5c3782b2a52d71b69b3e9254af701fefdbdca82c3e39f05d43c358a57b3e61",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--beige-pleated-joggers",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "beige-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-pleated-top-v2.png",
+          "sha256": "ff80d4bcf476a7f7c870165e4aa0c6b5587c58417000073b22d7741766fc3878"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "31191091585c7a55c14fe8e4f0b7878b8f43969db590745dbb1c0d47afc54033",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--black-pleated-joggers",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "black-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-pleated-top-v2.png",
+          "sha256": "ff80d4bcf476a7f7c870165e4aa0c6b5587c58417000073b22d7741766fc3878"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "11016cdf04303b61b80f178b6d7f6ce837c8049ebbe7884845eceb157afd1a96",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--navy-blue-pleated-joggers",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "navy-blue-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-pleated-top-v2.png",
+          "sha256": "ff80d4bcf476a7f7c870165e4aa0c6b5587c58417000073b22d7741766fc3878"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "26d089a39e582508716c697af363acb4ee3c5281b3709feb0908953ff1de1ebe",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--olive-green-pleated-joggers",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "olive-green-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-pleated-top-v2.png",
+          "sha256": "ff80d4bcf476a7f7c870165e4aa0c6b5587c58417000073b22d7741766fc3878"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "185a9d515e7add7184d2ed2a67972154be1347a2931068a129cf56b40d459d06",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--brown-pleated-joggers",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "brown-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-pleated-top-v2.png",
+          "sha256": "ff80d4bcf476a7f7c870165e4aa0c6b5587c58417000073b22d7741766fc3878"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "2cd4f10af69a1884af181164ee4272ea6532cc48d153cac0e041f1848aa345ff",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--grey-pleated-joggers",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "grey-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-pleated-top-v2.png",
+          "sha256": "ff80d4bcf476a7f7c870165e4aa0c6b5587c58417000073b22d7741766fc3878"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "95c273a425919463274286133f8f07eec47f7806bc8d630c398edc90e97aa6ef",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--indigo-cargo-jeans",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "e13f75b60c9a2c80f52d3e1cc5930f8486e790840bbe455aa0b14cc029e12131",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    },
+    {
+      "key": "mint-mandarin-popover-shirt--blue-grey-carpenter-jeans",
+      "garmentIds": [
+        "mint-mandarin-popover-shirt",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-mint-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mint-popover-jeans-top-v2.png",
+          "sha256": "0058537e558be33e7ec88d0ba97c010125e0f9d8a8960857dcb388693adeb14a"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "61c11fa0484738410a6ae075d64813f49739351e083b3a1d16ace45b74450154",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
+    }
+  ]
+}

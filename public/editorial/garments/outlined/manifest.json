@@ -801,6 +801,17 @@
       "sha256": "b7f442f240cc8fcbb2933d757fbed9a44d57e2b543c216f797982a8f836b1dd2",
       "source": "../transparent/dark-brown-sweatshirt.webp",
       "sourceSHA256": "24aacac56fbb65e4a0157e4dd025c21a6aa65c5b21529cc0ee6889b7ef0a6f4f"
+    },
+    {
+      "id": "mint-mandarin-popover-shirt",
+      "path": "mint-mandarin-popover-shirt.webp",
+      "sha256": "d317195c976d79ccd8a5e4e4a622b95f1f69f77f382e40e3fb0383af453d6cc8",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/mint-mandarin-popover-shirt.webp",
+      "sourceSHA256": "5d33ebdd59f10434edc567db50fd0e41b028691bd6893d9478071bba97e99131",
+      "method": "Text-only AI-generated realistic garment reference, not a photograph of the actual owned shirt. No private original supplied to image generation. Local connected-white-background extraction and resize; original cloth retained. Pressed pale sage/mint, short light-button chest placket, band collar, single angular wearer-left pocket with tonal emblem, rolled full sleeves and curved high-low hem. Size and fibre unknown.",
+      "onboardingRequest": "onboarding/requests/mint-mandarin-popover-shirt/manifest.json"
     }
   ],
   "review": {

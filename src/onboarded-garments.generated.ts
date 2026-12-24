@@ -24659,5 +24659,395 @@ export const onboardedEntries: OnboardedEntry[] = [
         }
       }
     }
+  },
+  {
+    "garment": {
+      "id": "mint-mandarin-popover-shirt",
+      "name": "Pale mint mandarin popover shirt",
+      "category": "top",
+      "color": "#adb7a2",
+      "family": "green",
+      "detail": "Muted pale sage/minty green fine woven mandarin-band-collar shirt. Short light-button chest placket, never a full button front; one wearer-left patch chest pocket with angled lower corners and small tonal emblem; curved high-low hem, full sleeves shown rolled. Presented pressed, preserving weave and natural drape. Size, fibre and actual fit unknown.",
+      "size": null,
+      "model": "mandarin-shirt",
+      "neckline": "mandarin"
+    },
+    "compositions": {
+      "mint-mandarin-popover-shirt--blue-jeans": {
+        "recommendation": {
+          "title": "Mint Morning Denim",
+          "mood": "everyday",
+          "reason": "Cool pale sage and washed blue form a restrained colour relationship; their medium-light values deliberately soften separation. The curved untucked shirt and straight denim keep a clear casual outline. Fine weave contrasts with denim without competing details. This is an easy daytime edit; low value contrast and unknown shirt length limit certainty.",
+          "score": 86,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            26,
+            16,
+            16,
+            12,
+            13
+          ],
+          "note": "Cool pale sage and washed blue form a restrained colour relationship; their medium-light values deliberately soften separation. The curved untucked shirt and straight denim keep a clear casual outline. Fine weave contrasts with denim without competing details. This is an easy daytime edit; low value contrast and unknown shirt length limit certainty.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--black-cargos": {
+        "recommendation": {
+          "title": "Mint Utility Light",
+          "mood": "everyday",
+          "reason": "Desaturated pale mint is the sole coloured focal area above black denim. Strong but quiet light-dark hierarchy keeps the chest-only placket legible. Straight cargo legs balance the untucked shirt, while utility pockets add weight against the fine weave. Readable casual utility is the strength; multiple pockets may compete with the chest pocket and actual volume is unknown.",
+          "score": 90,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            16,
+            12,
+            13
+          ],
+          "note": "Desaturated pale mint is the sole coloured focal area above black denim. Strong but quiet light-dark hierarchy keeps the chest-only placket legible. Straight cargo legs balance the untucked shirt, while utility pockets add weight against the fine weave. Readable casual utility is the strength; multiple pockets may compete with the chest pocket and actual volume is unknown.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--deep-charcoal-cargos": {
+        "recommendation": {
+          "title": "Sage Charcoal Pause",
+          "mood": "everyday",
+          "reason": "Pale grey-green and deep charcoal share a muted cast without disappearing tonally. The lighter shirt leads with slightly softer contrast than black. Untucked shirt and straight cargo denim remain coherent; fine woven cloth and denim offer controlled texture. The reservation is cumulative pocket detail, not an invented fabric-quality or fit defect.",
+          "score": 88,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            12,
+            13
+          ],
+          "note": "Pale grey-green and deep charcoal share a muted cast without disappearing tonally. The lighter shirt leads with slightly softer contrast than black. Untucked shirt and straight cargo denim remain coherent; fine woven cloth and denim offer controlled texture. The reservation is cumulative pocket detail, not an invented fabric-quality or fit defect.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--olive-cargos": {
+        "recommendation": {
+          "title": "Mint Olive Field",
+          "mood": "everyday",
+          "reason": "Light sage and yellow-olive are related but neither supplies a decisive accent. Their limited value gap weakens the top-first focal hierarchy. Straight cargo legs support the loose untucked shape, yet utility pockets plus chest detail make the near-green palette busier. Workable tonal casualwear is held for its subdued colour separation, not excluded or unassessed.",
+          "score": 61,
+          "status": "held",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            22,
+            14,
+            16,
+            11,
+            11
+          ],
+          "note": "Light sage and yellow-olive are related but neither supplies a decisive accent. Their limited value gap weakens the top-first focal hierarchy. Straight cargo legs support the loose untucked shape, yet utility pockets plus chest detail make the near-green palette busier. Workable tonal casualwear is held for its subdued colour separation, not excluded or unassessed.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--light-grey-jeans": {
+        "recommendation": {
+          "title": "Mint Silver Hush",
+          "mood": "everyday",
+          "reason": "Cool pale grey lets the mint hue remain visible without introducing another colour. Similar light values make the boundary intentionally quiet rather than sharply framed. Straight denim and a curved untucked hem are structurally simple, with denim adding texture under fine weave. This gentle minimal edit is held because the focal hierarchy is weak, not because pale outfits are inherently poor.",
+          "score": 64,
+          "status": "held",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            25,
+            13,
+            16,
+            12,
+            12
+          ],
+          "note": "Cool pale grey lets the mint hue remain visible without introducing another colour. Similar light values make the boundary intentionally quiet rather than sharply framed. Straight denim and a curved untucked hem are structurally simple, with denim adding texture under fine weave. This gentle minimal edit is held because the focal hierarchy is weak, not because pale outfits are inherently poor.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--reddish-brown-carpenter-jeans": {
+        "recommendation": {
+          "title": "Mint Clay Workshop",
+          "mood": "everyday",
+          "reason": "Muted reddish brown gives the pale green a warm counterweight without claiming exact complementary dyes. The light shirt leads above a darker earthy base. Relaxed baggy straight carpenter legs make the untucked silhouette looser, so unknown shirt length is a meaningful reservation. Fine weave against washed denim and practical pockets gives character, with the hammer loop and chest pocket adding competing detail.",
+          "score": 81,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            26,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Muted reddish brown gives the pale green a warm counterweight without claiming exact complementary dyes. The light shirt leads above a darker earthy base. Relaxed baggy straight carpenter legs make the untucked silhouette looser, so unknown shirt length is a meaningful reservation. Fine weave against washed denim and practical pockets gives character, with the hammer loop and chest pocket adding competing detail.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--olive-green-carpenter-jeans": {
+        "recommendation": {
+          "title": "Sage Wide Woodland",
+          "mood": "everyday",
+          "reason": "Pale sage over dark olive creates a readable tonal-green value step but little hue relief. The bright upper half remains the focus. Wide carpenter legs and the untucked shirt risk an unresolved all-over volume balance; personal fit is unknown rather than presumed bad. Long panel seams and utility pockets add useful workwear character but compete with the small chest construction. Held, fully supported.",
+          "score": 63,
+          "status": "held",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            24,
+            17,
+            14,
+            11,
+            12
+          ],
+          "note": "Pale sage over dark olive creates a readable tonal-green value step but little hue relief. The bright upper half remains the focus. Wide carpenter legs and the untucked shirt risk an unresolved all-over volume balance; personal fit is unknown rather than presumed bad. Long panel seams and utility pockets add useful workwear character but compete with the small chest construction. Held, fully supported.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--beige-pleated-joggers": {
+        "recommendation": {
+          "title": "Mint Sand Ease",
+          "mood": "minimal",
+          "reason": "Soft warm beige supports the cool muted mint without a second strong hue. Both pieces are light, so hierarchy rests on the faint green top rather than contrast. A curved untucked hem over relaxed open legs reads easy rather than tailored. Fine weave and the long raised front pintuck add measured detail. The tradeoff is low separation and unknown relative volume, not an assumption of tailored waist pleats.",
+          "score": 78,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            26,
+            14,
+            16,
+            13,
+            13
+          ],
+          "note": "Soft warm beige supports the cool muted mint without a second strong hue. Both pieces are light, so hierarchy rests on the faint green top rather than contrast. A curved untucked hem over relaxed open legs reads easy rather than tailored. Fine weave and the long raised front pintuck add measured detail. The tradeoff is low separation and unknown relative volume, not an assumption of tailored waist pleats.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--black-pleated-joggers": {
+        "recommendation": {
+          "title": "Mint Black Line",
+          "mood": "minimal",
+          "reason": "Black provides a quiet foundation for the sole pale-green accent. The clear value hierarchy exposes collar and short placket without adding another focal colour. Relaxed open hems and untucked shirt make a coherent clean casual silhouette. Fine shirt weave meets the raised front fold without utility-pocket competition. The understated composition has less novelty, and actual drape remains unknown.",
+          "score": 93,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            27,
+            18,
+            17,
+            13,
+            13
+          ],
+          "note": "Black provides a quiet foundation for the sole pale-green accent. The clear value hierarchy exposes collar and short placket without adding another focal colour. Relaxed open hems and untucked shirt make a coherent clean casual silhouette. Fine shirt weave meets the raised front fold without utility-pocket competition. The understated composition has less novelty, and actual drape remains unknown.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--navy-blue-pleated-joggers": {
+        "recommendation": {
+          "title": "Mint Midnight Fold",
+          "mood": "minimal",
+          "reason": "Deep navy gives muted mint a rich cool relationship without the bluntness of pure black. A strong pale-over-dark hierarchy keeps the shirt dominant. The relaxed untucked silhouette stays intentional through long open trouser legs. Fine weave and a raised front pintuck provide distinct but quiet detail. Especially coherent within this inventory; the reservation is that a photograph cannot establish actual shirt length or cloth drape.",
+          "score": 95,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            13,
+            14
+          ],
+          "note": "Deep navy gives muted mint a rich cool relationship without the bluntness of pure black. A strong pale-over-dark hierarchy keeps the shirt dominant. The relaxed untucked silhouette stays intentional through long open trouser legs. Fine weave and a raised front pintuck provide distinct but quiet detail. Especially coherent within this inventory; the reservation is that a photograph cannot establish actual shirt length or cloth drape.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--olive-green-pleated-joggers": {
+        "recommendation": {
+          "title": "Mint Forest Fold",
+          "mood": "minimal",
+          "reason": "Very dark olive and pale sage share a green direction but have enough value separation to stay distinct. The lighter collar and chest placket remain the focus. Open-hem relaxed joggers balance the untucked shirt without cargo pockets. Fine weave plus long raised front folds is controlled, though the close hue family gives less contrast and character than navy. This is a recommended tonal alternative, not a dye match.",
+          "score": 80,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            24,
+            17,
+            17,
+            12,
+            12
+          ],
+          "note": "Very dark olive and pale sage share a green direction but have enough value separation to stay distinct. The lighter collar and chest placket remain the focus. Open-hem relaxed joggers balance the untucked shirt without cargo pockets. Fine weave plus long raised front folds is controlled, though the close hue family gives less contrast and character than navy. This is a recommended tonal alternative, not a dye match.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--brown-pleated-joggers": {
+        "recommendation": {
+          "title": "Mint Cocoa Drift",
+          "mood": "minimal",
+          "reason": "Warm muted brown grounds cool pale sage in an intentional earthy palette. A clear but not stark light-over-medium hierarchy keeps the top first. Relaxed open legs and an untucked curved hem share an easy silhouette. Fine weave and a raised pintuck create enough structure without cargo detail. Strong quiet character is offset by uncertain cloth weight and actual proportions.",
+          "score": 92,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            17,
+            13,
+            14
+          ],
+          "note": "Warm muted brown grounds cool pale sage in an intentional earthy palette. A clear but not stark light-over-medium hierarchy keeps the top first. Relaxed open legs and an untucked curved hem share an easy silhouette. Fine weave and a raised pintuck create enough structure without cargo detail. Strong quiet character is offset by uncertain cloth weight and actual proportions.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--grey-pleated-joggers": {
+        "recommendation": {
+          "title": "Mint Grey Stillness",
+          "mood": "minimal",
+          "reason": "Neutral medium grey leaves the desaturated mint as the only hue. Moderate value separation is calm, less emphatic than black or navy. The relaxed open-leg silhouette and untucked shirt remain coherent. Fine weave against raised front folds supplies detail without extra pockets. This is a considered soft edit; grey itself has no supplied garment photograph and the exact cloth and dye remain approximate.",
+          "score": 85,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            26,
+            15,
+            17,
+            13,
+            13
+          ],
+          "note": "Neutral medium grey leaves the desaturated mint as the only hue. Moderate value separation is calm, less emphatic than black or navy. The relaxed open-leg silhouette and untucked shirt remain coherent. Fine weave against raised front folds supplies detail without extra pockets. This is a considered soft edit; grey itself has no supplied garment photograph and the exact cloth and dye remain approximate.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--indigo-cargo-jeans": {
+        "recommendation": {
+          "title": "Mint Indigo Archive",
+          "mood": "everyday",
+          "reason": "Deep indigo supplies a controlled cool-blue counterweight to pale sage. Clear value separation anchors the light shirt. Relaxed wide straight cargo denim adds lower volume beneath the untucked hem, so shirt length needs real-world judgment. Fine weave against denim is effective, but gold-brown stitching and large flap pockets introduce extra accents. Strong casual character is not proof of fit or reconstructed template pockets.",
+          "score": 92,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            16,
+            12,
+            14
+          ],
+          "note": "Deep indigo supplies a controlled cool-blue counterweight to pale sage. Clear value separation anchors the light shirt. Relaxed wide straight cargo denim adds lower volume beneath the untucked hem, so shirt length needs real-world judgment. Fine weave against denim is effective, but gold-brown stitching and large flap pockets introduce extra accents. Strong casual character is not proof of fit or reconstructed template pockets.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      },
+      "mint-mandarin-popover-shirt--blue-grey-carpenter-jeans": {
+        "recommendation": {
+          "title": "Mint Slate Workshop",
+          "mood": "everyday",
+          "reason": "Muted slate blue-grey supports the pale grey-green without turning the outfit strongly blue. The light top and darker lower half establish a clear focal order. Relaxed baggy straight carpenter legs are coherent but make the untucked balance more volume-sensitive. Fine weave contrasts with washed utility denim; hammer loop and tool pockets add character at the cost of more detail. Reused straight-denim previews do not reconstruct those pockets or fit.",
+          "score": 84,
+          "status": "recommended",
+          "principle": "Pale desaturated sage/mint leads; preserve the real short chest placket and standalone untucked hem.",
+          "focalPoint": "Light band collar, chest-only light-button placket and one wearer-left patch pocket."
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            15,
+            12,
+            13
+          ],
+          "note": "Muted slate blue-grey supports the pale grey-green without turning the outfit strongly blue. The light top and darker lower half establish a clear focal order. Relaxed baggy straight carpenter legs are coherent but make the untucked balance more volume-sensitive. Fine weave contrasts with washed utility denim; hammer loop and tool pockets add character at the cost of more detail. Reused straight-denim previews do not reconstruct those pockets or fit.",
+          "version": "valet-fashion-v48-mint-mandarin-popover",
+          "reviewed": "2026-12-24",
+          "reviewer": "GitHub Copilot",
+          "evidence": "AI-authored metadata-led owned pairing review from owner colour and construction directions, locally inspected private shirt references, actual installed bottom descriptors, and reviewed reusable short-placket photographs. Unknown size, fibre and actual fit. No private personal rating or new exact-outfit editorial."
+        }
+      }
+    }
   }
 ];
