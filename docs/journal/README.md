@@ -1,5 +1,17 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The release needed more than a trigger
+
+Living **v200-the-release-needed-more-than-a-trigger** has223scenes/
+184sources/213coverage rows through10:10:04.6449810IST. The owner's failure
+report leads to actual Website51493055514's three failed shards, two stale
+fixtures and real Spending overflow. The first local audit then exposes a
+34px Collection target at320px; that failure and its unrun landscape case
+remain in the story. Fresh build197domains/all12affected Edge journeys pass
+without relaxed deadlines. Actual source-bound hosted/public completion and
+final custody are still next; hold main unchanged until those release checks.
+Earlier scenes and frozen editions keep their original cutoffs.
+
 ## 24 December 2026 - The website kept its own gate
 
 Living **v199-the-website-kept-its-own-gate** has222scenes/183sources/

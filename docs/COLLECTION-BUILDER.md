@@ -42,6 +42,15 @@ appearance acceptance or a new deployed-source claim. The maintenance helper
 refuses source writes if an unreadable historical snapshot could conceal an
 earlier publication.
 
+The later deployment-repair audit found that the same remaining-width rule
+made the type target only34px at320px. At360px and below, the right-aligned
+sorting card now takes its own flow row; wider layouts keep the existing
+side-by-side placement. Both controls retain their native actions and the
+arrow remains a separate44px target. Fresh build197domains/all12affected
+Edge journeys pass, including all three real sorting widths and the seven
+complete-interface viewports. The initial local320px failure remains recorded;
+these checks are not a claim that the replacement Website has deployed.
+
 ## 24 December: listed pieces constrain the explorer
 
 The separate **Explore a garment** dropdown is removed. By default, **Looks

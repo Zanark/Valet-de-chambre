@@ -28,6 +28,7 @@
 .spending-editor input, .spending-filters select { width: 100%; min-width: 0; font: inherit; color: inherit; background: var(--paper, #eee8df); border: 1px solid currentColor; padding: .65rem; }
 .spending-editor p { margin: 0; }
 .spending-filters { display: flex; flex-wrap: wrap; gap: 1rem; }
+.spending-filters > label { max-width: 100%; }
 .spending-pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: 1rem; }
 .spending-piece { min-width: 0; overflow-wrap: anywhere; }
 .spending-piece button { display: grid; gap: .5rem; width: 100%; padding: .6rem; color: inherit; background: transparent; border: 1px solid currentColor; text-align: start; font: inherit; }

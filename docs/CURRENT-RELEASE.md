@@ -1,5 +1,28 @@
 # Current release and historical README qualification
 
+## 24 December: failed five-colour Website repair
+
+[Website51493055514](https://github.com/Zanark/Valet-de-chambre/actions/runs/51493055514)
+did not deploy source `8f34fd08941b1b8b3219a63f1ce3579adb69115a`.
+Build and five browser shards succeeded; shards1,5,8 failed on an incorrect
+overview-photo count, a real phone Spending filter overflow and a hidden
+Skater dropdown respectively. The older four-shard failure below belongs to
+a different source/run.
+
+TODO134 owns the actual deployment follow-through. The repair constrains the
+filter label to its parent's width and updates only the two directly dependent
+test assumptions. The first local audit passes seven cases, then finds a real
+34px Garment types target at320px; the final landscape case does not run.
+On narrow phones the quiet sorting card now takes its own flow row instead
+of squeezing that target. Fresh build/typecheck and197 domain cases pass;
+twelve affected browser journeys, including real sorting actions, all pass
+with zero skips, unexpected or flaky cases and unchanged deadlines.
+No replacement deployment or public
+success is claimed yet. All eight hosted browser shards and the stale-source
+guard remain required. Hold `main` unchanged until actual deployment and
+source-bound public-image verification; even a skip-ci documentation push
+would invalidate the tested source.
+
 ## 24 December: blue carpenter Action and preview repair in progress
 
 Reviewed construction/preview source

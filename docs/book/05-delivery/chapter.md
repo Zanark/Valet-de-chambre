@@ -9,6 +9,46 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### Keep the tested source current until deployment ends
+
+The five-colour source reached the Website workflow, but that run did not
+deploy. Its actual three failures were different responsibilities: a phone
+filter really overflowed, a family-count assertion incorrectly required every
+overview to be an `img`, and a dropdown audit tried a control hidden by its
+own preceding Spider-Man selection. Fix the real label boundary, assert both
+legitimate photographic representations, and recheck each control's current
+visibility before interacting. Do not remove the responsive audit or enlarge
+its deadlines to make these failures disappear [S220].
+
+The broader local audit then reached a screen the hidden dropdown had masked:
+at320px, the neighbouring sort card left the Garment types target only34px
+wide. This was not another assertion to relax. At360px and below, the quiet
+right-aligned sort card now takes its own flow row, preserving both its
+independent arrow and the disclosure's full target. Keep the failed first
+audit; a new build and complete affected run must earn their own result.
+
+There is a second boundary even after every browser shard passes. The deploy
+job compares the tested SHA with current `main`. A documentation-only push
+still changes that SHA, even if its paths do not start a second Website run.
+It would make the in-progress release stale. Prepare the intended source and
+documentation together, publish once, and hold `main` steady through actual
+deployment and source-bound public-image verification. Record the successful
+release's later receipt only afterward.
+
+<a id="ch05-q-stale-docs"></a>
+**CH05-Q-stale-docs.** The artifact passes all eight browser shards. May a
+skip-ci documentation commit advance `main` before deployment?
+[Try before reading.](#ch05-a-stale-docs)
+
+<a id="ch05-a-stale-docs"></a>
+**CH05-A-stale-docs.** No. Skipping another workflow does not preserve the
+tested source's identity. This project's stale-source guard must reject the
+older SHA; publishing a receipt early cannot supply the missing deployment.
+Keep the branch unchanged until that release and its source-bound readback
+finish. This is the repository's inspected mechanism, not a claim that the
+replacement release has already passed.
+[Return to the question.](#ch05-q-stale-docs)
+
 ### A source push and a collected test are different boundaries
 
 The Collection/Look changes reached source `3670d9c` after a successful local

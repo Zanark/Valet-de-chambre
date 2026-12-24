@@ -158,7 +158,8 @@ for (const size of [
           for (const id of ids) {
             const family = await openStyle(page, id);
             await capture(`${theme}/style-${id}-expanded`);
-            for (const select of await family.locator('select:enabled').all()) {
+            for (const select of await family.locator('select').all()) {
+              if (!await select.isVisible() || !await select.isEnabled()) continue;
               const last = await select.locator('option').last().getAttribute('value');
               await (await screen(page, select)).selectOption(last!);
             }

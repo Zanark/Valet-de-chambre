@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v199-the-website-kept-its-own-gate",
+  "edition": "v200-the-release-needed-more-than-a-trigger",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T08:07:49.6498976+05:30",
-  "scopeNote": "Five owner-confirmed Olive-cut sweatshirt colours add85 independently authored untucked identities and15 reviewed colour-derived products while222old product bytes remain unchanged. Actual20five-colour/four-family renders reviewed/all85outside-mask invariants pass. Final1445-file exact-input aa7937c build197domains/22Edge journeys completes08:02:08.504IST;36controller/six image guards and final2258-mirror cleanup/1430protected hashes/actual immutable HTTP chains verify. Failed/stopped/stale-registry attempts remain distinct. Qualified source8f34fd0 atomically published; actual exact-source Website51493055514 created08:07:08IST/read back in progress, not polled. Routine local/source/trigger boundary complete; hosted outcome, live assets, owner-preview promotion, human appearance acceptance and new frozen PDFs remain separate. Earlier partial scenes retain their own cutoffs and prior Website51484085284four-shard failure is not erased.",
+  "cutoff": "2026-12-24T10:10:04.6449810+05:30",
+  "scopeNote": "The owner reports the triggered Website failed. Actual51493055514 has three failed browser shards and skipped deployment, distinct from older four-failure history. Bounded Spending width plus exact photographic-route/current-control test repairs expose another real320px Collection target defect in the first local audit. Its seven passes/one failure/one not-run remain; narrow-only flow layout repairs the target. Fresh isolated build197domains/all12affected Edge journeys pass with unchanged deadlines and zero skips-unexpected-flaky;36 Action/six image guards pass. Actual issue133/Project22 open In Progress. Replacement publication, complete hosted gate, public verification and final custody remain pending. Hold main unchanged through deployment and source-bound image verification. Earlier five-colour product/preview/input/custody scenes and all frozen PDF cutoffs remain intact; no new visual/pose/human acceptance or rendered edition is inferred.",
   "sources": [
+    {
+      "id": "the-release-needed-more-than-a-trigger",
+      "path": "TODO/134_WEBSITE_DEPLOYMENT_REPAIR.todo",
+      "description": "Owner's actual failed-deployment request2026-12-24T09:47:06.447+05:30; Website51493055514 exact logs show build/five browser successes, shards1/5/8 failures and deploy skipped. Overview11-versus10, Spending272-versus240px and stale hidden Skater dropdown separately repaired. First local build197domains/seven Edge passes then one34px Collection target repeats20 census defects at320px; landscape not run. Narrow-only separate sort flow row fixes actual hit region. Fresh build197domains/all12affected Edge cases391256.747ms/zero skips-unexpected-flaky/unchanged deadlines;36 Action/six image guards pass. Actual issue133/Project22 open In Progress readback. Inspected stale-source guard requires unchanged main even for documentation-only follow-ups. No replacement source/hosted/public/final custody success claimed at cutoff."
+    },
     {
       "id": "the-website-kept-its-own-gate",
       "path": "TODO/133_OLIVE_CUT_SWEATSHIRT_COLOURS.todo",
@@ -926,6 +931,14 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "the-release-needed-more-than-a-trigger",
+      "locator": "Actual failed Website, first local audit failure and complete corrected12-case browser run",
+      "entryIds": [
+        "vdc-the-release-needed-more-than-a-trigger"
+      ],
+      "note": "The trigger was not deployment. Separate real layout defects from obsolete fixtures, retain the first audit's failure and preserve the complete source-bound hosted gate."
+    },
     {
       "sourceId": "the-website-kept-its-own-gate",
       "locator": "Verified source publication and exact-source Website trigger",
@@ -2612,6 +2625,33 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-release-needed-more-than-a-trigger",
+      "when": "2026-12-24T10:10:04.6449810+05:30",
+      "heading": "The release needed more than a trigger",
+      "paragraphs": [
+        "The owner came back with the missing outcome: the deployment run had failed. The five colours had reached source control and the workflow, but visitors still could not receive that release. Reading this run's actual logs mattered. It had three failed browser shards, not the four from the previous attempt, and deployment had never started.",
+        "Two failures came from tests asking the wrong question. An overview could legitimately be a registered photographic canvas rather than an image element; every family still needed its correct ready picture. Selecting Spider-Man also changed which Skater controls were visible, so the formatting audit could not keep interacting with the old hidden dropdown. The Spending screen had a genuine defect instead: its category filter was wider than the phone's content area. The repair constrained the real label rather than allowing horizontal clipping.",
+        "Once those checks could continue, the broader audit found another real problem. At320px the quiet sort card left Garment types a target only34px wide. The first run stopped there after seven passes; its final landscape case did not run. Giving sorting its own right-aligned row on narrow phones preserved both controls. A fresh isolated build, all197 domain checks and all twelve affected browser journeys then passed, including every complete-interface viewport and actual sorting actions. No deadline or assertion was relaxed, and the owner's existing preview stayed untouched.",
+        "One release trap remained even after that local green. The deploy job requires its tested source to remain current on main. A documentation-only follow-up would still move the branch and make the release stale, even if it did not start another workflow. The next publication therefore had to include its intended documentation and then stay unchanged through deployment and source-bound image verification. Local repair was now verified; the replacement hosted run and the actual public website still had to earn their own result."
+      ],
+      "evidence": [
+        {
+          "sourceId": "the-release-needed-more-than-a-trigger",
+          "locator": "TODO134 actual run diagnosis, preserved failed local audit and fresh197-domain/12-browser receipt"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The isolated repair passes build/typecheck,197 domain checks and all12 affected Edge journeys without weakened gates."
+        },
+        {
+          "state": "limited",
+          "text": "Replacement source publication, full hosted qualification, public delivery and final post-validation image custody remain pending."
+        }
+      ]
+    },
     {
       "id": "vdc-the-website-kept-its-own-gate",
       "when": "2026-12-24T08:07:49.6498976+05:30",

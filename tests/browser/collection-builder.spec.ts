@@ -1,5 +1,5 @@
 import { wardrobeCounts } from '../wardrobe-counts';
-import { wardrobe } from '../../src/wardrobe';
+import { hasOutfitArtwork, wardrobe } from '../../src/wardrobe';
 import { fashionDirections } from '../../src/fashion';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
@@ -303,7 +303,14 @@ test('Collection shows garments without models while outfit editorials keep thei
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/grey-ribbed--black-cargos--(?:tucked|untucked)\.webp/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await expect(page.locator('.style-overview img')).toHaveCount(fashionDirections.length);
+  const photographed = fashionDirections.filter(style => style.overviewArt
+    || hasOutfitArtwork(style.overviewOutfit ?? style.variants[0].outfit));
+  await expect(page.locator('[data-style-family]')).toHaveCount(fashionDirections.length);
+  await expect(page.locator('.style-overview img')).toHaveCount(photographed.length);
+  for (const style of fashionDirections.filter(style => !photographed.includes(style))) {
+    await expect(page.locator(`[data-style-family="${style.id}"] .style-overview [data-template-key]`))
+      .toHaveAttribute('data-template-ready', 'true');
+  }
   await expect(page.locator('[data-style-family=grunge] .style-overview img')).toHaveAttribute('src', /styles\/skater-flip-cargo-v2\.webp\?v=[a-f0-9]{12}$/);
   for (const [family, name, action] of [
     ['minimal', 'full-sleeve-flowers-denim', /holding a modest bouquet.*sparse flowers.*lilac full sleeves tucked into blue denim/],
