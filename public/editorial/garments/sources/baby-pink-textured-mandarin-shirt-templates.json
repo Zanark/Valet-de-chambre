@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "baby-pink-textured-mandarin-shirt",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "baby-pink-textured-mandarin-shirt--blue-jeans",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "340007a4c0aba21cab572c16e4fa0e7b1a46a08a7e287f4d6ae3965eb757d905",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--black-cargos",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "fb0de9a01c724c47e9f9be19bf7e88551b0f09cda8f7e6ca71068db9f03bebc2",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--deep-charcoal-cargos",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "16a773f16a66d489998f9baf1e65c829e50fbd32efabf367561f926f96fd24c8",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--olive-cargos",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "28460e97b5216c5b4fcdcff50e27335b724387945344cc0925535bbcd65140ea",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--light-grey-jeans",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "f12287653882a2b393c678cd436811a5e91eb1a1fc3f751194ba7de88c5678e4",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--reddish-brown-carpenter-jeans",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "reddish-brown-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "1d1e934c164071f1d93be71a4c082dc4a5a2e114dc7640e4c41f3214dabbd601",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--olive-green-carpenter-jeans",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "olive-green-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "e907f7009a4692862e3703361d5f6a4b1ada451b5dc4a853ca71f3f3cf23ee73",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--beige-pleated-joggers",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "beige-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-pleated",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated.webp",
+      "photoSHA256": "04bd52b61ad3781ab05f320eaf6d41d042d88d0dddffe1ee1241165b19b25127",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated-top.png",
+          "sha256": "a44d929c12e48801397fcc555955f55f1a57a265a9f4c2fe63cf6e60f88ab0db"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "101194ccf4c5e55e19da1940353b007c0a118210baa546fafe355ecdc36eb615",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Retains the existing approximate relaxed open-hem pintuck-jogger geometry, raised front folds and concealed drawcord; no new pleated-construction qualification or exact drape claim.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--black-pleated-joggers",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "black-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-pleated",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated.webp",
+      "photoSHA256": "04bd52b61ad3781ab05f320eaf6d41d042d88d0dddffe1ee1241165b19b25127",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated-top.png",
+          "sha256": "a44d929c12e48801397fcc555955f55f1a57a265a9f4c2fe63cf6e60f88ab0db"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "533c5fa0481550714784c8b172eada6d84346748cca8c38863a6898229e4c729",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Retains the existing approximate relaxed open-hem pintuck-jogger geometry, raised front folds and concealed drawcord; no new pleated-construction qualification or exact drape claim.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--navy-blue-pleated-joggers",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "navy-blue-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-pleated",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated.webp",
+      "photoSHA256": "04bd52b61ad3781ab05f320eaf6d41d042d88d0dddffe1ee1241165b19b25127",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated-top.png",
+          "sha256": "a44d929c12e48801397fcc555955f55f1a57a265a9f4c2fe63cf6e60f88ab0db"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "e89b3f13f8c36b66a326c880b536331bbb1a0f58d45c7671068b8327683bdd15",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Retains the existing approximate relaxed open-hem pintuck-jogger geometry, raised front folds and concealed drawcord; no new pleated-construction qualification or exact drape claim.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--olive-green-pleated-joggers",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "olive-green-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-pleated",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated.webp",
+      "photoSHA256": "04bd52b61ad3781ab05f320eaf6d41d042d88d0dddffe1ee1241165b19b25127",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated-top.png",
+          "sha256": "a44d929c12e48801397fcc555955f55f1a57a265a9f4c2fe63cf6e60f88ab0db"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "b07cb0b69e753c6fd6b4eb5c3152408ed482858e1954e020a022483848db7b82",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Retains the existing approximate relaxed open-hem pintuck-jogger geometry, raised front folds and concealed drawcord; no new pleated-construction qualification or exact drape claim.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--brown-pleated-joggers",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "brown-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-pleated",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated.webp",
+      "photoSHA256": "04bd52b61ad3781ab05f320eaf6d41d042d88d0dddffe1ee1241165b19b25127",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated-top.png",
+          "sha256": "a44d929c12e48801397fcc555955f55f1a57a265a9f4c2fe63cf6e60f88ab0db"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "4ca41c06d2ca1bba9711739ed4158e8378d49f4f307af99ca9492a8d5ea0821c",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Retains the existing approximate relaxed open-hem pintuck-jogger geometry, raised front folds and concealed drawcord; no new pleated-construction qualification or exact drape claim.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--grey-pleated-joggers",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "grey-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-pleated",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated.webp",
+      "photoSHA256": "04bd52b61ad3781ab05f320eaf6d41d042d88d0dddffe1ee1241165b19b25127",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-pleated-top.png",
+          "sha256": "a44d929c12e48801397fcc555955f55f1a57a265a9f4c2fe63cf6e60f88ab0db"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "ff171fd7622b7b94990d7d9d7d3df844603da2c2d79e880c641287e565f92dd2",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Retains the existing approximate relaxed open-hem pintuck-jogger geometry, raised front folds and concealed drawcord; no new pleated-construction qualification or exact drape claim.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--indigo-cargo-jeans",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "148af9861f18425ea78c66f614fe23f5d9e877f81bbf29da73786be5024360f3",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    },
+    {
+      "key": "baby-pink-textured-mandarin-shirt--blue-grey-carpenter-jeans",
+      "garmentIds": [
+        "baby-pink-textured-mandarin-shirt",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-basketweave-button-through-jeans",
+      "photo": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans.webp",
+      "photoSHA256": "8923b4ee440f3e07ebbb003cdd49b66e0a169d7d0251fd174cda37b18ebedb85",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin-basketweave/mandarin-basketweave-button-through-jeans-top.png",
+          "sha256": "2cadf750677de93a8ee55b7ee472694fe0d104396e1aa59131f047cdfdbbef84"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "4a49ec6780c13be4e5e384998c972ec40921f21d913129a2f7d6c4bcc8986c4a",
+      "limits": "Reusable fictional adult Indian male construction-specific photographic template, not a dedicated exact-outfit editorial or actual owned-garment photo. Reference-conditioned shirt edit uses only the existing actual shirt mask; all decoded pixels outside it are unchanged from the original band-collar template. Native fine small basket/crosswoven texture, full button-through placket to hem, one wearer-left patch pocket with approximate tonal embroidery, band collar, full cuffs and rounded untucked hem. Clean pressed presentation removes accidental creases without treating genuine crossweave as wrinkles. Weave scale, embroidery, dye, pocket shape, high-low depth, shirt dimensions and fit remain approximate; not waffle/rib/corduroy or a smooth crew recolour. The photographed pale baby-pink top is retained unchanged at runtime to preserve its fine weave, buttons and pocket; only the trouser mask is recoloured. This shirt-specific base does not supply other shirt colours. Runtime preserves unmasked RGBA; reused pose is intentional and pose-uniqueness review remains paused. Straight five-pocket denim geometry remains for cargo and carpenter selections; their utility pockets, hammer loops, seams and exact widths are not reconstructed.",
+      "retainTopPhotograph": true
+    }
+  ]
+}

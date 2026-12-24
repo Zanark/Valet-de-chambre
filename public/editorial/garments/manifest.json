@@ -569,6 +569,13 @@
       "width": 600,
       "height": 800,
       "method": "Text-only AI-generated realistic garment reference, not a photograph of the actual owned shirt. No private original supplied to image generation. Local connected-white-background extraction and resize; original cloth retained. Pressed pale sage/mint, short light-button chest placket, band collar, single angular wearer-left pocket with tonal emblem, rolled full sleeves and curved high-low hem. Size and fibre unknown."
+    },
+    {
+      "path": "sources/baby-pink-textured-mandarin-shirt-product.png",
+      "sha256": "3750230681df6e066d24d4f0c288b2af2c1efcba5c0fd89b730c6aeaab9fb640",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-authorized generated garment-only photographic approximation, authored from locally inspected garment facts. No private source photograph or surroundings uploaded. Pure-white generated background locally segmented; proportional 600x800 RGBA product retains genuine generated fine weave and natural drape. Existing smoothed white-contour renderer supplies the public contour edition. Not a photograph of the actual owned garment."
     }
   ],
   "garments": [
@@ -1678,6 +1685,17 @@
       "sourceSHA256": "c4061fbb0d062153c516fcea27c8a0eb1f304c248afb25e41bfec454296e3e37",
       "method": "Text-only AI-generated realistic garment reference, not a photograph of the actual owned shirt. No private original supplied to image generation. Local connected-white-background extraction and resize; original cloth retained. Pressed pale sage/mint, short light-button chest placket, band collar, single angular wearer-left pocket with tonal emblem, rolled full sleeves and curved high-low hem. Size and fibre unknown.",
       "onboardingRequest": "onboarding/requests/mint-mandarin-popover-shirt/manifest.json"
+    },
+    {
+      "id": "baby-pink-textured-mandarin-shirt",
+      "path": "baby-pink-textured-mandarin-shirt.webp",
+      "sha256": "4100f62c4c6a4d62f4dc0350b38a4829a893dadfaebdeb3e25144c93cbb5a3ba",
+      "width": 600,
+      "height": 800,
+      "source": "sources/baby-pink-textured-mandarin-shirt-product.png",
+      "sourceSHA256": "3750230681df6e066d24d4f0c288b2af2c1efcba5c0fd89b730c6aeaab9fb640",
+      "method": "Owner-authorized generated garment-only photographic approximation, authored from locally inspected garment facts. No private source photograph or surroundings uploaded. Pure-white generated background locally segmented; proportional 600x800 RGBA product retains genuine generated fine weave and natural drape. Existing smoothed white-contour renderer supplies the public contour edition. Not a photograph of the actual owned garment.",
+      "onboardingRequest": "onboarding/requests/baby-pink-textured-mandarin-shirt/manifest.json"
     }
   ],
   "visualReview": {
