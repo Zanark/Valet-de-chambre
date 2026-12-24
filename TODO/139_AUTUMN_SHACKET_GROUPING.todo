@@ -1,7 +1,7 @@
 # Keep the checked shackets inside Autumn Shacket
 
-Status: IN_PROGRESS
-Milestone: One Autumn overview and shared owned-outer selector; four focused desktop/phone Styles/product journeys pass, combined qualification and delivery pending
+Status: DONE
+Milestone: Shared Autumn family is deployed at de4c73d; actual public desktop/phone switching preserves both exact restricted constructions.
 Dependencies: Existing ten olive/black and sixty blue/ivory exact combinations
 Purpose: Correct the separate checked-shirt Styles cards without changing inventory, legal clothing choices or private outfit identities.
 Tasks:
@@ -10,10 +10,11 @@ Tasks:
 - [x] Switch panels rather than sending restricted checked pieces through the generic shacket cross-product.
 - [x] Verify every owned outer, both checked modes, Konoha and exact10/60 supported sets at1440/390px.
 - [x] Complete directly affected private, export, existing-shacket and responsive regression checks.
-- [ ] Publish the qualified source, verify actual deployment and provide a protected current local build.
+- [x] Publish the qualified source, verify actual deployment and provide a protected current local build.
 Acceptance criteria: Existing corduroy/checked/denim-look shackets still work. Olive remains closed-tucked plus nine open looks over black cargo jeans only; blue/ivory retains six closed-untucked and54 open looks. No keys, personal ratings or saved outfit identities are migrated.
-Completion evidence: tests/browser/style-family-grouping.spec.ts passes all four cases, including exact legal sets, shared selection and both viewport sizes. Existing construction IDs remain internal child panels, not extra style-family overview cards. Main42a2fb0's superseded Website51615729193 was cancelled; this change is not yet a deployed release.
+Completion evidence: tests/browser/style-family-grouping.spec.ts passes all four cases, including exact legal sets, shared selection and both viewport sizes. Existing construction IDs remain internal child panels, not extra overview cards. Main42a2fb0's superseded Website51615729193 was cancelled, not deployed. The25December follow-through below supplies the actual complete release and public verification.
 Completion log:
+- 2026-12-25T02:16:51.6155789+05:30 - Website51658919496 passes all ten jobs/335 hosted cases and deploys de4c73d. Actual-public1440/390 journeys switch every outer and both checked modes, retaining exact10/60 sets and original keys. Public index/bundles match the artifact; protected5189 serves identical deployed JS/CSS without a restart.
 - 2026-12-24T22:23:03.0558441+05:30 - Separate44-case affected Styles/private/export/full-format run passes805678ms, with zero skipped/unexpected/flaky/runner errors; canonical combined build/206 domains/environment1/garment24/Tools1 also passes. New complete protected5186 has fifteen exact HTTP byte checks; public delivery remains pending.
 - 2026-12-24 - Owner explicitly rejects separate olive/black and ivory/blue Styles and places both in Autumn Shacket. Preserve the specialized construction validators instead of broadening their legal combinations to fit the generic UI.
 

@@ -2,6 +2,14 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S234 now follows the owner-reopened current release through actual
+de4c73d/Website51658919496:335 hosted passes/all ten jobs, exact public
+artifact,21live Edge journeys and1206public image hashes/CORS. Final custody
+preserves5772hashes/48indexes and the running localhost. Chapter5 teaches why
+an older all-green test run can correctly fail deployment, and why main must
+stay frozen through public verification. This source update does not rerender
+or requalify either frozen edition below.
+
 The newer206-page private request-boundaries **candidate is blocked**, not a
 replacement reviewed edition. Native/offline/text/hash checks pass, but
 actual page131 inspection reveals37 Mermaid blocks printed as source rather

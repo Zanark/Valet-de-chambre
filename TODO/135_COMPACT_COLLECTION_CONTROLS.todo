@@ -1,7 +1,7 @@
 # Compact Collection type cards and sorting control
 
-Status: IN_PROGRESS
-Milestone: Compact widths retained with44px targets at every width; eight Collection journeys and three exhaustive formatting viewports pass, corrected Website deployment pending.
+Status: DONE
+Milestone: Corrected controls deployed at de4c73d; all335 hosted cases and actual public desktop/phone sorting and keyboard journeys pass.
 Dependencies: Existing split sorting control and independent direction arrow
 Purpose: Reduce the cramped Collection controls without weakening phone targets or hiding sorting choices.
 Tasks:
@@ -9,10 +9,11 @@ Tasks:
 - [x] Preserve the separate ascending/descending arrow, keyboard access, newest-online default and responsive wrapping.
 - [x] Retain44px targets at all widths and the existing420px collapsed-header limit.
 - [x] Pass the seven existing desktop/phone/smallest/landscape filter and sorting journeys with unchanged limits.
-- [ ] Include these cases in the one combined Actions qualification and verify actual published behavior.
+- [x] Include these cases in the one combined Actions qualification and verify actual published behavior.
 Acceptance criteria: Smaller desktop type cards/sort control, no overlapping hit areas, readable wrapped labels and working independent keyboard direction control. Phone controls remain usable. Deliver the exact qualified source without restarting the owner's preview.
-Completion evidence: Corrected isolated production build and202 domain cases pass. Final17 affected Edge journeys include eight Collection filter/sort cases and exhaustive2457x1100/320x568/844x390 formatting in both themes, with no skipped/unexpected/flaky cases or raised deadlines. Sort width stays174px/148px narrow, with aligned44px method/direction targets on the same row. Actual corrected Website/public readback remains pending.
+Completion evidence: Initial local qualification passes build/202domains and17 affected Edge journeys, including eight Collection and three exhaustive formatting viewports. Sort width stays174px/148px narrow with44px same-row targets. The25December entry below supersedes the former pending-public boundary with an actual complete deployment and both public sorting journeys.
 Completion log:
+- 2026-12-25T02:16:51.6155789+05:30 - Website51658919496/source de4c73dab5cab81a3ca6e9475fbab859e91a8ca7 passes build/all eight shards/deploy. Exact public bundles match its artifact. Both actual public1440/390 sorting, independent direction, keyboard and reload cases pass16.9s. Previous failed runs and geometry corrections remain historical evidence.
 - 2026-12-24T16:41:37.7382302+05:30 - Full desktop census finds20 repeated real defects: sorting targets are40.3px high. Fix actual targets to44px at all widths without an extra row or wider card. Batch helper DOM reads, retain every original census assertion/180s limit, and pass all three exhaustive viewports.
 - 2026-12-24 - Owner asks to reduce the cards and sorting card because Collection feels cramped. Desktop type cards become38px and sort control36px/174px wide; phone/tablet targets remain44px, narrow sort width148px. Original header, wrapping, keyboard and theme checks retained.
 

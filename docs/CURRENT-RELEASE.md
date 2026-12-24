@@ -1,5 +1,45 @@
 # Current release and historical README qualification
 
+## 25 December02:16: the complete current website is actually public
+
+**https://zanark.github.io/Valet-de-chambre/** now serves source
+`de4c73dab5cab81a3ca6e9475fbab859e91a8ca7`.
+[Website51658919496](https://github.com/Zanark/Valet-de-chambre/actions/runs/51658919496)
+passes build, all eight required browser shards and deployment. Downloaded
+reports independently total335passes, with zero skipped, unexpected, flaky
+or runner errors. Actual Pages deployment8829652298 reports success at
+2026-12-24T20:37:15Z. The previous application run passed its tests but
+correctly rejected older source; no guard, assertion or deadline was weakened.
+
+The canonical public index and both bundles match that exact artifact.
+Nineteen real-public Edge feature journeys plus two desktop/phone Collection
+sorting journeys pass:88garments, corrected olive construction/colour/pixels,
+shared Autumn checked modes, Business Casual/products, hoodie/mauve identities,
+ratings/exports, exclusive maintenance workspaces and all26tutorial topics.
+Four final actual-public desktop/phone captures are inspected after lazy
+images decode; initial premature captures remain rejected private evidence.
+
+All1206public rasters309522023bytes match deployed Git and anonymous CORS.
+Six image guards pass. After validation,367verified mirrors are removed:
+123975058logical bytes, not a physical-disk-space claim. All planned paths
+are absent;5772protected hashes/48nested indexes remain unchanged,50nested
+checkouts are protected and the final cleanup plan is empty.
+
+Local **http://127.0.0.1:5189/Valet-de-chambre/**, PID53848, remains intact
+and serves the identical deployed JS/CSS and six current product/style images.
+Actual missing historical-image root/Pages routes redirect302 to their
+retained immutable130559e source, then return200/CORS*/exact hash. Older
+5184-5188 listeners/rootdist/served builds stay untouched. Scoped workstreams
+135-142 and146 close at this actual-public boundary. The delivered date
+index covers its86-record repair; later hoodie/jogger dates are still
+honestly unknown, not invented from this task's request time.
+
+The subsequent documentary/verified-registry closeout changes no application,
+test, image or workflow bytes. It records this deployed source rather than
+claiming another release. Frozen document editions, the existing37 raw-Mermaid
+production blocker, pose-review pause and human appearance acceptance remain
+separate.
+
 ## 25 December01:36: the owner reopens deployment and repair
 
 The explicit instruction **deploy and monitor and fix** lifts the preceding

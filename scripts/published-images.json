@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "130559eb1e16800a90a5e69342d241f6a5a6f075",
-  "verifiedAt": "2026-12-24T05:34:45.573Z",
+  "sourceCommit": "de4c73dab5cab81a3ca6e9475fbab859e91a8ca7",
+  "verifiedAt": "2026-12-24T20:41:03.775Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -3299,6 +3299,12 @@
       "sha256": "407b49e6c8282f3189ec457199bebc2f8a488b2e41377ed71bc1ebe622757afa"
     },
     {
+      "path": "editorial/garments/baby-pink-textured-mandarin-shirt.webp",
+      "blob": "a767c86b4a1cd75117ba65d4d88616df73617bb2",
+      "bytes": 259128,
+      "sha256": "4100f62c4c6a4d62f4dc0350b38a4829a893dadfaebdeb3e25144c93cbb5a3ba"
+    },
+    {
       "path": "editorial/garments/beige-cargo-joggers.webp",
       "blob": "d48ca6fb4852c4a5127a6a8e14417af8f52174f1",
       "bytes": 278066,
@@ -3389,6 +3395,12 @@
       "sha256": "0ec0837d88728165c9a63e2cbc61100fac0f45954038280e7f96f45544b8b7df"
     },
     {
+      "path": "editorial/garments/blue-ivory-checked-shacket.webp",
+      "blob": "779e5d90a1d8074030900af32e610dd38f4352ec",
+      "bytes": 359088,
+      "sha256": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c"
+    },
+    {
       "path": "editorial/garments/blue-jeans.webp",
       "blob": "384f6b12a946a4b9b40710bf9be66c8fd3a81171",
       "bytes": 82192,
@@ -3455,6 +3467,12 @@
       "sha256": "1397f5acc0a58c148968f273c0397dc6bcdf024d50f8433c18f14b342f4e39ec"
     },
     {
+      "path": "editorial/garments/dark-brown-oversized-hoodie.webp",
+      "blob": "cfbdbe522b2425169f236800a5c8ccefb9a7dd2e",
+      "bytes": 72176,
+      "sha256": "f04ab7d378916dade83c61159208e90e3502db12ffd3d0a5e00f2813fbbc5003"
+    },
+    {
       "path": "editorial/garments/dark-brown-sweatshirt.webp",
       "blob": "37e7f0e660aa02fa11d8099228e691a965e46c8a",
       "bytes": 251586,
@@ -3465,6 +3483,12 @@
       "blob": "4ca56d3e7590362f3419bf556e5704646f7c6647",
       "bytes": 189636,
       "sha256": "7da89c51ec53607a9d4b4c05d1015114e2dd9677320d87e4abf50e5c07daef72"
+    },
+    {
+      "path": "editorial/garments/deep-black-collared-popover-shirt.webp",
+      "blob": "4e9666172b098736ddf6fdc1bcbb2827789ad54a",
+      "bytes": 237042,
+      "sha256": "6ee4ebecd386ca9dabcc5111384af76856f25d8c84d4711f526b299492ed4f19"
     },
     {
       "path": "editorial/garments/deep-black-oversized-tee.webp",
@@ -3563,6 +3587,12 @@
       "sha256": "c171d91d81ea6832bc77fff7259dbfe04bf14cbeac4f4dbcff3b38571afbab14"
     },
     {
+      "path": "editorial/garments/light-brown-slub-mandarin-shirt.webp",
+      "blob": "f73b0465a0cb2399e8794a64a8244f8c146644da",
+      "bytes": 312294,
+      "sha256": "016e99cf7c6fb08da42e004013a8fbc3f21e163d55982918c3e6940ad488336c"
+    },
+    {
       "path": "editorial/garments/light-green-sweatshirt.webp",
       "blob": "e127d89197e9183d2d06c8bb4a069be17c97648a",
       "bytes": 322358,
@@ -3591,6 +3621,18 @@
       "blob": "46762538396ced907c15a2dc1729debc5e46bd13",
       "bytes": 93062,
       "sha256": "b05d263e26cee29a9479c4266960b925f2b3cd2da2a82b7b4be7e278ecc236fa"
+    },
+    {
+      "path": "editorial/garments/mauve-cargo-joggers.webp",
+      "blob": "fcd3354b0d26fc6fc84add30d69afd0e5fcbf3b5",
+      "bytes": 144496,
+      "sha256": "45bb965d5aaf6e635ba63c72f8019adb6573f4dd895bfb9cd1fb76251f203d7e"
+    },
+    {
+      "path": "editorial/garments/mint-mandarin-popover-shirt.webp",
+      "blob": "f38429cf8330c7a418231b39f8128a19a5aae317",
+      "bytes": 258064,
+      "sha256": "73bbf62b9b044867746d5c698d05591442cb20fe0e398d01b8fa7a64611adb65"
     },
     {
       "path": "editorial/garments/mocha-bisque-sweatshirt.webp",
@@ -3633,6 +3675,18 @@
       "blob": "527e30f73cdad295e228b0ef9633d6b2eeddf178",
       "bytes": 16324,
       "sha256": "e3280c1ebffe681229056ded1f5ba6652362be74daddbac92d640128956aed3d"
+    },
+    {
+      "path": "editorial/garments/navy-striped-mandarin-shirt.webp",
+      "blob": "d1d69d0771a9c24ee8fe561a4bceda93302b23ea",
+      "bytes": 283146,
+      "sha256": "68940290d43c6e85d94c7783248bdb7805678e5eff0ac807161c09f5a9662976"
+    },
+    {
+      "path": "editorial/garments/olive-black-checked-shacket.webp",
+      "blob": "1dde709df1a7895c0b3c8461e64c4340ebb21efe",
+      "bytes": 253302,
+      "sha256": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c"
     },
     {
       "path": "editorial/garments/olive-cargos.webp",
@@ -3687,6 +3741,12 @@
       "blob": "354e67c18c88411319ce0a9c35a30747f30382b4",
       "bytes": 88086,
       "sha256": "3f10a4da1c74749413ebc0720259801917553cb286349fc1de43938868a33207"
+    },
+    {
+      "path": "editorial/garments/outlined/baby-pink-textured-mandarin-shirt.webp",
+      "blob": "90c25a6eefbcec8fe4438c35fd274a4d693c76c4",
+      "bytes": 290930,
+      "sha256": "0cbb82cd1095eda3b08a08d00928b6a1d89c8e7d63d91eabe19e4ea0fbe92086"
     },
     {
       "path": "editorial/garments/outlined/beige-cargo-joggers.webp",
@@ -3779,6 +3839,12 @@
       "sha256": "960a7621a27c730e6088a57f9bfd14aebe9b3add0521ab1543916d7453ce6840"
     },
     {
+      "path": "editorial/garments/outlined/blue-ivory-checked-shacket.webp",
+      "blob": "09bc13f50867ce765897e4c2d9d4e76fd392b3e6",
+      "bytes": 385696,
+      "sha256": "145c766c17d53488db705ec0efa3bfdaa54be080beccb304c5b14e1fe80a5f84"
+    },
+    {
       "path": "editorial/garments/outlined/blue-jeans.webp",
       "blob": "5092e92215cc5d3b2c2de2b755df7323b952c27f",
       "bytes": 229348,
@@ -3845,6 +3911,12 @@
       "sha256": "5b964571495540c2b39c3947549c4eb647ff955cf31cef6a6485a47c0103fb78"
     },
     {
+      "path": "editorial/garments/outlined/dark-brown-oversized-hoodie.webp",
+      "blob": "df69477b63c2641a611db0cfaaf52ddd444426ce",
+      "bytes": 125496,
+      "sha256": "84c550aa239d6ed95ac68065c3f617f7ebe2a311e8ff7d529cadc3bbee43bbd0"
+    },
+    {
       "path": "editorial/garments/outlined/dark-brown-sweatshirt.webp",
       "blob": "85170349c286ef2e9a2af2b634fda76086694d54",
       "bytes": 157190,
@@ -3855,6 +3927,12 @@
       "blob": "58f251a927204d18db106f0d0b832c4492ec3970",
       "bytes": 217572,
       "sha256": "0bbe866a0eb4a72918284fbd5b093d1b47779dca1d63ce548c4055f6fe7bed60"
+    },
+    {
+      "path": "editorial/garments/outlined/deep-black-collared-popover-shirt.webp",
+      "blob": "796279daf3136f13123c8260f044227179c33203",
+      "bytes": 268030,
+      "sha256": "b58933f6a1807d3c9c734dbfd5ecac50b66c1b243f450553ee9ab9a410153690"
     },
     {
       "path": "editorial/garments/outlined/deep-black-oversized-tee.webp",
@@ -3953,6 +4031,12 @@
       "sha256": "d7c63b7e8d85c582cb694a761ac9fed99dad35a02b57c10f350894a803f1e6f6"
     },
     {
+      "path": "editorial/garments/outlined/light-brown-slub-mandarin-shirt.webp",
+      "blob": "13dd216dfe73e88f79297cf9e08408663c44d1ab",
+      "bytes": 341100,
+      "sha256": "199883e22c3d48b2b39d040483c67d431dda47eb5e382db8cc74c91ffff9ef88"
+    },
+    {
       "path": "editorial/garments/outlined/light-green-sweatshirt.webp",
       "blob": "1c45c1868e5caf496108cfe5ff32071ca73b0559",
       "bytes": 214554,
@@ -3981,6 +4065,18 @@
       "blob": "4fc33bf84b9b12954f4bdcb9654c0490d11e869e",
       "bytes": 112226,
       "sha256": "e87ad9fb8c57f3d87b6c8bc1cde9e358289010bd97464e9074111c6afc4bd872"
+    },
+    {
+      "path": "editorial/garments/outlined/mauve-cargo-joggers.webp",
+      "blob": "aac476953e7bb2f38d21642bf4024823aa3e3c62",
+      "bytes": 170358,
+      "sha256": "c3fef28ecca44bb95c668a1898d45179c0a691bc21e0d3f8ddf2037150eb6319"
+    },
+    {
+      "path": "editorial/garments/outlined/mint-mandarin-popover-shirt.webp",
+      "blob": "2af12dc2150be81c580eb043f6e19fa929f4fdd3",
+      "bytes": 280462,
+      "sha256": "d317195c976d79ccd8a5e4e4a622b95f1f69f77f382e40e3fb0383af453d6cc8"
     },
     {
       "path": "editorial/garments/outlined/mocha-bisque-sweatshirt.webp",
@@ -4023,6 +4119,18 @@
       "blob": "ab04c592dc579e282b58caa0747b36fbc4be9f1d",
       "bytes": 133622,
       "sha256": "7c05c01af9a6a9a4a84284b111eeba036aaa16b3401af8a3e65bf5f049396ef5"
+    },
+    {
+      "path": "editorial/garments/outlined/navy-striped-mandarin-shirt.webp",
+      "blob": "bccf9e74b886a113c32ebdcec70ac83e67d03055",
+      "bytes": 306586,
+      "sha256": "0c4a5cf822b817bec455c052349f7eda3b2b6dfc7957ca9ee8c1be88f3fe21e5"
+    },
+    {
+      "path": "editorial/garments/outlined/olive-black-checked-shacket.webp",
+      "blob": "c5500039b59ed373f41b6dbffcc595d60bfb1e01",
+      "bytes": 279320,
+      "sha256": "4b8f398ac92fdd712ffdacaed9c284b81a58fd41316e212cf4b00be2caa2ecb1"
     },
     {
       "path": "editorial/garments/outlined/olive-cargos.webp",
@@ -4223,6 +4331,24 @@
       "sha256": "bfada99a667b47383f9d0cd4582534475eb00c288acf3ac1311e192d62ba381a"
     },
     {
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2-outlined.webp",
+      "blob": "df32bccf8526621e3cdee5c7ca1e2ca86b882190",
+      "bytes": 376408,
+      "sha256": "72d4726484638c0e7e0578252bc3f91c537b75bebadacc33ba22c79ebde0bbd7"
+    },
+    {
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2-transparent.webp",
+      "blob": "d503398c8fe53a57a1946dffc30b7c6826eaa6c5",
+      "bytes": 476450,
+      "sha256": "02441b5be8866ac89735e0defc4238b0bc6f301b4a715564a426e10845935d11"
+    },
+    {
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2.webp",
+      "blob": "4862dfa47979d21a9a35ff74c8d55cdc227c6e92",
+      "bytes": 351924,
+      "sha256": "99f153d0da1ed88bbc382cfe4e9b82f2155e78bde3916f1dce9bd2f2f236fae5"
+    },
+    {
       "path": "editorial/garments/revisions/brown-cargo-joggers-clean-v2-outlined.webp",
       "blob": "9014ccdc70dbf55a55f7d7507231fb2d2e81fec6",
       "bytes": 220394,
@@ -4293,6 +4419,60 @@
       "blob": "c84856fee14611e10e842c446ad5c0ec30b0ca9d",
       "bytes": 244142,
       "sha256": "b96c43fb9d88af27afd98cb8b44d7ffac42376657e36f2c7355b7a7d63ca9ed0"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2-outlined.webp",
+      "blob": "925a526611140e8caa831e5edb9c087687a20af0",
+      "bytes": 280834,
+      "sha256": "097b3cb90e5cd0f6af8139e111c709446d34f05e3f09cff9fad5b6b52b511508"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2-transparent.webp",
+      "blob": "69e3a803c56d154d883a9ad15eb31fcdac059b47",
+      "bytes": 367772,
+      "sha256": "f3a39705ad00cc0ccc2f02fb35b22bd209655985114e61f7f63bcfefeb4927c4"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2.webp",
+      "blob": "75bd5ec0b1bfc06dc2a54386ab068f7493e64455",
+      "bytes": 255506,
+      "sha256": "89d61bb2a13a2b8d8f11fba9e6f483957f757d5540ad8bab320b18fe55ef31b4"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-outlined.webp",
+      "blob": "fcad9262506b30c7acb040f37752953352bcb2a0",
+      "bytes": 181448,
+      "sha256": "c57851f8df628c009bd93dcea65db32238ec460e0ac1b4d478b3b42287f587d0"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-transparent.webp",
+      "blob": "cb19ff5a33190ca0d5d6958ed30638b0632a93fc",
+      "bytes": 172408,
+      "sha256": "f5ef1a9cf7308a64cefaecb8ba3490481d45494d8ac6d23f5a6484288cdbe80d"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3.webp",
+      "blob": "60e8afc35a1e3e22b5116e7da6a4cecad88004a5",
+      "bytes": 153762,
+      "sha256": "e90c8d28321800648d90efcdd2ebdd6b73af428415f8db4015c27efc8dbefe6e"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2-outlined.webp",
+      "blob": "4ec481a37562f9b95f0035d3e8d70e41ac18e470",
+      "bytes": 193580,
+      "sha256": "4f575f04196d1049c4fc38fcf457189e490d08a7cb91ec9d25127039fba4c115"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
+      "blob": "77b0beb0bd7ea7e4017fe4e13f7d02704249d377",
+      "bytes": 174118,
+      "sha256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-greener-v2.webp",
+      "blob": "9168e03a55298d5bcedc1b4a58c6210033716710",
+      "bytes": 165210,
+      "sha256": "e7a782f358800953c1a6dc918bd00187545aad89aa7634e5b95a386c207e255c"
     },
     {
       "path": "editorial/garments/revisions/pink-clay-sweatshirt-bright-v2-outlined.webp",
@@ -4385,6 +4565,12 @@
       "sha256": "9960d6e685479a9e85e8aba330c2fbccfc235ecf67549161d543643dd72d22ab"
     },
     {
+      "path": "editorial/garments/sources/baby-pink-textured-mandarin-shirt-product.png",
+      "blob": "22c71b829f857f37dedf2084eb7a3bada55a2489",
+      "bytes": 429254,
+      "sha256": "3750230681df6e066d24d4f0c288b2af2c1efcba5c0fd89b730c6aeaab9fb640"
+    },
+    {
       "path": "editorial/garments/sources/beige-cargo-joggers-clean-v2.png",
       "blob": "004f8eed0c989a9fbbf34e481a9add369892b8a9",
       "bytes": 1771666,
@@ -4451,6 +4637,12 @@
       "sha256": "481c626c1aef4989b865644535b801d81f51dddccea748a2e83e1922461a8282"
     },
     {
+      "path": "editorial/garments/sources/blue-ivory-checked-shacket-product.png",
+      "blob": "39cceaff3e905558514ee2523e58049c1e4dc361",
+      "bytes": 605913,
+      "sha256": "9e4b0c967147bc933e6e608b73f08a3c3892f388cfc81b69c1dac1378f790568"
+    },
+    {
       "path": "editorial/garments/sources/bottoms.png",
       "blob": "6cabf28184f270ccf47fbc59a25d4add9be65697",
       "bytes": 2278274,
@@ -4511,10 +4703,22 @@
       "sha256": "6f3c9c324ccfebf4b4ce84c513bec132522ca69251c8628d81a3ab2fab5d8270"
     },
     {
+      "path": "editorial/garments/sources/dark-brown-oversized-hoodie-colour-v1.png",
+      "blob": "7e64b7855bfeea94b051de59c7adcb14d3f41b55",
+      "bytes": 322995,
+      "sha256": "408297c005cf5cb2ccb72a99aec5e65b8e938ff3de5e80c16e171afd7a0219f7"
+    },
+    {
       "path": "editorial/garments/sources/dark-maroon-mandarin-collar-shirt-product.png",
       "blob": "7aa237df45d34b7de8623f1008281414c0a31a9a",
       "bytes": 334685,
       "sha256": "95577abb3fcbee7899da2675d07c1acb49fd321f598e269fd2c94017c78b3cdb"
+    },
+    {
+      "path": "editorial/garments/sources/deep-black-collared-popover-shirt-product.png",
+      "blob": "90351a8b3eeef0eaf0aa49a20a34798da690bd5b",
+      "bytes": 391982,
+      "sha256": "eb6c2668b9eddef2bfdc7cb988a87d086b34aff5cef5edc9a7028512a38b96b8"
     },
     {
       "path": "editorial/garments/sources/deep-black-oversized-tee-product.png",
@@ -4601,6 +4805,12 @@
       "sha256": "d819f54f37bb18be5ff7d2b88a7d3d80a357515b2ee9e1eabd2576535e94c8ce"
     },
     {
+      "path": "editorial/garments/sources/light-brown-slub-mandarin-shirt-product.png",
+      "blob": "f052c2e8b3c088183da29246b3143ca7435309f6",
+      "bytes": 527299,
+      "sha256": "f376d2bfad49768f7633ae047227bfe810cde007ea803d521554c8e08c27e56a"
+    },
+    {
       "path": "editorial/garments/sources/maroon-henley.png",
       "blob": "f19f87c7af04635ba7d3ab1287aab9f468839dce",
       "bytes": 181536,
@@ -4611,6 +4821,18 @@
       "blob": "81b19fc0b5dd7a51eb79f662db44eb25c67d6a3f",
       "bytes": 185796,
       "sha256": "3df2b87e9873c87f91cfd8fa73d3eedc7844d26adef0da83d3780eb05955866a"
+    },
+    {
+      "path": "editorial/garments/sources/mauve-cargo-joggers-colour-v1.png",
+      "blob": "45ad1619cad8353358ed5977ec9e6487e446f0e1",
+      "bytes": 476656,
+      "sha256": "1a3549bb99f5a1be5d9389cb2da20c3a94233df79f86f1151299b96a1234c5b8"
+    },
+    {
+      "path": "editorial/garments/sources/mint-mandarin-popover-shirt-product.png",
+      "blob": "7ac52644e9832fd0953371adf8048582bf13f424",
+      "bytes": 457057,
+      "sha256": "c4061fbb0d062153c516fcea27c8a0eb1f304c248afb25e41bfec454296e3e37"
     },
     {
       "path": "editorial/garments/sources/naruto-product.png",
@@ -4641,6 +4863,18 @@
       "blob": "c2c528969f901d3932dc05baed9059453545a31f",
       "bytes": 1657546,
       "sha256": "973d8ee92d2763fcab8fdbb5b5474300450c1f0c1d945c9ea3a31ebbbb03b79b"
+    },
+    {
+      "path": "editorial/garments/sources/navy-striped-mandarin-shirt-product.png",
+      "blob": "b316b320181c37de4be615193bd9f0a8ae998f46",
+      "bytes": 453935,
+      "sha256": "683d36716bc543a30d1b1d086456eba6ceb8d3030b914724b576e99f6f05f766"
+    },
+    {
+      "path": "editorial/garments/sources/olive-black-checked-shacket-product.png",
+      "blob": "268824b4a7de97e679d5d3e3509c3fc8f9162dfd",
+      "bytes": 420527,
+      "sha256": "8aa069ccd00248ecf7363982d41a5d2e3c8f3292ab57814f30623a445fde8def"
     },
     {
       "path": "editorial/garments/sources/olive-green-carpenter-jeans-product.png",
@@ -4793,6 +5027,12 @@
       "sha256": "f9eae611125d5bc8c57e264ced0a4d6fccac5ec035333090ba081cf570589804"
     },
     {
+      "path": "editorial/garments/transparent/baby-pink-textured-mandarin-shirt.webp",
+      "blob": "9a56651cb881617ae81c270e1aded820ff07f10d",
+      "bytes": 277422,
+      "sha256": "9fd7ce36accaebeb66eb5ac13b2a871b9008b749d4f275ecf4bd770e64874d0a"
+    },
+    {
       "path": "editorial/garments/transparent/beige-cargo-joggers.webp",
       "blob": "75ff7b9832ef395f691104558401fccfe11cc8fc",
       "bytes": 290330,
@@ -4883,6 +5123,12 @@
       "sha256": "b73a5db70f1984edcffb4cee727df454b000186bc5bee6e0bc6f9e5035a797c0"
     },
     {
+      "path": "editorial/garments/transparent/blue-ivory-checked-shacket.webp",
+      "blob": "3e35e5cd03c60f912f3eb932005fc55b3631cbd3",
+      "bytes": 375018,
+      "sha256": "4d178f98bce63d74587c0ea040bc2f8bd8e1fd73d0fd9abbf1de0014c1443536"
+    },
+    {
       "path": "editorial/garments/transparent/blue-jeans.webp",
       "blob": "b7dd834a4c8990c6753587143c005b36bf001e8e",
       "bytes": 244856,
@@ -4949,6 +5195,12 @@
       "sha256": "5d519d436d2134db5698b592f2463b1595baa2bc88ec09857cb735b0379272ac"
     },
     {
+      "path": "editorial/garments/transparent/dark-brown-oversized-hoodie.webp",
+      "blob": "90ae99728eb3c4e6727b41917f6bf62b0f428bde",
+      "bytes": 197074,
+      "sha256": "92f975c7de0dcab18814adb0d74d88adb21de33b0c65a0fb88896270d30986fa"
+    },
+    {
       "path": "editorial/garments/transparent/dark-brown-sweatshirt.webp",
       "blob": "f4799f5ff6927eaf8a13c07dc92b4d9e8eb3edec",
       "bytes": 252176,
@@ -4959,6 +5211,12 @@
       "blob": "05d49764e903e0df87c06636b30ed792beb3e490",
       "bytes": 198650,
       "sha256": "e47a34f2f8e124e6b0df9f94cbb210bd642b28c63f0961ba5c80476a6dc21d7f"
+    },
+    {
+      "path": "editorial/garments/transparent/deep-black-collared-popover-shirt.webp",
+      "blob": "6f8675679221c637a4831ee7ce39e9ee174bc478",
+      "bytes": 252900,
+      "sha256": "349cbacc4f316e37363e22669ba6d018acd37be3701cc5caf470b11de570ac3e"
     },
     {
       "path": "editorial/garments/transparent/deep-black-oversized-tee.webp",
@@ -5057,6 +5315,12 @@
       "sha256": "f50436e78c24cddc2630aee3b42f41b84601c481812b71695a413f6328f2704e"
     },
     {
+      "path": "editorial/garments/transparent/light-brown-slub-mandarin-shirt.webp",
+      "blob": "68f27d05a54cf878c9499962d595334df19d3b68",
+      "bytes": 329206,
+      "sha256": "ee955de6729909852aad0d2a0eb368dd00f5f4c60897fafaba4dd5f3697bf0e0"
+    },
+    {
       "path": "editorial/garments/transparent/light-green-sweatshirt.webp",
       "blob": "91cfc059e17c12161885e13b2f630e6f49e6a3c1",
       "bytes": 320398,
@@ -5085,6 +5349,18 @@
       "blob": "90e71d920e9effe2c358513f76db989605324107",
       "bytes": 97578,
       "sha256": "29fda301443ce22978d142d608e044f4693003c13bfb7c11f821286d5b63700c"
+    },
+    {
+      "path": "editorial/garments/transparent/mauve-cargo-joggers.webp",
+      "blob": "edbb2a1d450917832484cefaeca7b72015fbed42",
+      "bytes": 285994,
+      "sha256": "5235835d2f244c6218ee176e57ba6126b5a506accf779f5af6f68ed68fbe0e75"
+    },
+    {
+      "path": "editorial/garments/transparent/mint-mandarin-popover-shirt.webp",
+      "blob": "753783ead538fa53b924708ea857905259b3d3df",
+      "bytes": 270344,
+      "sha256": "5d33ebdd59f10434edc567db50fd0e41b028691bd6893d9478071bba97e99131"
     },
     {
       "path": "editorial/garments/transparent/mocha-bisque-sweatshirt.webp",
@@ -5127,6 +5403,18 @@
       "blob": "bb5aa1f1971e7e05370ce8936c349627f2173733",
       "bytes": 125680,
       "sha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+    },
+    {
+      "path": "editorial/garments/transparent/navy-striped-mandarin-shirt.webp",
+      "blob": "0ea2404a2a3d9602c109d2c631f86b8160f0e635",
+      "bytes": 297824,
+      "sha256": "72f6a1977f828d4ada0172c5b00ff199d411df6c2b031b02b2596c7927cd9ebf"
+    },
+    {
+      "path": "editorial/garments/transparent/olive-black-checked-shacket.webp",
+      "blob": "42bb49cd1070460265d66b83c050096352a170fa",
+      "bytes": 267438,
+      "sha256": "d577aaaa8a456fb67bd7cd9c886c583d6717e5d0e12871a0687b7d37e822d121"
     },
     {
       "path": "editorial/garments/transparent/olive-cargos.webp",
@@ -5579,6 +5867,12 @@
       "sha256": "43aac75a78007a0cd1f21e29d02d598746a4703b3bb0c056211e57bb4a4fd24d"
     },
     {
+      "path": "editorial/styles/business-casual-office-party-v1.webp",
+      "blob": "177998733549a8844daf382c8b48fe054dfd7450",
+      "bytes": 1458476,
+      "sha256": "d8efe33af392d10d28cd7198d96b940bccbfbd8b6b7d726366b3f7b4f886bf48"
+    },
+    {
       "path": "editorial/styles/carpenter-jeans-workbench.webp",
       "blob": "26405ec1ca927a97c90180db2a0f3bc02979fbd9",
       "bytes": 438176,
@@ -5637,6 +5931,18 @@
       "blob": "890529ff99d7c09ad1226c97c62a043269c47628",
       "bytes": 419580,
       "sha256": "21781df0b5c9168681e7b063802c34008fafc73013349e57d097f86631de1652"
+    },
+    {
+      "path": "editorial/styles/mandarin-table-tennis-v2.webp",
+      "blob": "1ce0835499124bea50b01c79c0886e3b7addf1cf",
+      "bytes": 1620522,
+      "sha256": "01286e69068572a3844dc68a88d8c47ed6223a23f00741478b602265aa81035f"
+    },
+    {
+      "path": "editorial/styles/mandarin-table-tennis-v3.webp",
+      "blob": "fa20ae4692c5817a290ec4f972faf70b44d8a08d",
+      "bytes": 1712140,
+      "sha256": "a902bcd5260089e453d7a204c973f84c39430dbe7450277390cae8374a2d410d"
     },
     {
       "path": "editorial/styles/psuedo-pleats-protein-mart.webp",
@@ -6459,6 +6765,72 @@
       "blob": "356d55a2551d9566dc575a7f772d3805d4cddc3c",
       "bytes": 3684,
       "sha256": "ff80d4bcf476a7f7c870165e4aa0c6b5587c58417000073b22d7741766fc3878"
+    },
+    {
+      "path": "editorial/templates/mandarin/olive-full-button-jeans-top-v3.png",
+      "blob": "9c171bd60732460b50c5cc189a7f573c0d16617b",
+      "bytes": 3480,
+      "sha256": "209a7bfe0bc0ebbf6549af9afaf05e226543e4d6476a85e81ad521a93d4c1188"
+    },
+    {
+      "path": "editorial/templates/mandarin/olive-full-button-jeans-v3.webp",
+      "blob": "cd0dfbba9a11c1e96c679d3f86e8036ef5ff471d",
+      "bytes": 414798,
+      "sha256": "5dd2956f32ef13cb2251ce49ad6f8ae30479778b6d78acb5cf7bc0efb4e2aea7"
+    },
+    {
+      "path": "editorial/templates/mandarin/olive-full-button-pleated-top-v3.png",
+      "blob": "c87010b43cbe70940008b015059c63184ca37cd9",
+      "bytes": 3450,
+      "sha256": "5a2980a2ded2f6a237216bb6ec3ec7a761bdbf84a04e0e0dc7a3868df8faf923"
+    },
+    {
+      "path": "editorial/templates/mandarin/olive-full-button-pleated-v3.webp",
+      "blob": "c14faec53f1319d630ab378e71126ef038d39fc7",
+      "bytes": 384586,
+      "sha256": "69c86df7e741ca0c0ccab6e0fedd2a87c17273b9b637d9899319fdac00280028"
+    },
+    {
+      "path": "editorial/templates/olive-check/closed-tucked-bottom-mask.png",
+      "blob": "c489a829b41558ddcc49511574ae0b38242480d8",
+      "bytes": 2875,
+      "sha256": "a292f31d9b3c1fb0aa6bb37c2cf2369897c4f2e19d7765cfa5998df0e102d16d"
+    },
+    {
+      "path": "editorial/templates/olive-check/closed-tucked.webp",
+      "blob": "c9a58fc7c0cf6c4cc5ad1a1d3596927282b64ebc",
+      "bytes": 326772,
+      "sha256": "6fdbbf7db1e578360b3324c6c334d42cc0a7062d29cfd54fc1cfda03774a759c"
+    },
+    {
+      "path": "editorial/templates/olive-check/open-bottom-mask.png",
+      "blob": "da0bd705fa3671472e321af87a861f7ff0c2652d",
+      "bytes": 2817,
+      "sha256": "4c2083f55a0362c0776079dcd6053c5df3ccad8183f291e5dfe6a9954acbd94a"
+    },
+    {
+      "path": "editorial/templates/olive-check/open-konoha-bottom-mask.png",
+      "blob": "df909a32f44be097d8127c7afbe165e945248c5d",
+      "bytes": 2038,
+      "sha256": "86a98ffead2eec9217c7f0badcfec2d97f6580d621a5065dbc348e532435ec46"
+    },
+    {
+      "path": "editorial/templates/olive-check/open-konoha.webp",
+      "blob": "aeb4230e769dc1ed86dbb1420e6fba5b541ae2a8",
+      "bytes": 411824,
+      "sha256": "4b01f0fbfda5a87afebb49f2738763de93c940749a0f8324881088f77847a0ed"
+    },
+    {
+      "path": "editorial/templates/olive-check/open-top-mask.png",
+      "blob": "654796b750764df7a8ccd75755dffe49c0f6a1b8",
+      "bytes": 2113,
+      "sha256": "be536b465d0362482d063cd8d0f6c2dfb3ea7d9781f2f46f16a91bed6ca3139a"
+    },
+    {
+      "path": "editorial/templates/olive-check/open.webp",
+      "blob": "86bcde1d4beb665717726644f22aa44420f2ffff",
+      "bytes": 321286,
+      "sha256": "f7cf0b20629d34092114cedad6bc1c9446165f9aa9308fbf17a08078ba3157de"
     },
     {
       "path": "editorial/templates/pleated-joggers/full-tucked-bottom-pintuck-v2.png",

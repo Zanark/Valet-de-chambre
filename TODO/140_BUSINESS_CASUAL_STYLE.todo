@@ -1,7 +1,7 @@
 # Rename Colored Shirts to Business Casual and show a casual office party
 
-Status: IN_PROGRESS
-Milestone: Visible Business Casual name, concise overview and reviewed thumbnail-only office-party raster; four focused desktop/phone journeys pass, combined delivery pending
+Status: DONE
+Milestone: Business Casual and its office-party thumbnail actually deployed; public desktop/phone routes, decoded art and legal keys verify.
 Dependencies: Existing colored-shirts internal family, three-button popover construction and eighteen exact combinations
 Purpose: Apply the owner's style name and scene without renaming stored outfit identities or treating scene props as owned inventory.
 Tasks:
@@ -11,11 +11,12 @@ Tasks:
 - [x] Publish a new immutable raster route/hash; retain existing photographic bases and historical imagery.
 - [x] Verify the displayed name, decoded thumbnail, concise summary and unchanged legal cargo key at1440/390px.
 - [x] Complete combined local qualification and prepare a separately protected current localhost.
-- [ ] Complete authorized source publication and actual hosted qualification.
-- [ ] Verify the actual public release separately.
+- [x] Complete authorized source publication and actual hosted qualification.
+- [x] Verify the actual public release separately.
 Acceptance criteria: Business Casual remains the same18 legal popover recipes and two photographic hem bases, without joggers or new layers. Office colleagues, drinks and decorations are scenery. The thumbnail never replaces a product, template or exact outfit editorial.
-Completion evidence: New native office-party master reviewed;3:4 derivative keeps every native model pixel and extends only64px background at each side to avoid cropping face/shoes. public/editorial/styles/business-casual-office-party-v1.webp SHA-256d8efe33af392d10d28cd7198d96b940bccbfbd8b6b7d726366b3f7b4f886bf48. Four focused Styles/product cases pass. Combined production qualification/public deployment not yet claimed.
+Completion evidence: New native office-party master reviewed;3:4 derivative keeps every native model pixel and extends only64px background at each side to avoid cropping face/shoes. public/editorial/styles/business-casual-office-party-v1.webp SHA-256d8efe33af392d10d28cd7198d96b940bccbfbd8b6b7d726366b3f7b4f886bf48. Four focused Styles/product cases pass. The25December follow-through below supplies actual full hosted qualification, public deployment and independent image/UI verification.
 Completion log:
+- 2026-12-25T02:16:51.6155789+05:30 - Exact de4c73d/Website51658919496 passes335 hosted cases and deploys. Actual-public desktop/phone journeys verify name, concise copy, decoded party thumbnail and unchanged legal cargo identity. Final actual public captures await image decoding and are inspected; initial premature lazy-loading captures remain private. All1206 rasters verify; protected5189 JS/CSS/products remain current.
 - 2026-12-24T22:23:03.0558441+05:30 - Canonical combined integration and44 affected Styles/private/export/full-format cases pass; new protected5186 index/bundles/new-party and product bytes verify without changing older hosts. Source publication and actual public release remain pending.
 - 2026-12-24 - Owner requests a casual office party and the exact visible name Business Casual. Generation is category-thumbnail-only, not authority to create new unrated exact-outfit editorials. No pose-uniqueness checks performed.
 

@@ -1,7 +1,7 @@
 # Show the two checked garments as open shackets in product thumbnails
 
-Status: IN_PROGRESS
-Milestone: Both reference-conditioned open-front product masters and six immutable product editions visually reviewed; focused Collection/Styles routing passes on desktop/phone, full delivery pending
+Status: DONE
+Milestone: All six immutable product editions deployed at de4c73d; actual public desktop/phone Collection and Styles decode the corrected open shackets.
 Dependencies: Existing garment IDs, product resolver, private photo overrides and smoothed contour renderer
 Purpose: Make the ivory/blue and olive/black Collection products visibly read as shackets, without replacing them with people, drawings or a new garment.
 Tasks:
@@ -11,10 +11,11 @@ Tasks:
 - [x] Route existing product identities to new hash-revisioned immutable assets across shared UI and exports; preserve historical bytes and private photo overrides.
 - [x] Verify the new actual product URLs and decoded600x800 images at1440/390px.
 - [x] Finish both-export and image/provenance guard checks against the complete candidate.
-- [ ] Publish, verify public bytes and finish protected-local promotion/custody.
+- [x] Publish, verify public bytes and finish protected-local promotion/custody.
 Acceptance criteria: Complete garment-only raster products, open fronts, no person/inner garment/new ownership. Existing closed/open outfit identities, photo templates, authored scores and private data remain unchanged. Failures stay visible.
-Completion evidence: public/editorial/garments/sources/open-checked-shackets-v2.json binds both generated master hashes, six output hashes and unchanged historical sources. Outlined blue SHA-25672d4726484638c0e7e0578252bc3f91c537b75bebadacc33ba22c79ebde0bbd7; olive097b3cb90e5cd0f6af8139e111c709446d34f05e3f09cff9fad5b6b52b511508. Actual derivative contact sheet inspected. Four new desktop/phone browser journeys pass; publication is still pending.
+Completion evidence: public/editorial/garments/sources/open-checked-shackets-v2.json binds both generated master hashes, six output hashes and unchanged historical sources. Outlined blue SHA-25672d4726484638c0e7e0578252bc3f91c537b75bebadacc33ba22c79ebde0bbd7; olive097b3cb90e5cd0f6af8139e111c709446d34f05e3f09cff9fad5b6b52b511508. Actual derivative contact sheet inspected. Four desktop/phone journeys pass. The25December entry below adds actual publication, public decoding/hashes and protected-local custody.
 Completion log:
+- 2026-12-25T02:16:51.6155789+05:30 - Website51658919496 actually deploys de4c73d after335 hosted passes. Four actual-public grouping/Business Casual journeys include both corrected600x800 products; all1206 public rasters verify against Git/CORS. After all validation,367verified mirrors are removed;5772protected hashes/48indexes remain unchanged, final plan0. Protected5189 serves both exact new products and deployed bundles.
 - 2026-12-24T22:18:57.2194441+05:30 - Canonical combined build/206 domains/environment1/garment24/Tools1 passes, including exact product bytes/provenance, contour routes and both exports; six image guards also pass. Initial missing source registrations and exact contour allowlist omissions remain recorded. Broader44-case Styles/formatting run and actual deployment/public/local custody remain separate.
 - 2026-12-24 - Owner asks to update ivory-blue and olive-green shacket garment thumbnails to look like shackets. Two independent generated open-front products preserve each reference's separate colour/check/pocket construction. First extraction failed because Pillow flood-fill did not mutate the read-only array-backed image; copying the mask fixes the actual alpha, retaining the failed attempt.
 

@@ -1,7 +1,7 @@
 # Keep newest-online sorting aligned with real website publications
 
-Status: IN_PROGRESS
-Milestone: Actual112 successful Pages histories resolve86/86 installed garments; local real-order/sort/reload journeys pass, date follow-up deployment still pending
+Status: DONE
+Milestone: The86-item actual-history index is deployed at de4c73d; real public chronology and desktop/phone sorting/reload journeys pass.
 Dependencies: Successful deployment history, stable owned IDs and existing newest-online default
 Purpose: Stop today's published shirts from appearing below older garments merely because their online-date index is stale.
 Tasks:
@@ -11,10 +11,11 @@ Tasks:
 - [x] Verify desktop/phone actual Collection ordering.
 - [x] Refresh again after the successful four-garment publication:112 histories,86/86 records, no skipped or missing sources.
 - [x] Verify actual newest-first/ascending/name/filter/keyboard/reload journeys at2457/1440/390/320px.
-- [ ] Deploy and independently verify the corrected86-item date index.
+- [x] Deploy and independently verify the corrected86-item date index.
 Acceptance criteria: Dates are actual first successful website publications, never file/purchase/request dates. Both ascending/descending order work; unknown dates stay visibly honest, not invented.
-Completion evidence: The newer actual-history refresh reads112 deployments and resolves86/86 with missing[]/skipped[]. Slub, black collared, blue/ivory and olive-check first publish at2026-12-24T10:17:41Z through deployment8817868890/sourcef57c7f733deef63ef589eac3fc1fb73a2e229720. Date source1e38faa8 is pushed, but Website51565541475 and replacement51566146693 fail and cannot deploy it. Four sorting journeys and both concise-Styles/newest-shirt cases pass in the corrected isolated build; public date follow-up remains pending.
+Completion evidence: The actual-history refresh reads112 deployments and resolves86/86 with missing[]/skipped[]. Slub, black collared, blue/ivory and olive-check first publish at2026-12-24T10:17:41Z through deployment8817868890/sourcef57c7f733deef63ef589eac3fc1fb73a2e229720. Date source1e38faa8 is pushed; Websites51565541475/51566146693 fail and cannot deploy it. The25December follow-through below supplies the successful corrected deployment and actual public chronology/sort/reload proof, while later unknown dates remain unknown.
 Completion log:
+- 2026-12-25T02:16:51.6155789+05:30 - Website51658919496/de4c73d deploys the corrected86-record date index. Actual public Mandarin chronology and1440/390 sorting/direction/keyboard/reload journeys pass. Current inventory is88; this closes the scoped86-date repair, not a claim that the later hoodie/jogger already have historical first-publication records. Unknown dates remain honest; no request/file/purchase date is substituted.
 - 2026-12-24T16:41:37.7382302+05:30 - Correct the actual failed Website assumptions and desktop sort hit regions, retaining original deadlines, exhaustive formatting coverage and all86 real publication dates.
 - 2026-12-24 - Owner correctly reports today's new shirts at the bottom under newest-online. The sorter intentionally puts unknown dates last; the fault is the unmaintained publication index, not their purchase date or an incorrect owner expectation.
 

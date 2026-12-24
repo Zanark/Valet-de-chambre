@@ -1,19 +1,21 @@
 # Deploy, monitor and repair the current complete wardrobe
 
-Status: IN_PROGRESS
-Milestone: Freeze current main through the complete Website gate, Pages deployment and independent public verification
+Status: DONE
+Milestone: Exact de4c73d deployed through all ten jobs/335 hosted tests;21 real public Edge journeys,1206 raster hashes/CORS and final protected-local custody verify.
 Dependencies: All current garment/style/Tools/tutorial changes; full eight-shard Website workflow; source-bound image registry and scoped Zanark publication
 Purpose: Fulfil the owner's explicit25December instruction to deploy, monitor and fix; this lifts the earlier public-release investigation pause for this task.
 Tasks:
 - [x] Confirm clean main and inspect the actual current Website source/job states.
-- [ ] Publish this tracking boundary before dispatching latest main; freeze it through deployment verification.
-- [ ] Monitor complete build/eight browser shards; reproduce and fix actual failures without weakening checks.
-- [ ] Verify actual deployed artifact, current public features, exact new assets and published-image registry.
-- [ ] Review/prune only verified mirrors after last validation; preserve rootdist, every served build, nested sources/indexes and user browsers.
-- [ ] Reconcile actual issue/Project and affected public follow-ups; maintain book, story journal and owned continuity.
+- [x] Publish this tracking boundary before dispatching latest main; freeze it through deployment verification.
+- [x] Monitor complete build/eight browser shards; reproduce and fix actual failures without weakening checks.
+- [x] Verify actual deployed artifact, current public features, exact new assets and published-image registry.
+- [x] Review/prune only verified mirrors after last validation; preserve rootdist, every served build, nested sources/indexes and user browsers.
+- [x] Reconcile actual issue/Project and affected public follow-ups; maintain book, story journal and owned continuity.
 Acceptance criteria: The exact intended source passes build and every required browser shard, then actually deploys through Pages. Independent public index/bundles/new-image hashes match its artifact. Disposable public-browser journeys verify the88-piece wardrobe, current style grouping/names/products and read-only guided tutorial. Registered image verification and post-validation custody pass. Existing local5184-5189 hosts/rootdist remain unchanged. Actual failures/stale-source rejection remain distinct from final success; no human appearance approval or PDF qualification inferred.
-Completion evidence: Initial Website51657122079 uses applicationa46f5f1 while current main5018fd7 is documentary-only later source. Build passes and all eight browser jobs are still running at01:37:57IST. Its deploy guard correctly requires exact current main; a prepared artifact is not public delivery. Final deployment/public/image/custody results remain pending.
+Completion evidence: Website51658919496/source de4c73dab5cab81a3ca6e9475fbab859e91a8ca7 succeeds at build/all eight browser shards/deploy. Downloaded reports independently total335passes/zero skips-unexpected-flaky-errors. Actual Pages deployment8829652298 succeeds2026-12-24T20:37:15Z. Canonical public index/JS/CSS exactly match its artifact;19actual-public feature journeys134015.964ms plus two Collection sorting journeys16.9s pass in disposable Edge contexts. Current88pieces, grouped checked constructions, Business Casual/products, corrected olive, hoodie/mauve identities, private maintenance destinations and all26tutorial topics verify. All1206public rasters309522023bytes match deployed Git/CORS. Final367verified mirrors123975058logical bytes removed, all planned files absent,5772protected hashes/48indexes unchanged and plan0;50nested checkouts remain protected. Local5189/PID53848 serves the exact deployed JS/CSS/six current products; actual root/Pages historical302-to-immutable200/CORS/hash chains verify. No application, test, workflow guard or timeout was changed to obtain this release. Frozen PDFs/37-diagram blocker and human acceptance remain separate.
 Completion log:
+- 2026-12-25T02:16:51.6155789+05:30 - Complete public/source/image/custody proof established. Four final public desktop/phone captures inspected after the helper waits for lazy image decoding; initial premature captures retained. Strict root/candidate byte comparison first reports newline differences; all188 committed text inputs then agree modulo CRLF, and actual public artifacts are independently byte-exact. Reconcile scoped135-142 public follow-ups and issue145/Project22; documentary/registry closeout preserves deployed runtime bytes.
+- 2026-12-25T01:49:32.0978577+05:30 - Older application run51657122079 passes build/all eight browser shards, then correctly rejects stale source. Frozen latest-main51658919496 is monitored instead of weakening the guard or relabelling that older run successful.
 - 2026-12-25T01:36:48.548+05:30 - Owner explicitly requests: deploy and monitor and fix. Prior pause is lifted for this task; protect current local usage.
 - 2026-12-25T01:37:57.7192970+05:30 - Clean main5018fd7 confirmed. Actual Website51657122079 build succeeds/eight shards still running; applicationa46f5f1 is already behind documentary main. Prepare a frozen latest-main run without bypassing the stale-source guard.
 

@@ -1,5 +1,21 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - A green run was not the release
+
+Living **v216-a-green-run-was-not-the-release** follows the owner's explicit
+return to deployment. The older run passes every browser shard but correctly
+refuses stale source. Frozen de4c73d/Website51658919496 then passes all ten
+jobs/335 hosted cases and actually deploys. Exact canonical public bundles,
+19feature journeys and two public sorting journeys establish what a visitor
+receives. Initial newline-only input differences and premature lazy-image
+captures are retained, not turned into application defects or hidden failures.
+All1206public rasters/CORS verify;367verified mirrors are removed with5772
+protected hashes/48indexes unchanged/plan0. Existing5189serves the identical
+deployed bundles and current products without touching earlier hosts.
+Scoped public-delivery follow-ups close;86known dates are not called88.
+This is living story/source maintenance, not a new frozen PDF or repair of
+the existing37-diagram production blocker.
+
 ## 25 December 2026 - A guide must not press the buttons
 
 Living **v215-a-guide-must-not-press-the-buttons** follows the owner's

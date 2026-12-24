@@ -9,7 +9,49 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
-### Pause the release gate without pretending it passed
+### Freeze the source, then verify the visitor's bytes
+
+The25December instruction **deploy and monitor and fix** explicitly reopens
+the release work. It does not erase the earlier pause or turn a tutorial-only
+Action into website qualification. The new boundary is de4c73d, published
+before dispatching the full Website workflow and then kept unchanged. [S234]
+
+**Worked example CH05-FROZEN.** The preceding application run51657122079
+passes its build and all eight browser shards. Its deploy guard then compares
+its older commit with current main and refuses the deployment. The correct
+response is not to delete the comparison. Run51658919496 builds the intended
+frozen source, tests its one artifact across eight independent runners and
+deploys only when all of them pass. Downloading their actual reports accounts
+for335expected cases, not eight success-shaped labels or a partial log.
+
+Deployment still does not prove which files the visitor receives. Fetch the
+canonical public index, locate its referenced JS/CSS and compare every byte
+with the successful run's artifact. Then exercise the real public website in
+disposable browser contexts. Nineteen feature journeys verify the88-piece
+wardrobe and current styles, products, private controls and all26guide topics;
+two further public cases check Collection sorting, independent keyboard
+direction and reload on desktop/phone. A successful photo request does not
+mean a lazy image has decoded before a screenshot: the first premature
+captures are retained, and final captures wait for actual decoding.
+
+**Changed condition CH05-FROZEN-RETRY.** Suppose a documentation commit lands
+while the browser shards run. Does it matter if it changes no application
+code? Yes: the guard compares commit identity, not a semantic diff. Freeze
+all of main through deployment and source-bound image verification. Publish
+the documentary closeout afterward, recording the deployed SHA separately.
+It must not pretend that the later documentation is another tested release.
+
+Image custody closes a different loop. All1206actual public rasters match
+deployed Git/CORS before the registry advances. Only then can367verified
+mirrors be pruned. Their absence,5772unchanged protected hashes/48indexes,
+empty next plan and real immutable302-to200/CORS/hash chains establish what
+was removed and what remained. The existing5189address serves the exact
+deployed JS/CSS and current products; no user host needs a restart. No
+application, test, timeout or workflow edit is required to make this release
+pass. The older failure remains a real failed deployment, not a green run
+retold after the fact.
+
+### Historical pause: do not pretend a suspended gate passed
 
 After the shirt repairs, the owner explicitly asks to publish completed source
 and finish implementation before returning to Actions or the public release.
@@ -17,7 +59,8 @@ Commit27c577c publishes the precise test repairs and this boundary. Do not
 watch, diagnose or repair another hosted run under that paused scope. Local
 garment qualification and authorized source publication continue; an automatic
 trigger is not a successful deployment. The older failure and the last actual
-public verification retain their own evidence. [S231]
+public verification retain their own evidence. This is the earlier24December
+boundary, superseded only by the explicit instruction above. [S231]
 
 The mauve jogger then adds sixteen exact rows, taking the implemented inventory
 to88, private identities to3441 and the ordered catalogue to3014 groups /

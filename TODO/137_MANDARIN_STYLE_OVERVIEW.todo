@@ -1,7 +1,7 @@
 # Keep the Mandarin Styles overview concise and active
 
-Status: IN_PROGRESS
-Milestone: Concise overview and corrected brown-cut/light-button olive/black-cargo activity thumbnail pass both viewport journeys; actual corrected publication pending
+Status: DONE
+Milestone: Concise overview and corrected thumbnail deployed at de4c73d; both actual-public viewport journeys retain separate outfit previews.
 Dependencies: Existing photographic outfit previews and exact product/private identities remain unchanged
 Purpose: Match the other short Styles cards without removing the detailed limits from expanded options.
 Tasks:
@@ -10,10 +10,11 @@ Tasks:
 - [x] Generate and inspect one thumbnail-only table-tennis activity image.
 - [x] Preserve its1086x1448 native master privately and bind the pixel-exact public WebP/hash.
 - [x] Pass desktop/phone overview and unchanged-outfit-preview regressions.
-- [ ] Publish and independently verify the actual updated website.
+- [x] Publish and independently verify the actual updated website.
 Acceptance criteria: Short overview, activity image only in the thumbnail, expanded limits retained; no new garment, exact-outfit editorial, rating, pose-verification claim or replacement of product/template assets.
 Completion evidence: Current1086x1448 native master66fb7bcd0d5ec5bd099ed935c62f2d19e2678e61b327b816f65d198bed85c1a1 and lossless v3 WebPa902bcd5260089e453d7a204c973f84c39430dbe7450277390cae8374a2d410d retain the activity-only role. Inspected full-button olive shirt/light buttons/black cargo denim, anatomy, framing and complete shoes. Both actual viewport regressions preserve separate outfit previews. Historical v2 remains unchanged; its short-placket interpretation was mistaken, not the owner's intended construction. Durable concise-card instruction remains in AGENTS.md; repository-memory storage was not falsely claimed.
 Completion log:
+- 2026-12-25T02:16:51.6155789+05:30 - Website51658919496 actually deploys de4c73d after335 hosted passes. Public1440/390 journeys decode the1086x1448 v3 activity thumbnail and retain the independent brown-shirt outfit preview. Exact public artifact and all1206 raster bytes/CORS verify. No new generation, pose review or human appearance approval inferred.
 - 2026-12-24T16:41:37.7382302+05:30 - Correct the activity thumbnail to the owner's reiterated brown-shirt cut and full light buttons. Route only overviewArt to immutable v3; no exact-outfit editorial, inventory, personal rating or pose review added.
 - 2026-12-24 - Owner explicitly selects black cargo jeans and the olive-green Mandarin shirt for this thumbnail. Corrected the generated activity image using both actual public-safe product references; no outfit-preview/template/product replacement or new exact-editorial coverage.
 - 2026-12-24 - Owner says the Mandarin overview has unnecessary text, points to other short Styles cards, asks to remember this, then requests a model activity for the thumbnail only. No new exact-outfit image authority or personal rating is inferred.
