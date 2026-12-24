@@ -723,6 +723,17 @@
       "sourceSHA256": "5ef6dd12f60067f39e9a500772873e7f8682ea8e26ed155e14bb5d9b54344733",
       "method": "Owner-authorized generated garment-only photographic approximation; private references not uploaded. Native RGBA master resized and existing outlined_product renderer used. Not an actual garment photograph.",
       "onboardingRequest": "onboarding/requests/brown-mandarin-collar-shirt/manifest.json"
+    },
+    {
+      "id": "olive-green-mandarin-collar-shirt",
+      "path": "olive-green-mandarin-collar-shirt.webp",
+      "sha256": "ab5309a083b4afa4a4e2d2b3bd9e3efa7ff091e751bfdb4059105c5b6082a2a8",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/olive-green-mandarin-collar-shirt.webp",
+      "sourceSHA256": "8f7d54fb362053ee8f9b8b7df09272d785f9084b632ffeca3608cc29b8642ac1",
+      "method": "Authorized generated garment-only photographic approximation, based on the owner's flat garment reference; local photographic collar-button correction, white-exterior alpha extraction and uniform whole-garment downsample. No person, private reference or original label is in this source.",
+      "onboardingRequest": "onboarding/requests/olive-green-mandarin-collar-shirt/manifest.json"
     }
   ],
   "review": {

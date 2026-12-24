@@ -541,6 +541,13 @@
       "width": 600,
       "height": 800,
       "method": "Owner-authorized generated garment-only photographic approximation; private references not uploaded. Native RGBA master resized and existing outlined_product renderer used. Not an actual garment photograph."
+    },
+    {
+      "path": "sources/olive-green-mandarin-collar-shirt-product.png",
+      "sha256": "9af3cbd442d34374b7b92b1167d8008eaa418666e80aee7c179180c2e301c8f7",
+      "width": 600,
+      "height": 800,
+      "method": "Authorized generated garment-only photographic approximation, based on the owner's flat garment reference; local photographic collar-button correction, white-exterior alpha extraction and uniform whole-garment downsample. No person, private reference or original label is in this source."
     }
   ],
   "garments": [
@@ -1551,6 +1558,17 @@
       "sourceSHA256": "1174882ff8e0a9fb0156c261509feedf26bf4ee72b449dd8ae276fef1db74adc",
       "method": "Owner-authorized generated garment-only photographic approximation; private references not uploaded. Native RGBA master resized and existing outlined_product renderer used. Not an actual garment photograph.",
       "onboardingRequest": "onboarding/requests/brown-mandarin-collar-shirt/manifest.json"
+    },
+    {
+      "id": "olive-green-mandarin-collar-shirt",
+      "path": "olive-green-mandarin-collar-shirt.webp",
+      "sha256": "4b5190dd6b82d27fbdc5837d0f97fa31fb6eacbf1dec5e4df28f913912026fe8",
+      "width": 600,
+      "height": 800,
+      "source": "sources/olive-green-mandarin-collar-shirt-product.png",
+      "sourceSHA256": "9af3cbd442d34374b7b92b1167d8008eaa418666e80aee7c179180c2e301c8f7",
+      "method": "Authorized generated garment-only photographic approximation, based on the owner's flat garment reference; local photographic collar-button correction, white-exterior alpha extraction and uniform whole-garment downsample. No person, private reference or original label is in this source.",
+      "onboardingRequest": "onboarding/requests/olive-green-mandarin-collar-shirt/manifest.json"
     }
   ],
   "visualReview": {

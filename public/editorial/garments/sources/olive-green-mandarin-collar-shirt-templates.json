@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "olive-green-mandarin-collar-shirt",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "olive-green-mandarin-collar-shirt--blue-jeans",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "2721989d4ef77153978894e0529110fab816601d87b4c305f9fcc48b7b214f92",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--black-cargos",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "c9a6e22117f457cceaf1ef23f2c8fcf95d258abc4b529a8a1458b49172d97889",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--deep-charcoal-cargos",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "33cc8739a824fbf9fe73c0a4341de7f6b0397ab2e9f7eb95ecf6022543545991",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--olive-cargos",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "4616fc746f432679d64fecec18dcdb48f2ba600d8df401ae6d41cc99f976d6ed",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--light-grey-jeans",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "a31893660fd34d3be74a2e3f90417b8aaa61ed5e91d8154a28481063a5eeb313",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--reddish-brown-carpenter-jeans",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "reddish-brown-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "0ccf45ef59b2709c5b1672628041eeb97ea3fa41881df00f348ec3d8726028bd",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--olive-green-carpenter-jeans",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "olive-green-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "f1ea719f08cc566ef60472def728482f107ed49045a1697db9a08a4c97e42111",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--beige-pleated-joggers",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "beige-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-top.png",
+          "sha256": "959d00bbb535d25c220e9e3629ababd1b025bbb509f1c9d9231ab645399e49aa"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "67f3de8a609408f9d55243b725a93009d867e09df16c302fa08a5df41ecef4d4",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--black-pleated-joggers",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "black-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-top.png",
+          "sha256": "959d00bbb535d25c220e9e3629ababd1b025bbb509f1c9d9231ab645399e49aa"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "cb3e26d4288361f195832022ba1b55ff30d37cfa4017211e7003a4a1f10523ab",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--navy-blue-pleated-joggers",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "navy-blue-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-top.png",
+          "sha256": "959d00bbb535d25c220e9e3629ababd1b025bbb509f1c9d9231ab645399e49aa"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "abb8127540e4141dcad3ccafd467e63b9e32c1f912213abf386a4752971e58b9",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--olive-green-pleated-joggers",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "olive-green-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-top.png",
+          "sha256": "959d00bbb535d25c220e9e3629ababd1b025bbb509f1c9d9231ab645399e49aa"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "67ad71c5762165b41af3e9a15682db0bca13d0cd6786e67b38c8f46df527f081",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--brown-pleated-joggers",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "brown-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-top.png",
+          "sha256": "959d00bbb535d25c220e9e3629ababd1b025bbb509f1c9d9231ab645399e49aa"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "dd860d3acb7da43781f2ff367a218ba2c467ab9b92c939890ecdf93518c15314",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--grey-pleated-joggers",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "grey-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-popover-pleated.webp",
+      "photoSHA256": "6f9ad83ff77e683069ff3b2f840be3f628749b7886464ae16ef3bfb7a9d552c1",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-top.png",
+          "sha256": "959d00bbb535d25c220e9e3629ababd1b025bbb509f1c9d9231ab645399e49aa"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-pleated-bottom.png",
+          "sha256": "f6c5887853c8708b75da848fa5d2e655e10d58b25070852eec4c73d84e63ca32"
+        }
+      },
+      "previewSHA256": "f3de6986d8599d39aa5b74b6ed78538f3f41224cda38fe4887e3d2a7cde243e6",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--indigo-cargo-jeans",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "b72271f8bb2900cce51826724819bb053e4c5395b260b3228130d2211af32bea",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    },
+    {
+      "key": "olive-green-mandarin-collar-shirt--blue-grey-carpenter-jeans",
+      "garmentIds": [
+        "olive-green-mandarin-collar-shirt",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-popover-jeans.webp",
+      "photoSHA256": "292b7f5113ad892b1856935e770c6ee81c101c97b48fa633c4fa920fca6e64fd",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-top.png",
+          "sha256": "ec69bf7eba1efcfa6a201274a127b11bf0802c6e1d2b2e72a3a9e0d9e7baca31"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-popover-jeans-bottom.png",
+          "sha256": "44adfc425d9235edcb8d2e11d8d1afa2e8735e3a3e8f1b58251c70854b3e9b93"
+        }
+      },
+      "previewSHA256": "34e40516aa5f08d54807042dcee4e0b1cd3a1f4c5e37d3cf0c89d1c2b8a6ab10",
+      "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Plain straight denim geometry is retained for cargo denim and carpenter jeans: their real cargo/tool pockets, hammer loops, panel seams, leg width and broad hems are not reproduced; garment boards retain exact pieces."
+    }
+  ]
+}
