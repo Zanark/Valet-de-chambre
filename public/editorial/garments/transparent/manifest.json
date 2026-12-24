@@ -360,6 +360,13 @@
       "width": 600,
       "height": 800,
       "method": "Authorized generated garment-only photographic approximation, based on the owner's flat garment reference; local photographic collar-button correction, white-exterior alpha extraction and uniform whole-garment downsample. No person, private reference or original label is in this source."
+    },
+    {
+      "path": "../sources/black-mandarin-collar-shirt-product.png",
+      "sha256": "f4671526ed81adf576514fd41950186c66341813fd3a5651986373e38ba52fb1",
+      "width": 600,
+      "height": 800,
+      "method": "Local black colour derivative of the reviewed brown AI-generated garment-only full button-through photograph. Linear-light luminance modulation preserves photographic shading. Generated near-opaque fabric interiors with source alpha above200 are normalized to255; transparent margins and lower-alpha silhouette edges are retained. No drawn shirt, added button clone or new AI generation is represented. Source1199x1312 generated brown button-through master; cloth-sampled luminance maps to approximate #18191a. Whole-garment proportional Lanczos downsample/placement gives600x800 RGBA; unchanged repository outlined_product helper and lossless WebP settings produce the triple."
     }
   ],
   "garments": [
@@ -1344,6 +1351,18 @@
       "opaqueSourceSHA256": "4b5190dd6b82d27fbdc5837d0f97fa31fb6eacbf1dec5e4df28f913912026fe8",
       "method": "Authorized generated garment-only photographic approximation, based on the owner's flat garment reference; local photographic collar-button correction, white-exterior alpha extraction and uniform whole-garment downsample. No person, private reference or original label is in this source.",
       "onboardingRequest": "onboarding/requests/olive-green-mandarin-collar-shirt/manifest.json"
+    },
+    {
+      "id": "black-mandarin-collar-shirt",
+      "path": "black-mandarin-collar-shirt.webp",
+      "sha256": "3b5aa29b83162255f750bacf541fd9ad0e1b4274e818258054eba041c6a475c3",
+      "width": 600,
+      "height": 800,
+      "source": "../sources/black-mandarin-collar-shirt-product.png",
+      "sourceSHA256": "f4671526ed81adf576514fd41950186c66341813fd3a5651986373e38ba52fb1",
+      "opaqueSourceSHA256": "56d32c0ba0ef66a135042704c46a13488a48dbac7c52b70f2d3fcc80cab13bbd",
+      "method": "Local black colour derivative of the reviewed brown AI-generated garment-only full button-through photograph. Linear-light luminance modulation preserves photographic shading. Generated near-opaque fabric interiors with source alpha above200 are normalized to255; transparent margins and lower-alpha silhouette edges are retained. No drawn shirt, added button clone or new AI generation is represented. Source1199x1312 generated brown button-through master; cloth-sampled luminance maps to approximate #18191a. Whole-garment proportional Lanczos downsample/placement gives600x800 RGBA; unchanged repository outlined_product helper and lossless WebP settings produce the triple.",
+      "onboardingRequest": "onboarding/requests/black-mandarin-collar-shirt/manifest.json"
     }
   ],
   "visualReview": {

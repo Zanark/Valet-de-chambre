@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "black-mandarin-collar-shirt",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "black-mandarin-collar-shirt--blue-jeans",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "d229b4099b71d0bed3e29997f705fc4ae205c64c324e3a451ccc47afb360d7bc",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--black-cargos",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "af656c48132a009497deaf89455093edb4ecb2b102b9c739a6bd75513d49c57c",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--deep-charcoal-cargos",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "3c3afe1b692f94d613104632b042be3b36ee1b8b461188c44ddd7395807748c5",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--olive-cargos",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "286f6dbdd481790aa522b3afab74f1084a8f6d72a3480cba28b4695fc7fc72ef",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--light-grey-jeans",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "7b0cb0ec68680757dd8f2506ad85e578f076d17b4e81871d5b55b2467a0a992a",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--reddish-brown-carpenter-jeans",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "reddish-brown-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "015b5d47d0d11f817232a8b55047f3f2787da5e816bc7e8ea91d723ff1636335",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--olive-green-carpenter-jeans",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "olive-green-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "d964f77903b1a51ce70c8170bc3b3618f94b7fda2e3ff58de893beb00ea3e8a8",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--beige-pleated-joggers",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "beige-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-pleated.webp",
+      "photoSHA256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "5fd2594304b460bcd21df56c68be4bd8e76b35e5b95ce09f3e02f7ba057ebba6",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--black-pleated-joggers",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "black-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-pleated.webp",
+      "photoSHA256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "694bfbf9714b23cf2c71e0784762c4c3c9b7beb08784c5bd20474df1111a9269",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--navy-blue-pleated-joggers",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "navy-blue-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-pleated.webp",
+      "photoSHA256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "612017d9bb509072b60902db05f3bbef2e1052dfde48f053dfe5955017365800",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--olive-green-pleated-joggers",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "olive-green-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-pleated.webp",
+      "photoSHA256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "0cefb18458dc1e6734e18bef657b3dcd017c0541492760ffa952de43f3be1aaa",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--brown-pleated-joggers",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "brown-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-pleated.webp",
+      "photoSHA256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "f2a123bdec4e991b91561b901c62a412a47fa427210b14ccf7b3a304c29a741a",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--grey-pleated-joggers",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "grey-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-pleated.webp",
+      "photoSHA256": "9ddf3c944b0fe4b061dc4ba0ca135129afa4f9d92e4634a632c2d9b938fc6760",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-top.png",
+          "sha256": "638e427eb3db301cd21d56f6d587e89e4d916996464ed3b2761f0051024b1334"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png",
+          "sha256": "acca0273211e4454e16dc3e2a9d387492f52715016028934374c221b769401d3"
+        }
+      },
+      "previewSHA256": "5afd92e3b11de8a4a39bc4b89ecf834d3366d388bd3883f707db9975ff34815f",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--indigo-cargo-jeans",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "b381cdbd2ffe8b4716fc167f4cd42b1c2ce2f21fb33e1277c7df5ce9f7a5c657",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    },
+    {
+      "key": "black-mandarin-collar-shirt--blue-grey-carpenter-jeans",
+      "garmentIds": [
+        "black-mandarin-collar-shirt",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-button-through-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-button-through-jeans.webp",
+      "photoSHA256": "0329c61ebe3b2dc055de4456179b3cc06db592f704e722439bb2d3556549b9d0",
+      "masks": {
+        "top": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-top.png",
+          "sha256": "760ce451f16e1c31986cbdc198377b205593954ee2eea2e10bf5916b7b95e4da"
+        },
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-button-through-jeans-bottom.png",
+          "sha256": "3d03ddeb9178c9e595c24d127f987a8c5e2f539f64a14176d51b62c557283f03"
+        }
+      },
+      "previewSHA256": "b1d67bf820596c66e9a80395b71820c2a681bbd86879e95a0a902d9c2b333761",
+      "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Simple straight five-pocket denim geometry is retained for all denim, cargo-denim and carpenter choices. It does not reconstruct cargo/tool/patch pockets, hammer loops, panel seams, exact width or the owner's actual trouser cut. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused."
+    }
+  ]
+}
