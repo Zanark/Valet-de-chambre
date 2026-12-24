@@ -1,5 +1,24 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - A guide must not press the buttons
+
+Living **v215-a-guide-must-not-press-the-buttons** follows the owner's
+request for a burger-menu tutorial and a separate maintenance Action.
+Twenty-six topics walk the real interface while actual unfinished native
+Tools nodes wait for the owner to return. Shared live-navigation copy also
+prepares an exact-source offline reader; missing instructions fail rather
+than being invented. A functionally green first tour still blurs its own
+subject and misplaces the highlight. Actual captures expose the difference,
+so a scoped unblurred modal and visible footer gain coordinate/visibility
+regressions. Earlier TypeScript and keyboard/backup fixture failures remain.
+Final build208domains/three package checks/17affected Edge cases pass.
+The fresh protected5189 address passes all five actual-host journeys28.8s;
+light desktop, dark phone and short-landscape captures are inspected.
+Final5605protected hashes/48indexes remain unchanged after two-phase
+mirror pruning. Source publication/new tutorial Action's hosted result
+remain pending at this source cutoff. The unrelated release pause and
+frozen PDFs/37-diagram blocker are not silently changed.
+
 ## 25 December 2026 - Maintenance needed an address
 
 Living **v214-maintenance-needed-an-address** follows the owner's screenshot

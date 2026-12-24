@@ -18,6 +18,8 @@ import { collectionSortMethods, collectionAddedDates, sortCollection, type Colle
 import { downloadJson } from './private-store';
 import './viewport.css';
 import { setupEditorialUI } from './editorial-ui';
+import navigation from './navigation.json' with { type: 'json' };
+import { setupTutorial } from './tutorial';
 import { setupThemeToggle } from './theme-toggle';
 import { editorialAsset as asset } from './editorial-assets';
 import { garmentImageName } from './garment-art';
@@ -302,18 +304,15 @@ app.innerHTML = `
     <header class="topbar">
       <a class="wordmark" href="#cover" aria-label="Valet de chambre magazine cover"><span class="brand-word brand-valet">VALET</span><small>de</small><span class="brand-word brand-chambre">CHAMBRE</span></a>
       <nav class="tabs" aria-label="Main navigation">
-        <button data-nav="studio" class="selected" aria-current="page">The wardrobe</button>
-        <button data-nav="random">Today's pick</button>
-        <button data-nav="saved">Saved outfits <span id="saved-count">0</span></button>
-        <button data-nav="tools">Your tools</button>
+        ${Object.entries(navigation.main).map(([id, item]) => `<button data-nav="${id}"${id === 'studio' ? ' class="selected" aria-current="page"' : ''}>${item.label}${id === 'saved' ? ' <span id="saved-count">0</span>' : ''}</button>`).join('')}
       </nav>
-      <div class="header-tools"><button id="about-button" class="text-button">Editor's note</button><button id="export-data" class="text-button" aria-label="Export my data" aria-haspopup="dialog" title="Export my data"><span>Export data </span><b aria-hidden="true">&darr;</b></button><button id="theme" class="sunrise-toggle" aria-label="Switch to dark theme"></button></div>
+      <div class="header-tools"><button id="about-button" class="text-button">Editor's note</button><button id="tutorial-start" class="text-button" aria-haspopup="dialog">Guided tutorial</button><button id="export-data" class="text-button" aria-label="Export my data" aria-haspopup="dialog" title="Export my data"><span>Export data </span><b aria-hidden="true">&darr;</b></button><button id="theme" class="sunrise-toggle" aria-label="Switch to dark theme"></button></div>
     </header>
     <main tabindex="0" aria-label="Wardrobe workspace">
       <div id="storage-notice" class="notice" role="status" hidden></div>
       <div id="studio-view">
         <div class="workspace">
-          <nav class="panel-tabs" aria-label="Wardrobe panels"><button data-panel="wardrobe">Collection</button><button data-panel="combinations">Styles</button><button data-panel="preview">The look</button><button data-panel="compare">Compare</button><button data-panel="boards" title="Every owned combination as a reusable photographic board">All outfits</button></nav>
+          <nav class="panel-tabs" aria-label="Wardrobe panels">${Object.entries(navigation.panels).map(([id, item]) => `<button data-panel="${id}"${id === 'boards' ? ' title="Every owned combination as a reusable photographic board"' : ''}>${item.label}</button>`).join('')}</nav>
           <section class="compare-view" id="outfit-compare" aria-labelledby="compare-title" hidden></section>
           <section class="outfit-boards" id="outfit-boards" aria-labelledby="boards-title" hidden></section>
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
@@ -1443,6 +1442,19 @@ setupEditorialUI(app, {
     preferences.surfaceStrength = value;
     persist();
   },
+});
+setupTutorial(app, {
+  begin() {
+    const originalView = view, panel = document.querySelector<HTMLElement>('.workspace')!.dataset.panel ?? 'wardrobe';
+    const restoreTools = tools!.beginTutorial();
+    return () => { navigate(originalView); showPanel(panel); restoreTools(); };
+  },
+  show(step) {
+    if (view !== step.view) navigate(step.view);
+    if (step.panel) showPanel(step.panel);
+    if (step.tool) tools!.showTutorialTool(step.tool);
+  },
+  notify,
 });
 setupPreferenceExport(app, () => {
   if (!tools) throw new Error('Private wardrobe has not opened yet. Try again shortly.');

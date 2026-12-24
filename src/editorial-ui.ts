@@ -54,7 +54,10 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
   repository.textContent = 'GitHub repository';
   repository.setAttribute('aria-label', 'GitHub repository (opens in a new tab)');
   // Move the original controls rather than replacing their attached handlers.
-  actions.append(about, exportData, repository);
+  actions.append(about);
+  const tutorial = root.querySelector<HTMLButtonElement>('#tutorial-start');
+  if (tutorial) actions.append(tutorial);
+  actions.append(exportData, repository);
   const strength = document.createElement('div');
   strength.className = 'editorial-surface-setting editorial-glass-setting';
   const rangeId = `${panel.id}-strength`;
@@ -147,7 +150,7 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
     if (!panel.hidden && event.target instanceof Node && !menu.contains(event.target)) setOpen(false);
   });
   panel.addEventListener('click', event => {
-    if (event.target instanceof Element && event.target.closest('#about-button, #export-data')) {
+    if (event.target instanceof Element && event.target.closest('#about-button, #export-data, #tutorial-start')) {
       // Native dialogs then remember the visible toggle as their return-focus target.
       setOpen(false, true);
     }

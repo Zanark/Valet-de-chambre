@@ -6,6 +6,47 @@
 You will learn where the state lives, which changes persist and how failures
 remain visible without making the wardrobe unusable.
 
+## A guide may navigate, but it must not act for you
+
+The burger menu's **Guided tutorial** is a read-only tour of the real
+interface, not a second application built from screenshots. Its26 topics
+cover Collection, Styles, The look, Compare, All outfits, selection and
+ratings, the other main views, all13 Tools destinations, exports and
+appearance. Back, Next, a topic picker and replay let a reader choose the
+route. Finish, Close or Escape returns to the starting navigation.
+
+The important boundary is between showing a workspace and performing its
+action. `tutorial.ts` can ask the main adapter to navigate; it cannot click
+Save, a rating star, a file submission or an export. A native modal keeps the
+background inert. The original Tools nodes are retained before the first
+navigation and reattached after navigation restores the starting view.
+Restoring only input values would lose a native File selection; merely
+returning to Tools would rerender an unfinished Spending draft away.
+
+**Worked example CH04-GUIDE.** Enter4321 in Spending without saving, start
+the guide, jump to Garment photographs, go Back, then press Escape. The
+original Spending input returns with4321, without a new spending record.
+The regression also holds an unsubmitted backup file and confirmation while
+the guide visits the recovery workspace itself. This is draft preservation,
+not an automatic backup or promise of cross-browser persistence.
+
+**Changed condition CH04-GUIDE-NEW-TOOL.** Add a destination without reviewed
+instructions. Should an Action invent an explanation? No. `navigation.json`
+supplies the live labels and authored guide text; the runtime step builder
+and preparation script consume that same source. The separate **Guided
+tutorial - prepare and qualify** Action rejects missing copy, builds the
+actual site and walks the topics before packaging an offline reader and
+source hashes. It does not edit main, deploy or produce runtime AI answers.
+
+**Check your model.** If the dialog stays inside the viewport, is the tour
+visually qualified? No. Initial functional passes missed inherited modal
+glass blur, an offset highlight and clipped controls. Actual captures exposed
+them. Scoped opaque styling, an unblurred backdrop and a separately scrolling
+body now keep the target sharp and the buttons visible; the browser gate
+checks actual highlight coordinates and footer visibility at each step.
+SourceS233 separates these observations from human acceptance, hosted
+workflow qualification and the older frozen book's cutoff.
+
 ## Separate a current choice from a kept outfit
 
 The page has one `Preferences` object containing the current outfit, saved

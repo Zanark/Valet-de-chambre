@@ -164,6 +164,8 @@ test('options open the GitHub repository in an isolated new tab from desktop and
       await setTheme(page, theme);
       const toggle = page.getByRole('button', { name: /^(Open|Close) options menu$/ });
       await toggle.focus(); await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: 'Guided tutorial', exact: true })).toBeFocused();
       await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
       const repository = page.getByRole('link', { name: 'GitHub repository (opens in a new tab)' });
       await expect(repository).toBeFocused();

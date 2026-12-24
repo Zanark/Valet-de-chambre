@@ -13,9 +13,10 @@ import './tools.css';
 import { spendingEntry, tagSpending } from './spending';
 import { spendingView } from './spending-ui';
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
+import navigation from './navigation.json' with { type: 'json' };
 
 const escape = (v: string): string => v.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-const tabs = { daily: 'For you', pairings: 'Pairings', combinations: 'Unrated outfits', diary: 'Your rotation', board: 'Outfit board', inspiration: 'Your taste', capsule: 'Small wardrobe', purchase: 'Wardrobe insights', inventory: 'Inventory', colour: 'Colour guide', spending: 'Spending', photos: 'Garment photographs', backup: 'Backup & storage' };
+const tabs = Object.fromEntries(Object.entries(navigation.tools).map(([id, value]) => [id, value.label])) as Record<keyof typeof navigation.tools, string>;
 const checkedFacts: Record<string, { fit: string; feel: string }> = checkedOvershirts;
 type Tab = keyof typeof tabs;
 const field = (data: FormData, name: string): string => String(data.get(name) ?? '').trim();
@@ -116,6 +117,27 @@ export class WardrobeTools {
     this.render(); void this.load();
   }
   photoFor(id: string): string | undefined { return this.state.photos[`garment:${id}`]; }
+  beginTutorial(): () => void {
+    if (!this.ready || this.busy) throw new Error('Wait for your private tools to finish opening or saving, then start the guide again.');
+    const children = [...this.root.childNodes], tab = this.tab, page = this.page, resetScroll = this.resetScroll;
+    const retained = [this.pairings.element, ...Object.values(this.maintenancePanels ?? {})].map(element => ({
+      element, parent: element.parentNode, next: element.nextSibling, hidden: element.hidden,
+      open: element instanceof HTMLDetailsElement ? element.open : undefined,
+    }));
+    return () => {
+      this.tab = tab; this.page = page; this.resetScroll = resetScroll;
+      for (const saved of retained) {
+        saved.parent?.insertBefore(saved.element, saved.next?.parentNode === saved.parent ? saved.next : null);
+        saved.element.hidden = saved.hidden;
+        if (saved.element instanceof HTMLDetailsElement) saved.element.open = saved.open ?? false;
+      }
+      this.root.replaceChildren(...children);
+    };
+  }
+  showTutorialTool(id: string): void {
+    if (!Object.hasOwn(tabs, id)) throw new Error('This tutorial tool is no longer available.');
+    this.tab = id as Tab; this.page = 0; this.render();
+  }
   exportSnapshot() {
     if (!this.ready || this.busy) throw new Error('Private wardrobe is loading or busy. Finish saving, then try again.');
     return structuredClone({

@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "tutorial:prepare": "node --experimental-strip-types scripts/prepare-tutorial.mjs",
+    "test:tutorial": "node --experimental-strip-types --test tests/tutorial-package.test.mjs",
     "images:verify": "node scripts/published-images.mjs verify",
     "images:plan": "node scripts/published-images.mjs prune",
     "images:prune": "node scripts/published-images.mjs prune --apply",

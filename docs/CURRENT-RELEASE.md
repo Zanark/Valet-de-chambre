@@ -1,5 +1,48 @@
 # Current release and historical README qualification
 
+## 25 December: the wardrobe now explains its own rooms
+
+Open the burger menu and choose **Guided tutorial**. Its26 topics navigate
+the actual interface, including all13 private Tools destinations. Back,
+Next, topic jumps, replay, Finish and Escape are supported. The guide never
+rates, saves, downloads, uploads or generates anything. Closing it restores
+the original navigation and actual unfinished Spending/photo/recovery
+controls rather than recreating file selections from metadata.
+
+The separate **Guided tutorial - prepare and qualify** GitHub Action runs
+on relevant main changes or manual dispatch. The live navigation and tutorial
+share authored `src/navigation.json` copy. New routes without reviewed copy
+fail preparation; the Action does not invent instructions or commit changes.
+It prepares exact-source JSON and an offline HTML reader, builds the site,
+walks every topic, then retains the guide and browser evidence in an artifact
+named with the source SHA. It has read-only repository permission and no
+deployment step. Local commands are `npm run test:tutorial` and
+`npm run tutorial:prepare`.
+
+The first implementation passed its functional walks but not visual review:
+inherited modal glass blurred the area being explained, displaced the
+highlight and clipped controls. The corrected modal explicitly preserves
+sharp targets, aligned highlights and a scrolling body between visible
+Close/Back/Next controls. Each full browser walk now checks these properties.
+Initial TypeScript and old keyboard/backup fixture failures remain recorded;
+their actual interactions/assertions and existing deadlines are retained.
+
+Final production build,208 domain checks, three preparation tests and17
+affected Edge cases pass. The complete fresh local address is
+**http://127.0.0.1:5189/Valet-de-chambre/**, listener53848, protected
+guided-tutorial-v2 output. Exact index/JS/CSS, both immutable image redirects
+and all five actual-host tutorial journeys pass28.8s. Actual1440px light,
+390px dark and844x390 captures are inspected. All15 runtime/test/preparation
+inputs byte-match the qualified candidate. Pruning removes2288 then1144
+verified raster mirrors across the two build phases; final5605 protected
+hashes/48nested indexes, older hosts and rootdist remain unchanged.
+
+The new tutorial Action's hosted result and reviewed source publication are
+not yet claimed at this checkpoint. The owner's unrelated public-release
+investigation pause remains intact. Living bookS233 and journalv215 are
+maintained separately from unchanged frozen PDFs and the existing37-diagram
+production blocker; no human appearance acceptance is inferred.
+
 ## 25 December: optional maintenance has its own destinations
 
 The owner's screenshot identifies the repeated photo and recovery panels under

@@ -1,0 +1,55 @@
+name: Guided tutorial - prepare and qualify
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'scripts/prepare-tutorial.mjs'
+      - 'tests/browser/tutorial.spec.ts'
+      - 'tests/tutorial-package.test.mjs'
+      - '.github/workflows/tutorial.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guided-tutorial-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit
+      - run: npm run test:tutorial
+      - run: npm run tutorial:prepare
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Walk every tutorial topic without changing private data
+        run: npm run test:e2e -- tutorial.spec.ts --reporter=line,json
+        env:
+          VALET_TEST_BUILD: '1'
+          PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/tutorial.json
+      - name: Retain the source-bound reading companion and browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guided-tutorial-${{ github.sha }}
+          path: |
+            .local/tutorial-package/tutorial.json
+            .local/tutorial-package/tutorial.html
+            test-results
+          if-no-files-found: error
+          retention-days: 14
+      - name: Record qualification
+        run: |
+          echo "## Guided tutorial ready for this source" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source: $GITHUB_SHA. The artifact contains the reading companion, source hashes and browser evidence. This workflow does not deploy or edit main." >> "$GITHUB_STEP_SUMMARY"

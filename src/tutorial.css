@@ -1,0 +1,46 @@
+#app #tutorial-dialog {
+  position: fixed;
+  inset: auto 16px 16px auto;
+  margin: 0;
+  width: min(420px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .25);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#app #tutorial-dialog[open] { display: block; }
+#app #tutorial-dialog::backdrop { background: rgb(0 0 0 / .15); backdrop-filter: none; -webkit-backdrop-filter: none; }
+#tutorial-dialog .tutorial-card { position: relative; z-index: 1; display: flex; flex-direction: column; max-height: min(560px, calc(100dvh - 32px)); overflow: hidden; padding: 20px; background: var(--page); border-radius: inherit; }
+#tutorial-dialog .tutorial-content { min-height: 0; overflow: auto; overscroll-behavior: contain; padding-inline: 2px; }
+#tutorial-dialog header, #tutorial-dialog nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#tutorial-dialog header, #tutorial-dialog nav { flex-shrink: 0; }
+#tutorial-dialog nav { padding-top: 12px; }
+#tutorial-dialog h2 { font-size: clamp(24px, 5vw, 34px); margin: 12px 0; }
+#tutorial-dialog p { line-height: 1.6; overflow-wrap: anywhere; }
+#tutorial-dialog .eyebrow, #tutorial-progress { font-size: 11px; }
+#tutorial-safety { font-size: 12px; opacity: .8; }
+#tutorial-dialog label { display: grid; gap: 6px; margin: 16px 0; font-size: 12px; }
+#tutorial-dialog select { width: 100%; min-width: 0; min-height: 44px; color: var(--ink); background: var(--page); }
+#tutorial-dialog button { min-height: 44px; }
+#tutorial-error { border-left: 3px solid currentColor; padding-left: 10px; }
+#tutorial-dialog .tutorial-highlight { position: fixed; pointer-events: none; border: 3px solid var(--accent); outline: 2px solid var(--page); border-radius: 8px; z-index: 0; }
+@media (max-width: 700px) {
+  #app #tutorial-dialog { inset: auto 8px 8px auto; width: min(420px, calc(100vw - 16px)); }
+  #tutorial-dialog .tutorial-card { max-height: min(60dvh, 520px); padding: 14px; }
+}
+@media (max-height: 500px) and (min-width: 701px) {
+  #app #tutorial-dialog { inset: auto 8px 8px auto; }
+  #tutorial-dialog .tutorial-card { max-height: calc(100dvh - 16px); padding: 14px; }
+}
+@media (forced-colors: active) {
+  #app #tutorial-dialog, #tutorial-dialog .tutorial-highlight { border-color: CanvasText; }
+  #tutorial-dialog .tutorial-card { background: Canvas; color: CanvasText; }
+}

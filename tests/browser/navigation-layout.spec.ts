@@ -70,6 +70,7 @@ test('Pairings keeps original controls, selection and pager through Tools change
   const recommendation = await page.locator('#recommendation').textContent();
   const pager = await page.locator('#stylist-navigation select').inputValue();
   await tool(page, 'inventory');
+  await tool(page, 'backup');
   await click(page, page.locator('[data-action=backup]'));
   await expect(page.locator('.tool-message')).toContainText('Private backup download prepared');
   await tool(page, 'pairings');
