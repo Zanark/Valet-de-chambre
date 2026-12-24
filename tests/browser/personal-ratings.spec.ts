@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fashionDirections } from '../../src/fashion';
+import { initialLife } from '../../src/life';
 import { wardrobe } from '../../src/wardrobe';
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
-import { bounds, click, enter, openOptions, openStyle, screen, select, tool } from './viewport-helpers';
+import { bounds, click, enter, openOptions, openStyle, screen, seedPrivateWardrobe, select, tool } from './viewport-helpers';
 import { restoreLegacyOutfit } from './private-fixtures';
 
 const current = (page: Page) => page.locator('#look-rating button.personal-rating');
@@ -68,7 +69,13 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   expect(buttonBounds!.x).toBeGreaterThanOrEqual(0);
   expect(buttonBounds!.x + buttonBounds!.width).toBeLessThanOrEqual(320);
   expect(buttonBounds!.height).toBeGreaterThanOrEqual(44);
-  await page.setViewportSize({ width: 1440, height: 1100 });
+});
+
+test('legacy olive-layer records retain their exact pieces and style identity in the private handoff', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  const family = await openStyle(page, 'grunge');
+  await click(page, family.getByRole('button', { name: 'Olive green', exact: true }));
+  await click(page, family.locator('[data-style=skater]'));
   await page.locator('[data-nav=tools]').click();
   await restoreLegacyOutfit(page, { topId: 'white-tee', bottomId: 'blue-jeans', shortSleeveColor: 'light-olive', layered: true }, 'Preserved olive-layer fixture');
   await tool(page, 'board');
@@ -189,6 +196,7 @@ test('untucked Henley keeps its exact image, rating and save while legacy record
   expect(result.preferences.outfit.tuck).toBe('untucked');
   expect(result.session.wardrobe.untuckedByStyle).toEqual({
     minimal: false, texture: true, 'oversized-half-sleeve': false, 'psuedo-pleats': false, 'carpenter-jeans': false,
+    'colored-shirts': false, 'olive-check-shirt': false,
   });
   expect(result.preferences.saved).toHaveLength(2);
   expect(result.privateTools.ratings).toEqual({ [base]: 1, [`${base}--untucked`]: 5 });
@@ -196,7 +204,25 @@ test('untucked Henley keeps its exact image, rating and save while legacy record
   expect(result.privateTools.diary[0].note).toBe('Still untucked.');
   expect(result.inventory.some((g: { id: string }) => g.id === 'olive-ribbed')).toBe(false);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();
-  await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
+});
+
+test('legacy tucked and untucked Henley saves share a card but reopen their separate ratings', async ({ page }) => {
+  const base = 'brown-waffle--blue-jeans';
+  await page.addInitScript(() => {
+    if (localStorage.getItem('valet-wardrobe-v1')) return;
+    localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+      outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' },
+      theme: 'light',
+      saved: [
+        { id: 'brown-waffle--blue-jeans', topId: 'brown-waffle', bottomId: 'blue-jeans' },
+        { id: 'brown-waffle--blue-jeans--untucked', topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' },
+      ],
+    }));
+  });
+  const state = initialLife();
+  state.ratings = { [base]: 1, [`${base}--untucked`]: 5 };
+  await seedPrivateWardrobe(page, state);
+  await page.locator('[data-nav=saved]').click();
   await expect(page.locator('#saved-grid .saved-card')).toHaveCount(1);
   await expect(page.locator('#saved-count')).toHaveText('1');
   await useSaved(page, base); await expect(current(page)).toContainText('1/5');

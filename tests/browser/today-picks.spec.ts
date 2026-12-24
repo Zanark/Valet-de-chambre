@@ -122,16 +122,17 @@ test('all disliked looks yield an honest empty state rather than a replacement o
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', previous!);
 });
 
-test('unreadable ratings fail closed; an unsaved history remains visibly visit-only', async ({ page, context }) => {
-  const blocked = await context.newPage();
-  await blocked.addInitScript(() => Object.defineProperty(window, 'indexedDB', {
+test('unreadable ratings fail closed', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'indexedDB', {
     get() { throw new DOMException('Blocked', 'SecurityError'); },
   }));
-  await blocked.goto('./'); await enter(blocked);
-  await blocked.locator('[data-nav=random]').click(); await blocked.locator('#random-pick').click();
-  await expect(blocked.locator('#random-status')).toContainText('saved ratings could not be read');
-  await expect(blocked.locator('#random-photo img')).toHaveCount(0);
-  await blocked.close();
+  await page.goto('./'); await enter(page);
+  await page.locator('[data-nav=random]').click(); await page.locator('#random-pick').click();
+  await expect(page.locator('#random-status')).toContainText('saved ratings could not be read');
+  await expect(page.locator('#random-photo img')).toHaveCount(0);
+});
+
+test('an unsaved recommendation history remains visibly visit-only', async ({ page }) => {
   const state = excludedWardrobe(), key = 'olive-half-sleeve--black-cargos';
   state.ratings[key] = 4;
   await seedPrivateWardrobe(page, state);

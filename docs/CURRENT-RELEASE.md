@@ -1,5 +1,64 @@
 # Current release and historical README qualification
 
+## 24 December: a long caption must not erase the photograph
+
+The shutdown-recovery run finishes with299 passes and seven failures, not a
+complete qualification. Several long journeys exhaust their30s budgets;
+the responsive score case instead finds a real zero-height outfit image.
+Two new deterministic844x390 cases reproduce that collapse for both mint
+and corrected olive Mandarin previews against the prior build.
+
+The grid's flexible photograph row had a zero minimum while construction
+notes claimed their full height. Give that row a120px minimum and retain
+the existing native scrolling and every note. Both new regressions now pass.
+Independent viewport/theme and private compatibility responsibilities become
+separate cases with their original interactions/assertions and unchanged
+deadlines. The first separated olive fixture correctly fails because it
+never wore its selected shirt; explicitly selecting that outfit fixes the
+fixture, not the application.
+
+Production build and all202 domains pass; the first two-worker domain run
+had three5s timeouts, preserved separately before a supported one-worker run.
+All22 focused Edge cases pass, including the seven previously failing areas.
+The complete affected preview/formatting checks and exact hosted release
+remain pending at20:51:38IST. The protected local5184 build is available;
+it has not been overwritten with the new layout candidate. Public deployment
+is stillf57c7f7, not either failed correction release.
+
+At21:00IST the broader run has16 passes and one30s Saved-heart timeout;
+all seven complete formatting viewports and visible-failure layout pass.
+The full heart journey then passes in15.8s using the existing reduced-motion
+test pattern, retaining both hems, keyboard actions, stars and both reloads.
+This does not establish animation as the sole cause of the earlier timeout.
+Together the three receipts cover37 distinct affected Edge cases; all46
+image/Action guards pass too. Exact-source hosted qualification and actual
+public delivery still determine whether the replacement can be released.
+
+## 24 December: the complete current catalogue needs current release fixtures
+
+Replacement`341f6852bc85b0f3523d1dd30b2db5a25339570e` /
+[Website51578783967](https://github.com/Zanark/Valet-de-chambre/actions/runs/51578783967)
+also does not deploy. Build and shards1/6/7 pass. Glass persistence now passes,
+but later checks expose an old olive product allowlist, fixed Konoha counts
+which exclude the two newly installed shackets, and two missing default hem
+families in a private-export expectation. Keep the original84 Konoha choices
+separate from the newly reviewed outer combinations rather than weakening
+their identity/pixel/export tests.
+
+A fourth failure exposes a save race: recording a known zero leaves the total
+unchanged, so that total cannot prove the asynchronous save has finished.
+Wait for the recorded-cost count to reach two before using the rerendered
+overview. The exhaustive2457px audit again reaches180s near its final
+information dialog. Actual per-surface timings locate12.5/12.2s in opening
+Colour disclosures. Use ordinary native locator actions directly inside the
+already-open Styles family and in DOM-ordered disclosures, retaining helper
+navigation at entry, all surfaces and the explicit all-open assertion.
+
+All three new fixture/save cases and the export case pass locally. Updated
+2457/320/844px full formatting passes in57.833/51.311/53.930s with the same
+180s deadline. A complete306-case release browser qualification is running
+in the isolated lane; this checkpoint is not its result or a public release.
+
 ## 24 December: hosted timing failures repaired without dropping coverage
 
 Source`2d20859b48b499d7b699ca0f1e8b593f0a1500b8` does not deploy:

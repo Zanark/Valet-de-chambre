@@ -9,6 +9,64 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### A readable caption still needs a nonzero photograph
+
+The recovered complete run distinguishes seven failures from its299 passes.
+Most fail at the end of long journeys; one measures a zero-height photograph.
+Fresh default-outfit geometry does not reproduce it. Selecting the actual
+long-note Mandarin previews at844x390 does: both mint and corrected olive
+fail the same greater-than100px assertion against the prior build. [S229]
+
+In the grid, `minmax(0,1fr)` allows an automatic caption row to consume every
+available pixel. A120px photograph-row minimum retains the existing native
+scrolling and complete construction notes without hiding information. The
+new deterministic regressions pass on the corrected build. Splitting
+independent viewport/theme and legacy-export responsibilities also gives
+each case its own unchanged30s deadline; no original assertion or native
+interaction is replaced with a force-click, sleep or longer limit.
+
+This distinction matters when diagnosing a shared machine. A subsequent
+two-worker domain run times out in three unchanged tests; the supported
+one-worker run passes all202. That observation does not excuse a layout
+failure or prove the whole release ready. Twenty-two focused browser passes
+still need the broader affected layout and exact-source hosted gates.
+
+The broader run later passes16 cases, including all seven exhaustive
+formatting sizes, but the complete Saved-heart journey reaches30s. Applying
+the existing reduced-motion test pattern retains every keyboard/hem/rating/
+reload assertion; that entire case passes in15.8s. Do not recast this as proof
+that animation alone caused the earlier timeout. The combined37 distinct
+affected passes and46 support guards are still local evidence, not deployment.
+
+### An unchanged total cannot acknowledge a new zero-cost record
+
+The next complete hosted run gets beyond the glass failure and finds four
+later assumptions plus the remaining formatting tail [S228]. One is a real
+test synchronization error: saving a second garment at zero keeps the INR
+total unchanged. An assertion on that total may pass against the old DOM
+while IndexedDB is still committing. The following scroll then targets a
+button replaced by the completed render. Wait for the recorded-cost count
+to become two; the normal overview interaction can then test the new state.
+Do not add a sleep or swallow a detached-element error.
+
+Current inventories also need additive expectations. Konoha's original84
+choices remain protected independently; two separately reviewed shackets
+add their own legal combinations. The browser must retain both sets, not
+keep72 board groups forever or rewrite the original assessment history.
+Likewise, an immutable full-button product revision replaces the active
+allowlist entry without deleting the old asset, and newly installed hem
+families must appear in comprehensive export with their actual defaults.
+
+The exhaustive audit's own timings distinguish measurement from navigation.
+Opening Colour disclosures costs12.5s in one theme and12.2s in the other,
+while the final measurements take milliseconds. Once an ordinary Styles
+family is open, native select/click locators already wait for and scroll
+their target. Repeating the general panel/pagination helper for each child
+adds no coverage. DOM-ordered disclosure clicks open parents before children;
+the explicit final all-open assertion still guards actual expanded coverage.
+These changes retain every native interaction and surface. The next local
+2457px audit takes57.833s, not an assurance that hosted qualification passes.
+
 ### A helper must not reverse the interaction being tested
 
 The next Website passes build and six browser shards but stops on two timing

@@ -30,6 +30,7 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   await click(page, page.locator(`[data-action=tag-spending][data-id="${wardrobe[1].id}"]`));
   await expect(page.locator('#spending-amount')).toHaveValue('');
   await page.locator('#spending-amount').fill('0'); await page.locator('#spending-save').click();
+  await expect(page.locator('.spending-progress')).toContainText('2 of');
   await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText('₹1,890.50');
   await click(page, page.locator('#spending-overview'));
   await expect(page.locator('#spending-breakdown')).toContainText('2 costs recorded');

@@ -1,5 +1,31 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The caption ate the photograph
+
+Living **v209-the-caption-ate-the-photograph** has232scenes/193sources/
+222coverage rows through21:00:08.8943326IST. Shutdown recovery safely restores
+main and a protected local host, but the complete run ends299pass/7fail.
+Both mint and olive long-note previews reproduce a zero-height photograph
+in short landscape; a120px grid minimum retains notes and native scrolling.
+Independent test responsibilities keep their original assertions/deadlines.
+Build202domains,37 distinct affected Edge cases and46 guards pass. The broader
+run's separate heart timeout is retained before its full reduced-motion pass;
+all seven exhaustive formatting sizes pass. Hosted/public qualification
+remains pending. Initial fixture and domain timing
+failures stay recorded. Frozen editions are unchanged.
+
+## 24 December 2026 - Zero was not a save receipt
+
+Living **v208-zero-was-not-a-save-receipt** has231scenes/192sources/
+221coverage rows through17:45:35.3887726IST. Website51578783967 repairs glass
+but fails five later shards and skips deployment. Current immutable product,
+additional Konoha scope and export defaults retain their exact checks. A zero
+cost cannot acknowledge completion through an unchanged total; the recorded
+count does. Actual audit timings motivate direct native child actions without
+dropping surfaces or all-open coverage. Seven focused local cases pass;
+the complete306-case run is still in progress at this cutoff. Earlier failed
+and interrupted attempts remain distinct. Frozen PDFs are unchanged.
+
 ## 24 December 2026 - The helper closed the door
 
 Living **v207-the-helper-closed-the-door** has230scenes/191sources/

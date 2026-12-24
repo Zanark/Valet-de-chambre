@@ -47,8 +47,8 @@ test('fashion scores explain the current owned or reference look without changin
   await expect(badge).toHaveAttribute('data-score', '86');
 });
 
-test('scores, their keyboard-readable explanation and random counterparts fit the responsive studio', async ({ page }) => {
-  for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390]]) {
+for (const [width, height] of [[1440, 900], [390, 844], [320, 568], [844, 390]]) {
+  test(`scores, their keyboard-readable explanation and random counterparts fit the responsive studio at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('./'); await enter(page);
     await bounds(page);
@@ -77,8 +77,8 @@ test('scores, their keyboard-readable explanation and random counterparts fit th
     await page.keyboard.press('Escape');
     await expect(random).toBeFocused();
     await bounds(page);
-  }
-});
+  });
+}
 
 test('historical garment masks retain the reported sleeve and protected-skin regressions', async ({ page }) => {
   await page.goto('./');
@@ -880,13 +880,13 @@ for (const [index, viewport] of [
   });
 }
 
-test("today's pick draws owned catalogue looks without immediate repeats and opens a saveable look", async ({ page }) => {
+for (const size of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+test(`today's pick draws owned catalogue looks without immediate repeats and opens a saveable look at ${size.width}x${size.height}`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('./'); await enter(page);
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'layered');
   await page.evaluate(() => { Math.random = () => 0; });
-  for (const size of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(size);
     await page.locator('[data-nav=random]').click();
     await expect(page.locator('#random-title')).toContainText("Today's random");
@@ -930,9 +930,9 @@ test("today's pick draws owned catalogue looks without immediate repeats and ope
     await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', mode!);
     await expect(page.locator('#save-look')).toHaveAttribute('aria-pressed', 'true');
     await bounds(page);
-  }
   expect(errors).toEqual([]);
 });
+}
 
 for (const size of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }, { width: 844, height: 390 }]) {
   test(`galleries scroll without document or tool-panel scrolling at ${size.width}x${size.height}`, async ({ page }) => {

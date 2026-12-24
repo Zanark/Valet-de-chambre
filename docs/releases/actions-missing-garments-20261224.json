@@ -55,6 +55,16 @@
       "run": 51566146693,
       "source": "c3a9f4126908468665a3ee55ea6761de98696300",
       "result": "Five browser shards pass; Collection product allowlist, Today photograph-only assumption and exhaustive formatting timeout fail; deployment skipped."
+    },
+    {
+      "run": 51573600968,
+      "source": "2d20859b48b499d7b699ca0f1e8b593f0a1500b8",
+      "result": "Build/six browser shards pass; glass30s and exhaustive2457px180s fail, deployment skipped."
+    },
+    {
+      "run": 51578783967,
+      "source": "341f6852bc85b0f3523d1dd30b2db5a25339570e",
+      "result": "Build/shards1-6-7 pass. Current product revision, extended Konoha scope, export-family expectation, zero-cost save race and exhaustive formatting fail; deployment skipped. Glass now passes."
     }
   ],
   "oliveCorrection": {

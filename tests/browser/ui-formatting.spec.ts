@@ -169,10 +169,10 @@ for (const size of [
             for (const select of await family.locator('select').all()) {
               if (!await select.isVisible() || !await select.isEnabled()) continue;
               const last = await select.locator('option').last().getAttribute('value');
-              await (await screen(page, select)).selectOption(last!);
+              await select.selectOption(last!);
             }
             await capture(`${theme}/style-${id}-alternate-options`);
-            await (await screen(page, family.locator(':scope>summary'))).click();
+            await family.locator(':scope>summary').click();
           }
         }
         if (panel === 'boards') {
@@ -221,7 +221,6 @@ for (const size of [
         if (id === 'colour') {
           await page.locator('#colour-context').selectOption('all');
           for (const summary of await page.locator('.tool-content details>summary').all()) {
-            await screen(page, summary);
             if (!await summary.evaluate(element => (element.parentElement as HTMLDetailsElement).open)) await summary.click();
           }
           await expect(page.locator('.tool-content details:not([open])')).toHaveCount(0);

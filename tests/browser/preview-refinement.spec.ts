@@ -34,6 +34,25 @@ async function spiderMan(page: Page): Promise<void> {
   await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
 }
 
+for (const id of ['mint-mandarin-popover-shirt', 'olive-green-mandarin-collar-shirt']) {
+  test(`long construction notes keep ${id} photographic preview above zero height in short landscape`, async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
+    const family = await openStyle(page, 'mandarin-collar');
+    await family.locator('[data-gallery-shirt="mandarin-collar"]').selectOption(id);
+    await click(page, family.locator('[data-style="mandarin-cargo"]'));
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+    await expect(page.locator('#look-preview-context')).toContainText('approximate');
+    await page.locator('#save-look').scrollIntoViewIfNeeded();
+    const photo = await page.locator('#look-photo').boundingBox();
+    expect(photo!.height).toBeGreaterThan(100);
+    await expect(page.locator('#save-look')).toBeInViewport();
+    await expect(page.locator('#look-photo .image-failure')).toHaveCount(0);
+  });
+}
+
 for (const size of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }, { width: 1280, height: 720 }]) {
   test(`preview photograph, caption, score row and hem fit without scrolling at ${size.width}x${size.height}`, async ({ page }) => {
     await page.setViewportSize(size);
@@ -102,6 +121,7 @@ for (const size of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }, 
 }
 
 test('outline heart toggles exact Saved variants with keyboard and reload without changing ratings', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page); await spiderMan(page);
   const heart = page.locator('#save-look'), rating = page.locator('#look-rating .personal-rating');
   const untucked = await rating.getAttribute('data-personal-rating');
