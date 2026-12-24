@@ -346,6 +346,13 @@
       "width": 600,
       "height": 800,
       "method": "New reference-conditioned native AI garment-only photographic approximation, not an actual-owned photograph. Muted dark slate blue-grey with relaxed straight legs, carpenter patch/tool pockets and wearer-left hammer loop. Background alpha extracted and proportionally normalized to600x800 without garment recolouring, geometry stretching or upscaling."
+    },
+    {
+      "path": "../sources/brown-mandarin-collar-shirt-product.png",
+      "sha256": "1174882ff8e0a9fb0156c261509feedf26bf4ee72b449dd8ae276fef1db74adc",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-authorized generated garment-only photographic approximation; private references not uploaded. Native RGBA master resized and existing outlined_product renderer used. Not an actual garment photograph."
     }
   ],
   "garments": [
@@ -1306,6 +1313,18 @@
       "opaqueSourceSHA256": "0ec0837d88728165c9a63e2cbc61100fac0f45954038280e7f96f45544b8b7df",
       "method": "New reference-conditioned native AI garment-only photographic approximation, not an actual-owned photograph. Muted dark slate blue-grey with relaxed straight legs, carpenter patch/tool pockets and wearer-left hammer loop. Background alpha extracted and proportionally normalized to600x800 without garment recolouring, geometry stretching or upscaling.",
       "onboardingRequest": "onboarding/requests/blue-grey-carpenter-jeans/manifest.json"
+    },
+    {
+      "id": "brown-mandarin-collar-shirt",
+      "path": "brown-mandarin-collar-shirt.webp",
+      "sha256": "5ef6dd12f60067f39e9a500772873e7f8682ea8e26ed155e14bb5d9b54344733",
+      "width": 600,
+      "height": 800,
+      "source": "../sources/brown-mandarin-collar-shirt-product.png",
+      "sourceSHA256": "1174882ff8e0a9fb0156c261509feedf26bf4ee72b449dd8ae276fef1db74adc",
+      "opaqueSourceSHA256": "eec8d7a5d6cc6d5b456a3ba3ddd6d3b71ebef989d5ec732087f87aa3baa37b32",
+      "method": "Owner-authorized generated garment-only photographic approximation; private references not uploaded. Native RGBA master resized and existing outlined_product renderer used. Not an actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/brown-mandarin-collar-shirt/manifest.json"
     }
   ],
   "visualReview": {

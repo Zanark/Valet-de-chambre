@@ -712,6 +712,17 @@
       "sourceSHA256": "b73a5db70f1984edcffb4cee727df454b000186bc5bee6e0bc6f9e5035a797c0",
       "method": "New reference-conditioned native AI garment-only photographic approximation, not an actual-owned photograph. Muted dark slate blue-grey with relaxed straight legs, carpenter patch/tool pockets and wearer-left hammer loop. Background alpha extracted and proportionally normalized to600x800 without garment recolouring, geometry stretching or upscaling.",
       "onboardingRequest": "onboarding/requests/blue-grey-carpenter-jeans/manifest.json"
+    },
+    {
+      "id": "brown-mandarin-collar-shirt",
+      "path": "brown-mandarin-collar-shirt.webp",
+      "sha256": "a06bfe1de38442de0cc4fd076dff153fb77608ceda786d01d79e061e440f142c",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/brown-mandarin-collar-shirt.webp",
+      "sourceSHA256": "5ef6dd12f60067f39e9a500772873e7f8682ea8e26ed155e14bb5d9b54344733",
+      "method": "Owner-authorized generated garment-only photographic approximation; private references not uploaded. Native RGBA master resized and existing outlined_product renderer used. Not an actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/brown-mandarin-collar-shirt/manifest.json"
     }
   ],
   "review": {
