@@ -1,5 +1,54 @@
 # Current release and historical README qualification
 
+## 25 December04:37: the renewed whole-site release is qualified
+
+**https://zanark.github.io/Valet-de-chambre/** serves deployed source
+**6fa136cfe3f948f3a65b5b85a804fa89bfad797f**.
+[Website51679500674](https://github.com/Zanark/Valet-de-chambre/actions/runs/51679500674)
+succeeds at all ten jobs. Eight downloaded browser reports independently join
+all338expected standard cases, with zero skipped, unexpected, flaky or runner
+errors. Actual Pages8831842191 succeeds2026-12-24T22:58:48Z. The exact build
+also passes208domain,13onboarding,41Actions and six image-guard checks.
+
+All335current ordinary actual-public browser cases pass, joined by exact
+identities across138+79+71+4+43; the final43take11.6minutes. Three unchanged
+environment-specific original fixtures remain explicitly local: one loopback
+CORS fixture on the identical protected localhost and two bulk pixel audits
+on the exact deployment artifact. Separately, the actual-public immutable-Git
+counterpart verifies27cross-origin responses/palette/canvas/export, while both
+public manifests and343required raster dependencies match. This is not a
+claim that any stopped public attempt or all338unchanged public cases passed.
+
+All1311runtime artifact files equal the preceding deployed build. Canonical
+public index/JS/CSS match the successful artifact;88garments,26tutorial topics,
+Business Casual and four new decoded desktop/phone captures verify. The two
+test-boundary repairs below preserve assertions and original deadlines; no
+application algorithm, retry allowance or browser-security setting changes.
+
+All1206actual public rasters309522023bytes match frozen deployed Git and
+anonymous CORS. A new transient503is retained; its independent recheck returns
+the exact expected bytes before the unchanged full verifier passes. After the
+last browser validation, six image guards pass and only the exact reviewed
+1206root-public mirrors are pruned. All planned paths are actually absent,
+the next plan is empty,185retained hashes and5772protected hashes/48nested
+indexes remain unchanged, and50nested checkouts stay protected. These are
+309522023logical file bytes, not measured physical-disk savings.
+
+Local **http://127.0.0.1:5189/Valet-de-chambre/** remains healthy with the
+identical deployed bundles and six current product/style images. Missing
+historical root/Pages image routes actually redirect302 to their retained
+immutable130559e source, then return200/CORS*/exact hash. All six5184-5189
+listener PIDs remain unchanged; agent-only5190is absent. Rootdist, served
+builds, private/unpublished assets and nested source/indexes stay untouched.
+Remote-backed missing localhost images require internet.
+
+TODO147 closes at this actual website-delivery boundary. A later
+documentary/verified-registry main commit records this deployed source; it
+does not imply another application deployment. Living book S237/storyv219
+advance, while dated pending scenes below remain history. Frozen PDFs and
+the37raw-Mermaid production blocker, separate shared-Mesh publication blocker,
+paused pose review and human appearance acceptance are not silently resolved.
+
 ## 25 December04:02: the deployed release exposes a second test boundary
 
 Source **3b4302f904a4c5605c7f8121d2cc7ee66e90b9a2** really deploys through

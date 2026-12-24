@@ -2,6 +2,16 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S237 closes the renewed website release: exact6fa136c/Website51679500674/
+actual Pages8831842191 succeeds338hosted cases;335current ordinary-public
+cases pass, with three unchanged environmental fixtures explicitly local and
+independent public CORS/resource proof. All1311runtime files remain identical;
+1206public raster hashes-CORS and final mirror custody/localhost verify.
+Chapter5 explains exact case joins, source-bound deployment versus later
+documentary main, and why environmental qualification is not silently called
+all-public coverage. S236's pending scene below remains dated history.
+No frozen edition is rerendered, requalified or human accepted by this update.
+
 Living S236 follows actual3b4302f/Website51670962805/Pages8830830285:
 336exact hosted cases/current public bytes/1206image hashes-CORS verify.
 Expanded public auditing distinguishes loopback permissions, bulk pixel work

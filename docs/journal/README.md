@@ -1,5 +1,21 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - The last forty-three were not optional
+
+Living **v219-the-last-forty-three** closes the renewed release rather than
+borrowing the earlier green run. Frozen6fa136c/Website51679500674 passes all
+ten jobs/338exact hosted cases and actually deploys through Pages8831842191.
+The final43public journeys pass11.6m, completing335current ordinary-public
+cases; three unchanged environmental fixtures remain explicitly local with
+independent real-public CORS/resource proof. All1311runtime files are
+unchanged; canonical bytes/four inspected decoded captures/1206public raster
+hashes-CORS verify. A retained503gets an independent exact-byte200 before the
+unchanged full retry. Final1206mirror removal/plan0 preserves185retained
+hashes/5772protected hashes48indexes/six owner hosts; actual5189redirects and
+six products verify. Prior failures and pending scenes remain dated history.
+This is living source/story maintenance, not a new frozen PDF, pose review,
+human approval or repair of the separate shared-Mesh/37-diagram blockers.
+
 ## 25 December 2026 - A day needed its own page
 
 Living **v218-a-day-needed-its-own-page** follows the real3b4302f release

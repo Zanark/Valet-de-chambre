@@ -135,6 +135,42 @@ passes and43remaining cases are accounted for separately from three explicit
 local-environment fixtures. Full replacement hosted/deployment qualification
 and final custody are still pending at this source checkpoint.
 
+### Close the release with identities, not another green screenshot
+
+The next checkpoint supplies the missing outcome. Frozen source6fa136c passes
+all ten Website51679500674 jobs and338exact hosted cases; actual Pages8831842191
+records success at22:58:48Z. Downloading and joining the eight browser reports
+confirms every expected case once, without skipped, unexpected, flaky or
+runner-error records. The last43ordinary-public cases pass in11.6minutes.
+The current public join is335cases:138+79+71unchanged, four independent day
+cases and43final cases. The obsolete old fresh-history pass does not become
+a replacement-case pass merely because the title is similar. [S237]
+
+Keep the three unchanged environment-specific fixtures visibly separate.
+Their exact local passes plus real-public CORS/canvas and resource hashes
+qualify different boundaries; they are not338unchanged public passes.
+Stream-comparing all1311runtime artifact files, then reading the actual public
+index and bundles, also establishes that these test repairs did not secretly
+change the visitor's application. Four inspected decoded desktop/phone
+captures support visual readability, not human appearance approval.
+
+One public raster returns503during the final verification. Preserve that
+failure, independently fetch the exact URL/hash/CORS and only then rerun the
+unchanged full verifier. All1206images pass against the actual deployed source.
+After the last validation, review exact path/hash/size cleanup scope, prune
+only those1206root-public mirrors and prove their actual absence. Compare the
+185retained hashes,5772protected hashes and48nested indexes; verify all six
+owner listener PIDs and both historical localhost-to-immutable response forms.
+An empty next plan alone would not prove those preservation claims.
+
+**Check CH05-CLOSE.** Main later advances for a documentary/verified-registry
+closeout. Must that SHA be called the deployed application? No. Record the
+actual successful Website/Pages source separately and verify that the later
+diff is only approved documentary/registry state. Exact runtime/source and
+actual deployment status establish release identity; a newer main label or
+unchanged bundle hash by itself does not. Leave frozen document production,
+shared-context publication and human acceptance at their real boundaries.
+
 ### Historical pause: do not pretend a suspended gate passed
 
 After the shirt repairs, the owner explicitly asks to publish completed source
