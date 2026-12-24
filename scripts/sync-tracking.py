@@ -132,6 +132,7 @@ FILES.extend([
     "143_MAUVE_CARGO_JOGGERS.todo",
     "144_TOOLS_MAINTENANCE_TABS.todo",
     "145_GUIDED_TUTORIAL.todo",
+    "146_CURRENT_SITE_DEPLOYMENT.todo",
 ])
 
 

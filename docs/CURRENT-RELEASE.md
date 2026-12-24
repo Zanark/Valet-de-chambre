@@ -1,5 +1,18 @@
 # Current release and historical README qualification
 
+## 25 December01:36: the owner reopens deployment and repair
+
+The explicit instruction **deploy and monitor and fix** lifts the preceding
+public-release investigation pause for the current complete wardrobe.
+Known-good localhost5189 and older hosts/rootdist remain protected.
+Website51657122079 has a successful build and eight still-running browser
+jobs at01:37:57IST. It uses applicationa46f5f1, while documentary main is
+5018fd7. Its stale-source guard intentionally requires exact latest main;
+neither a green tutorial Action nor an older artifact is a completed release.
+TODO146 freezes a latest-main deployment boundary and owns actual full-gate,
+Pages, public-feature/asset verification and post-validation image custody.
+No new public deployment is claimed at this checkpoint.
+
 ## 25 December: the wardrobe now explains its own rooms
 
 Open the burger menu and choose **Guided tutorial**. Its26 topics navigate
