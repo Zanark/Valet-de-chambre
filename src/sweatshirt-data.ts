@@ -1,6 +1,7 @@
 import type { OnboardedEntry } from './garment-onboarding';
 import sweatshirtStyle from './sweatshirt-style.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
+import { sweatshirtColourEntries } from './sweatshirt-colour-data';
 
 type Judgment = [points: number[], title: string, note: string];
 const judgments: Record<string, Judgment[]> = {
@@ -64,7 +65,7 @@ const products = [
   { id: 'pink-clay-sweatshirt', name: 'Pink clay sweatshirt', color: '#efd0d6', family: 'pink' as const },
 ];
 
-export const sweatshirtEntries: OnboardedEntry[] = products.map(product => ({
+export const sweatshirtEntries: OnboardedEntry[] = [...products.map<OnboardedEntry>(product => ({
   garment: {
     ...product, category: 'top', model: 'sweatshirt', neckline: 'crew', size: null,
     detail: (product.id === 'pink-clay-sweatshirt' ? 'Owner-corrected light blush pink, not saturated rose; approximate colour, not calibrated dye · ' : '') + (sweatshirtStyle.oversizedIds.includes(product.id)
@@ -92,4 +93,4 @@ export const sweatshirtEntries: OnboardedEntry[] = products.map(product => ({
       },
     }];
   })),
-}));
+})), ...sweatshirtColourEntries];

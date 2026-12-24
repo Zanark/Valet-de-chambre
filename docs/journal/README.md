@@ -1,5 +1,37 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - The rehearsal needed the same source
+
+Living **v198-the-rehearsal-needed-the-same-source** has221scenes/182sources/
+211coverage rows through08:03:56.649559IST. Final exact1445-file input
+`aa7937c3789ecef6199b77bc279e40bd5aac3fa57227e24e2ec208a1ae7c8c30`
+passes build197domains/22Edge journeys. Actual products and20five-colour/
+four-family renders reviewed; all85 routes preserve outside-mask pixels.
+The first green and stopped stale-registry run retain their original scope.
+
+Final2258verified mirrors/569374196logical bytes are removed with1430protected
+hashes unchanged. Both immutable HTTP routes and all five local products
+verify; temporary5191stops/owner5183remains untouched. Source publication,
+actual trigger and public follow-up remain separate. Earlier partial scene,
+frozen PDFs and37raw-diagram production blocker are preserved.
+
+## 24 December 2026 - Five colours borrowed one cut
+
+Living **v197-five-colours-borrowed-one-cut** has220scenes/181sources/
+210coverage rows through07:45:41.3779169IST. Five new owned colours inherit
+Olive's construction, not the supplied commercial products' cuts or
+underlayers.85 authored untucked pairings and15 scoped realistic product
+derivatives retain all222 previous product bytes. The actual product
+light/dark sheet and alpha/revisions are reviewed and checked.
+
+Isolated79-item build197domains/environment and36 controller guards pass;
+complete exact-ID/mobile browser and rendered-preview review remain pending.
+The failed encoding/type/count/private-Action-fixture/diagnostic attempts
+remain in the narrative. Prior Website51484085284 fails four hosted shards
+without deployment. Actual issue132/Project22 is open/In Progress. No new
+source/public success or frozen-document review is inferred; old editions
+and the37raw-diagram book blocker remain unchanged.
+
 ## 24 December 2026 - A choice, not another card
 
 Living **v196-a-choice-not-another-card** has219scenes/180sources/

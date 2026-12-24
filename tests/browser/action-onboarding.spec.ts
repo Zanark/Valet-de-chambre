@@ -12,10 +12,10 @@ import { konohaLeafId } from '../../src/konoha-leaf-data';
 
 const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').filter(Boolean));
 const namedCosplayIds = new Set([...cosplay.looks.map(look => look.outerId), cosplay.greenJoggersId, ...standaloneCosplayLooks.map(look => look.garmentId)]);
-// Named cosplay, Konoha Leaf and pleated-only requests remain outside the qualified Actions fixtures.
+// Manual sweatshirts, named cosplay, Konoha Leaf and pleated-only requests have no qualified Actions fixtures.
 for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment.id)
   && entry.garment.id !== konohaLeafId && entry.garment.id !== 'blue-ivory-checked-shacket' && !namedCosplayIds.has(entry.garment.id)
-  && entry.garment.model !== 'pleated-jogger')) {
+  && entry.garment.model !== 'pleated-jogger' && entry.garment.model !== 'sweatshirt')) {
   const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(entry.garment.id)));
   const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
   const cases = [

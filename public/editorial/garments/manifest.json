@@ -1605,6 +1605,61 @@
       "sourceSHA256": "95577abb3fcbee7899da2675d07c1acb49fd321f598e269fd2c94017c78b3cdb",
       "method": "Local dark-maroon colour-only derivative of a previously owner-authorized AI-generated brown garment-only photographic master. Retains photographic folds and qualified full button-through, one-pocket construction. No private reference was uploaded, extracted for publication or included in this request. Generated approximation, not an actual owned-garment photograph. Source weave and geometry remain approximate.",
       "onboardingRequest": "onboarding/requests/dark-maroon-mandarin-collar-shirt/manifest.json"
+    },
+    {
+      "id": "burgundy-sweatshirt",
+      "path": "burgundy-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "0478861db4a6ff610fa9fa2d756b739e01722b68cb2d82e2cc90261ff85f9286",
+      "source": "sources/sweatshirt-olive-product.png",
+      "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "colourBaseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "light-green-sweatshirt",
+      "path": "light-green-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "0c62aeea8c6332aaf56b4756ef61ef1492d86a0a13e240eda424cc0a6c49440a",
+      "source": "sources/sweatshirt-olive-product.png",
+      "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "colourBaseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "navy-blue-sweatshirt",
+      "path": "navy-blue-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "37b4f1b25bfd77009edc017d914b4619c51ab70063ac020fa327df9da9d617e0",
+      "source": "sources/sweatshirt-olive-product.png",
+      "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "colourBaseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "brown-sweatshirt",
+      "path": "brown-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "ff8ce5a104be4e157ae0bd306a0cc9c2c9c6f73d89f2d0ca1ad3e7bc7383e554",
+      "source": "sources/sweatshirt-olive-product.png",
+      "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "colourBaseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "dark-brown-sweatshirt",
+      "path": "dark-brown-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "522778b9cd277388c85e171f6206db2959159ad56e8d03c11e2c87719bb032d9",
+      "source": "sources/sweatshirt-olive-product.png",
+      "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "colourBaseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
     }
   ],
   "visualReview": {

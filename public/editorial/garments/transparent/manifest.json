@@ -1382,6 +1382,61 @@
       "opaqueSourceSHA256": "7da89c51ec53607a9d4b4c05d1015114e2dd9677320d87e4abf50e5c07daef72",
       "method": "Local dark-maroon colour-only derivative of a previously owner-authorized AI-generated brown garment-only photographic master. Retains photographic folds and qualified full button-through, one-pocket construction. No private reference was uploaded, extracted for publication or included in this request. Generated approximation, not an actual owned-garment photograph. Source weave and geometry remain approximate.",
       "onboardingRequest": "onboarding/requests/dark-maroon-mandarin-collar-shirt/manifest.json"
+    },
+    {
+      "id": "burgundy-sweatshirt",
+      "path": "burgundy-sweatshirt.webp",
+      "sha256": "143e79f2c72b4c78a7059669afa85fccf43a676fa507e296c2c1c91e7cb96aa5",
+      "opaqueSourceSHA256": "0478861db4a6ff610fa9fa2d756b739e01722b68cb2d82e2cc90261ff85f9286",
+      "opaqueSHA256": "0478861db4a6ff610fa9fa2d756b739e01722b68cb2d82e2cc90261ff85f9286",
+      "colour": "#5b283b",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "base": "olive-sweatshirt.webp",
+      "baseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "light-green-sweatshirt",
+      "path": "light-green-sweatshirt.webp",
+      "sha256": "2485f58d171012a3e00804567a9302116e742fcd720d5072da67e15d5871475a",
+      "opaqueSourceSHA256": "0c62aeea8c6332aaf56b4756ef61ef1492d86a0a13e240eda424cc0a6c49440a",
+      "opaqueSHA256": "0c62aeea8c6332aaf56b4756ef61ef1492d86a0a13e240eda424cc0a6c49440a",
+      "colour": "#c2ceb3",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "base": "olive-sweatshirt.webp",
+      "baseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "navy-blue-sweatshirt",
+      "path": "navy-blue-sweatshirt.webp",
+      "sha256": "11971cf65786754290a01f3a6919c456424064accaf2db86216dbe7354c77065",
+      "opaqueSourceSHA256": "37b4f1b25bfd77009edc017d914b4619c51ab70063ac020fa327df9da9d617e0",
+      "opaqueSHA256": "37b4f1b25bfd77009edc017d914b4619c51ab70063ac020fa327df9da9d617e0",
+      "colour": "#242f4f",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "base": "olive-sweatshirt.webp",
+      "baseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "brown-sweatshirt",
+      "path": "brown-sweatshirt.webp",
+      "sha256": "bfb598433ee67736db30d9e84918f7495a6487e39e741e8f658117a1063d8d56",
+      "opaqueSourceSHA256": "ff8ce5a104be4e157ae0bd306a0cc9c2c9c6f73d89f2d0ca1ad3e7bc7383e554",
+      "opaqueSHA256": "ff8ce5a104be4e157ae0bd306a0cc9c2c9c6f73d89f2d0ca1ad3e7bc7383e554",
+      "colour": "#854927",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "base": "olive-sweatshirt.webp",
+      "baseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
+    {
+      "id": "dark-brown-sweatshirt",
+      "path": "dark-brown-sweatshirt.webp",
+      "sha256": "24aacac56fbb65e4a0157e4dd025c21a6aa65c5b21529cc0ee6889b7ef0a6f4f",
+      "opaqueSourceSHA256": "522778b9cd277388c85e171f6206db2959159ad56e8d03c11e2c87719bb032d9",
+      "opaqueSHA256": "522778b9cd277388c85e171f6206db2959159ad56e8d03c11e2c87719bb032d9",
+      "colour": "#423130",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "base": "olive-sweatshirt.webp",
+      "baseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
     }
   ],
   "visualReview": {

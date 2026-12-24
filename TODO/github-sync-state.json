@@ -910,6 +910,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUequQ",
       "bodyHash": "e75b4df1e5c3eb225554d6fc778c62014b4e49471e8e046f37929e6eecf9a756",
       "status": "Done"
+    },
+    "133_OLIVE_CUT_SWEATSHIRT_COLOURS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/132",
+      "number": 132,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUihJ8",
+      "bodyHash": "bed2ea60d54b66be884f4c6aa5848555675eb616721eff517b061a028c6bef89",
+      "status": "In Progress"
     }
   },
   "project": {

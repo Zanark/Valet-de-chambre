@@ -16,15 +16,21 @@ import { automaticCapsule, suggestedRotation, wardrobeInsights } from '../src/wa
 import cargoDenim from '../src/cargo-denim-style.json';
 import { pleatedJoggerIds } from '../src/pleated-jogger-data';
 import { carpenterJeansIds } from '../src/carpenter-jeans-data';
+import colours from '../src/sweatshirt-colours.json';
+
+const colourIds = new Set(colours.products.map(product => product.id));
+const reviewEdition = (topId: string, bottomId: string) => colourIds.has(topId) ? colours.version
+  : topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottomId)
+    ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts';
 
 describe('owned Sweatshirts construction boundary', () => {
   const looks = sweatshirtCombinations().filter(look => style.bottomIds.includes(look.bottomId));
-  it('covers exactly five untucked crews across four cargo joggers and cargo denim, without inventing fibre or layers', () => {
+  it('covers every current untucked crew across four cargo joggers and cargo denim, without inventing fibre or layers', () => {
     const expected = style.garmentIds.flatMap(topId => style.bottomIds.map(bottomId => `${topId}--${bottomId}`));
     expect(sweatshirtTops().map(top => top.id)).toEqual(style.garmentIds);
     expect(sweatshirtBottoms().filter(bottom => style.bottomIds.includes(bottom.id)).map(bottom => bottom.id)).toEqual(style.bottomIds);
     expect(outfitCombinations().filter(look => style.garmentIds.includes(look.topId) && style.bottomIds.includes(look.bottomId)).map(outfitKey)).toEqual(expected);
-    expect(new Set(looks.map(outfitKey)).size).toBe(40);
+    expect(new Set(looks.map(outfitKey)).size).toBe(style.garmentIds.length * style.bottomIds.length);
     for (const top of sweatshirtTops()) {
       expect(top).toMatchObject({ model: 'sweatshirt', neckline: 'crew', size: null });
       expect(top.texture).toBeUndefined();
@@ -60,11 +66,11 @@ describe('owned Sweatshirts construction boundary', () => {
   });
 
   it('updates only eight light-pink judgments, preserves the other reviews and keeps rating eligibility distinct', () => {
-    expect(sweatshirtEntries.flatMap(entry => Object.keys(entry.compositions)).sort()).toEqual(looks.map(outfitKey).sort());
+    expect(sweatshirtEntries.flatMap(entry => Object.keys(entry.compositions))
+      .filter(key => looks.some(look => outfitKey(look) === key)).sort()).toEqual(looks.map(outfitKey).sort());
     for (const look of looks) {
       const review = fashionReview(look);
-      expect(review).toMatchObject({ edition: look.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(look.bottomId)
-        ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts', reference: false });
+      expect(review).toMatchObject({ edition: reviewEdition(look.topId, look.bottomId), reference: false });
       expect(review.points).toHaveLength(5);
       review.points.forEach((point, index) => {
         expect(Number.isInteger(point) && point >= 0 && point <= scoreRubric[index].maximum).toBe(true);
@@ -99,7 +105,7 @@ describe('owned Sweatshirts construction boundary', () => {
     expect(automaticCapsule(insights).outfits.every(candidate => validOutfit(candidate.look))).toBe(true);
   });
 
-  it('preserves exact Saved/ratings/legacy/photo records and all forty rows in both export routes', () => {
+  it('preserves exact Saved/ratings/legacy/photo records and every original-bottom row in both export routes', () => {
     const look = looks[0], key = outfitKey(look);
     const preferences = { ...initialPreferences(), outfit: look, saved: [{ ...look, id: key }] };
     const values = new Map<string, string>();
@@ -124,8 +130,7 @@ describe('owned Sweatshirts construction boundary', () => {
       expect(matchCollection(ids, row.outfit)).toEqual(row.outfit);
       const request = combinationRequest(ids, 'https://zanark.github.io/Valet-de-chambre/', '2026-12-22T06:26:10.069Z', row.outfit);
       expect(request.selection).toMatchObject({ garmentIds: ids, requestedHem: 'untucked', layerOrder: [row.outfit.topId], status: 'catalogued' });
-      expect(request.assessment!.edition).toBe(row.outfit.topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(row.outfit.bottomId)
-        ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
+      expect(request.assessment!.edition).toBe(reviewEdition(row.outfit.topId, row.outfit.bottomId));
       for (const piece of request.selection.pieces) {
         expect(piece.reference.repositoryPath).toBe(piece.id === 'pink-clay-sweatshirt' ? `public/editorial/garments/revisions/${piece.id}-light-v3-outlined.webp`
           : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers'].includes(piece.id)

@@ -1,0 +1,12 @@
+{
+  "version": "valet-fashion-v49-olive-cut-sweatshirt-colours",
+  "reviewed": "2026-12-24",
+  "constructionSource": "olive-sweatshirt",
+  "products": [
+    { "id": "burgundy-sweatshirt", "name": "Burgundy sweatshirt", "color": "#5b283b", "family": "maroon" },
+    { "id": "light-green-sweatshirt", "name": "Light green sweatshirt", "color": "#c2ceb3", "family": "green" },
+    { "id": "navy-blue-sweatshirt", "name": "Navy blue sweatshirt", "color": "#242f4f", "family": "navy" },
+    { "id": "brown-sweatshirt", "name": "Brown sweatshirt", "color": "#854927", "family": "brown" },
+    { "id": "dark-brown-sweatshirt", "name": "Dark brown sweatshirt", "color": "#423130", "family": "brown" }
+  ]
+}

@@ -112,14 +112,19 @@
   "recipes": {
     "half": { "topIds": "outerIds", "hems": ["untucked", "tucked"], "layers": 1 },
     "skater": { "innerIds": "innerIds", "outerIds": "outerIds", "innerHem": "tucked", "outerHem": "untucked", "layers": 2, "implicitCharcoalAlias": true },
-    "sweatshirt": { "topIds": ["grey-oversized-sweatshirt", "black-oversized-sweatshirt", "olive-sweatshirt", "mocha-bisque-sweatshirt", "pink-clay-sweatshirt"], "hems": ["untucked"], "layers": 1 }
+    "sweatshirt": { "topIds": ["grey-oversized-sweatshirt", "black-oversized-sweatshirt", "olive-sweatshirt", "mocha-bisque-sweatshirt", "pink-clay-sweatshirt", "burgundy-sweatshirt", "light-green-sweatshirt", "navy-blue-sweatshirt", "brown-sweatshirt", "dark-brown-sweatshirt"], "hems": ["untucked"], "layers": 1 }
   },
   "sweatshirtTemplateRoutes": {
     "grey-oversized-sweatshirt": "sweatshirt-oversized-cargo-denim",
     "black-oversized-sweatshirt": "sweatshirt-oversized-cargo-denim",
     "olive-sweatshirt": "sweatshirt-relaxed-cargo-denim",
     "mocha-bisque-sweatshirt": "sweatshirt-relaxed-cargo-denim",
-    "pink-clay-sweatshirt": "sweatshirt-relaxed-cargo-denim"
+    "pink-clay-sweatshirt": "sweatshirt-relaxed-cargo-denim",
+    "burgundy-sweatshirt": "sweatshirt-relaxed-cargo-denim",
+    "light-green-sweatshirt": "sweatshirt-relaxed-cargo-denim",
+    "navy-blue-sweatshirt": "sweatshirt-relaxed-cargo-denim",
+    "brown-sweatshirt": "sweatshirt-relaxed-cargo-denim",
+    "dark-brown-sweatshirt": "sweatshirt-relaxed-cargo-denim"
   },
   "sweatshirtTemplateLimits": "Reused sweatshirt / cargo-denim photograph, not a carpenter-construction photograph: retained cargo pockets, seams, leg width and photographed hem do not reconstruct carpenter patch pockets, tool pockets, hammer loop or wide olive geometry. Only garment masks recolour; all unmasked pixels and photographic shading remain. Product boards identify actual selected garments; not exact fit or a dedicated editorial.",
   "excluded": ["Henleys", "full sleeves alone", "hoodies", "shackets", "cosplay", "tucked sweatshirts", "additional layers"]

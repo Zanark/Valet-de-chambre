@@ -90,10 +90,11 @@ test('independent mandarin requests bind their real construction and only instal
 test('blue-grey carpenter admission closes the exact half-sleeve, crew-layer and sweatshirt scope', () => {
   const current = inventory().filter(item => item.id !== carpenter.pendingGarment.id);
   const expected = recipes(carpenter.pendingGarment, current);
-  assert.equal(expected.length, 115);
-  assert.equal(new Set(expected.map(recipe => recipe.key)).size, 115);
+  const sweatshirtCount = carpenter.recipes.sweatshirt.topIds.length;
+  assert.equal(expected.length, 110 + sweatshirtCount);
+  assert.equal(new Set(expected.map(recipe => recipe.key)).size, 110 + sweatshirtCount);
   assert.equal(expected.filter(recipe => recipe.garmentIds.length === 3).length, 96);
-  assert.equal(expected.filter(recipe => recipe.template.startsWith('sweatshirt-')).length, 5);
+  assert.equal(expected.filter(recipe => recipe.template.startsWith('sweatshirt-')).length, sweatshirtCount);
   assert(expected.every(recipe => !recipe.template.includes('carpenter-wide') && recipe.garmentIds.at(-1) === carpenter.pendingGarment.id));
   assert(!expected.some(recipe => recipe.garmentIds.some(id => /henley|konoha|jacket|shacket/.test(id))));
   for (const inner of carpenter.innerIds) for (const suffix of ['reference', 'charcoal']) {
@@ -103,7 +104,7 @@ test('blue-grey carpenter admission closes the exact half-sleeve, crew-layer and
   value.garment = carpenter.pendingGarment;
   value.product.path = `onboarding/requests/${value.garment.id}/product.png`;
   value.compositions = Object.fromEntries(expected.map(recipe => [recipe.key, structuredClone(Object.values(manifest.compositions)[0])]));
-  assert.equal(validateManifest(value, current).length, 115);
+  assert.equal(validateManifest(value, current).length, 110 + sweatshirtCount);
   for (const change of [{ id: 'invented-carpenter-jeans' }, { color: '#0000ff' }, { family: 'blue' },
     { texture: undefined }, { neckline: 'crew' }, { size: 'L' }, { category: 'top' }]) {
     assert.throws(() => validateManifest({ ...value, garment: { ...value.garment, ...change } }, current), /Unsupported/);

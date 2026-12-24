@@ -64,6 +64,7 @@ export function fashionReview(outfit: Outfit) {
     && authored?.version !== 'light-brown-ivory-slub-v1'
     && authored?.version !== 'navy-grouped-stripe-mandarin-v1'
     && authored?.version !== 'valet-fashion-blue-ivory-check-v1'
+    && authored?.version !== 'valet-fashion-v49-olive-cut-sweatshirt-colours'
     ? ' Owner correction, 22 December 2026: these bottoms are cargo jeans, not non-denim cargo trousers. Their existing component points and reasoning are the pre-correction snapshot, not recalibrated denim assessments. Older fabric wording is not the current garment fact; denim texture and drape require reassessment. Colour, utility-pocket identity and private ratings are retained; fibre, weight and personal fit remain unknown.'
     : '';
   return {

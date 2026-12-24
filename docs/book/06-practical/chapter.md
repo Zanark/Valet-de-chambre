@@ -10,6 +10,48 @@ and recover a failed save without replacing unreadable history.
 
 ## Start with the difference between looking real and being real
 
+### A worked boundary: five colours do not mean five new constructions
+
+On24 December the owner supplied five sweatshirt colour references and
+explicitly warned that they were not the actual products. All five shared
+the existing Olive sweatshirt's fit. A realistic picture could have tempted
+the implementation to copy a reference model's neckline, undershirt or cut.
+The owner's statement instead determines construction; the pictures inform
+only approximate Burgundy, Light Green, Navy Blue, Brown and Dark Brown.
+Size and fibre remain unknown [S219].
+
+The new IDs each join the same17 permitted owned bottoms, producing85 exact
+untucked pairings. Their85 authored judgments are independent of Olive's
+points and the owner's private stars. Reusing the reviewed Olive product
+raster preserves its silhouette, alpha and photographic shading; a local
+colour derivative is still not an actual-owned photograph or a fresh AI
+generation. The original five products and assessments do not change.
+
+Now change the bottom from black cargos to a pintuck jogger. The correct
+preview is a different registered photograph whose mask filenames are not
+derivable from its photo filename. Looking up the complete template record
+preserves that distinction. Carpenter jeans instead explicitly reuse the
+Olive cargo-denim route and disclose the retained photographed pockets.
+The same exact IDs, source hashes and limitations must survive an export;
+a plausible on-screen sweatshirt alone cannot demonstrate that handoff.
+
+<a id="ch06-q-colour-reference"></a>
+**CH06-Q-colour-reference.** Does a commercial colour picture authorize
+copying its white underlayer, or does a good new clothing score authorize a
+dedicated model photograph?
+[Try before reading.](#ch06-a-colour-reference)
+
+<a id="ch06-a-colour-reference"></a>
+**CH06-A-colour-reference.** Neither. The owner confirmed colours and the
+existing Olive cut, not another owned garment. A composition score is an
+authored assessment, not a saved personal rating or production authority.
+Complete product boards and approximate registered previews can exist
+without producing a new dedicated editorial.
+[Return to the question.](#ch06-q-colour-reference)
+
+The earlier implementation history follows; it does not describe the current
+product-image renderer.
+
 The later individual-clothing view makes that distinction visible. Collection
 now shows a garment without a person by default; complete outfits still use
 the fictional model editorials. A local SVG renderer chooses long/short

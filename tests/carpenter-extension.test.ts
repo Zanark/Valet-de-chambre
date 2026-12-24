@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
+import sweatshirtColours from '../src/sweatshirt-colours.json' with { type: 'json' };
 import { carpenterCombinations, carpenterInners, carpenterOuters, getGarment, outfitCombinations, outfitKey, recommendations, sweatshirtCombinations, validOutfit, wardrobe } from '../src/wardrobe';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { fashionReview } from '../src/fashion-score';
@@ -39,7 +40,8 @@ describe('carpenter sweatshirt extension', () => {
           expect(validOutfit({ ...look, ...invalid })).toBe(false);
         }
         const review = fashionReview(look);
-        expect(review.edition).toBe('valet-fashion-v39-blue-grey-carpenter-sweatshirts');
+        expect(review.edition).toBe(sweatshirtColours.products.some(product => product.id === look.topId)
+          ? sweatshirtColours.version : 'valet-fashion-v39-blue-grey-carpenter-sweatshirts');
         expect(review.points).toHaveLength(5);
         expect(review.total).toBe(review.points.reduce((sum, n) => sum + n, 0));
         expect(recommendations().map(outfitKey)).not.toContain(outfitKey(look));
@@ -96,14 +98,15 @@ describe('carpenter sweatshirt extension', () => {
         .filter(look => look.bottomId === contract.pendingGarment.id).map(domain.outfitKey);
       const checkedKeys = looks.filter(look => look.topId === 'blue-ivory-checked-shacket' || look.outerId === 'blue-ivory-checked-shacket')
         .map(domain.outfitKey);
-      expect(looks.filter(look => !['colored-shirts', 'mandarin'].includes(domain.outfitMode(look)) && !checkedKeys.includes(domain.outfitKey(look)))).toHaveLength(115);
+      const sweatshirtCount = contract.recipes.sweatshirt.topIds.length;
+      expect(looks.filter(look => !['colored-shirts', 'mandarin'].includes(domain.outfitMode(look)) && !checkedKeys.includes(domain.outfitKey(look)))).toHaveLength(110 + sweatshirtCount);
       expect(looks.filter(look => ['colored-shirts', 'mandarin'].includes(domain.outfitMode(look))).map(domain.outfitKey)).toEqual(shirtKeys);
-      expect(new Set(looks.map(domain.outfitKey)).size).toBe(115 + shirtKeys.length + checkedKeys.length);
+      expect(new Set(looks.map(domain.outfitKey)).size).toBe(110 + sweatshirtCount + shirtKeys.length + checkedKeys.length);
       expect(looks.every(domain.validOutfit)).toBe(true);
-      expect(domain.sweatshirtCombinations().filter(look => look.bottomId === contract.pendingGarment.id)).toHaveLength(5);
+      expect(domain.sweatshirtCombinations().filter(look => look.bottomId === contract.pendingGarment.id)).toHaveLength(sweatshirtCount);
       expect(() => fashionReview(looks.find(look => look.topId === 'white-half-sleeve')!)).toThrow('exact authored assessment');
       const recipes = outfitImageCoverage().combinations.filter(recipe => recipe.garmentIds.at(-1) === contract.pendingGarment.id);
-      expect(recipes.filter(recipe => !['colored-shirts', 'mandarin'].includes(recipe.mode) && !recipe.garmentIds.includes('blue-ivory-checked-shacket'))).toHaveLength(103);
+      expect(recipes.filter(recipe => !['colored-shirts', 'mandarin'].includes(recipe.mode) && !recipe.garmentIds.includes('blue-ivory-checked-shacket'))).toHaveLength(98 + sweatshirtCount);
       expect(recipes.filter(recipe => recipe.garmentIds.includes('blue-ivory-checked-shacket'))
         .map(recipe => recipe.privateOutfitKeys[0])).toEqual(checkedKeys);
       expect(recipes.filter(recipe => ['colored-shirts', 'mandarin'].includes(recipe.mode))

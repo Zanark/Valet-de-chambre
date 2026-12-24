@@ -1,4 +1,80 @@
-# Sweatshirts: five owned pieces, two constructions
+# Sweatshirts: ten owned pieces, two constructions
+
+## 24 December: colour references, not five new cuts
+
+The owner adds Burgundy, Light Green, Navy Blue, Brown and Dark Brown and
+explicitly says the commercial pictures are **not the actual products**:
+all five have the existing Olive sweatshirt's fit. The five new stable IDs
+are `burgundy-sweatshirt`, `light-green-sweatshirt`, `navy-blue-sweatshirt`,
+`brown-sweatshirt` and `dark-brown-sweatshirt`. Their source is
+`src/sweatshirt-colours.json` and the authored entry module. Size, fibre,
+weight, dimensions and personal fit stay unknown; the swatches and generated
+products are approximations. The original mocha bisque remains a separate
+garment from both new browns.
+
+Each colour inherits Olive's existing17 owned partners: four gathered-cuff
+cargo joggers, four cargo denim, six open-hem pintuck joggers and three
+carpenter jeans. That adds85 exact standalone untucked identities, not new
+tucked or layered options. All ten current sweatshirts therefore offer170
+choices through the existing four bottom-family cards. Plain blue and
+light-grey jeans remain outside this scope. The historical40-choice
+qualification below describes the original22 December edit, not today's
+inventory count.
+
+All85 new judgments are independently authored under
+`valet-fashion-v49-olive-cut-sweatshirt-colours`, not copied Olive scores or
+calculated colour distances. Existing points remain unchanged. Authored
+composition points, curation held/rank0, private stars and image-production
+eligibility remain separate. No saved rating or dedicated-editorial authority
+is inferred from an inventory addition.
+
+`scripts/prepare-sweatshirt-colours.py` verifies the exact reviewed Olive
+transparent source, makes five local colour-only derivatives with retained
+shading/alpha, and outlines only those five new products. It does not rerun
+the old all-assets pipeline. Fifteen opaque/transparent/outlined WebPs have
+their own manifests, revisions and public-safe
+`sweatshirt-colours-provenance.json`. These are neither new AI generations
+nor photographs of the actual owned clothes. All222 previous product bytes
+remain unchanged. The actual five-product light/dark contact sheet was
+inspected; checks also confirm unchanged source alpha and fully transparent
+pixels,600x800 rasters and exact revision hashes.
+
+Normal and carpenter previews use Olive's relaxed photographic construction,
+with explicit per-top carpenter routes. Pintuck joggers use their separately
+registered sweatshirt photograph and real registered mask paths, not paths
+guessed from a photo filename. Its retained heather-like fabric and the
+carpenter route's retained cargo geometry stay disclosed. Browser checks
+compare actual recoloured pixels against the actual masks; neither that
+invariant nor product review establishes exact cloth or personal fit.
+
+The five-ID canonical run uses the isolated existing rehearsal, not the
+owner's served root `dist`. Each new colour has a17-bottom exact preview/
+board/export journey and its own phone Saved/rating/reload/Compare/private
+handoff case. Restricted-Action fixtures are not requested for this manual
+sweatshirt construction. Final local evidence and source/Website publication
+are recorded in TODO133; no new public delivery or human acceptance is
+inferred from the historical results below.
+
+The final exact-input qualification completed24 December08:02:08.504IST:
+build,197 domain cases and22 disposable Edge journeys all pass, including
+every new17-bottom exact-ID journey and its phone/private counterpart.
+The actual20-render five-colour/four-family sheet was also inspected;
+all85 canvases separately preserve unmasked pixels. A first green receipt
+is retained, but a later audit discovered a stale rehearsal image registry
+and17 line-ending differences. After correcting those inputs, the final
+receipt binds `aa7937c3789ecef6199b77bc279e40bd5aac3fa57227e24e2ec208a1ae7c8c30`.
+No deadlines or assertions were relaxed.
+
+After validation,2258 verified restored mirrors were pruned while1430
+protected hashes, unpublished products and46 nested checkouts were retained.
+Actual missing-file redirects from both URL forms reached the immutable
+verified image with200/CORS/hash agreement; the five new local products
+still returned200 without redirect. Source publication and its Website
+trigger are tracked independently in TODO133. The prior Website51484085284
+failed four hosted shards without deployment; local success does not erase
+that failure or establish a new public release.
+
+## Historical first five-piece edit
 
 The 22 December request confirms five owned crew-neck sweatshirts. This is a
 new construction and style family, not a renaming of a long-sleeve tee or a
