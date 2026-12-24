@@ -39,6 +39,11 @@ remote-backed historical images. Neither establishes Pages delivery. Removing
 3432 verified duplicate rasters leaves5087 protected file hashes unchanged.
 Normal local assets still win; registered missing images use an independently
 checked immutable redirect. Source publication remains a separate operation.
+The later independently verified milestone3547191 publishes37 reviewed paths;
+actual issue142 closes at the local/source boundary and Project22 is marked
+Done. A documentary closeout can advance main without changing the qualified
+application, so retain the application source and later delivery receipt
+separately. Do not turn either commit into a claim of Pages success.
 
 ### A presentation family is not an outfit identity
 

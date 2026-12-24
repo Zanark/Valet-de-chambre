@@ -45,8 +45,11 @@ in30.9s after image thinning. Earlier5184-5186 hosts and rootdist remain
 unchanged.3432 verified raster mirrors/865319622logical bytes are removed,
 5087 protected hashes are unchanged, and actual root/Pages old-image redirects
 reach pinned130559e bytes with anonymous CORS. New products stay local.
-Book/journal sources and actual issue142/Project22 are updated; authorized
-source publication/final closure follows this checkpoint. No hosted run or
+The reviewed37-path milestone is committed and pushed as
+`3547191e94dbed91215708312ba32b793b3d0176`, with verified Zanark identity and
+independent remote-main equality. Actual issue142 is closed/Project22 marked
+Done at the local-integration/source boundary. Book/journal sources and the
+documentary closeout remain separate from frozen PDFs. No hosted run or
 current public site is inspected under the owner's pause.
 
 ## 24 December: the local address is part of delivery

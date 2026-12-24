@@ -13,8 +13,9 @@ the narrative. Final canonical build/208domains/29 scoped browser checks pass;
 the complete new address is http://127.0.0.1:5187/Valet-de-chambre/. Both actual
 desktop/phone journeys pass after thinning, with all sixteen previews and both
 exports. Old hosts/rootdist/5087 protected hashes are unchanged;3432 verified
-mirror files are removed. Source publication/final issue closure follows this
-local checkpoint, without hosted/public investigation. Frozen book/journal
+mirror files are removed. Reviewed37-path source3547191 is committed/pushed
+with independent remote equality; actual issue142 closes/Project22 marked Done
+at the local/source boundary, without hosted/public investigation. Frozen book/journal
 editions are unchanged, not rerendered or recertified by these living sources.
 
 ## 24 December 2026 - The address is part of delivery

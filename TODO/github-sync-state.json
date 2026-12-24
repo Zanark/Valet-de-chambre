@@ -980,6 +980,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUwhXw",
       "bodyHash": "9d90f4093717e0fe4d39fd31a4219ace8ff7faa3ccf9324b27524d222040a073",
       "status": "In Progress"
+    },
+    "143_MAUVE_CARGO_JOGGERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/142",
+      "number": 142,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUyasw",
+      "bodyHash": "196d915ab437cf3198ca3dd312699b17a06787da992152bb8ec1b5319f64b170",
+      "status": "Done"
     }
   },
   "project": {
