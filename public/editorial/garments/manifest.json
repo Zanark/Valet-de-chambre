@@ -590,6 +590,34 @@
       "width": 600,
       "height": 800,
       "method": "Owner-directed greener olive correction of the existing photographic product; linear-light colour-only derivative, unchanged geometry and alpha, not a new actual garment photograph."
+    },
+    {
+      "path": "sources/blue-ivory-checked-shacket-product.png",
+      "sha256": "9e4b0c967147bc933e6e608b73f08a3c3892f388cfc81b69c1dac1378f790568",
+      "width": 600,
+      "height": 800,
+      "method": "Independent owner-authorized image generation from a text construction brief only. No identifying retail photograph was uploaded. Generated magenta-background garment-only master, local chroma extraction, proportional 600x800 RGBA framing. Approximation, not a photograph of the actual owned garment."
+    },
+    {
+      "path": "sources/deep-black-collared-popover-shirt-product.png",
+      "sha256": "eb6c2668b9eddef2bfdc7cb988a87d086b34aff5cef5edc9a7028512a38b96b8",
+      "width": 600,
+      "height": 800,
+      "method": "New text-conditioned native AI garment-only photographic approximation authored from observed garment construction; no private photograph, hand, hanger, room or EXIF was sent to the image service. Public-safe generated-only source was corrected to put the pointed three-button placket below the single pocket, then white background removed and proportionally normalized to600x800 RGBA. Rich black cotton weave, seams and gentle drape retained; lint and accidental creases not copied. Not an actual-owned garment photograph."
+    },
+    {
+      "path": "sources/light-brown-slub-mandarin-shirt-product.png",
+      "sha256": "f376d2bfad49768f7633ae047227bfe810cde007ea803d521554c8e08c27e56a",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-authorized generated garment-only photographic approximation. Only a non-identifying fabric-only derivative, stripped of EXIF and cropped to cloth alone, was sent as the reference; no raw private real-life capture/background was uploaded. Native product generated, locally isolated/resized to600x800 RGBA and contoured by the existing renderer. Not an actual garment photograph."
+    },
+    {
+      "path": "sources/olive-black-checked-shacket-product.png",
+      "sha256": "8aa069ccd00248ecf7363982d41a5d2e3c8f3292ab57814f30623a445fde8def",
+      "width": 600,
+      "height": 800,
+      "method": "Independently AI-generated realistic garment-only reference from a textual construction description, not an actual owned-garment photograph. Private supplied original inspected locally, never uploaded or included. White background removed locally and transparent raster normalized to 600x800; generated pocket, check scale, fabric and fit are approximations."
     }
   ],
   "garments": [
@@ -1725,6 +1753,50 @@
       "sourceSHA256": "683d36716bc543a30d1b1d086456eba6ceb8d3030b914724b576e99f6f05f766",
       "method": "AI-generated garment-only approximation conditioned solely on an authorized locally sanitized non-identifying garment-only derivative. Raw owner photographs, hanger, room, labels and closeups were not uploaded. True-colour navy source governed colour; shifted closeups informed only construction. Locally extracted and downsampled to transparent 600x800 RGBA; clean pressed weave and grouped stripes retained. Not an actual garment photograph.",
       "onboardingRequest": "onboarding/requests/navy-striped-mandarin-shirt/manifest.json"
+    },
+    {
+      "id": "blue-ivory-checked-shacket",
+      "path": "blue-ivory-checked-shacket.webp",
+      "sha256": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c",
+      "width": 600,
+      "height": 800,
+      "source": "sources/blue-ivory-checked-shacket-product.png",
+      "sourceSHA256": "9e4b0c967147bc933e6e608b73f08a3c3892f388cfc81b69c1dac1378f790568",
+      "method": "Independent owner-authorized image generation from a text construction brief only. No identifying retail photograph was uploaded. Generated magenta-background garment-only master, local chroma extraction, proportional 600x800 RGBA framing. Approximation, not a photograph of the actual owned garment.",
+      "onboardingRequest": "onboarding/requests/blue-ivory-checked-shacket/manifest.json"
+    },
+    {
+      "id": "deep-black-collared-popover-shirt",
+      "path": "deep-black-collared-popover-shirt.webp",
+      "sha256": "6ee4ebecd386ca9dabcc5111384af76856f25d8c84d4711f526b299492ed4f19",
+      "width": 600,
+      "height": 800,
+      "source": "sources/deep-black-collared-popover-shirt-product.png",
+      "sourceSHA256": "eb6c2668b9eddef2bfdc7cb988a87d086b34aff5cef5edc9a7028512a38b96b8",
+      "method": "New text-conditioned native AI garment-only photographic approximation authored from observed garment construction; no private photograph, hand, hanger, room or EXIF was sent to the image service. Public-safe generated-only source was corrected to put the pointed three-button placket below the single pocket, then white background removed and proportionally normalized to600x800 RGBA. Rich black cotton weave, seams and gentle drape retained; lint and accidental creases not copied. Not an actual-owned garment photograph.",
+      "onboardingRequest": "onboarding/requests/deep-black-collared-popover-shirt/manifest.json"
+    },
+    {
+      "id": "light-brown-slub-mandarin-shirt",
+      "path": "light-brown-slub-mandarin-shirt.webp",
+      "sha256": "016e99cf7c6fb08da42e004013a8fbc3f21e163d55982918c3e6940ad488336c",
+      "width": 600,
+      "height": 800,
+      "source": "sources/light-brown-slub-mandarin-shirt-product.png",
+      "sourceSHA256": "f376d2bfad49768f7633ae047227bfe810cde007ea803d521554c8e08c27e56a",
+      "method": "Owner-authorized generated garment-only photographic approximation. Only a non-identifying fabric-only derivative, stripped of EXIF and cropped to cloth alone, was sent as the reference; no raw private real-life capture/background was uploaded. Native product generated, locally isolated/resized to600x800 RGBA and contoured by the existing renderer. Not an actual garment photograph.",
+      "onboardingRequest": "onboarding/requests/light-brown-slub-mandarin-shirt/manifest.json"
+    },
+    {
+      "id": "olive-black-checked-shacket",
+      "path": "olive-black-checked-shacket.webp",
+      "sha256": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c",
+      "width": 600,
+      "height": 800,
+      "source": "sources/olive-black-checked-shacket-product.png",
+      "sourceSHA256": "8aa069ccd00248ecf7363982d41a5d2e3c8f3292ab57814f30623a445fde8def",
+      "method": "Independently AI-generated realistic garment-only reference from a textual construction description, not an actual owned-garment photograph. Private supplied original inspected locally, never uploaded or included. White background removed locally and transparent raster normalized to 600x800; generated pocket, check scale, fabric and fit are approximations.",
+      "onboardingRequest": "onboarding/requests/olive-black-checked-shacket/manifest.json"
     }
   ],
   "visualReview": {

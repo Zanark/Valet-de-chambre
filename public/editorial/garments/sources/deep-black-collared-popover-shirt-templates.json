@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "deep-black-collared-popover-shirt",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "deep-black-collared-popover-shirt--blue-jeans",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "blue-jeans"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "cfe3b85646d60dd7a16c254c609f8edf68efd1bcaf97db612e508211b72168b6",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--blue-jeans--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "cd4339947a2a767094ef39c3fdc18e003660d3a07ac46b2eeb0449c50d8f3163",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--black-cargos",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "black-cargos"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "9f85932744f70e998086a751b43fd22add95b6f8eaca3bf63fbcef6f64200fb2",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--black-cargos--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "be154eb9829a122a3625318ea7b2e1ef77cd3640be11789c3d94bfcd64c63633",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--deep-charcoal-cargos",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "af9b2420a092ae7207e90277e472499918cd8b7166bedee2081f67f6b2dfce8f",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--deep-charcoal-cargos--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "3dec520256212af5720ee8ba9bfd429cd1373eee7c61c725a1e6944f7316b07a",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--olive-cargos",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "olive-cargos"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "c52a0464e508d7d331d6d1303107042cf8d739f54339b4afc9fc1bc02b7d0934",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--olive-cargos--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "e1479db9f90fd60c961e40baef00292e02640fd94b6a6a90ff23952c40c1132e",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--light-grey-jeans",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "781012a7afb0bc3dcb015793492dea152267268576e700d75fe96370bf24cdcf",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--light-grey-jeans--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "58a5f70240b525249554bd6944fddf0b05a7edc903bfcf7cbf6433dbf532cf7b",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--reddish-brown-carpenter-jeans",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "reddish-brown-carpenter-jeans"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "96140d40c858324b643a73ff50886717d9d1f9e985feac37689c721201fe5546",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--reddish-brown-carpenter-jeans--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "reddish-brown-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "bdf44157761fc971d52888614d6020bdc381e17c06c8977f6e3ba6723fa5a482",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--olive-green-carpenter-jeans",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "olive-green-carpenter-jeans"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "259de6a92a5e87c70fffbae1ff0bfd342ad4a838c8fa17527c7fd4a250419341",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--olive-green-carpenter-jeans--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "olive-green-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "5b7263ecf990181a46fa65e73b61ad9217f917bfb2703894c8888f4b6b6fb2ba",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--indigo-cargo-jeans",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "279748cc6637b25c15d1c6f583a4d782c2d7de68b900b30977f572b498d87df8",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--indigo-cargo-jeans--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "8e3aa53705167d7e886632f023262732b4dba1f3c3a582ae6ca529edfe8d2ef1",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--blue-grey-carpenter-jeans",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "tucked",
+      "template": "colored-shirts-popover-tucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-tucked.webp",
+      "photoSHA256": "d3b7c4f9832f8b60ed53128bf5a0175f87ce68456a0448a5d213af9e20c48cd9",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-tucked-bottom.png",
+          "sha256": "85a5b9a938e102943aa5a951ac5cb6a6d3e3b558807bafaffb5c5812be89e4f3"
+        }
+      },
+      "previewSHA256": "0ffb7022e7c78746dc294c0cba27354acd728e47612cf2441daa49ce31909fdc",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    },
+    {
+      "key": "deep-black-collared-popover-shirt--blue-grey-carpenter-jeans--untucked",
+      "garmentIds": [
+        "deep-black-collared-popover-shirt",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "colored-shirts-popover-untucked-jeans",
+      "photo": "editorial/templates/colored-shirts/popover-untucked.webp",
+      "photoSHA256": "583cd92db102a9a18c5c3682a9473ffbf19f1cac088484056e55fe9c4cbd526c",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/colored-shirts/popover-untucked-bottom.png",
+          "sha256": "6951cd5741f1b1fc00ab3760bda7746cb92e696ac7775b4ecbcf88540ba02d06"
+        }
+      },
+      "previewSHA256": "a33fc2514cfbaf4790bd5d1926a86e1e542a27f73b69420378140fe82361f15b",
+      "limits": "Construction-specific spread-collar three-button short-placket popover base; pointed reinforcement below single wearer-left pocket, uninterrupted lower front. Separate actual tucked and untucked photographs. Deep-black shirt retained unchanged. Bottom-only mask retains original neutral straight-denim pockets, seams and volume, not exact selected cargo/carpenter geometry. Generated fictional adult Indian male style template, not actual owner or dedicated exact-outfit editorial; no pose-uniqueness checks."
+    }
+  ]
+}

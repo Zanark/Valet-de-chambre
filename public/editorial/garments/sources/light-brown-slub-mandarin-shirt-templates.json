@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "light-brown-slub-mandarin-shirt",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "light-brown-slub-mandarin-shirt--blue-jeans",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "cf02d76ed2d767f60fd9d1ae8a001085407693ee80c5d62afb2d3a3e8a051370",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--black-cargos",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "3b1a32531e6a46b237fe8d6409fcabe8b9ebb1e22da7ae1a0fe0b2f417f9186a",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--deep-charcoal-cargos",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "f9689dbb77c624793542c7f37b9ea47f5ee30fe88e67443e1881c6c4090e9943",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--olive-cargos",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "olive-cargos"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "4b1e1f4cae9178b837c248d0c8de63ebb6dc3a160e137c68c853376d2b27010a",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--light-grey-jeans",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "3ebca529e768fc9a58a5284ae6362ac29839da014891266c87007d76692e50e0",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--reddish-brown-carpenter-jeans",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "reddish-brown-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "2b2eb729e3513e26b1b850a2d19b444ea0f8bf40c22ebb0762fea9f54c7a8b2b",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--olive-green-carpenter-jeans",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "olive-green-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "dd306c02914c75b60b22e4dc8d4cceaf414a672ee37a1faf363fd4b80572725d",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--beige-pleated-joggers",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "beige-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated.webp",
+      "photoSHA256": "8c470eb25513fa496351b15dc6831b21c81d3d0268e04087c133da4a68e71095",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated-bottom.png",
+          "sha256": "d12216f3bc60ddcd9b472dbf089c67314af48b59df54edeba110fef9a860783c"
+        }
+      },
+      "previewSHA256": "95e9503a5d44e112def2fec2e3625f8d17d2a425e49d5f7be80f52d87989caf2",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Pleat depth, jogger construction and taper remain the photographed approximation; no visible drawstring."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--black-pleated-joggers",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "black-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated.webp",
+      "photoSHA256": "8c470eb25513fa496351b15dc6831b21c81d3d0268e04087c133da4a68e71095",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated-bottom.png",
+          "sha256": "d12216f3bc60ddcd9b472dbf089c67314af48b59df54edeba110fef9a860783c"
+        }
+      },
+      "previewSHA256": "5c3425d824791a7234af38a967f1bfddb094526959cc3ea61b59f6418749f223",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Pleat depth, jogger construction and taper remain the photographed approximation; no visible drawstring."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--navy-blue-pleated-joggers",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "navy-blue-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated.webp",
+      "photoSHA256": "8c470eb25513fa496351b15dc6831b21c81d3d0268e04087c133da4a68e71095",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated-bottom.png",
+          "sha256": "d12216f3bc60ddcd9b472dbf089c67314af48b59df54edeba110fef9a860783c"
+        }
+      },
+      "previewSHA256": "450783cd98b30399932a0bc80d22a3560ffd86ec9253b6d63551befe2374f027",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Pleat depth, jogger construction and taper remain the photographed approximation; no visible drawstring."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--olive-green-pleated-joggers",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "olive-green-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated.webp",
+      "photoSHA256": "8c470eb25513fa496351b15dc6831b21c81d3d0268e04087c133da4a68e71095",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated-bottom.png",
+          "sha256": "d12216f3bc60ddcd9b472dbf089c67314af48b59df54edeba110fef9a860783c"
+        }
+      },
+      "previewSHA256": "a289dd4a0a7fe318835e973b39cd53ce41d176b782a6da6f0c88878ebec29ef4",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Pleat depth, jogger construction and taper remain the photographed approximation; no visible drawstring."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--brown-pleated-joggers",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "brown-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated.webp",
+      "photoSHA256": "8c470eb25513fa496351b15dc6831b21c81d3d0268e04087c133da4a68e71095",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated-bottom.png",
+          "sha256": "d12216f3bc60ddcd9b472dbf089c67314af48b59df54edeba110fef9a860783c"
+        }
+      },
+      "previewSHA256": "5a8439f0715ad5490db993723beb2d12880ff589a5e32b5d24b06c69dc8f1dd6",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Pleat depth, jogger construction and taper remain the photographed approximation; no visible drawstring."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--grey-pleated-joggers",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "grey-pleated-joggers"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-pleated",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated.webp",
+      "photoSHA256": "8c470eb25513fa496351b15dc6831b21c81d3d0268e04087c133da4a68e71095",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-pleated-bottom.png",
+          "sha256": "d12216f3bc60ddcd9b472dbf089c67314af48b59df54edeba110fef9a860783c"
+        }
+      },
+      "previewSHA256": "8a093b93bdd292aec20627e9dc79fabb9d94c4d6241b33362e60c9e10408326c",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Pleat depth, jogger construction and taper remain the photographed approximation; no visible drawstring."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--indigo-cargo-jeans",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "9c4cd9231071bf30c21c1990157524962f907a006631174076f20436595d7506",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    },
+    {
+      "key": "light-brown-slub-mandarin-shirt--blue-grey-carpenter-jeans",
+      "garmentIds": [
+        "light-brown-slub-mandarin-shirt",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "mandarin-short-slub-popover-jeans",
+      "photo": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans.webp",
+      "photoSHA256": "5754e9bb4746487619f77489be2a09c5b907712a911286b7f556422dfb902c81",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/mandarin/mandarin-short-slub-popover-jeans-bottom.png",
+          "sha256": "1ff803a8284926ba4dad1b3dffe01f50c3ab8c0424e8f68966f5f049fecc7fa5"
+        }
+      },
+      "previewSHA256": "cb6c4353cf790fe4048641ae92a4a30a3ddc66c80dc4679a6506bb635acd9f59",
+      "limits": "New reusable fictional adult Indian male style photograph for the light-brown ivory-slub very-short-placket band-collar popover. The top is intentionally UNMASKED: its ivory streaks, upper-chest closure, wearer-left pocket, cuffs and curved high-low hem retain their photographic pixels. Only selected trousers are masked/recoloured; all other RGBA pixels remain unchanged. Colour, thread scale, dimensions, fit and drape are approximate. Not a dedicated exact-outfit editorial, actual garment photograph, actual wear or personal likeness. No pose uniqueness check. Plain straight denim retains its original pockets, wash and leg width for selected cargo/carpenter jeans."
+    }
+  ]
+}

@@ -1,0 +1,1396 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "blue-ivory-checked-shacket",
+  "method": "Registered style/hem photographic bases; garment-only linear-light masked recolouring matching the browser. Unmasked RGBA unchanged.",
+  "limits": "Reused fictional model photographs, approximate colour/base fabric and cut, not new dedicated editorials or exact worn fit. No new board rasters stored on the website.",
+  "pillow": "12.2.0",
+  "numpy": "2.3.5",
+  "compositions": [
+    {
+      "key": "blue-ivory-checked-shacket--blue-jeans",
+      "garmentIds": [
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": "untucked",
+      "template": "blue-ivory-check-closed-jeans",
+      "photo": "editorial/templates/blue-ivory-check/closed-jeans.webp",
+      "photoSHA256": "d0b636e2894217c26bcd28cb95dac3331c721d069dbbe7b8dabfec8f62579333",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/closed-jeans-bottom.png",
+          "sha256": "2a6d19d77ea4b957f3a1aa882e35d84dce27af2901cbce08318abdd0b2f146c7"
+        }
+      },
+      "previewSHA256": "76806383fd3b4503c2b5b79626faa222c587605cab6d64015ff53e48b34b499a",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Plain denim geometry."
+    },
+    {
+      "key": "charcoal-tee--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "ea95a59e61cb202a593e145cf78520f561463395a544cc1d630b6dac9c06d360",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "white-tee--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "0487f05938d060f3923452e408c28ce9cc3589a5aaf7c64e5bf57c79feae794b",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "sand-tee--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "866b7e8f022f46e73245e08effa55bbf5d4ba863fec017f7c35182b30ec2d8e4",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "lilac-tee--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "7d6d05b11f23af2c735c86585a7694a33997343e9cd1f566ae49c059d50de906",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "red-tee--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "b4a82b96fdd778f8a8cfe91f405701ef75be7180613bd3287cfc630ba4703e55",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "konoha-leaf-long-sleeve--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "konoha-leaf-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-konoha-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-konoha-jeans.webp",
+      "photoSHA256": "83bf74c91660f15b921b88563da736449138f19b4988fe7b1f91cb9103c8df92",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        }
+      },
+      "previewSHA256": "64346d0fb2105ef9fca970ef33ee52693fe81faca545b753a90059e840325b62",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+    },
+    {
+      "key": "light-blue-long-sleeve--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "9745e12337faf974605590cf9f5e9eca0826e3519c186a569c3161820c330c3c",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "b930b3d0d234d46816322455482fac2f28c447625a24f717d4f4fad9eb70ee30",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "navy-blue-long-sleeve--blue-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "blue-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "f00a031d3a8986e12aff885f1f9822a9970d94200144428f43c5d84a2cce960f",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "blue-ivory-checked-shacket--black-cargos",
+      "garmentIds": [
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": "untucked",
+      "template": "blue-ivory-check-closed-cargo",
+      "photo": "editorial/templates/blue-ivory-check/closed-cargo.webp",
+      "photoSHA256": "d1c29ba7ade34b691a37ff890b4a13ab629ee73b3df9018b1caf418b5c594844",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/closed-cargo-bottom.png",
+          "sha256": "3aea89cf83d178741d0098700061ef27e0de43f089167b755bac7689c6d1fd6c"
+        }
+      },
+      "previewSHA256": "b3df24d8eb3cf21f5d4436c282665ed331424b06a2eb1d842299db6fdd637f96",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "charcoal-tee--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "e68f6e7cd7392fc66ec0c9cd28f16927716ea0778c5c2bd7fdd97f1f2f809c75",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "white-tee--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "7bebf4e389a864f13df3d9ccebf91134c64f127f9b7dacddb5d7e8a1137b98a5",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "sand-tee--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "ddb89248827d7bfede54bfcee11602d09e447d768998f102a2c9cb153d55120c",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "lilac-tee--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "f469e7f0cbabf9e6e463a61c57451ca4d7ed1b20e6193720566bbaa48feda1b4",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "red-tee--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "c460d323da98391d566f86ad48e8cff80e464f3e7090bf2f263a1c27041f3614",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "konoha-leaf-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "konoha-leaf-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-konoha-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-konoha-cargo.webp",
+      "photoSHA256": "99263cab47055dc39793abb5f3ee8630445853ea3b0b0900f526beab29f57cb5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        }
+      },
+      "previewSHA256": "60c5febdc6aff1f2f99c20736c6689120784e7342a0d60f49d98640bc31ac772",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+    },
+    {
+      "key": "light-blue-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "21bed3b64347d4cc947525bd70999b9a4c5f49549f36c1cbf41654babbd716c5",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "baby-pink-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "07e080847e51d36cb771f4a6d7fedcb4417c599b091842f5b9fda8c55b4ff57a",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "navy-blue-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "black-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "06a0b18fbe122ef712117d1e0b0c3bb4948dbea47d1c85621b76b74727b5e839",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "blue-ivory-checked-shacket--deep-charcoal-cargos",
+      "garmentIds": [
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": "untucked",
+      "template": "blue-ivory-check-closed-cargo",
+      "photo": "editorial/templates/blue-ivory-check/closed-cargo.webp",
+      "photoSHA256": "d1c29ba7ade34b691a37ff890b4a13ab629ee73b3df9018b1caf418b5c594844",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/closed-cargo-bottom.png",
+          "sha256": "3aea89cf83d178741d0098700061ef27e0de43f089167b755bac7689c6d1fd6c"
+        }
+      },
+      "previewSHA256": "10c156a8e5007af900da47a5537c257a5fd6faf024c2a9db2f0e9775f1dbddcf",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "charcoal-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "8298de81e1884edf65899d976f2de03e06d710cbe694f734d27208c19541f721",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "white-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "953caa165c38ff058c796689e894a63c39f08bedd78227ee0c28ce2dd07c6769",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "sand-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "8152e0fa00da374591dc8812d36e3e15d9c29df2735f2b5029c4c35b117153b1",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "lilac-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "3e21fd61661fe45e18219eb2ed67f7816001492d64c7b298ad279eeabeb6803e",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "red-tee--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "32e890e4497f4675dedf8816ea41d3644b6b8a10ec88d7e31f09b46d2ed5ff18",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "konoha-leaf-long-sleeve--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "konoha-leaf-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-konoha-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-konoha-cargo.webp",
+      "photoSHA256": "99263cab47055dc39793abb5f3ee8630445853ea3b0b0900f526beab29f57cb5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        }
+      },
+      "previewSHA256": "dfa7a99fc144043a52df308b8cfb3f3e366fadd8ba90faa5de19667c228150d5",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+    },
+    {
+      "key": "light-blue-long-sleeve--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "f45d8cda7cfe22d560f80cc9c5c01b6b74d1b8582e784c56454a992cbbe6b7bc",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "baby-pink-long-sleeve--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "a7b52725fa685a96033f2301c22a1b86b9bf93c14e56485b304f593a823a4409",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "navy-blue-long-sleeve--deep-charcoal-cargos--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "deep-charcoal-cargos"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "ffb2eb7ac6f408e300b2e530aea55295e20350c909b9f76b64a17bae6c03b6e0",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "blue-ivory-checked-shacket--light-grey-jeans",
+      "garmentIds": [
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": "untucked",
+      "template": "blue-ivory-check-closed-jeans",
+      "photo": "editorial/templates/blue-ivory-check/closed-jeans.webp",
+      "photoSHA256": "d0b636e2894217c26bcd28cb95dac3331c721d069dbbe7b8dabfec8f62579333",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/closed-jeans-bottom.png",
+          "sha256": "2a6d19d77ea4b957f3a1aa882e35d84dce27af2901cbce08318abdd0b2f146c7"
+        }
+      },
+      "previewSHA256": "b892aec88248691c6f4e590ad142a17feeb68e3a12b67ddb33c357855534fcee",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Plain denim geometry."
+    },
+    {
+      "key": "charcoal-tee--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "d7dc389fc81ea7b9568c6710276f08eb614b6c689523e7bf444c9bb66a15b646",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "white-tee--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "da5a4d2248699fe1425669448ad6f37c48497e424bc18e7c7060c40452b0f985",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "sand-tee--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "282e47e49ee4b062eecc4012e8691703b788027525bbfc63ff588c748703c64e",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "lilac-tee--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "8fbbe1eb300c1db183d351c04a09bde881334017c3e7faf29de90d2556926350",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "red-tee--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "1d13435c3b6083bbae424f05ffc8b345c3bab6ef8f67dcb026e58652ed21ed4c",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "konoha-leaf-long-sleeve--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "konoha-leaf-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-konoha-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-konoha-jeans.webp",
+      "photoSHA256": "83bf74c91660f15b921b88563da736449138f19b4988fe7b1f91cb9103c8df92",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        }
+      },
+      "previewSHA256": "22f4aa4105498d3a7b60897950735b61b7ec84d0edfcc13f59d630f75ccd59a0",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+    },
+    {
+      "key": "light-blue-long-sleeve--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "3a5fe4867332bea8f0a31c5151541a5a5fba506d57ff9acc1765268f93b8bda6",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "baby-pink-long-sleeve--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "ce7c23f3e23c8e294213fa71e4fb83af59ab7715b40040636e73c8f5c49de376",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "navy-blue-long-sleeve--light-grey-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "light-grey-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-jeans",
+      "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
+      "photoSHA256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
+          "sha256": "6dda0361a63440f77763c4c8dc2a4a732cab05dc6eb8f3fc5a1b5d616a0a7bdc"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-jeans-top.png",
+          "sha256": "b8671839bc583853da5a27a4762af2429afe999803623eedfcd553aeeb7eff4a"
+        }
+      },
+      "previewSHA256": "6f1bedccb21a04778c21c61eca41eee3a2288ef0fbe9bab06ac048c1002dd953",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
+    },
+    {
+      "key": "blue-ivory-checked-shacket--indigo-cargo-jeans",
+      "garmentIds": [
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": "untucked",
+      "template": "blue-ivory-check-closed-cargo",
+      "photo": "editorial/templates/blue-ivory-check/closed-cargo.webp",
+      "photoSHA256": "d1c29ba7ade34b691a37ff890b4a13ab629ee73b3df9018b1caf418b5c594844",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/closed-cargo-bottom.png",
+          "sha256": "3aea89cf83d178741d0098700061ef27e0de43f089167b755bac7689c6d1fd6c"
+        }
+      },
+      "previewSHA256": "8aac4ff084fd0a0a70be263f57ae105498c7294991f1b59d02c944ff2b09fe71",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "charcoal-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "68205898123b3945549e3107e8acccf5d517d843783fe155d9cc4ded98f6619d",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "white-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "5e00ed479c2dd82ae278818c827cd61d8652db770bfd541cfd629e0093031d18",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "sand-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "4e527ae15090826ac100173c0a602cf7cf0c04e056cf4cab2aacd9e347bedd66",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "lilac-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "228ef73f7abe827bd306d946377984ec3c561f29172e01729d57d23c1c8da12f",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "red-tee--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "50f98ce08d77c76792f6e1546b3edebc850484550e3c4702521eca71fd31062e",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "konoha-leaf-long-sleeve--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "konoha-leaf-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-konoha-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-konoha-cargo.webp",
+      "photoSHA256": "99263cab47055dc39793abb5f3ee8630445853ea3b0b0900f526beab29f57cb5",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        }
+      },
+      "previewSHA256": "62410f387432cbf52738f213c8dd124341d5958dd37adb6a618842a938bf8cf7",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+    },
+    {
+      "key": "light-blue-long-sleeve--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "8d428947595aa79c85d63cef8680b2841d6f1e3d4f525cd07dc1b8fa201552bc",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "baby-pink-long-sleeve--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "c0a633350996e2bbe550222847e12fb8c60d61a4dffc28b7287ea51243e77a57",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "navy-blue-long-sleeve--indigo-cargo-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "indigo-cargo-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-cargo",
+      "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
+      "photoSHA256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
+          "sha256": "41c9ddd9e89343e5b99c781f4407f69da8ba3f3f1e7da0794d7766b6d67a3a17"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-cargo-top.png",
+          "sha256": "f7e5fdf6ffeb44ade1003ee28c0415224784cb84de1e03a62331dd49445819b5"
+        }
+      },
+      "previewSHA256": "8d56fe552e147c3e01d6e2991a8d5017dce9b8d840ab5c407170f7b0782fc74c",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
+    },
+    {
+      "key": "blue-ivory-checked-shacket--blue-grey-carpenter-jeans",
+      "garmentIds": [
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": "untucked",
+      "template": "blue-ivory-check-closed-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/closed-carpenter.webp",
+      "photoSHA256": "1af66dd80b48ea0e16b65c37c2a5c8b880fee1681aceba09258e47ed30b5bd93",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/closed-carpenter-bottom.png",
+          "sha256": "d5a66507e4baedc872059372c86927cbbca8c9b05142cb9e4234b1e4bec7c9a3"
+        }
+      },
+      "previewSHA256": "1e54a93596deb0597b9110567270d904e1a94fc1ff71cb65e8547aa3c729b999",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    },
+    {
+      "key": "charcoal-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "charcoal-tee",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "photoSHA256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+          "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+        }
+      },
+      "previewSHA256": "8d4f240ad44643ed379328cfb458ef71fac2e0b45f800f0c8cbebf95bbdb5e31",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    },
+    {
+      "key": "white-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "white-tee",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "photoSHA256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+          "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+        }
+      },
+      "previewSHA256": "1ae15c700e89a1edbec0d4d6c84537a7f0457f41eb1433b650c479242fd4d088",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    },
+    {
+      "key": "sand-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "sand-tee",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "photoSHA256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+          "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+        }
+      },
+      "previewSHA256": "e6e6f6f3d3c9dafbfa68f07f39b03bc7b694508b25b44663b99ae29b540fba12",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    },
+    {
+      "key": "lilac-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "lilac-tee",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "photoSHA256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+          "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+        }
+      },
+      "previewSHA256": "4d972599552aa109a95ae2bb0155d4f4f041208668297e60a634a9c5794c6356",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    },
+    {
+      "key": "red-tee--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "red-tee",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "photoSHA256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+          "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+        }
+      },
+      "previewSHA256": "53213ce10d1de0088f67a79b479d66a7643974d5b5eab06e66d9dc91caaeb630",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    },
+    {
+      "key": "konoha-leaf-long-sleeve--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "konoha-leaf-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-konoha-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-konoha-carpenter.webp",
+      "photoSHA256": "aaaad33cca7f2c529de33592a7dba2bf5dac3265aefe99a3511b9ceecdba95dc",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        }
+      },
+      "previewSHA256": "d747816c9c626f34bf1642220959e65d97b773056211e6a1ac505e98659fb479",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+    },
+    {
+      "key": "light-blue-long-sleeve--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "light-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "photoSHA256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+          "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+        }
+      },
+      "previewSHA256": "f00c6411223c7cad5a371c3077ff271faa7e4009de44ed21a7ddadc31340b6f0",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    },
+    {
+      "key": "baby-pink-long-sleeve--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "baby-pink-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "photoSHA256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+          "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+        }
+      },
+      "previewSHA256": "26f6e096b5c21dcc733d36fa79862c57f7ed6ec2b65c0587f2501c6f66c37596",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    },
+    {
+      "key": "navy-blue-long-sleeve--blue-grey-carpenter-jeans--outer-blue-ivory-checked-shacket",
+      "garmentIds": [
+        "navy-blue-long-sleeve",
+        "blue-ivory-checked-shacket",
+        "blue-grey-carpenter-jeans"
+      ],
+      "hem": null,
+      "template": "blue-ivory-check-open-carpenter",
+      "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
+      "photoSHA256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
+      "masks": {
+        "bottom": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
+          "sha256": "647c4ad87d7fe8f06800c5617f9dd1f69b415112d6bf1e4e61750f1ccc93f130"
+        },
+        "top": {
+          "path": "editorial/templates/blue-ivory-check/open-carpenter-top.png",
+          "sha256": "92ee663f5ba7422598fa2471f104ed30fede638fdd0423f7eca99013c08afc20"
+        }
+      },
+      "previewSHA256": "e1b00e4e6d9097cae2241915d12821184ec08925f10423c1618773a46ebc472b",
+      "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
+    }
+  ]
+}
