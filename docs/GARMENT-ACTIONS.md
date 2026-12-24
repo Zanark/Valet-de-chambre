@@ -4,7 +4,7 @@
 
 The owner's later24 December correction replaces the per-garment queue for the
 remaining reviewed additions. Dispatch one explicit comma-separated selection,
-for example `light-brown-slub-mandarin-shirt,deep-black-collared-popover-shirt,blue-ivory-checked-shacket`.
+for example `light-brown-slub-mandarin-shirt,deep-black-collared-popover-shirt,blue-ivory-checked-shacket,olive-black-checked-shacket`.
 The existing Windows matrix prepares up to four packages concurrently; all
 selected packages then share one integration, build/domain/browser qualification,
 frozen source publication and Pages deployment. Do not start several publishers
@@ -20,6 +20,25 @@ hashes, exact garment browser cases, stale-main and publication gates remain.
 An incomplete or refused-image packet is not admitted simply to fill a batch.
 Earlier separate-request instructions below describe their original boundary,
 not the owner's later batch correction.
+
+The olive/black checked shacket has a narrower, explicit owner correction:
+keep only its ten available looks. Those are the closed, tucked shirt and
+all nine open-inner combinations, including Konoha Leaf, with `black-cargos`
+only. The absent closed-untucked photograph is excluded, not retried, replaced
+or silently represented by an open shirt. One physical inventory entry still
+supports two roles. Both-hem support for other constructions is unchanged.
+The reduced packet reproduces all three product editions and ten previews
+byte-for-byte against the original worker's recorded visual review; its
+ten-row metadata receives a newly measured hash. That equality is attributed
+review evidence, not new human acceptance or pose-uniqueness verification.
+
+Keep the restricted olive and blue/ivory families out of generic Autumn
+selectors and cross-products. Original Konoha assessments remain an exact
+84-key historical scope; the two checked families own their additional
+assessments. Full Website releases reproduce registered blue/ivory golden
+previews once in the build job and distribute them to all eight browser
+shards. They do not skip the installed garment's exhaustive canvas checks or
+regenerate the production artifact in each shard.
 
 The later isolated light-brown ivory-slub Mandarin request deliberately extends
 the closed construction registry with `short-slub-popover` and `texture: slub`;

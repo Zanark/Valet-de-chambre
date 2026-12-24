@@ -26,6 +26,7 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
   for (const { width, part } of cases) {
   const id = entry.garment.id;
   const shacket = entry.garment.category === 'outerwear' && entry.garment.model === 'shacket';
+  const oliveCheck = id === 'olive-black-checked-shacket';
   const carpenter = entry.garment.model === 'carpenter-jeans';
   const mandarin = entry.garment.model === 'mandarin-shirt';
   const coloredShirt = entry.garment.model === 'collared-popover-shirt';
@@ -33,6 +34,8 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
   const hoodieFever = entry.garment.model === 'hoodie' || entry.garment.model === 'cargo-jogger';
   test(`${id} onboarding reproduces every reviewed template and exports its exact owned pieces at ${width}px part ${part + 1}`, async ({ page }, testInfo) => {
     test.setTimeout(180000);
+    const runtimeErrors: string[] = [];
+    page.on('pageerror', error => runtimeErrors.push(error.stack ?? error.message));
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
@@ -79,6 +82,13 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       }
     }
     if (shacket) for (const variant of variants) {
+      if (oliveCheck && variant.garmentIds.length === 2) {
+        expect(variant.outfit).toEqual({ topId: id, bottomId: 'black-cargos' });
+        expect(variant.garmentIds).toEqual([id, 'black-cargos']);
+        expect(variant.hem).toBe('tucked');
+        expect(variant.privateOutfitKeys).toEqual([`${id}--black-cargos`]);
+        continue;
+      }
       expect(variant.outfit?.outerId).toBe(id);
       expect(variant.outfit?.topId).not.toBe(id);
       expect(variant.garmentIds).toEqual([variant.outfit!.topId, id, variant.outfit!.bottomId]);
@@ -170,9 +180,16 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
         });
       }
       if (shacket) {
-        expect(request.selection.outerId).toBe(id);
-        expect(request.selection.requestedOutfitKey).toBe(outfitKey(variant.outfit!));
-        expect(request.selection.layerOrder).toEqual([variant.outfit!.topId, id]);
+        if (oliveCheck && variant.garmentIds.length === 2) {
+          expect(request.selection.outerId).toBeUndefined();
+          expect(request.selection.requestedHem).toBe('tucked');
+          expect(request.selection.layerOrder).toEqual([id]);
+          expect(request.selection.matchedOutfitKey).toBe(`${id}--black-cargos`);
+        } else {
+          expect(request.selection.outerId).toBe(id);
+          expect(request.selection.requestedOutfitKey).toBe(outfitKey(variant.outfit!));
+          expect(request.selection.layerOrder).toEqual([variant.outfit!.topId, id]);
+        }
       }
       expect(request.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
       expect(request.selection.pieces.find((piece: { id: string }) => piece.id === id).reference.repositoryPath)
@@ -181,7 +198,25 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       await click(page, page.locator('#board-close'));
     }
     await page.getByRole('button', { name: 'Styles', exact: true }).click();
-    if (shacket) {
+    if (oliveCheck) {
+      const closed = await openStyle(page, 'olive-check-shirt');
+      await expect(closed.locator('[data-gallery-tuck],[data-gallery-outer]')).toHaveCount(0);
+      await expect(closed.locator('[data-style="olive-check-closed"]')).toHaveAttribute('data-outfit-key', `${id}--black-cargos`);
+      const family = await openStyle(page, 'olive-check-open');
+      await family.locator('[data-gallery-shirt="olive-check-open"]').selectOption('white-tee');
+      await expect(family.locator('[data-gallery-outerwear="olive-check-open"]')).toHaveValue(id);
+      await expect(family.locator('[data-style="olive-check-open"]')).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
+      await click(page, family.locator('[data-style="olive-check-open"]'));
+      await page.locator('.panel-tabs [data-panel=preview]').click();
+      await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
+      await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
+      expect(runtimeErrors).toEqual([]);
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!).outfit))
+        .toEqual({ topId: 'white-tee', bottomId: 'black-cargos', outerId: id });
+      await page.reload(); await enter(page);
+      await page.locator('.panel-tabs [data-panel=preview]').click();
+      await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
+    } else if (shacket) {
       const family = await openStyle(page, 'autumn-shacket');
       await expect(family.locator('summary img')).toHaveAttribute('src', new RegExp(`${shacketCrop.assets['styles/shacket-autumn-coffee'].path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
       await expect(family.locator('[data-gallery-outer],[data-gallery-tuck]')).toHaveCount(0);

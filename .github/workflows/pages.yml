@@ -21,12 +21,37 @@ jobs:
   build:
     if: github.repository == 'Zanark/Valet-de-chambre'
     runs-on: windows-latest
+    outputs:
+      blue_fixture: ${{ steps.fixtures.outputs.blue }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci --no-fund --no-audit
+      - name: Detect installed photographic fixtures
+        id: fixtures
+        run: |
+          $registry = Get-Content onboarding/registry.json -Raw | ConvertFrom-Json
+          $installed = @($registry.entries | Where-Object { $_.garment.id -eq 'blue-ivory-checked-shacket' })
+          "blue=$($installed.Count -gt 0)".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        if: steps.fixtures.outputs.blue == 'true'
+        with:
+          python-version: '3.12'
+      - name: Reproduce reviewed installed blue-check fixtures once
+        if: steps.fixtures.outputs.blue == 'true'
+        run: |
+          python -m pip install -r scripts/requirements-onboarding.txt
+          npm run images:restore
+          python scripts/prepare-garment-package.py --id blue-ivory-checked-shacket --output .local/prepared/blue-ivory-checked-shacket
+      - uses: actions/upload-artifact@v4
+        if: steps.fixtures.outputs.blue == 'true'
+        with:
+          name: website-blue-ivory-previews
+          path: .local/prepared/blue-ivory-checked-shacket/previews
+          if-no-files-found: error
+          retention-days: 7
       - run: npm run test:onboarding
       - run: npm run test:action
       - run: npm run test:images
@@ -49,6 +74,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        if: needs.build.outputs.blue_fixture == 'true'
+        with:
+          name: website-blue-ivory-previews
+          path: .local/prepared/blue-ivory-checked-shacket/previews
       - uses: actions/download-artifact@v4
         with:
           name: github-pages

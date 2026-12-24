@@ -1,8 +1,9 @@
 import './style.css';
-import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, shacketOuters, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { blueIvoryCheckId, blueIvoryInner } from './blue-ivory-check';
+import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
-import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours, isGalleryOuter, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
+import { fashionDirections, fashionOutfit, fashionOuterwear, fashionShirts, fashionTrouserColours, isGalleryOuter, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
 import { onboardedEntries } from './onboarded-garments.generated';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
 import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
@@ -23,7 +24,7 @@ import { garmentImageName } from './garment-art';
 import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
-import { outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
+import { missingOliveCheckTemplate, outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
 import { outfitPreviewFor } from './outfit-preview';
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
@@ -120,7 +121,7 @@ let galleryOuter: GalleryOuter = isGalleryOuter(preferences.outfit.shortSleeveCo
 for (const style of fashionDirections) {
   if (style.id === 'cosplay') continue;
   if (style.variants[0].outfit.outerId) galleryOuterwear[style.id] =
-    shacketOuters().some(outer => outer.id === preferences.outfit.outerId && outer.id !== blueIvoryCheckId)
+    fashionOuterwear(style).some(outer => outer.id === preferences.outfit.outerId)
       ? preferences.outfit.outerId! : style.variants[0].outfit.outerId;
   galleryShirts[style.id] = style.id === 'blue-ivory-checked-shirt' && blueIvoryOpen ? preferences.outfit.topId : styleMatchesOutfit(style, preferences.outfit)
     && fashionShirts(style).some(garment => garment.id === preferences.outfit.topId)
@@ -171,6 +172,9 @@ function galleryShirtChoices(style: FashionDirection) {
 function styleMatchesOutfit(style: FashionDirection, outfit: Outfit): boolean {
   const standalone = standaloneCosplayFor(outfit.topId);
   if (standalone && 'styleId' in standalone) return style.id === standalone.styleId;
+  if (style.id === 'olive-check-shirt') return outfit.topId === oliveCheckStyle.garment.id && !outfit.outerId;
+  if (style.id === 'olive-check-open') return outfit.outerId === oliveCheckStyle.garment.id;
+  if (outfit.topId === oliveCheckStyle.garment.id || outfit.outerId === oliveCheckStyle.garment.id) return false;
   if (style.id === 'blue-ivory-checked-shirt') return outfit.topId === blueIvoryCheckId || outfit.outerId === blueIvoryCheckId;
   if (outfit.topId === blueIvoryCheckId || outfit.outerId === blueIvoryCheckId) return false;
   if (style.id === 'psuedo-pleats') return getGarment(outfit.bottomId).model === 'pleated-jogger'
@@ -187,16 +191,17 @@ function fashionVariantControls(style: FashionDirection): string {
   const kinds = [...new Set(style.variants.map(variant => trouserKind(variant.outfit.bottomId)))];
   const shirt = `<label><span>${style.id === 'autumn-shacket' ? 'Smooth crew-neck inner' : style.id === 'grunge' ? 'Full-sleeve inner / integrated top' : 'Shirt colour / texture'}</span><select data-gallery-shirt="${style.id}" aria-label="${style.name} ${style.id === 'autumn-shacket' ? 'inner' : 'shirt'}"${style.id === 'oversized-half-sleeve' ? ' data-gallery-half-sleeve' : ''}>${galleryShirtChoices(style).map(garment =>
     `<option value="${garment.id}"${galleryShirts[style.id] === garment.id ? ' selected' : ''}>${garment.name}${garment.texture === 'vertical-rib' ? ' (rib texture)' : ''}</option>`).join('')}</select></label>`;
-  const outer = style.variants[0].outfit.outerId ? `<label><span>Open outer / fit</span><select data-gallery-outerwear="${style.id}" aria-label="${style.name} outer">${shacketOuters().filter(garment => garment.id !== blueIvoryCheckId).map(garment => `<option value="${garment.id}"${galleryOuterwear[style.id] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>` : '';
+  const outer = style.variants[0].outfit.outerId ? `<label><span>Open outer / fit</span><select data-gallery-outerwear="${style.id}" aria-label="${style.name} outer">${fashionOuterwear(style).map(garment => `<option value="${garment.id}"${galleryOuterwear[style.id] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>` : '';
   return `<div class="gallery-trouser-options">${shirt}${outer}${kinds.map(kind =>
     `<label><span>${kind === 'carpenter-jeans' ? 'Carpenter jeans / construction' : kind === 'pleated-jogger' ? 'Pleated Joggers' : kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? 'Cargo jeans' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'carpenter-jeans' ? 'carpenter construction' : kind === 'pleated-jogger' ? 'pleated jogger' : kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
       `<option value="${garment.id}"${galleryBottoms[style.id][kind] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>`).join('')}${style.id === spiderManStitched.styleId ? `<label data-skater-stitched-controls hidden><span>Spider-Man cargo bottoms</span><select data-skater-stitched-bottom aria-label="Spider-Man stitched sleeves bottoms">${spiderManStitched.bottomIds.map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>` : ''}</div>`;
 }
 
 function fashionTuckControls(style: FashionDirection): string {
+  if (style.id === 'olive-check-shirt') return '<p class="shacket-layer-note">Closed checked shirt, tucked only. Black cargo jeans only.</p>';
   if (style.id === 'blue-ivory-checked-shirt') return `<div class="gallery-tuck-options" role="group" aria-label="Checked shirt construction"><button data-blue-ivory-mode="closed" aria-pressed="${!blueIvoryOpen}">Closed shirt / untucked</button><button data-blue-ivory-mode="open" aria-pressed="${blueIvoryOpen}">Open shacket / tucked crew</button></div>`;
   if (style.id === 'cosplay') return '';
-  if (style.id === 'autumn-shacket') return '<p class="shacket-layer-note">Inner tucked. Shacket open and untucked.</p>';
+  if (style.id === 'autumn-shacket' || style.id === 'olive-check-open') return '<p class="shacket-layer-note">Inner tucked. Shacket open and untucked.</p>';
   if (style.id === 'hoodie-fever') return '<p class="shacket-layer-note">Hoodie untucked. Baggy cargo joggers only. No layers.</p>';
   if (style.id === 'mandarin-collar') return '<p class="shacket-layer-note">Mandarin collar shirt, always untucked. Plain denim, cargo denim, carpenter jeans or Pleated Joggers. No cargo joggers or layers; each garment retains its own button-through or short-placket photographic construction.</p>';
   if (style.id === 'sweatshirts') return '<p class="shacket-layer-note">Sweatshirt untucked. Cargo joggers, cargo jeans, open-hem Pleated Joggers or any owned carpenter jeans. No added layers or plain straight-fit jeans.</p>';
@@ -237,6 +242,7 @@ function fashionFamily(style: FashionDirection): string {
     : outfitMode(hero) === 'hoodie' ? 'Oversized pullover hoodie. Untucked over baggy cargo joggers.'
     : outfitMode(hero) === 'sweatshirt' ? 'Crew-neck sweatshirts. Cargo jeans, cargo or Pleated Joggers, and carpenter jeans.'
     : outfitMode(hero) === 'mandarin' ? 'Band-collar shirts, worn untucked.'
+    : style.id === 'olive-check-shirt' ? 'Olive checks. Closed and tucked over black cargo jeans.'
     : outfitMode(hero) === 'colored-shirts' ? 'Spread collar. Short three-button popover placket. Jeans and trousers, both hems; no joggers.'
     : outfitMode(hero) === 'layered' ? 'Half sleeves over full sleeves.'
     : outfitMode(hero) === 'long' ? style.id === 'texture' ? 'The buttoned Henley neckline.' : 'Full sleeves. Smooth or ribbed.'
@@ -1061,7 +1067,7 @@ app.addEventListener('change', event => {
   if (!(select instanceof HTMLSelectElement)) return;
   if (select.dataset.galleryOuterwear) {
     const style = fashionDirections.find(item => item.id === select.dataset.galleryOuterwear);
-    if (!style?.variants[0].outfit.outerId || !shacketOuters().some(outer => outer.id === select.value)) {
+    if (!style?.variants[0].outfit.outerId || !fashionOuterwear(style).some(outer => outer.id === select.value)) {
       throw new Error('Choose a supported owned open outer.');
     }
     galleryOuterwear[style.id] = select.value;
@@ -1264,7 +1270,8 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
     const base = combinationRequest(recipe?.garmentIds ?? collectionSelection ?? [],
       new URL(import.meta.env.BASE_URL, location.href).href, undefined, recipe?.outfit ?? requestedLook);
     const policy = imageGenerationPolicy(recipe);
-    const photo = recipe && !recipe.images && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
+    const unavailable = recipe ? missingOliveCheckTemplate(recipe) : undefined;
+    const photo = recipe && !recipe.images && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
     const request = { ...base, imageGeneration: policy,
       template: photo && recipe ? { kind: photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         fixedPhotograph: photo.fixedPhotograph ?? false, sourcePhoto: photo.photo,
@@ -1272,8 +1279,8 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
         ...(photo.preserveTopPattern ? { preserveTopPattern: true } : {}),
         ...(photo.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
         style: photo.family, garmentIds: recipe.garmentIds,
-        hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : null,
-      preview: recipe ? { kind: recipe.images ? 'existing-ai-editorial' : !photo ? 'photographic-preview-unavailable' : photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
+        hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : unavailable ? { status: 'unavailable', reason: unavailable } : null,
+      preview: recipe ? { kind: unavailable ? 'unavailable' : recipe.images ? 'existing-ai-editorial' : !photo ? 'photographic-preview-unavailable' : photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         garmentIds: recipe.garmentIds, hem: recipe.hem } : null,
       privacy: 'Only selected inventory details, illustrative reference paths and this combination’s personal rating when readable. No private photos, other ratings, saved looks, diary or account data.',
       agentBrief: [
@@ -1283,7 +1290,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
       ] };
     downloadJson(`valet-combination-${request.exportedAt.replace(/[:.]/g, '-')}.json`, request);
     status.setAttribute('role', 'status');
-    status.textContent = `Download requested. Give the JSON to an agent with any actual product photos you want it to use. Nothing was added to the catalogue. ${imageGenerationMessage(policy)}`;
+    status.textContent = `Download requested. Give the JSON to an agent with any actual product photos you want it to use. Nothing was added to the catalogue. ${unavailable ?? ''} ${imageGenerationMessage(policy)}`;
   } catch (error) {
     console.warn('Combination request export failed.', error);
     status.setAttribute('role', 'alert');

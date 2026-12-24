@@ -7,7 +7,7 @@ export function domainArgs(workers = '2') {
   if (!['1', '2'].includes(workers)) throw new Error('VALET_DOMAIN_WORKERS must be 1 or 2.');
   return ['run', `--maxWorkers=${workers}`, '--dir', 'tests',
     'wardrobe.test.ts', 'life.test.ts', 'wardrobe-insights.test.ts', 'spending.test.ts',
-    'carpenter-extension.test.ts', 'mandarin-style.test.ts', 'colored-shirts.test.ts', 'outfit-preview.test.ts'];
+    'carpenter-extension.test.ts', 'mandarin-style.test.ts', 'colored-shirts.test.ts', 'olive-check-style.test.ts', 'outfit-preview.test.ts'];
 }
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {

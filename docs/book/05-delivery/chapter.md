@@ -9,6 +9,46 @@ or mistaking a green local build for a public website.
 
 ## One artifact, independent browser runners
 
+### An explicit smaller scope is not an incomplete package
+
+The olive-check request originally required eleven looks, but only ten had
+available photographs. The owner's later instruction, "only keep 10, leave
+that missing one", changes the actual scope: closed/tucked plus all nine
+open inners, including Konoha Leaf. Removing Konoha instead would still be
+the wrong ten. Derive and compare exact keys, not just their count [S225].
+
+The ten previews and three product editions reproduce the originally
+reviewed raster bytes unchanged. The smaller metadata document does not:
+measure and bind its new hash, then run non-draft preparation again. Keep the
+original failed generation and eleven-look handoff as history rather than
+retrying it or presenting a substitute as the missing construction.
+
+Combining the packages exposes another boundary. An old Konoha test protects
+84 original reviews; a new shacket adds its own separately assessed Konoha
+combination. Preserve the old exact set and assert the new family's separate
+scope instead of rewriting historical assessments. A cold-export profile also
+identifies an accidental cost in the new admission helper: rebuilding every
+descriptor's entries while scanning every garment. Reject nonmatching IDs
+first, retaining the exact construction check for the matching garment.
+The previously failing focused cases then pass with their original deadlines.
+Local qualification, hosted publication and actual public receipt remain
+separate gates.
+
+The browser adds an important identity test: selecting a restricted outer must
+not make it the selected outer of a generic family. `styleMatchesOutfit`
+therefore recognizes the olive closed and open families explicitly, then
+excludes that garment from unrelated families. Otherwise rebuilding generic
+controls can request a forbidden trouser combination and throw before
+`wear()` reaches persistence. A correct-looking selection is not evidence
+that it survives reload.
+
+**Predict before checking.** If the selected-piece display is right but a
+reload restores the default, should the test just stop reloading? No: inspect
+page errors and the actual saved outfit before reload, then verify the exact
+IDs after reload. The recovered checks retain golden-image, rating, Saved and
+both export assertions. Older test helpers also need the real restricted
+family rather than trying to select an intentionally absent generic option.
+
 ### A stopped release protects the catalogue
 
 The first combined run51542203074 did not publish. All three Windows packages

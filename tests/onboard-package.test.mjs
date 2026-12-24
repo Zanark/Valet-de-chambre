@@ -23,6 +23,41 @@ const preHoodieInventory = inventory().filter(item =>
   ![...hoodieStyle.garmentIds, ...hoodieStyle.bottomIds].includes(item.id));
 const carpenter = JSON.parse(readFileSync(new URL('../src/carpenter-jeans-contract.json', import.meta.url), 'utf8'));
 const mandarin = JSON.parse(readFileSync(new URL('../src/mandarin-style.json', import.meta.url), 'utf8'));
+const oliveCheck = JSON.parse(readFileSync(new URL('../src/olive-check-style.json', import.meta.url), 'utf8'));
+
+test('olive-check admits only the owner-selected tucked closed look and all nine qualified-crew black-cargo open recipes', () => {
+  const garment = { ...oliveCheck.garment, name: 'Owned olive and black checked shacket',
+    detail: 'Full-button spread collar, single wearer-left patch chest pocket, cuffs and curved hem. Unknown fibre and fit.' };
+  const current = inventory().filter(item => item.id !== garment.id);
+  const expected = recipes(garment, current);
+  const inners = oliveCheck.innerIds.filter(id => current.some(item => item.id === id));
+  assert.deepEqual(expected.map(recipe => recipe.key).sort(), [
+    `${garment.id}--black-cargos`,
+    ...inners.map(id => `${id}--black-cargos--outer-${garment.id}`),
+  ].sort());
+  assert(expected.every(recipe => recipe.garmentIds.at(-1) === 'black-cargos'));
+  assert.deepEqual(expected.filter(recipe => recipe.hem).map(recipe => recipe.template),
+    ['olive-check-closed-tucked']);
+  assert.equal(inners.length, 9);
+  assert(inners.includes('konoha-leaf-long-sleeve'));
+  assert.equal(expected.length, 10);
+  assert(expected.filter(recipe => !recipe.hem).every(recipe => recipe.template === `olive-check-open${recipe.garmentIds[0] === oliveCheck.retainedInnerId ? '-konoha' : ''}`
+    && recipe.garmentIds[1] === garment.id && recipe.outfit.tuck === undefined));
+  const value = copy();
+  value.garment = garment;
+  value.product.path = `onboarding/requests/${garment.id}/product.png`;
+  value.compositions = Object.fromEntries(expected.map(recipe => [recipe.key, structuredClone(Object.values(manifest.compositions)[0])]));
+  assert.equal(validateManifest(value, current).length, expected.length);
+  assert.throws(() => validateManifest({ ...value, compositions: {
+    ...value.compositions, [`${garment.id}--black-cargos--untucked`]: Object.values(value.compositions)[0],
+  } }, current), /Invalid exact composition/);
+  for (const change of [{ color: '#ffffff' }, { texture: 'corduroy' }, { neckline: 'crew' },
+    { category: 'top' }, { size: 'L' }, { model: 'long-sleeve' }]) {
+    assert.throws(() => validateManifest({ ...value, garment: { ...garment, ...change } }, current), /Unsupported/);
+  }
+  value.compositions[`${garment.id}--blue-jeans`] = Object.values(value.compositions)[0];
+  assert.throws(() => validateManifest(value, current), /Invalid exact composition/);
+});
 
 test('Action qualification forwards only bounded domain concurrency without changing exact IDs or stages', () => {
   const ids = ['deep-black-collared-popover-shirt'];
@@ -345,8 +380,8 @@ test('mixed new sleeve constructions fail before integration instead of omitting
   assert.doesNotThrow(() => validateBatch([short, short]));
 });
 
-test('one reviewed batch admits independent Mandarin, Colored Shirts and shacket requests without changing any recipes', () => {
-  const ids = ['light-brown-slub-mandarin-shirt', 'deep-black-collared-popover-shirt', 'blue-ivory-checked-shacket'];
+test('one reviewed four-garment batch retains every independent recipe, including the ten-look olive shacket', () => {
+  const ids = ['light-brown-slub-mandarin-shirt', 'deep-black-collared-popover-shirt', 'blue-ivory-checked-shacket', 'olive-black-checked-shacket'];
   const packages = ids.map(id => ({
     manifest: JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8')),
   }));
@@ -365,7 +400,7 @@ test('one reviewed batch admits independent Mandarin, Colored Shirts and shacket
 });
 
 test('explicit comma-separated planning produces one complete deterministic matrix and rejects malformed selections', () => {
-  const ids = ['light-brown-slub-mandarin-shirt', 'deep-black-collared-popover-shirt', 'blue-ivory-checked-shacket'];
+  const ids = ['light-brown-slub-mandarin-shirt', 'deep-black-collared-popover-shirt', 'blue-ivory-checked-shacket', 'olive-black-checked-shacket'];
   const script = fileURLToPath(new URL('../scripts/onboard-garment.mjs', import.meta.url));
   const plan = JSON.parse(execFileSync(process.execPath, [script, 'plan', '--request', ids.join(', ')], { encoding: 'utf8' }));
   assert.deepEqual(plan.ids, ids.filter(id => !registered.has(id)).sort());

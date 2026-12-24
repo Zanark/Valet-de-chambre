@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "mode": "add",
+  "garment": {
+    "id": "olive-black-checked-shacket",
+    "name": "Dark olive and black checked shacket",
+    "category": "outerwear",
+    "color": "#343b2d",
+    "family": "olive",
+    "detail": "Dark olive and near-black large checks · Full-button spread collar · One wearer-left open patch chest pocket · Full sleeves and button cuffs · Curved hem · Open shacket or closed shirt · Size, fibre, weight, dimensions and personal fit unknown",
+    "size": null,
+    "model": "shacket",
+    "texture": "checks",
+    "neckline": "spread"
+  },
+  "ownership": {
+    "confirmed": true,
+    "evidence": "Owner explicitly identifies the supplied olive/black large-check shacket as owned and authorizes closed-shirt or open-shacket wear with Black cargo jeans only."
+  },
+  "publicSafe": true,
+  "sessionId": "35878f05-4b2c-4ea9-9b25-2670919ad3b3",
+  "product": {
+    "path": "onboarding/requests/olive-black-checked-shacket/product.png",
+    "sha256": "8aa069ccd00248ecf7363982d41a5d2e3c8f3292ab57814f30623a445fde8def",
+    "provenance": "Independently AI-generated realistic garment-only reference from a textual construction description, not an actual owned-garment photograph. Private supplied original inspected locally, never uploaded or included. White background removed locally and transparent raster normalized to 600x800; generated pocket, check scale, fabric and fit are approximations."
+  },
+  "review": {
+    "reviewer": "GitHub Copilot; current ten-look integration session 35878f05-4b2c-4ea9-9b25-2670919ad3b3; original native visual-review findings retained from the local worker handoff",
+    "reviewed": "2026-12-24",
+    "notes": "Owner explicitly directed only keep 10, leave that missing one: closed/tucked plus all nine open inners, including Konoha Leaf; only closed/untucked omitted. The original worker visually reviewed all three product editions and ten available exact previews, including corrected tucked Konoha. Current pinned-engine reproduction matches every one of those thirteen reviewed raster files byte-for-byte; reduced ten-row metadata has its newly measured hash. Photographed checks, masks and unmasked pixels retained. Approximate cut, pocket geometry and drape, not personal fit; no new generation, stars, dedicated editorials or pose-uniqueness check.",
+    "outputs": {
+      "opaque": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c",
+      "transparent": "d577aaaa8a456fb67bd7cd9c886c583d6717e5d0e12871a0687b7d37e822d121",
+      "outlined": "4b8f398ac92fdd712ffdacaed9c284b81a58fd41316e212cf4b00be2caa2ecb1",
+      "templates": "a79c4c6983d63fb8e4ad7820a6420911fab40e3d2d3cc525ec2e03793d41e06a"
+    }
+  },
+  "compositions": {
+    "olive-black-checked-shacket--black-cargos": {
+      "recommendation": {
+        "title": "Olive checks, defined waist",
+        "mood": "everyday",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Muted olive and near-black checks repeat the black cargo denim without introducing another competing hue. Olive squares supply the focal pattern, though dark values reduce separation at the waist. A closed spread collar and tucked shirt give a clear waist transition above straight cargo legs; actual tuck bulk is unknown. The large check and single chest pocket provide detail against utility pockets, with some risk of pocket competition. The result is a coherent dark utility shirt outfit rather than a formal dress-shirt claim.",
+        "score": 0,
+        "status": "held",
+        "principle": "Closed checked shirt, tucked",
+        "focalPoint": "The large olive and near-black check"
+      },
+      "assessment": {
+        "points": [
+          25,
+          15,
+          16,
+          12,
+          12
+        ],
+        "note": "Muted olive and near-black checks repeat the black cargo denim without introducing another competing hue. Olive squares supply the focal pattern, though dark values reduce separation at the waist. A closed spread collar and tucked shirt give a clear waist transition above straight cargo legs; actual tuck bulk is unknown. The large check and single chest pocket provide detail against utility pockets, with some risk of pocket competition. The result is a coherent dark utility shirt outfit rather than a formal dress-shirt claim.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "charcoal-tee--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Checks around charcoal",
+        "mood": "minimal",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Charcoal supplies a quiet neutral centre beside muted olive and near-black checks, with no saturation clash. Its close value to the outer and black cargo denim weakens the central focal break. The open vertical edges and tucked plain crew clarify layer order but unknown oversized-inner clearance remains a reservation. Smooth inner cloth avoids a second visible texture grid beside the checks, patch pocket and denim utility details. This is intentional dark utility layering with pattern as its character, not a high-contrast lead.",
+        "score": 0,
+        "status": "held",
+        "principle": "Plain tucked crew centre beneath open checks",
+        "focalPoint": "The Charcoal long sleeve centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          24,
+          12,
+          15,
+          12,
+          12
+        ],
+        "note": "Charcoal supplies a quiet neutral centre beside muted olive and near-black checks, with no saturation clash. Its close value to the outer and black cargo denim weakens the central focal break. The open vertical edges and tucked plain crew clarify layer order but unknown oversized-inner clearance remains a reservation. Smooth inner cloth avoids a second visible texture grid beside the checks, patch pocket and denim utility details. This is intentional dark utility layering with pattern as its character, not a high-contrast lead.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "white-tee--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Ivory light inside olive checks",
+        "mood": "everyday",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Cloud white is an achromatic light centre within muted olive and black, letting the checks remain the only coloured pattern. It creates a decisive focal strip above the dark cargo denim without competing bright hues. Tucked smooth crew and open untucked shacket provide readable vertical layering; actual oversized-inner clearance is unknown. A plain centre leaves the check, single patch pocket and denim utility pockets enough separation. The contrast-led casual utility direction is especially coherent, though the chest and thigh pockets still add visual weight.",
+        "score": 0,
+        "status": "held",
+        "principle": "Plain tucked crew centre beneath open checks",
+        "focalPoint": "The Cloud white long sleeve centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          27,
+          18,
+          16,
+          12,
+          13
+        ],
+        "note": "Cloud white is an achromatic light centre within muted olive and black, letting the checks remain the only coloured pattern. It creates a decisive focal strip above the dark cargo denim without competing bright hues. Tucked smooth crew and open untucked shacket provide readable vertical layering; actual oversized-inner clearance is unknown. A plain centre leaves the check, single patch pocket and denim utility pockets enough separation. The contrast-led casual utility direction is especially coherent, though the chest and thigh pockets still add visual weight.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "sand-tee--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Warm sand, forest frame",
+        "mood": "everyday",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Golden sand offers a restrained warm centre against cooler dark olive checks and neutral black cargo denim. The medium-light inner separates the open edges while remaining less graphic than cloud white. A tucked crew centre beneath the untucked shacket clarifies the waist; fabric clearance and actual hem length are unknown. Smooth sand avoids texture competition with broad checks and utility-pocket detail. The earth-toned utility language is strong, with warmth intentionally leading rather than pretending the near-black outer alone provides enough contrast.",
+        "score": 0,
+        "status": "held",
+        "principle": "Plain tucked crew centre beneath open checks",
+        "focalPoint": "The Sand long sleeve centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          26,
+          16,
+          16,
+          12,
+          13
+        ],
+        "note": "Golden sand offers a restrained warm centre against cooler dark olive checks and neutral black cargo denim. The medium-light inner separates the open edges while remaining less graphic than cloud white. A tucked crew centre beneath the untucked shacket clarifies the waist; fabric clearance and actual hem length are unknown. Smooth sand avoids texture competition with broad checks and utility-pocket detail. The earth-toned utility language is strong, with warmth intentionally leading rather than pretending the near-black outer alone provides enough contrast.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "lilac-tee--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Lilac through dark checks",
+        "mood": "statement",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Pale lilac forms a deliberately soft cool accent against muted olive and near-black; black cargo denim anchors the less conventional mix. The light central strip gives the checks a clear frame without demanding high saturation. Open vertical edges over a tucked smooth crew retain coherent layering, with actual oversized-inner clearance unknown. Plain lilac prevents another woven pattern, although the gentle pastel and practical patch/cargo pockets create a real soft-versus-utility tension. That tension gives character rather than establishing a universal colour rule.",
+        "score": 0,
+        "status": "held",
+        "principle": "Plain tucked crew centre beneath open checks",
+        "focalPoint": "The Lilac long sleeve centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          16,
+          11,
+          13
+        ],
+        "note": "Pale lilac forms a deliberately soft cool accent against muted olive and near-black; black cargo denim anchors the less conventional mix. The light central strip gives the checks a clear frame without demanding high saturation. Open vertical edges over a tucked smooth crew retain coherent layering, with actual oversized-inner clearance unknown. Plain lilac prevents another woven pattern, although the gentle pastel and practical patch/cargo pockets create a real soft-versus-utility tension. That tension gives character rather than establishing a universal colour rule.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "red-tee--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Brick inside olive checks",
+        "mood": "statement",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Brick red is the stronger warm accent beside subdued olive and black; it can work because the denim remains neutral, not because red and green automatically deserve points. Red competes somewhat with the broad check for focal attention despite the dark outer frame. Tucked inner and open untucked shacket keep the construction readable, while unknown inner bulk limits confidence. Smooth red cloth avoids a second pattern, but checks plus chest and cargo pockets already carry detail. The statement utility reading is workable with a clear reservation about two competing focal signals.",
+        "score": 0,
+        "status": "held",
+        "principle": "Plain tucked crew centre beneath open checks",
+        "focalPoint": "The Brick red long sleeve centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          23,
+          15,
+          15,
+          11,
+          12
+        ],
+        "note": "Brick red is the stronger warm accent beside subdued olive and black; it can work because the denim remains neutral, not because red and green automatically deserve points. Red competes somewhat with the broad check for focal attention despite the dark outer frame. Tucked inner and open untucked shacket keep the construction readable, while unknown inner bulk limits confidence. Smooth red cloth avoids a second pattern, but checks plus chest and cargo pockets already carry detail. The statement utility reading is workable with a clear reservation about two competing focal signals.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "konoha-leaf-long-sleeve--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Forest and cream inside olive checks",
+        "mood": "statement",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. The Konoha Leaf tee contributes a cream centre, beige/taupe yoke and forest-green collar beneath muted olive and black checks, anchored by black cargo denim. Related subdued greens and warm pale panels give intentional colour links without treating the tee as one green swatch. The cream centre clarifies the open front, though its curved contrast stitching and small chest emblem share attention with the outer check. A tucked oversized crew under an open untucked shacket preserves layer order; actual sleeve and torso clearance are unknown. Colour-block panels, curved seams, embroidery, broad checks and utility pockets create more competing detail than a plain white or sand inner. The result is a considered graphic utility outfit, held from curation rather than structurally excluded for being busier.",
+        "score": 0,
+        "status": "held",
+        "principle": "Retained multicolour tucked crew beneath open checks",
+        "focalPoint": "The Konoha Leaf oversized full-sleeve T-shirt centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          26,
+          17,
+          15,
+          10,
+          12
+        ],
+        "note": "The Konoha Leaf tee contributes a cream centre, beige/taupe yoke and forest-green collar beneath muted olive and black checks, anchored by black cargo denim. Related subdued greens and warm pale panels give intentional colour links without treating the tee as one green swatch. The cream centre clarifies the open front, though its curved contrast stitching and small chest emblem share attention with the outer check. A tucked oversized crew under an open untucked shacket preserves layer order; actual sleeve and torso clearance are unknown. Colour-block panels, curved seams, embroidery, broad checks and utility pockets create more competing detail than a plain white or sand inner. The result is a considered graphic utility outfit, held from curation rather than structurally excluded for being busier.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "light-blue-long-sleeve--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Pale blue under olive checks",
+        "mood": "everyday",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Pale light blue supplies a cool supporting centre against desaturated olive checks; black denim keeps the third field neutral. Its light value defines the open front without making the olive squares disappear. A tucked crew centre and open shacket retain a clear vertical structure; oversized-inner clearance is unknown. Smooth uniform fabric stays quieter than the check and utility-pocket detail. The cool accent is considered casual contrast, with a slightly less unified earth-toned character than sand and no claim that photographic colour is a calibrated dye match.",
+        "score": 0,
+        "status": "held",
+        "principle": "Plain tucked crew centre beneath open checks",
+        "focalPoint": "The Light blue smooth long sleeve centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          16,
+          12,
+          12
+        ],
+        "note": "Pale light blue supplies a cool supporting centre against desaturated olive checks; black denim keeps the third field neutral. Its light value defines the open front without making the olive squares disappear. A tucked crew centre and open shacket retain a clear vertical structure; oversized-inner clearance is unknown. Smooth uniform fabric stays quieter than the check and utility-pocket detail. The cool accent is considered casual contrast, with a slightly less unified earth-toned character than sand and no claim that photographic colour is a calibrated dye match.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "baby-pink-long-sleeve--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Blush framed by olive checks",
+        "mood": "statement",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Muted baby pink introduces a soft warm accent to the olive and black frame rather than another vivid field. Its pale value makes the tucked centre clear above dark cargo denim. Open outer edges support that hierarchy, though actual oversized-inner clearance and hem proportions remain unknown. Smooth pink cloth is quiet beside broad checks, but the soft centre and practical chest/thigh pockets create a deliberate detail-language contrast. The softened utility direction is considered, not a claim that extra layers or pastel colour always improve an outfit.",
+        "score": 0,
+        "status": "held",
+        "principle": "Plain tucked crew centre beneath open checks",
+        "focalPoint": "The Baby pink oversized full sleeve centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          25,
+          17,
+          16,
+          11,
+          12
+        ],
+        "note": "Muted baby pink introduces a soft warm accent to the olive and black frame rather than another vivid field. Its pale value makes the tucked centre clear above dark cargo denim. Open outer edges support that hierarchy, though actual oversized-inner clearance and hem proportions remain unknown. Smooth pink cloth is quiet beside broad checks, but the soft centre and practical chest/thigh pockets create a deliberate detail-language contrast. The softened utility direction is considered, not a claim that extra layers or pastel colour always improve an outfit.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    },
+    "navy-blue-long-sleeve--black-cargos--outer-olive-black-checked-shacket": {
+      "recommendation": {
+        "title": "Midnight inside olive checks",
+        "mood": "minimal",
+        "reason": "Held from the existing curated recommendation edit; no exact dedicated editorial or personal rating is inferred. Dark navy adds a restrained cool note beside olive and near-black, but all three fields including black cargo denim remain close in depth. The broad check supplies more focus than the low-contrast centre, so the open front can read compressed. Tucked smooth crew and untucked shacket retain intentional layer order while unknown inner bulk limits silhouette confidence. Plain navy does not add another pattern, yet the patch and cargo pockets must carry separation that colour does not. This dark utility study has character but is held below the lighter-centred alternatives.",
+        "score": 0,
+        "status": "held",
+        "principle": "Plain tucked crew centre beneath open checks",
+        "focalPoint": "The Navy blue oversized full sleeve centre and open checked frame"
+      },
+      "assessment": {
+        "points": [
+          23,
+          12,
+          15,
+          11,
+          12
+        ],
+        "note": "Dark navy adds a restrained cool note beside olive and near-black, but all three fields including black cargo denim remain close in depth. The broad check supplies more focus than the low-contrast centre, so the open front can read compressed. Tucked smooth crew and untucked shacket retain intentional layer order while unknown inner bulk limits silhouette confidence. Plain navy does not add another pattern, yet the patch and cargo pockets must carry separation that colour does not. This dark utility study has character but is held below the lighter-centred alternatives.",
+        "version": "valet-fashion-v39-olive-check",
+        "reviewed": "2026-12-24",
+        "reviewer": "GitHub Copilot; original locally reviewed olive-check worker handoff; model identifier unavailable",
+        "evidence": "Metadata-led five-component menswear review, with locally inspected supplied garment-only reference and independently generated product, open and closed-tucked construction references. Closed-untucked photograph unavailable after image-tool filter rejection. Unknown size, fibre, weight, dimensions and fit. No model, pose, footwear, lighting or background points. Not a personal rating."
+      }
+    }
+  }
+}

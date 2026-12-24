@@ -9,6 +9,7 @@ import yuji from './yuji-style.json' with { type: 'json' };
 import spiderManStitched from './spider-man-stitched-style.json' with { type: 'json' };
 import { konohaLeafId } from './konoha-leaf-data';
 import ben10AlienForce from './ben-10-alien-force-style.json' with { type: 'json' };
+import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 
 export { scoreEdition, scoreRubric };
 
@@ -46,6 +47,7 @@ export function fashionReview(outfit: Outfit) {
     ? ` Owner correction, 22 December 2026: this smooth full-sleeve crew has an oversized cut. The existing component points and reasoning are the pre-correction snapshot, not recalibrated scores.${mode === 'layered' ? ' Oversized inner bulk and clearance beneath the half-sleeve outer need reassessment; the outer still conceals most inner fabric.' : outfitTuck(outfit) === 'untucked' ? ' The loose straight hem and its actual length need reassessment against the selected trousers.' : ' Tucked oversized fabric can add waist bulk; actual tuck clearance needs reassessment.'} Exact dimensions and personal fit remain unknown; older regular-fit wording is not the current garment fact.`
     : '';
   const denimCorrection = cargoDenim.ownerCorrectedIds.includes(outfit.bottomId)
+    && authored?.version !== 'valet-fashion-v39-olive-check'
     && authored?.version !== 'valet-fashion-v27-cargo-denim-correction'
     && authored?.version !== 'valet-fashion-v30-cosplay'
     && authored?.version !== 'valet-fashion-v31-raimon'
@@ -79,7 +81,9 @@ export function fashionReview(outfit: Outfit) {
       : cutCorrection ? 'Owned pairing / cut reassessment pending'
       : denimCorrection ? 'Owned pairing / denim reassessment pending'
       : outfit.outerId ? 'Owned layering / authored assessment' : 'Owned pairing / AI editorial',
-    scope: (outfit.topId === konohaLeafId
+    scope: (outfit.topId === oliveCheckStyle.garment.id || outfit.outerId === oliveCheckStyle.garment.id
+      ? `${oliveCheckStyle.limits} Scores this ${outfit.outerId ? 'exact plain crew inner beneath the open checked outer' : `closed full-button shirt with its ${outfitTuck(outfit)} hem`} and owner-authorized black cargo denim, not model, footwear, pose, skin, lighting or photographic polish. Component points are metadata-led authored judgments; no personal stars are inferred.`
+      : outfit.topId === konohaLeafId
       ? 'Scores the owned oversized Konoha Leaf full-sleeve crew tee with cream/off-white curved front, beige/taupe panels and back, forest-green sleeves, collar and cuffs, dark contrast seams and embroidered chest emblem, with the exact selected bottom and optional compatible open shacket. Both standalone hems; shacket inner tucked and outer open. No ordinary half-over-full or closed costume layers. Size, fibre, weight, dimensions and personal fit unknown. Retained photographic cut, texture, seams and pockets remain approximate; top panels and emblem are not recoloured. Not footwear, model, pose, skin, lighting or a worn-fit photograph.'
       : outfit.topId === ben10AlienForce.garmentId
       ? 'Scores the metadata-described owned closed green Ben 10: Alien Force jacket with white wearer-left stripe and 10 patch, two white wearer-right forearm bands, black collar and zipper tape, and the actual selected dark indigo or black cargo jeans. Standalone untucked straight hem; no selectable inner or extra outer. One unchanged shared photograph retains pictured black-denim geometry and colour for the dark-indigo selection; actual product boards and separate personal ratings/export identities remain. Listing-attributed fleece is not verified fibre, weight or drape. No photographs inspected for this assessment. Not personal fit, model, Omnitrix, accessories, pose, footwear or lighting.'

@@ -54,7 +54,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
       });
     }
     for (const outer of shacketOuters()) {
-      expect(looks.filter(look => look.outerId === outer.id)).toHaveLength(9);
+      expect(looks.filter(look => look.outerId === outer.id)).toHaveLength(outer.id === 'olive-black-checked-shacket' ? 0 : 9);
     }
     expect(validOutfit({ topId: 'reference-short-tee', bottomId })).toBe(false);
     expect(validOutfit({ topId: 'olive-ribbed', bottomId })).toBe(false);

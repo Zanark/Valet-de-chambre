@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "https://zanark.github.io/Valet-de-chambre/",
-  "policy": "The owner's later correction stops the old serial dispatch queue. The already-running navy request was allowed to finish; the three remaining complete requests must use one explicit combined Action.",
+  "policy": "The owner stops serial dispatches and subsequently reduces olive-check to its ten available looks. All four remaining reviewed requests now share one corrected Action; preparation alone is not public installation.",
   "completed": [
     {
       "id": "mint-mandarin-popover-shirt",
@@ -31,11 +31,19 @@
   "remainingBatch": [
     "blue-ivory-checked-shacket",
     "deep-black-collared-popover-shirt",
-    "light-brown-slub-mandarin-shirt"
+    "light-brown-slub-mandarin-shirt",
+    "olive-black-checked-shacket"
   ],
-  "blocked": {
+  "historicalBlockedScope": {
     "id": "olive-black-checked-shacket",
-    "reason": "Incomplete required photographic construction package; no substitution, retry or incomplete publication authorized."
+    "reason": "Original eleven-look request lacked its closed-untucked photograph. Retain the failed attempt; no retry or substitute image.",
+    "supersededBy": "Owner explicitly retains only ten: closed/tucked plus all nine open inners including Konoha. All ten reviewed previews and three products reproduce exactly."
+  },
+  "failedBatch": {
+    "run": "https://github.com/Zanark/Valet-de-chambre/actions/runs/51542203074",
+    "source": "27cedbc226dab2104a9d907eb3f4ae3429a112ce",
+    "result": "Plan and three preparations succeeded; validation failed on the stale olive Mandarin product URL expectation. Publication and deployment were skipped.",
+    "repair": "Correct the exact revised asset expectation without dropping exhaustive board assertions; qualify all four reviewed packages together."
   },
   "limits": "Actual public bytes and hosted qualification are distinct from a new public browser journey or human appearance approval. Remaining batch publication, final image custody and new frozen document production are not established by this checkpoint."
 }

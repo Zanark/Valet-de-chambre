@@ -5,7 +5,7 @@ import type { Preferences } from './storage';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
-import { photographicPreviewPending, photoTemplateFor } from './outfit-template';
+import { missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
 
 export type PreferenceExportInput = {
@@ -37,7 +37,8 @@ function exportCatalogue() {
     choices: outfitCombinations().map(outfit => {
       const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
       const recipe = recipes.get(key);
-      const template = recipe && !recipe.images && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
+      const unavailable = recipe ? missingOliveCheckTemplate(recipe) : undefined;
+      const template = recipe && !recipe.images && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
       return {
         key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         combinationKey: garmentCombinationKey(outfit),
@@ -50,6 +51,7 @@ function exportCatalogue() {
           ...(template.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
           approximate: true, limits: template.limits, generatedImageFiles: 0,
         } : null,
+        ...(unavailable ? { templateUnavailable: unavailable } : {}),
         fashionAssessment: fashionReview(outfit),
         recommendation: {
           title: recommendation.title, status: recommendation.status, rank: recommendation.score,

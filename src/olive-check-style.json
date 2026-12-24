@@ -1,0 +1,30 @@
+{
+  "garment": {
+    "id": "olive-black-checked-shacket",
+    "category": "outerwear",
+    "model": "shacket",
+    "neckline": "spread",
+    "texture": "checks",
+    "color": "#343b2d",
+    "family": "olive",
+    "size": null
+  },
+  "innerIds": [
+    "charcoal-tee",
+    "white-tee",
+    "sand-tee",
+    "lilac-tee",
+    "red-tee",
+    "light-blue-long-sleeve",
+    "baby-pink-long-sleeve",
+    "navy-blue-long-sleeve",
+    "konoha-leaf-long-sleeve"
+  ],
+  "bottomIds": ["black-cargos"],
+  "closedHems": ["tucked"],
+  "templatePrefix": "olive-check",
+  "retainedInnerId": "konoha-leaf-long-sleeve",
+  "limits": "One owned dark olive/black large-check full-button spread-collar shacket, with one wearer-left open patch chest pocket, full sleeves and button cuffs, and a curved hem. Closed shirt and open shacket are distinct styling identities of the same physical garment. Only Black cargo jeans are authorized. Open styling uses one existing qualified crew inner tucked beneath the open untucked outer: eight plain smooth crews or the retained multicolour Konoha Leaf tee. Size, fibre, weight, dimensions and personal fit are unknown. Reused fictional-model photographs preserve photographed checks, pocket and construction without outer recolouring; Konoha Leaf uses a separate photograph retaining its multicolour tee without top recolouring. Colour, check scale, drape, motif and cargo-pocket geometry remain approximate. Not a dedicated exact-outfit editorial, worn-fit photograph or personal likeness.",
+  "excluded": "All other bottoms are owner-excluded. Henleys, ribbed/waffle tops, half sleeves, hoodies, sweatshirts and other outers are outside the existing qualified crew-inner edit; this is not a universal incompatibility claim. The already eligible multicolour Konoha Leaf inner is retained using its own photograph, never flattened to one colour.",
+  "presentation": "Clean, neatly pressed presentation. Temporary reference creases are not garment design; preserve real checks, weave, seams, silhouette and natural drape."
+}

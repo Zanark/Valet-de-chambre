@@ -134,10 +134,15 @@ export async function explorePiece(page: Page, id: string): Promise<void> {
   if (await piece.getAttribute('aria-pressed') !== 'true') await click(page, piece);
 }
 export async function chooseShacket(page: Page, outerId: string, topId = 'white-tee', bottom: 'cargo' | 'denim' = 'cargo'): Promise<void> {
-  const family = await openStyle(page, 'autumn-shacket');
-  await family.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(outerId);
-  await family.locator('[data-gallery-shirt="autumn-shacket"]').selectOption(topId);
-  await click(page, family.locator(`[data-style="shacket-${bottom}"]`));
+  const olive = outerId === 'olive-black-checked-shacket';
+  if (olive && bottom !== 'cargo') throw new Error('Olive checks support black cargo jeans only.');
+  const style = olive ? 'olive-check-open' : 'autumn-shacket';
+  const family = await openStyle(page, style);
+  const outer = family.locator(`[data-gallery-outerwear="${style}"]`);
+  if (olive) await expect(outer).toHaveValue(outerId);
+  else await outer.selectOption(outerId);
+  await family.locator(`[data-gallery-shirt="${style}"]`).selectOption(topId);
+  await click(page, family.locator(`[data-style="${olive ? style : `shacket-${bottom}`}"]`));
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', outerId);
 }

@@ -14,13 +14,15 @@ import { preferenceExport } from '../src/preferences-export';
 import { wardrobeCounts } from './wardrobe-counts';
 import registry from '../src/outfit-photo-templates.json' with { type: 'json' };
 import { blueIvoryCheckId, blueIvoryBottom } from '../src/blue-ivory-check';
+import oliveCheck from '../src/olive-check-style.json' with { type: 'json' };
 
 const bottoms = ['blue-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans',
   'indigo-cargo-jeans', 'beige-pleated-joggers', 'black-pleated-joggers', 'navy-blue-pleated-joggers',
   'olive-green-pleated-joggers', 'brown-pleated-joggers', 'grey-pleated-joggers'];
 const outers = ['navy-corduroy-shacket', 'grey-red-checked-shirt', 'red-grey-checked-shacket', 'blue-denim-shacket', 'black-corduroy-shacket'];
-const looks = outfitCombinations().filter(o => o.topId === id && o.outerId !== blueIvoryCheckId);
-const recipes = outfitCatalogue().flatMap(g => g.variants).filter(r => r.garmentIds[0] === id && !r.garmentIds.includes(blueIvoryCheckId));
+const separatelyReviewedOuters = new Set([blueIvoryCheckId, oliveCheck.garment.id]);
+const looks = outfitCombinations().filter(o => o.topId === id && !separatelyReviewedOuters.has(o.outerId ?? ''));
+const recipes = outfitCatalogue().flatMap(g => g.variants).filter(r => r.garmentIds[0] === id && !r.garmentIds.some(piece => separatelyReviewedOuters.has(piece)));
 const standalone: Outfit = { topId: id, bottomId: 'black-cargos' };
 
 describe('Konoha Leaf rules and identities', () => {
@@ -34,10 +36,10 @@ describe('Konoha Leaf rules and identities', () => {
     expect(recipes).toHaveLength(84);
     expect(new Set(recipes.flatMap(r => r.privateOutfitKeys))).toEqual(new Set(expected));
     expect(outfitCatalogue().filter(g => g.variants[0].garmentIds[0] === id &&
-      !g.variants[0].garmentIds.includes(blueIvoryCheckId))).toHaveLength(72);
+      !g.variants[0].garmentIds.some(piece => separatelyReviewedOuters.has(piece)))).toHaveLength(72);
     expect(looks.every(o => validOutfit(o) && !outfitUsesReference(o) && !hasOutfitArtwork(o))).toBe(true);
     expect(shacketInners().some(g => g.id === id)).toBe(true);
-    expect(shacketOuters().filter(g => g.id !== blueIvoryCheckId).map(g => g.id)).toEqual(outers);
+    expect(shacketOuters().filter(g => !separatelyReviewedOuters.has(g.id)).map(g => g.id)).toEqual(outers);
     expect(new Set(shacketBottoms().map(g => g.id))).toEqual(new Set(bottoms));
     for (const bottom of wardrobe.filter(g => g.category === 'bottom')) {
       expect(validOutfit({ topId: id, bottomId: bottom.id })).toBe(bottoms.includes(bottom.id));
@@ -48,11 +50,12 @@ describe('Konoha Leaf rules and identities', () => {
       expect(validOutfit({ topId: id, bottomId: bottom.id, layered: true })).toBe(false);
       for (const outer of wardrobe.filter(g => g.category !== 'bottom')) {
         expect(validOutfit({ topId: id, bottomId: bottom.id, outerId: outer.id }))
-          .toBe(outer.id === blueIvoryCheckId ? blueIvoryBottom(bottom) : bottoms.includes(bottom.id) && outers.includes(outer.id));
+          .toBe(outer.id === blueIvoryCheckId ? blueIvoryBottom(bottom) : outer.id === oliveCheck.garment.id
+            ? oliveCheck.bottomIds.includes(bottom.id) : bottoms.includes(bottom.id) && outers.includes(outer.id));
       }
     }
     expect(carpenterInners().some(g => g.id === id)).toBe(false);
-    expect(garmentLooks(id).filter(look => look.outerId !== blueIvoryCheckId)).toHaveLength(84);
+    expect(garmentLooks(id).filter(look => !separatelyReviewedOuters.has(look.outerId ?? ''))).toHaveLength(84);
   });
 
   it('uses the ordinary crew family, description search and actual matcher without copying cosplay identities', () => {
@@ -187,7 +190,7 @@ describe('Konoha Leaf parent completion gates', () => {
     expect(looks.some(o => describeOutfit(o).status === 'recommended')).toBe(true);
     expect(recommendations().some(o => o.topId === id)).toBe(false);
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] });
-    const choices = handoff.outfitChoices.filter(c => c.outfit.topId === id && c.outfit.outerId !== blueIvoryCheckId);
+    const choices = handoff.outfitChoices.filter(c => c.outfit.topId === id && !separatelyReviewedOuters.has(c.outfit.outerId ?? ''));
     expect(choices).toHaveLength(84);
     expect(new Set(choices.map(c => c.key))).toEqual(new Set(looks.map(outfitKey)));
     expect(choices.every(c => c.template?.masks.top === undefined && c.template?.masks.bottom)).toBe(true);

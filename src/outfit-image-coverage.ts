@@ -3,7 +3,8 @@ import brandEdition from './editorial-brand.json' with { type: 'json' };
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { fashionDirections, fashionOutfit } from './fashion';
 import { garmentImageName } from './garment-art';
-import { carpenterCombinations, coloredShirtCombinations, coloredShirtTops, cosplayCombinations, isCosplayOutfit, mandarinCombinations, mandarinTops, outfitEditorialTitle } from './wardrobe';
+import { carpenterCombinations, coloredShirtCombinations, coloredShirtTops, cosplayCombinations, isCosplayOutfit, mandarinCombinations, mandarinTops, oliveCheckClosedCombinations, outfitEditorialTitle } from './wardrobe';
+import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor, standaloneHems } from './standalone-cosplay';
 import { konohaLeafId } from './konoha-leaf-data';
@@ -43,6 +44,8 @@ export function outfitImageCoverage(includeRetired = false) {
         : standalone.styling }
       : match && isCosplayOutfit(match.outfit)
       ? { outerId: garmentIds[1]!, styling: `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${hem}` }
+      : garmentIds.length === 2 && garmentIds[0] === oliveCheckStyle.garment.id
+      ? { styling: `Closed full-button spread-collar shirt / ${hem}` }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
       ? { outerId: garmentIds[1]!, styling: 'Inner tucked / outer open, untucked' } : {};
     return {
@@ -85,6 +88,7 @@ export function outfitImageCoverage(includeRetired = false) {
     ...longSleeves.filter(inner => inner.id !== konohaLeafId).flatMap(inner => halfSleeves.flatMap(outer => bottoms.map(bottom =>
       entry([inner.id, outer.id, bottom.id], null)))),
     ...shacketCombinations().map(outfit => entry(outfitGarmentIds(outfit), null)),
+    ...oliveCheckClosedCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...hoodieCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...sweatshirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...mandarinCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),

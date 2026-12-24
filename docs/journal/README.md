@@ -1,5 +1,23 @@
 # A wardrobe, not a shopping list
 
+## 24 December 2026 - Ten looks without a shortcut
+
+Living **v205-ten-looks-without-a-shortcut** has228scenes/189sources/
+218coverage rows through15:28:04.296532IST. The olive package retains the
+closed/tucked look and all nine open inners, including Konoha; thirteen
+reviewed rasters reproduce exactly. Four unchanged packets integrate privately
+to86. Forty Action/six preparation guards pass. Final complete qualification
+passes build202domains/environment1/garment34/tools1. Earlier scope
+assumptions, native profiling, failed persistence and the old generic Autumn
+helper remain in the story. Hosted retry and deployment are still separate;
+no new PDF or human approval.
+
+Production compatibility is explicit: the generic renderer rejects the
+living source's historical seven-digit timestamps, `.todo`/`.ts` references
+and `limited` capability vocabulary without explicit project-specific handling.
+The bare-validator attempt is not recorded as a strict render pass, and no
+frozen edition is replaced by these manuscript updates.
+
 ## 24 December 2026 - The thumbnail was not the outfit
 
 Living **v204-the-thumbnail-was-not-the-outfit** has227scenes/188sources/

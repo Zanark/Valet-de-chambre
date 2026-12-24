@@ -1114,5 +1114,33 @@
     },
     "colourScale": 0.68,
     "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
+  },
+  "olive-check-closed-tucked": {
+    "family": "olive-check-closed-tucked",
+    "photo": "editorial/templates/olive-check/closed-tucked.webp",
+    "sha256": "6fdbbf7db1e578360b3324c6c334d42cc0a7062d29cfd54fc1cfda03774a759c",
+    "masks": {
+      "bottom": "editorial/templates/olive-check/closed-tucked-bottom-mask.png"
+    },
+    "limits": "New generated reusable fictional-model construction reference, not a dedicated exact-outfit editorial. Photographed muted olive/black checks, spread collar, single wearer-left patch pocket and full button cuffs are retained without recolouring. Straight black cargo-denim geometry and check scale are approximate. Closed tucked shirt; the separately required untucked base is currently unavailable."
+  },
+  "olive-check-open": {
+    "family": "olive-check-open",
+    "photo": "editorial/templates/olive-check/open.webp",
+    "sha256": "f7cf0b20629d34092114cedad6bc1c9446165f9aa9308fbf17a08078ba3157de",
+    "masks": {
+      "top": "editorial/templates/olive-check/open-top-mask.png",
+      "bottom": "editorial/templates/olive-check/open-bottom-mask.png"
+    },
+    "limits": "New generated reusable fictional-model construction reference, not a dedicated exact-outfit editorial. Photographed muted olive/black checks, spread collar, single wearer-left patch pocket and full button cuffs are retained without recolouring. Straight black cargo-denim geometry and check scale are approximate. Open full-button shacket, untucked; only the smooth crew-inner centre and black cargo jeans are masked."
+  },
+  "olive-check-open-konoha": {
+    "family": "olive-check-open-konoha",
+    "photo": "editorial/templates/olive-check/open-konoha.webp",
+    "sha256": "4b01f0fbfda5a87afebb49f2738763de93c940749a0f8324881088f77847a0ed",
+    "masks": {
+      "bottom": "editorial/templates/olive-check/open-konoha-bottom-mask.png"
+    },
+    "limits": "Separate generated photographic construction base, edited once to correct an initially untucked inner. Open olive/black checked shacket and tucked multicolour Konoha Leaf crew retained unchanged without top or outer recolouring; only black denim is masked. Cream panel, taupe yoke, forest-green collar, curved stitching and abstract leaf-like embroidered motif are approximate, not exact licensed artwork, garment photography or fit evidence. Clean neatly pressed presentation retains actual check weave, seams and natural drape. Complete face and shoes reviewed; pose uniqueness remains paused."
   }
 }

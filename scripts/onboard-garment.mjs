@@ -50,6 +50,8 @@ const coloredShirtsStyle = read(join(root, 'src/colored-shirts-style.json'));
 const qualifiedColoredShirt = garment => garment.category === 'top'
   && Object.entries(coloredShirtsStyle.garment).every(([key, value]) => garment[key] === value)
   && garment.texture === undefined && garment.size === null;
+const oliveCheckStyle = read(join(root, 'src/olive-check-style.json'));
+const qualifiedOliveCheck = garment => Object.entries(oliveCheckStyle.garment).every(([key, value]) => garment[key] === value);
 const qualifiedMandarin = garment => {
   const descriptor = mandarinStyle.garments.find(item => item.id === garment.id);
   return descriptor && garment.category === 'top' && garment.model === mandarinStyle.model
@@ -69,6 +71,7 @@ function qualifiedShacket(garment) {
   if (garment.id === blueIvoryStyle.id) return garment.category === 'outerwear'
     && garment.model === 'shacket' && garment.neckline === 'spread' && garment.texture === 'checks'
     && garment.color === blueIvoryStyle.color && garment.family === blueIvoryStyle.family && garment.size === null;
+  if (garment.id === oliveCheckStyle.garment.id) return qualifiedOliveCheck(garment);
   const checked = checkedOvershirts[garment.id];
   return garment.category === 'outerwear' && garment.model === 'shacket' && garment.neckline === 'spread'
     && (checked ? garment.texture === 'checks' && garment.color === checked.color && garment.family === checked.family
@@ -162,6 +165,26 @@ export function recipes(garment, owned) {
       })),
     ]);
   }
+  if (garment.id === oliveCheckStyle.garment.id) {
+    if (!qualifiedOliveCheck(garment)) fail('Unsupported olive/black checked dual-use construction.');
+    return owned.filter(bottom => oliveCheckStyle.bottomIds.includes(bottom.id) && bottom.model === 'cargo'
+      && bottom.texture === 'denim' && bottom.category === 'bottom').flatMap(bottom => [
+      ...oliveCheckStyle.closedHems.map(hem => ({
+        key: `${garment.id}--${bottom.id}${hem === 'untucked' ? '--untucked' : ''}`,
+        outfit: { topId: garment.id, bottomId: bottom.id, ...(hem === 'untucked' ? { tuck: hem } : {}) },
+        hem, template: `${oliveCheckStyle.templatePrefix}-closed-${hem}`,
+        garmentIds: [garment.id, bottom.id], smoothHenley: false,
+      })),
+      ...owned.filter(inner => oliveCheckStyle.innerIds.includes(inner.id) && inner.category === 'top'
+        && inner.model === 'long-sleeve' && !inner.texture && (inner.neckline ?? 'crew') === 'crew')
+        .map(inner => ({
+          key: `${inner.id}--${bottom.id}--outer-${garment.id}`,
+          outfit: { topId: inner.id, bottomId: bottom.id, outerId: garment.id },
+          hem: null, template: `${oliveCheckStyle.templatePrefix}-open${inner.id === oliveCheckStyle.retainedInnerId ? '-konoha' : ''}`,
+          garmentIds: [inner.id, garment.id, bottom.id], smoothHenley: false,
+        })),
+    ]);
+  }
   if (garment.model === mandarinStyle.model) {
     if (!qualifiedMandarin(garment)) fail('Unsupported mandarin construction.');
     const descriptor = mandarinStyle.garments.find(item => item.id === garment.id);
@@ -221,7 +244,8 @@ export function recipes(garment, owned) {
         looks.push({ topId: top.id, bottomId: garment.id, layered: true, shortSleeveColor: colour });
       }
     }
-    for (const outer of all.filter(item => qualifiedShacket(item) && item.id !== blueIvoryStyle.id)) for (const inner of all.filter(item => shacketStyle.innerIds.includes(item.id)
+    for (const outer of all.filter(item => qualifiedShacket(item) && item.id !== blueIvoryStyle.id
+      && item.id !== oliveCheckStyle.garment.id)) for (const inner of all.filter(item => shacketStyle.innerIds.includes(item.id)
       && item.model === 'long-sleeve' && !item.texture && (item.neckline ?? 'crew') === 'crew')) {
       looks.push({ topId: inner.id, bottomId: garment.id, outerId: outer.id });
     }
@@ -290,7 +314,8 @@ export function recipes(garment, owned) {
   }
   if (garment.model === 'long-sleeve' && shacketStyle.innerIds.includes(garment.id)
     && !garment.texture && (garment.neckline ?? 'crew') === 'crew') {
-    for (const outer of all.filter(item => item.category === 'outerwear' && item.model === 'shacket' && item.id !== blueIvoryStyle.id)) {
+    for (const outer of all.filter(item => item.category === 'outerwear' && item.model === 'shacket'
+      && item.id !== blueIvoryStyle.id && item.id !== oliveCheckStyle.garment.id)) {
       for (const bottom of shacketBottoms) {
         looks.push({ topId: garment.id, bottomId: bottom.id, outerId: outer.id });
       }

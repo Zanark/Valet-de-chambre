@@ -51,8 +51,13 @@ import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { wardrobeCounts } from './wardrobe-counts';
 import { pleatedJoggerIds } from '../src/pleated-jogger-data';
 import { konohaLeafId } from '../src/konoha-leaf-data';
+import oliveCheck from '../src/olive-check-style.json';
 
 const look: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' };
+const expectedOpenCount = shacketOuters().reduce((count, outer) => count + (outer.id === oliveCheck.garment.id
+  ? oliveCheck.innerIds.filter(id => wardrobe.some(piece => piece.id === id)).length
+  : outer.id === blueIvory.id ? blueIvory.innerIds.length * blueIvory.bottomIds.length
+  : shacketInners().length * shacketBottoms().length), 0);
 
 describe('owned full-sleeve outerwear domain', () => {
   it('uses a distinct canonical ordered identity and leaves historical defaults intact', () => {
@@ -74,9 +79,7 @@ describe('owned full-sleeve outerwear domain', () => {
     expect(shacketInners().map(inner => inner.id)).toEqual([...style.innerIds, konohaLeafId].filter(id => wardrobe.some(g => g.id === id)));
     expect(shacketBottoms().map(bottom => bottom.id)).toEqual([...style.bottomIds,
       ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id), ...pleatedJoggerIds]);
-    const restricted = shacketOuters().some(outer => outer.id === blueIvory.id);
-    expect(shacketCombinations()).toHaveLength((shacketOuters().length - Number(restricted)) * shacketInners().length * shacketBottoms().length
-      + (restricted ? blueIvory.innerIds.length * blueIvory.bottomIds.length : 0));
+    expect(shacketCombinations()).toHaveLength(expectedOpenCount);
     expect(shacketCombinations().every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(shacketCombinations());
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {

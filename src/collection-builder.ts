@@ -7,11 +7,13 @@ import { konohaLeafId } from './konoha-leaf-data';
 import { outfitCatalogue } from './outfit-catalogue';
 import { photoTemplateFor, photographicPreviewPending } from './outfit-template';
 import { blueIvoryCheckId } from './blue-ivory-check';
+import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const matchableSets = new Map<string, Outfit[]>();
 for (const outfit of ownedLooks) {
-  if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
+  if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
+    || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
     || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
@@ -81,7 +83,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
     repository: 'https://github.com/Zanark/Valet-de-chambre',
     sourceSite,
     selection: {
-      garmentIds: pieces.map(item => item.id),
+      garmentIds: styling ? outfitGarmentIds(styling) : pieces.map(item => item.id),
       status: match ? 'catalogued' : 'missing',
       matchedOutfitKey: match ? outfitKey(match) : null,
       ...(styling?.outerId ? { outerId: styling.outerId, requestedOutfitKey: outfitKey(styling),

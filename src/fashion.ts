@@ -1,4 +1,5 @@
-import { coloredShirtBottoms, coloredShirtTops, getGarment, hoodieBottoms, hoodieTops, mandarinBottoms, mandarinTops, outfitMode, outfitUsesReference, shacketInners, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import { coloredShirtBottoms, coloredShirtTops, getGarment, hoodieBottoms, hoodieTops, mandarinBottoms, mandarinTops, oliveCheckGarment, oliveCheckInners, outfitMode, outfitUsesReference, shacketInners, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import coloredShirtsStyle from './colored-shirts-style.json' with { type: 'json' };
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
@@ -39,6 +40,8 @@ export function halfSleeveColours() {
 function shirtsFor(outfit: Outfit) {
   if (outfit.topId === blueIvoryCheckId) return [getGarment(blueIvoryCheckId)];
   if (outfit.outerId === blueIvoryCheckId) return wardrobe.filter(blueIvoryInner);
+  if (outfit.topId === oliveCheckStyle.garment.id) return oliveCheckGarment() ? [oliveCheckGarment()!] : [];
+  if (outfit.outerId === oliveCheckStyle.garment.id) return oliveCheckInners();
   if (standaloneCosplayFor(outfit.topId)) return [getGarment(outfit.topId)];
   const cosplay = cosplayLookFor(outfit.outerId);
   if (cosplay) return cosplay.innerIds.map(getGarment);
@@ -65,12 +68,19 @@ export function fashionShirts(style: FashionDirection) {
 
 export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
   if (style.id === 'blue-ivory-checked-shirt') return wardrobe.filter(blueIvoryBottom).filter(bottom => bottom.model === kind);
+  if (style.id.startsWith('olive-check-')) return wardrobe.filter(bottom => bottom.model === kind
+    && oliveCheckStyle.bottomIds.includes(bottom.id));
   return style.id === hoodieStyle.styleId ? hoodieBottoms().filter(bottom => bottom.model === kind)
     : style.id === mandarinStyle.styleId ? mandarinBottoms().filter(bottom => bottom.model === kind)
     : style.id === coloredShirtsStyle.styleId ? coloredShirtBottoms().filter(bottom => bottom.model === kind)
     : style.id === 'sweatshirts' ? sweatshirtBottoms().filter(bottom => bottom.model === kind)
     : kind === 'carpenter-jeans' && !['grunge', 'oversized-half-sleeve', 'carpenter-jeans'].includes(style.id) ? []
     : kind === 'cargo-jogger' ? [] : trouserColours(kind);
+}
+
+export function fashionOuterwear(style: FashionDirection) {
+  return shacketOuters().filter(outer => style.id === 'olive-check-open'
+    ? outer.id === oliveCheckStyle.garment.id : outer.id !== oliveCheckStyle.garment.id && outer.id !== blueIvoryCheckId);
 }
 
 export type FashionVariant = { id: string; name: string; outfit: Outfit };
@@ -127,7 +137,7 @@ export const fashionDirections: FashionDirection[] = [
           ? 'Thick everyday fabric, not military or tactical styling. The owned baggy cargo joggers are scoped to Hoodie Fever and Sweatshirts. This half-sleeve style has no supported jogger template or assessment.'
           : 'Thick everyday fabric, not military or tactical styling. No owned pair, colour or garment reference has been supplied yet.' },
     ] },
-  ...shacketOuters().slice(0, 1).map(outer => ({
+  ...shacketOuters().filter(outer => outer.id !== oliveCheckStyle.garment.id && outer.id !== blueIvoryCheckId).slice(0, 1).map(outer => ({
     id: 'autumn-shacket', name: 'Autumn shacket',
     note: 'An eligible crew inner tucked beneath an open untucked shacket or overshirt: the existing smooth crews or the multicolour Konoha Leaf oversized full sleeve. Choose navy or deep-black oversized corduroy, checked cotton or the denim-look outer. Black corduroy uses an approximate colour-variant construction; its pockets, collar and fibre are unconfirmed. This open-layer edit excludes other inner constructions and closed-shirt styling, not universally incompatible outfits. Cotton and feel are owner descriptions; fit clearance remains approximate.',
     overviewOutfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id },
@@ -138,6 +148,17 @@ export const fashionDirections: FashionDirection[] = [
       { id: 'shacket-pleated', name: 'Pleated jogger variant', outfit: { topId: 'white-tee', bottomId: 'grey-pleated-joggers', outerId: outer.id } },
     ],
   })),
+  ...(oliveCheckGarment() ? [{
+    id: 'olive-check-shirt', name: 'Checked button-through shirt',
+    note: `${oliveCheckStyle.limits} Closed front, tucked only. The owner excludes the unpictured closed-untucked look.`,
+    overviewOutfit: { topId: oliveCheckStyle.garment.id, bottomId: 'black-cargos' },
+    variants: [{ id: 'olive-check-closed', name: 'Black cargo jeans', outfit: { topId: oliveCheckStyle.garment.id, bottomId: 'black-cargos' } }],
+  }, {
+    id: 'olive-check-open', name: 'Olive check shacket',
+    note: `${oliveCheckStyle.limits} ${oliveCheckStyle.excluded}`,
+    overviewOutfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: oliveCheckStyle.garment.id },
+    variants: [{ id: 'olive-check-open', name: 'Black cargo jeans', outfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: oliveCheckStyle.garment.id } }],
+  }] : []),
   ...hoodieTops().filter(() => hoodieBottoms().length > 0).slice(0, 1).map(top => ({
     id: hoodieStyle.styleId, name: 'Hoodie Fever',
     note: 'An oversized smooth pullover hoodie, always untucked, with owned heavy-duty baggy cargo joggers, wide through the ankles with gathered cuffs. Two stacked flap cargo pockets sit on one leg and one cargo pocket on the opposite leg: three cargo pockets total, plus ordinary hip pockets. Both straight-fit denims and the old straight cargo trousers are excluded from this style. Other tops with these joggers are unsupported, not universally incompatible. Chunky shoes are styling references only, not inventory.',
@@ -214,6 +235,13 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
       || !coloredShirtTops().some(top => top.id === outfit.topId) || !validOutfit(outfit)) {
       throw new Error('Choose an installed Colored Shirts popover and owned jeans/trousers; no joggers or layers.');
     }
+    return outfit;
+  }
+  if (variant.outfit.topId === oliveCheckStyle.garment.id || variant.outfit.outerId === oliveCheckStyle.garment.id) {
+    const outfit: Outfit = variant.outfit.outerId
+      ? { topId: shirtId ?? variant.outfit.topId, bottomId, outerId: oliveCheckStyle.garment.id }
+      : { topId: shirtId ?? variant.outfit.topId, bottomId };
+    if (!validOutfit(outfit)) throw new Error('Choose the exact checked shirt or an eligible plain crew inner with Black cargo jeans only.');
     return outfit;
   }
   if (getGarment(variant.outfit.topId).model === 'mandarin-shirt') {

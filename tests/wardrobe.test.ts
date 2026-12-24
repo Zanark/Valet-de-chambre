@@ -742,6 +742,8 @@ describe('one garment combination with hem variants', () => {
       ...(wardrobe.some(garment => garment.id === 'black-corduroy-shacket') ? ['shacket-corduroy'] : []),
       ...(wardrobe.some(garment => garment.id === blueIvoryCheckId)
         ? ['closed-untucked', 'open', 'open-konoha'].flatMap(mode => ['jeans', 'cargo', 'carpenter'].map(bottom => `blue-ivory-check-${mode}-${bottom}`)) : []),
+      ...(wardrobe.some(garment => garment.id === 'olive-black-checked-shacket')
+        ? ['olive-check-closed-tucked', 'olive-check-open', 'olive-check-open-konoha'] : []),
       ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
       ...(wardrobeCounts.sweatshirts ? ['sweatshirt-oversized-untucked', 'sweatshirt-relaxed-untucked'] : []),
       ...(wardrobeCounts.coloredShirts ? ['colored-shirts-popover-tucked-jeans', 'colored-shirts-popover-untucked-jeans'] : []),
@@ -1408,7 +1410,8 @@ describe('owned inventory and pairings', () => {
     expect(describeOutfit({ ...rejected, shortSleeveColor: 'white' })).toMatchObject({ status: 'unconfirmed', score: 0 });
     expect(describeOutfit({ ...rejected, layered: false }).status).toBe('held');
     const variants = fashionDirections.flatMap(direction => direction.variants);
-    expect(variants.filter(v => outfitMode(v.outfit) === 'long' && getGarment(v.outfit.bottomId).model !== 'pleated-jogger')
+    expect(variants.filter(v => outfitMode(v.outfit) === 'long' && getGarment(v.outfit.bottomId).model !== 'pleated-jogger'
+      && getGarment(v.outfit.topId).model !== 'shacket')
       .every(v => describeOutfit(v.outfit).status === 'recommended')).toBe(true);
     for (const variant of variants.filter(v => getGarment(v.outfit.bottomId).model === 'pleated-jogger')) {
       if (getGarment(variant.outfit.topId).model === 'mandarin-shirt') {
@@ -1436,6 +1439,7 @@ describe('owned inventory and pairings', () => {
     }
     expect(fashionDirections.map(d => d.name)).toEqual(['Skater fashion', 'Full-sleeve casual', 'Henley casual', 'Oversized Half Sleeve',
       ...(wardrobe.some(garment => garment.model === 'shacket') ? ['Autumn shacket'] : []),
+      ...(wardrobe.some(garment => garment.id === 'olive-black-checked-shacket') ? ['Checked button-through shirt', 'Olive check shacket'] : []),
       ...(wardrobeCounts.hoodies ? ['Hoodie Fever'] : []), ...(wardrobeCounts.sweatshirts ? ['Sweatshirts'] : []),
       ...(wardrobeCounts.coloredShirts ? ['Colored Shirts'] : []), ...(wardrobeCounts.mandarinShirts ? [mandarinStyle.name] : []),
       'Psuedo Pleats', 'Carpenter jeans', 'Cosplay',
@@ -1455,7 +1459,7 @@ describe('owned inventory and pairings', () => {
         expect([tucked, untucked].map(outfitTuck)).toEqual(['tucked', 'untucked']);
         expect(outfitKey(tucked)).toBe(`${outfitKey(untucked)}--tucked`);
       }
-      else if (isCosplayOutfit(variant.outfit) || ['layered', 'hoodie', 'sweatshirt', 'mandarin', 'shacket-shirt'].includes(outfitMode(variant.outfit))) expect(untucked).toEqual(tucked);
+      else if (isCosplayOutfit(variant.outfit) || variant.id === 'olive-check-closed' || ['layered', 'hoodie', 'sweatshirt', 'mandarin', 'shacket-shirt'].includes(outfitMode(variant.outfit))) expect(untucked).toEqual(tucked);
       else if (outfitMode(variant.outfit) === 'short') {
         expect(untucked).toEqual(variant.outfit);
         expect(outfitKey(tucked)).toBe(`${outfitKey(variant.outfit)}--tucked`);
