@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v198-the-rehearsal-needed-the-same-source",
+  "edition": "v199-the-website-kept-its-own-gate",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-24T08:03:56.649559+05:30",
-  "scopeNote": "The owner supplies five new sweatshirt colours but explicitly says the pictures are not actual products and all five share Olive's fit. Five distinct IDs join17 existing owned bottoms each,85 independently authored v49 judgments and15 locally colour-derived product rasters. Actual five-product light/dark review, dimensions/revisions/alpha/outside-garment custody and222 unchanged old rasters pass. Isolated79-item build197domains and environment check pass; complete exact-ID/mobile browser qualification and actual rendered preview review remain pending.36 Actions guards pass after updating the coupled carpenter count, without admitting sweatshirts to the restricted Action construction. Earlier failed Python encoding/validation-key/type/count/fixture attempts and actual prior Website51484085284 four-shard failure remain recorded. TODO133 issue132/Project22 open/In Progress is read back. No source publication, new dedicated editorial, pose check, human acceptance or new frozen book/diary inferred.",
+  "cutoff": "2026-12-24T08:07:49.6498976+05:30",
+  "scopeNote": "Five owner-confirmed Olive-cut sweatshirt colours add85 independently authored untucked identities and15 reviewed colour-derived products while222old product bytes remain unchanged. Actual20five-colour/four-family renders reviewed/all85outside-mask invariants pass. Final1445-file exact-input aa7937c build197domains/22Edge journeys completes08:02:08.504IST;36controller/six image guards and final2258-mirror cleanup/1430protected hashes/actual immutable HTTP chains verify. Failed/stopped/stale-registry attempts remain distinct. Qualified source8f34fd0 atomically published; actual exact-source Website51493055514 created08:07:08IST/read back in progress, not polled. Routine local/source/trigger boundary complete; hosted outcome, live assets, owner-preview promotion, human appearance acceptance and new frozen PDFs remain separate. Earlier partial scenes retain their own cutoffs and prior Website51484085284four-shard failure is not erased.",
   "sources": [
+    {
+      "id": "the-website-kept-its-own-gate",
+      "path": "TODO/133_OLIVE_CUT_SWEATSHIRT_COLOURS.todo",
+      "description": "Reviewed45-path source8f34fd08941b1b8b3219a63f1ce3579adb69115a committed as verified Zanark with actual-session trailers and atomically published to main/approved branch. Actual exact-source Website51493055514 created2026-12-24T02:37:08Z/in_progress readback08:07:49.6498976IST. Local/source/trigger boundary complete, not deployment/public UI. Original request-to-local44m28.089s, trigger creation49m27.585s, readback50m9.235s include previous failed/stopped work. Owner5183/rootdist/frozen documents unchanged; prior hosted failure remains separate."
+    },
     {
       "id": "the-rehearsal-needed-the-same-source",
       "path": "TODO/133_OLIVE_CUT_SWEATSHIRT_COLOURS.todo",
@@ -921,6 +926,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "the-website-kept-its-own-gate",
+      "locator": "Verified source publication and exact-source Website trigger",
+      "entryIds": ["vdc-the-website-kept-its-own-gate"],
+      "note": "The push and observed running workflow complete the routine integration boundary without inventing hosted success or public delivery."
+    },
     {
       "sourceId": "the-rehearsal-needed-the-same-source",
       "locator": "Final exact-source receipt, actual rendered preview review and post-validation custody",
@@ -2601,6 +2612,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-website-kept-its-own-gate",
+      "when": "2026-12-24T08:07:49.6498976+05:30",
+      "heading": "The website kept its own gate",
+      "paragraphs": [
+        "The five colours were finally committed together with the products, exact assessments, tests and their explanations. Only the forty-five reviewed public-safe paths went into the source change. The original colour pictures and private review receipts stayed out. The qualified source was published atomically to the main and approved working branches, so one destination could not silently move without the other.",
+        "The Website run then appeared for that exact source. It had started, not finished. That distinction mattered because the preceding Spider-Man source had also reached the workflow and then failed four hosted shards before deployment. The five-colour task had earned its local integration, publication and deployment trigger; it had not earned an invented public success. The owner's existing preview and the older frozen documents were left untouched.",
+        "The original request clock now showed forty-four minutes and28.089seconds to local completion, forty-nine minutes and27.585seconds to creation of the deployment workflow, and fifty minutes and9.235seconds to its readback. Those were boundaries for this one real batch, including rework, not a garment-production speed guarantee. The next public verification would need its own actual result."
+      ],
+      "evidence": [{"sourceId":"the-website-kept-its-own-gate","locator":"Actual commit identity/atomic push and source-bound Website51493055514 readback"}],
+      "capabilities": [
+        {"state":"verified","text":"Qualified source8f34fd0 is published and its actual Website51493055514 trigger is recorded."},
+        {"state":"limited","text":"Hosted completion, deployed assets, owner-preview promotion and human acceptance are not inferred from a running workflow."}
+      ]
+    },
     {
       "id": "vdc-the-rehearsal-needed-the-same-source",
       "when": "2026-12-24T08:03:56.649559+05:30",
