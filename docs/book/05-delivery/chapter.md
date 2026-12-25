@@ -9,6 +9,128 @@ or mistaking a green local build for a public website.
 
 ## A correction can retire a picture without retiring someone's rating
 
+### Public-only delivery supersedes the local-host plan
+
+The21:34:30.686+05:30 checkpoint earns narrower current-source results:
+typecheck and24new-item/integration tests pass, with12new Action guards
+independently run by the parent and all passing. The no-host diagnostic
+reconciles the combined catalogue and exact keys without discrepancies.
+Six workstreams149..154/issues148..153 now have actual Project22 items
+parent-verified; CRLF normalization fixes exact issue-body readback. This
+closes the earlier pending compiler/tracking report at its new cutoff, not
+retroactively at S245 or S246. [S249]
+
+Hosted qualification and publication still require their own run/source/
+artifact/public-response evidence. The current probe neither opens localhost
+nor executes the authored browser cases. Keep the ignored diagnostic receipt
+private, publish only its selected public-safe findings in these living
+sources, and leave every frozen PDF and paused pose review unchanged.
+
+The later packet correction fixes the exact review route:
+`docs/releases/reviewed-additions/<batch>.json`. The existing Website push
+filter already ignores `docs/**`; a packet-only commit therefore does not
+need a change to `pages.yml` to avoid another ordinary Website build. That is
+a routing property, not proof such a commit or dispatch happened. [S248]
+
+Source identity and output identity use different evidence. Committed Git
+blobs identify source despite Windows CRLF checkout conversion; reviewed
+assets and tested dist still use SHA-256. Do not normalize a changed image
+because source line endings are harmless. The worker reports input/tests/
+guide aligned and original workflows/verifier/guards untouched; no new test
+result or hosted success follows just from this correction.
+
+The next workflow handoff makes that lane concrete without claiming it ran.
+`test-garments.yml` requires explicit installed IDs and accepts an optional
+trusted-main source SHA, with read-only permissions and no Pages step.
+`garment-test-job.yml` supplies one immutable qualification pass through the
+unchanged build/domain/environment/exact-item/inventory/Tools orchestrator.
+`qualify-reviewed-additions.yml` adds a committed review manifest and defaults
+publication false. Its closed adapters cover these ten preauthored additions,
+not arbitrary new garment construction or private-photo preparation. [S247]
+
+The reviewed route binds full committed Git-blob source, exact compositions
+and reviewed product hashes before qualification. Optional publication deploys
+the tested artifact, rejects stale main at three boundaries, and never rebuilds
+or pushes source.27focused/existing guards are reported passing, but the
+parent's uncommitted source still blocks the snapshot. No hosted dispatch or
+deployment exists yet. Hosted Chromium may use a private disposable CI test
+server; that is not permission to restart an owner's-PC localhost service.
+See [the worker-owned Actions guide](../../GARMENT-ACTIONS.md).
+
+The subsequent21:17:16.124+05:30 handoff promotes all25Graphic Tees product
+editions into local public paths with matching hashes and shared manifests.
+It also integrates840catalogue rows and the strict graphic construction into
+the shared source. Neither operation establishes a public HTTP response or
+successful hosted test. The workflow agent is still running, no coherent
+commit/dispatch has occurred, and the asynchronous no-server unit gate is
+pending. Current typechecking is also pending after a count-contract check
+was corrected to use `bottomIdsAtReview` and `innerIdsAtReview`; the earlier
+S245 compiler pass belongs to its earlier source. [S246]
+
+Fifteen graphic browser cases are authored, not executed. Prior item handoffs
+reported other cases, but their inconsistent aggregate is not promoted into a
+new total. Require exact case identities and actual execution receipts before
+counting a combined run. No localhost or full local browser run is reopened
+to close this gap. Public-only qualification, visible model-preview limitations
+and historical/frozen/pose boundaries remain unchanged.
+
+At21:04:10.632+05:30 the owner changes the operating boundary: all seven project
+servers are reported closed at the explicit request. No localhost promotion,
+new host or full local browser run is now authorized. GitHub Actions owns the
+next testing/onboarding lane, with public-only monitoring and delivery.
+The parent reports current TypeScript checking passes and actual workstreams
+149..153/issues148..152 are verified In Progress in Project22. A compiler pass
+and synchronized tracking do not make the garments publicly delivered. [S245]
+
+A separate workflow agent is implementing test-only and reviewed-addition
+paths; the parent will push and dispatch coherent source. Queued work should
+continue without waiting on constant polling, with occasional Actions checks
+and fix/retrigger after the current task. No new run identity, workflow
+completion or public success is known at this checkpoint. Preserve exact-source
+hosted tests and public verification as earned results, not the expectation
+that a queued workflow will pass.
+
+**Changed-condition retry:** the workflow reports a failed browser case.
+Record that actual run and unchanged assertion, repair the bounded defect
+after the current task and retrigger the coherent source. Do not reopen the
+closed local servers or infer that TypeScript success qualified the case.
+The local-lane exercise below is retained as the earlier plan, superseded by
+this direction rather than executed or silently declared successful.
+
+### Historical checkpoint: the additions had not crossed the local gate
+
+After the actualc05ad62/Website51706878768/Pages8834723171 release, documentary
+HEAD8178fd17 does not establish delivery of the next garments. Three bottoms
+and two full-button shirts have reviewed products and authored item scopes,
+but shared model integration and a complete compiled build/domain/Edge gate
+remain unfinished. The five Graphic Tees request is independently preparing.
+Existing protected5184..5190hosts, rootdist and the owner's browser are not
+new qualification lanes for these changes. [S241-S244]
+
+The first broad Vitest attempt accidentally discovered historical `.local`
+rehearsals and was stopped. `--dir tests` fixes that discovery boundary; it
+does not fix an application assertion or turn the stopped run green. A later
+167-pass/two-failure checkpoint included pale low-chroma blush wording and a
+random case's unchanged5s deadline. The latest focused run reports169cases:
+163pass and six failures, all unchanged5s timeouts,133.72s total. These are
+parent-reported runs, not one complete passing gate. No deadline or retry was
+weakened. Source/hash manifest repairs and the earlier-filter lookup change
+still need the final exact-input result. [S243]
+
+**Changed-condition retry:** run the two discovered sand browser cases and
+the four discovered carpenter cases against a disposable compiled lane.
+Their current status is discovered, not executed. The six shirt cases are
+authored, not browser-qualified. Even a later focused pass cannot by itself
+establish a complete build/domain/environment/Edge run, a promoted localhost,
+an exact hosted artifact, public byte verification or human acceptance.
+Record each earned boundary separately and leave earlier failures dated.
+
+This is a source-only documentation checkpoint. S240/v222 and every historical
+frozen PDF retain their identities. The blocked206-page book's37unrendered
+Mermaid blocks, older review limits and other frozen production blockers are
+not renewed by editing Markdown/JSON. No new render, host, commit or
+publication is part of this maintenance task.
+
 The25December checked-shacket correction is about how two existing garments
 are worn, not two new inventory items. Both are oversized, open and untucked
 over full sleeves. The owner explicitly allows the corduroy photographs as

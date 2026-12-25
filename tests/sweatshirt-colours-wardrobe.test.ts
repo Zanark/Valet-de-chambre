@@ -13,6 +13,8 @@ import { initialLife, rateOutfit, validateLife } from '../src/life';
 import { preferenceExport } from '../src/preferences-export';
 import { automaticCapsule, wardrobeInsights } from '../src/wardrobe-insights';
 import { mauveJoggerEdition, mauveJoggerId } from '../src/mauve-jogger-data';
+import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
+import { deepBlackCarpenterEntries } from '../src/deep-black-carpenter-data';
 
 describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
   const ids = new Set(colours.products.map(product => product.id));
@@ -20,10 +22,10 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
   it('joins every legal partner to its own review, template and hash-revisioned product, without adopting reference clothing', () => {
     const expected = colours.products.flatMap(product => sweatshirtBottoms().map(bottom => `${product.id}--${bottom.id}`));
     expect(looks.map(outfitKey).sort()).toEqual(expected.sort());
-    expect(looks).toHaveLength(90);
+    expect(looks).toHaveLength(100);
     const originalKeys = sweatshirtColourEntries.flatMap(entry => Object.keys(entry.compositions));
     expect(originalKeys).toHaveLength(85);
-    expect(originalKeys.sort()).toEqual(expected.filter(key => !key.endsWith(mauveJoggerId)).sort());
+    expect(originalKeys.sort()).toEqual(expected.filter(key => ![mauveJoggerId, sandJoggerId, 'deep-black-carpenter-jeans'].some(id => key.endsWith(id))).sort());
     const originalScope = sweatshirtBottoms().map(bottom => bottom.id);
     for (const product of colours.products) {
       const garment = getGarment(product.id);
@@ -38,7 +40,8 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
         expect(validOutfit({ ...look, ...extra })).toBe(false);
       }
       const review = fashionReview(look);
-      expect(review).toMatchObject({ edition: look.bottomId === mauveJoggerId ? mauveJoggerEdition : colours.version,
+      const edition = look.bottomId === sandJoggerId ? sandJoggerEdition : look.bottomId === 'deep-black-carpenter-jeans' ? deepBlackCarpenterEntries[0].compositions[outfitKey(look)].assessment.version : look.bottomId === mauveJoggerId ? mauveJoggerEdition : colours.version;
+      expect(review).toMatchObject({ edition,
         reference: false, basis: 'Owned pairing / AI editorial' });
       expect(review.scope).not.toContain('reassessment pending');
       review.points.forEach((point, index) => expect(Number.isInteger(point) && point >= 0 && point <= scoreRubric[index].maximum).toBe(true));
@@ -47,7 +50,7 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
       expect(recipe).toMatchObject({ hem: 'untucked', supportedByApp: true, imageStatus: 'missing' });
       expect(photoTemplateFor(recipe).masks).toMatchObject({ top: expect.any(String), bottom: expect.any(String) });
       const request = combinationRequest([look.topId, look.bottomId], 'https://zanark.github.io/Valet-de-chambre/', '2026-12-24T01:47:40.415Z', look);
-      expect(request.assessment!.edition).toBe(look.bottomId === mauveJoggerId ? mauveJoggerEdition : colours.version);
+      expect(request.assessment!.edition).toBe(edition);
       expect(request.selection).toMatchObject({ requestedHem: 'untucked', layerOrder: [look.topId] });
       const piece = request.selection.pieces.find(piece => piece.id === look.topId)!;
       const bytes = readFileSync(piece.reference.repositoryPath);

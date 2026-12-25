@@ -15,6 +15,9 @@ import coloredShirtsStyle from './colored-shirts-style.json' with { type: 'json'
 import blueIvoryStyle from './blue-ivory-check-style.json' with { type: 'json' };
 import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
+import { deepBlackJeansId } from './deep-black-straight-jeans-data';
+import { fullButtonCollaredPreviewPending, fullButtonCollaredPreviewLimits } from './collared-shirts-preview';
+import { graphicTeePreviewPending, graphicTeePreviewLimits } from './graphic-tees-preview';
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
   sleeves?: 'straight' | 'rolled'; availableSleeves?: readonly ('straight' | 'rolled')[];
@@ -40,11 +43,14 @@ export function setCheckedShacketSleeves(garmentId: string, sleeves: 'straight' 
 }
 
 export function photographicPreviewPending(recipe: OutfitVariant): boolean {
-  return getGarment(recipe.garmentIds[0]).model === 'stitched-top' && recipe.hem === 'tucked';
+  return graphicTeePreviewPending(recipe) || fullButtonCollaredPreviewPending(recipe)
+    || getGarment(recipe.garmentIds[0]).model === 'stitched-top' && recipe.hem === 'tucked';
 }
 
 export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
+  if (graphicTeePreviewPending(recipe)) throw new Error(graphicTeePreviewLimits);
   const top = getGarment(recipe.garmentIds[0]);
+  if (top.model === 'collared-shirt') throw new Error('No qualified full-button spread-collar photograph/template exists for this shirt. Short popover and withdrawn checked studio are not substitutes.');
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
   if (top.model === 'collared-popover-shirt') {
     if (!recipe.outfit || !validOutfit(recipe.outfit) || recipe.garmentIds.length !== 2
@@ -207,6 +213,12 @@ export function missingOliveCheckTemplate(recipe: OutfitVariant): string | undef
 }
 
 export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
+  if (graphicTeePreviewPending(recipe)) {
+    return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${graphicTeePreviewLimits}</small></span>`;
+  }
+  if (fullButtonCollaredPreviewPending(recipe)) {
+    return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${fullButtonCollaredPreviewLimits}</small></span>`;
+  }
   if (photographicPreviewPending(recipe)) {
     return '<span class="style-preview-pending" role="status"><strong>Tucked model preview not available.</strong><small>The selected garment board, tucked styling, assessment and private rating remain available. The untucked photograph is not substituted.</small></span>';
   }
@@ -222,6 +234,8 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
 
 export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (recipe.images) return '';
+  if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewLimits}</span>`;
+  if (fullButtonCollaredPreviewPending(recipe)) return `<span class="template-construction-note">${fullButtonCollaredPreviewLimits}</span>`;
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
   if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) return `<span class="template-construction-note">${oliveCheckStyle.limits}</span>`;
   if (recipe.garmentIds.includes(blueIvoryCheckId)) return `<span class="template-construction-note">${blueIvoryStyle.limits}</span>`;
@@ -231,14 +245,16 @@ export function outfitTemplateNote(recipe: OutfitVariant): string {
       ? '<span class="template-construction-note">Konoha Leaf multicolour panels and emblem retained without top recolouring. Reused photographic cut, texture, seams, pockets and fit approximate; not a worn-fit photograph.</span>' : ''}
     ${getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt'
       ? `<span class="template-construction-note">${mandarinStyle.garments.find(garment => garment.id === recipe.garmentIds[0])?.previewLimits ?? ''} ${mandarinStyle.limits} ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger' ? '' : mandarinStyle.denimTemplateLimits}</span>` : ''}
-    ${!['mandarin-shirt', 'collared-popover-shirt'].includes(getGarment(recipe.garmentIds[0]).model) && getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
+    ${!['mandarin-shirt', 'collared-popover-shirt', 'collared-shirt'].includes(getGarment(recipe.garmentIds[0]).model) && getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
       ? `<span class="template-construction-note">${getGarment(recipe.garmentIds[0]).model === 'sweatshirt'
         ? carpenterContract.sweatshirtTemplateLimits
         : 'Reused carpenter photograph: historical regular base retains photographed brown geometry for relaxed brown / blue-grey; wide base retains olive geometry. Selected shirt texture, exact pockets, seams and volume remain approximate; not exact fit.'}</span>` : ''}
     ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger'
       ? `<span class="template-construction-note">Sewn pintucks form trouser-like front folds; waist cord tucked inside. Reused photographic construction: fold depth, selected texture, pockets, volume and dyes approximate.${recipe.garmentIds.includes('grey-pleated-joggers') ? ' Grey has no supplied photograph.' : ''}</span>` : ''}
   `;
-  return notes.trim() || '<span class="template-construction-note">Shared fictional model photograph; colours, base fabric, construction and fit remain approximate. Not a worn-fit photograph or your likeness.</span>';
+  const plainDenim = recipe.garmentIds.includes(deepBlackJeansId)
+    ? '<span class="template-construction-note">Deep-black plain relaxed straight jeans, not cargo or carpenter jeans. Reused plain-denim photographic legs, hip pockets, seams and shading remain approximate; solid black dye and actual fit are not reproduced exactly.</span>' : '';
+  return notes.trim() + plainDenim || '<span class="template-construction-note">Shared fictional model photograph; colours, base fabric, construction and fit remain approximate. Not a worn-fit photograph or your likeness.</span>';
 }
 
 async function pixels(path: string, width: number, height: number): Promise<ImageData> {

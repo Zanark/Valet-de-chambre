@@ -2,13 +2,14 @@ import { describe, expect, it, vi } from 'vitest';
 import type { OnboardedEntry } from '../src/garment-onboarding';
 import type { Outfit } from '../src/wardrobe';
 import blueIvory from '../src/blue-ivory-check-style.json' with { type: 'json' };
+import { blueIvoryBottom } from '../src/blue-ivory-check';
 
 vi.mock('../src/onboarded-garments.generated', async importOriginal => {
   const original = await importOriginal<typeof import('../src/onboarded-garments.generated')>();
   const { default: style } = await import('../src/shacket-style.json');
   const outerId = 'navy-corduroy-shacket';
   const compositions: OnboardedEntry['compositions'] = {};
-  for (const topId of style.innerIds) for (const bottomId of style.bottomIds) {
+  for (const topId of style.innerIds) for (const bottomId of style.bottomIds.filter(id => id !== 'deep-black-straight-jeans')) {
     compositions[`${topId}--${bottomId}--outer-${outerId}`] = {
       recommendation: {
         title: `Fixture ${topId} / open shacket / ${bottomId}`, mood: 'everyday', score: 0, status: 'held',
@@ -56,7 +57,7 @@ import oliveCheck from '../src/olive-check-style.json';
 const look: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' };
 const expectedOpenCount = shacketOuters().reduce((count, outer) => count + (outer.id === oliveCheck.garment.id
   ? oliveCheck.innerIds.filter(id => wardrobe.some(piece => piece.id === id)).length
-  : outer.id === blueIvory.id ? blueIvory.innerIds.length * blueIvory.bottomIds.length
+  : outer.id === blueIvory.id ? blueIvory.innerIds.length * wardrobe.filter(blueIvoryBottom).length
   : shacketInners().length * shacketBottoms().length), 0);
 
 describe('owned full-sleeve outerwear domain', () => {
@@ -97,7 +98,7 @@ describe('owned full-sleeve outerwear domain', () => {
     const entry = onboardedEntries.find(candidate => candidate.garment.id === look.outerId)!;
     expect(Object.keys(entry.compositions)).toHaveLength(40);
     for (const outfit of shacketCombinations().filter(outfit => outfit.outerId === look.outerId
-      && style.innerIds.includes(outfit.topId) && style.bottomIds.includes(outfit.bottomId))) {
+      && style.innerIds.includes(outfit.topId) && style.bottomIds.includes(outfit.bottomId) && outfit.bottomId !== 'deep-black-straight-jeans')) {
       expect(describeOutfit(outfit)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(outfit)).toMatchObject({ edition: 'valet-fashion-v19-shacket-fixture', reference: false });
       expect(fashionReview(outfit).scope).toContain('open untucked corduroy shacket');

@@ -9,6 +9,77 @@ predict what happens when two filters have no common result.
 
 ## The Cartesian product is enough
 
+### Measure the lookup you changed
+
+The later no-host diagnostic exports99Konoha combinations in50.4101ms after
+the parent's static exact-key map change. This is one observed scoped export
+probe, not a browser benchmark, recommendation latency guarantee or proof
+that every previous five-second timeout is resolved. The reconciled combined
+counts and empty discrepancy list qualify that probe's identity coverage;
+the parent separately reports current typecheck and24new-item/integration
+tests pass. Earlier failed runs retain their original results. [S249]
+
+**Changed-condition retry:** add an authored composition and rerun exact-key
+coverage before comparing export timings. A faster lookup that misses the
+new row is incorrect. Keep source identity, exported key count and measurement
+scope alongside elapsed time; do not infer general speed from one changed
+workload or turn missing model photography into supported image production.
+
+### Two-sided products do not double the outfit identity
+
+The Graphic Tees contract admits five tees,24reviewed bottoms and six crew
+inners. Five times24 yields120standalone keys; adding each of the six inners
+yields720layered keys. The inspected ledger has exactly840keys, with the
+layered form distinguished by its owned outer token. Front and back product
+assets are views of the same tee, not two inventory items or two ratings.
+This is a scoped graphic ledger count, not a new combined wardrobe total. [S246]
+
+The graphic garment is always untucked. In a crew-layer recipe the inner
+retains its tucked convention; ordered inner/bottom/graphic-outer IDs still
+identify that one composition. Shared source now exposes six Graphic Tees
+variants with a separate inner selector and the graphic outer among Skater
+choices. Validation, private keys, Collection/Tools and exports share the
+construction rule; browser execution has not yet qualified the integration.
+
+**Changed-condition retry:** ask for a tucked graphic outer while keeping the
+same inner and bottom. Reject that recipe instead of inventing a second hem
+key. Now change only the product view from front to back: the private key and
+rating must remain unchanged. The original quick tests confused board and
+private keys and expected the wrong blocked metadata status; these were
+test-only distinctions, not permission to change runtime identity. The first
+17-case result was15pass/twofail. Corrections and the shirt worker's seven
+unit passes do not establish the still-running root unit gate. [S246]
+
+### Join new judgments; do not expand old evidence
+
+The25December bottom additions extend the same invariant as the mauve case
+below. Their initial item scopes differ: plain black denim has219keys across
+208groups/234variants, with202supported variants; sand joggers have16exact
+untucked reviews; black carpenter has130keys/110groups/118variants. The two
+new collared shirts add44keys/22groups over11denim partners. These are scoped
+handoff counts, not disjoint sets that can simply be added to the preceding
+3434current keys. Later shirt and Graphic Tees partnerships need an exact-key
+join and independent authored judgments. [S241-S242]
+
+An old-ledger test should therefore preserve its original reviewed records,
+then join the new bottom ledger for current coverage. Enlarging old review
+arrays would change the historical evidence to satisfy today's selector.
+The actual old olive-correction dispatch exposed another failure: it replaced
+fresh black-bottom judgments. Its repair preserves the newly authored rows
+instead of treating every matching construction as the old correction. [S243]
+
+**Worked retry:** remove one newly authored shirt/black-bottom key. The joined
+coverage assertion should fail for that exact key; none of the old reviews
+should change. Now restore the row and select an excluded jogger for the shirt.
+Coverage is not permission: the standalone denim-only construction contract
+must still reject it. A count alone cannot distinguish these two failures.
+
+The parent moved photographic eligibility before recommendations' expensive
+authored lookups, retaining random/rank criteria. That can avoid work for
+ineligible candidates, but the current timeout result does not yet demonstrate
+a performance benefit. Preserve the criterion and measure the same complete
+input before claiming faster recommendations. [S243]
+
 ### A longer selector must not rewrite an older review
 
 The24 December dusty-mauve jogger provides a useful extension test. Its owner

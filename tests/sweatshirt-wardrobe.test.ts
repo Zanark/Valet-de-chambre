@@ -18,9 +18,10 @@ import { pleatedJoggerIds } from '../src/pleated-jogger-data';
 import { carpenterJeansIds } from '../src/carpenter-jeans-data';
 import colours from '../src/sweatshirt-colours.json';
 import { mauveJoggerEdition, mauveJoggerId } from '../src/mauve-jogger-data';
+import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
 
 const colourIds = new Set(colours.products.map(product => product.id));
-const reviewEdition = (topId: string, bottomId: string) => bottomId === mauveJoggerId ? mauveJoggerEdition : colourIds.has(topId) ? colours.version
+const reviewEdition = (topId: string, bottomId: string) => bottomId === sandJoggerId ? sandJoggerEdition : bottomId === mauveJoggerId ? mauveJoggerEdition : colourIds.has(topId) ? colours.version
   : topId === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottomId)
     ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts';
 
@@ -69,7 +70,7 @@ describe('owned Sweatshirts construction boundary', () => {
   it('updates only eight light-pink judgments, preserves the other reviews and keeps rating eligibility distinct', () => {
     expect(sweatshirtEntries.flatMap(entry => Object.keys(entry.compositions))
       .filter(key => looks.some(look => outfitKey(look) === key)).sort())
-      .toEqual(looks.filter(look => look.bottomId !== mauveJoggerId).map(outfitKey).sort());
+      .toEqual(looks.filter(look => ![mauveJoggerId, sandJoggerId].includes(look.bottomId)).map(outfitKey).sort());
     for (const look of looks) {
       const review = fashionReview(look);
       expect(review).toMatchObject({ edition: reviewEdition(look.topId, look.bottomId), reference: false });
@@ -80,7 +81,7 @@ describe('owned Sweatshirts construction boundary', () => {
       expect(review.total).toBe(review.points.reduce((sum, point) => sum + point, 0));
       expect(review.note.length).toBeGreaterThan(180);
       if (look.topId === 'pink-clay-sweatshirt') {
-        expect(review.note).toMatch(/[Ll]ight.*blush pink|[Pp]ale blush pink/);
+        expect(review.note).toMatch(/[Ll]ight.*blush pink|[Pp]ale(?: low-chroma)? blush pink/);
         expect(review.note).not.toMatch(/[Pp]ale dusty|[Pp]ale muted/);
         expect(photoTemplateFor(boardForOutfit(look)!)).toMatchObject({ family: 'sweatshirt-relaxed-untucked' });
         expect(getGarment(look.topId).color).toBe('#efd0d6');

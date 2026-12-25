@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "deep-black-carpenter-jeans",
+  "revision": "deep-black-carpenter-jeans-local-colour-v1",
+  "method": "Local RGB-only recolouring: round(2 + 0.33 * weighted encoded-RGB luma using 0.2126/0.7152/0.0722), neutral deep black with blue channel +2. Photographed metal waist button retained. Identical transparent alpha, native 600x800, no crop, warp, fabric blur, drawing, AI generation or upscale. Existing smoothed contour processor applied separately.",
+  "sourceMaster": {
+    "path": "sources/reddish-brown-carpenter-jeans-relaxed-v2.png",
+    "sha256": "a9c0daf521c36b281943a782ec77c203b98c0a5f041cd126fb4f1e4d58e7067b"
+  },
+  "sourceTransparent": {
+    "path": "revisions/reddish-brown-carpenter-jeans-relaxed-v2-transparent.webp",
+    "sha256": "2af0e37fd1cc1e9f5af11fbecd18186b5443654f9328ad439d0ae3baeaf48c64"
+  },
+  "alphaIdentical": true,
+  "review": "New opaque, transparent and outlined photographic derivatives reviewed on light/dark backgrounds, plus native waist/patch/tool-pocket crop. Complete straight legs and hems retained. Subtle black-on-black cloth detail retained; outline is presentation. Human owner acceptance not asserted.",
+  "limits": "Photographic colour derivative of an existing generated approximation, not a photograph of the actual owned garment. Six-pocket inventory claim and wearer-left hammer loop inherited from owner-confirmed same construction; back pockets are not visible here. Size, fibre, weight, dimensions and personal fit unknown. No dedicated editorial or pose-uniqueness review.",
+  "products": {
+    "opaque": {
+      "id": "deep-black-carpenter-jeans",
+      "path": "deep-black-carpenter-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "1473130e11a0687ee6b69b84d238eba5ff0e7f2e6692485d8427843a34f5fcfa",
+      "source": "revisions/reddish-brown-carpenter-jeans-relaxed-v2-transparent.webp",
+      "sourceSHA256": "2af0e37fd1cc1e9f5af11fbecd18186b5443654f9328ad439d0ae3baeaf48c64",
+      "method": "Local RGB-only recolouring: round(2 + 0.33 * weighted encoded-RGB luma using 0.2126/0.7152/0.0722), neutral deep black with blue channel +2. Photographed metal waist button retained. Identical transparent alpha, native 600x800, no crop, warp, fabric blur, drawing, AI generation or upscale. Existing smoothed contour processor applied separately.",
+      "replacementReceipt": "sources/deep-black-carpenter-jeans-local-colour-v1.json"
+    },
+    "transparent": {
+      "id": "deep-black-carpenter-jeans",
+      "path": "deep-black-carpenter-jeans.webp",
+      "sha256": "6fa93755dbf5c64362e9f07ba20f09bc8a5fac39c8c7ff9735e93a19ce31ae60",
+      "master": "../revisions/reddish-brown-carpenter-jeans-relaxed-v2-transparent.webp",
+      "masterSHA256": "2af0e37fd1cc1e9f5af11fbecd18186b5443654f9328ad439d0ae3baeaf48c64",
+      "opaqueSourceSHA256": "1473130e11a0687ee6b69b84d238eba5ff0e7f2e6692485d8427843a34f5fcfa",
+      "method": "Local RGB-only recolouring: round(2 + 0.33 * weighted encoded-RGB luma using 0.2126/0.7152/0.0722), neutral deep black with blue channel +2. Photographed metal waist button retained. Identical transparent alpha, native 600x800, no crop, warp, fabric blur, drawing, AI generation or upscale. Existing smoothed contour processor applied separately.",
+      "replacementReceipt": "sources/deep-black-carpenter-jeans-local-colour-v1.json"
+    },
+    "outlined": {
+      "id": "deep-black-carpenter-jeans",
+      "path": "deep-black-carpenter-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "530218aff44999df9003a1d44b0b142f3cbc877417a074328e816ca9d569e048",
+      "source": "../transparent/deep-black-carpenter-jeans.webp",
+      "sourceSHA256": "6fa93755dbf5c64362e9f07ba20f09bc8a5fac39c8c7ff9735e93a19ce31ae60",
+      "method": "17px median / 3px Gaussian silhouette regularisation with a72..184 alpha ramp; round4px Gaussian white-contour expansion with a0..24 ramp; soft black shadow at30% alpha,9px blur and10px vertical offset, all at native600x800. Fabric RGB unchanged; contour and shadow composited beneath. Lossless WebP.",
+      "replacementReceipt": "sources/deep-black-carpenter-jeans-local-colour-v1.json"
+    }
+  }
+}

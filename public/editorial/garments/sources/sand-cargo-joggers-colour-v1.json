@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "garmentId": "sand-cargo-joggers",
+  "colour": "#b09a7c",
+  "method": "Local linear-light colour-only derivative of reviewed grey cargo-jogger product; owner confirms same fit. Sand reference is colour-only, not construction. Approximate #b09a7c, opaque-cloth median luminance, exponent0.8 and bounded channel mapping retain folds, seams, baggy two-plus-one pockets, gathered cuffs, waist, original alpha and neutral aglet highlights. No blur, person or invented construction. Not new AI generation or a photograph of the actual owned garment.",
+  "source": {
+    "path": "revisions/grey-cargo-joggers-clean-v2-transparent.webp",
+    "sha256": "b658f8440374a1bb0bb44bc606351af4ec1d61c8173b06f7b4d96989c78cbfaa"
+  },
+  "derivative": {
+    "path": "sources/sand-cargo-joggers-colour-v1.png",
+    "sha256": "edd70ecf8d82b21bd6161f5d12f11615844548fb7a63a1d21d0245f2fb29bd8e",
+    "alphaUnchanged": true,
+    "unmaskedPixelsUnchanged": true,
+    "hardwarePixelsProtected": 203
+  },
+  "assets": {
+    "opaque": {
+      "id": "sand-cargo-joggers",
+      "path": "sand-cargo-joggers.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "9dd770acf825f12b8fe26a773c06881e5f12f6e62231a091e4f26a1d72f1c095",
+      "source": "sources/sand-cargo-joggers-colour-v1.png",
+      "sourceSHA256": "edd70ecf8d82b21bd6161f5d12f11615844548fb7a63a1d21d0245f2fb29bd8e",
+      "method": "Local linear-light colour-only derivative of reviewed grey cargo-jogger product; owner confirms same fit. Sand reference is colour-only, not construction. Approximate #b09a7c, opaque-cloth median luminance, exponent0.8 and bounded channel mapping retain folds, seams, baggy two-plus-one pockets, gathered cuffs, waist, original alpha and neutral aglet highlights. No blur, person or invented construction. Not new AI generation or a photograph of the actual owned garment."
+    },
+    "transparent": {
+      "id": "sand-cargo-joggers",
+      "path": "sand-cargo-joggers.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "8cdeacecbfbcb38cf9489c97529aed82b2b4ec739d7f1c4f96a7b19e37444cd0",
+      "source": "../sources/sand-cargo-joggers-colour-v1.png",
+      "sourceSHA256": "edd70ecf8d82b21bd6161f5d12f11615844548fb7a63a1d21d0245f2fb29bd8e",
+      "opaqueSourceSHA256": "9dd770acf825f12b8fe26a773c06881e5f12f6e62231a091e4f26a1d72f1c095",
+      "method": "Local linear-light colour-only derivative of reviewed grey cargo-jogger product; owner confirms same fit. Sand reference is colour-only, not construction. Approximate #b09a7c, opaque-cloth median luminance, exponent0.8 and bounded channel mapping retain folds, seams, baggy two-plus-one pockets, gathered cuffs, waist, original alpha and neutral aglet highlights. No blur, person or invented construction. Not new AI generation or a photograph of the actual owned garment."
+    },
+    "outlined": {
+      "id": "sand-cargo-joggers",
+      "path": "sand-cargo-joggers.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "ee29a5a01505b7605ba9caa7cfca13b627b17426150ce5bdaeb40fe0250789d4",
+      "source": "../transparent/sand-cargo-joggers.webp",
+      "sourceSHA256": "8cdeacecbfbcb38cf9489c97529aed82b2b4ec739d7f1c4f96a7b19e37444cd0"
+    }
+  },
+  "revisions": {
+    "garments/sand-cargo-joggers": "9dd770acf825",
+    "garments/transparent/sand-cargo-joggers": "8cdeacecbfbc",
+    "garments/outlined/sand-cargo-joggers": "ee29a5a01505"
+  },
+  "review": {
+    "state": "agent-reviewed",
+    "humanAcceptance": "not established",
+    "findings": [
+      "Realistic garment-only sand cloth; retained folds, seams, two stacked flaps on viewer-left and one on viewer-right.",
+      "Drawstring waist, neutral aglet highlights and fully visible gathered cuffs retained; no person or mannequin.",
+      "Transparent edge and smoothed white contour reviewed on light/dark backgrounds; no frame clipping or obvious rectangle background.",
+      "Approximate mid-light warm sand #b09a7c, not calibrated dye or exact reference-photograph matching.",
+      "No model-preview, anatomy, shoe or pose-uniqueness review was performed; no new model image exists."
+    ]
+  }
+}

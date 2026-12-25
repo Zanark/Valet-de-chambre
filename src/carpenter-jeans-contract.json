@@ -92,7 +92,8 @@
   "bottomConstructions": {
     "reddish-brown-carpenter-jeans": "regular",
     "olive-green-carpenter-jeans": "wide",
-    "blue-grey-carpenter-jeans": "regular"
+    "blue-grey-carpenter-jeans": "regular",
+    "deep-black-carpenter-jeans": "regular"
   },
   "constructionLimits": {
     "regular": "Historical template token only, not a regular-fit claim. Reused brown photograph retains its photographed leg width, patch pockets and seams. Actual reddish-brown and blue-grey are relaxed / baggy straight, narrower than wide olive; blue-grey pocket layout and exact volume are not reconstructed.",

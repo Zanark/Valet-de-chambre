@@ -1,0 +1,51 @@
+name: Test clothing only - immutable scoped tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      garments:
+        description: Explicit comma-separated installed stable IDs; every ID needs its own onboarding browser case
+        required: true
+        type: string
+      source_sha:
+        description: Full trusted-main commit SHA (empty uses this dispatch commit)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-garments-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      source_sha: ${{ steps.admit.outputs.source_sha }}
+      garments: ${{ steps.admit.outputs.garments }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit
+      - name: Admit an immutable trusted-main source and explicit scope
+        id: admit
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          GARMENTS: ${{ inputs.garments }}
+        run: node scripts/qualification-action.mjs admit
+  test:
+    needs: plan
+    uses: ./.github/workflows/garment-test-job.yml
+    with:
+      source_sha: ${{ needs.plan.outputs.source_sha }}
+      garments: ${{ needs.plan.outputs.garments }}

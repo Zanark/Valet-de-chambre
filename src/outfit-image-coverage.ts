@@ -9,6 +9,10 @@ import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor, standaloneHems } from './standalone-cosplay';
 import { konohaLeafId } from './konoha-leaf-data';
 import { blueIvoryCheckId, blueIvoryBottom } from './blue-ivory-check';
+import { deepBlackJeansId } from './deep-black-straight-jeans-data';
+import { fullButtonCollaredPreviewMetadata } from './collared-shirts-preview';
+import { graphicTeeCombinations } from './graphic-tees-data';
+import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
@@ -54,8 +58,8 @@ export function outfitImageCoverage(includeRetired = false) {
       name: cosplay?.id === 'spider-man' && match ? outfitEditorialTitle(match.outfit) : cosplay?.name ?? null,
       garmentIds,
       garments: garmentIds.map(id => ({ id, name: getGarment(id).name })),
-      mode: garmentIds.length === 3 ? 'layered' : garmentIds[0] === blueIvoryCheckId ? 'shacket-shirt' : getGarment(garmentIds[0]!).model === 'collared-popover-shirt' ? 'colored-shirts' : getGarment(garmentIds[0]!).model === 'mandarin-shirt' ? 'mandarin' : getGarment(garmentIds[0]!).model === 'stitched-top' ? 'stitched-top' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
-        : getGarment(garmentIds[0]!).model === 'short-sleeve' ? 'short' : 'long',
+      mode: garmentIds.length === 3 ? 'layered' : garmentIds[0] === blueIvoryCheckId ? 'shacket-shirt' : ['collared-popover-shirt', 'collared-shirt'].includes(getGarment(garmentIds[0]!).model) ? 'colored-shirts' : getGarment(garmentIds[0]!).model === 'mandarin-shirt' ? 'mandarin' : getGarment(garmentIds[0]!).model === 'stitched-top' ? 'stitched-top' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
+        : getGarment(garmentIds[0]!).model === 'graphic-tee' ? 'graphic-tees' : getGarment(garmentIds[0]!).model === 'short-sleeve' ? 'short' : 'long',
       hem,
       layerOrder: garmentIds.slice(0, -1),
       ...construction,
@@ -63,6 +67,8 @@ export function outfitImageCoverage(includeRetired = false) {
       outfit: match?.outfit ?? null,
       privateOutfitKeys: match ? [...match.privateKeys] : [],
       imageStatus: available ? 'available' : 'missing',
+      modelPreview: graphicTeePreviewMetadata({ garmentIds, hem, images: available ? true : null })
+        ?? fullButtonCollaredPreviewMetadata({ garmentIds, hem, images: available ? true : null }),
       missingReason: available ? null : match ? 'artwork-not-created' : 'composition-not-supported',
       images: available ? {
         clean: imageReference(outfitImage(match!.outfit)),
@@ -82,8 +88,8 @@ export function outfitImageCoverage(includeRetired = false) {
   const halfSleeves = tops.filter(g => g.model === 'short-sleeve' && !cosplayGarmentIds.has(g.id));
   const combinations = [
     ...wardrobe.filter(top => includeRetired && top.id === blueIvoryCheckId).flatMap(top =>
-      wardrobe.filter(blueIvoryBottom).map(bottom => entry([top.id, bottom.id], 'untucked'))),
-    ...tops.filter(top => top.model !== 'hoodie' && top.model !== 'sweatshirt' && top.model !== 'mandarin-shirt' && top.model !== 'collared-popover-shirt' && !cosplayGarmentIds.has(top.id)).flatMap(top => bottoms.flatMap(bottom =>
+      wardrobe.filter(bottom => blueIvoryBottom(bottom) && bottom.id !== deepBlackJeansId).map(bottom => entry([top.id, bottom.id], 'untucked'))),
+    ...tops.filter(top => top.model !== 'graphic-tee' && top.model !== 'hoodie' && top.model !== 'sweatshirt' && top.model !== 'mandarin-shirt' && top.model !== 'collared-popover-shirt' && top.model !== 'collared-shirt' && !cosplayGarmentIds.has(top.id)).flatMap(top => bottoms.flatMap(bottom =>
       (['tucked', 'untucked'] as const).map(hem => entry([top.id, bottom.id], hem)))),
     ...longSleeves.filter(inner => inner.id !== konohaLeafId).flatMap(inner => halfSleeves.flatMap(outer => bottoms.map(bottom =>
       entry([inner.id, outer.id, bottom.id], null)))),
@@ -93,6 +99,7 @@ export function outfitImageCoverage(includeRetired = false) {
     ...sweatshirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...mandarinCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...coloredShirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
+    ...graphicTeeCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...cosplayCombinations(includeRetired).map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...[...new Map(carpenterCombinations().map(outfit =>
       [coverageKey(outfitGarmentIds(outfit), outfitTuck(outfit)), outfit] as const)).values()]
@@ -127,7 +134,7 @@ export function outfitImageCoverage(includeRetired = false) {
       'Pleated Joggers are a separate owned open-hem drawstring construction, not cargo joggers or denim. Ordinary long/half tops retain both legal hems; sweatshirts stay untucked; existing smooth-crew open-shacket and restricted half-over-full rules remain. Hoodie Fever and named cosplay recipes do not gain these bottoms. Grey has no supplied reference photograph.',
       'Carpenter jeans retain distinct constructions: reddish brown has owner-corrected relaxed / baggy straight legs and large front patch pockets; olive is wider with long panels and horizontal seams. When installed by Add clothing, muted blue-grey joins the relaxed straight family, not wide olive. Oversized half sleeves (both hems), crew-inner skater layers and every owned standalone untucked sweatshirt are scoped. No full sleeves alone, Henleys, shackets, hoodies, tucked sweatshirts or cosplay. Carpenter sweatshirt previews retain cargo-denim pockets, seams and leg geometry, not exact carpenter details. A black tank and tools in the style overview remain props.',
     ],
-    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, mandarinShirts: mandarinTops().length, coloredShirts: coloredShirtTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length },
+    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, graphicTees: tops.filter(g => g.model === 'graphic-tee').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, mandarinShirts: mandarinTops().length, coloredShirts: coloredShirtTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length },
     summary: {
       garmentCombinations: groupedVariants.size,
       styledPhotoTarget: combinations.length,

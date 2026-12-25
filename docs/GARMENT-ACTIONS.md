@@ -1,5 +1,132 @@
 # Reviewed garment onboarding through GitHub Actions
 
+## Public-only delivery and independent test-only Actions
+
+The owner's25 December instruction is **public-only delivery**, with hosted
+garment onboarding and tests. No owner's-PC localhost service or personal
+browser is started by these dispatch paths. Hosted Playwright still runs a private,
+disposable server against its immutable build, using CI Chromium, zero retries
+and the existing browser deadlines.
+
+Three workflows complement, rather than replace, Website updates and the
+original Add clothing pipeline:
+
+- **Test clothing only - immutable scoped tests** (`test-garments.yml`):
+  manually dispatch `garments` (required explicit comma-separated installed
+  stable IDs) and optional `source_sha` (full lowercase40-character SHA;
+  empty means the dispatch commit). The workflow definition must run on trusted
+  `main`, and selected source must already be in that main history and contain
+  the qualification infrastructure. It has only `contents: read`, no Pages
+  steps, write permissions, production secrets, source push or deployment.
+  A missing exact-ID browser test is a failure, not an inventory-tag substitute.
+- **Shared immutable garment qualification** (`garment-test-job.yml`):
+  reusable test job for both new dispatches. It verifies source ancestry before
+  executing selected code, then runs the existing
+  `check-garment-onboarding.mjs` orchestrator **once** through npm. Build and
+  domain tests run once, followed by separate environment, exact garment and
+  inventory, and fresh-process automatic-tools browser stages.
+- **Qualify reviewed wardrobe additions - optional Pages**
+  (`qualify-reviewed-additions.yml`): manually dispatch required `garments`,
+  exact `source_sha` and `review_manifest`, with `publish=false` by default.
+  This is deliberate support for **already preauthored and installed** additions,
+  not enum relabelling or remote/private asset preparation. With explicit
+  `publish=true`, only the current unchanged trusted-main dispatch commit can
+  be deployed. It creates no source commit and pushes nothing.
+
+The new closed adapters are the three exact bottoms
+`deep-black-straight-jeans`, `sand-cargo-joggers`,
+`deep-black-carpenter-jeans`; the two exact shirts
+`black-white-checked-collared-shirt`,
+`washed-blue-snap-collared-shirt`; and the five exact Graphic Tees
+`berserk-red-graphic-tee`, `chainsaw-white-graphic-tee`,
+`berserk-monochrome-graphic-tee`, `green-red-lineart-graphic-tee`,
+`van-gogh-skull-graphic-tee`. Their allowed data modules are fixed in
+`scripts/reviewed-wardrobe-additions.mjs`; arbitrary new bottoms, shirts or
+prints remain unsupported until deliberately implemented.
+
+### Preauthored review packet and frozen publication
+
+First commit/promote the actual public-safe modules, integration, product
+editions, manifests and focused browser cases. No Actions preparation command
+reads private photographs or runs the local garment-authoring Python scripts.
+Describe the selected source without running a local browser:
+
+```powershell
+$env:GARMENTS = 'deep-black-straight-jeans,sand-cargo-joggers,deep-black-carpenter-jeans,black-white-checked-collared-shirt,washed-blue-snap-collared-shirt'
+node scripts\reviewed-wardrobe-additions.mjs describe
+```
+
+The default `.local\reviewed-additions-draft.json` is explicitly unreviewed:
+session, ownership and actual review fields are null and cannot qualify.
+The draft captures the complete committed application/test/workflow/public-asset
+Git blob map, exact authored composition maps from the closed installed modules
+(including other installed endpoints' shared keys), garment descriptors and
+all product edition paths/SHA-256 hashes. Git blob identities avoid treating
+Windows CRLF checkout conversion as a source change; staged, unstaged and
+untracked application inputs block the snapshot until its source is committed.
+Both shirts and Graphic Tees explicitly
+retain their unavailable photographic-preview status; boards and metadata do
+not invent qualified full-button or print-preserving models.
+
+After real native-product review, fill the actual preparing session UUID,
+each garment's `ownership.<id>.confirmed=true` and explicit `evidence`,
+reviewer/date/findings and retain
+the exact measured `outputSha256`. Commit that public-safe completed packet at
+`docs\releases\reviewed-additions\<batch>.json`. This docs-only packet follows
+the existing Website workflow's ignored documentation routes, so committing it
+alone does not start a duplicate Website build or the original Add clothing
+pipeline. Adding the packet does not change
+the application hash map; changing a module, test, workflow or public product
+requires a new snapshot and review. Assessment maps require every exact key,
+five bounded rubric components and a separate readable recommendation.
+Conflicting shared endpoint assessments fail. Source-bound domain tests remain
+the independent recipe-completeness checks; a packet is not proof of unseen
+visual review, human approval, ownership, fit or personal rating.
+
+The shared job verifies the packet before qualification and matches every
+selected product's built bytes afterwards. It records source SHA/tree,
+selected IDs, review-manifest SHA and the complete distribution hashes while
+`dist` exists. The optional publisher downloads those exact artifacts and
+verifies every file and the selected reviewed products **without rebuilding**.
+Remote main is checked at admission, before uploading the Pages artifact and
+immediately before deployment. Any drift blocks publication and requires
+qualification against the new source. The shared `wardrobe-pages` concurrency
+group preserves Website/onboarding publication serialization.
+
+### Dispatch and deferred checks
+
+Use the development manual's verified Zanark credential runner for authorized
+GitHub commands. These are planned commands, not evidence that a run exists:
+
+```powershell
+gh workflow run test-garments.yml --ref main -f garments="<explicit comma-separated stable IDs>" -f source_sha="<full40 SHA>"
+gh workflow run qualify-reviewed-additions.yml --ref main -f garments="<closed reviewed IDs>" -f source_sha="<full40 current main SHA>" -f review_manifest="docs/releases/reviewed-additions/<batch>.json" -f publish=false
+# Only with explicit publication authority:
+gh workflow run qualify-reviewed-additions.yml --ref main -f garments="<closed reviewed IDs>" -f source_sha="<full40 current main SHA>" -f review_manifest="docs/releases/reviewed-additions/<batch>.json" -f publish=true
+```
+
+Continue queued work after recording the started run; do not watch/poll each
+run or advance main under an in-flight publisher. At a later work boundary,
+inspect the exact run with `gh run view <run-id> --json status,conclusion,url,jobs`;
+retain failures, fix source/review scope, then retrigger deliberately. Do not
+claim a successful test, deployment or public readback from dispatch alone.
+Tests retain stage timings, JSON reports and failure artifacts for seven days;
+an unsuccessful stage prevents every later publication stage.
+
+Focused infrastructure checks:
+
+```powershell
+node --test tests\qualification-action.test.mjs tests\reviewed-wardrobe-additions.test.mjs
+```
+
+The hosted qualification command is
+`npm exec --no --package=typescript -- node scripts/qualification-action.mjs run`.
+Naming the already installed TypeScript package gives npm's execution
+environment without resolving/downloading an unrelated `node` npm package.
+It reuses existing dependencies and the original onboarding guard; it does not
+change test deadlines, retry policy, assessment/image/rating gates or the
+existing source-bound rollback verifier.
+
 ## Batch preparation, one publication
 
 The owner's later24 December correction replaces the per-garment queue for the

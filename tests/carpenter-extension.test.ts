@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
 import sweatshirtColours from '../src/sweatshirt-colours.json' with { type: 'json' };
+import { deepBlackCarpenterEntries, deepBlackCarpenterProduct } from '../src/deep-black-carpenter-data';
 import { carpenterCombinations, carpenterInners, carpenterOuters, getGarment, outfitCombinations, outfitKey, recommendations, sweatshirtCombinations, validOutfit, wardrobe } from '../src/wardrobe';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { fashionReview } from '../src/fashion-score';
@@ -40,8 +41,15 @@ describe('carpenter sweatshirt extension', () => {
           expect(validOutfit({ ...look, ...invalid })).toBe(false);
         }
         const review = fashionReview(look);
-        expect(review.edition).toBe(sweatshirtColours.products.some(product => product.id === look.topId)
-          ? sweatshirtColours.version : 'valet-fashion-v39-blue-grey-carpenter-sweatshirts');
+        if (bottomId === deepBlackCarpenterProduct.id) {
+          const authored = deepBlackCarpenterEntries[0].compositions[outfitKey(look)].assessment;
+          expect(review.edition).toBe(authored.version);
+          expect(review.points).toEqual(authored.points);
+          expect(review.note).toBe(authored.note);
+        } else {
+          expect(review.edition).toBe(sweatshirtColours.products.some(product => product.id === look.topId)
+            ? sweatshirtColours.version : 'valet-fashion-v39-blue-grey-carpenter-sweatshirts');
+        }
         expect(review.points).toHaveLength(5);
         expect(review.total).toBe(review.points.reduce((sum, n) => sum + n, 0));
         expect(recommendations().map(outfitKey)).not.toContain(outfitKey(look));
@@ -59,7 +67,10 @@ describe('carpenter sweatshirt extension', () => {
     const keys = sweatshirtCombinations().filter(look => getGarment(look.bottomId).model === 'carpenter-jeans').map(outfitKey);
     const picks = todayPickCandidates(initialLife()).map(outfitKey);
     const insights = wardrobeInsights(Object.fromEntries(keys.map(key => [key, 5]))).map(entry => outfitKey(entry.look));
-    expect(bottoms.map(g => g.id)).toEqual(wardrobe.filter(g => g.model === 'carpenter-jeans').map(g => g.id));
+    const wardrobeBottoms = wardrobe.filter(g => g.model === 'carpenter-jeans').map(g => g.id);
+    expect(bottoms.map(g => g.id).filter(id => id !== deepBlackCarpenterProduct.id))
+      .toEqual(wardrobeBottoms.filter(id => id !== deepBlackCarpenterProduct.id));
+    expect(bottoms.map(g => g.id).sort()).toEqual([...wardrobeBottoms].sort());
     for (const bottom of bottoms) for (const topId of contract.recipes.sweatshirt.topIds) {
       const look = fashionOutfit(variant, false, 'charcoal', bottom.id, topId);
       const key = outfitKey(look);

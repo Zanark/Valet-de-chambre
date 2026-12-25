@@ -1,6 +1,7 @@
 {
   "styleId": "sweatshirts",
   "garmentIds": ["grey-oversized-sweatshirt", "black-oversized-sweatshirt", "olive-sweatshirt", "mocha-bisque-sweatshirt", "pink-clay-sweatshirt", "burgundy-sweatshirt", "light-green-sweatshirt", "navy-blue-sweatshirt", "brown-sweatshirt", "dark-brown-sweatshirt"],
-  "bottomIds": ["black-cargo-joggers", "grey-cargo-joggers", "beige-cargo-joggers", "brown-cargo-joggers", "indigo-cargo-jeans", "black-cargos", "deep-charcoal-cargos", "olive-cargos", "mauve-cargo-joggers"],
+  "bottomIds": ["black-cargo-joggers", "grey-cargo-joggers", "beige-cargo-joggers", "brown-cargo-joggers", "indigo-cargo-jeans", "black-cargos", "deep-charcoal-cargos", "olive-cargos", "mauve-cargo-joggers",
+  "sand-cargo-joggers"],
   "oversizedIds": ["grey-oversized-sweatshirt", "black-oversized-sweatshirt"]
 }

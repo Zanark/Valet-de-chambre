@@ -1,5 +1,17 @@
 {
   "assets": {
+    "garments/deep-black-straight-jeans": {
+      "path": "editorial/garments/deep-black-straight-jeans.webp",
+      "sha256": "e62f6e2a7807089739da53f3eb1e8576fa9a1f5f7e58eab5bcda9eac2846c4cd"
+    },
+    "garments/transparent/deep-black-straight-jeans": {
+      "path": "editorial/garments/transparent/deep-black-straight-jeans.webp",
+      "sha256": "ab573b6849bdcbf6539b7accbd07bbb0dd7ce02ca6ce8985f92f54633cd5677c"
+    },
+    "garments/outlined/deep-black-straight-jeans": {
+      "path": "editorial/garments/outlined/deep-black-straight-jeans.webp",
+      "sha256": "483f8b9af2549e7e93a63a0957757cd692e0304c98a22ba01ece818a423855ac"
+    },
     "garments/beige-cargo-joggers": {
       "path": "editorial/garments/revisions/beige-cargo-joggers-clean-v2.webp",
       "sha256": "50dcf8c6545c12c855bab5d0121f57f32b7b1fc6e63f9abc7e915e1cbf87ccb4"
@@ -263,6 +275,74 @@
     "garments/outlined/olive-black-checked-shacket": {
       "path": "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3-outlined.webp",
       "sha256": "18d4ec4941fab2eb0448265e3cb2d44706515065313b1e1ed082ebbc3f9f600b"
+    },
+    "garments/sand-cargo-joggers": {
+      "path": "editorial/garments/sand-cargo-joggers.webp",
+      "sha256": "9dd770acf825f12b8fe26a773c06881e5f12f6e62231a091e4f26a1d72f1c095"
+    },
+    "garments/transparent/sand-cargo-joggers": {
+      "path": "editorial/garments/transparent/sand-cargo-joggers.webp",
+      "sha256": "8cdeacecbfbcb38cf9489c97529aed82b2b4ec739d7f1c4f96a7b19e37444cd0"
+    },
+    "garments/outlined/sand-cargo-joggers": {
+      "path": "editorial/garments/outlined/sand-cargo-joggers.webp",
+      "sha256": "ee29a5a01505b7605ba9caa7cfca13b627b17426150ce5bdaeb40fe0250789d4"
+    },
+    "garments/deep-black-carpenter-jeans": {
+      "path": "editorial/garments/deep-black-carpenter-jeans.webp",
+      "sha256": "1473130e11a0687ee6b69b84d238eba5ff0e7f2e6692485d8427843a34f5fcfa"
+    },
+    "garments/transparent/deep-black-carpenter-jeans": {
+      "path": "editorial/garments/transparent/deep-black-carpenter-jeans.webp",
+      "sha256": "6fa93755dbf5c64362e9f07ba20f09bc8a5fac39c8c7ff9735e93a19ce31ae60"
+    },
+    "garments/outlined/deep-black-carpenter-jeans": {
+      "path": "editorial/garments/outlined/deep-black-carpenter-jeans.webp",
+      "sha256": "530218aff44999df9003a1d44b0b142f3cbc877417a074328e816ca9d569e048"
+    },
+    "garments/black-white-checked-collared-shirt": {
+      "path": "editorial/garments/black-white-checked-collared-shirt.webp",
+      "sha256": "733b1b1d72847f0bb252b30f0e2d08e47d3162a2058c7b3c0bc4342db32ffef7"
+    },
+    "garments/washed-blue-snap-collared-shirt": {
+      "path": "editorial/garments/washed-blue-snap-collared-shirt.webp",
+      "sha256": "e4f4dee0667fb4b38f1495c4125e73f727c227c3d3451b8d83afc6bc322d9ebd"
+    },
+    "garments/transparent/black-white-checked-collared-shirt": {
+      "path": "editorial/garments/transparent/black-white-checked-collared-shirt.webp",
+      "sha256": "642d0db44d3f4b9c926cec0fe1ee038dd79bf0fdaf21c0a3e474363d2417a7fd"
+    },
+    "garments/transparent/washed-blue-snap-collared-shirt": {
+      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt.webp",
+      "sha256": "9b95d6fa80ded991290455570ab02e064a478aefde1db50023b0f038110c89e7"
+    },
+    "garments/outlined/black-white-checked-collared-shirt": {
+      "path": "editorial/garments/outlined/black-white-checked-collared-shirt.webp",
+      "sha256": "3a10c964b29304895350d8dfbfe06a7b3f685854dc9f05fecf6214e441677231"
+    },
+    "garments/outlined/washed-blue-snap-collared-shirt": {
+      "path": "editorial/garments/outlined/washed-blue-snap-collared-shirt.webp",
+      "sha256": "3f98439f08c0e42e7e5f42f53106162f9651e5ddda8a5cf98e3720f380d234b9"
+    },
+    "garments/outlined/berserk-red-graphic-tee": {
+      "path": "editorial/garments/outlined/berserk-red-graphic-tee.webp",
+      "sha256": "73f1225ff7190c0ab061315ad511cefbf1c2bf5d784d2133962dad28c1271fc4"
+    },
+    "garments/outlined/chainsaw-white-graphic-tee": {
+      "path": "editorial/garments/outlined/chainsaw-white-graphic-tee.webp",
+      "sha256": "845484cb0d373799fb0fa6d215f2168cf9de429d55cb9fac5fc238ca5912e132"
+    },
+    "garments/outlined/berserk-monochrome-graphic-tee": {
+      "path": "editorial/garments/outlined/berserk-monochrome-graphic-tee.webp",
+      "sha256": "039cbefc6d5e21560682ca0cd9baa36f1d024773d22c5e81112dcf192e3d9c5b"
+    },
+    "garments/outlined/green-red-lineart-graphic-tee": {
+      "path": "editorial/garments/outlined/green-red-lineart-graphic-tee.webp",
+      "sha256": "bf6c966e9bea88fa2bc2e38dc9532928542966e5f6a0e0d24c61f937590a106f"
+    },
+    "garments/outlined/van-gogh-skull-graphic-tee": {
+      "path": "editorial/garments/outlined/van-gogh-skull-graphic-tee.webp",
+      "sha256": "82a34e97198edb155fe21a88d4dfd4febe7ab1bee016130892247b48bd0e2aec"
     }
   },
   "receipts": [
@@ -279,6 +359,7 @@
     "public/editorial/garments/sources/reddish-brown-carpenter-jeans-relaxed-v2.json",
     "public/editorial/garments/sources/olive-mandarin-full-button-v3.json",
     "public/editorial/garments/sources/open-checked-shackets-v2.json",
-    "public/editorial/garments/sources/oversized-checked-shackets-v3.json"
+    "public/editorial/garments/sources/oversized-checked-shackets-v3.json",
+    "src/graphic-tees-products.json"
   ]
 }

@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "garments": [
+    {
+      "id": "berserk-red-graphic-tee",
+      "width": 600,
+      "height": 800,
+      "layout": "front-above-back",
+      "revision": "graphic-print-composite-v1",
+      "baseSha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite",
+      "fragments": [
+        {
+          "side": "front",
+          "part": "sleeve",
+          "sourceSha256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            382,
+            357,
+            450,
+            480
+          ],
+          "placement": [
+            464,
+            287,
+            47,
+            85
+          ]
+        },
+        {
+          "side": "front",
+          "sourceSha256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            86,
+            350,
+            299,
+            502
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            199,
+            287,
+            402,
+            432
+          ],
+          "fragmentSha256": "ea3c0281a5aec589a685e630b5e410538177c56a445e3a80e17619c199a81c23"
+        },
+        {
+          "side": "back",
+          "part": "sleeve",
+          "sourceSha256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            382,
+            357,
+            450,
+            480
+          ],
+          "placement": [
+            85,
+            287,
+            47,
+            85
+          ]
+        },
+        {
+          "side": "back",
+          "sourceSha256": "faf68c56bdeb57d3429b0116889cd35d4f29618be2243182f28e2821deae63ae",
+          "crop": [
+            165,
+            245,
+            469,
+            716
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            187,
+            241,
+            415,
+            572
+          ],
+          "fragmentSha256": "a160d1531ca3b785c448381183d0532fce2c1e0f59f252d527df48878b3d1af2"
+        }
+      ],
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/berserk-red-graphic-tee.webp",
+          "sha256": "9bd58c5bfcf3b9545db3285943e4b8480800663b8c96b58afd26b7c779b816fc"
+        },
+        "transparent": {
+          "path": "editorial/garments/transparent/berserk-red-graphic-tee.webp",
+          "sha256": "882ea455fc4ff4216cfca596aabd1267ba3fabf217566018b4aa5005d6fd72e8"
+        },
+        "outlined": {
+          "path": "editorial/garments/outlined/berserk-red-graphic-tee.webp",
+          "sha256": "73f1225ff7190c0ab061315ad511cefbf1c2bf5d784d2133962dad28c1271fc4"
+        },
+        "front": {
+          "path": "editorial/garments/front/berserk-red-graphic-tee.webp",
+          "sha256": "eb75fd945f209959076c69cd644ee4d2464bdc3787b7bb686cd2c7e7a10111e4"
+        },
+        "back": {
+          "path": "editorial/garments/back/berserk-red-graphic-tee.webp",
+          "sha256": "f9d4a667ff905ab3257625bf94f182d30fb72c0554f9a4ef6ab82c7b44ca1db7"
+        }
+      }
+    },
+    {
+      "id": "chainsaw-white-graphic-tee",
+      "width": 600,
+      "height": 800,
+      "layout": "front-above-back",
+      "revision": "graphic-print-composite-v1",
+      "baseSha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite",
+      "fragments": [
+        {
+          "side": "front",
+          "sourceSha256": "36cc4ec0fda996271735c57d550f0e1ae891c6b9a56bb1ed4184c94c52deb7a8",
+          "crop": [
+            268,
+            326,
+            364,
+            452
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            331,
+            287,
+            390,
+            365
+          ],
+          "fragmentSha256": "a039a496d41d2e083c57f9fe8dde62a23b657610e5174d9215f7ec8b653fda72"
+        },
+        {
+          "side": "back",
+          "sourceSha256": "4c3deea9ed56d5a376c98fa8530cb0bfd2e7bb2f3767e6f9f4fcd1e3a3a11a58",
+          "crop": [
+            58,
+            224,
+            329,
+            610
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            190,
+            239,
+            412,
+            570
+          ],
+          "fragmentSha256": "bd4a5e146ac47bd404ac4eb858318b7bb01db41fbed088d784a9b4018b06a524"
+        }
+      ],
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/chainsaw-white-graphic-tee.webp",
+          "sha256": "a7b6c87a2c64bc637672b11e93da8bcd86631c8a7c284e957874c7fcee7bf3c1"
+        },
+        "transparent": {
+          "path": "editorial/garments/transparent/chainsaw-white-graphic-tee.webp",
+          "sha256": "ff4f8de5f2c8bae7f30e02d6e18f56aca8204186f2c79801b0fa397878b17cbd"
+        },
+        "outlined": {
+          "path": "editorial/garments/outlined/chainsaw-white-graphic-tee.webp",
+          "sha256": "845484cb0d373799fb0fa6d215f2168cf9de429d55cb9fac5fc238ca5912e132"
+        },
+        "front": {
+          "path": "editorial/garments/front/chainsaw-white-graphic-tee.webp",
+          "sha256": "053d2ee53433f1b01c36befeca15c2ac875a48e25edfb065f834812e106658ef"
+        },
+        "back": {
+          "path": "editorial/garments/back/chainsaw-white-graphic-tee.webp",
+          "sha256": "d1eec7c3c64cc1557f1fa09a225a1652f2e5145be8d43c370bc536810df4adcc"
+        }
+      }
+    },
+    {
+      "id": "berserk-monochrome-graphic-tee",
+      "width": 600,
+      "height": 800,
+      "layout": "front-above-back",
+      "revision": "graphic-print-composite-v1",
+      "baseSha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite",
+      "fragments": [
+        {
+          "side": "front",
+          "sourceSha256": "5f80fda8c187a050ed906e956ea7c05e8e0f1ad92c5ce609acc8ec3fe2b36108",
+          "crop": [
+            342,
+            602,
+            505,
+            719
+          ],
+          "rotationCounterclockwise": 90,
+          "placement": [
+            263,
+            306,
+            338,
+            406
+          ],
+          "fragmentSha256": "4577fe01d81c4121e2b17d2c50a7f6065a59fb830693fdd6f39d64ee8134e993"
+        },
+        {
+          "side": "back",
+          "sourceSha256": "47a03fb916712e89be6f62dbf0110809f88c9c943b65fe5b00b57fd31aa17096",
+          "crop": [
+            225,
+            345,
+            535,
+            828
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            188,
+            241,
+            414,
+            565
+          ],
+          "fragmentSha256": "7eeb0f49a67f4a67a6ea1e6a600cb85130205abe75395ae02e1dcb2efbef827e"
+        }
+      ],
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/berserk-monochrome-graphic-tee.webp",
+          "sha256": "9ce4ca89ae17e891a27ec7f241d2ccb9d1e7b8ea4d15ab51ebe7e2527ca1c4c5"
+        },
+        "transparent": {
+          "path": "editorial/garments/transparent/berserk-monochrome-graphic-tee.webp",
+          "sha256": "3ba016f4417a319296b33bdd981b6fdfd299ab69da5a6d1bd79c7eb107075426"
+        },
+        "outlined": {
+          "path": "editorial/garments/outlined/berserk-monochrome-graphic-tee.webp",
+          "sha256": "039cbefc6d5e21560682ca0cd9baa36f1d024773d22c5e81112dcf192e3d9c5b"
+        },
+        "front": {
+          "path": "editorial/garments/front/berserk-monochrome-graphic-tee.webp",
+          "sha256": "157112255a9337b5cfc93c242b116c9b688c56f5f41375ad2fa8c2916e24d411"
+        },
+        "back": {
+          "path": "editorial/garments/back/berserk-monochrome-graphic-tee.webp",
+          "sha256": "efad83ba2ea401a78deb22e0e69d11aadea0e033e0d4b928bc597ee9f70fd362"
+        }
+      }
+    },
+    {
+      "id": "green-red-lineart-graphic-tee",
+      "width": 600,
+      "height": 800,
+      "layout": "front-above-back",
+      "revision": "graphic-print-composite-v1",
+      "baseSha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite",
+      "fragments": [
+        {
+          "side": "front",
+          "sourceSha256": "e00d4a88e05cc58460788d4dbca25146a4b8226c4885b5a086d394e30090f4a6",
+          "crop": [
+            160,
+            249,
+            191,
+            269
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            334,
+            291,
+            363,
+            310
+          ],
+          "fragmentSha256": "ba4fa073afc7c08e78ed2b7c48633d63e55f098b12dd06b5be042afda6e31931"
+        },
+        {
+          "side": "back",
+          "sourceSha256": "4d591ad6ed00c8a81d2e603d0508a9fc9e973ebfc2a167cdf0217bef22946541",
+          "crop": [
+            244,
+            170,
+            419,
+            479
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            198,
+            238,
+            410,
+            568
+          ],
+          "fragmentSha256": "7262e0238ec11f37f33e59e92e22237a3c66e3ef73c5f3fa2b8960188bb5287c"
+        }
+      ],
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/green-red-lineart-graphic-tee.webp",
+          "sha256": "fa607c844def933e6a42451072a82af681e8f475bbaa0a24552515e1f11ec30b"
+        },
+        "transparent": {
+          "path": "editorial/garments/transparent/green-red-lineart-graphic-tee.webp",
+          "sha256": "bcab22589f965d6817f0ee90a1c04747c18a69a98640ca66c5ccbd283dc32e80"
+        },
+        "outlined": {
+          "path": "editorial/garments/outlined/green-red-lineart-graphic-tee.webp",
+          "sha256": "bf6c966e9bea88fa2bc2e38dc9532928542966e5f6a0e0d24c61f937590a106f"
+        },
+        "front": {
+          "path": "editorial/garments/front/green-red-lineart-graphic-tee.webp",
+          "sha256": "2e349c7797565e6744e97f4d6fb6025c073b49eff9fe3d86f6b471472e711260"
+        },
+        "back": {
+          "path": "editorial/garments/back/green-red-lineart-graphic-tee.webp",
+          "sha256": "4d991e79b9f69e6558ba0158844e99495b8983c2d7721bd52ba640ef2c43b995"
+        }
+      }
+    },
+    {
+      "id": "van-gogh-skull-graphic-tee",
+      "width": 600,
+      "height": 800,
+      "layout": "front-above-back",
+      "revision": "graphic-print-composite-v1",
+      "baseSha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite",
+      "fragments": [
+        {
+          "side": "front",
+          "sourceSha256": "a723162dad3ac0af3871dc1730f18aa6979e7a085b13f749c4c6ccb5bd484101",
+          "crop": [
+            306,
+            410,
+            474,
+            526
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            252,
+            301,
+            356,
+            373
+          ],
+          "fragmentSha256": "8e0111587c36a849a1634d9d391a2f30d8faab76ad385e67fecdf14c4af4946e"
+        },
+        {
+          "side": "back",
+          "sourceSha256": "9822f9efdd18d21f079414f3583ca9f7ac8a2738097cef42e732d6234f4f8a2a",
+          "crop": [
+            96,
+            179,
+            633,
+            1200
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            192,
+            243,
+            411,
+            573
+          ],
+          "fragmentSha256": "b3cd857781f836dae5ea737928395a723f4a0a4045a8a78575143304811ff90b"
+        }
+      ],
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/van-gogh-skull-graphic-tee.webp",
+          "sha256": "52c9187a64e4526f44c513ec98bf0c69e8c150d85e1c7b7d5e7cfe93c442c905"
+        },
+        "transparent": {
+          "path": "editorial/garments/transparent/van-gogh-skull-graphic-tee.webp",
+          "sha256": "d1ce1d9a2890522b4f8dd06ea4f3bf58890a0ea5ce31e2126adf16019e8bc67d"
+        },
+        "outlined": {
+          "path": "editorial/garments/outlined/van-gogh-skull-graphic-tee.webp",
+          "sha256": "82a34e97198edb155fe21a88d4dfd4febe7ab1bee016130892247b48bd0e2aec"
+        },
+        "front": {
+          "path": "editorial/garments/front/van-gogh-skull-graphic-tee.webp",
+          "sha256": "105297125a8359cbedc18f2e67fcc8c3d56eb28f1fce89c5b2fa75040a6148a7"
+        },
+        "back": {
+          "path": "editorial/garments/back/van-gogh-skull-graphic-tee.webp",
+          "sha256": "d523d5c91339193cb5b108c3c747de1b657c9797ea86bac3c29392e850570ed0"
+        }
+      }
+    }
+  ],
+  "base": {
+    "path": "editorial/garments/transparent/navy-half-sleeve.webp",
+    "sha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+  },
+  "limits": "Photographic product-template composites, not actual owned-garment or worn-fit photographs. Retained smooth base construction and front-collar geometry on the back are approximate. Supplied print colours, creases and source resolution limits retained; no new detail is invented. No persons, private backgrounds, hands, hangers or EXIF. No remote image service."
+}

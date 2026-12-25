@@ -1,0 +1,17 @@
+# Nonblocking Actions qualification and reviewed wardrobe publication
+
+Status: IN_PROGRESS
+Milestone: Separate testing-only and source-bound reviewed-addition GitHub Actions lanes.
+Dependencies: Complete reviewed public garment modules/products, exact per-ID browser cases, existing qualification/source-asset guards and trusted-main Pages deployment.
+Purpose: Honour the owner's public-only workflow without blocking queued garment work or mislabelling new constructions as older supported types.
+Tasks:
+- [ ] Implement a read-only testing-only Action for exact immutable-source build/domain/environment/inventory/selected-ID browser qualification.
+- [ ] Implement a deliberate reviewed-addition lane for the three new bottoms, two full-button shirts and five Graphic Tees; retain public product/hash/assessment/recipe checks.
+- [ ] Keep incomplete photographic model previews visible, unrated editorial production disabled, and private extraction sources out of Actions/artifacts.
+- [ ] Require fresh exact-source qualification, unchanged trusted main and the already-qualified artifact before Pages deployment; no stale-source shortcut.
+- [ ] Publish coherent reviewed source, record real run IDs, continue queued work, inspect results at meaningful boundaries and fix/retrigger observed failures.
+- [ ] Maintain corresponding issue/Project, book/journal and source/public-delivery receipts.
+Acceptance criteria: Testing-only cannot deploy or write repository source. New types are deliberately validated, not disguised as original onboarding enums. Every selected stable ID has its own successful exact-ID browser case; missing cases/hash drift/stale main/test failures block publication. No weakened deadlines/retries/assertions, local user-browser driving or private reference upload. Push, run initiation, qualification, deployment and actual public readback remain separate states.
+Completion evidence: One bounded independent workflow agent is implementing the new lanes. All seven previous Valet hosts were stopped by exact verified PID and their listener absence checked. No new workflow completion, current-addition source commit, dispatched run or Pages deployment has yet been established.
+Completion log:
+- 2026-12-25 - Owner supersedes localhost with publicly deployed monitoring and explicitly requests GitHub Actions onboarding/testing plus a separate test-only Action and nonblocking failure-repair cycle.

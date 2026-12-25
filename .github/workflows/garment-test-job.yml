@@ -1,0 +1,99 @@
+name: Shared immutable garment qualification
+
+on:
+  workflow_call:
+    inputs:
+      source_sha:
+        required: true
+        type: string
+      garments:
+        required: true
+        type: string
+      review_manifest:
+        required: false
+        type: string
+        default: ''
+      retain_site:
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      CI: 'true'
+      SOURCE_SHA: ${{ inputs.source_sha }}
+      GARMENTS: ${{ inputs.garments }}
+      REVIEW_MANIFEST: ${{ inputs.review_manifest }}
+      LIVE_URL: ''
+      VALET_TEST_BUILD: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify selected source belongs to trusted main before executing it
+        shell: pwsh
+        run: |
+          if ($env:SOURCE_SHA -cnotmatch '^[a-f0-9]{40}$') { throw 'An immutable full SHA is required.' }
+          $ancestor = git merge-base $env:SOURCE_SHA $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0 -or $ancestor -ne $env:SOURCE_SHA) { throw 'Selected source is outside trusted main history.' }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit
+      - name: Test qualification and frozen-artifact guards
+        run: node --test tests/qualification-action.test.mjs tests/reviewed-wardrobe-additions.test.mjs
+      - name: Verify reviewed additions against the immutable checkout
+        if: inputs.review_manifest != ''
+        run: node scripts/reviewed-wardrobe-additions.mjs verify
+      - run: npx playwright install --with-deps chromium
+      - name: One build, domain pass and isolated exact-ID browser qualification
+        run: npm exec --no --package=typescript -- node scripts/qualification-action.mjs run
+      - name: Preserve qualified site without a rebuild
+        if: inputs.retain_site
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-qualified-site
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve timings, reports and visible failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: garment-qualification-evidence
+          path: |
+            .local/garment-onboarding/**/checks
+            .local/action-qualification
+            test-results
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve the source-bound qualification receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: garment-qualification-frozen
+          path: .local/action-qualification
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Report bounded qualification separately from publication
+        if: always()
+        shell: pwsh
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          "## Immutable garment qualification`n- Source: $env:SOURCE_SHA`n- IDs: $env:GARMENTS`n- Result: $env:RESULT`n- Build/domain run once. Browser stages use fresh disposable contexts, zero retries and existing deadlines.`n- Public-site readback is not performed here." >> $env:GITHUB_STEP_SUMMARY

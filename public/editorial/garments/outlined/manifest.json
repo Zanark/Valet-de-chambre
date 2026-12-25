@@ -912,6 +912,360 @@
       "sha256": "c3fef28ecca44bb95c668a1898d45179c0a691bc21e0d3f8ddf2037150eb6319",
       "source": "../transparent/mauve-cargo-joggers.webp",
       "sourceSHA256": "5235835d2f244c6218ee176e57ba6126b5a506accf779f5af6f68ed68fbe0e75"
+    },
+    {
+      "id": "deep-black-straight-jeans",
+      "path": "deep-black-straight-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "483f8b9af2549e7e93a63a0957757cd692e0304c98a22ba01ece818a423855ac",
+      "source": "../transparent/deep-black-straight-jeans.webp",
+      "sourceSHA256": "ab573b6849bdcbf6539b7accbd07bbb0dd7ce02ca6ce8985f92f54633cd5677c",
+      "method": "Reviewed-source linear-light solid deep-black colour derivative of plain grey denim; ordinary pockets, relaxed straight legs and seam geometry retained. Not actual-owned photography."
+    },
+    {
+      "id": "sand-cargo-joggers",
+      "path": "sand-cargo-joggers.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "ee29a5a01505b7605ba9caa7cfca13b627b17426150ce5bdaeb40fe0250789d4",
+      "source": "../transparent/sand-cargo-joggers.webp",
+      "sourceSHA256": "8cdeacecbfbcb38cf9489c97529aed82b2b4ec739d7f1c4f96a7b19e37444cd0",
+      "method": "Reviewed-source linear-light sand colour derivative of grey same-fit cargo joggers. Owner says identical baggy two-plus-one pocket construction and gathered cuffs; supplied non-cargo image is colour only. Not actual-owned photography."
+    },
+    {
+      "id": "deep-black-carpenter-jeans",
+      "path": "deep-black-carpenter-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "530218aff44999df9003a1d44b0b142f3cbc877417a074328e816ca9d569e048",
+      "source": "../transparent/deep-black-carpenter-jeans.webp",
+      "sourceSHA256": "6fa93755dbf5c64362e9f07ba20f09bc8a5fac39c8c7ff9735e93a19ce31ae60",
+      "method": "Qualified native smoothed white contour and shadow; fabric RGB unchanged. Source retained beneath separately composited outline.",
+      "replacementReceipt": "sources/deep-black-carpenter-jeans-local-colour-v1.json"
+    },
+    {
+      "id": "black-white-checked-collared-shirt",
+      "path": "black-white-checked-collared-shirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "3a10c964b29304895350d8dfbfe06a7b3f685854dc9f05fecf6214e441677231",
+      "revision": "collared-photo-extraction-v3",
+      "limits": "Actual photographed checks, spread collar and full button-through front retained. Sleeves remain in the owner laid-out positions; no studio geometry reconstruction. Fine background fringe and photographic wrinkles are not garment construction.",
+      "method": "Reviewed privacy-safe supplied-photo extraction; qualified native smoothed white contour/shadow beneath unchanged fabric pixels.",
+      "source": "../transparent/black-white-checked-collared-shirt.webp",
+      "sourceSHA256": "642d0db44d3f4b9c926cec0fe1ee038dd79bf0fdaf21c0a3e474363d2417a7fd"
+    },
+    {
+      "id": "washed-blue-snap-collared-shirt",
+      "path": "washed-blue-snap-collared-shirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "3f98439f08c0e42e7e5f42f53106162f9651e5ddda8a5cf98e3720f380d234b9",
+      "revision": "collared-photo-extraction-v3",
+      "limits": "Actual washed-blue cotton appearance, orange stitching, two flap pockets and open press-stud front retained. Small plastic-hanger areas inside the neckline locally inpainted from neighbouring pixels, not recovered actual fabric. Supplied overview clips rear collar tip and lowest hem edge; unseen fabric is not recovered. Rolled cuffs/open placket are photographic presentation, not additional supported variants.",
+      "method": "Reviewed privacy-safe supplied-photo extraction; qualified native smoothed white contour/shadow beneath unchanged fabric pixels.",
+      "source": "../transparent/washed-blue-snap-collared-shirt.webp",
+      "sourceSHA256": "9b95d6fa80ded991290455570ab02e064a478aefde1db50023b0f038110c89e7"
+    },
+    {
+      "id": "berserk-red-graphic-tee",
+      "path": "berserk-red-graphic-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "73f1225ff7190c0ab061315ad511cefbf1c2bf5d784d2133962dad28c1271fc4",
+      "revision": "graphic-print-composite-v1",
+      "layout": "front-above-back",
+      "limits": "Photographic product-template composites, not actual owned-garment or worn-fit photographs. Retained smooth base construction and front-collar geometry on the back are approximate. Supplied print colours, creases and source resolution limits retained; no new detail is invented. No persons, private backgrounds, hands, hangers or EXIF. No remote image service.",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite; reviewed smoothed white contour beneath retained photographic pixels",
+      "baseSource": "editorial/garments/transparent/navy-half-sleeve.webp",
+      "baseSourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "printFragments": [
+        {
+          "side": "front",
+          "part": "sleeve",
+          "sourceSha256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            382,
+            357,
+            450,
+            480
+          ],
+          "placement": [
+            464,
+            287,
+            47,
+            85
+          ]
+        },
+        {
+          "side": "front",
+          "sourceSha256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            86,
+            350,
+            299,
+            502
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            199,
+            287,
+            402,
+            432
+          ],
+          "fragmentSha256": "ea3c0281a5aec589a685e630b5e410538177c56a445e3a80e17619c199a81c23"
+        },
+        {
+          "side": "back",
+          "part": "sleeve",
+          "sourceSha256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            382,
+            357,
+            450,
+            480
+          ],
+          "placement": [
+            85,
+            287,
+            47,
+            85
+          ]
+        },
+        {
+          "side": "back",
+          "sourceSha256": "faf68c56bdeb57d3429b0116889cd35d4f29618be2243182f28e2821deae63ae",
+          "crop": [
+            165,
+            245,
+            469,
+            716
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            187,
+            241,
+            415,
+            572
+          ],
+          "fragmentSha256": "a160d1531ca3b785c448381183d0532fce2c1e0f59f252d527df48878b3d1af2"
+        }
+      ],
+      "source": "../transparent/berserk-red-graphic-tee.webp",
+      "sourceSHA256": "882ea455fc4ff4216cfca596aabd1267ba3fabf217566018b4aa5005d6fd72e8"
+    },
+    {
+      "id": "chainsaw-white-graphic-tee",
+      "path": "chainsaw-white-graphic-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "845484cb0d373799fb0fa6d215f2168cf9de429d55cb9fac5fc238ca5912e132",
+      "revision": "graphic-print-composite-v1",
+      "layout": "front-above-back",
+      "limits": "Photographic product-template composites, not actual owned-garment or worn-fit photographs. Retained smooth base construction and front-collar geometry on the back are approximate. Supplied print colours, creases and source resolution limits retained; no new detail is invented. No persons, private backgrounds, hands, hangers or EXIF. No remote image service.",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite; reviewed smoothed white contour beneath retained photographic pixels",
+      "baseSource": "editorial/garments/transparent/navy-half-sleeve.webp",
+      "baseSourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "printFragments": [
+        {
+          "side": "front",
+          "sourceSha256": "36cc4ec0fda996271735c57d550f0e1ae891c6b9a56bb1ed4184c94c52deb7a8",
+          "crop": [
+            268,
+            326,
+            364,
+            452
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            331,
+            287,
+            390,
+            365
+          ],
+          "fragmentSha256": "a039a496d41d2e083c57f9fe8dde62a23b657610e5174d9215f7ec8b653fda72"
+        },
+        {
+          "side": "back",
+          "sourceSha256": "4c3deea9ed56d5a376c98fa8530cb0bfd2e7bb2f3767e6f9f4fcd1e3a3a11a58",
+          "crop": [
+            58,
+            224,
+            329,
+            610
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            190,
+            239,
+            412,
+            570
+          ],
+          "fragmentSha256": "bd4a5e146ac47bd404ac4eb858318b7bb01db41fbed088d784a9b4018b06a524"
+        }
+      ],
+      "source": "../transparent/chainsaw-white-graphic-tee.webp",
+      "sourceSHA256": "ff4f8de5f2c8bae7f30e02d6e18f56aca8204186f2c79801b0fa397878b17cbd"
+    },
+    {
+      "id": "berserk-monochrome-graphic-tee",
+      "path": "berserk-monochrome-graphic-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "039cbefc6d5e21560682ca0cd9baa36f1d024773d22c5e81112dcf192e3d9c5b",
+      "revision": "graphic-print-composite-v1",
+      "layout": "front-above-back",
+      "limits": "Photographic product-template composites, not actual owned-garment or worn-fit photographs. Retained smooth base construction and front-collar geometry on the back are approximate. Supplied print colours, creases and source resolution limits retained; no new detail is invented. No persons, private backgrounds, hands, hangers or EXIF. No remote image service.",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite; reviewed smoothed white contour beneath retained photographic pixels",
+      "baseSource": "editorial/garments/transparent/navy-half-sleeve.webp",
+      "baseSourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "printFragments": [
+        {
+          "side": "front",
+          "sourceSha256": "5f80fda8c187a050ed906e956ea7c05e8e0f1ad92c5ce609acc8ec3fe2b36108",
+          "crop": [
+            342,
+            602,
+            505,
+            719
+          ],
+          "rotationCounterclockwise": 90,
+          "placement": [
+            263,
+            306,
+            338,
+            406
+          ],
+          "fragmentSha256": "4577fe01d81c4121e2b17d2c50a7f6065a59fb830693fdd6f39d64ee8134e993"
+        },
+        {
+          "side": "back",
+          "sourceSha256": "47a03fb916712e89be6f62dbf0110809f88c9c943b65fe5b00b57fd31aa17096",
+          "crop": [
+            225,
+            345,
+            535,
+            828
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            188,
+            241,
+            414,
+            565
+          ],
+          "fragmentSha256": "7eeb0f49a67f4a67a6ea1e6a600cb85130205abe75395ae02e1dcb2efbef827e"
+        }
+      ],
+      "source": "../transparent/berserk-monochrome-graphic-tee.webp",
+      "sourceSHA256": "3ba016f4417a319296b33bdd981b6fdfd299ab69da5a6d1bd79c7eb107075426"
+    },
+    {
+      "id": "green-red-lineart-graphic-tee",
+      "path": "green-red-lineart-graphic-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "bf6c966e9bea88fa2bc2e38dc9532928542966e5f6a0e0d24c61f937590a106f",
+      "revision": "graphic-print-composite-v1",
+      "layout": "front-above-back",
+      "limits": "Photographic product-template composites, not actual owned-garment or worn-fit photographs. Retained smooth base construction and front-collar geometry on the back are approximate. Supplied print colours, creases and source resolution limits retained; no new detail is invented. No persons, private backgrounds, hands, hangers or EXIF. No remote image service.",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite; reviewed smoothed white contour beneath retained photographic pixels",
+      "baseSource": "editorial/garments/transparent/navy-half-sleeve.webp",
+      "baseSourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "printFragments": [
+        {
+          "side": "front",
+          "sourceSha256": "e00d4a88e05cc58460788d4dbca25146a4b8226c4885b5a086d394e30090f4a6",
+          "crop": [
+            160,
+            249,
+            191,
+            269
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            334,
+            291,
+            363,
+            310
+          ],
+          "fragmentSha256": "ba4fa073afc7c08e78ed2b7c48633d63e55f098b12dd06b5be042afda6e31931"
+        },
+        {
+          "side": "back",
+          "sourceSha256": "4d591ad6ed00c8a81d2e603d0508a9fc9e973ebfc2a167cdf0217bef22946541",
+          "crop": [
+            244,
+            170,
+            419,
+            479
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            198,
+            238,
+            410,
+            568
+          ],
+          "fragmentSha256": "7262e0238ec11f37f33e59e92e22237a3c66e3ef73c5f3fa2b8960188bb5287c"
+        }
+      ],
+      "source": "../transparent/green-red-lineart-graphic-tee.webp",
+      "sourceSHA256": "bcab22589f965d6817f0ee90a1c04747c18a69a98640ca66c5ccbd283dc32e80"
+    },
+    {
+      "id": "van-gogh-skull-graphic-tee",
+      "path": "van-gogh-skull-graphic-tee.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "82a34e97198edb155fe21a88d4dfd4febe7ab1bee016130892247b48bd0e2aec",
+      "revision": "graphic-print-composite-v1",
+      "layout": "front-above-back",
+      "limits": "Photographic product-template composites, not actual owned-garment or worn-fit photographs. Retained smooth base construction and front-collar geometry on the back are approximate. Supplied print colours, creases and source resolution limits retained; no new detail is invented. No persons, private backgrounds, hands, hangers or EXIF. No remote image service.",
+      "method": "Exact local photographed print extraction / smooth photographic garment-template composite; reviewed smoothed white contour beneath retained photographic pixels",
+      "baseSource": "editorial/garments/transparent/navy-half-sleeve.webp",
+      "baseSourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa",
+      "printFragments": [
+        {
+          "side": "front",
+          "sourceSha256": "a723162dad3ac0af3871dc1730f18aa6979e7a085b13f749c4c6ccb5bd484101",
+          "crop": [
+            306,
+            410,
+            474,
+            526
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            252,
+            301,
+            356,
+            373
+          ],
+          "fragmentSha256": "8e0111587c36a849a1634d9d391a2f30d8faab76ad385e67fecdf14c4af4946e"
+        },
+        {
+          "side": "back",
+          "sourceSha256": "9822f9efdd18d21f079414f3583ca9f7ac8a2738097cef42e732d6234f4f8a2a",
+          "crop": [
+            96,
+            179,
+            633,
+            1200
+          ],
+          "rotationCounterclockwise": 0,
+          "placement": [
+            192,
+            243,
+            411,
+            573
+          ],
+          "fragmentSha256": "b3cd857781f836dae5ea737928395a723f4a0a4045a8a78575143304811ff90b"
+        }
+      ],
+      "source": "../transparent/van-gogh-skull-graphic-tee.webp",
+      "sourceSHA256": "d1ce1d9a2890522b4f8dd06ea4f3bf58890a0ea5ce31e2126adf16019e8bc67d"
     }
   ],
   "review": {

@@ -15,10 +15,11 @@ import { wardrobeCounts } from './wardrobe-counts';
 import registry from '../src/outfit-photo-templates.json' with { type: 'json' };
 import { blueIvoryCheckId, blueIvoryBottom } from '../src/blue-ivory-check';
 import oliveCheck from '../src/olive-check-style.json' with { type: 'json' };
+import { deepBlackJeansEntries } from '../src/deep-black-straight-jeans-data';
 
 const bottoms = ['blue-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans',
   'indigo-cargo-jeans', 'beige-pleated-joggers', 'black-pleated-joggers', 'navy-blue-pleated-joggers',
-  'olive-green-pleated-joggers', 'brown-pleated-joggers', 'grey-pleated-joggers'];
+  'olive-green-pleated-joggers', 'brown-pleated-joggers', 'grey-pleated-joggers', 'deep-black-straight-jeans'];
 const outers = ['navy-corduroy-shacket', 'grey-red-checked-shirt', 'red-grey-checked-shacket', 'blue-denim-shacket', 'black-corduroy-shacket'];
 const separatelyReviewedOuters = new Set([blueIvoryCheckId, oliveCheck.garment.id]);
 const looks = outfitCombinations().filter(o => o.topId === id && !separatelyReviewedOuters.has(o.outerId ?? ''));
@@ -31,12 +32,12 @@ describe('Konoha Leaf rules and identities', () => {
       `${id}--${bottomId}`, `${id}--${bottomId}--untucked`,
       ...outers.map(outerId => `${id}--${bottomId}--outer-${outerId}`),
     ]);
-    expect(looks).toHaveLength(84);
+    expect(looks).toHaveLength(91);
     expect(new Set(looks.map(outfitKey))).toEqual(new Set(expected));
-    expect(recipes).toHaveLength(84);
+    expect(recipes).toHaveLength(91);
     expect(new Set(recipes.flatMap(r => r.privateOutfitKeys))).toEqual(new Set(expected));
     expect(outfitCatalogue().filter(g => g.variants[0].garmentIds[0] === id &&
-      !g.variants[0].garmentIds.some(piece => separatelyReviewedOuters.has(piece)))).toHaveLength(72);
+      !g.variants[0].garmentIds.some(piece => separatelyReviewedOuters.has(piece)))).toHaveLength(78);
     expect(looks.every(o => validOutfit(o) && !outfitUsesReference(o) && !hasOutfitArtwork(o))).toBe(true);
     expect(shacketInners().some(g => g.id === id)).toBe(true);
     expect(shacketOuters().filter(g => !separatelyReviewedOuters.has(g.id)).map(g => g.id)).toEqual(outers);
@@ -55,7 +56,7 @@ describe('Konoha Leaf rules and identities', () => {
       }
     }
     expect(carpenterInners().some(g => g.id === id)).toBe(false);
-    expect(garmentLooks(id).filter(look => !separatelyReviewedOuters.has(look.outerId ?? ''))).toHaveLength(84);
+    expect(garmentLooks(id).filter(look => !separatelyReviewedOuters.has(look.outerId ?? ''))).toHaveLength(91);
   });
 
   it('uses the ordinary crew family, description search and actual matcher without copying cosplay identities', () => {
@@ -134,8 +135,11 @@ describe('Konoha Leaf rules and identities', () => {
 
   it('refuses missing exact assessments rather than borrowing a green shirt or bottom review', () => {
     const compositions = konohaLeafEntries[0].compositions;
+    const addition = deepBlackJeansEntries[0].compositions;
+    const additionSnapshot = { ...addition };
     const snapshot = { ...compositions };
     for (const key of Object.keys(compositions)) delete compositions[key];
+    for (const key of Object.keys(addition).filter(key => key.startsWith(`${id}--`))) delete addition[key];
     try {
       for (const o of looks) {
         expect(() => fashionReview(o)).toThrow(/exact authored assessment/);
@@ -145,7 +149,7 @@ describe('Konoha Leaf rules and identities', () => {
         .toThrow(/exact authored assessment/);
       expect(() => preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] }))
         .toThrow(/exact composition assessment/);
-    } finally { Object.assign(compositions, snapshot); }
+    } finally { Object.assign(compositions, snapshot); Object.assign(addition, additionSnapshot); }
   });
 
   it('requires its dedicated registrations before generic pleated or ordinary full-sleeve routing', () => {
@@ -163,7 +167,9 @@ describe('Konoha Leaf rules and identities', () => {
 
 describe('Konoha Leaf parent completion gates', () => {
   it('requires all84 independently authored exact assessments, retained-panel templates and both exports', () => {
-    expect(new Set(Object.keys(konohaLeafEntries[0].compositions))).toEqual(new Set(looks.map(outfitKey)));
+    expect(new Set([...Object.keys(konohaLeafEntries[0].compositions),
+      ...Object.keys(deepBlackJeansEntries[0].compositions).filter(key => key.startsWith(`${id}--`)
+        && ![...separatelyReviewedOuters].some(outer => key.includes(outer)))])).toEqual(new Set(looks.map(outfitKey)));
     const families = new Set<string>();
     for (const o of looks) {
       const recipe = boardForOutfit(o)!;
@@ -191,7 +197,7 @@ describe('Konoha Leaf parent completion gates', () => {
     expect(recommendations().some(o => o.topId === id)).toBe(false);
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] });
     const choices = handoff.outfitChoices.filter(c => c.outfit.topId === id && !separatelyReviewedOuters.has(c.outfit.outerId ?? ''));
-    expect(choices).toHaveLength(84);
+    expect(choices).toHaveLength(91);
     expect(new Set(choices.map(c => c.key))).toEqual(new Set(looks.map(outfitKey)));
     expect(choices.every(c => c.template?.masks.top === undefined && c.template?.masks.bottom)).toBe(true);
   });

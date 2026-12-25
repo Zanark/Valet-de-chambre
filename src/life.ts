@@ -112,7 +112,9 @@ export function rateOutfit(state: LifeState, outfit: Outfit, rating?: number): v
 const pickIdentity = (look: Outfit): string => [...outfitGarmentIds(look), outfitTuck(look) ?? 'layered'].join('--');
 const ownedPickSupported = (look: Outfit) => !outfitUsesReference(look)
   && (hasOutfitArtwork(look) || ((getGarment(look.bottomId).model === 'carpenter-jeans'
-    || getGarment(look.topId).model === 'mandarin-shirt' || getGarment(look.topId).model === 'collared-popover-shirt') && validOutfit(look)));
+    || getGarment(look.topId).model === 'graphic-tee'
+    || wardrobe.some(g => g.model === 'graphic-tee' && look.shortSleeveColor === `owned-${g.id}`)
+    || getGarment(look.topId).model === 'mandarin-shirt' || getGarment(look.topId).model === 'collared-popover-shirt' || getGarment(look.topId).model === 'collared-shirt') && validOutfit(look)));
 const ownedPickAliases = new Map(outfitCombinations().filter(ownedPickSupported)
   .map(look => [outfitKey(look), pickIdentity(look)]));
 const ownedPicks = [...new Map(outfitCombinations().filter(ownedPickSupported)
@@ -270,9 +272,9 @@ export function assessPurchase(category: 'top' | 'bottom', color: string, model:
     duplicates,
     partners: wardrobe.filter(g => {
       if (!((category === 'top' && g.category === 'bottom') || (category === 'bottom' && g.category === 'top'))) return false;
-      if (category === 'top' && model === 'collared-popover-shirt') return ['jeans', 'carpenter-jeans'].includes(g.model)
+      if (category === 'top' && ['collared-popover-shirt', 'collared-shirt'].includes(model)) return ['jeans', 'carpenter-jeans'].includes(g.model)
         || g.model === 'cargo' && g.texture === 'denim';
-      if (category === 'bottom' && g.model === 'collared-popover-shirt') return ['jeans', 'carpenter-jeans'].includes(model)
+      if (category === 'bottom' && ['collared-popover-shirt', 'collared-shirt'].includes(g.model)) return ['jeans', 'carpenter-jeans'].includes(model)
         || model === 'cargo' && g.texture === 'denim';
       if (category === 'top' && model === 'mandarin-shirt') return ['jeans', 'carpenter-jeans', 'pleated-jogger'].includes(g.model)
         || g.model === 'cargo' && g.texture === 'denim';

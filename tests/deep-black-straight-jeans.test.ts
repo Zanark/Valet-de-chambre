@@ -1,0 +1,74 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { wardrobe, getGarment, outfitCombinations, outfitKey, validOutfit, outfitUsesReference } from '../src/wardrobe';
+import { deepBlackJeansEntries, deepBlackJeansId, deepBlackJeansEdition } from '../src/deep-black-straight-jeans-data';
+import { outfitCatalogue } from '../src/outfit-catalogue';
+import { fashionReview } from '../src/fashion-score';
+import { matchCollection, combinationRequest } from '../src/collection-builder';
+import { photoTemplateFor } from '../src/outfit-template';
+import { editorialPath, editorialRevision } from '../src/editorial-assets';
+import { garmentImageName } from '../src/garment-art';
+import { trouserColours } from '../src/fashion';
+import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
+import { photographicPreviewPending } from '../src/outfit-template';
+
+describe('deep-black plain relaxed straight jeans', () => {
+  it('joins exact owned hems/layers without borrowing cargo identities, reviews or historical references', () => {
+    const allLooks = outfitCombinations().filter(look => look.bottomId === deepBlackJeansId);
+    const looks = allLooks.filter(look => !collaredShirtIds.includes(look.topId)
+      && ![look.topId, look.shortSleeveColor?.replace(/^owned-/, '')].some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
+    expect(wardrobe.filter(garment => garment.id === deepBlackJeansId)).toHaveLength(1);
+    expect(getGarment(deepBlackJeansId)).toMatchObject({ model: 'jeans', family: 'black', texture: 'denim', color: '#171819', size: null });
+    expect(trouserColours('jeans').map(bottom => bottom.id)).toContain(deepBlackJeansId);
+    expect(looks).toHaveLength(219);
+    expect(new Set(looks.map(outfitKey)).size).toBe(219);
+    expect(Object.keys(deepBlackJeansEntries[0].compositions).sort()).toEqual(looks.map(outfitKey).sort());
+    const newShirtKeys = collaredShirtEntries.flatMap(entry => Object.keys(entry.compositions).filter(key => key.includes(`--${deepBlackJeansId}`)));
+    expect(newShirtKeys).toHaveLength(4);
+    expect(new Set([...Object.keys(deepBlackJeansEntries[0].compositions), ...newShirtKeys])).toEqual(new Set(allLooks.filter(look =>
+      ![look.topId, look.shortSleeveColor?.replace(/^owned-/, '')].some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee'))).map(outfitKey)));
+    const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId) && !collaredShirtIds.includes(group.variants[0].garmentIds[0])
+      && !group.variants[0].garmentIds.some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
+    expect(groups).toHaveLength(208);
+    expect(groups.flatMap(group => group.variants)).toHaveLength(234);
+    expect(groups.flatMap(group => group.variants).filter(recipe => recipe.supportedByApp)).toHaveLength(202);
+    for (const look of looks) {
+      expect(validOutfit(look) && !outfitUsesReference(look)).toBe(true);
+      const review = fashionReview(look);
+      expect(review.edition).toBe(deepBlackJeansEdition);
+      expect(review.points).toHaveLength(5);
+      expect(review.note).toContain('solid deep-black plain jeans');
+    }
+    for (const topId of ['black-oversized-hoodie', 'black-oversized-sweatshirt', 'reference-short-tee', 'olive-ribbed', 'blue-ivory-checked-shacket']) {
+      expect(validOutfit({ topId, bottomId: deepBlackJeansId })).toBe(false);
+    }
+    expect(validOutfit({ topId: 'white-tee', bottomId: deepBlackJeansId, shortSleeveColor: 'red' })).toBe(false);
+  });
+
+  it('makes plain-denim templates and revisioned products match selections and explicit exports', () => {
+    const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId));
+    for (const recipe of groups.flatMap(group => group.variants).filter(recipe => recipe.supportedByApp)) {
+      expect(recipe.images).toBeNull();
+      if (collaredShirtIds.includes(recipe.garmentIds[0]) || recipe.garmentIds.some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee'))) {
+        expect(photographicPreviewPending(recipe)).toBe(true);
+        expect(recipe.modelPreview?.status).toMatch(/^blocked-no-qualified-/);
+        continue;
+      }
+      const template = photoTemplateFor(recipe);
+      expect(template.masks.bottom).toBeTruthy();
+      expect(template.fixedPhotograph).not.toBe(true);
+      expect(template.family).not.toMatch(/cargo|carpenter/);
+    }
+    const look = { topId: 'white-tee', bottomId: deepBlackJeansId, tuck: 'untucked' as const };
+    expect(matchCollection([look.topId, look.bottomId], look)).toEqual(look);
+    const request = combinationRequest([look.topId, look.bottomId], 'https://zanark.github.io/Valet-de-chambre/', undefined, look);
+    expect(request.selection.status).toBe('catalogued');
+    expect(request.assessment?.edition).toBe(deepBlackJeansEdition);
+    expect(request.template?.style).toBe('full-untucked');
+    expect(request.selection.pieces[1].reference.url).toContain('deep-black-straight-jeans.webp?v=483f8b9af254');
+    const name = garmentImageName(deepBlackJeansId);
+    const hash = createHash('sha256').update(readFileSync(`public/${editorialPath(name)}`)).digest('hex');
+    expect(editorialRevision(name)).toBe(hash.slice(0, 12));
+  });
+});

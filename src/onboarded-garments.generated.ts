@@ -13,8 +13,18 @@ import { konohaLeafEntries } from './konoha-leaf-data';
 import { ben10AlienForceEntries } from './ben-10-alien-force-data';
 import { darkBrownHoodieEntries } from './dark-brown-hoodie-data';
 import { mauveJoggerEntries } from './mauve-jogger-data';
+import { deepBlackJeansEntries } from './deep-black-straight-jeans-data';
+import { sandJoggerEntries } from './sand-jogger-data';
+import { deepBlackCarpenterEntries } from './deep-black-carpenter-data';
+import { collaredShirtEntries } from './collared-shirts-data';
+import { graphicTeeEntries } from './graphic-tees-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
+  ...graphicTeeEntries,
+  ...deepBlackJeansEntries,
+  ...sandJoggerEntries,
+  ...deepBlackCarpenterEntries,
+  ...collaredShirtEntries,
   ...mauveJoggerEntries,
   ...darkBrownHoodieEntries,
   ...konohaLeafEntries,

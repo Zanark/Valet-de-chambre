@@ -8,14 +8,21 @@ import { outfitCatalogue } from './outfit-catalogue';
 import { photoTemplateFor, photographicPreviewPending } from './outfit-template';
 import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
+import { deepBlackJeansId } from './deep-black-straight-jeans-data';
+import { collaredShirtIds } from './collared-shirts-data';
+import { collaredShirtProductReferenceKind, fullButtonCollaredPreviewMetadata } from './collared-shirts-preview';
+import { isGraphicTeeSelection, graphicTeeIds } from './graphic-tees-data';
+import { graphicTeeProductReferenceKind, graphicTeePreviewMetadata } from './graphic-tees-preview';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
+const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
+  variant.privateOutfitKeys.map(key => [key, variant] as const))));
 const matchableSets = new Map<string, Outfit[]>();
 for (const outfit of ownedLooks) {
-  if (!(hasOutfitArtwork(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
-    || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
+  if (!(hasOutfitArtwork(outfit) || isGraphicTeeSelection(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
+    || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id || outfit.bottomId === deepBlackJeansId
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
-    || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt')))) continue;
+    || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
   const group = matchableSets.get(key) ?? [];
   group.push(outfit);
@@ -75,8 +82,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
   }
   const match = matchCollection(ids, styling);
   const exact = styling ?? match;
-  const recipe = exact ? outfitCatalogue().flatMap(group => group.variants)
-    .find(variant => variant.privateOutfitKeys.includes(outfitKey(exact))) : undefined;
+  const recipe = exact ? recipesByPrivateKey.get(outfitKey(exact)) : undefined;
   const template = recipe && !recipe.images && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
   return {
     format: 'valet-combination-request',
@@ -105,12 +111,13 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
             repositoryPath: `public/${editorialPath(name)}`,
             url: url.href,
             revision: revision ?? null,
-            kind: 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
+            kind: graphicTeeIds.has(garment.id) ? graphicTeeProductReferenceKind : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
           },
         };
       }),
     },
     assessment: styling ? fashionReview(styling) : null,
+    modelPreview: recipe ? graphicTeePreviewMetadata(recipe) ?? fullButtonCollaredPreviewMetadata(recipe) : null,
     template: template ? {
       style: template.family, sourcePhoto: template.photo, sourceSHA256: template.sha256,
       masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,

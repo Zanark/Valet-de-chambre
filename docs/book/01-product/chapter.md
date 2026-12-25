@@ -10,6 +10,70 @@ attractive catalogue of things its owner never bought.
 
 ## Start with possession, not possibility
 
+### The combined catalogue needs its own reconciliation
+
+Item-ledger counts describe reviewed scopes, not a combined current inventory.
+The later no-host probe reconciles98garments,4203groups,4601variants,
+4176supported variants and4683private keys, with no discrepancies. These
+different units are not interchangeable: a garment group can expose multiple
+variants, support does not establish available model photography, and private
+keys retain identities required by ratings/exports. The probe supersedes
+earlier unknown combined totals without rewriting their historical item
+counts. It is not a hosted/browser or publication result. [S249]
+
+### A complete board need not have a model photograph
+
+The25December additions make three distinctions concrete. Plain deep-black
+relaxed straight jeans are not the existing black cargo jeans. Sand cargo
+joggers retain their gathered-cuff cargo construction. Deep-black carpenter
+jeans retain the corrected brown pair's relaxed straight cut and utility
+pockets, not the wider olive fit. Their distinct inventory IDs preserve
+separate ratings and exports even when photographic construction is reused.
+The three reviewed raster derivatives per bottom are approximations, not
+photographs of the owner's actual pair. Size and fibre remain unknown. [S241]
+
+The two new Business Casual shirts expose the limit of that reuse. One has
+black/white checks; the washed-blue shirt is owner-confirmed cotton, with snap
+closures, two flap chest pockets and orange stitching. Both have spread
+collars and full-length button-through fronts. The actual band-collar and
+open-shacket alternatives did not honestly reproduce these details. Recolouring
+cannot turn the old three-button popover into either garment. Six reviewed
+garment-only extracted rasters can support boards while model previews remain
+explicitly unavailable. The current contract records a blocked status, null
+photographic family/source and zero generated image files; shared integration
+is still pending. A board is an arrangement, not evidence of either hem worn
+on a model. [S242]
+
+**Changed-condition retry:** an exact existing editorial later becomes
+available. Use that registered editorial, preserving visible load failures;
+do not keep the blocked-template branch as an excuse to ignore it. Without
+one, a board still cannot authorize a new dedicated editorial. That requires
+this exact ordered combination's readable, durably saved personal rating of
+at least3/5 and separate production authority. No pose checks were reopened.
+
+The independent five Graphic Tees request has a different hard boundary:
+both front and back prints must remain readable in realistic garment-only
+thumbnails, and the graphic garment stays untucked alone or as the Skater
+outer. Cleaning creased references is not permission to redraw or erase
+prints, invent fibre/size, or declare a completed photographic preview. That
+task was still preparing at the earlier S244 checkpoint.
+
+At the later S246 handoff, five stable graphic identities have25reviewed
+product editions: an opaque front-above-back composition, transparent and
+outlined versions, and separate front/back assets for each tee. Exact local
+photographed print fragments are composited on a smooth photographic garment
+template. This cleans presentation without claiming recovered fabric, seam
+geometry or actual owned-shirt photography. All25promoted local public-path
+hashes match the manifest; the handoff's visual review is not a new visual
+review performed by this documentation lane.
+
+The distinction now extends into the shared source: complete garment boards
+and Graphic Tees choices can exist while model metadata reports
+`blocked-no-qualified-print-preserving-base`, null family/source and zero
+generated images. A plain tee recolour would erase identity rather than fill
+that gap. No dedicated editorial was produced. Shared source integration is
+implemented, but compiled/hosted/browser qualification remains pending.
+
 ### A missing picture is not a failed picture
 
 The main preview now distinguishes registered artwork from an unpictured

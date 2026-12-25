@@ -2,6 +2,69 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S249 closes this source-only checkpoint at21:34:30.686+05:30.
+The parent reports current typecheck/24new-item integration tests and its
+independent12Action guards pass. The inspected no-host diagnostic reconciles
+98garments/4203groups/4601variants/4176supported/4683private keys with no
+discrepancies;99Konoha combination exports take50.4ms in that probe after a
+static exact-key map, not a general performance guarantee. Six workstreams
+149..154/issues148..153 have actual Project22 items verified by the parent;
+CRLF normalization repairs exact issue-body readback. Hosted qualification
+and publication remain pending. No localhost reopened, frozen edition renewed,
+new editorial authorized or pose check resumed.
+
+Living S248 records the21:25:02.065+05:30 packet-path correction:
+`docs/releases/reviewed-additions/<batch>.json`, not the earlier onboarding
+route. Existing Website `docs/**` exclusion avoids a duplicate Website build
+for a packet-only commit; original workflows remain unchanged. Committed
+Git-blob source identities tolerate Windows CRLF conversion, while assets
+and dist retain SHA-256 checks. This is a corrected contract, not a dispatch.
+
+Living S247 records the subsequent workflow implementation handoff at
+21:21:29.2630016+05:30: immutable test-only/shared qualification/reviewed-addition
+Actions now exist in source, with27focused/existing guard tests reported
+passing. Reviewed-addition publication defaults false and requires committed
+Git-blob/review/product evidence; current uncommitted parent source blocks
+that snapshot. No hosted dispatch or deployment has occurred. CI's disposable
+Chromium test server does not reopen any owner's-PC localhost service.
+
+Living S246 records the21:17:16.124+05:30 Graphic Tees handoff and shared
+source integration: five stable IDs,840authored keys (120standalone/720crew
+layers),25reviewed product editions with all25local public-path hashes matched.
+Front-above-back gallery products preserve photographed prints on a smooth
+photographic template; its fabric/geometry remain approximate. Shared model,
+strict untucked identities, six style variants/separate inner selector,
+Skater outers, Collection/Tools/exports and explicit unavailable previews are
+implemented in source, not yet hosted/browser-qualified. Current typecheck
+and asynchronous no-server unit gate are pending; the workflow agent still
+runs. Fifteen graphic browser cases are authored, not executed; no aggregate
+new-item count is asserted. No qualified print-preserving model base or new
+editorial exists. S245's public-only/no-localhost direction remains current.
+
+Living S245 supersedes the local-host plan at21:04:10.632+05:30: the owner
+requested closure of all seven project servers, reported completed by the
+parent. Monitoring/delivery is now public-only through GitHub Actions;
+no new host, localhost promotion or full local browser run is planned.
+The parent reports current TypeScript checking passes and actual workstreams
+149..153/issues148..152/Project22 In Progress verified. A separate workflow
+agent is implementing test-only and reviewed-addition paths; coherent
+push/dispatch and eventual hosted/public success remain pending. Occasional
+Actions checks and later fix/retrigger must not block queued work. Frozen
+editions and the earlier release identities remain unchanged.
+
+Living S241-S244 records the25December additions at a **historical pending local**
+checkpoint, not a successor public release. Three new bottoms and two
+full-button collared shirts have distinct authored identities and reviewed
+garment products. The independent five Graphic Tees task is still preparing.
+Chapters1/2/5 explain unavailable photographic models, additive exact-review
+joins and the failed unchanged-deadline qualification. The baseline remains
+88garments/3007groups/3349variants/3434current keys; item counts are scoped
+handoff counts, not a qualified combined total. HEAD8178fd17 is documentary;
+actualc05ad62/Website51706878768/Pages8834723171 remains the verified release.
+At that earlier cutoff shared integration, full build/domain/Edge qualification,
+new localhost and delivery remained pending; S245 withdraws the local-host
+plan rather than retroactively completing it. No frozen edition was renewed.
+
 Living S240 closes the oversized checked correction: actualc05ad62/
 Website51706878768/340exact hosted cases/Pages8834723171, six actual-public
 journeys, exact new bytes/all25retired404 and1199public image hash-CORS

@@ -68,13 +68,14 @@ import { automaticCapsule, suggestedRotation, wardrobeInsights } from '../src/wa
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
 import { preferenceExport } from '../src/preferences-export';
 import { wardrobeCounts } from './wardrobe-counts';
+import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
 
 const look: Outfit = { topId: 'pink-oversized-hoodie', bottomId: 'grey-cargo-joggers' };
 const key = 'pink-oversized-hoodie--grey-cargo-joggers';
 const expectedKeys = style.garmentIds.flatMap(id => style.bottomIds.map(bottom => `${id}--${bottom}`));
 
 describe('Hoodie Fever owned construction', () => {
-  it('enumerates every scoped untucked standalone key, excluding all old trousers and other-top jogger styles', () => {
+  it('enumerates every scoped untucked standalone key, excluding old trousers and undeclared other-top jogger styles', () => {
     expect(hoodieTops().map(top => top.id)).toEqual(style.garmentIds);
     expect(hoodieBottoms().map(bottom => bottom.id)).toEqual(style.bottomIds);
     expect(hoodieCombinations().map(outfitKey)).toEqual(expectedKeys);
@@ -94,8 +95,14 @@ describe('Hoodie Fever owned construction', () => {
       expect(validOutfit({ ...look, bottomId: bottom.id })).toBe(false);
     }
     for (const top of wardrobe.filter(g => g.category === 'top' && g.model !== 'hoodie' && g.model !== 'sweatshirt' && g.id !== 'raimon-jersey')) {
-      expect(validOutfit({ ...look, topId: top.id })).toBe(false);
-      expect(() => fashionReview({ ...look, topId: top.id })).toThrow(/valid wardrobe composition/);
+      const candidate = { ...look, topId: top.id };
+      const authored = graphicTeeEntries.find(entry => entry.compositions[outfitKey(candidate)])
+        ?.compositions[outfitKey(candidate)];
+      expect(validOutfit(candidate)).toBe(Boolean(authored));
+      if (authored) {
+        expect(fashionReview(candidate)).toMatchObject({ edition: authored.assessment.version,
+          points: authored.assessment.points, reference: false });
+      } else expect(() => fashionReview(candidate)).toThrow(/valid wardrobe composition/);
     }
     for (const extra of [{ tuck: 'tucked' }, { layered: true }, { shortSleeveColor: 'charcoal' },
       { outerId: 'navy-corduroy-shacket' }]) expect(validOutfit({ ...look, ...extra })).toBe(false);
@@ -178,7 +185,14 @@ describe('Hoodie Fever owned construction', () => {
       expect(matchCollection(ids, outfit)).toEqual(outfit);
     }
     expect(garmentLooks(look.topId)).toHaveLength(style.bottomIds.length);
-    expect(garmentLooks(look.bottomId)).toHaveLength(style.garmentIds.length + wardrobeCounts.sweatshirts + wardrobeCounts.cosplayGreyJoggerLooks);
+    const joggerLooks = garmentLooks(look.bottomId);
+    expect(joggerLooks.filter(outfit => !outfitGarmentIds(outfit).some(id => graphicTeeIds.has(id))))
+      .toHaveLength(style.garmentIds.length + wardrobeCounts.sweatshirts + wardrobeCounts.cosplayGreyJoggerLooks);
+    const graphicKeys = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+      .filter(key => key.split('--')[1] === look.bottomId);
+    expect(joggerLooks.filter(outfit => outfitGarmentIds(outfit).some(id => graphicTeeIds.has(id)))
+      .map(outfitKey).sort()).toEqual(graphicKeys.sort());
+    expect(new Set(joggerLooks.map(outfitKey)).size).toBe(joggerLooks.length);
     expect(matchCollection(['white-tee', look.bottomId])).toBeUndefined();
     expect(boardForOutfit({ topId: 'white-tee', bottomId: look.bottomId })).toBeUndefined();
   });

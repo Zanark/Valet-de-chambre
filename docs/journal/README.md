@@ -1,5 +1,115 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - The counts finally belonged to one catalogue
+
+Living **v228-the-counts-belonged-to-one-catalogue** records
+21:34:30.686+05:30: current typecheck/24new-item integration tests pass and
+the parent independently passes12new Action guards. The inspected no-host
+receipt reconciles98garments/4203groups/4601variants/4176supported/
+4683private keys with no discrepancies. A scoped99Konoha export probe takes
+50.4ms after a static exact-key map, not a general latency guarantee.
+
+Six workstreams149..154/issues148..153 and actual Project22 items are
+parent-verified; CRLF normalization fixes exact issue-body readback. Hosted
+qualification/publication remain pending. No localhost reopened or browser
+execution inferred. The ignored receipt stays outside the journal rendering
+allowlist; all253prior scenes, S240/v222 and frozen/pose boundaries remain.
+
+## 25 December 2026 - The packet had a quieter address
+
+Living **v227-the-packet-had-a-quieter-address** records the workflow worker's
+21:25:02.065+05:30 correction: reviewed packets belong at
+`docs/releases/reviewed-additions/<batch>.json`, not the earlier onboarding
+route. Existing Website `docs/**` exclusion avoids a duplicate ordinary build
+for a packet-only commit without changing its workflow. Source uses committed
+Git blobs to survive Windows CRLF; assets/dist retain SHA-256.
+No packet commit, dispatch, new test result or public success is implied.
+All252prior scenes and public-only/frozen/pose boundaries remain unchanged.
+
+## 25 December 2026 - The workflow still needed committed source
+
+Living **v226-the-workflow-needed-committed-source** records the workflow
+worker's handoff observed21:21:29.2630016+05:30. Test-only, shared immutable
+qualification and optional reviewed-addition Pages workflows exist in source;
+27focused/existing guards are reported passing. Closed ten-item adapters bind
+committed source/compositions/reviewed product hashes and preserve explicit
+unavailable previews. Publication defaults false; stale-main checks protect
+the tested artifact without rebuilding or pushing.
+
+Parent source remains uncommitted, blocking the snapshot. No hosted dispatch
+or deployment is claimed. A disposable CI Chromium server does not reopen
+the owner's closed localhost services. All251prior scenes and frozen/pose
+boundaries remain unchanged.
+
+## 25 December 2026 - The prints reached the catalogue, not the model
+
+Living **v225-the-prints-reached-the-catalogue** records
+21:17:16.124+05:30: five stable graphic IDs,840authored keys
+(120standalone/720crew layers) and25reported visually reviewed products.
+All25promoted local public-path hashes match their manifest. Front-above-back
+products preserve photographed print fragments on an approximate smooth
+photographic template; front/back assets do not duplicate identity.
+
+Shared source now integrates strict untucked validation/keys/ordered IDs,
+six Graphic Tees variants/separate inner selector, Skater graphic outers,
+Collection/Tools/exports and explicit unavailable model metadata. No qualified
+print-preserving model base or new editorial exists. Original17quick tests
+15pass/twofail exposed test-only board/private-key and metadata distinctions,
+now fixed; shirt worker reports seven unit passes. Current typechecking after
+contract-field correction and the async no-server root unit gate remain pending.
+Fifteen graphic browser cases are authored, not executed; no new-item aggregate
+is invented. Workflow agent still runs; no commit/dispatch/public success.
+
+All250prior scenes, S240/v222 and frozen blockers remain unchanged. S245's
+public-only/no-localhost direction and paused pose checks remain in force.
+
+## 25 December 2026 - The next fitting room was public-only
+
+Living **v224-the-next-lane-was-public-only** records the owner's
+21:04:10.632+05:30 supersession. All seven project servers are reported closed;
+no localhost promotion, new host or full local browser run is planned.
+GitHub Actions is the public-only testing/onboarding/delivery lane. The parent
+reports TypeScript checking passes and workstreams149..153/issues148..152
+are actually verified In Progress in Project22. A separate agent implements
+test-only and reviewed-addition workflows; parent push/dispatch remains pending.
+Nonblocking queued work, occasional Actions checks and later fix/retrigger
+are the requested operating rhythm, not a completed hosted/public result.
+
+All249 prior scenes and their earlier local plans remain dated history.
+S240/v222, frozen PDFs and every historical production blocker are preserved;
+this update starts no host, browser run, render, commit, dispatch or publication.
+
+## 25 December 2026 - Five additions were not yet a release
+
+Living **v223-five-additions-not-a-release** records the observed
+20:59:48.4268794+05:30 checkpoint, not an owner-request time. Three bottoms
+and two full-button shirts have distinct authored scopes and reported reviewed
+products, but complete shared build/domain/Edge qualification and new localhost
+remain pending. The latest focused169cases reports163pass/six unchanged5s
+timeouts in133.72s; earlier167pass/twofail, broad historical-rehearsal discovery,
+old-ledger joins, olive-dispatch erasure and repaired source/hash manifests
+remain in the story. The recommendation eligibility filter moved earlier;
+no speedup is yet established.
+
+Three separate **date-only, unordered request scenes** follow all timed scenes
+on25December in the manuscript: **Black denim did not mean one pair**,
+**The collar stopped the picture**, and **Both sides before a preview**.
+Plain-black219initial keys, sand16untucked rows, carpenter130keys and the
+shirts'44keys are scoped item counts, not a qualified combined total. The
+shirts' actual band-collar/open-shacket study leaves models blocked; boards
+remain arrangements. Five Graphic Tees are independently preparing, with
+both-side print-preserving products and strict untucked standalone/Skater outer
+required; no completion is claimed.
+
+The baseline remains88garments/3007groups/3349variants/3434current keys.
+Documentary HEAD8178fd17 does not replace actualc05ad62/Website51706878768/
+Pages8834723171. All v222 sources, coverage and scenes remain unchanged.
+No frozen edition is rendered or renewed; all historical PDF/37-diagram/review
+blockers remain explicit. Existing5184..5190hosts/rootdist/browser are protected.
+No host, commit, publication, context/social or tracking write is part of this
+source-only checkpoint; final local results and issue synchronization remain
+the parent's work.
+
 ## 25 December 2026 - The sleeves finally reached the site
 
 Living **v222-the-sleeves-reached-the-site** closes actualc05ad62/

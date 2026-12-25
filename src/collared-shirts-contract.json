@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "styleId": "colored-shirts",
+  "name": "Business Casual",
+  "model": "collared-shirt",
+  "garmentIds": [
+    "black-white-checked-collared-shirt",
+    "washed-blue-snap-collared-shirt"
+  ],
+  "hems": ["tucked", "untucked"],
+  "bottomIdsAtReview": [
+    "blue-jeans",
+    "light-grey-jeans",
+    "deep-black-straight-jeans",
+    "black-cargos",
+    "deep-charcoal-cargos",
+    "olive-cargos",
+    "indigo-cargo-jeans",
+    "reddish-brown-carpenter-jeans",
+    "olive-green-carpenter-jeans",
+    "blue-grey-carpenter-jeans",
+    "deep-black-carpenter-jeans"
+  ],
+  "bottomModels": ["jeans", "carpenter-jeans"],
+  "denimCargo": { "model": "cargo", "texture": "denim" },
+  "layers": false,
+  "limits": "Two explicitly owned standalone spread-collar full-button-through shirts within existing Business Casual, not shackets, new style families or the legacy three-button short-placket popover. Black/white checks use ordinary buttons; washed-blue denim-looking cotton uses press-stud snaps, two flap chest pockets and orange contrast stitching. Both normal hems; owned plain jeans, cargo denim and carpenter jeans only. No joggers, layers, open-outer recipes or inferred ownership. Size, fibre except owner-confirmed blue cotton, fabric weight, dimensions and personal fit unknown.",
+  "preview": {
+    "status": "blocked-no-qualified-full-button-base",
+    "family": null,
+    "limits": "Model preview unavailable: no qualified full-button spread-collar photographic template exists for these shirts. The retained three-button short-placket popover and owner-withdrawn checked studio are not substitutes. Garment boards remain complete photographic arrangements, not tucked/untucked worn-fit photographs. Exact existing editorials retain priority if one is later registered; failed editorials must stay visibly failed. New dedicated editorial production requires this exact ordered combination's durably saved personal rating of at least 3/5 and separate production authority."
+  }
+}

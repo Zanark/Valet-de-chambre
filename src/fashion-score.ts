@@ -10,6 +10,7 @@ import spiderManStitched from './spider-man-stitched-style.json' with { type: 'j
 import { konohaLeafId } from './konoha-leaf-data';
 import ben10AlienForce from './ben-10-alien-force-style.json' with { type: 'json' };
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
+import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 
 export { scoreEdition, scoreRubric };
 
@@ -28,7 +29,7 @@ export function fashionReview(outfit: Outfit) {
   const onboarded = onboardedEntries.find(entry => entry.compositions[key])
     ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
   const correctedReviews: Record<string, { points: number[]; note: string }> = oliveMandarinColourReview.reviews;
-  const corrected = outfit.topId === oliveMandarinColourReview.garmentId ? correctedReviews[outfit.bottomId] : undefined;
+  const corrected = outfit.topId === oliveMandarinColourReview.garmentId && ![deepBlackJeansId, 'deep-black-carpenter-jeans'].includes(outfit.bottomId) ? correctedReviews[outfit.bottomId] : undefined;
   const authored = corrected ? { ...oliveMandarinColourReview.edition, ...corrected } : onboarded?.compositions[key]?.assessment;
   if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
@@ -43,7 +44,7 @@ export function fashionReview(outfit: Outfit) {
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const reference = outfitUsesReference(outfit);
   const edition = authored ?? scoreReviewAdditions.find(addition => addition.rows.some(key => key === rowKey)) ?? scoreEdition;
-  const cutCorrection = !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(outfit.bottomId).model) && !outfit.outerId && ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'light-blue-long-sleeve'].includes(outfit.topId)
+  const cutCorrection = outfit.bottomId !== deepBlackJeansId && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(outfit.bottomId).model) && !outfit.outerId && ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'light-blue-long-sleeve'].includes(outfit.topId)
     ? ` Owner correction, 22 December 2026: this smooth full-sleeve crew has an oversized cut. The existing component points and reasoning are the pre-correction snapshot, not recalibrated scores.${mode === 'layered' ? ' Oversized inner bulk and clearance beneath the half-sleeve outer need reassessment; the outer still conceals most inner fabric.' : outfitTuck(outfit) === 'untucked' ? ' The loose straight hem and its actual length need reassessment against the selected trousers.' : ' Tucked oversized fabric can add waist bulk; actual tuck clearance needs reassessment.'} Exact dimensions and personal fit remain unknown; older regular-fit wording is not the current garment fact.`
     : '';
   const denimCorrection = cargoDenim.ownerCorrectedIds.includes(outfit.bottomId)

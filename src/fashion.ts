@@ -2,6 +2,7 @@ import { coloredShirtBottoms, coloredShirtTops, getGarment, hoodieBottoms, hoodi
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import coloredShirtsStyle from './colored-shirts-style.json' with { type: 'json' };
+import fullButtonCollaredStyle from './collared-shirts-contract.json' with { type: 'json' };
 import hoodieStyle from './hoodie-style.json' with { type: 'json' };
 import cosplayStyle from './cosplay-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
@@ -12,13 +13,14 @@ import { pleatedJoggerIds } from './pleated-jogger-data';
 import { carpenterJeansIds } from './carpenter-jeans-data';
 import { konohaLeafId } from './konoha-leaf-data';
 import { blueIvoryCheckId, blueIvoryBottom, blueIvoryInner } from './blue-ivory-check';
+import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, isGraphicTeeSelection } from './graphic-tees-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans';
 
 export function isGalleryOuter(value: unknown): value is GalleryOuter {
   return typeof value === 'string' && (['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(value)
-    || wardrobe.some(garment => garment.model === 'short-sleeve' && !cosplayGarmentIds.has(garment.id) && `owned-${garment.id}` === value));
+    || wardrobe.some(garment => ['short-sleeve', 'graphic-tee'].includes(garment.model) && !cosplayGarmentIds.has(garment.id) && `owned-${garment.id}` === value));
 }
 
 export function trouserKind(bottomId: string): TrouserKind {
@@ -50,7 +52,7 @@ function shirtsFor(outfit: Outfit) {
   if (top.model === 'hoodie') return hoodieTops();
   if (top.model === 'sweatshirt') return sweatshirtTops();
   if (top.model === 'mandarin-shirt') return mandarinTops();
-  if (top.model === 'collared-popover-shirt') return coloredShirtTops();
+  if (['collared-popover-shirt', 'collared-shirt'].includes(top.model)) return coloredShirtTops();
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
     && !cosplayGarmentIds.has(garment.id)
     && (garment.id !== konohaLeafId || !outfit.layered && !carpenterJeansIds.has(outfit.bottomId))
@@ -60,6 +62,7 @@ function shirtsFor(outfit: Outfit) {
 }
 
 export function fashionShirts(style: FashionDirection) {
+  if (style.id === 'graphic-tees') return wardrobe.filter(g => graphicTeeIds.has(g.id));
   if (style.id === 'psuedo-pleats') return wardrobe.filter(garment => garment.category === 'top'
     && ['long-sleeve', 'short-sleeve', 'sweatshirt'].includes(garment.model) && !cosplayGarmentIds.has(garment.id));
   const shirts = shirtsFor(style.variants[0].outfit);
@@ -67,6 +70,7 @@ export function fashionShirts(style: FashionDirection) {
 }
 
 export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
+  if (style.id === 'graphic-tees') return wardrobe.filter(g => g.model === kind && graphicTeeBottomAllowed(g));
   if (style.id === 'blue-ivory-checked-shirt') return wardrobe.filter(blueIvoryBottom).filter(bottom => bottom.model === kind);
   if (style.id.startsWith('olive-check-')) return wardrobe.filter(bottom => bottom.model === kind
     && oliveCheckStyle.bottomIds.includes(bottom.id));
@@ -186,7 +190,7 @@ export const fashionDirections: FashionDirection[] = [
   })),
   ...coloredShirtTops().filter(() => coloredShirtBottoms().length > 0).slice(0, 1).map(top => ({
     id: coloredShirtsStyle.styleId, name: coloredShirtsStyle.name,
-    note: `${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}`,
+    note: `${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits} ${fullButtonCollaredStyle.limits} ${fullButtonCollaredStyle.preview.limits}`,
     overviewOutfit: { topId: top.id, bottomId: coloredShirtBottoms().find(bottom => bottom.id === 'black-cargos')?.id ?? coloredShirtBottoms()[0].id },
     overviewArt: { name: 'styles/business-casual-office-party-v1', alt: 'Business Casual Styles thumbnail only: a fictional adult Indian male at a casual office party, laughing with a soft drink, wearing a deep-black spread-collar three-button short-placket popover tucked into light-grey jeans. Complete face and shoes visible. Colleagues, refreshments and decorations are scenery, not owned inventory. Not an exact-combination editorial, personal likeness or fit evidence.' },
     variants: (['jeans', 'cargo', 'carpenter-jeans'] as const).flatMap(kind => {
@@ -229,10 +233,32 @@ export const fashionDirections: FashionDirection[] = [
         outfit: { topId: look.garmentId, bottomId: look.defaultBottomId } }))],
   },
   ...blueIvoryDirections,
+  { id: 'graphic-tees', name: 'Graphic Tees',
+    note: 'Oversized printed half sleeves, always untucked. Wear alone or over crew full sleeves.',
+    variants: [
+      { id: 'graphic-standalone', name: 'Standalone', outfit: { topId: 'berserk-red-graphic-tee', bottomId: 'black-cargos', tuck: 'untucked' } },
+      { id: 'graphic-denim', name: 'Plain denim', outfit: { topId: 'chainsaw-white-graphic-tee', bottomId: 'blue-jeans', tuck: 'untucked' } },
+      { id: 'graphic-jogger', name: 'Cargo joggers', outfit: { topId: 'berserk-monochrome-graphic-tee', bottomId: 'black-cargo-joggers', tuck: 'untucked' } },
+      { id: 'graphic-pintuck', name: 'Pintuck joggers', outfit: { topId: 'van-gogh-skull-graphic-tee', bottomId: 'black-pleated-joggers', tuck: 'untucked' } },
+      { id: 'graphic-carpenter', name: 'Carpenter jeans', outfit: { topId: 'green-red-lineart-graphic-tee', bottomId: 'deep-black-carpenter-jeans', tuck: 'untucked' } },
+      { id: 'graphic-layered', name: 'Crew skater layer', outfit: { topId: 'white-tee', bottomId: 'black-cargos', layered: true, shortSleeveColor: 'owned-berserk-red-graphic-tee' } },
+    ] },
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
-  if (getGarment(variant.outfit.topId).model === 'collared-popover-shirt') {
+  const graphicOuter = [...graphicTeeIds].some(id => outer === `owned-${id}`);
+  if (isGraphicTeeSelection(variant.outfit) || variant.outfit.layered && graphicOuter) {
+    if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)) throw new Error('Keep the selected trouser type.');
+    const outfit: Outfit = variant.outfit.layered
+      ? { topId: shirtId ?? variant.outfit.topId, bottomId, layered: true,
+          shortSleeveColor: graphicOuter ? outer : variant.outfit.shortSleeveColor }
+      : { topId: shirtId ?? variant.outfit.topId, bottomId, tuck: 'untucked' };
+    if (!validOutfit(outfit) || outfit.layered && !graphicTeeInnerAllowed(getGarment(outfit.topId))) {
+      throw new Error('Choose an owned Graphic Tee, untucked, alone or over an eligible crew inner and scoped trousers.');
+    }
+    return outfit;
+  }
+  if (['collared-popover-shirt', 'collared-shirt'].includes(getGarment(variant.outfit.topId).model)) {
     const outfit: Outfit = { topId: shirtId ?? variant.outfit.topId, bottomId, ...(untucked ? { tuck: 'untucked' } : {}) };
     if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)
       || !coloredShirtTops().some(top => top.id === outfit.topId) || !validOutfit(outfit)) {

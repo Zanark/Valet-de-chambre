@@ -168,7 +168,8 @@ describe('Action-installed mandarin construction', () => {
     const original = onboardedEntries.find(entry => entry.garment.id === oliveColour.garmentId)!;
     expect(original.garment.color).toBe('#292d25');
     expect(domain.getGarment(oliveColour.garmentId).color).toBe(oliveColour.color);
-    const looks = domain.mandarinCombinations().filter(look => look.topId === oliveColour.garmentId);
+    const looks = domain.mandarinCombinations().filter(look => look.topId === oliveColour.garmentId
+      && look.bottomId in oliveColour.reviews);
     expect(looks.map(look => look.bottomId).sort()).toEqual(Object.keys(oliveColour.reviews).sort());
     for (const look of looks) {
       expect(domain.outfitKey(look)).toBe(`${oliveColour.garmentId}--${look.bottomId}`);

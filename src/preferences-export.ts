@@ -7,6 +7,8 @@ import { combinationRating, garmentCombinationKey, outfitCatalogue } from './out
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 import { checkedShacketSleeves, missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
+import { fullButtonCollaredPreviewMetadata } from './collared-shirts-preview';
+import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 
 export type PreferenceExportInput = {
   preferences: Preferences;
@@ -42,6 +44,7 @@ function exportCatalogue() {
       return {
         key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         combinationKey: garmentCombinationKey(outfit),
+        modelPreview: recipe ? graphicTeePreviewMetadata(recipe) ?? fullButtonCollaredPreviewMetadata(recipe) : null,
         template: template ? {
           kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
           fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,

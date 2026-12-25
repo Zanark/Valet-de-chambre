@@ -1,0 +1,21 @@
+# Five front-and-back Graphic Tees
+
+Status: IN_PROGRESS
+Milestone: New Graphic Tees style and five explicitly owned oversized half-sleeve printed items.
+Dependencies: Independent graphic-tee discriminator, reviewed two-sided garment photography, strict untucked validation, parent shared styles/exports/qualification
+Purpose: Show both front and back prints in each garment thumbnail, clean presentable photographic products from imperfect references, and untucked standalone/skater styling with existing owned bottoms.
+Tasks:
+- [x] Prepare five distinct owned records and an explicit untucked-only contract; unknown size/fibre remain unknown.
+- [x] Review and promote25exact garment-only photographic front/back product editions with full source/output hashes; no private originals copied.
+- [x] Author840exact rows:120standalone and720crew-inner layers; exclude tucked graphic hems and named restricted palettes.
+- [x] Implement Graphic Tees overview/six variants, separate crew-inner selector, Skater choices, Collection, Compare, boards, private ratings and both exports without print-erasing recolouring.
+- [ ] Pass source-bound GitHub Actions keyboard/mobile/storage/image/exact-ID browser qualification. Qualified print-preserving model photographs remain unavailable.
+- [ ] Maintain issue/Project/book/journal and reviewed public source/trigger delivery; localhost is explicitly withdrawn.
+Acceptance criteria: Exactly five inventory identities. Every thumbnail visibly contains both garment sides, not models or drawings. Graphic tee stays untucked alone and as the outer in skater; no selectable tucked variant or exported tucked alias. Existing inner-hem convention may remain tucked. Prints stay readable and protected, wrinkles/backgrounds are not mistaken for owned construction. Existing ratings, historical identities and protected hosts remain intact.
+Completion evidence: Independent source delivery includes five IDs/840exact rows, four domain and two Python passes,15browser cases discovered but not executed. Parent validates/promotes all25staged hashes into public, five entries in each of three manifests and five outlined revisions. Main thumbnails show front above back for one real inventory identity. The source print fragments/creases/resolution and smooth photographic base remain disclosed approximations. No qualified print-preserving model base exists; visible unavailable metadata replaces neither prints nor missing editorials with a plain tee. Parent shared integration/type/domain/browser qualification, source publication and public deployment remain unfinished. Human appearance acceptance is not recorded.
+Completion log:
+- 2026-12-25 - Owner requests a completely new parallel task for five Graphic Tees, both-side thumbnails, untucked-only standalone/skater styling and presentable derivatives from creased references.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/152
+
+Current delivery supersession: Owner requires public-only delivery and GitHub Actions onboarding/testing, with queued work continuing while hosted runs execute. All seven Valet hosts are closed. The completed staged promotion is a source/asset milestone, not a successful build, Actions run or public release.

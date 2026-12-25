@@ -35,17 +35,19 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'hoodie': return 'hoodies';
     case 'sweatshirt': return 'sweatshirts';
     case 'mandarin-shirt': return 'mandarin-collar';
-    case 'collared-popover-shirt': return 'colored-shirts';
+    case 'collared-popover-shirt':
+    case 'collared-shirt': return 'colored-shirts';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';
+    case 'graphic-tee': return 'oversized-half-sleeves';
     case 'long-sleeve': return garment.neckline === 'henley' ? 'henley'
       : garment.texture === 'vertical-rib' ? 'ribbed-full-sleeves' : 'oversized-full-sleeves';
     case 'cargo': return garment.texture === 'denim' ? 'cargo-jeans' : 'cargo-trousers';
     case 'cargo-jogger': return 'cargo-joggers';
     case 'pleated-jogger': return 'pleated-joggers';
     case 'carpenter-jeans': return 'carpenter-jeans';
-    case 'jeans': return ['blue-jeans', 'light-grey-jeans'].includes(garment.id) ? 'straight-fit-jeans' : 'other-jeans';
+    case 'jeans': return ['blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans'].includes(garment.id) ? 'straight-fit-jeans' : 'other-jeans';
   }
 }
 

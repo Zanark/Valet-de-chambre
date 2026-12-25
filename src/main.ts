@@ -5,6 +5,7 @@ import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionOuterwear, fashionShirts, fashionTrouserColours, isGalleryOuter, trouserKind, type TrouserKind, type FashionDirection, type FashionVariant, type GalleryOuter } from './fashion';
 import { onboardedEntries } from './onboarded-garments.generated';
+import { graphicTeeIds, graphicTeeInnerAllowed, graphicTeeImageAlt, isGraphicTeeSelection } from './graphic-tees-data';
 import { scoreBadge, scoreBreakdown } from './fashion-score';
 import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
@@ -63,7 +64,7 @@ const studioLayers = '<div class="studio-backdrop" aria-hidden="true"></div><div
 const garmentPhoto = (id: string): string => tools?.photoFor(id)
   ? `<span class="image-frame"><img src="${tools.photoFor(id)}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`
   : photograph(garmentImageName(id), wardrobe.some(garment => garment.id === id)
-    ? `Generated realistic garment-only product image: ${getGarment(id).name}`
+    ? graphicTeeIds.has(id) ? graphicTeeImageAlt(id) : `Generated realistic garment-only product image: ${getGarment(id).name}`
     : `Historical styling reference: ${getGarment(id).name}`, 'loading="lazy" width="600" height="800"', '',
     wardrobe.some(item => item.id === id) ? 'garment-product' : '');
 let preferences: Preferences;
@@ -107,6 +108,8 @@ let stylistPage = 0;
 const galleryUntucked: Record<string, boolean> = {};
 const galleryBottoms: Record<string, Partial<Record<TrouserKind, string>>> = {};
 const galleryShirts: Record<string, string> = {};
+let galleryGraphicInner = isGraphicTeeSelection(preferences.outfit) && preferences.outfit.layered
+  ? preferences.outfit.topId : 'white-tee';
 const galleryOuterwear: Record<string, string> = {};
 let shacketSelection = preferences.outfit.outerId
   ?? ([blueIvoryCheckId, oliveCheckStyle.garment.id].includes(preferences.outfit.topId) ? preferences.outfit.topId : undefined);
@@ -127,7 +130,9 @@ for (const style of fashionDirections) {
     fashionOuterwear(style).some(outer => outer.id === preferences.outfit.outerId)
       && (style.id !== 'autumn-shacket' || ![blueIvoryCheckId, oliveCheckStyle.garment.id].includes(preferences.outfit.outerId!))
       ? preferences.outfit.outerId! : style.variants[0].outfit.outerId;
-  galleryShirts[style.id] = styleMatchesOutfit(style, preferences.outfit)
+  galleryShirts[style.id] = style.id === 'graphic-tees'
+    ? [...graphicTeeIds].find(id => preferences.outfit.topId === id || preferences.outfit.shortSleeveColor === `owned-${id}`) ?? style.variants[0].outfit.topId
+    : styleMatchesOutfit(style, preferences.outfit)
     && fashionShirts(style).some(garment => garment.id === preferences.outfit.topId)
     ? preferences.outfit.topId : style.variants[0].outfit.topId;
   galleryBottoms[style.id] = {};
@@ -139,7 +144,7 @@ for (const style of fashionDirections) {
       galleryBottoms[style.id][kind] = preferences.outfit.bottomId;
     }
   }
-  if (!['hoodie-fever', 'sweatshirts', 'mandarin-collar', 'blue-ivory-checked-shirt'].includes(style.id) && style.variants.some(variant => outfitTuck(fashionOutfit(variant, true)) !== null)) {
+  if (!['graphic-tees', 'hoodie-fever', 'sweatshirts', 'mandarin-collar', 'blue-ivory-checked-shirt'].includes(style.id) && style.variants.some(variant => outfitTuck(fashionOutfit(variant, true)) !== null)) {
     galleryUntucked[style.id] = outfitTuck(preferences.outfit) === 'untucked'
       && style.variants.some(variant => galleryLook(style.id, variant).topId === preferences.outfit.topId
         && trouserKind(variant.outfit.bottomId) === trouserKind(preferences.outfit.bottomId));
@@ -158,6 +163,9 @@ function activeShacketPanel(): string {
 }
 
 function galleryLook(styleId: string, variant: FashionVariant): Outfit {
+  if (styleId === 'graphic-tees') return fashionOutfit(variant, true, `owned-${galleryShirts[styleId]}`,
+    galleryBottoms[styleId]?.[trouserKind(variant.outfit.bottomId)] ?? variant.outfit.bottomId,
+    variant.outfit.layered ? galleryGraphicInner : galleryShirts[styleId]);
   if (styleId === spiderManStitched.styleId && galleryShirts[styleId] === spiderManStitched.garmentId) {
     return cosplaySelections[spiderManStitched.id];
   }
@@ -176,6 +184,9 @@ function galleryLook(styleId: string, variant: FashionVariant): Outfit {
 }
 
 function galleryShirtChoices(style: FashionDirection) {
+  if (style.id === 'grunge' && [...graphicTeeIds].some(id => galleryOuter === `owned-${id}`)) {
+    return fashionShirts(style).filter(graphicTeeInnerAllowed);
+  }
   if (style.id === 'blue-ivory-checked-shirt') return wardrobe.filter(blueIvoryInner);
   const fixed = style.id === 'grunge' && (galleryOuter === 'cloud-white' || galleryOuter === 'light-olive')
     ? galleryOuter === 'cloud-white' ? 'lilac-tee' : 'white-tee' : undefined;
@@ -183,6 +194,8 @@ function galleryShirtChoices(style: FashionDirection) {
 }
 
 function styleMatchesOutfit(style: FashionDirection, outfit: Outfit): boolean {
+  if (style.id === 'graphic-tees') return isGraphicTeeSelection(outfit);
+  if (graphicTeeIds.has(outfit.topId)) return false;
   const standalone = standaloneCosplayFor(outfit.topId);
   if (standalone && 'styleId' in standalone) return style.id === standalone.styleId;
   if (style.id === 'olive-check-open') return outfit.outerId === oliveCheckStyle.garment.id;
@@ -204,12 +217,14 @@ function fashionVariantControls(style: FashionDirection): string {
   const shirt = `<label><span>${style.id === 'autumn-shacket' ? 'Smooth crew-neck inner' : style.id === 'grunge' ? 'Full-sleeve inner / integrated top' : 'Shirt colour / texture'}</span><select data-gallery-shirt="${style.id}" aria-label="${style.name} ${style.id === 'autumn-shacket' ? 'inner' : 'shirt'}"${style.id === 'oversized-half-sleeve' ? ' data-gallery-half-sleeve' : ''}>${galleryShirtChoices(style).map(garment =>
     `<option value="${garment.id}"${galleryShirts[style.id] === garment.id ? ' selected' : ''}>${garment.name}${garment.texture === 'vertical-rib' ? ' (rib texture)' : ''}</option>`).join('')}</select></label>`;
   const outer = style.variants[0].outfit.outerId && style.id !== 'autumn-shacket' && !style.familyId ? `<label><span>Open outer / fit</span><select data-gallery-outerwear="${style.id}" aria-label="${style.name} outer">${fashionOuterwear(style).map(garment => `<option value="${garment.id}"${galleryOuterwear[style.id] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>` : '';
-  return `<div class="gallery-trouser-options">${shirt}${outer}${kinds.map(kind =>
+  const graphicInner = style.id === 'graphic-tees' ? `<label><span>Crew full-sleeve inner / layered card</span><select data-gallery-graphic-inner aria-label="Graphic Tees full-sleeve inner">${wardrobe.filter(graphicTeeInnerAllowed).map(g => `<option value="${g.id}"${g.id === galleryGraphicInner ? ' selected' : ''}>${g.name}</option>`).join('')}</select></label>` : '';
+  return `<div class="gallery-trouser-options">${shirt}${outer}${graphicInner}${kinds.map(kind =>
     `<label><span>${kind === 'carpenter-jeans' ? 'Carpenter jeans / construction' : kind === 'pleated-jogger' ? 'Pleated Joggers' : kind === 'cargo-jogger' ? 'Baggy cargo joggers' : kind === 'cargo' ? 'Cargo jeans' : 'Plain denim'}</span><select data-gallery-bottom="${style.id}" data-trouser-kind="${kind}" aria-label="${style.name} ${kind === 'carpenter-jeans' ? 'carpenter construction' : kind === 'pleated-jogger' ? 'pleated jogger' : kind === 'cargo-jogger' ? 'cargo jogger' : kind === 'cargo' ? 'cargo' : 'denim'} colour">${fashionTrouserColours(style, kind).map(garment =>
       `<option value="${garment.id}"${galleryBottoms[style.id][kind] === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label>`).join('')}${style.id === spiderManStitched.styleId ? `<label data-skater-stitched-controls hidden><span>Spider-Man cargo bottoms</span><select data-skater-stitched-bottom aria-label="Spider-Man stitched sleeves bottoms">${spiderManStitched.bottomIds.map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>` : ''}</div>`;
 }
 
 function fashionTuckControls(style: FashionDirection): string {
+  if (style.id === 'graphic-tees') return '<p class="shacket-layer-note">Graphic tees are always untucked. The layered card keeps its crew full-sleeve inner tucked. Product arrangements show front above back; model previews remain unavailable until a print-preserving photograph is qualified.</p>';
   if (style.id === 'blue-ivory-checked-shirt' || style.id === 'olive-check-open') return '<p class="shacket-layer-note">Oversized, open and untucked. Full-sleeve inner tucked, sleeves down. Straight and rolled outer sleeves share the same outfit and personal rating.</p>';
   if (style.id === 'cosplay') return '';
   if (style.id === 'autumn-shacket' || style.id === 'olive-check-open') return '<p class="shacket-layer-note">Inner tucked. Shacket open and untucked.</p>';
@@ -217,7 +232,7 @@ function fashionTuckControls(style: FashionDirection): string {
   if (style.id === 'mandarin-collar') return '<p class="shacket-layer-note">Mandarin collar shirt, always untucked. Plain denim, cargo denim, carpenter jeans or Pleated Joggers. No cargo joggers or layers; each garment retains its own button-through or short-placket photographic construction.</p>';
   if (style.id === 'sweatshirts') return '<p class="shacket-layer-note">Sweatshirt untucked. Cargo joggers, cargo jeans, open-hem Pleated Joggers or any owned carpenter jeans. No added layers or plain straight-fit jeans.</p>';
   if (style.id === 'grunge') {
-    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="cloud-white" aria-pressed="${galleryOuter === 'cloud-white'}">White over lilac / denim</button><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button><button data-gallery-outer="warm-sand" aria-pressed="${galleryOuter === 'warm-sand'}">Warm sand</button><button data-gallery-outer="navy-blue" aria-pressed="${galleryOuter === 'navy-blue'}">Dusky blue</button>${onboardedEntries.filter(entry => entry.garment.model === 'short-sleeve' && !cosplayGarmentIds.has(entry.garment.id)).map(({ garment }) => `<button data-gallery-outer="owned-${garment.id}" aria-pressed="${galleryOuter === `owned-${garment.id}`}">${garment.name}</button>`).join('')}</div>`;
+    return `<div class="gallery-tuck-options" role="group" aria-label="Skater fashion outer colour"><button data-gallery-outer="cloud-white" aria-pressed="${galleryOuter === 'cloud-white'}">White over lilac / denim</button><button data-gallery-outer="charcoal" aria-pressed="${galleryOuter === 'charcoal'}">Charcoal</button><button data-gallery-outer="light-olive" aria-pressed="${galleryOuter === 'light-olive'}">Olive green</button><button data-gallery-outer="warm-sand" aria-pressed="${galleryOuter === 'warm-sand'}">Warm sand</button><button data-gallery-outer="navy-blue" aria-pressed="${galleryOuter === 'navy-blue'}">Dusky blue</button>${onboardedEntries.filter(entry => ['short-sleeve', 'graphic-tee'].includes(entry.garment.model) && !cosplayGarmentIds.has(entry.garment.id)).map(({ garment }) => `<button data-gallery-outer="owned-${garment.id}" aria-pressed="${galleryOuter === `owned-${garment.id}`}">${garment.name}</button>`).join('')}</div>`;
   }
   if (!(style.id in galleryUntucked)) return '';
   return `<div class="gallery-tuck-options" role="group" aria-label="${style.name} shirt styling"><button data-style-group="${style.id}" data-gallery-tuck="tucked" aria-pressed="${!galleryUntucked[style.id]}">Tucked</button><button data-style-group="${style.id}" data-gallery-tuck="untucked" aria-pressed="${galleryUntucked[style.id]}">Untucked</button></div>`;
@@ -721,7 +736,9 @@ function renderOutfit(): void {
     : look.outerId ? 'Smooth crew tucked. Outer open and untucked.'
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
     : mode === 'mandarin' ? 'Mandarin collar full sleeve shirt, standalone untucked only. Selected denim or Pleated Joggers; no cargo joggers or layers. Reused photographic construction and fit remain approximate.'
-    : mode === 'colored-shirts' ? 'Business Casual: standalone spread-collar three-button short-placket popover, both hems. Jeans/trousers only; no joggers or layers. Unchanged deep-black shirt; selected cargo/carpenter geometry remains approximate in the straight-denim preview.'
+    : mode === 'colored-shirts' ? getGarment(look.topId).model === 'collared-shirt'
+      ? 'Business Casual: standalone full-button spread-collar shirt, both hems. Checked shirt uses ordinary buttons; washed-blue cotton uses press-stud snaps, two flap pockets and orange stitching. Owned plain jeans, cargo denim or carpenter jeans only; no joggers or layers. Model preview unavailable: no qualified full-button spread-collar base; garment boards remain arrangements.'
+      : 'Business Casual: standalone spread-collar three-button short-placket popover, both hems. Jeans/trousers only; no joggers or layers. Unchanged deep-black shirt; selected cargo/carpenter geometry remains approximate in the straight-denim preview.'
     : mode === 'sweatshirt' ? `Crew sweatshirt, untucked. ${getGarment(look.bottomId).model === 'carpenter-jeans' ? 'Carpenter jeans; preview retains cargo-denim pockets and geometry' : getGarment(look.bottomId).model === 'pleated-jogger' ? 'Open-hem Pleated Joggers' : 'Cargo joggers or cargo jeans'}. No layers.`
     : mode === 'layered' ? 'Half sleeve over full sleeve.'
     : outfitUsesReference(look) ? outfitLabel(look) : `${outfitTuck(look) === 'untucked' ? 'Untucked' : 'Tucked'}. Effortlessly yours.`;
@@ -860,7 +877,10 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
       continue;
     }
     if (styleMatchesOutfit(style, outfit)) {
-      galleryShirts[style.id] = outfit.topId;
+      galleryShirts[style.id] = style.id === 'graphic-tees'
+        ? graphicTeeIds.has(outfit.topId) ? outfit.topId : outfit.shortSleeveColor!.replace(/^owned-/, '')
+        : outfit.topId;
+      if (style.id === 'graphic-tees' && outfit.layered) galleryGraphicInner = outfit.topId;
       if (outfit.outerId) galleryOuterwear[style.id] = outfit.outerId;
     }
     if (style.variants.some(variant => galleryLook(style.id, variant).topId === outfit.topId
@@ -1050,6 +1070,10 @@ app.addEventListener('click', (event) => {
   }
   if (isGalleryOuter(button.dataset.galleryOuter)) {
     galleryOuter = button.dataset.galleryOuter;
+    if ([...graphicTeeIds].some(id => galleryOuter === `owned-${id}`)
+      && !graphicTeeInnerAllowed(getGarment(galleryShirts['grunge']))) {
+      galleryShirts['grunge'] = wardrobe.find(graphicTeeInnerAllowed)!.id;
+    }
     renderCombinations();
   }
   if (button.dataset.wearSaved) {
@@ -1104,6 +1128,12 @@ app.addEventListener('change', event => {
     savedVariants.set(select.dataset.savedVariant, look.id);
     renderSaved();
     document.querySelector<HTMLSelectElement>(`[data-saved-variant="${CSS.escape(select.dataset.savedVariant)}"]`)!.focus({ preventScroll: true });
+    return;
+  }
+  if (select.hasAttribute('data-gallery-graphic-inner')) {
+    if (!wardrobe.some(g => g.id === select.value && graphicTeeInnerAllowed(g))) throw new Error('Choose an eligible crew full-sleeve inner.');
+    galleryGraphicInner = select.value;
+    renderCombinations();
     return;
   }
   if (select.dataset.galleryShirt) {

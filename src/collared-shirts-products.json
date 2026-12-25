@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "garments": [
+    {
+      "id": "black-white-checked-collared-shirt",
+      "method": "privacy-safe supplied-photo raster extraction",
+      "revision": "collared-photo-extraction-v3",
+      "width": 600,
+      "height": 800,
+      "limits": "Actual photographed black/white checks, spread collar and full button-through front retained. Sleeves remain in the owner's laid-out positions; no studio geometry reconstruction. Fine background fringe and photographic wrinkles are not garment construction.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/black-white-checked-collared-shirt.webp",
+          "sha256": "733b1b1d72847f0bb252b30f0e2d08e47d3162a2058c7b3c0bc4342db32ffef7"
+        },
+        "transparent": {
+          "path": "editorial/garments/transparent/black-white-checked-collared-shirt.webp",
+          "sha256": "642d0db44d3f4b9c926cec0fe1ee038dd79bf0fdaf21c0a3e474363d2417a7fd"
+        },
+        "outlined": {
+          "path": "editorial/garments/outlined/black-white-checked-collared-shirt.webp",
+          "sha256": "3a10c964b29304895350d8dfbfe06a7b3f685854dc9f05fecf6214e441677231"
+        }
+      }
+    },
+    {
+      "id": "washed-blue-snap-collared-shirt",
+      "method": "privacy-safe supplied-photo raster extraction",
+      "revision": "collared-photo-extraction-v3",
+      "width": 600,
+      "height": 800,
+      "limits": "Actual washed-blue cotton appearance, orange stitching, two flap pockets and open full-length press-stud front retained; visible stud halves are not ordinary buttons. Small plastic-hanger areas within the neckline are locally inpainted from neighboring photograph pixels, not recovered actual fabric. The supplied overview clips the rear collar tip and lowest hem edge: extraction cannot recover unseen fabric. Rolled cuffs and open placket are photographic presentation, not additional supported outfit variants.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/washed-blue-snap-collared-shirt.webp",
+          "sha256": "e4f4dee0667fb4b38f1495c4125e73f727c227c3d3451b8d83afc6bc322d9ebd"
+        },
+        "transparent": {
+          "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt.webp",
+          "sha256": "9b95d6fa80ded991290455570ab02e064a478aefde1db50023b0f038110c89e7"
+        },
+        "outlined": {
+          "path": "editorial/garments/outlined/washed-blue-snap-collared-shirt.webp",
+          "sha256": "3f98439f08c0e42e7e5f42f53106162f9651e5ddda8a5cf98e3720f380d234b9"
+        }
+      }
+    }
+  ],
+  "limits": "Garment-only local photographic derivatives, not new generated studio photographs. No person, room, hanger or original EXIF is published. Exact unseen fabric, sizing, drape and worn fit are not reconstructed."
+}

@@ -24,7 +24,7 @@ describe('Colored Shirts closed construction', () => {
     const domain = await import('../src/wardrobe');
     const { onboardedEntries } = await import('../src/onboarded-garments.generated');
     const installed = onboardedEntries.some(entry => entry.garment.id === id);
-    expect(domain.coloredShirtTops().length).toBe(Number(installed));
+    expect(domain.coloredShirtTops().filter(top => top.id === id).length).toBe(Number(installed));
     expect(domain.validOutfit({ topId: id, bottomId: 'black-cargos' })).toBe(installed);
   });
 
@@ -35,8 +35,11 @@ describe('Colored Shirts closed construction', () => {
     expect(bottoms.map(bottom => bottom.id)).toContain('blue-grey-carpenter-jeans');
     expect(bottoms.every(bottom => bottom.model === 'jeans' || bottom.model === 'carpenter-jeans'
       || bottom.model === 'cargo' && bottom.texture === 'denim')).toBe(true);
-    const looks = domain.coloredShirtCombinations();
-    expect(new Set(looks.map(domain.outfitKey))).toEqual(new Set(Object.keys(request.compositions)));
+    const looks = domain.coloredShirtCombinations().filter(look => look.topId === id);
+    const { onboardedEntries } = await import('../src/onboarded-garments.generated');
+    const keys = onboardedEntries.flatMap(entry => Object.keys(entry.compositions))
+      .filter(key => key.startsWith(`${id}--`));
+    expect(new Set(looks.filter(look => look.topId === id).map(domain.outfitKey))).toEqual(new Set(keys));
     for (const look of looks) {
       expect(domain.validOutfit(look)).toBe(true);
       expect(domain.outfitMode(look)).toBe('colored-shirts');
@@ -62,11 +65,11 @@ describe('Colored Shirts closed construction', () => {
     const family = fashionDirections.find(direction => direction.id === 'colored-shirts')!;
     expect(family.name).toBe('Business Casual');
     expect(family.variants).toHaveLength(3);
-    expect(fashionShirts(family).map(top => top.id)).toEqual([id]);
+    expect(fashionShirts(family).map(top => top.id)).toEqual(domain.coloredShirtTops().map(top => top.id));
     expect(fashionTrouserColours(family, 'pleated-jogger')).toEqual([]);
     expect(fashionTrouserColours(family, 'cargo-jogger')).toEqual([]);
-    const variants = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.mode === 'colored-shirts');
-    expect(variants).toHaveLength(Object.keys(request.compositions).length);
+    const variants = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.mode === 'colored-shirts' && recipe.garmentIds[0] === id);
+    expect(variants).toHaveLength(domain.coloredShirtCombinations().filter(look => look.topId === id).length);
     for (const recipe of variants) {
       expect(recipe.supportedByApp).toBe(true);
       expect(recipe.privateOutfitKeys).toEqual([domain.outfitKey(recipe.outfit!)]);

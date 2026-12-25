@@ -1,0 +1,125 @@
+name: Qualify reviewed wardrobe additions - optional Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      garments:
+        description: Explicit comma-separated preauthored reviewed IDs (closed adapters, no garment relabelling)
+        required: true
+        type: string
+      source_sha:
+        description: Exact full trusted-main commit containing public modules, products and review manifest
+        required: true
+        type: string
+      review_manifest:
+        description: Committed docs/releases/reviewed-additions/<batch>.json with actual complete review
+        required: true
+        type: string
+      publish:
+        description: Explicitly publish the qualified static artifact to Pages; no source commit or push
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wardrobe-pages
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      source_sha: ${{ steps.admit.outputs.source_sha }}
+      garments: ${{ steps.admit.outputs.garments }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit
+      - name: Admit frozen reviewed source, explicit scope and publication intent
+        id: admit
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          GARMENTS: ${{ inputs.garments }}
+          REVIEW_MANIFEST: ${{ inputs.review_manifest }}
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          node --input-type=module -e "import {manifestPath} from './scripts/reviewed-wardrobe-additions.mjs'; manifestPath(process.env.REVIEW_MANIFEST);"
+          node scripts/qualification-action.mjs admit
+  qualify:
+    needs: plan
+    uses: ./.github/workflows/garment-test-job.yml
+    with:
+      source_sha: ${{ needs.plan.outputs.source_sha }}
+      garments: ${{ needs.plan.outputs.garments }}
+      review_manifest: ${{ inputs.review_manifest }}
+      retain_site: ${{ inputs.publish }}
+  artifact:
+    needs: [plan, qualify]
+    if: inputs.publish == true
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      SOURCE_SHA: ${{ needs.plan.outputs.source_sha }}
+      GARMENTS: ${{ needs.plan.outputs.garments }}
+      REVIEW_MANIFEST: ${{ inputs.review_manifest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.source_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-qualified-site
+          path: dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: garment-qualification-frozen
+          path: .local/action-qualification
+      - run: npm ci --no-fund --no-audit
+      - name: Verify exact source tree, artifact hashes and reviewed asset scope without rebuilding
+        run: |
+          node scripts/qualification-action.mjs verify-artifact
+          node scripts/reviewed-wardrobe-additions.mjs verify-dist
+      - name: Reject main drift before publishing the frozen artifact
+        shell: pwsh
+        run: |
+          $current = (git ls-remote https://github.com/Zanark/Valet-de-chambre.git refs/heads/main).Split("`t")[0]
+          if ($LASTEXITCODE -ne 0 -or $current -ne $env:SOURCE_SHA) { throw 'main advanced; requalify current source, never silently deploy old source.' }
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+          retention-days: 7
+  deploy:
+    needs: [plan, artifact]
+    if: inputs.publish == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reject stale qualified source immediately before deployment
+        env:
+          SOURCE_SHA: ${{ needs.plan.outputs.source_sha }}
+        run: |
+          current_sha="$(git ls-remote https://github.com/Zanark/Valet-de-chambre.git refs/heads/main | cut -f1)"
+          test "$current_sha" = "$SOURCE_SHA" || { echo "main changed; deployment blocked."; exit 1; }
+      - uses: actions/deploy-pages@v4
+        id: deployment
