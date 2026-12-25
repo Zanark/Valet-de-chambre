@@ -19,12 +19,22 @@ snapshot followed by full tests, fixes and redeployment. This is new authority,
 not an unannounced weakening of an earlier gate or evidence that old failures
 passed. S255keeps the actual failed full Website result. [S256]
 
-Parent implementation is assigned a fast Pages workflow and deploy-only
-serialization in the full workflow, so long-running full tests cannot block
-the fast build. Main freshness and minimal permissions remain requirements.
-No workflow implementation, selected minimal test list, dispatch or actual
-deployment result has been reported yet. Do not invent those details or
-create new editorials/goldens to meet the accelerated schedule.
+The23:23implementation report now supplies `.github/workflows/fast-pages.yml`:
+automatic main push/manual dispatch, Ubuntu24.04/Node22, four Node workflow/
+status checks plus three theme cases, build, stale-main rejection and a
+shared deploy-only Pages lock. Full Pages keeps all tests in separate
+`wardrobe-full-tests` concurrency, so those tests do not hold the fast build
+lock. Read-only build permissions and scoped Pages/id-token deploy permissions
+preserve the intended authority boundaries. This is inspected source, not
+actual hosted deployment.
+
+`scripts/write-release-status.mjs` writes `public/release-status.json`,
+recording trusted-main source SHA/run, timestamp and `minimal-tests` or
+`full-suite` lane. A receipt produced for a build is not itself a public
+response or proof its selected gate completed. Parent reports seven checks,
+13old workflow guards and build pass locally; browser not run. A narrow
+seven-check repeat precedes the planned commit/push. No actual new dispatch/
+deployment result is known, and no editorials/goldens are added for speed.
 
 An actual fast public snapshot and a fully qualified release now need distinct
 receipts. Record exact source, actual passing minimal tests and actual public

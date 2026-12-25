@@ -6,13 +6,13 @@
   "edition": "v235-the-owner-changed-the-delivery-gate",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-25T23:18:01.987+05:30",
-  "scopeNote": "Current v235 cutoff23:18:01.987+05:30: OWNER explicitly changes gate after correction 'how you work right now is seriously slowing me down'. Authorizes fast latest-source Action deployment after minimal passing non-garment tests, permitting not-fully-tested public snapshot then fulltests/fix/redeploy. Parent fastPages/fullworkflow deploy-only serialization implementation pending until report; fullsuite cannot block fastbuild. Preserve mainfreshness/minimalpermissions, no new editorials/goldens, localhostoff. Authority not implemented/dispatched/deployed success; fastpublic snapshot distinct from fullyqualified release. Preserve all260prior scenes/sources/coverage, S255seven failures/packet/r1/invalidprivate evidence, original S240/v222/frozen PDF/37-diagram/shared-Mesh/paused-pose/human-appearance limits. No docs-lane host/test/commit/push/render/dispatch/frozen-input/context/social/TODO action.",
+  "cutoff": "2026-12-25T23:23:46.775+05:30",
+  "scopeNote": "Current v235 source cutoff23:23:46.775+05:30 reconciles same23:18owner-gate scene, no new scene. Fast workflow/status writer implemented and inspected: mainpush/manual UbuntuNode22/four Nodeworkflow-status checks+three themes/build/stalemain guard/shareddeploy-onlyPageslock; fullPages retains alltests separatewardrobe-full-tests. Writer public/release-status.json exacttrustedsource/run minimal-tests/full-suite receipt. Parent reports local7checks13oldguards/buildpass,browsernotrun; narrow7repeat thencommit/push planned, actualdispatch/deployment pending. Owner permits minimallytestedpublicsnapshot thenfulltests/fix/redeploy, not fullyqualified claim; mainfreshness/minimalpermissions preserved. All260prior scenes/sources/coverage/S255failures/packet/r1/invalidprivate evidence/original S240/v222/frozen PDF/37-diagram/shared-Mesh/paused-pose/human-appearance limits retained. No new editorials/goldens,localhostoff; no docs-lane host/test/commit/push/render/dispatch/frozen-input/context/social/TODO action.",
   "sources": [
     {
       "id": "the-owner-changed-the-delivery-gate",
       "path": "docs/book/SOURCES.md",
-      "description": "S256; owner23:18:01.987+05:30 instruction/actual correction 'how you work right now is seriously slowing me down'. Explicit fast Action latest-source deploy after minimal passing non-garment tests, permits not-fully-tested public snapshot then fulltests/fix/redeploy. Parent implements fastPages and fullworkflow deploy-only serialization so fullsuite cannot block fastbuild; implementation pending until actual report. Preserve mainfreshness/minimalpermissions, no new editorials/goldens, localhostoff. No implementation/dispatch/deploy success inferred; snapshot not fullyqualified. Prior S255failures history; parent ownsTODO154, concise append handoff only."
+      "description": "S256; owner23:18:01.987+05:30 instruction/correction 'how you work right now is seriously slowing me down';23:23:46.775implementation report. Inspected fast-pages.yml mainpush/manual Ubuntu24.04Node22/four Nodeworkflow-status+three themes/build/stalemain guard/shareddeploy-only wardrobe-pages lock; fullPages alltests separatewardrobe-full-tests. Inspected write-release-status.mjs public/release-status.json exacttrustedmainSHA/run timestamp minimal-tests/full-suite lane. Parent local7checks13oldguards/buildpass,browsernotrun; narrow7repeat beforeplannedcommit/push. Owner accepts minimallytestedpublicsnapshot thenfulltests/fix/redeploy, not fullyqualified. Actualdispatch/deploymentpending; priorS255failures/noeditorials-goldens/localhostoff/frozen limits retained; no docs-lane tests/remote/TODO action."
     },
     {
       "id": "seven-failures-needed-different-repairs",
@@ -1124,7 +1124,7 @@
     {
       "entryIds": ["vdc-the-owner-changed-the-delivery-gate"],
       "locator": "Explicit owner correction/new fast delivery authority and pending parent workflow implementation",
-      "note": "Preserve all260earlier scenes and actual failures. New gate affects timing, not truth of qualification; no workflow/dispatch/deployment result or invented minimal selectors.",
+      "note": "Preserve all260earlier scenes/failures. Same-scene implementation now inspected and local7/13/build results parent-reported; no browser/hosted/deployment result. Status lane not independently fullqualification.",
       "sourceId": "the-owner-changed-the-delivery-gate"
     },
     {
@@ -3058,12 +3058,14 @@
       "paragraphs": [
         "The owner corrected the development process directly: \"how you work right now is seriously slowing me down\". The response was an explicit change of authority, not a claim that the seven failures had disappeared. The owner wanted a fast Action to deploy latest source after minimal passing non-garment tests, even if the resulting public snapshot had not yet completed full qualification.",
         "Full tests, observed fixes and redeployment would follow that snapshot. A publicly available build could therefore be useful without being called fully qualified. The failed Website result and pending Compare, Today and fixture repairs kept their own evidence; the new delivery gate did not rewrite them as successes.",
-        "The parent was assigned fast Pages workflow implementation and deploy-only serialization for the full workflow, so the full suite could not hold up the fast build. Main freshness and minimal permissions still had to be preserved. Implementation was pending until an actual report; no minimal test selector, dispatch or public result was invented. Localhost stayed off, no new editorials or goldens were authorized, and the living documentation did not become a commit, push or frozen PDF."
+        "The parent was assigned fast Pages workflow implementation and deploy-only serialization for the full workflow, so the full suite could not hold up the fast build. Main freshness and minimal permissions still had to be preserved. Implementation was pending at that earlier checkpoint; no minimal test selector, dispatch or public result was invented. Localhost stayed off, no new editorials or goldens were authorized, and the living documentation did not become a commit, push or frozen PDF.",
+        "The23:23report supplied actual source. Fast Pages ran on main pushes or manual dispatch, with Ubuntu and Node22, four workflow/status checks and three theme cases, build and stale-main rejection. Only deployment shared the Pages lock; the full workflow retained all tests in a separate concurrency group. A release-status writer recorded the exact trusted source and run as minimal-tests or full-suite, not a substitute for actual gate completion. The parent reported seven local checks, thirteen older workflow guards and build passing, with browser tests not run. A narrow repeat preceded the planned commit and push; actual dispatch and deployment remained pending."
       ],
       "evidence": [{"sourceId": "the-owner-changed-the-delivery-gate", "locator": "Owner's exact correction/explicit fast snapshot gate and pending parent implementation assignment"}],
       "capabilities": [
-        {"state": "planned", "text": "Owner authorizes fast latest-source deployment after minimal passing non-garment tests, followed by fulltests/fix/redeploy; parent workflow implementation pending."},
-        {"state": "limited", "text": "Public snapshot distinct from fullyqualified release; mainfreshness/minimalpermissions preserved, no actual workflow/dispatch/deploy result reported."},
+        {"state": "implemented", "text": "Fast mainpush/manual UbuntuNode22workflow/four Nodechecks+three themes/build/stalemain guard/shareddeploy-onlyPageslock and statuswriter inspected; fullPages retains alltests."},
+        {"state": "verified", "text": "Parent reports7localchecks/13oldworkflowguards/buildpass,browsernotrun; narrow repeat/commit/push pending."},
+        {"state": "limited", "text": "Public snapshot distinct from fullyqualified release; exact-source status lane not fullcoverage proof. Actual dispatch/deployment pending,mainfreshness/minimalpermissions preserved."},
         {"state": "limited", "text": "S255failures retained; localhost off/no new editorials/goldens/frozen PDF/commit/push. TODO154remains parent-owned."}
       ]
     },

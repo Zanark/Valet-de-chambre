@@ -18,7 +18,11 @@ Compare coverage or Today behavior. Full tests and observed fixes follow,
 with repairs delivered as another exact-source snapshot. Keep the
 measured input/key coverage and failed assertions tied to their actual
 source; do not relabel an untested mechanism because it is publicly served.
-The fast workflow implementation is still pending at this checkpoint. [S256]
+The later inspected fast workflow uses four Node workflow/status checks and
+three theme cases. Parent reports those seven plus13old guards/build pass,
+not garment/browser qualification. The release-status writer records the
+selected verification lane and exact source/run; its output alone cannot
+establish executed full coverage or actual delivery. [S256]
 
 The completed Website failure separates stale fixture scope from actual
 completeness. Checked recipes grow54to63with the new plain bottom's nine
