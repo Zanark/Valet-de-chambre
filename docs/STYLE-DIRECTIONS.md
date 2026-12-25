@@ -1,12 +1,25 @@
 # Fashion directions for this wardrobe
 
+## One Top and one Bottom
+
+Open **View variants** to choose a **Top** and a **Bottom**. Layered looks
+group **Inner** and **Outer** under Top. All compatible jeans and joggers
+share the same Bottom picker, grouped by construction within that picker.
+Changing a garment keeps the rest of the selection wherever the exact combination
+is supported. The preview updates first; **Use this outfit** applies it.
+
+Graphic Tees can be worn alone with **No inner**, or over a compatible crew.
+Autumn shackets share the same controls, including both checked shackets.
+Any supported hem or sleeve presentation is in **Styling details**. Styling
+details also explains approximation or unavailable imagery. The change does
+not add shoes, change a catalogue recipe, or combine private outfit keys.
+
 ## Spider-Man is a Skater dropdown choice
 
 The owner's latest correction moves the existing black/red stitched-sleeve top
-out of Full-sleeve casual and into Skater fashion's shirt dropdown. It reuses
-the existing cargo card, not another style or variant card. Its permanently
-attached red sleeves are not a removable inner: choosing it hides ordinary
-outer-layer controls and offers just black cargo jeans, deep-charcoal cargo
+out of Full-sleeve casual and into Skater fashion. Its permanently attached
+red sleeves are not a removable inner: choosing it switches the controls to
+Top and Bottom, and offers just black cargo jeans, deep-charcoal cargo
 jeans or black cargo joggers, **untucked only**. Selecting a normal shirt
 returns the existing layered Skater controls.
 

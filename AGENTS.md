@@ -34,6 +34,9 @@ selection state, description-based search and visible image failures.
 Styles overview cards stay concise and consistent: name, short description
 and View variants. Keep construction/support/approximation explanations in
 the expanded options or relevant detail view, not long overview paragraphs.
+Within each style use one Bottom picker across compatible trouser types.
+Use Top for a single piece and Inner / Outer for layers, with any hem or
+sleeve options in Styling details. Browsing must not apply an outfit.
 The blue/ivory and olive/black checked shackets are owner-confirmed oversized,
 open-only outers over tucked full-sleeve inners. Both have straight and rolled
 outer-sleeve previews, with inner sleeves down; reuse the corduroy construction
@@ -163,4 +166,6 @@ product references, captures, virtual environments and staging stay in ignored
 Repository publication is to Zanark/Valet-de-chambre, Pages path
 `/Valet-de-chambre/`. Use the development manual's credential runner as Zanark;
 never alter shared global credentials or Git identity. Only commit intended
-reviewed changes, with required session trailers.
+reviewed changes, with required session trailers. Snapshot is trigger-only:
+push the eligible commit or dispatch when needed, without waiting for or
+checking Snapshot run status. Report the trigger, not unverified completion.

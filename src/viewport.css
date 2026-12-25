@@ -456,12 +456,7 @@ dialog::backdrop{background:#171715c9}
 /* Both visual galleries scroll independently of the fixed outfit desk. */
 #garments,#combination-pages{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:3px;grid-auto-rows:max-content;align-content:start}
 #combination-pages{grid-template-columns:repeat(2,minmax(0,1fr))}
-.style-family{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:12px;min-width:0}
-.style-family.has-variants{grid-column:1/-1}
-.style-family h3{font:400 clamp(22px,1.8vw,28px)/1.3 var(--font-display);letter-spacing:-.025em;margin:0 0 6px}
-.style-family .combination-note{font-size:12px;line-height:1.5;color:var(--muted)}
-.style-variants{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:stretch}
-.has-variants>.style-variants{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.style-family{min-width:0}
 #combination-pages .style-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;height:auto;align-items:start;gap:12px;padding:10px}
 #combination-pages .style-art{width:100%;height:auto;max-width:none;aspect-ratio:3/4;justify-self:stretch}
 #combination-pages .style-info{width:100%;height:100%;padding:0;gap:8px;text-align:left}
@@ -670,29 +665,10 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .garment-card,.style-card,.saved-card,.tool-card{background:var(--glass-card);border-color:transparent;border-radius:12px;box-shadow:none}
 .garment-card:hover,.style-card:hover{background:var(--glass-control);border-color:transparent}
 .garment-card.is-wearing,.style-card[aria-pressed=true]{background:var(--glass-selected);border-color:transparent;box-shadow:inset 0 -2px var(--accent)}
-#combination-pages .style-family{padding:24px 0 8px}
-#combination-pages .style-family+.style-family{margin-top:24px}
-#combination-pages .style-family>header{margin:0 0 20px}
-.style-family-heading{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;min-height:44px}
-.style-family-heading h3{margin:0}
-#combination-pages .style-family>header>.combination-note{margin-top:12px;max-width:70ch;line-height:1.75}
-.gallery-tuck-options{display:inline-flex;align-items:center;gap:18px}
-.gallery-tuck-options button{min-height:44px;padding:12px 2px 10px;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;box-shadow:none;font:500 11px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.gallery-tuck-options button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent)}
-.gallery-tuck-options button:hover:not(:disabled){background:var(--glass-card);color:var(--ink)}
-.gallery-trouser-options{display:flex;flex-wrap:wrap;gap:16px 24px;margin-top:18px}
-.gallery-trouser-options label{display:flex;flex:1 1 190px;flex-direction:column;gap:8px;min-width:0;max-width:100%;margin:0;font:500 11px/1.5 var(--font-body);color:var(--muted)}
-.gallery-trouser-options select{width:100%;min-width:0;min-height:44px;padding:10px 12px;color:var(--ink);font:400 12px/1.5 var(--font-body)}
-.gallery-trouser-options select:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.cosplay-choice{display:grid;grid-template-rows:subgrid;grid-row:span 2;min-width:0;gap:12px}
-.cosplay-choice .style-card{width:100%}
-.cosplay-choice .gallery-trouser-options{margin-top:0;gap:12px}
 .style-preview-pending{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;aspect-ratio:3/4;padding:20px;text-align:center;color:var(--muted);font:400 12px/1.6 var(--font-body)}
 .style-preview-pending img{width:70%;height:55%;min-height:0;object-fit:contain}
 .style-preview-pending strong{color:var(--ink);font-weight:500}
-.style-planned-card{display:grid;align-content:start;gap:12px;min-width:0;padding:12px;border-radius:12px;background:var(--glass-card)}
 #combination-pages .style-family{display:block;grid-column:auto;grid-row:auto;padding:0}
-#combination-pages .style-family+.style-family{margin-top:0}
 #combination-pages .style-family[open]{grid-column:1/-1;padding:12px;border:1px solid var(--accent);border-inline-start-width:3px;border-radius:16px;background:var(--glass-selected)}
 .style-overview{display:grid;gap:16px;padding:12px;min-width:0;list-style:none;border-radius:12px;background:var(--glass-card);cursor:pointer}
 .style-overview::-webkit-details-marker{display:none}
@@ -702,10 +678,19 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .style-family[open]>.style-overview{max-width:260px}
 .style-family:not([open])>.style-variant-panel,.style-family:not([open]) .when-open,.style-family[open] .when-closed{display:none}
 .style-variants-link{color:var(--accent);font-weight:600}
-.style-variant-panel{margin-top:20px;padding:20px 4px 4px;border-top:1px solid var(--accent)}
-.style-variant-panel>header{margin-bottom:20px}
-.style-variant-panel>header>.combination-note{margin-top:12px;max-width:70ch;line-height:1.75}
-.style-variant-panel .style-variants{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.style-variant-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start;gap:16px;margin-top:16px;padding:16px 4px 4px;border-top:1px solid var(--accent)}
+.style-controls,.style-tops{display:grid;gap:12px;min-width:0}
+.style-tops{margin:0;border:0;padding:0;min-inline-size:0}
+.style-tops legend,.style-controls label{color:var(--ink);font:600 13px/1.4 var(--font-body)}
+.style-tops legend{padding:0;margin-bottom:8px}
+.style-tops:not(:has(legend[hidden])) label{color:var(--muted);font-size:12px}
+.style-controls label{display:grid;gap:6px;min-width:0}
+.style-controls select{width:100%;min-width:0;min-height:44px;padding:8px 10px;font:400 13px/1.4 var(--font-body);color:var(--ink)}
+.style-controls select:focus-visible,.style-options summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.style-options{border-top:1px solid var(--line);color:var(--muted);font:400 12px/1.5 var(--font-body)}
+.style-options summary{cursor:pointer;min-height:44px;padding-block:12px}
+.style-options label,.style-options [data-style-notes]>:not(:empty){margin-bottom:8px}
+#combination-pages .style-info .style-use-label{color:var(--accent);font-weight:600}
 .garment-art,.style-art,.saved-art,.tool-image,.board-stage{background:var(--glass-card);border-color:transparent;border-radius:10px;overflow:hidden}
 .search,.tool-content input:not([type=checkbox]):not([type=radio]),.tool-content textarea,.issue-shell select,.screen-pager select{background:var(--glass-control);border-color:transparent;border-radius:9px}
 .search input{background:transparent}

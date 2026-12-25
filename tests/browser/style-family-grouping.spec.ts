@@ -1,11 +1,33 @@
 import { expect, test } from '@playwright/test';
-import { shacketOuters } from '../../src/wardrobe';
+import { getGarment, shacketOuters } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import blueIvoryStyle from '../../src/blue-ivory-check-style.json' with { type: 'json' };
 import { deepBlackJeansEntries, deepBlackJeansId } from '../../src/deep-black-straight-jeans-data';
-import { enter, openStyle } from './viewport-helpers';
+import { click, enter, openStyle, select } from './viewport-helpers';
 
 for (const width of [1440, 390]) {
+  test(`Skater uses one compatible Bottom picker and applies the preview only on request at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
+    await page.goto('./'); await enter(page);
+    const style = await openStyle(page, 'grunge');
+    const controls = style.locator('.style-variant-panel');
+    const outer = controls.getByRole('combobox', { name: 'Outer', exact: true });
+    const bottom = controls.getByRole('combobox', { name: 'Bottom', exact: true });
+    const preview = controls.locator('[data-use-style="grunge"]');
+    const selection = page.locator('#selected-look');
+    const currentBottom = await selection.getAttribute('data-bottom');
+    await expect(controls.getByRole('combobox')).toHaveCount(3);
+    await outer.selectOption('charcoal-half-sleeve');
+    expect(await bottom.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
+      .toEqual(expect.arrayContaining(['black-cargos', 'blue-jeans', 'grey-pleated-joggers', 'olive-green-carpenter-jeans']));
+    await bottom.selectOption('grey-pleated-joggers');
+    await expect(selection).toHaveAttribute('data-bottom', currentBottom!);
+    await expect(preview).toHaveAttribute('data-outfit-key', /--grey-pleated-joggers--charcoal$/);
+    await click(page, preview);
+    await expect(selection).toHaveAttribute('data-bottom', 'grey-pleated-joggers');
+    await expect(preview).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test(`checked shackets share Autumn with open-only straight and rolled sleeves at ${width}px`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
@@ -15,44 +37,51 @@ for (const width of [1440, 390]) {
     await page.getByRole('button', { name: 'Styles', exact: true }).click();
     const autumn = await openStyle(page, 'autumn-shacket');
     await expect(page.locator('.style-family[data-style-family^="olive-check-"],.style-family[data-style-family="blue-ivory-checked-shirt"]')).toHaveCount(0);
-    const outer = autumn.locator('[data-gallery-outerwear="autumn-shacket"]');
+    const outer = autumn.locator('select[data-gallery-outer="autumn-shacket"]');
+    const inner = autumn.locator('select[data-gallery-top="autumn-shacket"]');
+    const bottom = autumn.locator('select[data-gallery-bottom="autumn-shacket"]');
+    const preview = autumn.locator('button.style-card[data-use-style="autumn-shacket"]');
+    const sleeves = autumn.locator('details[data-style-options] [data-gallery-sleeves="autumn-shacket"]');
+    await expect(autumn.locator('[data-shacket-panel],[data-blue-ivory-mode],[data-olive-check-mode]')).toHaveCount(0);
+    await expect(autumn.locator('button.style-card')).toHaveCount(1);
+    await expect(inner).toHaveAccessibleName('Inner');
+    await expect(outer).toHaveAccessibleName('Outer');
+    await expect(bottom).toHaveAccessibleName('Bottom');
     expect(await outer.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
       .toEqual(shacketOuters().map(garment => garment.id));
     for (const id of shacketOuters().map(garment => garment.id)) {
       await outer.selectOption(id);
-      const active = autumn.locator('[data-shacket-panel]:visible');
-      await expect(active).toHaveCount(1);
-      if (!['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(id)) {
-        await expect(active.locator('[data-style="shacket-cargo"]')).toHaveAttribute('data-outfit-key', new RegExp(`--outer-${id}$`));
-      }
+      await expect(preview).toHaveAttribute('data-outfit-key', new RegExp(`--outer-${id}$`));
     }
     await outer.selectOption('blue-ivory-checked-shacket');
-    const blue = autumn.locator('[data-shacket-panel="blue-ivory-checked-shirt"]');
-    const blueBottoms = await blue.locator('[data-gallery-bottom] option').evaluateAll(options =>
+    const blueBottoms = await bottom.locator('option').evaluateAll(options =>
       options.map(option => (option as HTMLOptionElement).value));
     expect(blueBottoms.filter(bottomId => bottomId !== deepBlackJeansId).sort())
       .toEqual(['black-cargos', 'blue-grey-carpenter-jeans', 'blue-jeans', 'deep-charcoal-cargos', 'indigo-cargo-jeans', 'light-grey-jeans']);
     expect(blueBottoms.sort()).toEqual([...blueIvoryStyle.bottomIds, deepBlackJeansId].sort());
-    await expect(autumn.locator('[data-blue-ivory-mode],[data-olive-check-mode]')).toHaveCount(0);
-    await blue.locator('[data-gallery-shirt]').selectOption('white-tee');
-    await blue.locator('[data-gallery-bottom][data-trouser-kind="jeans"]').selectOption(deepBlackJeansId);
-    for (const sleeve of ['', '-rolled']) {
-      await expect(blue.locator(`[data-style="blue-ivory-jeans${sleeve}"]`))
-        .toHaveAttribute('data-outfit-key', `white-tee--${deepBlackJeansId}--outer-${blueIvoryStyle.id}`);
+    await inner.selectOption('white-tee');
+    await bottom.selectOption(deepBlackJeansId);
+    await autumn.locator('details[data-style-options] summary').click();
+    for (const sleeve of ['straight', 'rolled']) {
+      await select(page, sleeves, sleeve);
+      await expect(preview).toHaveAttribute('data-outfit-key', `white-tee--${deepBlackJeansId}--outer-${blueIvoryStyle.id}`);
+      await expect(preview.locator('[data-template-sleeves]')).toHaveAttribute('data-template-sleeves', sleeve);
     }
-    await blue.locator('[data-gallery-shirt]').selectOption('konoha-leaf-long-sleeve');
-    await blue.locator('[data-gallery-bottom][data-trouser-kind="cargo"]').selectOption('black-cargos');
-    await expect(blue.locator('[data-style="blue-ivory-cargo"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket');
-    await expect(blue.locator('[data-style="blue-ivory-cargo-rolled"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket');
-    await expect(blue.locator('[data-style="blue-ivory-cargo-rolled"] [data-template-sleeves]')).toHaveAttribute('data-template-sleeves', 'rolled');
+    await inner.selectOption('konoha-leaf-long-sleeve');
+    await bottom.selectOption('black-cargos');
+    await select(page, sleeves, 'rolled');
+    await expect(preview).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket');
+    await expect(preview.locator('[data-template-sleeves]')).toHaveAttribute('data-template-sleeves', 'rolled');
     await outer.selectOption('olive-black-checked-shacket');
-    const olive = autumn.locator('[data-shacket-panel="olive-check-open"]');
-    await expect(olive.locator('[data-gallery-bottom] option')).toHaveCount(1);
-    await olive.locator('[data-gallery-shirt]').selectOption('konoha-leaf-long-sleeve');
-    await expect(olive.locator('[data-style="olive-check-open"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-olive-black-checked-shacket');
-    await expect(autumn.locator('[data-shacket-panel="olive-check-shirt"]')).toHaveCount(0);
-    await expect(olive.locator('[data-gallery-tuck]')).toHaveCount(0);
-    await expect(olive.locator('[data-style="olive-check-open-rolled"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-olive-black-checked-shacket');
+    await expect(bottom.locator('option')).toHaveCount(1);
+    await expect(bottom).toHaveValue('black-cargos');
+    await inner.selectOption('konoha-leaf-long-sleeve');
+    for (const sleeve of ['straight', 'rolled']) {
+      await select(page, sleeves, sleeve);
+      await expect(preview).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-olive-black-checked-shacket');
+      await expect(preview.locator('[data-template-sleeves]')).toHaveAttribute('data-template-sleeves', sleeve);
+    }
+    await expect(autumn.locator('[data-gallery-hem="autumn-shacket"]')).toBeHidden();
     const recipes = outfitCatalogue().flatMap(group => group.variants);
     const blueRecipes = recipes.filter(recipe => recipe.supportedByApp && recipe.garmentIds.includes(blueIvoryStyle.id));
     expect(blueRecipes.filter(recipe => blueIvoryStyle.bottomIds.includes(recipe.garmentIds.at(-1)!))).toHaveLength(54);
@@ -87,8 +116,31 @@ for (const width of [1440, 390]) {
     await expect.poll(() => image.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1152);
     await expect(image).toHaveJSProperty('naturalHeight', 1536);
     await summary.click();
-    await expect(family.locator('.combination-note').first()).toContainText('short placket');
-    await expect(family.locator('[data-gallery-bottom][data-trouser-kind$="jogger"]')).toHaveCount(0);
-    await expect(family.locator('[data-style="colored-shirts-cargo"]')).toHaveAttribute('data-outfit-key', 'deep-black-collared-popover-shirt--black-cargos');
+    const top = family.locator('select[data-gallery-top="colored-shirts"]');
+    const bottom = family.locator('select[data-gallery-bottom="colored-shirts"]');
+    const preview = family.locator('button.style-card[data-use-style="colored-shirts"]');
+    await expect(family.locator('button.style-card')).toHaveCount(1);
+    await expect(family.locator('[data-gallery-outer="colored-shirts"]')).toBeHidden();
+    await expect(top).toHaveAccessibleName('Top');
+    const bottomIds = await bottom.locator('option').evaluateAll(options =>
+      options.map(option => (option as HTMLOptionElement).value));
+    expect(bottomIds.filter(id => getGarment(id).model.endsWith('jogger'))).toEqual([]);
+    await bottom.selectOption('black-cargos');
+    await expect(preview).toHaveAttribute('data-outfit-key', 'black-white-checked-collared-shirt--black-cargos');
+    await top.selectOption('deep-black-collared-popover-shirt');
+    const key = 'deep-black-collared-popover-shirt--black-cargos';
+    await expect(preview).toHaveAttribute('data-outfit-key', key);
+    await family.locator('details[data-style-options] summary').click();
+    await select(page, family.locator('details[data-style-options] [data-gallery-hem="colored-shirts"]'), 'untucked');
+    const note = family.locator('details[data-style-options] [data-style-notes]');
+    await expect(note).toBeVisible();
+    await expect(note).toContainText('short placket');
+    const untucked = `${key}--untucked`;
+    const rating = page.locator('#look-rating button.personal-rating');
+    await expect(preview).toHaveAttribute('data-outfit-key', untucked);
+    await expect(rating).not.toHaveAttribute('data-personal-rating', untucked);
+    await click(page, preview);
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await expect(rating).toHaveAttribute('data-personal-rating', untucked);
   });
 }

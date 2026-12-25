@@ -51,6 +51,7 @@ export async function openPanel(page: Page, panel: string): Promise<void> {
 
 function screenContext(element: Element) {
   const details = element.closest<HTMLDetailsElement>('details.style-family');
+  const options = element.closest<HTMLDetailsElement>('details[data-style-options]');
   const summary = element.closest('summary');
   let closedToolAncestor = false;
   for (let ancestor = summary?.parentElement?.parentElement ?? element.parentElement; ancestor; ancestor = ancestor.parentElement) {
@@ -66,7 +67,8 @@ function screenContext(element: Element) {
     panel: element.closest('.wardrobe') ? 'wardrobe' : element.closest('.combinations') ? 'combinations'
       : element.closest('.stylist') ? 'stylist' : element.closest('.outfit-desk') ? 'preview' : undefined,
     visiblePanel: element.closest('section,aside')?.checkVisibility(),
-    family: details && !details.open && !summary ? details.dataset.styleFamily : undefined,
+    family: details && !details.open && summary?.parentElement !== details ? details.dataset.styleFamily : undefined,
+    styleOptions: !!options && !options.open && summary?.parentElement !== options,
     collectionTypes: !!element.closest('#collection-types') && !document.querySelector<HTMLDetailsElement>('#collection-type-picker')?.open,
     tool: !!element.closest('.tool-content') && closedToolAncestor,
     summary: !!summary,
@@ -90,6 +92,7 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
   }
   const place = changed ? (await locator.evaluate(screenContext)).place : context.place;
   if (place) await page.locator(`${place.navigation} select`).selectOption(place.page);
+  if (context.styleOptions) await locator.locator('xpath=ancestor::details[@data-style-options]/summary').click();
   await expect(locator).toBeVisible();
   if (context.scroll) await locator.scrollIntoViewIfNeeded();
   return locator;
@@ -99,13 +102,7 @@ export async function click(page: Page, locator: Locator): Promise<void> {
   await (await screen(page, locator)).click();
 }
 export async function openStyle(page: Page, id: string): Promise<Locator> {
-  if (['blue-ivory-checked-shirt', 'olive-check-open'].includes(id)) {
-    const autumn = await openStyle(page, 'autumn-shacket');
-    await autumn.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(
-      id === 'blue-ivory-checked-shirt' ? 'blue-ivory-checked-shacket' : 'olive-black-checked-shacket');
-    return page.locator(`[data-style-family="${id}"]`);
-  }
-  const family = page.locator(`[data-style-family="${id}"]`);
+  const family = page.locator(`.style-family[data-style-family="${id}"]`);
   const summary = family.locator(':scope>summary');
   await screen(page, summary);
   if (!await family.evaluate(element => (element as HTMLDetailsElement).open)) await summary.click();
@@ -149,15 +146,14 @@ export async function explorePiece(page: Page, id: string): Promise<void> {
   if (await piece.getAttribute('aria-pressed') !== 'true') await click(page, piece);
 }
 export async function chooseShacket(page: Page, outerId: string, topId = 'white-tee', bottom: 'cargo' | 'denim' = 'cargo'): Promise<void> {
-  const olive = outerId === 'olive-black-checked-shacket';
-  if (olive && bottom !== 'cargo') throw new Error('Olive checks support black cargo jeans only.');
-  const style = olive ? 'olive-check-open' : 'autumn-shacket';
-  const family = await openStyle(page, style);
-  const outer = page.locator('[data-gallery-outerwear="autumn-shacket"]');
-  if (olive) await expect(outer).toHaveValue(outerId);
-  else await outer.selectOption(outerId);
-  await family.locator(`[data-gallery-shirt="${style}"]`).selectOption(topId);
-  await click(page, family.locator(`[data-style="${olive ? style : `shacket-${bottom}`}"]`));
+  if (outerId === 'olive-black-checked-shacket' && bottom !== 'cargo') throw new Error('Olive checks support black cargo jeans only.');
+  const family = await openStyle(page, 'autumn-shacket');
+  await family.locator('[data-gallery-outer="autumn-shacket"]').selectOption(outerId);
+  await family.locator('[data-gallery-top="autumn-shacket"]').selectOption(topId);
+  const bottomControl = family.locator('[data-gallery-bottom="autumn-shacket"]');
+  const bottomId = bottom === 'cargo' ? 'black-cargos' : 'blue-jeans';
+  if (await bottomControl.inputValue() !== bottomId) await bottomControl.selectOption(bottomId);
+  await click(page, family.locator('button.style-card[data-use-style="autumn-shacket"]'));
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', outerId);
 }

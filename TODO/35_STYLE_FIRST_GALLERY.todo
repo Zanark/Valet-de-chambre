@@ -14,15 +14,16 @@ Tasks:
 - Keep native keyboard disclosure, focus, natural scrolling, responsive spacing and the unowned planned jogger boundary.
 - Maintain focused regression sources, guide/book/journal and actual issue/Project tracking.
 Acceptance criteria:
-- Four collapsed overview cards appear initially; opening/collapsing a style never wears or rates an outfit.
-- Six regular crew-neck full sleeves include the ribbed shirt in one selector; the single Henley retains its established style.
-- Eight internal type templates resolve actual owned shirts/colours/hems; additional variants do not multiply overview cards.
+- One collapsed overview appears per active family; opening or closing it never wears or rates an outfit.
+- Crew-neck and Henley tops retain separate established styles; construction and colour do not multiply overview cards.
+- An expanded style has one Top, or a grouped Inner and Outer, and one Bottom listing compatible owned garments.
 - Browsing preserves the main outfit; card activation and reload preserve exact shirt, hem, bottom and private identity.
 - Shirt choices respect sleeve/neckline compatibility; charcoal layers allow owned full-sleeve inners, olive fixes white, white fixes lilac/plain denim.
-- Invalid white/cargo controls are unavailable with a visible explanation; planned joggers remain not owned/selectable/scored.
-- Application/browser/release and PDF qualification remain pending under the owner's continuing pause.
-Completion evidence: Source inspection and diff review only. One domain and one browser scenario authored; affected existing scenarios maintained, not run. Fourteen garments/414 supported identities/207 assessments/57 paired editorials unchanged. Native/runtime/appearance behavior is not claimed qualified.
+- Choices with incompatible pieces are excluded; available styling and template limits are disclosed separately.
+- Snapshot is a trigger-only handoff. Full qualification and owner acceptance remain separate from the automated trigger.
+Completion evidence: Historical style-first implementation remains recorded below. The revised pickers use the active catalogue without changing recipes, art, scores, private rating keys, or save schema. Local build and focused domain checks are separate from whole-site qualification.
 Completion log:
+- 2026-12-26 - Owner requests one Top and one Bottom, with Inner and Outer only for layered styles. Replaced separate trouser pickers and previews; secondary styling remains available. Browser and delivery evidence are recorded separately in the development ledger.
 - 2026-12-18 - Owner requests one basic card per style with View variants and says ribbed full sleeves are regular full sleeves with different texture. Initial source draft also merged Henley; inspection of the earlier explicit allowance in book Chapter6 restored that exception before publication. No new garment, model image, private migration or resumed qualification.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/34

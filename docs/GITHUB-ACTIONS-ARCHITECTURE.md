@@ -105,6 +105,9 @@ eligible main push / manual dispatch from Config or Scoring / owner dispatch
 The separate fast-build group cancels an older fast run when a newer fast run
 arrives. It uses an npm download cache; it still installs dependencies.
 No clothing integration, domain suite or browser matrix runs in this lane.
+Use Snapshot as a trigger-only handoff: push eligible `main` source or
+dispatch it where required, then continue without checking its run status or
+waiting for Pages. A trigger is not a completion or full-qualification claim.
 Source: [`fast-pages.yml`](../.github/workflows/fast-pages.yml).
 
 ### B. Website updates: full suite

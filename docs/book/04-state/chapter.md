@@ -90,12 +90,28 @@ deploy the wardrobe? No: it authors static evidence for a later qualified
 source; publication remains a separate operation. SourceS209 records this
 post-freeze change; older rendered editions keep their original cutoff.
 
+### A style is a view over the catalogue
+
+The Styles panel holds one draft outfit per family. It gets its options from
+active catalogue recipes, not an independent list of shirt colours for every
+kind of trousers. Pick Top and Bottom, or Inner and Outer under Top for layers.
+The picker changes only the draft; **Use this outfit** applies the exact outfit.
+If a change requires a different companion garment, the controls and preview
+show the actual replacement before the owner applies it.
+
+Legality, preview availability and selection are separate: an eligible recipe
+can lack a photographic base, and the picker never borrows another outfit's
+photo. The checked shackets' sleeve display is visit-only and changes neither
+the ordered pieces nor their rating key. The preference handoff records a draft
+under `session.wardrobe.styleLooks`; durable saves and ratings retain their
+original keys.
+
 ### Retiring a choice must not erase a saved decision
 
 The stitched Spider-Man top supplies a different state boundary (S218).
 The latest owner direction offers it only inside existing Skater dropdowns,
-untucked. The existing cargo card changes composition; no new family or
-variant card is created. Three retired tucked choices disappear from the
+untucked. It is one Top, not a removable layer or a new family. Three retired
+tucked choices disappear from the
 active catalogue, Compare and current export choices, but remain valid
 stored records with separate keys and unchanged assessments.
 

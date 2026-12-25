@@ -741,11 +741,6 @@
   padding-block: 6px;
   font-size: 13px;
 }
-.editorial-ui .shacket-layer-note {
-  margin: 0;
-  font-size: .72rem;
-  line-height: 1.5;
-}
 .editorial-ui :is(#look-photo, #random-photo) > .outfit-template {
   position: relative;
   height: 100%;
@@ -770,8 +765,6 @@
 }
 
 .editorial-ui :is(.lock-option, .tool-check) input { flex-shrink: 0; margin-top: 3px; }
-.editorial-ui .gallery-tuck-options { flex-wrap: wrap; gap: 8px 20px; }
-.editorial-ui .gallery-tuck-options button { padding-inline: 8px; letter-spacing: .06em; }
 .editorial-ui #stylist-pages { gap: 20px; overflow-y: auto; overscroll-behavior: contain; }
 .editorial-ui #recommendation p:not(.pairing-kicker) { font-size: 14px; line-height: 1.75; }
 .editorial-ui :is(.stylist-footnote, .inventory-footer, .garment-looks-note) { font-size: 11px; line-height: 1.65; }
