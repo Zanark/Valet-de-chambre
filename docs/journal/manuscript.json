@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v239-registration-succeeded-the-full-tests-did-not",
+  "edition": "v242-one-bottom",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T00:22:59.436+05:30",
-  "scopeNote": "Current v239 cutoff2026-12-26T00:22:59.436+05:30: all7currentproductsregistered3manifests after6staleShirtaliasesrepaired/no firstattemptwrites/oldrowsURLsretained. Build/typecheck/fast7checks2manifestguards/Python3shirts2GraphicPASS. Requiredcuratednpmtestcurrentsource229PASS13FAIL:10staleavailability-family-PNG-currentpathassertions+3unchanged5stimeouts. Priorba60fullWebsite51825275643FAIL5browserjobs; publicremainsminimalba60. SourcefastpushnextNOTdone; parentfixture-runtime repairafterfastpublication. No fullsuitegreen/newpublicdelivery/ownerapproval inferred. Preserve all264prior scenes/sources/coverage, productreview/model/sourceprint-backlimits/actualba60/S255failures/original S240/v222/frozen PDF/37-diagram/shared-Mesh/paused-pose/human-appearance limits. No docs-lane render/Git/hosts/test/TODO/dispatch/frozen-input/context/social/otherwrites.",
+  "cutoff": "2026-12-26T05:02:36+05:30",
+  "scopeNote": "Living source through 26 December 2026, 05:02:36 IST. Records the simpler Styles controls, IST menu display and trigger-only Snapshot handoff. Prior public receipts, full-suite failures and image evidence remain dated history. No new full qualification, deployment completion, appearance approval or frozen PDF is implied.",
   "sources": [
+    {
+      "id": "one-bottom",
+      "path": "docs/STYLE-DIRECTIONS.md",
+      "description": "Styles now has one Bottom picker and distinguishes one standalone Top from Inner and Outer. The source guide records selection behavior and photo limitations; Snapshot is a trigger-only handoff."
+    },
     {
       "id": "registration-succeeded-the-full-tests-did-not",
       "path": "docs/book/SOURCES.md",
@@ -1141,6 +1146,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-one-bottom"],
+      "locator": "One Top and one Bottom",
+      "note": "The owner requested one selector for compatible bottoms, not a change to the wardrobe catalogue or photographic assets.",
+      "sourceId": "one-bottom"
+    },
     {
       "entryIds": ["vdc-registration-succeeded-the-full-tests-did-not"],
       "locator": "Actual manifest registration/preserved history and separate narrow successes/current curated/prior hosted failures",
@@ -3095,6 +3106,32 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-one-bottom",
+      "when": "2026-12-26T05:02:36+05:30",
+      "heading": "One choice for everything below the waist",
+      "paragraphs": [
+        "The owner pointed at the separate cargo, denim, and jogger controls and asked why the wardrobe was making the same decision several times. Carpenter jeans were another bottom, not another step. The opened style became a small outfit builder: one Top, or an Inner and Outer, one Bottom and one preview to apply.",
+        "The first browser check found a detail the new interface could not hide: the lilac overview supplied an illustrative tuck the exact crew outfit did not store. Using the matching catalogue variant fixed the default without rewriting any outfit key. The existing checked shackets still offered two sleeve presentations, with one rating identity.",
+        "The menu's separate timestamp update now displays IST while keeping the underlying UTC value. The owner then asked to treat Snapshot as a trigger, not a status to watch. Styles source was pushed; local checks and that handoff are evidence, not a new deployment receipt."
+      ],
+      "evidence": [
+        {
+          "sourceId": "one-bottom",
+          "locator": "Styles controls, compatible choices, preview and explicit apply"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The production build, nine focused domain checks and 12 browser cases pass, including phone and desktop. Outfit groups, exact ratings and stored identities are unchanged."
+        },
+        {
+          "state": "limited",
+          "text": "The full domain run reported 237 passes and 11 failures. No Snapshot status was checked after the owner's instruction."
+        }
+      ]
+    },
     {
       "id": "vdc-registration-succeeded-the-full-tests-did-not",
       "when": "2026-12-26T00:22:59.436+05:30",

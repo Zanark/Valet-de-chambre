@@ -1,5 +1,16 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - One choice for everything below the waist
+
+The owner pointed at several separate trouser pickers and said they were all
+bottom wear. The Styles page now treats them that way. A single Bottom
+picker lists only compatible pieces, and the outfit changes on **Use this
+outfit**, not while browsing. The menu now shows India Standard Time.
+
+The Styles source was pushed to trigger Snapshot. The owner asked that
+Snapshot runs not be checked or awaited; the trigger is not a completion
+receipt. See the new `vdc-one-bottom` scene in the living manuscript.
+
 ## 26 December 2026 - Registration succeeded; the full tests did not
 
 Living **v239-registration-succeeded-the-full-tests-did-not** records
