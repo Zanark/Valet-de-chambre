@@ -26,6 +26,32 @@ export function validSpending(value: unknown): value is Spending {
     && (entry.shoppingUrl === undefined || validShoppingUrl(entry.shoppingUrl)));
 }
 
+export function spendingFromExport(value: unknown): Spending {
+  const state = isRecord(value) && value.version === 1
+    ? value.format === 'valet-private-tools' ? value.data
+      : value.format === 'valet-preference-handoff' ? value.privateTools : undefined
+    : undefined;
+  if (!isRecord(state) || state.version !== 1) throw new Error('Choose a Valet private tools backup or a Valet preferences export.');
+  if (state.garmentSpending === undefined) throw new Error('This export does not contain any garment prices or shopping links.');
+  if (!validSpending(state.garmentSpending)) throw new Error('The export contains an unknown garment, an invalid INR price or an invalid shopping link. No spending was changed.');
+  const entries = Object.entries(state.garmentSpending).filter(([, tag]) => tag.amountInr !== undefined || tag.shoppingUrl !== undefined);
+  if (!entries.length) throw new Error('This export does not contain any garment prices or shopping links.');
+  return Object.fromEntries(entries);
+}
+
+export function mergeSpending(current: Spending, imported: Spending): { spending: Spending; updated: number } {
+  const spending = { ...current };
+  let updated = 0;
+  for (const [id, tag] of Object.entries(imported)) {
+    const next = { ...spending[id], ...tag };
+    if (next.amountInr !== spending[id]?.amountInr || next.shoppingUrl !== spending[id]?.shoppingUrl) {
+      spending[id] = next;
+      updated++;
+    }
+  }
+  return { spending, updated };
+}
+
 export function spendingEntry(amount: string, url: string): GarmentSpending {
   const entry: GarmentSpending = {};
   amount = amount.trim(); url = url.trim();

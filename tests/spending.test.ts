@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { initialLife, validateLife } from '../src/life';
 import { historicalGarments, wardrobe } from '../src/wardrobe';
 import { garmentCollectionType } from '../src/collection-filters';
-import { spendingEntry, spendingSummary, tagSpending, validShoppingUrl } from '../src/spending';
+import { mergeSpending, spendingEntry, spendingFromExport, spendingSummary, tagSpending, validShoppingUrl } from '../src/spending';
 import { preferenceExport } from '../src/preferences-export';
 import { initialPreferences } from '../src/storage';
 
@@ -68,5 +68,40 @@ describe('optional private garment spending', () => {
     expect(exported.privateTools).toEqual(state);
     expect(exported.privateTools.garmentSpending[retired.id]).toEqual({ amountInr: 777 });
     expect(state.boards).toEqual(old.boards);
+  });
+
+  it('imports only provided prices and full links from either export, keeping omitted details', () => {
+    const [first, second, third] = wardrobe.map(g => g.id);
+    const fullUrl = 'https://any-shop.example/p?size=L&colour=black#details';
+    const current = {
+      [first]: { amountInr: 99, shoppingUrl: 'https://old-shop.example/first' },
+      [second]: { amountInr: 15 },
+      [third]: { amountInr: 20 },
+    };
+    const source = { version: 1, ratings: { ignored: 5 }, garmentSpending: {
+      [first]: { amountInr: 0 }, [second]: { shoppingUrl: fullUrl }, [third]: {},
+    } };
+    const expected = { ...current, [first]: { ...current[first], amountInr: 0 }, [second]: { ...current[second], shoppingUrl: fullUrl } };
+    for (const raw of [
+      { format: 'valet-private-tools', version: 1, data: source },
+      { format: 'valet-preference-handoff', version: 1, privateTools: source, preferences: { theme: 'dark' } },
+    ]) {
+      const patch = spendingFromExport(raw);
+      expect(mergeSpending(current, patch)).toEqual({ spending: expected, updated: 2 });
+      expect(mergeSpending(expected, patch)).toEqual({ spending: expected, updated: 0 });
+    }
+    expect(current[first].amountInr).toBe(99);
+    expect(current[second]).not.toHaveProperty('shoppingUrl');
+  });
+
+  it('rejects malformed or unsupported export rows rather than partially importing', () => {
+    const id = wardrobe[0].id;
+    const backup = (garmentSpending: unknown) => ({ format: 'valet-private-tools', version: 1, data: { version: 1, garmentSpending } });
+    for (const entries of [undefined, {}, { [id]: {} }]) expect(() => spendingFromExport(backup(entries))).toThrow('does not contain');
+    for (const badTag of [{ amountInr: -2 }, { shoppingUrl: 'javascript:alert(1)' }, { amountInr: 5, extra: true }]) {
+      expect(() => spendingFromExport(backup({ [wardrobe[1].id]: { amountInr: 15 }, [id]: badTag }))).toThrow('invalid');
+    }
+    expect(() => spendingFromExport(backup({ 'not-in-this-wardrobe': { amountInr: 15 } }))).toThrow('unknown garment');
+    expect(() => spendingFromExport({ ...backup({ [id]: { amountInr: 15 } }), version: 2 })).toThrow('Valet');
   });
 });

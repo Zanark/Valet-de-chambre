@@ -107,7 +107,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     privacy: {
       privateFile: true,
       publicationRequiresReview: true,
-      purpose: 'Review selected preferences as possible future website defaults. This download does not publish, import or change scores.',
+      purpose: 'Keep a private copy of your current preferences. Downloading it does not publish, import or change scores.',
       photosIncluded: includePhotos,
       storedPhotoKeys,
       omittedPhotoKeys: includePhotos ? [] : storedPhotoKeys,
@@ -116,7 +116,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
       'Snapshot of this tab, not a click-by-click history or a record of other tabs, devices or deleted choices.',
       'Includes private notes and history. Review and remove private content before any public commit.',
       'Tool forms contain current or last-seen values, not proof of submission or approval. Pending file contents are not included.',
-      'This handoff is not an in-app restore file. Keep the separate private tools backup for restore.',
+      'Tools > Backup & restore can import garment prices and shopping links from this handoff. Keep the separate private tools backup for full private-tools restore.',
       'Optional garmentSpending contains locally entered INR amounts and HTTP(S) shopping links. Missing amount means unknown; zero is recorded. Links are not fetched. These private costs are not a valuation or an automatic shopping history.',
       'Garment combinations count once; tucked and untucked are variants. Explicit combination ratings take priority on both hems without replacing original exact variant ratings. Artwork availability and reviewed status are independent.',
       'Personal ratings (1-5), authored fashion scores (0-100) and authored ranks (0-12) remain separate. Automatic tools use owned clothes and ratings; shared-piece inference is tentative, not a predicted rating. Today’s Pick excludes personal 1-2-star looks, favours likes among equally fresh choices and uses issued-suggestion history, never inferred actual wear. Legacy diary, laundry, blocks and plans are preserved but do not guide automatic suggestions.',
@@ -161,7 +161,7 @@ export function setupPreferenceExport(root: HTMLElement, read: () => PreferenceE
     <form method="dialog"><button class="secondary-button" autofocus>Close export</button></form>
     <p class="eyebrow">YOUR CHOICES, TO KEEP</p><h2 id="export-title">Take your preferences.</h2>
     <p id="export-description">One private JSON file with saved outfits, your ratings, optional garment spending and shopping links, legacy diary and calendar records, garment photos if selected, theme, current selections, optional maintenance drafts and complete owned-outfit image coverage. Spending tags are optional; ongoing outfit tools need only clothes and outfit ratings. AI scores stay separate from your scores.</p>
-    <p><strong>Keep this file private.</strong> It includes notes and history. Later, give it back for a reviewed update to your website defaults; downloading does not publish anything.</p>
+    <p><strong>Keep this file private.</strong> It includes notes and history. To transfer prices and shopping links, choose this file in Tools &gt; Backup &amp; restore on the target device. Downloading it does not publish anything.</p>
     <p>This is a snapshot of this tab, not past clicks or deleted choices. Unsubmitted file contents are not included. Use the separate private tools backup for in-app restore.</p>
     <label class="lock-option"><input id="export-photos" type="checkbox"> Include stored personal photos (larger, private file)</label>
     <button id="download-preferences" class="primary-button">Download my data</button>

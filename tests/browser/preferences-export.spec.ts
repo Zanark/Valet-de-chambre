@@ -89,7 +89,7 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
   expect(result.session.tools).toMatchObject({ automatic: true, inputPolicy: 'owned-garments-and-outfit-ratings' });
   expect(result.session.tools.formDrafts['garment-photo-form']).toContainEqual(expect.objectContaining({ name: 'garment', value: 'grey-ribbed' }));
   expect(result.session.tools.formDrafts['garment-photo-form']).toContainEqual(expect.objectContaining({ name: 'photo', value: [expect.objectContaining({ name: 'pending-fixture.jpg', bytes: 26 })] }));
-  expect(Object.keys(result.session.tools.formDrafts).sort()).toEqual(['garment-photo-form', 'restore-form']);
+  expect(Object.keys(result.session.tools.formDrafts).sort()).toEqual(['garment-photo-form', 'restore-form', 'spending-import-form']);
   expect(result.outfitChoices.find((look: { key: string }) => look.key === a)).toMatchObject({ personalRating: 1, saved: true, favoriteWearEntryIds: ['wear-fixture'] });
   expect(result.outfitChoices.find((look: { key: string }) => look.key === b)).toMatchObject({ personalRating: 4, saved: true, favoriteWearEntryIds: [] });
   expect(result.outfitChoices).toHaveLength(wardrobeCounts.privateKeys);

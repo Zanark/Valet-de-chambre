@@ -10,7 +10,7 @@ import { colourContexts, colourGuideView, type ColourContext } from './colour-gu
 import { boardForOutfit, outfitBoard } from './outfit-boards';
 import { automaticCapsule, compositionIdentity, suggestedRotation, wardrobeInsights, type WardrobeInsight } from './wardrobe-insights';
 import './tools.css';
-import { spendingEntry, tagSpending } from './spending';
+import { mergeSpending, spendingEntry, spendingFromExport, tagSpending } from './spending';
 import { spendingView } from './spending-ui';
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 import navigation from './navigation.json' with { type: 'json' };
@@ -70,7 +70,7 @@ export class WardrobeTools {
       }
       if (target.hasAttribute('data-open-backup')) {
         this.tab = 'backup'; this.page = 0; this.render();
-        const heading = this.root.querySelector<HTMLElement>('#backup-heading');
+        const heading = this.root.querySelector<HTMLElement>(target.dataset.openBackup === 'spending' ? '#spending-import-file' : '#backup-heading');
         const details = heading?.closest('details');
         if (heading && details) {
           details.open = true; heading.scrollIntoView({ block: 'start' }); heading.focus({ preventScroll: true });
@@ -363,6 +363,10 @@ export class WardrobeTools {
       <details class="tool-details" data-maintenance="backup"><summary id="backup-heading">Private backup, restore and storage limits</summary><p>Optional recovery, not a daily chore. Ratings, optional garment spending and shopping links, and photos stay in this browser&apos;s IndexedDB, do not sync and can be lost when browser data is cleared. Personal 1-5 ratings and all legacy diary, laundry, blocked-pair, calendar, board, reference and capsule records are retained in backups. Legacy records no longer guide automatic suggestions. Older backups without spending restore with no spending tags; blank costs remain unknown, not zero.</p>
       <p>Up to 40 photos; JPEG/PNG/WebP input, 12 MB and 32 MP each, resized locally to 1,200 pixels and recompressed without original metadata. Browser quota still applies. Backups include personal images: keep them private. Existing Saved outfits have their separate export.</p>
       <div class="tool-actions">${action('backup', 'Download private tools backup')}</div>
+      <form id="spending-import-form" class="tool-form" aria-label="Import garment prices and shopping links" aria-describedby="spending-import-note">
+        <p id="spending-import-note">Move prices and shopping links from a Valet private tools backup or preferences export. A price or link in the file updates that field for the same garment. Anything missing from the file stays as it is. No other data is imported and nothing is uploaded.</p>
+        <label>Valet export file<input id="spending-import-file" name="spendingFile" type="file" accept="application/json,.json" required></label>
+        <button id="spending-import-submit" class="secondary-button">Import prices and shopping links</button></form>
       <form id="restore-form" class="tool-form"><label>Private tools backup file<input name="backup" type="file" accept="application/json,.json" required></label><label class="tool-check"><input name="confirm" type="checkbox" required> Replace this browser&apos;s private tools data, including ratings, with this backup (Saved outfits and theme are not replaced).</label><button class="secondary-button">Restore private tools backup</button></form></details>`;
   }
   private render(focusOrigin?: HTMLElement): void {
@@ -467,6 +471,34 @@ export class WardrobeTools {
     throw new Error('Unknown wardrobe action.');
   }
   private async submit(name: string, data: FormData): Promise<void> {
+    if (name === 'spending-import-form') {
+      if (!this.canSave || !this.ratingsReadable || this.notice) {
+        throw new Error('Reload or restore your private wardrobe before importing prices. Download a private backup first if you have unsaved edits.');
+      }
+      const source = file(data, 'spendingFile');
+      if (!source || source.size > 100 * 1024 * 1024) throw new Error('Choose a Valet JSON export no larger than 100 MB.');
+      const text = await source.text();
+      let raw: unknown;
+      try { raw = JSON.parse(text); }
+      catch { throw new Error('The selected file is not valid JSON. No spending was changed.'); }
+      const imported = spendingFromExport(raw);
+      const { spending, updated } = mergeSpending(this.state.garmentSpending, imported);
+      if (updated) {
+        try {
+          this.state = await writeLife({ ...this.state, garmentSpending: spending }, this.state.revision);
+        } catch (error) {
+          if (error instanceof Error && error.message.includes('Another tab')) {
+            this.canSave = false; this.ratingsReadable = false;
+            throw new Error('Another tab changed your private wardrobe. Nothing was imported. Reload and try again.');
+          }
+          throw new Error('The prices and shopping links could not be saved in this browser. Nothing was imported.');
+        }
+        this.message = `Updated spending details for ${updated} ${updated === 1 ? 'garment' : 'garments'} in this browser. View them in Spending.`;
+        this.changed();
+      } else this.message = 'Every provided price and shopping link already matches this browser. Nothing was changed.';
+      this.resetForms.add(name);
+      return;
+    }
     if (name === 'spending-form') {
       if (!this.ratingsReadable) throw new Error('Reload or restore your private wardrobe before changing spending tags.');
       const next = structuredClone(this.state);

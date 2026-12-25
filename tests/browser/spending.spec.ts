@@ -146,6 +146,66 @@ test('private backup and preference handoff include finance and every legacy fie
   expect(await privateState(page)).toEqual({ ...old, revision: restored.revision + 1, garmentSpending: {} });
 });
 
+test('import prices and shopping links without replacing other private data', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  const requests: string[] = [];
+  page.on('request', request => { if (request.url().includes('import-shop.example')) requests.push(request.url()); });
+  await openTools(page);
+  const state = initialLife();
+  state.ratings = { 'sand-tee--black-cargos': 4 };
+  state.garmentSpending = { 'sand-tee': { amountInr: 9 }, 'white-tee': { amountInr: 16 } };
+  await restorePrivate(page, state);
+  const before = await privateState(page);
+  const preferences = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
+  await tool(page, 'spending');
+  await click(page, page.getByRole('button', { name: 'Import from a Valet export', exact: true }));
+  const input = page.getByLabel('Valet export file');
+  await expect(input).toBeFocused();
+  const shoppingUrl = 'https://import-shop.example/p?colour=black&size=L#details';
+  const file = (link: string) => ({
+    name: 'preferences.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ format: 'valet-preference-handoff', version: 1, privateTools: {
+      version: 1, ratings: {}, garmentSpending: { 'sand-tee': { shoppingUrl: link }, 'black-cargos': { amountInr: 0 } },
+    } })),
+  });
+  await input.setInputFiles(file('javascript:alert(1)'));
+  await click(page, page.locator('#spending-import-submit'));
+  await expect(page.locator('.tool-error')).toContainText('invalid shopping link');
+  expect(await privateState(page)).toEqual(before);
+  await page.evaluate(() => {
+    const original = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (...args) {
+      if (this.name === 'private') throw new DOMException('Spending import quota fixture', 'QuotaExceededError');
+      return original.apply(this, args);
+    };
+  });
+  await input.setInputFiles(file(shoppingUrl));
+  await click(page, page.locator('#spending-import-submit'));
+  await expect(page.locator('.tool-error')).toContainText('Nothing was imported');
+  expect(await privateState(page)).toEqual(before);
+
+  await openTools(page);
+  await tool(page, 'backup');
+  await input.setInputFiles(file(shoppingUrl));
+  await click(page, page.locator('#spending-import-submit'));
+  await expect(page.locator('.tool-message')).toContainText('Updated spending details for 2 garments');
+  const after = { ...before, revision: before.revision + 1, garmentSpending: {
+    ...before.garmentSpending, 'sand-tee': { amountInr: 9, shoppingUrl }, 'black-cargos': { amountInr: 0 },
+  } };
+  expect(await privateState(page)).toEqual(after);
+  await input.setInputFiles(file(shoppingUrl));
+  await click(page, page.locator('#spending-import-submit'));
+  await expect(page.locator('.tool-message')).toContainText('already matches');
+  expect(await privateState(page)).toEqual(after);
+  await openTools(page);
+  await tool(page, 'spending');
+  await expect(page.locator('[data-spending-piece="sand-tee"] a')).toHaveAttribute('href', shoppingUrl);
+  await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText('₹25.00');
+  expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toEqual(preferences);
+  expect(requests).toEqual([]);
+});
+
 test('write failure keeps a visible visit-only draft without overwriting durable legacy data', async ({ page }) => {
   await openTools(page); await restorePrivate(page, initialLife()); await tool(page, 'spending');
   const before = await privateState(page);

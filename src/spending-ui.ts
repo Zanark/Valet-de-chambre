@@ -32,6 +32,7 @@ export function spendingView(spending: Spending, selected: string, category: str
     </header>
     <p class="spending-lede">Tag an owned piece with what you paid in INR, a shopping link, or both. No scraping, price lookup, account or automatic shopping requests.</p>
     <p>Blank cost means unknown, not free. Enter 0 only for a known zero cost. Totals are recorded amounts, not your complete historical spending or current wardrobe value. Links open only when you choose them.</p>
+    <div class="tool-actions"><button type="button" class="secondary-button" data-open-backup="spending">Import from a Valet export</button></div>
     <form id="spending-form" class="spending-editor" aria-label="Tag garment spending">
       <h4>Tag ${escape(garment.name)}</h4><input type="hidden" name="garment" value="${escape(garment.id)}">
       <label>Amount paid (INR, optional)<input id="spending-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Unknown — leave blank" value="${entry.amountInr ?? ''}" ${readable ? '' : 'disabled'}></label>
