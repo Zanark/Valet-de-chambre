@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "scope": "Staged product artwork only. No inventory, styling or outfit additions.",
+  "source": {
+    "path": "../transparent/navy-half-sleeve.webp",
+    "sha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+  },
+  "method": "Locally recoloured a smooth garment-only photographic raster using approximate colours from the supplied references; shaded ivory neckline and cuff masks on the two ringer versions only. Original reference photographs are not included. These are product approximations, not photographs of the actual garments.",
+  "garments": [
+    {
+      "item": 1,
+      "id": "blush-beige-solid-oversized-tee",
+      "name": "Blush beige oversized half sleeve",
+      "bodyColor": "#c7aea8",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "blush-beige-solid-oversized-tee.webp",
+          "sha256": "abb2dc04886814fba58bf6747d863397d4327da144490c556acec090d92b76a7",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/blush-beige-solid-oversized-tee.webp",
+          "sha256": "72fdc25f5fa84bd3608f47b0bee06bb348d74c9e256ea669ba6dc238273af030",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/blush-beige-solid-oversized-tee.webp",
+          "sha256": "d457a9bc20956a8974a4db31e880a71124630e4161abb7b1e31e281e1a524005",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 2,
+      "id": "sky-blue-solid-oversized-tee",
+      "name": "Sky blue oversized half sleeve",
+      "bodyColor": "#86aecb",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "sky-blue-solid-oversized-tee.webp",
+          "sha256": "d8a53c51ba2ae866ee121d4a911b5c74b1b099cde09a6b3e16399c938559f285",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/sky-blue-solid-oversized-tee.webp",
+          "sha256": "af000a255f2c795b5e1e7d1bb7de8ef04eaa6c53a9dbece0f9eb94c63f6402b5",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/sky-blue-solid-oversized-tee.webp",
+          "sha256": "64c7662e00b71ce487340f4ba8b7e4b1582923bf4f10bdd1319d434d5fc09a0f",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 3,
+      "id": "light-grey-solid-oversized-tee",
+      "name": "Light grey oversized half sleeve",
+      "bodyColor": "#bec0c0",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "light-grey-solid-oversized-tee.webp",
+          "sha256": "939170361d8090a39757e0d4004ec13ff6079f08023d35dd873fda22e6fd35d3",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/light-grey-solid-oversized-tee.webp",
+          "sha256": "0c9e938309774a1f18004b19e0964ebb4a3ab6c42a5ef6d029c29fd9e2ba4b54",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/light-grey-solid-oversized-tee.webp",
+          "sha256": "0da88ccc3f3345db32dba407bff70df9bf05cb40e5e279dd158841c298dcc170",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 4,
+      "id": "olive-solid-oversized-tee",
+      "name": "Olive oversized half sleeve",
+      "bodyColor": "#4d5342",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "olive-solid-oversized-tee.webp",
+          "sha256": "32cef75f72737d28662384f39ae72b0bab5fbfa039cfffc6298132f1cbd87a0c",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/olive-solid-oversized-tee.webp",
+          "sha256": "063ee3f2b08d829da73400ba9b42a06b1855ebe2b024123c0a7ce23b70b69aaf",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/olive-solid-oversized-tee.webp",
+          "sha256": "0e23605a3a750c0b7c502fecb2fd07c75956b7f9ca0d96df091aa43abfacca2b",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 5,
+      "id": "brown-ringer-oversized-tee",
+      "name": "Brown ringer oversized half sleeve",
+      "bodyColor": "#48392b",
+      "contrastTrim": "#eee9dc",
+      "editions": {
+        "product": {
+          "path": "brown-ringer-oversized-tee.webp",
+          "sha256": "08dd2daffe76a2fd884882fa643d6adb62bfd8600f2a987c07892e9832cb6fb2",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/brown-ringer-oversized-tee.webp",
+          "sha256": "c8a21a798416239d370f783a7c93de953554d3865c9bdb68ba2eec079f2cdd6a",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/brown-ringer-oversized-tee.webp",
+          "sha256": "263877b437eef4280ad5257fbb35df08e235fb56779ea740e8ef6af6651aec78",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 6,
+      "id": "navy-ringer-oversized-tee",
+      "name": "Navy ringer oversized half sleeve",
+      "bodyColor": "#202534",
+      "contrastTrim": "#eee9dc",
+      "editions": {
+        "product": {
+          "path": "navy-ringer-oversized-tee.webp",
+          "sha256": "1e5f2d6cf2b0e21bdee7c01959a0244902a6f0bc1deb817959639962856c9200",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/navy-ringer-oversized-tee.webp",
+          "sha256": "9d54b2a944bb040a0d4916e9037bfc89c77942634bcbd4aa8575141fd827fbe2",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/navy-ringer-oversized-tee.webp",
+          "sha256": "6bd0e66d279cfe7603296f4b8f83decb0f794159d26e0d60bd99ed3b472bb7da",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 7,
+      "id": "anthracite-grey-solid-oversized-tee",
+      "name": "Anthracite grey oversized half sleeve",
+      "bodyColor": "#383835",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "anthracite-grey-solid-oversized-tee.webp",
+          "sha256": "61b4e2d16c3c9b2e3710d281c373e0bd545e25dab23bb98d0a837eb34f1dc65a",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/anthracite-grey-solid-oversized-tee.webp",
+          "sha256": "a20cff6fd3730b753da333f0a224489e341938187c280243092f54b03ac63510",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/anthracite-grey-solid-oversized-tee.webp",
+          "sha256": "ae72112d8155df17e7d41f4207b490bda2380182682a7b6098bfaedd1b6fd8c1",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 8,
+      "id": "sand-solid-oversized-tee",
+      "name": "Sand oversized half sleeve",
+      "bodyColor": "#e4d8bf",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "sand-solid-oversized-tee.webp",
+          "sha256": "5a353543ac82106d7fd9230c725406bc49b0f3b05c2261eb2f55119ff5f793d4",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/sand-solid-oversized-tee.webp",
+          "sha256": "e31c54487caa6e55366d08658690636d259d7805a99d159600aa168734c5635e",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/sand-solid-oversized-tee.webp",
+          "sha256": "c0f3202899b88be140546ca2aa1f9fad38efc080c6ffc7b551d255bad0f36e6f",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 9,
+      "id": "mid-blue-solid-oversized-tee",
+      "name": "Mid blue oversized half sleeve",
+      "bodyColor": "#547598",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "mid-blue-solid-oversized-tee.webp",
+          "sha256": "d8d3f3c50065a4b980723d0e5e98d77eb3e14a197d4a00e88f67007df1b1792e",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/mid-blue-solid-oversized-tee.webp",
+          "sha256": "69f0ca6dbb7ed52e2a3823d8ca42fe63e2f17d62f6f1113f1ad5a1c1ed27f610",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/mid-blue-solid-oversized-tee.webp",
+          "sha256": "13ffa85f336ba22b461a18ddee619ae3dba6989eba6b8aa3925d766ec823c338",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 10,
+      "id": "algae-green-solid-oversized-tee",
+      "name": "Algae green oversized half sleeve",
+      "bodyColor": "#858273",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "algae-green-solid-oversized-tee.webp",
+          "sha256": "02f0aa8674b0ce1f364c9c57529fd6c7b9391c6e6f11a314458f0502f074ab80",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/algae-green-solid-oversized-tee.webp",
+          "sha256": "3385c33f0b8d3b3c4dd5b55dfaace65875d176fff5a3a95b225242aa2c2f0e4b",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/algae-green-solid-oversized-tee.webp",
+          "sha256": "69a467bcfa7387a842f546c1227a70cc6ab490b03bc71c52d05e30ae3e7c797b",
+          "width": 600,
+          "height": 800
+        }
+      }
+    }
+  ]
+}

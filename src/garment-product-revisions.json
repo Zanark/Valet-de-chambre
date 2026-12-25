@@ -48,6 +48,18 @@
       "path": "editorial/garments/revisions/brown-cargo-joggers-clean-v2-outlined.webp",
       "sha256": "680857c3dce844692dbba4e1b1148163d6b24100182dfedfef97ec11a3a00edf"
     },
+    "garments/light-green-sweatshirt": {
+      "path": "editorial/garments/revisions/light-green-sweatshirt-reference-v2.webp",
+      "sha256": "861160cce5a65bead307148d2d908791fce0fcf57ef07980bb35b1abf7841b38"
+    },
+    "garments/transparent/light-green-sweatshirt": {
+      "path": "editorial/garments/revisions/light-green-sweatshirt-reference-v2-transparent.webp",
+      "sha256": "ba063d870b402844a1f46ae0b136543c9731a57ac86c7ff8f922154088b81f18"
+    },
+    "garments/outlined/light-green-sweatshirt": {
+      "path": "editorial/garments/revisions/light-green-sweatshirt-reference-v2-outlined.webp",
+      "sha256": "c5f1df7fc3354338945029eef260f61198bdc82ceedca8f8605c72f4ba054091"
+    },
     "garments/pink-clay-sweatshirt": {
       "path": "editorial/garments/revisions/pink-clay-sweatshirt-light-v3.webp",
       "sha256": "d698192af4928662e2c9e9cf501585a8e8a103fa8a08f303356dd9b93859f67b"

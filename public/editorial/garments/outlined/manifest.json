@@ -776,12 +776,12 @@
     },
     {
       "id": "light-green-sweatshirt",
-      "path": "light-green-sweatshirt.webp",
+      "path": "../revisions/light-green-sweatshirt-reference-v2-outlined.webp",
       "width": 600,
       "height": 800,
-      "sha256": "e2f24f7e67f77dd6241a2c39e5ccdefb6fa0c37ff295b73d515835896f92c687",
-      "source": "../transparent/light-green-sweatshirt.webp",
-      "sourceSHA256": "2485f58d171012a3e00804567a9302116e742fcd720d5072da67e15d5871475a"
+      "sha256": "c5f1df7fc3354338945029eef260f61198bdc82ceedca8f8605c72f4ba054091",
+      "source": "../revisions/light-green-sweatshirt-reference-v2-transparent.webp",
+      "sourceSHA256": "ba063d870b402844a1f46ae0b136543c9731a57ac86c7ff8f922154088b81f18"
     },
     {
       "id": "navy-blue-sweatshirt",
@@ -1344,6 +1344,15 @@
     }
   ],
   "historicalEditions": [
+    {
+      "id": "light-green-sweatshirt",
+      "path": "light-green-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "e2f24f7e67f77dd6241a2c39e5ccdefb6fa0c37ff295b73d515835896f92c687",
+      "source": "../transparent/light-green-sweatshirt.webp",
+      "sourceSHA256": "2485f58d171012a3e00804567a9302116e742fcd720d5072da67e15d5871475a"
+    },
     {
       "id": "berserk-red-graphic-tee",
       "path": "berserk-red-graphic-tee.webp",

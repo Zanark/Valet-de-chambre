@@ -1820,14 +1820,13 @@
     },
     {
       "id": "light-green-sweatshirt",
-      "path": "light-green-sweatshirt.webp",
+      "path": "revisions/light-green-sweatshirt-reference-v2.webp",
       "width": 600,
       "height": 800,
-      "sha256": "0c62aeea8c6332aaf56b4756ef61ef1492d86a0a13e240eda424cc0a6c49440a",
-      "source": "sources/sweatshirt-olive-product.png",
-      "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
-      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
-      "colourBaseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+      "sha256": "861160cce5a65bead307148d2d908791fce0fcf57ef07980bb35b1abf7841b38",
+      "source": "transparent/light-green-sweatshirt.webp",
+      "sourceMasterSHA256": "2485f58d171012a3e00804567a9302116e742fcd720d5072da67e15d5871475a",
+      "method": "Local colour correction of the existing garment-only approximation toward the green in the owner's supplied reference. The sweatshirt silhouette and shading are retained; no private reference pixels are published."
     },
     {
       "id": "navy-blue-sweatshirt",
@@ -2376,6 +2375,17 @@
     }
   ],
   "historicalEditions": [
+    {
+      "id": "light-green-sweatshirt",
+      "path": "light-green-sweatshirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "0c62aeea8c6332aaf56b4756ef61ef1492d86a0a13e240eda424cc0a6c49440a",
+      "source": "sources/sweatshirt-olive-product.png",
+      "sourceMasterSHA256": "49977f46246c52dd54088126ce270faf52ed384c6d2f2b8b1f0136c675ea8122",
+      "method": "Local colour-only derivative of the reviewed generated Olive sweatshirt product. Owner confirms the same construction; supplied new pictures establish colour only. Shading and alpha retained, not a new AI generation or actual-owned photograph.",
+      "colourBaseSHA256": "83226e469286f9d5282e27b83c6b6370e3ec6f43ae5063f269debe82bc89e602"
+    },
     {
       "id": "berserk-red-graphic-tee",
       "path": "berserk-red-graphic-tee.webp",

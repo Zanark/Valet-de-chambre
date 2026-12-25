@@ -608,7 +608,7 @@
 #app.editorial-ui .collection-type-picker > summary::before { content: "+"; font-size: 18px; }
 #app.editorial-ui .collection-type-picker[open] > summary::before { content: "-"; }
 #app.editorial-ui .collection-type-picker > summary span { color: var(--accent); margin-left: auto; font-size: 11px; }
-#app.editorial-ui .collection-type-picker[open] .collection-types { padding-bottom: 6px; }
+#app.editorial-ui .collection-type-picker[open] .collection-types { margin-top: 12px; padding-bottom: 6px; }
 #app.editorial-ui .collection-browse-controls { position: relative; flex: 0 0 auto; min-width: 0; }
 #app.editorial-ui .collection-browse-controls .collection-type-picker > summary {
   width: calc(100% - 186px);
