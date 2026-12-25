@@ -1,14 +1,58 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import contract from '../../src/graphic-tees-contract.json' with { type: 'json' };
-import { gojoGraphicTeeId, graphicTeeGarmentIds, graphicTeeProducts, graphicTeesEdition } from '../../src/graphic-tees-data';
+import { garudaGraphicTeeId, graphicTeeGarmentIds, graphicTeeProducts, graphicTeesEdition } from '../../src/graphic-tees-data';
 import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import artwork from '../../src/graphic-tees-templates.json' with { type: 'json' };
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { boardCard, click, enter, openOptions, openStyle } from './viewport-helpers';
 
-for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width of [1440, 390]) {
+const teeIds = graphicTeeProducts.map(garment => garment.id);
+const usesAction = (id: string) => !contract.garmentIds.includes(id);
+
+async function expectUnchangedGraphicPixels(template: Locator, id: string, layered: boolean) {
+  const base = photoTemplates[layered ? 'graphic-tees-skater' : 'graphic-tees-standalone'];
+  await expect(template).toHaveAttribute('data-template-photo', base.photo);
+  await expect(template).toHaveAttribute('data-template-ready', 'true');
+  const fragments = artwork.garments[id as keyof typeof artwork.garments];
+  const result = await template.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, input) => {
+    const read = async (path: string, box?: number[]) => {
+      const image = new Image(); image.crossOrigin = 'anonymous';
+      image.src = new URL(path, document.baseURI).href; await image.decode();
+      const scratch = document.createElement('canvas'); scratch.width = canvas.width; scratch.height = canvas.height;
+      const context = scratch.getContext('2d')!;
+      if (box) {
+        const scale = Math.min(box[2] / image.naturalWidth, box[3] / image.naturalHeight);
+        const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
+        context.drawImage(image, box[0] + (box[2] - width) / 2, box[1] + (box[3] - height) / 2, width, height);
+      } else context.drawImage(image, 0, 0);
+      return context.getImageData(0, 0, canvas.width, canvas.height).data;
+    };
+    const original = await read(input.base.photo);
+    const masks = await Promise.all(Object.values(input.base.masks).map(path => read(path!)));
+    const tee = await read(input.layered && 'outer' in input.base.masks ? input.base.masks.outer : input.base.masks.top);
+    const prints = await Promise.all(input.fragments.map(fragment => read(fragment.path, fragment.box)));
+    const actual = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
+    const exactInk = prints.map(() => 0);
+    let outsideChanges = 0, incorrectInk = 0;
+    for (let offset = 0; offset < actual.length; offset += 4) {
+      const differs = [0, 1, 2, 3].some(channel => actual[offset + channel] !== original[offset + channel]);
+      if (differs && masks.every(mask => mask[offset] === 0)) outsideChanges++;
+      const ink = prints.findIndex(print => print[offset + 3] === 255);
+      if (ink >= 0 && tee[offset] === 255) {
+        exactInk[ink]++;
+        if ([0, 1, 2].some(channel => actual[offset + channel] !== prints[ink][offset + channel])) incorrectInk++;
+      }
+    }
+    return { outsideChanges, exactInk, incorrectInk, width: canvas.width, height: canvas.height };
+  }, { base, layered, fragments });
+  expect(result).toMatchObject({ outsideChanges: 0, incorrectInk: 0, width: 1024, height: 1536 });
+  expect(result.exactInk.reduce((sum, ink) => sum + ink, 0)).toBeGreaterThan(10);
+  if (id === garudaGraphicTeeId) expect(result.exactInk.every(ink => ink > 10)).toBe(true);
+}
+
+for (const topId of teeIds) for (const width of [1440, 390]) {
   test(`${topId} onboarding Graphic Tees untucked print-safe boards and exact exports at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -24,9 +68,15 @@ for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width
     await click(page, style.locator('details[data-style-options] > summary'));
     await expect(style.locator('[data-gallery-hem="graphic-tees"]')).toBeHidden();
     await outer.selectOption(topId);
+    if (topId === garudaGraphicTeeId) await expect(outer.locator('option:checked')).toHaveText('Garuda');
     await bottom.selectOption('deep-black-straight-jeans');
     await inner.selectOption('white-tee');
     await expect(preview).toHaveAttribute('data-outfit-key', `white-tee--deep-black-straight-jeans--owned-${topId}`);
+    if (topId === garudaGraphicTeeId && width === 1440) {
+      const template = preview.locator('[data-template-key]');
+      await expectUnchangedGraphicPixels(template, topId, true);
+      await template.locator('canvas').screenshot({ path: '.local\\garment-onboarding\\garuda-graphic-tee\\preview-layered.png' });
+    }
     await inner.selectOption('');
     await expect(preview).toHaveAttribute('data-outfit-key', `${topId}--deep-black-straight-jeans`);
     await click(page, preview);
@@ -38,6 +88,11 @@ for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width
     await expect(product).toHaveAttribute('alt', /front left and back right/);
     await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     await expect(page.locator('#look-photo canvas')).toHaveCount(1);
+    if (topId === garudaGraphicTeeId && width === 1440) {
+      const template = page.locator('#look-photo [data-template-key]');
+      await expectUnchangedGraphicPixels(template, topId, false);
+      await template.locator('canvas').screenshot({ path: '.local\\garment-onboarding\\garuda-graphic-tee\\preview-standalone.png' });
+    }
     await click(page, page.locator('#look-rating button.personal-rating'));
     await page.locator('#personal-rating-dialog input[value="4"]').check();
     await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
@@ -57,7 +112,7 @@ for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width
       await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
       await expect(page.locator('#compare-left-result canvas')).toHaveCount(1);
     }
-    if (topId === gojoGraphicTeeId) {
+    if (usesAction(topId)) {
       await page.locator('#compare-left').selectOption(`white-tee--${topId}--sand-cargo-joggers--tucked`);
       await expect(page.locator('#compare-left-copy')).toContainText('Crew inner tucked / graphic tee outer untucked');
     }
@@ -72,7 +127,7 @@ for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       const look = outfitCatalogue().flatMap(group => group.variants).find(recipe => recipe.key === key)!.outfit!;
       expect(request.selection.garmentIds).toEqual(graphicTeeGarmentIds(look));
-      if (topId === gojoGraphicTeeId) {
+      if (usesAction(topId)) {
         expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
       } else expect(request.assessment.edition).toBe(graphicTeesEdition);
       expect(request.template.generatedImageFiles).toBe(0);
@@ -88,56 +143,21 @@ for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width
     const choices = handoff.outfitChoices.filter((choice: { outfit: { topId: string; shortSleeveColor?: string } }) =>
       choice.outfit.topId === topId || choice.outfit.shortSleeveColor === `owned-${topId}`);
     expect(choices).toHaveLength(expected.length);
-    expect(choices.every((choice: { fashionAssessment: { edition: string } | null }) => topId === gojoGraphicTeeId
+    expect(choices.every((choice: { fashionAssessment: { edition: string } | null }) => usesAction(topId)
       ? choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric
       : choice.fashionAssessment?.edition === graphicTeesEdition)).toBe(true);
     expect(handoff.imageCoverage.combinations.filter((entry: { garmentIds: string[] }) => entry.garmentIds.includes(topId)))
       .toHaveLength(expected.length);
   });
 }
-    test('all six Graphic Tees transfer supplied front ink only inside native photographic masks', async ({ page }) => {
+    test('Graphic Tees transfer supplied front ink only inside native photographic masks', async ({ page }) => {
       test.setTimeout(120000);
       await page.goto('./'); await enter(page);
       await page.getByRole('button', { name: 'Compare', exact: true }).click();
-      for (const id of [...contract.garmentIds, gojoGraphicTeeId]) for (const layered of [false, true]) {
-        const base = photoTemplates[layered ? 'graphic-tees-skater' : 'graphic-tees-standalone'];
+      for (const id of teeIds) for (const layered of [false, true]) {
         await page.locator('#compare-left').selectOption(layered ? `white-tee--${id}--black-cargos--tucked` : `${id}--black-cargos--untucked`);
         const template = page.locator('#compare-left-result [data-template-key]');
-        await expect(template).toHaveAttribute('data-template-photo', base.photo);
-        await expect(template).toHaveAttribute('data-template-ready', 'true');
-        const fragments = artwork.garments[id as keyof typeof artwork.garments];
-        const result = await template.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, input) => {
-          const read = async (path: string, box?: number[]) => {
-            const image = new Image(); image.crossOrigin = 'anonymous';
-            image.src = new URL(path, document.baseURI).href; await image.decode();
-            const scratch = document.createElement('canvas'); scratch.width = canvas.width; scratch.height = canvas.height;
-            const context = scratch.getContext('2d')!;
-            if (box) {
-              const scale = Math.min(box[2] / image.naturalWidth, box[3] / image.naturalHeight);
-              const width = image.naturalWidth * scale, height = image.naturalHeight * scale;
-              context.drawImage(image, box[0] + (box[2] - width) / 2, box[1] + (box[3] - height) / 2, width, height);
-            } else context.drawImage(image, 0, 0);
-            return context.getImageData(0, 0, canvas.width, canvas.height).data;
-          };
-          const original = await read(input.base.photo);
-          const masks = await Promise.all(Object.values(input.base.masks).map(path => read(path!)));
-          const tee = await read(input.layered && 'outer' in input.base.masks ? input.base.masks.outer : input.base.masks.top);
-          const prints = await Promise.all(input.fragments.map(fragment => read(fragment.path, fragment.box)));
-          const actual = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
-          let outsideChanges = 0, exactInk = 0, incorrectInk = 0;
-          for (let offset = 0; offset < actual.length; offset += 4) {
-            const differs = [0, 1, 2, 3].some(channel => actual[offset + channel] !== original[offset + channel]);
-            if (differs && masks.every(mask => mask[offset] === 0)) outsideChanges++;
-            const ink = prints.find(print => print[offset + 3] === 255);
-            if (ink && tee[offset] === 255) {
-              exactInk++;
-              if ([0, 1, 2].some(channel => actual[offset + channel] !== ink[offset + channel])) incorrectInk++;
-            }
-          }
-          return { outsideChanges, exactInk, incorrectInk, width: canvas.width, height: canvas.height };
-        }, { base, layered, fragments });
-        expect(result).toMatchObject({ outsideChanges: 0, incorrectInk: 0, width: 1024, height: 1536 });
-        expect(result.exactInk).toBeGreaterThan(10);
+        await expectUnchangedGraphicPixels(template, id, layered);
         if (!layered || id === contract.garmentIds[0]) {
           await template.locator('canvas').screenshot({ path: `.local\\graphic-model-previews\\${id}-${layered ? 'skater' : 'standalone'}-review.png` });
         }
@@ -155,7 +175,7 @@ for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width
       await expect(template.locator('.template-error')).toBeVisible();
       await expect(template.locator('img, svg')).toHaveCount(0);
     });
-for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) test(`${topId} onboarding missing both-side product remains visible`, async ({ page }) => {
+for (const topId of teeIds) test(`${topId} onboarding missing both-side product remains visible`, async ({ page }) => {
   await page.route(new RegExp(`${topId}.*\\.(?:webp|png)`), route => route.abort());
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();

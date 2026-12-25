@@ -133,6 +133,59 @@
           102
         ]
       }
+    ],
+    "garuda-graphic-tee": [
+      {
+        "path": "editorial/graphic-templates/artwork/garuda-graphic-tee-front.png",
+        "sha256": "e0f808739dc88e0f7fa991f9ac5b7af7448db458900302f76ba9d873e5966131",
+        "sourceSHA256": "14bdc013b63479d13b16c389138d0a4997442992eb5b457672d980a2aa7f3c98",
+        "sourceCrop": [
+          149,
+          418,
+          287,
+          482
+        ],
+        "box": [
+          447,
+          350,
+          132,
+          58
+        ]
+      },
+      {
+        "path": "editorial/graphic-templates/artwork/garuda-graphic-tee-left-sleeve.png",
+        "sha256": "6f4cc24c2aa022c0ce6677684f6d127fbcd4b1ceea47d002b72b051b39240710",
+        "sourceSHA256": "14bdc013b63479d13b16c389138d0a4997442992eb5b457672d980a2aa7f3c98",
+        "sourceCrop": [
+          20,
+          448,
+          110,
+          551
+        ],
+        "box": [
+          286,
+          421,
+          80,
+          78
+        ]
+      },
+      {
+        "path": "editorial/graphic-templates/artwork/garuda-graphic-tee-right-sleeve.png",
+        "sha256": "5b7c542fce0b3a98938179994adc19bbecd81c4b158941ea5e316f13419a98ef",
+        "sourceSHA256": "14bdc013b63479d13b16c389138d0a4997442992eb5b457672d980a2aa7f3c98",
+        "sourceCrop": [
+          373,
+          447,
+          488,
+          555
+        ],
+        "box": [
+          653,
+          417,
+          94,
+          80
+        ]
+      }
     ]
   }
 }

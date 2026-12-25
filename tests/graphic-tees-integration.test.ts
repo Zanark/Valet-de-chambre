@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import contract from '../src/graphic-tees-contract.json' with { type: 'json' };
-import { gojoGraphicTeeId, graphicTeeEntries, graphicTeeIds, graphicTeeImageAlt, isGraphicTeeSelection } from '../src/graphic-tees-data';
+import { garudaGraphicTeeId, gojoGraphicTeeId, graphicTeeEntries, graphicTeeIds, graphicTeeImageAlt, isGraphicTeeSelection } from '../src/graphic-tees-data';
 import { describeOutfit, getGarment, hasOutfitArtwork, wardrobe, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, validOutfit, type Outfit } from '../src/wardrobe';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours } from '../src/fashion';
 import { combinationRequest, garmentLooks, matchCollection } from '../src/collection-builder';
 import { checkedShacketSleeves, photographicPreviewPending, photoTemplateFor, outfitQuickLook, setCheckedShacketSleeves } from '../src/outfit-template';
-import { graphicTeeTemplateRoute } from '../src/graphic-tees-preview';
+import { graphicTeeArtwork, graphicTeeTemplateRoute } from '../src/graphic-tees-preview';
+import { editorialPath, editorialRevision } from '../src/editorial-assets';
+import { changeStyleLook, initialStyleLook, styleOptions } from '../src/style-selection';
 import { fashionReviewIfAvailable, scoreBadge } from '../src/fashion-score';
 import { fashionEvidence } from '../src/fashion-evidence';
 import { garmentCollectionType } from '../src/collection-filters';
@@ -90,6 +92,46 @@ describe('Graphic Tees shared integration', () => {
       expect(outfitTuck(look)).toBe(variant.outfit.layered ? 'tucked' : 'untucked');
       expect(look.tuck).not.toBe('tucked');
     }
+  });
+
+  it('adds every exact Garuda recipe to the shared pickers and leaves scoring to the Action', () => {
+    const id = garudaGraphicTeeId, garment = getGarment(id);
+    expect(wardrobe.filter(item => item.id === id)).toEqual([garment]);
+    expect(garment).toMatchObject({ name: 'Garuda', model: 'graphic-tee', category: 'top', neckline: 'crew', size: null });
+    expect(garment.detail).toContain('feather prints across both sleeves');
+    const expected = contract.bottomIdsAtReview.flatMap(bottom => [
+      `${id}--${bottom}`,
+      ...contract.innerIdsAtReview.map(inner => `${inner}--${bottom}--owned-${id}`),
+    ]).sort();
+    const entry = graphicTeeEntries.find(item => item.garment.id === id)!;
+    const looks = garmentLooks(id);
+    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.includes(id));
+    expect(looks.map(outfitKey).sort()).toEqual(expected);
+    expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expected);
+    expect(Object.keys(entry.pendingRecommendations!).sort()).toEqual(expected);
+    expect(looks.filter(look => !look.layered)).toHaveLength(24);
+    for (const look of looks) {
+      expect(matchCollection(outfitGarmentIds(look), look)).toEqual(look);
+      expect(validOutfit({ ...look, tuck: 'tucked' })).toBe(false);
+      expect(hasOutfitArtwork(look)).toBe(false);
+      expect(fashionReviewIfAvailable(look, false)).toBeNull();
+      expect(fashionEvidence(look).garments.find(piece => piece.id === id)?.role).toBe(look.layered ? 'outer' : 'top');
+    }
+    for (const recipe of recipes) {
+      expect(photoTemplateFor(recipe).family).toBe(recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone');
+      expect(graphicTeeArtwork(recipe).map(({ path }) => path.split('/').at(-1))).toEqual([
+        `${id}-front.png`, `${id}-left-sleeve.png`, `${id}-right-sleeve.png`,
+      ]);
+    }
+    const initial = initialStyleLook('graphic-tees', initialPreferences().outfit);
+    const selected = changeStyleLook('graphic-tees', initial, 'outer', id);
+    expect(styleOptions('graphic-tees', selected, 'bottom').sort()).toEqual([...contract.bottomIdsAtReview].sort());
+    expect(styleOptions('graphic-tees', selected, 'top').sort()).toEqual(['', ...contract.innerIdsAtReview].sort());
+    const layered = changeStyleLook('graphic-tees', selected, 'top', 'white-tee').outfit;
+    const reference = combinationRequest(outfitGarmentIds(layered), 'https://example.com/', undefined, layered)
+      .selection.pieces.find(piece => piece.id === id)!.reference;
+    expect(reference.repositoryPath).toBe(`public/${editorialPath(`garments/outlined/${id}`)}`);
+    expect(new URL(reference.url).searchParams.get('v')).toBe(editorialRevision(`garments/outlined/${id}`));
   });
 
   it('exports distinct standalone and skater templates without changing exact boards and rating keys', () => {

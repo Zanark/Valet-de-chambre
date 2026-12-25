@@ -1176,6 +1176,41 @@
       "height": 1280,
       "source": "../graphic-stickers-v1/lavender-gojo-graphic-tee-product.png",
       "sourceSHA256": "ea6040d5a80c9501822aa8863a862fb40a6efac44077324dadd8eddd51dd4437"
+    },
+    {
+      "id": "garuda-graphic-tee",
+      "revision": "graphic-stickers-v1",
+      "layout": "front-left-back-right",
+      "sourceSHA256": "145fe0d741f9444a486abd603b422f917a747a94b974983b055af05b622b6a02",
+      "sourceGeometry": [
+        882,
+        1152
+      ],
+      "canvasOffset": [
+        39,
+        -46
+      ],
+      "sideCrops": {
+        "front": [
+          0,
+          278,
+          488,
+          908
+        ],
+        "back": [
+          440,
+          278,
+          882,
+          908
+        ]
+      },
+      "method": "Lossless local extraction of the supplied Garuda product pair; no artwork redraw, colour correction or image resizing.",
+      "limits": "Front and back retain their visible source print and fabric shading at native scale. The white sticker contour is not piping; separate crops do not reconstruct overlapped fabric. Garment-only product reference, not actual fit, fabric or size evidence.",
+      "path": "../graphic-stickers-v1/garuda-graphic-tee-sticker.webp",
+      "sha256": "5bd5d16f44d82c49178f73f239a3c62cf9a18d06f3bb870dccefe373f22b1bb0",
+      "width": 960,
+      "height": 1280,
+      "source": "../graphic-stickers-v1/garuda-graphic-tee-studio.webp"
     }
   ],
   "review": {
@@ -1277,6 +1312,13 @@
     {
       "path": "../graphic-stickers-v1/lavender-gojo-graphic-tee-product.png",
       "sha256": "ea6040d5a80c9501822aa8863a862fb40a6efac44077324dadd8eddd51dd4437",
+      "width": 960,
+      "height": 1280,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../graphic-stickers-v1/garuda-graphic-tee-studio.webp",
+      "sha256": "145fe0d741f9444a486abd603b422f917a747a94b974983b055af05b622b6a02",
       "width": 960,
       "height": 1280,
       "method": "Native generated garment-only photographic reference; not the actual owned garment"

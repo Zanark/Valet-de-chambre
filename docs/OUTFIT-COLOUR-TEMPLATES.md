@@ -99,6 +99,13 @@ The 168 exact keys enter independent Fashion Scoring as pending, without
 inheriting the five earlier tees’ 840 authored assessments or adding any
 dedicated editorials.
 
+Garuda is the seventh Graphic Tee. Its lossless two-sided sticker keeps the
+supplied chest lettering, feathers and large back print. The two front-facing
+model bases reuse the chest print and both visible sleeve fragments; the back
+is in the garment product reference only. The same 24 bottoms and six
+eligible crew inners give 168 exact looks. They enter the Scoring Action
+without copying another tee's assessment or producing dedicated editorials.
+
 The browser decodes a photograph and its masks, measures masked luminance,
 and applies the selected garment colour while retaining photographic shading.
 Pixels outside all masks stay exactly unchanged. Smooth-layer masks separate

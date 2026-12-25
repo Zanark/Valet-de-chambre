@@ -106,6 +106,15 @@ the ordered pieces nor their rating key. The preference handoff records a draft
 under `session.wardrobe.styleLooks`; durable saves and ratings retain their
 original keys.
 
+**Worked example: Garuda.** Selecting it with no inner and Black cargo jeans
+has the key `garuda-graphic-tee--black-cargos`. Add the white crew and the key
+becomes `white-tee--black-cargos--owned-garuda-graphic-tee`. The same product
+reference appears in both boards, but they represent different ordered
+pieces. The front-facing preview transfers the chest and sleeve artwork
+within the tee mask; the back graphic is visible in the product image, not
+invented on the model. Neither operation creates a personal rating or an
+editorial. [Garuda source and limits](../../OUTFIT-COLOUR-TEMPLATES.md).
+
 ### Retiring a choice must not erase a saved decision
 
 The stitched Spider-Man top supplies a different state boundary (S218).

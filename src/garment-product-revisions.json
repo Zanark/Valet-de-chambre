@@ -483,6 +483,26 @@
     "garments/back/lavender-gojo-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/lavender-gojo-graphic-tee-back-detail.png",
       "sha256": "9422aed0f43da9cd5937094c5dfda3b311f182e40a8336832b858025878caeed"
+    },
+    "garments/garuda-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-studio.webp",
+      "sha256": "145fe0d741f9444a486abd603b422f917a747a94b974983b055af05b622b6a02"
+    },
+    "garments/transparent/garuda-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-transparent.webp",
+      "sha256": "20690ba181ff4497ff83c56e58a8451ebd0929cc03f8da41882dee873e880d29"
+    },
+    "garments/outlined/garuda-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-sticker.webp",
+      "sha256": "5bd5d16f44d82c49178f73f239a3c62cf9a18d06f3bb870dccefe373f22b1bb0"
+    },
+    "garments/front/garuda-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-front.webp",
+      "sha256": "15d3713b899541c3535292cae758f44bf172e7103ea2c9288eaabfed6f40799d"
+    },
+    "garments/back/garuda-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-back.webp",
+      "sha256": "d5db159612cf1f070acc0cb56965fd5e19023593a1758560c79bd66ee77c4e1a"
     }
   },
   "receipts": [

@@ -1022,6 +1022,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhU3kbo",
       "bodyHash": "4d0e33e9e4cd1d871fab27be41631f98bde936b465f01e5919d6a90acb28c9d8",
       "status": "Done"
+    },
+    "155_GARUDA_GRAPHIC_TEE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/154",
+      "number": 154,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVJJJw",
+      "bodyHash": "4d0b0bdd98ac3e3c469ca67953c8899453efd46497b4862dd423cc5e08012f0a",
+      "status": "In Progress"
     }
   },
   "project": {

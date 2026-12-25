@@ -8,8 +8,7 @@ import stickerProducts from './graphic-tees-sticker-products.json' with { type: 
 const reviewedCompositions = assessments as OnboardedEntry['compositions'];
 export type GraphicTeeGarment = Omit<Garment, 'model'> & { model: 'graphic-tee' };
 export const gojoGraphicTeeId = 'lavender-gojo-graphic-tee';
-// The contract's five reviewed IDs also anchor the immutable legacy asset and assessment fixtures.
-export const graphicTeeIds: ReadonlySet<string> = new Set([...contract.garmentIds, gojoGraphicTeeId]);
+export const garudaGraphicTeeId = 'garuda-graphic-tee';
 export const graphicTeesEdition = 'valet-fashion-v56-graphic-tees';
 export const graphicTeesOverviewArt = {
   name: 'styles/graphic-tees-meteor-brown-v1',
@@ -31,7 +30,13 @@ const gojo: GraphicTeeGarment = {
   category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
   detail: 'Owned lavender oversized tee · Smooth body · Short sleeves · Crew neck · Small wearer-left chest graphic on the front · Larger white, ivory and purple Gojo ORA ORA back print · Always untucked, alone or over a tucked qualified crew full sleeve · Size and fibre unknown',
 };
-export const graphicTeeProducts = [...reviewedProducts, gojo];
+const garuda: GraphicTeeGarment = {
+  id: garudaGraphicTeeId, name: 'Garuda', color: '#202122', family: 'black',
+  category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
+  detail: 'Owned black oversized graphic tee · Smooth-looking body · Short sleeves · Crew neck · Blue chest lettering framed by pale wing tips · Pale blue feather prints across both sleeves · Large blue, ivory and rust-red winged Garuda back print · Always untucked, alone or over a tucked qualified crew full sleeve · Size and fibre unknown',
+};
+export const graphicTeeProducts = [...reviewedProducts, gojo, garuda];
+export const graphicTeeIds: ReadonlySet<string> = new Set(graphicTeeProducts.map(garment => garment.id));
 
 export function graphicTeeImageAlt(id: string): string {
   const product = graphicTeeProducts.find(garment => garment.id === id);
@@ -84,27 +89,37 @@ export function graphicTeeGarmentIds(outfit: Outfit): string[] {
     ? [outfit.topId, outfit.shortSleeveColor!.slice('owned-'.length), outfit.bottomId]
     : [outfit.topId, outfit.bottomId];
 }
+function pendingGraphicTee(garment: GraphicTeeGarment, reason: { standalone: string; layered: string },
+  focalPoint: string): OnboardedEntry {
+  return {
+    garment,
+    compositions: {},
+    pendingRecommendations: Object.fromEntries(combinationsForTee(garment.id).map(outfit => {
+      const bottom = outfit.bottomId.replaceAll('-', ' ');
+      const inner = outfit.layered ? outfit.topId.replaceAll('-', ' ') : null;
+      return [graphicTeeKey(outfit), {
+        title: `${garment.name}${inner ? ` over ${inner}` : ''} / ${bottom}`,
+        mood: 'statement', score: 0, status: 'held',
+        reason: inner ? reason.layered : reason.standalone,
+        principle: 'Untucked graphic tee styling with the exact selected owned pieces',
+        focalPoint,
+      } satisfies Omit<Recommendation, keyof Outfit>];
+    })),
+  };
+}
+
 export const graphicTeeEntries: OnboardedEntry[] = [
   ...reviewedProducts.map(garment => ({
     garment,
     compositions: Object.fromEntries(Object.entries(reviewedCompositions).filter(([key]) =>
       key.startsWith(`${garment.id}--`) || key.endsWith(`--owned-${garment.id}`))),
   })),
-  {
-    garment: gojo,
-    compositions: {},
-    pendingRecommendations: Object.fromEntries(combinationsForTee(gojo.id).map(outfit => {
-      const bottom = outfit.bottomId.replaceAll('-', ' ');
-      const inner = outfit.layered ? outfit.topId.replaceAll('-', ' ') : null;
-      return [graphicTeeKey(outfit), {
-        title: `${gojo.name}${inner ? ` over ${inner}` : ''} / ${bottom}`,
-        mood: 'statement', score: 0, status: 'held',
-        reason: inner
-          ? 'The oversized lavender tee stays untucked over a tucked crew inner. The small front graphic and the bolder back print create different focal points.'
-          : 'The oversized lavender tee stays untucked. The small chest graphic keeps the front quieter than the bold back print.',
-        principle: 'Untucked graphic tee styling with the exact selected owned pieces',
-        focalPoint: 'Small chest graphic in front and larger Gojo ORA ORA print on the back',
-      } satisfies Omit<Recommendation, keyof Outfit>];
-    })),
-  },
+  pendingGraphicTee(gojo, {
+    layered: 'The oversized lavender tee stays untucked over a tucked crew inner. The small front graphic and the bolder back print create different focal points.',
+    standalone: 'The oversized lavender tee stays untucked. The small chest graphic keeps the front quieter than the bold back print.',
+  }, 'Small chest graphic in front and larger Gojo ORA ORA print on the back'),
+  pendingGraphicTee(garuda, {
+    layered: 'Garuda stays untucked over the tucked crew inner. The pale wings on the black short sleeves remain visible above the inner sleeves.',
+    standalone: 'Garuda stays untucked. The blue chest lettering and pale sleeve wings lead in front; the larger blue and rust-red print leads on the back.',
+  }, 'Blue chest lettering and pale sleeve wings in front; larger winged Garuda print on the back'),
 ];

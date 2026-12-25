@@ -23,6 +23,13 @@ SOURCES = {
     "berserk-monochrome-graphic-tee": ("c9c23f", "59b912139b176b832d92c4a1eb8c093125ff705be76c568f8e3390763e47de22"),
     "van-gogh-skull-graphic-tee": ("74caf9", "3e80a1e29c61dc8e17be516f22f957984ad7d8e2b16f441ac1b594b46bfc4000"),
 }
+GARUDA = "garuda-graphic-tee"
+GARUDA_SOURCE = "14bdc013b63479d13b16c389138d0a4997442992eb5b457672d980a2aa7f3c98"
+GARUDA_INK = {
+    "front": ((149, 418, 287, 482), (447, 350, 132, 58)),
+    "left-sleeve": ((20, 448, 110, 551), (286, 421, 80, 78)),
+    "right-sleeve": ((373, 447, 488, 555), (653, 417, 94, 80)),
+}
 DETAILS = {
     "front": (0, 278, 488, 908),
     "back": (440, 278, 882, 908),
@@ -43,8 +50,8 @@ def source(root, garment_id):
         return np.array(image.convert("RGB"))[:, :POSE_WIDTH].copy()
 
 
-def silhouette(rgb):
-    candidates = (rgb.min(axis=2) < 145).astype("uint8")
+def silhouette(rgb, threshold=145):
+    candidates = (rgb.min(axis=2) < threshold).astype("uint8")
     candidates[:280] = 0
     candidates[896:] = 0
     _, labels, stats, _ = cv2.connectedComponentsWithStats(candidates, 8)
@@ -105,6 +112,64 @@ def record(directory, name, image):
     return {"path": f"{WEB_ROOT}/{name}", "sha256": sha256(path.read_bytes()).hexdigest(), "width": image.width, "height": image.height}
 
 
+def render_garuda(reference, output):
+    if sha256(reference.read_bytes()).hexdigest() != GARUDA_SOURCE:
+        raise ValueError("Unexpected Garuda reference")
+    with Image.open(reference) as image:
+        if image.size != (POSE_WIDTH, POSE_HEIGHT):
+            raise ValueError("Unexpected Garuda source dimensions")
+        rgb = np.array(image.convert("RGB"))
+    mask = silhouette(rgb, 210)
+    front_area = Image.new("L", (POSE_WIDTH, POSE_HEIGHT))
+    ImageDraw.Draw(front_area).polygon(FRONT_EDGE, fill=255)
+    front_area = np.array(front_area) > 0
+    rgba = cutout(rgb, mask)
+    canvas = Image.new("RGBA", CANVAS)
+    canvas.paste(rgba, OFFSET)
+    studio = Image.new("RGBA", CANVAS, "#f3f2ef")
+    studio.alpha_composite(canvas)
+    output.mkdir(parents=True, exist_ok=True)
+    editions = {
+        "opaque": record(output, f"{GARUDA}-studio.webp", studio.convert("RGB")),
+        "transparent": record(output, f"{GARUDA}-transparent.webp", canvas),
+        "outlined": record(output, f"{GARUDA}-sticker.webp", sticker(canvas)),
+    }
+    for side, bounds in DETAILS.items():
+        pixels = np.array(rgba)
+        pixels[:, :, 3] *= front_area if side == "front" else ~front_area
+        editions[side] = record(output, f"{GARUDA}-{side}.webp", Image.fromarray(pixels).crop(bounds))
+    fragments = []
+    for kind, (crop, box) in GARUDA_INK.items():
+        x, y, right, bottom = crop
+        region = np.s_[y:bottom, x:right]
+        ink_rgb = rgb[region]
+        red, _, blue = ink_rgb.astype(np.int16).transpose(2, 0, 1)
+        light = ink_rgb.max(axis=2)
+        ink = (mask[region] > 0) & front_area[region] & (((blue - red > 8) & (light > 68)) | (light > 126))
+        fragment = Image.fromarray(np.dstack((ink_rgb, ink.astype(np.uint8) * 255)))
+        if not fragment.getbbox():
+            raise ValueError(f"Missing Garuda ink: {kind}")
+        name = f"{GARUDA}-{kind}.png"
+        path = output / name
+        fragment.save(path, optimize=True)
+        fragments.append({
+            "path": f"editorial/graphic-templates/artwork/{name}",
+            "sha256": sha256(path.read_bytes()).hexdigest(), "sourceSHA256": GARUDA_SOURCE,
+            "sourceCrop": list(crop), "box": list(box),
+        })
+    return {
+        "product": {
+            "id": GARUDA, "revision": RELEASE, "layout": "front-left-back-right",
+            "sourceSHA256": GARUDA_SOURCE, "sourceGeometry": [POSE_WIDTH, POSE_HEIGHT],
+            "canvasOffset": list(OFFSET), "sideCrops": {side: list(box) for side, box in DETAILS.items()},
+            "method": "Lossless local extraction of the supplied Garuda product pair; no artwork redraw, colour correction or image resizing.",
+            "limits": "Front and back retain their visible source print and fabric shading at native scale. The white sticker contour is not piping; separate crops do not reconstruct overlapped fabric. Garment-only product reference, not actual fit, fabric or size evidence.",
+            "editions": editions,
+        },
+        "fragments": fragments,
+    }
+
+
 def render(input_root, output):
     output.mkdir(parents=True, exist_ok=True)
     images = {id: source(input_root, id) for id in SOURCES}
@@ -149,6 +214,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--references", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--garment", choices=[GARUDA], help="Render only the new Garuda reference file.")
     args = parser.parse_args()
-    manifest = render(args.references, args.output)
-    (args.output / "products.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    manifest = render_garuda(args.references, args.output) if args.garment else render(args.references, args.output)
+    (args.output / ("garuda.json" if args.garment else "products.json")).write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

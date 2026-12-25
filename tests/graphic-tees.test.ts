@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { wardrobe } from '../src/wardrobe';
 import {
-  gojoGraphicTeeId, graphicTeeBottomAllowed, graphicTeeCombinations, graphicTeeEntries, graphicTeeGarmentIds,
+  garudaGraphicTeeId, gojoGraphicTeeId, graphicTeeBottomAllowed, graphicTeeCombinations, graphicTeeEntries, graphicTeeGarmentIds,
   graphicTeeInnerAllowed, graphicTeeKey, graphicTeeProducts, isGraphicTeeSelection,
 } from '../src/graphic-tees-data';
 import contract from '../src/graphic-tees-contract.json' with { type: 'json' };
@@ -34,7 +34,7 @@ describe('Graphic Tees independent untucked contract', () => {
     expect(looks.map(graphicTeeKey).sort()).toEqual(expected.sort());
     expect(new Set(looks.map(graphicTeeKey)).size).toBe(840);
     expect(new Set(looks.map(look => graphicTeeGarmentIds(look).join('|'))).size).toBe(840);
-    expect(graphicTeeProducts.map(product => product.id)).toEqual([...contract.garmentIds, gojoGraphicTeeId]);
+    expect(graphicTeeProducts.map(product => product.id)).toEqual([...contract.garmentIds, gojoGraphicTeeId, garudaGraphicTeeId]);
     for (const product of graphicTeeProducts.filter(garment => reviewedIds.has(garment.id))) {
       expect(product.size).toBeNull(); expect(product.model).toBe('graphic-tee');
       expect(isGraphicTeeSelection({ topId: product.id, bottomId: 'sand-cargo-joggers' })).toBe(true);
