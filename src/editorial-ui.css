@@ -463,6 +463,14 @@
   gap: 4px;
 }
 
+.editorial-ui .editorial-menu-release-date {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 500 .75rem/1.5 var(--font-body);
+  color: inherit;
+}
+
 .editorial-ui .editorial-menu-panel :is(#about-button, #export-data, #repository-link, #tutorial-start) {
   display: flex;
   justify-content: space-between;

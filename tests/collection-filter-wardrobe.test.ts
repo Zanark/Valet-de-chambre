@@ -17,10 +17,11 @@ describe('Collection browsing categories', () => {
     const descending = sortCollection(wardrobe, 'added', 'desc');
     const ascending = sortCollection(wardrobe, 'added', 'asc');
     const ascendingRecorded = ascending.filter(item => collectionAddedDates[item.id]);
-    expect(descending.slice(0, 10)).toEqual(newest);
-    expect(ascendingRecorded.slice(-10)).toEqual(newest);
-    expect(descending.slice(10).every(item => !newestIds.has(item.id))).toBe(true);
-    expect(ascendingRecorded.slice(0, -10).every(item => !newestIds.has(item.id))).toBe(true);
+    const gojo = getGarment('lavender-gojo-graphic-tee');
+    expect(descending.slice(0, 11)).toEqual([gojo, ...newest]);
+    expect(ascendingRecorded.slice(-11)).toEqual([...newest, gojo]);
+    expect(descending.slice(11).every(item => !newestIds.has(item.id))).toBe(true);
+    expect(ascendingRecorded.slice(0, -11).every(item => !newestIds.has(item.id))).toBe(true);
     expect(wardrobe).toEqual(original);
     expect([...descending, ...ascending].every(item => original.includes(item))).toBe(true);
   });

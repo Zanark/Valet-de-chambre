@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "evidence": "First successful GitHub Pages deployment containing the owned inventory record; never file timestamps, purchases, requests or review dates.",
   "garments": {
+    "lavender-gojo-graphic-tee": {
+      "addedAt": "2026-12-25T22:38:15Z",
+      "sourceCommit": "b9233c4604ab8e5b14b692c5e1206983188b9d33",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8851601203"
+    },
     "deep-black-straight-jeans": {
       "addedAt": "2026-12-25T17:57:08Z",
       "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",

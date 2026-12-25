@@ -1,4 +1,5 @@
 import './editorial-ui.css';
+import { readReleaseDate } from './release-date';
 
 type EditorialOptions = {
   opacity: number;
@@ -46,6 +47,10 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
 
   const actions = document.createElement('div');
   actions.className = 'editorial-menu-actions';
+  const releaseDate = document.createElement('p');
+  releaseDate.className = 'editorial-menu-release-date';
+  releaseDate.setAttribute('role', 'status');
+  releaseDate.textContent = 'Last deployed: checking…';
   const repository = document.createElement('a');
   repository.id = 'repository-link';
   repository.href = 'https://github.com/Zanark/Valet-de-chambre';
@@ -54,7 +59,7 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
   repository.textContent = 'GitHub repository';
   repository.setAttribute('aria-label', 'GitHub repository (opens in a new tab)');
   // Move the original controls rather than replacing their attached handlers.
-  actions.append(about);
+  actions.append(releaseDate, about);
   const tutorial = root.querySelector<HTMLButtonElement>('#tutorial-start');
   if (tutorial) actions.append(tutorial);
   actions.append(exportData, repository);
@@ -125,11 +130,28 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
     range.setAttribute('aria-valuetext', `${normalized}%${normalized === 100 ? ', default' : ''}`);
     output.value = `${normalized}%`;
   };
+  let requestedReleaseDate = false;
   const setOpen = (open: boolean, returnFocus = false): void => {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', `${open ? 'Close' : 'Open'} options menu`);
     if (returnFocus) toggle.focus({ preventScroll: true });
+    if (open && !requestedReleaseDate) {
+      requestedReleaseDate = true;
+      void readReleaseDate().then(release => {
+        if (!release) {
+          releaseDate.textContent = 'Last deployed: unavailable';
+          return;
+        }
+        const time = document.createElement('time');
+        time.dateTime = release.date.toISOString();
+        time.textContent = new Intl.DateTimeFormat('en-GB', {
+          day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+          timeZone: 'UTC', timeZoneName: 'short',
+        }).format(release.date);
+        releaseDate.replaceChildren(release.kind === 'deployed' ? 'Last deployed: ' : 'Release built: ', time);
+      });
+    }
   };
   toggle.addEventListener('click', () => setOpen(panel.hidden));
   menu.addEventListener('keydown', event => {

@@ -152,6 +152,84 @@ test('options support keyboard entry, Escape, outside dismissal and dialog retur
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
+const releaseFixture = {
+  sourceSha: 'a'.repeat(40),
+  builtAt: '2026-01-20T17:03:00.000Z',
+  workflowUrl: 'https://github.com/Zanark/Valet-de-chambre/actions/runs/1234',
+};
+const deploymentsApi = 'https://api.github.com/repos/Zanark/Valet-de-chambre/deployments';
+
+test('options show a verified Pages release date directly above Editor’s note without changing keyboard focus', async ({ page }) => {
+  let releaseReads = 0;
+  await page.route('**/release-status.json', route => {
+    releaseReads++;
+    return route.fulfill({ json: releaseFixture });
+  });
+  await page.route(`${deploymentsApi}**`, route => {
+    const url = new URL(route.request().url());
+    const deployments = [2, 1].map(id => ({
+      id, sha: releaseFixture.sourceSha, environment: 'github-pages', created_at: '2026-01-20T17:04:00Z',
+    }));
+    const status = {
+      state: 'success', environment: 'github-pages', environment_url: 'https://zanark.github.io/Valet-de-chambre/',
+      created_at: '2026-01-20T17:05:06Z', updated_at: '2026-01-21T08:00:00Z',
+      log_url: `${releaseFixture.workflowUrl}/job/5678`,
+    };
+    let json: unknown;
+    if (url.pathname.endsWith('/2/statuses')) {
+      json = [{ ...status, log_url: status.log_url.replace('/1234/', '/1235/'), created_at: '2026-01-20T18:00:00Z' }];
+    } else if (url.pathname.endsWith('/1/statuses')) {
+      json = [{ ...status, state: 'inactive', created_at: '2026-01-21T08:00:00Z' }, status];
+    } else {
+      expect(url.searchParams.get('sha')).toBe(releaseFixture.sourceSha);
+      expect(url.searchParams.get('environment')).toBe('github-pages');
+      json = deployments;
+    }
+    return route.fulfill({ json, headers: { 'access-control-allow-origin': '*' } });
+  });
+
+  await page.goto('./'); await enter(page);
+  const toggle = page.getByRole('button', { name: /^(Open|Close) options menu$/ });
+  const panel = page.getByRole('region', { name: 'Magazine options' });
+  const row = page.locator('.editorial-menu-release-date');
+  await expect(row).toBeHidden();
+  expect(releaseReads).toBe(0);
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 700 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    await toggle.focus(); await page.keyboard.press('ArrowDown');
+    const status = panel.getByRole('status').and(row);
+    await expect(status).toHaveText('Last deployed: 20 Jan 2026, 17:05 UTC');
+    await expect(status.locator('time')).toHaveAttribute('datetime', '2026-01-20T17:05:06.000Z');
+    await expect(panel.locator('.editorial-menu-release-date + #about-button')).toBeFocused();
+    const [box, menu] = await Promise.all([status.boundingBox(), panel.boundingBox()]);
+    expect(box!.x).toBeGreaterThanOrEqual(0);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(menu!.y + menu!.height);
+    expect(await panel.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+    await page.keyboard.press('Escape');
+    await expect(row).toBeHidden(); await expect(toggle).toBeFocused();
+  }
+  expect(releaseReads).toBe(1);
+});
+
+test('options distinguish a build timestamp from a deployment and show when neither is known', async ({ page }) => {
+  await page.route('**/release-status.json', route => route.fulfill({ json: releaseFixture }));
+  await page.route(`${deploymentsApi}**`, route => route.fulfill({
+    status: 403, headers: { 'access-control-allow-origin': '*' },
+  }));
+  await page.goto('./'); await enter(page); await openOptions(page);
+  const status = page.getByRole('region', { name: 'Magazine options' })
+    .getByRole('status').and(page.locator('.editorial-menu-release-date'));
+  await expect(status).toHaveText('Release built: 20 Jan 2026, 17:03 UTC');
+  await expect(status.locator('time')).toHaveAttribute('datetime', releaseFixture.builtAt);
+
+  await page.unroute('**/release-status.json');
+  await page.route('**/release-status.json', route => route.fulfill({ json: { ...releaseFixture, sourceSha: 'unknown' } }));
+  await page.reload(); await enter(page); await openOptions(page);
+  await expect(status).toHaveText('Last deployed: unavailable');
+  await expect(status.locator('time')).toHaveCount(0);
+});
+
 test('options open the GitHub repository in an isolated new tab from desktop and phone keyboards', async ({ page, context }) => {
   const repositoryUrl = 'https://github.com/Zanark/Valet-de-chambre';
   await context.route(repositoryUrl, route => route.fulfill({
