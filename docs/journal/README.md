@@ -1,5 +1,18 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - The sleeves finally reached the site
+
+Living **v222-the-sleeves-reached-the-site** closes actualc05ad62/
+Website51706878768/all340exact hosted cases/Pages8834723171. Native Windows
+tar fixes the first extraction command; eleven newline-only metadata/license
+differences are classified without hiding binary changes. Exact public bytes,
+six real-public journeys/all25retired404 and1199image hashes-CORS qualify
+delivery. Official pruning preserves185retained hashes/5772protected hashes/
+48indexes/seven hosts, with new5190still working. Disposable full public
+copies/tar are removed after receipts; native/private review evidence stays.
+Earlier pending/failed scenes, frozen editions and human acceptance retain
+their separate identities.
+
 ## 25 December 2026 - The new address was not a release
 
 Living **v221-a-new-address-not-a-release** follows the empty retired Tools

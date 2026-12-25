@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "6fa136cfe3f948f3a65b5b85a804fa89bfad797f",
-  "verifiedAt": "2026-12-24T23:05:39.731Z",
+  "sourceCommit": "c05ad6244ba9205490b381d326c5ede51b90049f",
+  "verifiedAt": "2026-12-25T02:27:06.681Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -4349,6 +4349,24 @@
       "sha256": "99f153d0da1ed88bbc382cfe4e9b82f2155e78bde3916f1dce9bd2f2f236fae5"
     },
     {
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3-outlined.webp",
+      "blob": "c3674615d2b065865fdda4400e194a3f55efead3",
+      "bytes": 344258,
+      "sha256": "44c484dc8cdf4eccfaf4688771929733e0caf844c96d51dba192816b33318c87"
+    },
+    {
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3-transparent.webp",
+      "blob": "3624dd46ebeff41256ce55fbbee2f3e5735149fe",
+      "bytes": 446546,
+      "sha256": "3aec044183e0b49d151cc146d9b690b10c7474e8d11b97e86fcfc6bd46999907"
+    },
+    {
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3.webp",
+      "blob": "0517d3920ff0d174a0258c328e867b471efc68ac",
+      "bytes": 319388,
+      "sha256": "102ffa8004f62615a846d04f9d3fe0b8c089ec2d137d655b87b5321e1c0cac1d"
+    },
+    {
       "path": "editorial/garments/revisions/brown-cargo-joggers-clean-v2-outlined.webp",
       "blob": "9014ccdc70dbf55a55f7d7507231fb2d2e81fec6",
       "bytes": 220394,
@@ -4437,6 +4455,24 @@
       "blob": "75bd5ec0b1bfc06dc2a54386ab068f7493e64455",
       "bytes": 255506,
       "sha256": "89d61bb2a13a2b8d8f11fba9e6f483957f757d5540ad8bab320b18fe55ef31b4"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3-outlined.webp",
+      "blob": "f13c53f20e9f30935a3538542f0de8559494a3fe",
+      "bytes": 279348,
+      "sha256": "18d4ec4941fab2eb0448265e3cb2d44706515065313b1e1ed082ebbc3f9f600b"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3-transparent.webp",
+      "blob": "938a2ddb1d01fee26d4f2d8e3b297b21e24bed30",
+      "bytes": 364952,
+      "sha256": "61f53ede8e8357e0a4c7e26e99d3d473e02e7c3d4cad7c63217777642386e074"
+    },
+    {
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3.webp",
+      "blob": "572b6a74dd6fb6c2c850d07b0d22a3c114c7e1bd",
+      "bytes": 254198,
+      "sha256": "ac8fc7488a3fc818d37ea252b3daffb76632b9c925b653062526e1502abbf497"
     },
     {
       "path": "editorial/garments/revisions/olive-green-mandarin-collar-shirt-full-button-v3-outlined.webp",
@@ -6681,6 +6717,78 @@
       "blob": "c14faec53f1319d630ab378e71126ef038d39fc7",
       "bytes": 384586,
       "sha256": "69c86df7e741ca0c0ccab6e0fedd2a87c17273b9b637d9899319fdac00280028"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/konoha-rolled-cargo.webp",
+      "blob": "b1014aa8313897495a71850a689333cb25c55fbf",
+      "bytes": 499192,
+      "sha256": "db2e41003f2d048268e572f5425dcf5c06addd180eda923058dd14198e3c87d9"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/konoha-rolled-jeans.webp",
+      "blob": "0d0b03e3d715257503c6886389fdf028d0514b23",
+      "bytes": 515658,
+      "sha256": "402f9f2994d0da516768d7d2d88ec347eea214620d4c273ab8d5ca67960aa18c"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/rolled-cargo-edit.png",
+      "blob": "a3433b18e52cb04dffaa625e2538703823fe29fc",
+      "bytes": 1970,
+      "sha256": "2db9865543c61b6540b32e9bd057ce37cda173f0a529dce110070a87346dbfed"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/rolled-cargo-outer.png",
+      "blob": "630167a40fa1fdbd26ef7fcfcc0eb0093b00778d",
+      "bytes": 5301,
+      "sha256": "4bba278e3fe8ce4f2401c6be1fe43b40c1982bffafef6269ff08c70524c849df"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/rolled-cargo-top.png",
+      "blob": "cb965845a2d64483936fc6077c00f02589bc3b82",
+      "bytes": 3630,
+      "sha256": "fa4f933753655644ca4ed18d21d9b95690b021a4552c968692d516561fa4fcf6"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/rolled-cargo.webp",
+      "blob": "ca6c3958a9dffecabbae887a47e2b7faf1b106b9",
+      "bytes": 501106,
+      "sha256": "be1e68691015751cd0f7391594a14f580fc70c4b905195309447e0f9661e8162"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/rolled-jeans-edit.png",
+      "blob": "b0df3b65252138d290783a977fdd4b4c58ea598e",
+      "bytes": 1975,
+      "sha256": "49f70ac5e77f775582ee10004ad04f5a5f4b68f4e0b64b84a80b71d9bde8e3bd"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/rolled-jeans-outer.png",
+      "blob": "eb7ff7163714e27244346247e0db668d48b7347b",
+      "bytes": 5809,
+      "sha256": "e75fa9a574cf12d4a2875322a1857ed2a0d843deaa632dedbc4bdc5f8bb386db"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/rolled-jeans-top.png",
+      "blob": "beeee6cc651eafbe717954bd69271cc030e999b9",
+      "bytes": 3659,
+      "sha256": "d8251e859033c300ab95ab8d28397c570a9c01875910cf646756bcd62bcf1fb7"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/rolled-jeans.webp",
+      "blob": "58e55e3c388e499ea1ac73d183f547f4aa91fc8e",
+      "bytes": 517314,
+      "sha256": "71fba08aa5a348d09eb4473025c086bd94e810d44ee5ab65308f909780df59a7"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/straight-cargo-outer.png",
+      "blob": "24c46c9f050fb5764b790e46d764d01f59429941",
+      "bytes": 4363,
+      "sha256": "bdbfd7f578774045a5aa258acb5f592d683f9fb091b613b3f4aafd0bb11da40e"
+    },
+    {
+      "path": "editorial/templates/oversized-checked-v8/straight-jeans-outer.png",
+      "blob": "815a47e906c79861948685f9fe69fd8a397bf5b5",
+      "bytes": 4800,
+      "sha256": "fa5eddcc088b4e63747e663015bc675a32eb1cc30281d20fb67dbf7813c21fff"
     },
     {
       "path": "editorial/templates/pleated-joggers/full-tucked-bottom-pintuck-v2.png",

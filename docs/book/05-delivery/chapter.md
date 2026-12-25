@@ -98,6 +98,25 @@ for remote-backed photographs. This qualifies the local address; it does
 not yet establish a committed source, hosted test pass, public deployment
 or final pruning/custody. Those outcomes need later receipts.
 
+The later receipt binds the release to application `c05ad62`, actual
+Website51706878768 and Pages8834723171. All340exact current browser identities
+pass across eight shards; six targeted journeys also pass on the real public
+site. The downloaded1306-file build has1295raw candidate matches and11
+strictly newline-only JSON/license differences. Those are classified rather
+than silently accepted as arbitrary differences. Canonical public entry,
+bundles and all18new rasters match the actual hosted artifact; all25withdrawn
+studio URLs return404. [S240]
+
+Final cleanup is another executed boundary:1199public rasters verify against
+their hashes/CORS before official source-only pruning. Actual absence,
+185retained-image hashes,5772protected-file hashes and48nested indexes
+verify afterward; all seven expected host PIDs survive. The new5190address
+still returns correct bytes and real immutable remote chains. Only then are
+the disposable downloaded tar and complete candidate/extracted public copies
+removed. Receipts, native masters, review captures and protected stable builds
+remain. Neither this delivery nor its documentary closeout renews a frozen
+PDF, runs paused pose checks or establishes human appearance acceptance.
+
 ## One artifact, independent browser runners
 
 ### Freeze the source, then verify the visitor's bytes

@@ -2,6 +2,15 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S240 closes the oversized checked correction: actualc05ad62/
+Website51706878768/340exact hosted cases/Pages8834723171, six actual-public
+journeys, exact new bytes/all25retired404 and1199public image hash-CORS
+checks. Official pruning/actual absence/185retained hashes/5772protected
+hashes48indexes/seven hosts verify, including new protected5190. Chapter5
+separates newline-only metadata from binary differences and documents
+disposable-copy cleanup. Earlier pending scenes remain dated history;
+frozen editions/production blockers/appearance acceptance stay separate.
+
 Living S239 records complete local208domain/environment/33garment/three Tools
 qualification and the actual new protected5190host's six browser journeys.
 Chapter5 follows the empty old Tools selector and obsolete studio-fixture
