@@ -663,15 +663,8 @@ export function randomRecommendation(previous?: Outfit, random = Math.random): R
 export function describeOutfit(outfit: Outfit): Recommendation {
   if (!validOutfit(outfit)) throw new Error('Outfit must contain known top selections and one known bottom.');
   const key = outfitKey(outfit);
-  const onboarded = onboardedEntries.find(entry => entry.compositions[key])
-    ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
-  if (onboarded) {
-    const composition = onboarded.compositions[key];
-    if (!composition) return onboarded.pendingRecommendations?.[key] ? { ...outfit, ...onboarded.pendingRecommendations[key] } : {
-      ...outfit, title: outfitLabel(outfit), mood: 'everyday', score: 0, status: 'held',
-      principle: 'Outside the curated recommendation edit', focalPoint: 'Your selected pieces',
-      reason: 'This exact composition is selectable but has no authored recommendation. Fashion assessments are handled separately.',
-    };
+  const composition = onboardedEntries.find(entry => entry.compositions[key])?.compositions[key];
+  if (composition) {
     if (outfit.topId === oliveMandarinColour.garmentId && ![deepBlackJeansId, 'deep-black-carpenter-jeans'].includes(outfit.bottomId)) {
       const corrected = oliveMandarinReviews[outfit.bottomId];
       if (!corrected) throw new Error('The corrected olive shirt needs its exact current colour review.');
@@ -682,6 +675,13 @@ export function describeOutfit(outfit: Outfit): Recommendation {
     }
     return { ...outfit, ...composition.recommendation };
   }
+  const matchingEntries = onboardedEntries.filter(({ garment: { id } }) =>
+    id === outfit.bottomId || id === outfit.outerId || id === outfit.topId || `owned-${id}` === outfit.shortSleeveColor);
+  for (const entry of matchingEntries) {
+    const pending = entry.pendingRecommendations?.[key];
+    if (pending?.status === 'held' && pending.score === 0) return { ...outfit, ...pending };
+  }
+  if (matchingEntries.length) throw new Error('The onboarded garment is missing its exact composition assessment.');
   if (outfit.outerId !== undefined) throw new Error('The shacket requires its exact authored composition recommendation.');
   if (outfitMode(outfit) === 'hoodie') throw new Error('The hoodie requires its exact authored composition recommendation.');
   if (outfitMode(outfit) === 'mandarin') throw new Error('The mandarin shirt requires its exact authored composition recommendation.');

@@ -26,6 +26,8 @@ test('config sync runs on its own or in Website updates without receiving a key 
   const changes = paths => paths.map(filename => ({ filename }));
   assert.equal(needsConfigDeploy(changes(['config/owner-profile.json', 'docs/WEBSITE-AUTOMATION.md'])), true);
   assert.equal(needsConfigDeploy(changes(['config/owner-profile.json', 'src/fashion.ts'])), false);
+  assert.equal(needsConfigDeploy(changes([...Array.from({ length: 300 }, (_, i) => `docs/${i}.md`), 'src/fashion.ts'])), true);
+  assert.equal(needsConfigDeploy([{ filename: 'docs/new.ts', previous_filename: 'src/old.ts' }]), false);
 });
 
 test('fashion scoring is independent and scoped; only a separate publisher can write the generated file', () => {
@@ -62,5 +64,7 @@ test('every workflow title explains its trigger and deployment role in the reque
   const tutorial = workflow('tutorial.yml');
   assert.match(tutorial, /workflow_dispatch:/);
   assert.doesNotMatch(tutorial, /^  push:/m);
-  assert.match(workflow('deploy-qualified.yml'), /Disabled \/ Emergency only/);
+  const rollback = workflow('deploy-qualified.yml');
+  assert.match(rollback, /Disabled \/ Emergency only/);
+  assert.match(rollback, /inputs\.confirm == 'RESTORE HENLEY'/);
 });

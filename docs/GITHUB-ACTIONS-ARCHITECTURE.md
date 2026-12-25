@@ -252,7 +252,8 @@ and [`reviewed-wardrobe-additions.mjs`](../scripts/reviewed-wardrobe-additions.m
 
 **Current state:** Disabled on GitHub. Its file and old receipts are retained
 for an authorized emergency. If re-enabled, the original map below restores
-that specific historical build. It is not a generic "deploy latest" button.
+that specific historical build only after the operator enters `RESTORE HENLEY`.
+It is not a generic "deploy latest" button.
 
 ```text
 manual dispatch from trusted main

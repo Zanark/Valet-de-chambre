@@ -146,8 +146,8 @@ describe('Konoha Leaf rules and identities', () => {
         expect(() => fashionReview(o)).toThrow(/exact authored assessment/);
         expect(() => describeOutfit(o)).toThrow(/exact composition assessment/);
       }
-      expect(() => combinationRequest(outfitGarmentIds(standalone), 'https://example.com/', undefined, standalone))
-        .toThrow(/exact authored assessment/);
+      expect(combinationRequest(outfitGarmentIds(standalone), 'https://example.com/', undefined, standalone))
+        .toMatchObject({ selection: { status: 'catalogued', matchedOutfitKey: outfitKey(standalone) }, assessment: null });
       expect(() => preferenceExport({ preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] }))
         .toThrow(/exact composition assessment/);
     } finally { Object.assign(compositions, snapshot); Object.assign(addition, additionSnapshot); }

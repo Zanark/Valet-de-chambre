@@ -39,7 +39,7 @@ import { describeOutfit, getGarment, outfitCombinations, outfitGarmentIds, outfi
   outfitMode, outfitOuter, outfitTuck, outfitUsesReference, shacketBottoms, shacketCombinations,
   shacketInners, shacketOuters, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts } from '../src/fashion';
-import { fashionReview } from '../src/fashion-score';
+import { fashionReview, fashionReviewIfAvailable } from '../src/fashion-score';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
 import { initialLife, rateCombination, rateOutfit, validateLife } from '../src/life';
 import { preferenceExport } from '../src/preferences-export';
@@ -114,6 +114,33 @@ describe('owned full-sleeve outerwear domain', () => {
       expect(() => fashionReview(look)).toThrow(/exact authored assessment/);
     } finally { entry.compositions[key] = saved; }
     expect(fashionReview({ topId: 'white-tee', bottomId: 'black-cargos' }).scope).toContain('pre-correction');
+  });
+
+  it('accepts an explicit held zero-rank row on the outer only when there is no exact authored row', () => {
+    const outfit = { ...look, bottomId: 'deep-black-straight-jeans' };
+    const key = outfitKey(outfit);
+    const bottom = onboardedEntries.find(entry => entry.garment.id === outfit.bottomId)!;
+    const outer = onboardedEntries.find(entry => entry.garment.id === outfit.outerId)!;
+    const exact = bottom.compositions[key];
+    const savedPending = outer.pendingRecommendations;
+    const pending = { ...exact.recommendation, title: 'Held v2 fixture', status: 'held' as const, score: 0 };
+    try {
+      outer.pendingRecommendations = { ...savedPending, [key]: pending };
+      expect(describeOutfit(outfit)).toEqual({ ...outfit, ...exact.recommendation });
+      delete bottom.compositions[key];
+      expect(describeOutfit(outfit)).toEqual({ ...outfit, ...pending });
+      expect(fashionReviewIfAvailable(outfit)).toBeNull();
+      expect(combinationRequest(outfitGarmentIds(outfit), 'https://example.com/', undefined, outfit))
+        .toMatchObject({ selection: { status: 'catalogued', matchedOutfitKey: key }, assessment: null });
+      for (const invalid of [{ ...pending, status: 'recommended' as const }, { ...pending, score: 1 }]) {
+        outer.pendingRecommendations[key] = invalid;
+        expect(() => describeOutfit(outfit)).toThrow(/exact composition assessment/);
+      }
+    } finally {
+      bottom.compositions[key] = exact;
+      if (savedPending === undefined) delete outer.pendingRecommendations;
+      else outer.pendingRecommendations = savedPending;
+    }
   });
 
   it('exposes an independent style with a white inner and no legacy half-sleeve or hem toggles', () => {

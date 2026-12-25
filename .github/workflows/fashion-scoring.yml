@@ -19,6 +19,10 @@ on:
         description: Show the exact scope without making AI requests or publishing
         type: boolean
         default: false
+      inference_only:
+        description: Run hosted inference and validate the artifact without publishing
+        type: boolean
+        default: false
       source_sha:
         description: Optional exact source binding for an integration-triggered run
         type: string
@@ -97,6 +101,7 @@ jobs:
           SCORING_SCOPE: ${{ inputs.scope || 'pending' }}
           SCORING_GARMENTS: ${{ inputs.garments }}
           SCORING_LIMIT: ${{ github.event_name == 'workflow_run' && 24 || inputs.limit }}
+          SCORING_MODEL: ${{ vars.VALET_SCORING_MODEL }}
           GITHUB_TOKEN: ${{ github.token }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.VALET_COPILOT_TOKEN }}
         run: node scripts/score-fashion.mjs score
@@ -110,7 +115,7 @@ jobs:
           retention-days: 7
   publish:
     needs: score
-    if: needs.score.outputs.count != ''
+    if: needs.score.outputs.count != '' && inputs.inference_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

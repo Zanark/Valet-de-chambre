@@ -6,7 +6,8 @@
 `pending` (missing or changed evidence), `unscored-by-actions` (also reassess
 legacy scores), or `refresh` (the first matching exact keys in key order).
 Optional comma-separated garment IDs narrow the scope. Use `plan_only=true`
-to preview counts at no inference cost. Each run is bounded to 1–48 exact
+to preview counts at no inference cost, or `inference_only=true` to validate
+a real model response without committing it. Each run is bounded to 1–48 exact
 keys; a repeat in the first two modes continues from the remaining work.
 Automatic runs use `pending` and a limit of 24.
 
@@ -47,7 +48,10 @@ immutable. The Action does not change recommendation ranks, personal
 ratings, catalogue compatibility or editorial production authority.
 
 The repository token requests `copilot-requests: write` only in the inference
-job. If the repository owner's Copilot entitlement or policy does not admit
+job. If the pinned model is unavailable, the run may switch once to Copilot
+Auto without retrying authentication, quota or malformed-response failures.
+Assessments record the model reported by the CLI or the Auto route when it
+does not report the model. If the repository owner's entitlement does not admit
 that token, an optional Actions secret named `VALET_COPILOT_TOKEN` may be set
 by the owner with a fine-grained **Copilot Requests** token. Never reuse or
 publish a local CLI/Git credential. See
@@ -104,3 +108,10 @@ unknown IDs and other export collections. A second file only overwrites the
 matching fields it actually supplies. Absent prices, links and garments are
 not deleted. The first two exports used with this workflow matched 44 owned
 garments and were already represented in sealed revision 1.
+
+[Config run 51849687160](https://github.com/Zanark/Valet-de-chambre/actions/runs/51849687160)
+dispatched [Snapshot 51849735468](https://github.com/Zanark/Valet-de-chambre/actions/runs/51849735468)
+for `ec14443100526e5c4eb7fdd2e49d6e293d0cfc18`. Both completed. The public
+sealed asset matched the committed bytes, and a disposable browser applied
+all 44 exact price/link pairs, retained a test rating and saved outfit, and
+displayed the links after reload. This does not imply full-suite qualification.

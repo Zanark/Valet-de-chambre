@@ -13,10 +13,10 @@ vi.mock('../src/onboarded-garments.generated', async importOriginal => {
     detail: 'Smooth oversized dropped-shoulder pullover; drawstrings, kangaroo pocket and ribbed cuffs/hem. Test fixture.',
   }));
   const joggers = style.bottomIds.map((id, index): Garment => ({
-    id, name: `${['Black', 'Grey', 'Beige', 'Brown', 'Mauve'][index]} heavy-duty baggy cargo joggers`, category: 'bottom',
+    id, name: `${['Black', 'Grey', 'Beige', 'Brown', 'Mauve', 'Sand'][index]} heavy-duty baggy cargo joggers`, category: 'bottom',
     model: 'cargo-jogger', size: null,
-    color: ['#202326', '#788589', '#d8cbb5', '#493b35', '#8c7686'][index],
-    family: (['black', 'grey', 'sand', 'brown', 'lilac'] as const)[index],
+    color: ['#202326', '#788589', '#d8cbb5', '#493b35', '#8c7686', '#b09a7c'][index],
+    family: (['black', 'grey', 'sand', 'brown', 'lilac', 'sand'] as const)[index],
     detail: 'Owner-fit baggy including ankles; two stacked flap cargo pockets on one leg and one cargo pocket on the opposite leg (three total), ordinary hip pockets, elastic drawstring waist and gathered cuffs. Test fixture.',
   }));
   const fixtures: OnboardedEntry[] = hoodies.map(garment => ({

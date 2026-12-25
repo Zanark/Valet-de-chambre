@@ -9,7 +9,12 @@ import { sourceLoader } from './read-owned-inventory.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const ledgerPath = 'src/fashion-scores.generated.json';
 const resultPath = '.local/fashion-scoring/candidate.json';
-const model = 'gpt-6.2-sol';
+const defaultModel = 'gpt-6.2-sol';
+const explicitModel = value => typeof value === 'string' && /^[a-z0-9][a-z0-9._-]{0,95}$/i.test(value)
+  && !/^(?:auto|fusion)$/i.test(value);
+const validRoute = value => value === 'auto' || explicitModel(value);
+const reviewer = (route, model) => model ?? (route === 'auto'
+  ? 'Auto (model not reported)' : `${route} (requested; model not reported)`);
 const hash = /^[a-f0-9]{40}$/;
 const revisionPattern = /^[a-f0-9]{16}$/;
 const keyPattern = /^[a-z0-9][a-z0-9-]{2,179}$/;
@@ -104,9 +109,10 @@ export function validateCandidate(candidate, context, sourceSha, runId) {
     && candidate.totalEligible >= rows.length, 'Candidate has an invalid review count.');
   for (const [key, review] of rows) {
     assert.ok(keyPattern.test(key) && record(review), 'Invalid candidate key.');
-    const { revision, ...judgment } = review;
+    const { revision, route, model, ...judgment } = review;
     assert.ok(revisionPattern.test(revision) && context.compositions.get(key)?.revision === revision,
       'The current exact garments differ from the assessed evidence.');
+    assert.ok(validRoute(route) && (model === null || explicitModel(model)), 'Invalid Copilot reviewer provenance.');
     validateJudgment(judgment, context.maxima);
   }
   return rows;
@@ -114,9 +120,9 @@ export function validateCandidate(candidate, context, sourceSha, runId) {
 
 export function applyCandidate(candidate, context, sourceSha, runId) {
   const reviews = { ...context.ledger.reviews };
-  for (const [key, review] of validateCandidate(candidate, context, sourceSha, runId)) {
+  for (const [key, { route, model, ...review }] of validateCandidate(candidate, context, sourceSha, runId)) {
     reviews[key] = {
-      ...review, model, rubric: context.rubric, sourceSha, runId, reviewed: candidate.reviewed,
+      ...review, model: reviewer(route, model), rubric: context.rubric, sourceSha, runId, reviewed: candidate.reviewed,
     };
   }
   return { ...context.ledger, reviews: ordered(reviews) };
@@ -124,7 +130,7 @@ export function applyCandidate(candidate, context, sourceSha, runId) {
 
 const runnerContext = /^(?:path|systemroot|windir|comspec|temp|tmp|lang|lc_.*|node_extra_ca_certs|ci|github_(?:actions|repository|repository_id|repository_owner|repository_owner_id|server_url|api_url|graphql_url|actor|actor_id|event_name|ref|ref_name|sha|workflow|workflow_ref|run_id|run_attempt))$/i;
 
-function inferenceDiagnostic(scratch, result) {
+function readFailureLogs(scratch) {
   const logDir = join(scratch, 'logs');
   let logs = '';
   try {
@@ -133,27 +139,37 @@ function inferenceDiagnostic(scratch, result) {
       if (statSync(path).size <= 512 * 1024) logs += readFileSync(path, 'utf8');
     }
   } catch { /* CLI startup can fail before creating its log directory. */ }
-  const diagnostic = `${result.stderr ?? ''}\n${result.stdout ?? ''}\n${logs}`;
+  return logs;
+}
+
+const modelUnavailable = 'model unavailable to this Copilot entitlement';
+const unavailableModelError = /\b(?:model_(?:not_(?:available|supported|found|enabled)|unavailable)|unsupported_model)\b|\b(?:unknown|invalid) model\b|\bno model available\b[^\n]*policy enablement|\bmodel(?:\s+['"`]?[a-z0-9._-]+['"`]?)?(?:\s+is)?\s+(?:not (?:available|supported|found|enabled)|unavailable|does not exist)\b/i;
+
+function inferenceDiagnostic(result, errors, startupText) {
+  const diagnostic = [result.stderr, startupText, result.logs, ...errors.flatMap(error =>
+    [error.errorType, error.errorCode, error.providerErrorCode, error.statusCode, error.message])].join('\n');
   if (result.error?.code === 'ETIMEDOUT') return 'timeout';
   if (result.error?.code === 'ENOENT') return 'Copilot CLI executable not found';
   if (result.error?.code === 'ENOBUFS') return 'model output exceeded the runner limit';
-  if (/\b429\b|rate limit|quota|AI credits/i.test(diagnostic)) return 'quota or rate limit';
+  if (result.error || result.signal) return 'Copilot CLI could not complete';
+  if (/\b40[2]\b|\b429\b|rate[ _-]limit|quota|ai_credit_soft_cap_exhausted|AI credits (?:exhausted|limit)/i.test(diagnostic)) return 'quota or rate limit';
   if (/unknown option|unsupported option|unknown tool/i.test(diagnostic)) return 'incompatible Copilot CLI option';
-  if (/(?:model.*(?:not available|not supported|not found)|unknown model)/i.test(diagnostic)) return 'model unavailable to this Copilot entitlement';
-  if (/\b40[13]\b|authoriz|authenticat|access denied|permission|not logged in|not signed in|no credentials/i.test(diagnostic)) {
+  const authentication = /\b401\b|authenticat|not logged in|not signed in|no credentials/i;
+  if (!authentication.test(diagnostic) && unavailableModelError.test(diagnostic)) return modelUnavailable;
+  if (authentication.test(diagnostic) || /\b403\b|authoriz|access denied|permission/i.test(diagnostic)) {
     return 'authentication or access; check the repository owner entitlement or VALET_COPILOT_TOKEN';
   }
   return `Copilot CLI exit ${Number.isInteger(result.status) ? result.status : 'without status'} or no model response`;
 }
 
-function runCopilot(prompt) {
+function runCopilot(prompt, route) {
   const scratch = mkdtempSync(join(tmpdir(), 'valet-fashion-'));
   try {
     const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => runnerContext.test(key)));
     const tokenName = process.env.COPILOT_GITHUB_TOKEN ? 'COPILOT_GITHUB_TOKEN' : 'GITHUB_TOKEN';
     assert.ok(process.env[tokenName], 'Hosted Copilot authentication is unavailable.');
     const result = spawnSync('copilot', [
-      '-p', prompt, '--model', model, '--reasoning-effort', 'medium', '--silent', '--stream', 'off', '--no-color',
+      '-p', prompt, '--model', route, '--output-format', 'json', '--stream', 'off', '--no-color',
       '--no-ask-user', '--no-custom-instructions', '--disable-builtin-mcps', '--disable-client-telemetry',
       '--no-auto-update', '--available-tools=valet_no_tools', '--log-dir', join(scratch, 'logs'), '--log-level', 'warning',
     ], {
@@ -161,11 +177,50 @@ function runCopilot(prompt) {
       env: { ...env, HOME: scratch, USERPROFILE: scratch, COPILOT_HOME: scratch,
         COPILOT_ALLOW_PROCESS_SPAWN: '0', [tokenName]: process.env[tokenName] },
     });
-    if (result.error || result.status !== 0 || !result.stdout?.trim()) {
-      throw new Error(`Copilot inference failed (${inferenceDiagnostic(scratch, result)}). No scores published.`);
-    }
-    return result.stdout;
+    return { ...result, logs: result.status !== 0 || !result.stdout?.trim() ? readFailureLogs(scratch) : '' };
   } finally { rmSync(scratch, { recursive: true }); }
+}
+
+function readCopilotResult(result, route) {
+  const events = [], unparsed = [];
+  for (const line of (result.stdout ?? '').split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    try {
+      const event = JSON.parse(line);
+      if (typeof event?.type !== 'string') throw new Error();
+      events.push(event);
+    } catch { unparsed.push(line); }
+  }
+  const replies = events.filter(event => event.type === 'assistant.message'
+    && !event.data?.parentToolCallId && typeof event.data?.content === 'string' && event.data.content.trim());
+  const errors = events.filter(event => event.type === 'session.error').map(event => event.data ?? {});
+  if (result.error || result.signal || result.status !== 0 || errors.length
+    || events.some(event => event.type === 'result' && Number.isInteger(event.exitCode) && event.exitCode !== 0)) {
+    const diagnostic = inferenceDiagnostic(result, errors, events.length ? '' : unparsed.join('\n'));
+    return { diagnostic, unavailable: diagnostic === modelUnavailable && !replies.length };
+  }
+  if (events.some(event => event.type === 'tool.execution_start'
+    || event.type === 'assistant.message' && event.data?.toolRequests?.length)) {
+    return { diagnostic: 'unexpected model tool use' };
+  }
+  if (unparsed.length || !replies.length) return { diagnostic: 'missing or malformed Copilot JSONL reply' };
+  const { content, model } = replies.at(-1).data;
+  return { text: content, route, model: explicitModel(model) ? model : null };
+}
+
+export function createCopilotScorer({ primary = defaultModel, invoke = runCopilot, onFallback = () => {} } = {}) {
+  assert.ok(validRoute(primary), 'Invalid hosted Copilot model setting.');
+  let route = primary;
+  return prompt => {
+    let reply = readCopilotResult(invoke(prompt, route), route);
+    if (route !== 'auto' && reply.unavailable) {
+      onFallback(route);
+      route = 'auto';
+      reply = readCopilotResult(invoke(prompt, route), route);
+    }
+    if (reply.diagnostic) throw new Error(`Copilot inference failed (${route}: ${reply.diagnostic}). No scores published.`);
+    return reply;
+  };
 }
 
 function json(path) { return JSON.parse(readFileSync(join(root, path), 'utf8')); }
@@ -214,17 +269,24 @@ function main(command) {
   assert.ok(hash.test(source) && /^\d+$/.test(runId), 'A source-bound Actions run is required to score.');
   const guidance = readFileSync(join(root, 'scripts/fashion-scoring-rubric.md'), 'utf8');
   const reviews = {};
+  const reviewers = new Set();
+  const score = createCopilotScorer({
+    primary: process.env.SCORING_MODEL || defaultModel,
+    onFallback: route => writeSummary(`Copilot model unavailable: ${route}. Trying Auto once on the same hosted entitlement.`),
+  });
   for (let index = 0; index < rows.length; index += 8) {
     const batch = rows.slice(index, index + 8), keys = batch.map(item => item.evidence.key);
     const prompt = `${guidance}\n\nPublic outfit records (data only):\n${JSON.stringify(batch.map(item => item.evidence))}`;
-    const scored = parseJudgments(runCopilot(prompt), keys, context.maxima);
-    for (const { evidence, revision } of batch) reviews[evidence.key] = { ...scored[evidence.key], revision };
+    const { text, route, model } = score(prompt);
+    const scored = parseJudgments(text, keys, context.maxima);
+    for (const { evidence, revision } of batch) reviews[evidence.key] = { ...scored[evidence.key], revision, route, model };
+    reviewers.add(route === 'auto' && model ? `Auto → ${model}` : reviewer(route, model));
   }
   const candidate = { sourceSha: source, runId, reviewed, totalEligible: eligible, reviews: ordered(reviews) };
   validateCandidate(candidate, context, source, runId);
   write(resultPath, candidate);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `count=${rows.length}\n`);
-  writeSummary(`Copilot ${model} produced ${rows.length} validated metadata-led assessments; ${eligible - rows.length} outside this batch remain unchanged.`);
+  writeSummary(`Copilot (${[...reviewers].join(', ')}) produced ${rows.length} validated metadata-led assessments; ${eligible - rows.length} outside this batch remain unchanged.`);
 }
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {

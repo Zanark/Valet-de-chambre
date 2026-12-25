@@ -1,3 +1,5 @@
-// Keep this in step with Snapshot's push.paths-ignore.
 const snapshotIgnores = /^(?:config\/owner-profile\.json$|docs\/|TODO\/|onboarding\/requests\/)/;
-export const needsConfigDeploy = files => !files || !files.some(({ filename }) => !snapshotIgnores.test(filename));
+
+// If the comparison might be truncated, prefer a refresh over relying on a path-filtered run.
+export const needsConfigDeploy = files => !files || files.length >= 300
+  || files.every(({ filename, previous_filename: previous }) => snapshotIgnores.test(filename) && (!previous || snapshotIgnores.test(previous)));

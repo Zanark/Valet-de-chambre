@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { configCompiler } from '../scripts/sync-website-config.mjs';
-import { applyCandidate, parseJudgments, scoringContext, selectReviews } from '../scripts/score-fashion.mjs';
+import { applyCandidate, createCopilotScorer, parseJudgments, scoringContext, selectReviews } from '../scripts/score-fashion.mjs';
 import { sourceLoader } from '../scripts/read-owned-inventory.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -22,6 +22,11 @@ const judgment = {
   strength: 'The light sand upper field holds the focal point.',
   limitation: 'Actual waist bulk from the tuck is unknown.',
 };
+const cliResult = (events, result = {}) => ({
+  status: 0, stdout: events.map(event => JSON.stringify(event)).join('\n'), ...result,
+});
+const cliReply = (content, model) => ({ type: 'assistant.message', data: { content, model } });
+const unavailable = { type: 'session.error', data: { errorType: 'query', errorCode: 'model_not_supported' } };
 
 test('config projection seals only the explicitly supported private collections and keeps exact values', () => {
   const saved = [{ ...outfit, id: key }];
@@ -93,13 +98,70 @@ test('partial, fabricated, malformed or stale scoring results cannot replace the
   assert.throws(() => parseJudgments(response([{ ...good, personalRating: 5 }]), [key], maxima), /Unexpected model fields/);
   assert.throws(() => parseJudgments(response([{ key, unassessable: 'The supplied hem cannot be established.' }]), [key], maxima), /insufficient evidence/);
   const candidate = { sourceSha: 'a'.repeat(40), runId: '12345', reviewed: '2026-12-26', totalEligible: 1,
-    reviews: { [key]: { ...judgment, revision: context.compositions.get(key).revision } } };
+    reviews: { [key]: { ...judgment, revision: context.compositions.get(key).revision, route: 'auto', model: 'gpt-5.3-codex' } } };
   const next = applyCandidate(candidate, context, candidate.sourceSha, candidate.runId);
   assert.deepEqual(next.baseline, context.ledger.baseline);
   assert.deepEqual(next.reviews[key].points, judgment.points);
+  assert.equal(next.reviews[key].model, 'gpt-5.3-codex');
+  const withModel = model => ({ ...candidate, reviews: { [key]: { ...candidate.reviews[key], model } } });
+  assert.equal(applyCandidate(withModel(null), context, candidate.sourceSha, candidate.runId).reviews[key].model,
+    'Auto (model not reported)');
+  assert.throws(() => applyCandidate(withModel('auto'), context, candidate.sourceSha, candidate.runId), /reviewer provenance/);
   assert.equal(next.reviews[key].sourceSha, candidate.sourceSha);
   assert.equal(next.reviews[key].rubric, context.rubric);
   assert.throws(() => applyCandidate(candidate, context, 'b'.repeat(40), candidate.runId), /provenance/);
   assert.throws(() => applyCandidate({ ...candidate, reviews: { [key]: { ...candidate.reviews[key], revision: '0'.repeat(16) } } },
     context, candidate.sourceSha, candidate.runId), /garments differ/);
+});
+
+test('Copilot switches to Auto only once per run and attributes each batch to its own final response', () => {
+  const calls = [], switches = [];
+  const responses = [
+    cliResult([cliReply('explicit batch', 'gpt-6.2-sol')]),
+    cliResult([unavailable], { status: 1 }),
+    cliResult([
+      { type: 'session.start', data: { selectedModel: 'auto' } },
+      cliReply('', 'claude-haiku-5.5'),
+      cliReply('routed batch', 'gpt-5.3-codex'),
+    ]),
+    cliResult([
+      { type: 'session.start', data: { selectedModel: 'claude-haiku-5.5' } },
+      cliReply('unattributed batch', 'auto'),
+      { type: 'session.shutdown', data: { currentModel: 'gpt-6.2-sol' } },
+    ]),
+  ];
+  const score = createCopilotScorer({
+    primary: 'gpt-6.2-sol',
+    invoke: (prompt, route) => (calls.push([prompt, route]), responses.shift()),
+    onFallback: route => switches.push(route),
+  });
+  assert.deepEqual(score('first'), { text: 'explicit batch', route: 'gpt-6.2-sol', model: 'gpt-6.2-sol' });
+  assert.deepEqual(score('second'), { text: 'routed batch', route: 'auto', model: 'gpt-5.3-codex' });
+  assert.deepEqual(score('third'), { text: 'unattributed batch', route: 'auto', model: null });
+  assert.deepEqual(calls, [['first', 'gpt-6.2-sol'], ['second', 'gpt-6.2-sol'], ['second', 'auto'], ['third', 'auto']]);
+  assert.deepEqual(switches, ['gpt-6.2-sol']);
+});
+
+test('Copilot does not retry unrelated failures, partial replies, or a failed Auto attempt', () => {
+  const cases = [
+    [cliResult([], { status: 1, stderr: '403 permission denied' }), /authentication or access/],
+    [cliResult([unavailable], { status: 1, stderr: '429 quota exceeded' }), /quota or rate limit/],
+    [cliResult([unavailable], { error: { code: 'ETIMEDOUT' } }), /timeout/],
+    [cliResult([unavailable, cliReply('partial answer', 'gpt-6.2-sol')]), /No scores published/],
+    [cliResult([cliReply('reply', 'gpt-6.2-sol'), { type: 'result', exitCode: 1 }]), /No scores published/],
+    [cliResult([cliReply('reply', 'gpt-6.2-sol'), { type: 'tool.execution_start' }]), /unexpected model tool use/],
+    [cliResult([], { stdout: '{malformed' }), /malformed Copilot JSONL/],
+  ];
+  for (const [result, reason] of cases) {
+    const routes = [];
+    const score = createCopilotScorer({ invoke: (_, route) => (routes.push(route), result) });
+    assert.throws(() => score('public facts'), reason);
+    assert.deepEqual(routes, ['gpt-6.2-sol']);
+  }
+  const routes = [];
+  const score = createCopilotScorer({ invoke: (_, route) => (routes.push(route), cliResult([], {
+    status: 1, logs: `Model "${route}" is not available.`,
+  })) });
+  assert.throws(() => score('public facts'), /auto: model unavailable.*No scores published/);
+  assert.deepEqual(routes, ['gpt-6.2-sol', 'auto']);
 });
