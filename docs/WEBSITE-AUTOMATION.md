@@ -57,61 +57,31 @@ by the owner with a fine-grained **Copilot Requests** token. Never reuse or
 publish a local CLI/Git credential. See
 [Copilot CLI authentication in Actions](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli-in-actions).
 
-## Config sync: durable owner data
+## Config sync: published prices and product links
 
-1. Rate/save outfits and record garment prices/links in the browser. Export
-   **preferences** if syncing Saved outfits too; a private-tools backup does
-   not include that collection.
-2. Give Copilot the local export files. `node scripts\sync-website-config.mjs
-   seal "<export path>"` validates and selects **only** garment spending
-   (price plus the exact link), Saved outfits, exact ratings, and combination
-   ratings. A present collection is a snapshot, including deletions, not an
-   append-only log. An absent collection stays as it was. If multiple files
-   are supplied, the last file that includes a collection wins. Photos,
-   diaries, themes, history, notes, and the raw export are never committed.
-3. The command encrypts the collections locally and updates
-   `config/owner-profile.json`. Commit/push only this sealed snapshot. An
-   unchanged export is a no-op. The random recovery key is kept separately
-   on the preparing PC at `%LOCALAPPDATA%\Valet-de-chambre\owner-profile.key`;
-   copy it to a password manager or another private store. Do not paste it
-   into GitHub, chat, actions variables, URLs or logs. Without the key,
-   the encrypted files remain unreadable, including old published versions.
-4. A config-only push triggers **Config | Sync Owner Records** and its
-   source-bound Snapshot deploy. For a manual refresh use `publish=true`;
-   mixed site pushes are deployed by Snapshot or Website without a second
-   dispatch from Config. Website also calls the same action in parallel with
-   validation and binds the build to the returned SHA-256. The fast lane
-   performs the same check. Only the encrypted, hash-named asset ships;
-   neither Actions nor Copilot scoring receives the key or plaintext.
-5. On [Valet](https://zanark.github.io/Valet-de-chambre/), open **Tools →
-   Backup & restore**, enter the recovery key and select **Apply prices and
-   links** to preserve your other local collections, or **Apply full owner
-   profile** when you want all four published collections. Browser cryptography verifies the shipped bytes
-   and decrypts with AES-256-GCM. Other private records and theme are not
-   replaced. Each device keeps a private local copy; unlock each published
-   revision to apply it. This is not an account or continuous cloud sync.
-
-GitHub Actions verifies the envelope and wires its exact bytes into delivery;
-it cannot read or validate decrypted records. That check happens locally when
-sealing, and again in the browser when unlocking. Merely downloading an export
-does not trigger a publication. A separate [private spending import and full
-backup](PREFERENCES-EXPORT.md) remain available.
-
-For older exports that are meant to update **prices and links only**, use:
+Record prices or product links in the browser, export and give Copilot the
+local file. Extract only the records approved for public display:
 
 ```powershell
-node scripts\sync-website-config.mjs seal-spending "<local export>" "<optional second export>"
+node scripts\sync-website-config.mjs update-spending "<local export>" "<optional second export>"
 ```
 
-This merges only tagged fields for currently owned IDs and ignores retired or
-unknown IDs and other export collections. A second file only overwrites the
-matching fields it actually supplies. Absent prices, links and garments are
-not deleted. The first two exports used with this workflow matched 44 owned
-garments and were already represented in sealed revision 1.
+The command merges prices and product links for current owned garment IDs
+into `config/garment-spending.json`. It ignores stale/uninstalled IDs and
+copies no other export fields. It rejects account/order links, URL credentials,
+queries, fragments and malformed prices. Commit and push that small config,
+never the raw export. Private ratings, saved looks, photos and notes remain
+in their existing browser storage.
 
-[Config run 51849687160](https://github.com/Zanark/Valet-de-chambre/actions/runs/51849687160)
-dispatched [Snapshot 51849735468](https://github.com/Zanark/Valet-de-chambre/actions/runs/51849735468)
-for `ec14443100526e5c4eb7fdd2e49d6e293d0cfc18`. Both completed. The public
-sealed asset matched the committed bytes, and a disposable browser applied
-all 44 exact price/link pairs, retained a test rating and saved outfit, and
-displayed the links after reload. This does not imply full-suite qualification.
+A config-only push runs **Config | Sync Garment Spending**, which dispatches
+a source-bound Snapshot. Use `publish=true` for a manual refresh. Website
+also calls Config beside its validation job, binding the build to the exact
+verified config digest. Mixed site pushes already have a site release lane.
+
+The [public site](https://zanark.github.io/Valet-de-chambre/) displays the
+committed defaults in **Tools → Spending** immediately, without import or
+recovery key. Local overrides remain private; clearing an override reveals
+the public default. The earlier unlock workflow is retired. Snapshot
+[51856997071](https://github.com/Zanark/Valet-de-chambre/actions/runs/51856997071)
+was verified in a fresh phone-sized browser with all 44 exact product links
+and their recorded cost total.

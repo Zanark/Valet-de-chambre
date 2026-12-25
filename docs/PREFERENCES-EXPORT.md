@@ -78,10 +78,10 @@ without a partial write. Ratings, photos, history, saved outfits and theme
 are not imported by this action. Data stays on the browser/device used
 for the import; it does not sync.
 
-For your export → commit → deploy workflow, use the separate
-[encrypted owner profile](WEBSITE-AUTOMATION.md#config-sync-durable-owner-data).
-It makes prices, links, Saved outfits and ratings recoverable on a new device
-without committing the raw export or publishing their plaintext.
+For the export → commit → deploy workflow, use
+[Config sync](WEBSITE-AUTOMATION.md#config-sync-published-prices-and-product-links).
+It publishes the owner's approved prices and product links as site defaults,
+not the raw export, ratings or saved outfits.
 
 Published at `bb8ac468ed093d8fe3de3acf23d1c45397516123`
 ([fast Pages run](https://github.com/Zanark/Valet-de-chambre/actions/runs/51841854991)).

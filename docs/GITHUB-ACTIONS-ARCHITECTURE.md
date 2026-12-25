@@ -30,10 +30,10 @@ proposed shared build design; those additional build units are not installed.
   that output packaged for deployment. A deployment exposes the artifact at
   the site; it is not a checkout of whatever happens to be on `main` later.
 
-The application is static. Config can read a sealed snapshot, but the raw
-owner export and recovery key stay off GitHub. No runner or model has access
-to its private prices, links, saved outfits or ratings. The browser decrypts
-and applies the requested collections locally.
+The application is static. Config verifies approved prices and public product
+links, which are built into the site. Raw browser exports, saved outfits and
+ratings are not inputs. Scoring still sees only public garment and styling
+facts, not the spending configuration.
 
 ## 2. Current architecture: triggers and calls
 
@@ -44,7 +44,7 @@ flowchart TD
     PUSH -->|"site changes"| FAST["Snapshot<br/>fast-pages.yml"]
     PUSH -->|"non-ignored changes"| FULL["Website updates: full suite<br/>pages.yml"]
     PUSH -->|"request paths"| ADD["Add clothing<br/>onboard-garment.yml"]
-    PUSH -->|"profile path"| CFG["Config<br/>config-sync.yml"]
+    PUSH -->|"spending config path"| CFG["Config<br/>config-sync.yml"]
     MANUAL --> FAST
     MANUAL --> FULL
     MANUAL --> ADD
@@ -94,7 +94,7 @@ integrated to become a card.
 ```text
 eligible main push / manual dispatch from Config or Scoring / owner dispatch
   -> build (Ubuntu; Node 22; npm CI; small release/workflow/theme checks)
-       -> verify the committed encrypted owner profile; bind its exact digest
+       -> verify the committed prices and product links; bind their exact digest
        -> write minimal-tests release-status.json
        -> TypeScript/Vite build -> upload Pages artifact
   -> deploy (Ubuntu; after build; acquire wardrobe-pages)
@@ -114,7 +114,7 @@ the full workflow. I can review later results independently of Fast.
 
 ```text
 eligible main push / manual dispatch
-  -> Config (reusable job) validates the exact owner-profile digest
+  -> Config (reusable job) validates the exact spending config digest
   -> independent validation job runs onboarding, package, image and automation guards
   -> build (Windows; needs Config; independent of validation runner)
        -> write full-suite release-status.json into build inputs
@@ -288,23 +288,23 @@ It owns no deployment or source push and is no longer triggered by a
 garment push. Source: [`tutorial.yml`](../.github/workflows/tutorial.yml) and
 [`prepare-tutorial.mjs`](../scripts/prepare-tutorial.mjs).
 
-### I. Config: sync the sealed owner profile
+### I. Config: sync prices and product links
 
-**I hand off:** Only `config/owner-profile.json`, sealed locally from the
-provided export. For stale exports aimed at prices/links, use spending-only
-merge to preserve other browser collections and unrelated garments.
+**I hand off:** Only `config/garment-spending.json`, projected locally from
+the provided export. Match currently owned IDs and merge prices and links
+without copying other collections or removing untagged garments.
 
 ```text
-profile-path main push / manual dispatch / Website workflow_call
-  -> Ubuntu sync verifies only the sealed envelope and SHA-256
+spending config main push / manual dispatch / Website workflow_call
+  -> Ubuntu sync verifies the approved fields and SHA-256
   -> Website caller receives SHA-256 while validation runs independently
   -> standalone config-only push or publish=true dispatches Snapshot
-  -> Snapshot verifies the exact source; Vite emits a digest-named sealed file
-  -> Pages ships ciphertext; an authorized browser decrypts after confirmation
+  -> Snapshot verifies the exact source and embeds the approved defaults
+  -> Pages shows them in Tools / Spending without a key or an import
 ```
 
 The reusable call never dispatches Snapshot. On a mixed push, the existing
-site lane owns the deploy, avoiding a duplicate. No CI key, plaintext
+site lane owns the deploy, avoiding a duplicate. No raw browser export
 artifact or repository data rewrite. A context-dependent push to a superseded
 SHA cannot promote it. Source: [`config-sync.yml`](../.github/workflows/config-sync.yml),
 [`sync-website-config.mjs`](../scripts/sync-website-config.mjs) and
@@ -549,7 +549,7 @@ need `contents: write`.
 | Test clothing only + shared qualification | Keep a read-only entry calling shared checks with trusted main SHA and selected IDs; re-use a compatible, verified build if intentionally provided, otherwise build once in that run. | No deploy eligibility and no dependence on the Pages lock. Testing a historical source remains distinct from publishing it. |
 | Qualify reviewed additions | Retain explicit packet admission for custom already-installed work. Call common checks and artifact verification; take the production lock only when a verified `publish=true` promotion is ready. | Test-only mode and source ownership stay separate. Resolve the companion's product routing mismatch before expanding the adapter. |
 | Tutorial | For an explicit tutorial change, optionally use the shared core; produce its separate JSON/HTML and browser evidence. | The current agent-manual flow remains independent of website deployment. |
-| Config | Keep it read-only and independent, passing the sealed digest to the common build or dispatching an exact config-only promotion. | No plaintext or key in scope, and no double deployment from a Website call. |
+| Config | Keep it read-only and independent, passing the verified spending digest to the common build or dispatching an exact config-only promotion. | No private exports, and no double deployment from a Website call. |
 | Scoring | Keep its inference and ledger publication independent; a vetted ledger SHA can call the shared build or its fast release wrapper. | One invalid score batch must not prevent clothing publication. No scoring on the browser or feedback loop to Website. |
 | Disabled Henley rollback + original onboarding recovery | Share the narrow deploy transport and (where applicable) artifact handling, **not** the normal freshness/admission policy. Recovery proves the originating build and safe descendant. | Leave the pinned legacy rollback disabled. Recovery remains distinct and authorized; historical builds are not latest main. |
 

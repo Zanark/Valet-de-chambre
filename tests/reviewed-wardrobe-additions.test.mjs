@@ -170,22 +170,28 @@ test('source adapter reads real imported entries, includes cross-endpoint keys a
         return [edition, { path, sha256: sha256(bytes) }];
       })) }],
     });
-    write('src/collared-shirts-products.json', JSON.stringify(productManifest(shirt, ['opaque', 'transparent', 'outlined'])));
+    const shirtProducts = productManifest(shirt, ['opaque', 'transparent', 'outlined']);
+    write('src/collared-shirts-products.json', JSON.stringify(shirtProducts));
     const graphicProducts = productManifest(graphic, ['opaque', 'transparent', 'outlined', 'front', 'back']);
-    write('src/graphic-tees-products.json', JSON.stringify(graphicProducts));
+    write('src/graphic-tees-sticker-products.json', JSON.stringify(graphicProducts));
+    write('src/garment-product-revisions.json', JSON.stringify({ assets: Object.fromEntries(
+      [...shirtProducts.garments, ...graphicProducts.garments].flatMap(piece =>
+        Object.entries(piece.editions).map(([edition, product]) =>
+          [`garments/${edition === 'opaque' ? '' : `${edition}/`}${piece.id}`, product])),
+    ) }));
     write(additions[graphic.id], `export const graphicTeeEntries = [{garment:${JSON.stringify(graphic)},compositions:${JSON.stringify({ [`${graphic.id}--${id}`]: composition })}}];`);
     const actual = snapshot([id], base, () => ({ ...paths }));
     assert.deepEqual(Object.keys(actual.garments[id].compositions).sort(), [key, shirtKey, `${graphic.id}--${id}`].sort());
     assert.equal(actual.garments[id].preview, 'existing-photographic-templates');
     const mixed = snapshot([id, shirt.id, graphic.id], base, () => ({ ...paths }));
     assert.equal(mixed.garments[shirt.id].preview, 'blocked-no-qualified-full-button-base');
-    assert.equal(mixed.garments[graphic.id].preview, 'blocked-no-qualified-print-preserving-base');
+    assert.equal(mixed.garments[graphic.id].preview, 'ready-masked-photographic-template');
     assert.equal(Object.keys(mixed.garments[graphic.id].products).length, 5);
     verifyProducts(mixed, join(base, 'public'));
     write(`public/editorial/garments/back/${graphic.id}.webp`, 'changed built bytes');
     assert.throws(() => verifyProducts(mixed, join(base, 'public')), /Built product bytes differ/);
     graphicProducts.garments[0].editions.front.path = 'editorial/garments/front/another-garment.webp';
-    write('src/graphic-tees-products.json', JSON.stringify(graphicProducts));
+    write('src/graphic-tees-sticker-products.json', JSON.stringify(graphicProducts));
     assert.throws(() => snapshot([graphic.id], base, () => ({ ...paths })), /exact garment and edition identity/);
     const incomplete = { ...paths }; delete incomplete[`public/editorial/garments/${id}.webp`];
     assert.throws(() => snapshot([id], base, () => incomplete), /committed public-safe/);

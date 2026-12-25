@@ -28,7 +28,7 @@ You supply owned-garment references and instructions
      or tests already-installed source, depending on the chosen workflow
   -> GitHub Actions builds, tests, freezes and/or deploys the chosen artifact
   -> Scoring assesses pending exact keys independently and requests a refresh
-  -> Separately, Config ships sealed owner records; the browser applies them
+  -> Separately, Config bakes approved prices and product links into the site
   -> I distinguish source pushed, Pages deployed and the live site verified
   -> Optional follow-up: receipts, documentation, tracking and local image cleanup
 ```
@@ -43,8 +43,8 @@ Here, moving work **off this PC** means executing deterministic jobs on a
 GitHub runner, with no personal browser or permanent localhost service involved.
 It does not mean air-gapped: checkout, dependencies, artifacts and Pages need
 network access. It does not mean putting private photos, raw phone exports,
-plaintext links/prices, recovery keys or browser state into Git or Actions
-artifacts. Config ships only sealed owner records. **Scoring calls Copilot
+or browser state into Git or Actions artifacts. Config ships only approved
+public prices and product links. **Scoring calls Copilot
 from a runner with public garment evidence; no workflow calls an image
 model and the browser never calls an AI reviewer.**
 
@@ -601,7 +601,7 @@ acceptance as review notes. Sources:
 | [**Qualify · Validate Reviewed Additions**](../.github/workflows/qualify-reviewed-additions.yml) | Agent/manual. Already-installed IDs, an exact SHA and reviewed packet. | Frozen qualification; optional deploy with `publish=true`. Does not install or author a garment. |
 | [**Snapshot · Deploy Fast Snapshot**](../.github/workflows/fast-pages.yml) | Eligible `main` push, manual dispatch, or targeted dispatch from Config or Scoring. | Type-check, fast checks, exact source/config check and minimally tested Pages. No full test gate. |
 | [**Website · Qualify Website Release**](../.github/workflows/pages.yml) | Eligible `main` push or manual deployment. Calls Config while independent guards run. One build feeds eight browser shards. | Qualified deploy if guards, build and browser shards pass. Its completion can independently trigger Scoring. |
-| [**Config · Sync Owner Records**](../.github/workflows/config-sync.yml) | Owner-profile push, Website reusable call, or manual dispatch. | Verifies sealed bytes without a key. A standalone config-only push or manual `publish=true` dispatches Snapshot. A Website call returns the verified digest, not a second deployment. |
+| [**Config · Sync Garment Spending**](../.github/workflows/config-sync.yml) | Spending config push, Website reusable call, or manual dispatch. | Validates the approved prices and public links. A standalone config-only push or manual `publish=true` dispatches Snapshot. A Website call returns the verified digest, not a second deployment. |
 | [**Scoring · Assess Outfit Combinations**](../.github/workflows/fashion-scoring.yml) | Manual, after Website completes on current main, or explicit Clothing dispatch. | Builds validated Copilot assessment data; only the ledger is committed. Snapshot then publishes that new SHA. No owner records or runtime AI. |
 | [**Rollback · Restore Historical Site**](../.github/workflows/deploy-qualified.yml) | Disabled on GitHub; published definition retained for emergencies and historical receipts. | A pinned older Henley build, not current main or the package recovery branch. |
 | [**Tutorial · Check Guided Tour**](../.github/workflows/tutorial.yml) | Agent/manual only. | Tutorial companions and browser evidence; no deploy and no habitual build off garment pushes. |
@@ -621,22 +621,16 @@ a privacy guarantee.
 
 ### The owner's separate config flow
 
-**You:** Rate/save outfits and tag garments in the browser, export and provide
-the local file. **I:** Seal the selected fields locally, commit the encrypted
-snapshot and push. For older exports supplied only as price/link corrections,
-`seal-spending` matches the current owned IDs, merges those fields only and
-ignores missing/uninstalled garments; it does not touch saved outfits or ratings.
-**Config:** Verify the sealed snapshot and bind the Pages build to it. **Your
-browser:** Use the recovery key in **Tools → Backup & restore** and select
-**Apply prices and links** or **Apply full owner profile**. No key, raw export
-or private plaintext goes to GitHub or Scoring.
+**You:** Add prices and product links in the browser, export and provide the
+local file. **I:** Match the current owned IDs, merge only those fields into
+`config/garment-spending.json`, commit and push. The raw export, ratings and
+saved records are not committed. **Config:** Validate the public spending
+packet and bind Pages to it. **Your browser:** Open **Tools → Spending**.
+Published data is available without any key or import.
 
-The two supplied older exports contained the same **44 matched price/link
-pairs**. Reprocessing them in spending-only mode is a no-op because encrypted
-revision 1 already has their exact values. The earlier dates in an export do
-not change inventory or remove later garments. See
-[Config sync](WEBSITE-AUTOMATION.md#config-sync-durable-owner-data) for the
-command and unlock steps.
+Both older exports supplied the same **44 matched price/link pairs**
+verified in the live Snapshot. Their earlier dates do not change inventory.
+See [Config sync](WEBSITE-AUTOMATION.md#config-sync-published-prices-and-product-links).
 
 ## Worked example: what happened with the ten smooth oversized tees
 
