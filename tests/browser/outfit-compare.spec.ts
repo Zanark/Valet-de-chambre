@@ -1,7 +1,31 @@
 import { wardrobeCounts } from '../wardrobe-counts';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
+import { wardrobe } from '../../src/wardrobe';
 import { bounds, click, enter, screen, select, setTheme, tool } from './viewport-helpers';
+
+for (const width of [1440, 390]) test(`Compare includes every Graphic Tee group and preserves honest unavailable previews at ${width}px`,
+  { tag: '@onboarding-inventory' }, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
+    await page.goto('./'); await enter(page);
+    const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    const expected = wardrobe.filter(garment => garment.model === 'graphic-tee').flatMap(top =>
+      wardrobe.filter(garment => garment.category === 'bottom').map(bottom => `${top.id}--${bottom.id}--untucked`));
+    expect(await page.locator('#compare-left optgroup[label="Graphic Tees"] option').evaluateAll(options =>
+      options.map(option => (option as HTMLOptionElement).value).sort())).toEqual(expected.sort());
+    await expect(page.locator('#compare-left option')).toHaveCount(wardrobeCounts.groups);
+    const right = await page.locator('#compare-right-result').getAttribute('data-recipe');
+    await page.locator('#compare-left').selectOption('berserk-red-graphic-tee--black-cargos--untucked');
+    await expect(page.locator('#compare-left-result .style-preview-pending')).toContainText('Model preview unavailable');
+    await expect(page.locator('#compare-left-copy .compare-kind')).toContainText('Model preview unavailable');
+    await expect(page.locator('#compare-left-result canvas,#compare-left-result img,#compare-left-result .outfit-board')).toHaveCount(0);
+    await page.locator('#compare-display').selectOption('board');
+    expect(await page.locator('#compare-left-result [data-board-piece]').evaluateAll(pieces =>
+      pieces.map(piece => (piece as HTMLElement).dataset.boardPiece))).toEqual(['berserk-red-graphic-tee', 'black-cargos']);
+    await expect(page.locator('#compare-right-result')).toHaveAttribute('data-recipe', right!);
+    expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toBe(previous);
+  });
 
 test('Compare follows The look before All outfits and changes only the chosen side without saving an outfit', { tag: '@onboarding-inventory' }, async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({

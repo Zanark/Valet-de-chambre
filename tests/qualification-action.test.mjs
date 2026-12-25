@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { artifactFiles, selectedIds, trustedSource, verifyFrozen } from '../scripts/qualification-action.mjs';
 import { browserArgs, plan, verifyReport } from '../scripts/check-garment-onboarding.mjs';
+import { additions } from '../scripts/reviewed-wardrobe-additions.mjs';
 
 const current = 'a'.repeat(40), previous = 'b'.repeat(40);
 const env = { GITHUB_ACTIONS: 'true', GITHUB_REPOSITORY: 'Zanark/Valet-de-chambre',
@@ -46,6 +48,34 @@ test('batch qualification reuses exactly one build/domain and unchanged isolated
   assert.equal(verifyReport(report, ids), 2);
   report.suites[0].specs.pop();
   assert.throws(() => verifyReport(report, ids), /No exact sand-cargo-joggers/);
+});
+
+test('actual no-host browser collection keeps legacy registry goldens separate from every preauthored exact-ID case', () => {
+  const ids = Object.keys(additions);
+  const legacy = 'deep-black-oversized-tee';
+  const selected = [...ids, legacy];
+  const result = spawnSync(process.execPath, [
+    join(process.cwd(), 'node_modules', '@playwright', 'test', 'cli.js'),
+    'test', '--list', '--reporter=json', '--grep', `(?:^|\\s)(?:${selected.join('|')}) onboarding\\b`,
+  ], {
+    cwd: process.cwd(), encoding: 'utf8', maxBuffer: 4 * 1024 * 1024,
+    env: { ...process.env, CI: 'true', VALET_ONBOARDING_IDS: selected.join(','),
+      LIVE_URL: 'http://collection.invalid/', VALET_TEST_BUILD: '1' },
+  });
+  if (result.error) throw result.error;
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  const report = JSON.parse(result.stdout);
+  assert.deepEqual(report.errors ?? [], []);
+  const specs = suite => [...(suite.specs ?? []), ...(suite.suites ?? []).flatMap(specs)];
+  const collected = specs(report);
+  const generic = spec => /(?:^|[\\/])action-onboarding\.spec\.ts$/.test(spec.file);
+  const matches = (spec, id) => spec.title.startsWith(`${id} onboarding `);
+  assert.equal(collected.filter(spec => generic(spec) && matches(spec, legacy)).length, 2);
+  assert.equal(collected.filter(spec => generic(spec) && ids.some(id => matches(spec, id))).length, 0);
+  const dedicated = collected.filter(spec => !generic(spec) && ids.some(id => matches(spec, id)));
+  assert.equal(dedicated.length, 31);
+  assert.equal(dedicated.filter(spec => matches(spec, 'sand-cargo-joggers')).length, 4);
+  for (const id of ids) assert.ok(dedicated.some(spec => matches(spec, id)), `Missing dedicated ${id} browser cases.`);
 });
 
 test('frozen site rejects changed bytes, missing files, wrong source, wrong scope and private output', () => {

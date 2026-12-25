@@ -7,3 +7,4 @@ test-results/
 playwright-report/
 .agent-context/
 *.log
+/public/release-status.json

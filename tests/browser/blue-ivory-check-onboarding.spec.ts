@@ -4,6 +4,8 @@ import { onboardedEntries } from '../../src/onboarded-garments.generated';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { outfitKey } from '../../src/wardrobe';
 import { blueIvoryCheckId as id } from '../../src/blue-ivory-check';
+import blueIvoryStyle from '../../src/blue-ivory-check-style.json' with { type: 'json' };
+import { deepBlackJeansEntries, deepBlackJeansId } from '../../src/deep-black-straight-jeans-data';
 import { editorialPath } from '../../src/editorial-assets';
 import { garmentImageName } from '../../src/garment-art';
 import { photoTemplateFor } from '../../src/outfit-template';
@@ -14,6 +16,9 @@ const requested = new Set((process.env.VALET_ONBOARDING_IDS ?? '').split(',').fi
 const entry = onboardedEntries.find(entry => entry.garment.id === id);
 const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(id)));
 const variants = groups.flatMap(group => group.variants.filter(variant => variant.supportedByApp));
+const legacyVariants = variants.filter(variant => blueIvoryStyle.bottomIds.includes(variant.outfit!.bottomId));
+const newKeys = Object.keys(deepBlackJeansEntries[0].compositions).filter(key => key.endsWith(`--outer-${id}`));
+const currentBottomIds = [...blueIvoryStyle.bottomIds, deepBlackJeansId];
 if (entry && (!requested.size || requested.has(id))) {
   for (const { width, part } of [{ width: 1440, part: 0 }, { width: 1440, part: 1 }, { width: 390, part: 0 }]) {
     test(`${id} onboarding reproduces open-only sleeve constructions and exact private handoffs at ${width}px part ${part + 1}`, async ({ page }, testInfo) => {
@@ -27,10 +32,18 @@ if (entry && (!requested.size || requested.has(id))) {
         .toHaveAttribute('src', new RegExp(`${editorialPath(garmentImageName(id)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
       await page.getByRole('button', { name: 'All outfits', exact: true }).click();
       await page.locator('#board-garment').selectOption(id);
-      expect(variants).toHaveLength(54);
+      expect(legacyVariants).toHaveLength(54);
+      expect(legacyVariants.flatMap(variant => variant.privateOutfitKeys).sort())
+        .toEqual(Object.keys(entry.compositions).filter(key => !key.startsWith(`${id}--`)).sort());
+      expect(variants.flatMap(variant => variant.privateOutfitKeys).sort())
+        .toEqual([...legacyVariants.flatMap(variant => variant.privateOutfitKeys), ...newKeys].sort());
+      expect(variants.map(variant => variant.key).sort()).toEqual(blueIvoryStyle.innerIds.flatMap(topId =>
+        currentBottomIds.map(bottomId => `${topId}--${id}--${bottomId}--layered`)).sort());
+      expect(variants.filter(variant => variant.outfit!.bottomId === deepBlackJeansId)).toHaveLength(9);
+      expect(new Set(variants.map(variant => variant.key)).size).toBe(variants.length);
       expect(variants.every(variant => variant.garmentIds.length === 3 && variant.hem === null)).toBe(true);
-      expect(variants.flatMap(variant => variant.privateOutfitKeys).sort()).toEqual(Object.keys(entry.compositions).filter(key => !key.startsWith(`${id}--`)).sort());
-      const selected = width === 1440 ? variants.slice(part * 27, (part + 1) * 27)
+      const partitionSize = Math.ceil(variants.length / 2);
+      const selected = width === 1440 ? variants.slice(part * partitionSize, (part + 1) * partitionSize)
         : variants.filter(variant => ['white-tee', 'konoha-leaf-long-sleeve'].includes(variant.outfit!.topId)
           && ['black-cargos', 'blue-jeans', 'blue-grey-carpenter-jeans'].includes(variant.outfit!.bottomId));
       for (const variant of selected) {
@@ -71,7 +84,9 @@ if (entry && (!requested.size || requested.has(id))) {
       const family = await openStyle(page, 'blue-ivory-checked-shirt');
       await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
       const bottoms = await family.locator('[data-gallery-bottom] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
-      expect(bottoms.sort()).toEqual(['black-cargos', 'blue-grey-carpenter-jeans', 'blue-jeans', 'deep-charcoal-cargos', 'indigo-cargo-jeans', 'light-grey-jeans']);
+      expect(bottoms.filter(bottomId => bottomId !== deepBlackJeansId).sort())
+        .toEqual(['black-cargos', 'blue-grey-carpenter-jeans', 'blue-jeans', 'deep-charcoal-cargos', 'indigo-cargo-jeans', 'light-grey-jeans']);
+      expect(bottoms.sort()).toEqual([...currentBottomIds].sort());
       await family.locator('[data-gallery-bottom][data-trouser-kind="cargo"]').selectOption('black-cargos');
       const button = family.locator('[data-style="blue-ivory-cargo"]');
       await expect(family.locator('[data-blue-ivory-mode]')).toHaveCount(0);
@@ -129,7 +144,12 @@ if (entry && (!requested.size || requested.has(id))) {
       expect(handoff.preferences.outfit).toEqual({ topId: 'white-tee', bottomId: 'black-cargos', outerId: id });
       expect(handoff.preferences.saved.some((look: { id: string }) => look.id === closed)).toBe(true);
       expect(handoff.privateTools.ratings[closed]).toBe(4);
-      expect(handoff.imageCoverage.combinations.filter((recipe: { garmentIds: string[] }) => recipe.garmentIds.includes(id))).toHaveLength(54);
+      const exportedVariants: { garmentIds: string[]; key: string; privateOutfitKeys: string[] }[] =
+        handoff.imageCoverage.combinations.filter((recipe: { garmentIds: string[] }) => recipe.garmentIds.includes(id));
+      expect(exportedVariants.filter(recipe => blueIvoryStyle.bottomIds.includes(recipe.garmentIds.at(-1)!))).toHaveLength(54);
+      expect(exportedVariants.map(recipe => recipe.key).sort()).toEqual(variants.map(variant => variant.key).sort());
+      expect(exportedVariants.filter(recipe => recipe.garmentIds.at(-1) === deepBlackJeansId)
+        .flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual([...newKeys].sort());
       expect(handoff.retiredOutfitChoices.filter((recipe: { garmentIds: string[] }) => recipe.garmentIds.includes(id))).toHaveLength(6);
     });
   }

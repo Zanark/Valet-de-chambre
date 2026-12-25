@@ -2,6 +2,50 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S256 records the owner's23:18:01.987+05:30 delivery-gate correction:
+"how you work right now is seriously slowing me down". The owner explicitly
+authorizes a fast Action deploying latest source after minimal passing
+non-garment tests, even before full qualification, followed by full tests/
+fixes/redeployment. Parent implementation of fast Pages and full-workflow
+deploy-only serialization is pending; full-suite execution must not block
+the fast build. Preserve main freshness/minimal permissions and distinguish
+an actual public snapshot from a fully qualified release. No implementation,
+dispatch or deployment success is claimed. S255failures remain history;
+localhost stays off, no new editorials/goldens or frozen-document production.
+
+Living S255 records23:02:43.938+05:30: full Website51820016458 completes
+failed—build succeeds, one of eight shards succeeds,115cases pass/six
+assertions fail/one times out, remainder not run and deploy skipped.
+Five fixture-scope failures concern checked63/blue-style7/GreenClassic36/
+Henley pagination/Sand30graphic layers; Compare actually misses120standalone
+graphic groups (4083vs4203), and Today fresh-next-day retains its30s timeout.
+Parent owns Compare/Today, workers own fixture repairs. Registry-bound Action
+collection now proves original tee two generic cases/new ten29dedicated/
+zero goldens, with15guards/typecheck passing—not browser execution.
+No active publisher or Pages delivery; repaired r3qualification is pending.
+
+Living S254 records22:48:37.101+05:30: coherent15-file repair0452452 and new
+r2packet/source0efefe20f5a446766abbd62751df21b35bcdaf3c are committed/pushed/
+remote-verified by the parent; r1 remains unchanged. r2hash
+d8ac6b7824ce7574cc02953e7b3fb299a4d66d54529511bbee208605a1fda241 and
+1643source files/40products/full named scopes are independently read back,
+parent-reported. Later22:51:34.629readback finds test-only51820164293 failed:
+234domains/27files and environment1pass, then the first of81selected browser
+cases wrongly requires a template for a deliberately blocked graphic model;
+80cases and fresh Tools did not run. The22:58:08.487refinement binds only the
+legacy generic Action fixture to committed `onboarding/registry.json` IDs,
+retaining its entire body/assertions; no blocked photographs are manufactured.
+All29dedicated ten-item cases/inventory/fresh Tools remain required; worker
+proof of original two/new29collection is pending. Reviewed51820438382 is now
+confirmed completed/cancelled by native watch, with no qualification/deployment.
+Website51820016458 remains running; main stays frozen. Its CI list expects
+375cases/49files, not unfiltered379which includes four local audits; not passes.
+That default list leaves conditional legacy Action fixtures undefined when
+`VALET_ONBOARDING_IDS` is unset and remains useful/current.
+Initially missed private readbacks recover those existing IDs without duplicate
+dispatch. Remote main stays frozen during qualification; dispatch acceptance
+and active jobs are not browser passes or public delivery.
+
 Living S253 records22:30:46.604+05:30: both exactc248runs51816630879/
 51816630683 fail during environment browser collection because the collared
 fixture imports JSON without a type attribute. Independent log readback

@@ -11,6 +11,54 @@ predict what happens when two filters have no common result.
 
 ### Measure the lookup you changed
 
+A later owner-directed fast delivery gate changes release timing, not the
+meaning of algorithmic verification. Minimal passing non-garment tests may
+precede a public snapshot; they do not prove garment recipe completeness,
+Compare coverage or Today behavior. Full tests and observed fixes follow,
+with repairs delivered as another exact-source snapshot. Keep the
+measured input/key coverage and failed assertions tied to their actual
+source; do not relabel an untested mechanism because it is publicly served.
+The fast workflow implementation is still pending at this checkpoint. [S256]
+
+The completed Website failure separates stale fixture scope from actual
+completeness. Checked recipes grow54to63with the new plain bottom's nine
+inners; blue styles grow6to7. GreenClassic's green-jogger export grows1to36
+through35legal graphic compositions. Henley13versus12paginated cards and
+Sand's16pixel scope including30legal graphic layers likewise need deliberate
+fixture boundaries, not removal of current owned recipes. [S255]
+
+Compare is different: its dropdown has4083groups against the real4203,
+missing120standalone graphic groups. That is a runtime completeness defect,
+not a historical fixture to narrow. Today fresh-next-day's30s timeout remains
+an observed failure without a proven cause. Parent owns those two repairs;
+workers own four legacy fixtures and the Sand file. No completed repair or
+successor qualification is yet known. [S255]
+
+The registry-bound Action fixture now has actual collector regression proof:
+the original tee retains two generic cases, the ten new adapters retain29
+dedicated cases and zero legacy goldens. Fifteen guards/typecheck pass.
+This preserves appropriate test ownership without manufacturing unavailable
+models; collection still is not browser execution. [S255]
+
+The current generic onboarding case exposes the representation boundary
+again: a graphic tee can have exact keys, boards, ratings and exports while
+its faithful model remains deliberately unavailable. Requiring
+`#board-detail[data-template-key]` unconditionally fails the first selected
+browser case. The refined direction is narrower than a new blocked-metadata
+branch: the generic Action fixture assumes legacy prepared goldens and cargo/
+hoodie models, so only that fixture is bound to committed registry IDs.
+Its entire original body/assertions remain intact, while all29dedicated cases
+for the ten new adapters, inventory and fresh Tools remain required. Worker
+proof of original two/new29collection is pending; no blocked photograph is
+manufactured and no repaired browser pass is known. [S254]
+
+The r2packet independently reads back the same named exact scopes:
+258plain-black keys,51sand,169carpenter,22per shirt and168per graphic tee,
+840graphic keys in total. Its1643source-file/40product evidence and new packet
+hash identify this revision; r1is unchanged. Do not reuse an older packet's
+hash or alter historical judgments to make a successor look complete.
+These parent-reported readbacks still do not execute any browser case. [S254]
+
 A later historical-fixture repair has to preserve current admission rather
 than make both inputs smaller. Independent Website51816567577 reports
 12failed/29passed originalAction guards. The parent excludes only two later

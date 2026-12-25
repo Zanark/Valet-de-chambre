@@ -187,8 +187,9 @@ test('legacy Pages rejects stale deployments and ignores package-only publicatio
     'docs/journal/onboarding.md', 'TODO/01-onboarding.md', 'scripts/sync-tracking.py',
   ]) assert.ok(ignores(path), `${path} would unnecessarily trigger the legacy full audit`);
   assert.ok(!ignores('src/wardrobe.ts'), 'Runtime changes must retain legacy qualification');
-  assert.match(pages, /concurrency:\n  group: wardrobe-pages\n  cancel-in-progress: false/);
+  assert.match(pages, /concurrency:\n  group: wardrobe-full-tests\n  cancel-in-progress: false/);
   const deploy = pages.match(/^  deploy:\n([\s\S]*)/m)[1];
+  assert.match(deploy, /    concurrency:\n      group: wardrobe-pages\n      cancel-in-progress: false/);
   const guard = step(deploy, 'Reject stale source before deployment');
   assert.match(guard, /git ls-remote https:\/\/github\.com\/Zanark\/Valet-de-chambre\.git refs\/heads\/main \| cut -f1/);
   assert.match(guard, /if \[ "\$current_sha" != "\$GITHUB_SHA" \]; then[\s\S]*exit 1/);

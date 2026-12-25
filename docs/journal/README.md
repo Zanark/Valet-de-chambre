@@ -1,5 +1,61 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - The owner changed the delivery gate
+
+Living **v235-the-owner-changed-the-delivery-gate** records
+23:18:01.987+05:30 and the owner's correction:
+"how you work right now is seriously slowing me down".
+The owner authorizes fast latest-source deployment after minimal passing
+non-garment tests, permitting a not-fully-tested public snapshot followed by
+full tests/fixes/redeployment.
+
+Parent implementation of fast Pages/full-workflow deploy-only serialization
+is pending; full tests must not block the fast build. Main freshness/minimal
+permissions remain required. No implementation/dispatch/public success is
+claimed, and a public snapshot is not a fully qualified release. All260prior
+scenes/S255failures remain unchanged; localhost off/no new editorials or
+goldens/no frozen PDF/commit/push. TODO154append guidance goes to its owner,
+not a TODO edit by this documentation lane.
+
+## 25 December 2026 - Seven failures needed different repairs
+
+Living **v234-seven-failures-needed-different-repairs** records
+23:02:43.938+05:30: Website51820016458 completes failed, build succeeds/
+one of eight shards succeeds/115pass/six assertion failures/one timeout/
+rest not run/deploy skipped. Checked54→63, blue styles6→7, GreenClassic1→36,
+Henley13vs12pagination and Sand16plus30legal layers expose fixture scope.
+Compare4083vs4203misses120real standalone graphic groups; Today fresh-next-day
+retains30s timeout. Parent owns Compare/Today, workers own fixture repairs.
+
+Registry-bound Action fixture/collector regression now proves original tee
+two generic/new ten29dedicated/zero goldens, with15guards/typecheck passing.
+That is not browser execution. No active publisher/r2review cancelled/no new
+Pages; repair/new r3qualification pending. All259prior scenes and frozen/
+public-only/pose boundaries remain unchanged.
+
+## 25 December 2026 - The new runs already existed
+
+Living **v233-the-new-runs-already-existed** records22:48:37.101+05:30:
+15-file repair0452452 and new r2packet/source
+0efefe20f5a446766abbd62751df21b35bcdaf3c are pushed/remote-verified, with
+r1unchanged. r2hash/1643source files/40products and complete named scopes
+are recorded in S254 as independent readbacks reported by the parent.
+
+Later22:51:34.629readback finds test-only51820164293 failed after234domains/
+27files and environment1pass. The first of81selected browser cases requires a
+template for a deliberately unavailable graphic model;80and fresh Tools
+did not run. The22:58refinement binds only the legacy generic fixture to
+committed registry IDs, retaining its entire body/assertions and all29dedicated
+new-item cases/inventory/fresh Tools; original two/new29collection proof is
+pending. Reviewed51820438382 is now confirmed completed/cancelled by native
+watch, with no qualification/deployment;
+useful Website51820016458 remains running, main frozen. Its CI list expects
+375cases/49files, not unfiltered379including four local audits; no passes
+inferred. The default list does not define conditional legacy fixtures when
+`VALET_ONBOARDING_IDS` is unset and remains useful/current. No repair pass or
+blocked photograph is manufactured. Initial missed listings recovered IDs.
+No new scene; earlier failures and r1/frozen/public-only/pose boundaries remain.
+
 ## 25 December 2026 - The fixture could not load
 
 Living **v232-the-fixture-could-not-load** records22:30:46.604+05:30.

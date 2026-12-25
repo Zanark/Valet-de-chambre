@@ -11,6 +11,74 @@ or mistaking a green local build for a public website.
 
 ### Public-only delivery supersedes the local-host plan
 
+The owner explicitly changes the gate at23:18:01.987+05:30:
+"how you work right now is seriously slowing me down". A fast Action may
+deploy latest source after minimal passing non-garment tests, without waiting
+for full garment qualification. The owner accepts a not-fully-tested public
+snapshot followed by full tests, fixes and redeployment. This is new authority,
+not an unannounced weakening of an earlier gate or evidence that old failures
+passed. S255keeps the actual failed full Website result. [S256]
+
+Parent implementation is assigned a fast Pages workflow and deploy-only
+serialization in the full workflow, so long-running full tests cannot block
+the fast build. Main freshness and minimal permissions remain requirements.
+No workflow implementation, selected minimal test list, dispatch or actual
+deployment result has been reported yet. Do not invent those details or
+create new editorials/goldens to meet the accelerated schedule.
+
+An actual fast public snapshot and a fully qualified release now need distinct
+receipts. Record exact source, actual passing minimal tests and actual public
+delivery for the former; record full executed coverage/failures and later
+fix/redeploy source for the latter. Public availability alone proves neither
+complete garment behavior nor repaired Compare/Today. Localhost stays off;
+this documentation lane does not commit, push, operate hosts or render PDFs.
+
+Full Website51820016458 now completes failed: build succeeds, only one of
+eight shards succeeds,115cases pass/six assertions fail/one times out, and
+the remainder do not run. Deployment is skipped. Five stale fixture-scope
+mismatches, Compare's missing120standalone graphic groups and Today's fresh
+next-day30s timeout are separate responsibilities, not one reassuring count.
+The seven specific failures are recorded in S255; no complete375-case result
+or hidden timeout cause is inferred.
+
+The Action worker's registry-bound generic fixture and actual collector
+regression now prove original two/new29dedicated/zero legacy golden cases,
+with15guards and typecheck passing. That closes the earlier collection-proof
+gap without producing blocked photographs or qualifying executed browser
+journeys. Parent owns Compare/Today, workers own fixture corrections, and
+new r3qualification remains pending. There is no active publisher: r2review
+is cancelled and no new Pages delivery occurred. Earlier failures, packet
+identities and frozen/public-only/pose boundaries remain intact. [S255]
+
+The next coherent cycle publishes15-file repair0452452 and new r2packet/
+source0efefe20f5a446766abbd62751df21b35bcdaf3c, parent-verified remotely.
+r1remains unchanged. At the initial22:48checkpoint the two test runs were
+active and reviewed51820438382 was concurrency-pending. The later22:51readback
+finds test-only51820164293 failed after234domains/27files and environment1pass.
+Its first of81selected browser cases requires a template key for a deliberately
+unavailable graphic model;80cases and fresh Tools did not run. The later
+22:58direction binds only the legacy generic fixture to committed
+`onboarding/registry.json` IDs because it assumes prepared goldens and cargo/
+hoodie models. Retain the entire existing body/assertions and all29dedicated
+new-item cases/inventory/fresh Tools; do not manufacture blocked photographs.
+The worker's original two/new29collection proof remains pending. [S254]
+
+The superseded reviewed run is now confirmed completed/cancelled by native
+watch, with no qualification or deployment.
+Useful Website51820016458 remains running; main must not advance while active.
+The CI full Website list expects375cases across49files; unfiltered379includes
+four local-audit cases. With `VALET_ONBOARDING_IDS` unset, that default list
+does not define the conditional legacy Action fixture cases and remains useful/
+current. This is expected collection coverage, not375passes or successful
+browser qualification. No successor or new Pages result is known.
+
+Initial immediate private readbacks did not find the newly created runs.
+The parent recovered their existing exact identities instead of dispatching
+duplicates. A delayed listing therefore stays a visibility problem, not proof
+that acceptance failed. Preserve the accepted run and its later actual state;
+do not change source or publish another candidate while the frozen cycle
+is still qualifying. Earlier failures keep their separate source/run identities.
+
 Both exactc248dispatches51816630879/51816630683 subsequently fail at
 environment browser collection: `collared-shirts.spec.ts` imports JSON without
 the required type attribute. Independent exact-log reconciliation confirms

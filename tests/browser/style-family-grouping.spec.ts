@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { shacketOuters } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
+import blueIvoryStyle from '../../src/blue-ivory-check-style.json' with { type: 'json' };
+import { deepBlackJeansEntries, deepBlackJeansId } from '../../src/deep-black-straight-jeans-data';
 import { enter, openStyle } from './viewport-helpers';
 
 for (const width of [1440, 390]) {
@@ -26,9 +28,18 @@ for (const width of [1440, 390]) {
     }
     await outer.selectOption('blue-ivory-checked-shacket');
     const blue = autumn.locator('[data-shacket-panel="blue-ivory-checked-shirt"]');
-    expect(await blue.locator('[data-gallery-bottom] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
+    const blueBottoms = await blue.locator('[data-gallery-bottom] option').evaluateAll(options =>
+      options.map(option => (option as HTMLOptionElement).value));
+    expect(blueBottoms.filter(bottomId => bottomId !== deepBlackJeansId).sort())
       .toEqual(['black-cargos', 'blue-grey-carpenter-jeans', 'blue-jeans', 'deep-charcoal-cargos', 'indigo-cargo-jeans', 'light-grey-jeans']);
+    expect(blueBottoms.sort()).toEqual([...blueIvoryStyle.bottomIds, deepBlackJeansId].sort());
     await expect(autumn.locator('[data-blue-ivory-mode],[data-olive-check-mode]')).toHaveCount(0);
+    await blue.locator('[data-gallery-shirt]').selectOption('white-tee');
+    await blue.locator('[data-gallery-bottom][data-trouser-kind="jeans"]').selectOption(deepBlackJeansId);
+    for (const sleeve of ['', '-rolled']) {
+      await expect(blue.locator(`[data-style="blue-ivory-jeans${sleeve}"]`))
+        .toHaveAttribute('data-outfit-key', `white-tee--${deepBlackJeansId}--outer-${blueIvoryStyle.id}`);
+    }
     await blue.locator('[data-gallery-shirt]').selectOption('konoha-leaf-long-sleeve');
     await blue.locator('[data-gallery-bottom][data-trouser-kind="cargo"]').selectOption('black-cargos');
     await expect(blue.locator('[data-style="blue-ivory-cargo"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket');
@@ -43,9 +54,14 @@ for (const width of [1440, 390]) {
     await expect(olive.locator('[data-gallery-tuck]')).toHaveCount(0);
     await expect(olive.locator('[data-style="olive-check-open-rolled"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-olive-black-checked-shacket');
     const recipes = outfitCatalogue().flatMap(group => group.variants);
-    for (const [id, count] of [['blue-ivory-checked-shacket', 54], ['olive-black-checked-shacket', 9]] as const) {
-      expect(recipes.filter(recipe => recipe.supportedByApp && recipe.garmentIds.includes(id))).toHaveLength(count);
-    }
+    const blueRecipes = recipes.filter(recipe => recipe.supportedByApp && recipe.garmentIds.includes(blueIvoryStyle.id));
+    expect(blueRecipes.filter(recipe => blueIvoryStyle.bottomIds.includes(recipe.garmentIds.at(-1)!))).toHaveLength(54);
+    expect(blueRecipes.map(recipe => recipe.key).sort()).toEqual(blueIvoryStyle.innerIds.flatMap(topId =>
+      [...blueIvoryStyle.bottomIds, deepBlackJeansId].map(bottomId => `${topId}--${blueIvoryStyle.id}--${bottomId}--layered`)).sort());
+    expect(blueRecipes.filter(recipe => recipe.garmentIds.at(-1) === deepBlackJeansId)
+      .flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(Object.keys(deepBlackJeansEntries[0].compositions)
+        .filter(key => key.endsWith(`--outer-${blueIvoryStyle.id}`)).sort());
+    expect(recipes.filter(recipe => recipe.supportedByApp && recipe.garmentIds.includes('olive-black-checked-shacket'))).toHaveLength(9);
     expect(errors).toEqual([]);
   });
 

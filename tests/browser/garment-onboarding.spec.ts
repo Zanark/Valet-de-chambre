@@ -2,6 +2,7 @@ import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator } from '@playwright/test';
 import registeredTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
+import { wardrobe } from '../../src/wardrobe';
 import { boardCard, click, enter, explorePiece, setTheme } from './viewport-helpers';
 
 async function expectDuskyBlue(template: Locator): Promise<void> {
@@ -132,7 +133,23 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     await page.locator('#board-garment').selectOption(garmentId);
     await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.existingHenleyGroups + wardrobeCounts.cosplayInnerGroups(garmentId)} of ${wardrobeCounts.groups} combinations`);
     await page.locator('#board-mode').selectOption('long');
-    await expect(page.locator('#board-grid .board-card')).toHaveCount(wardrobeCounts.ordinaryBottoms);
+    const expectedBoardKeys = wardrobe.filter(garment => garment.category === 'bottom'
+      && ['jeans', 'cargo', 'pleated-jogger'].includes(garment.model))
+      .map(bottom => `${garmentId}--${bottom.id}--tucked`);
+    expect(expectedBoardKeys).toHaveLength(wardrobeCounts.ordinaryBottoms);
+    const boardPages = await page.locator('#boards-page option').evaluateAll(options =>
+      options.map(option => (option as HTMLOptionElement).value));
+    expect(boardPages).toEqual(Array.from({ length: Math.ceil(expectedBoardKeys.length / 12) }, (_, index) => String(index)));
+    const displayedKeys: string[] = [];
+    for (const [index, value] of boardPages.entries()) {
+      await page.locator('#boards-page').selectOption(value);
+      const cards = page.locator('#board-grid .board-card');
+      await expect(cards).toHaveCount(Math.min(12, expectedBoardKeys.length - index * 12));
+      displayedKeys.push(...await page.locator('#board-grid [data-open-board]').evaluateAll(buttons =>
+        buttons.map(button => button.getAttribute('data-open-board')!)));
+    }
+    expect(displayedKeys.sort()).toEqual(expectedBoardKeys.sort());
+    expect(new Set(displayedKeys).size).toBe(expectedBoardKeys.length);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     await click(page, await boardCard(page, `${garmentId}--black-cargos--tucked`));
     const template = page.locator('#board-detail [data-template-key]');

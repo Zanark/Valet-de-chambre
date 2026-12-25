@@ -7,6 +7,8 @@ type Side = 'left' | 'right';
 
 export class OutfitComparison {
   private readonly recipes = outfitBoardRecipes();
+  private readonly recipesByKey = new Map(this.recipes.map(recipe => [recipe.key, recipe]));
+  private readonly representativeKeys = new Map<string, string>();
   private readonly selected: Record<Side, OutfitBoardRecipe>;
 
   constructor(private readonly root: HTMLElement, private readonly photoFor: (id: string) => string | undefined,
@@ -17,8 +19,9 @@ export class OutfitComparison {
       right: this.recipes.find(recipe => recipe.images && recipe.garmentIds.join('--') !== left.garmentIds.join('--'))!,
     };
     const combinations = outfitCatalogue().map(group => group.variants.find(recipe => recipe.images) ?? group.variants[0]);
-    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'mandarin', 'colored-shirts', 'shacket-shirt', 'skater', 'layered', 'cosplay'] as const).map(mode =>
-      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'mandarin' ? 'Mandarin Collar Full Sleeve Shirts' : mode === 'colored-shirts' ? 'Colored Shirts' : mode === 'shacket-shirt' ? 'Shacket shirts' : mode === 'skater' ? 'Skater fashion' : mode === 'cosplay' ? 'Cosplay' : 'Layered'}">${combinations.filter(recipe => outfitComposition(recipe) === mode).map(recipe =>
+    for (const recipe of combinations) this.representativeKeys.set(recipe.garmentIds.join('--'), recipe.key);
+    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'mandarin', 'colored-shirts', 'shacket-shirt', 'skater', 'layered', 'cosplay', 'graphic-tees'] as const).map(mode =>
+      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'mandarin' ? 'Mandarin Collar Full Sleeve Shirts' : mode === 'colored-shirts' ? 'Colored Shirts' : mode === 'shacket-shirt' ? 'Shacket shirts' : mode === 'skater' ? 'Skater fashion' : mode === 'cosplay' ? 'Cosplay' : mode === 'graphic-tees' ? 'Graphic Tees' : 'Layered'}">${combinations.filter(recipe => outfitComposition(recipe) === mode).map(recipe =>
         `<option value="${recipe.key}">${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
     root.innerHTML = `<header class="compare-heading"><div><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2></div>
       <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="preview">Model photos and colour previews</option><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>
@@ -35,12 +38,12 @@ export class OutfitComparison {
       this.reflectChoice(side);
       root.querySelector<HTMLSelectElement>(`#compare-${side}`)!.addEventListener('change', event => {
         const key = (event.currentTarget as HTMLSelectElement).value;
-        this.selected[side] = this.recipes.find(recipe => recipe.key === key)!;
+        this.selected[side] = this.recipesByKey.get(key)!;
         this.renderSide(side);
         this.renderStatus();
       });
       root.querySelector<HTMLSelectElement>(`#compare-${side}-hem`)!.addEventListener('change', event => {
-        this.selected[side] = this.recipes.find(recipe => recipe.key === (event.currentTarget as HTMLSelectElement).value)!;
+        this.selected[side] = this.recipesByKey.get((event.currentTarget as HTMLSelectElement).value)!;
         this.renderSide(side); this.renderStatus();
       });
     }
@@ -67,8 +70,7 @@ export class OutfitComparison {
   private reflectChoice(side: Side): void {
     const selected = this.selected[side];
     const choice = this.root.querySelector<HTMLSelectElement>(`#compare-${side}`)!;
-    const representative = [...choice.options].find(option => this.recipes.find(recipe => recipe.key === option.value)!.garmentIds.join('--') === selected.garmentIds.join('--'));
-    choice.value = representative!.value;
+    choice.value = this.representativeKeys.get(selected.garmentIds.join('--'))!;
   }
 
   private renderSide(side: Side): void {
@@ -87,8 +89,9 @@ export class OutfitComparison {
     result.innerHTML = `<div class="compare-art">${model
       ? outfitQuickLook(recipe)
       : outfitBoard(recipe, this.photoFor)}</div>`;
+    const pending = Boolean(result.querySelector('.style-preview-pending'));
     const standalone = standaloneCosplayFor(recipe.garmentIds[0]);
-    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? recipe.cosplayId === 'naruto' || recipe.cosplayId === 'ben-10-alien-force' ? 'Unchanged shared photograph / approximate construction and fit' : 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
+    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? pending ? 'Model preview unavailable / garment references retained' : recipe.cosplayId === 'naruto' || recipe.cosplayId === 'ben-10-alien-force' ? 'Unchanged shared photograph / approximate construction and fit' : 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
       <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>${model ? outfitTemplateNote(recipe) : ''}${standalone ? `<p>${standalone.note}</p>` : ''}`;
     renderOutfitTemplates(result);

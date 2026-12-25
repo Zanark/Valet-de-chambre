@@ -7,6 +7,8 @@ import naruto from '../../src/naruto-style.json' with { type: 'json' };
 import kakashi from '../../src/kakashi-style.json' with { type: 'json' };
 import { standaloneCostumeLooks } from '../../src/standalone-cosplay';
 import { cosplayHems } from '../../src/cosplay-hems';
+import { graphicTeeEntries } from '../../src/graphic-tees-data';
+import { outfitGarmentIds, outfitKey, validOutfit, type Outfit } from '../../src/wardrobe';
 import { bounds, choosePieces, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
 
 const bases: Record<string, { masks: { top?: string; bottom?: string } }> = templates;
@@ -348,7 +350,32 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
   expect(handoff.preferences.saved).toContainEqual(expect.objectContaining({
     topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers',
   }));
-  expect(handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === 'green-cargo-joggers')).toHaveLength(1);
+  const greenChoices: { key: string; outfit: Outfit; garmentIds: string[]; personalRating: number | null;
+    artworkAvailable: boolean; template: unknown; modelPreview: unknown }[] =
+    handoff.outfitChoices.filter((look: { outfit: Outfit }) => look.outfit.bottomId === 'green-cargo-joggers');
+  const classicKey = 'black-henley--green-cargo-joggers--outer-ben-ten-classic-half-sleeve';
+  const classicChoices = greenChoices.filter(choice => choice.outfit.outerId === 'ben-ten-classic-half-sleeve');
+  expect(classicChoices).toHaveLength(1);
+  expect(classicChoices[0]).toMatchObject({ key: classicKey, personalRating: 4,
+    outfit: { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' } });
+  expect(classicChoices.some(choice => choice.outfit.topId === 'charcoal-tee')).toBe(false);
+  const graphicKeys = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+    .filter(key => key.split('--')[1] === 'green-cargo-joggers');
+  const graphicChoices = greenChoices.filter(choice => graphicKeys.includes(choice.key));
+  expect(graphicChoices.map(choice => choice.key).sort()).toEqual([...graphicKeys].sort());
+  expect(greenChoices.map(choice => choice.key).sort()).toEqual([classicKey, ...graphicKeys].sort());
+  for (const choice of graphicChoices) {
+    expect(validOutfit(choice.outfit)).toBe(true);
+    expect(outfitKey(choice.outfit)).toBe(choice.key);
+    expect(choice.garmentIds).toEqual(outfitGarmentIds(choice.outfit));
+    expect(choice.outfit.outerId).toBeUndefined();
+    expect(choice.personalRating).toBeNull();
+    expect(choice.artworkAvailable).toBe(false);
+    expect(choice.template).toBeNull();
+    expect(choice.modelPreview).toMatchObject({ status: 'blocked-no-qualified-print-preserving-base',
+      family: null, sourcePhoto: null, graphicTeeHem: 'untucked',
+      innerHem: choice.outfit.layered ? 'tucked' : null, generatedImageFiles: 0 });
+  }
   expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) =>
     look.cosplayId && look.cosplayId !== 'spider-man-stitched')).toHaveLength(cosplayVariantCount);
   await page.keyboard.press('Escape');

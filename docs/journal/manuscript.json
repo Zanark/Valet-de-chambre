@@ -3,12 +3,27 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v232-the-fixture-could-not-load",
+  "edition": "v235-the-owner-changed-the-delivery-gate",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-25T22:32:25.722+05:30",
-  "scopeNote": "Current v232 source cutoff22:32:25.722+05:30 reconciles the existing22:30:46.604scene without adding a scene: exact logs independently confirm bothc248test-only51816630879/reviewed publish51816630683 completed234domain tests across27files, then failed environment browser collection on missing collared-fixture JSON type attribute. Parent import repair/typecheck pass and no-host Playwright collection379cases49files/alltenIDs29exact cases, not browser passes. Independent Website51816567577 originalAction12failed29passed; historical fixture excludes only two later denim additions, new real-current regression requires four exact hems, Action42/42pass with no runtime/controller/deadline/retry/gate change. Guided tutorial51816567928 succeeds independently. Successful successor/Pages/public delivery pending. Preserve all257prior scenes/sources/coverage, original S240/v222/frozen PDFs/37-diagram/shared-Mesh/paused-pose/human-appearance limits and public-only/no owner's-PC localhost. No docs-lane host/test/commit/push/dispatch/render/frozen-input/context/social/tracking action.",
+  "cutoff": "2026-12-25T23:18:01.987+05:30",
+  "scopeNote": "Current v235 cutoff23:18:01.987+05:30: OWNER explicitly changes gate after correction 'how you work right now is seriously slowing me down'. Authorizes fast latest-source Action deployment after minimal passing non-garment tests, permitting not-fully-tested public snapshot then fulltests/fix/redeploy. Parent fastPages/fullworkflow deploy-only serialization implementation pending until report; fullsuite cannot block fastbuild. Preserve mainfreshness/minimalpermissions, no new editorials/goldens, localhostoff. Authority not implemented/dispatched/deployed success; fastpublic snapshot distinct from fullyqualified release. Preserve all260prior scenes/sources/coverage, S255seven failures/packet/r1/invalidprivate evidence, original S240/v222/frozen PDF/37-diagram/shared-Mesh/paused-pose/human-appearance limits. No docs-lane host/test/commit/push/render/dispatch/frozen-input/context/social/TODO action.",
   "sources": [
+    {
+      "id": "the-owner-changed-the-delivery-gate",
+      "path": "docs/book/SOURCES.md",
+      "description": "S256; owner23:18:01.987+05:30 instruction/actual correction 'how you work right now is seriously slowing me down'. Explicit fast Action latest-source deploy after minimal passing non-garment tests, permits not-fully-tested public snapshot then fulltests/fix/redeploy. Parent implements fastPages and fullworkflow deploy-only serialization so fullsuite cannot block fastbuild; implementation pending until actual report. Preserve mainfreshness/minimalpermissions, no new editorials/goldens, localhostoff. No implementation/dispatch/deploy success inferred; snapshot not fullyqualified. Prior S255failures history; parent ownsTODO154, concise append handoff only."
+    },
+    {
+      "id": "seven-failures-needed-different-repairs",
+      "path": "docs/book/SOURCES.md",
+      "description": "S255; parent23:02:43.938+05:30 handoff. Website51820016458 completedFAILED:buildsuccess/oneof8shardssuccess/115passed6assertionfailed1timedOut/restnotrun/deployskipped. Seven actual failures checked54to63newplainnineinners, blue styles6to7, GreenClassic greenjogger exportedchoice1to36because35graphic scope, Henley13vs12paginated cards, Sand16pixel scope polluted30legalGraphic layers, Compare4083vs4203missing120standalone Graphic groups, Today freshnextday30s timeout. Parent Compare/Today, legacyworker fourfixtures/Sandworker ownfile. Actionsworker fixed registry-bound legacygoldens+actualcollector regression originaltee2generic/newten29dedicated0golden;15guards/typecheckpass. Noactivepublisher/r2reviewcancelled/noPagesdelivery; repairs/newr3qualification pending. Parent-reported,no docs-lane execution/timeout cause/frozen change."
+    },
+    {
+      "id": "the-new-runs-already-existed",
+      "path": "docs/book/SOURCES.md",
+      "description": "S254; parent22:48handoff/22:51failure/22:58:08.487refinement.15-file0452452/r2source0efefe20f5a446766abbd62751df21b35bcdaf3c pushed/verified,r1unchanged; r2SHA-256 d8ac6b7824ce7574cc02953e7b3fb299a4d66d54529511bbee208605a1fda241;1643source40products258plain51sand169carpenter22eachshirt168eachtee840total retained. Test-only51820164293 failed234domains27files/environment1pass then first of81browsercases,80notrun/Toolsnotrun. Refined repair ONLYbounds genericAction fixture to committed onboarding/registry.json IDs because it assumes legacy .local/prepared goldens/cargo/hoodie models; retain entirebody/assertions, no blockedphotos manufactured. TennewIDs retain29dedicatedcases/inventory/freshTools; worker original2/new29collection proof pending. Reviewed51820438382 nativewatch-confirmed completed/cancelled,no qualification/deployment. Useful/current Website51820016458/default375expected49files doesnotdefine conditionallegacyfixture cases when VALET_ONBOARDING_IDS unset; unfiltered379includes4local audits,notpasses. Existing IDs recovered withoutduplicates; main frozen whileactive. Parent-reported,no docs-lane execution."
+    },
     {
       "id": "the-fixture-could-not-load",
       "path": "docs/book/SOURCES.md",
@@ -1106,6 +1121,24 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-the-owner-changed-the-delivery-gate"],
+      "locator": "Explicit owner correction/new fast delivery authority and pending parent workflow implementation",
+      "note": "Preserve all260earlier scenes and actual failures. New gate affects timing, not truth of qualification; no workflow/dispatch/deployment result or invented minimal selectors.",
+      "sourceId": "the-owner-changed-the-delivery-gate"
+    },
+    {
+      "entryIds": ["vdc-seven-failures-needed-different-repairs"],
+      "locator": "Actual completed failed Website/seven-failure taxonomy and corrected registry-bound collector checkpoint",
+      "note": "Preserve all259earlier scenes and failures. Five fixture-scope mismatches distinct from real Compare completeness and Today timeout; guards/collection not browser passes, no active publisher/new Pages.",
+      "sourceId": "seven-failures-needed-different-repairs"
+    },
+    {
+      "entryIds": ["vdc-the-new-runs-already-existed"],
+      "locator": "New coherent repair/r2packet source and independent readbacks, exact active/pending run identities and delayed-listing recovery",
+      "note": "Preserve all258earlier scenes/r1/failures. Same scene: failed234domain/environment1then1of81browser outcome; refined legacy-registry fixture scope retains original body/new29dedicated cases, proof pending. Reviewed cancellation confirmed withoutqualification;375default list conditional-fixture limits and useful Website/main freeze retained.",
+      "sourceId": "the-new-runs-already-existed"
+    },
     {
       "entryIds": ["vdc-the-fixture-could-not-load"],
       "locator": "Actual two failed exact-source runs, missing JSON attribute/collection-only repair and separate historical guard/tutorial outcomes",
@@ -3018,6 +3051,58 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-owner-changed-the-delivery-gate",
+      "when": "2026-12-25T23:18:01.987+05:30",
+      "heading": "The owner changed the delivery gate",
+      "paragraphs": [
+        "The owner corrected the development process directly: \"how you work right now is seriously slowing me down\". The response was an explicit change of authority, not a claim that the seven failures had disappeared. The owner wanted a fast Action to deploy latest source after minimal passing non-garment tests, even if the resulting public snapshot had not yet completed full qualification.",
+        "Full tests, observed fixes and redeployment would follow that snapshot. A publicly available build could therefore be useful without being called fully qualified. The failed Website result and pending Compare, Today and fixture repairs kept their own evidence; the new delivery gate did not rewrite them as successes.",
+        "The parent was assigned fast Pages workflow implementation and deploy-only serialization for the full workflow, so the full suite could not hold up the fast build. Main freshness and minimal permissions still had to be preserved. Implementation was pending until an actual report; no minimal test selector, dispatch or public result was invented. Localhost stayed off, no new editorials or goldens were authorized, and the living documentation did not become a commit, push or frozen PDF."
+      ],
+      "evidence": [{"sourceId": "the-owner-changed-the-delivery-gate", "locator": "Owner's exact correction/explicit fast snapshot gate and pending parent implementation assignment"}],
+      "capabilities": [
+        {"state": "planned", "text": "Owner authorizes fast latest-source deployment after minimal passing non-garment tests, followed by fulltests/fix/redeploy; parent workflow implementation pending."},
+        {"state": "limited", "text": "Public snapshot distinct from fullyqualified release; mainfreshness/minimalpermissions preserved, no actual workflow/dispatch/deploy result reported."},
+        {"state": "limited", "text": "S255failures retained; localhost off/no new editorials/goldens/frozen PDF/commit/push. TODO154remains parent-owned."}
+      ]
+    },
+    {
+      "id": "vdc-seven-failures-needed-different-repairs",
+      "when": "2026-12-25T23:02:43.938+05:30",
+      "heading": "Seven failures needed different repairs",
+      "paragraphs": [
+        "The useful full Website run51820016458 completed failed. Its build succeeded, but only one of eight shards succeeded;115cases passed, six assertions failed and one timed out, with the rest not run. Deployment was skipped. The earlier375-case list had described expected coverage, not what this run had achieved.",
+        "Five failures needed fixture scope to catch up with the owned catalogue. Checked recipes had grown from54to63because the new plain bottom brought nine inners, and blue styles from six to seven. GreenClassic's green-jogger export had grown from one choice to36through35legal graphic combinations. The GreenHenley13-versus12paginated card mismatch and Sand's16pixel scope including30legal graphic layers also needed deliberate test boundaries. Those failures were not permission to remove newly legal garments or layers.",
+        "Compare was a different problem: its dropdown showed4083groups against the real4203, missing120standalone graphic groups. That was actual runtime incompleteness. Today's fresh-next-day journey still hit its30-second timeout, without a proven cause to record. The parent owned Compare and Today; the legacy worker owned four fixtures and the Sand worker its file. No completed repairs or new r3qualification had yet been established.",
+        "The Action fixture checkpoint did close one earlier gap. The worker fixed registry-bound legacy goldens and added a real collector regression: the original tee retained two generic cases, while the ten new adapters retained29dedicated cases and zero goldens. Fifteen guards and typechecking passed, not executed browser journeys. The reviewed r2run was cancelled, no publisher remained active and no new Pages delivery occurred. The diary could distinguish that useful corrected collection from the seven failures still needing their own repairs."
+      ],
+      "evidence": [{"sourceId": "seven-failures-needed-different-repairs", "locator": "Completed failed Website115/6/1, exact seven-failure taxonomy and original2/new29collector/15guard checkpoint"}],
+      "capabilities": [
+        {"state": "limited", "text": "Website51820016458 failed:buildsuccess/oneof8shardssuccess/115pass6assertionfail1timeout/restnotrun/deployskipped; no375-case pass."},
+        {"state": "limited", "text": "Five fixture-scope repairs plus real Compare missing120groups and Today30s timeout pending; no cause or repaired successor inferred."},
+        {"state": "verified", "text": "Parent reports registry-bound Action collector originaltee2generic/newten29dedicated0golden and15guards/typecheckpass, not browser execution. No active publisher/new Pages; r3qualification pending."}
+      ]
+    },
+    {
+      "id": "vdc-the-new-runs-already-existed",
+      "when": "2026-12-25T22:48:37.101+05:30",
+      "heading": "The new runs already existed",
+      "paragraphs": [
+        "The next repair cycle had a new source and packet identity. The parent committed and pushed the coherent15-file repair0452452, then the r2packet/source0efefe20f5a446766abbd62751df21b35bcdaf3c, with remote equality verified. r1stayed unchanged. The new packet's hash,1643source files,40products and exact scopes were independently read back:258plain-black keys,51sand,169carpenter,22per shirt and168per graphic tee,840graphic keys in total. These were source and packet results, not the visitor's new website.",
+        "The immediate private listings initially missed the newly created runs. Rather than dispatching again, the parent recovered the existing exact identities. Test-only51820164293 and automatic Website51820016458 were in progress; reviewed51820438382 was waiting on shared wardrobe-pages concurrency. The run had been accepted even though the first readback had not seen it. That delay did not justify a duplicate dispatch.",
+        "Remote main stayed frozen while qualification ran. Active jobs and an accepted reviewed-publication request still did not establish browser passes, Pages completion or public delivery. The diary retained the previous failures and the unchanged r1packet beside this new cycle, without committing its new living sources, reopening localhost or rebuilding any frozen edition.",
+        "The later22:51readback found test-only51820164293 failed after234domain tests across27files and one environment pass. Its first of81selected browser cases required a template key for a new graphic tee whose faithful model was deliberately unavailable;80cases and fresh Tools did not run. The parent was reading the exact test and render metadata for an explicit blocked-model branch, retaining available-template assertions and board, key, export and rating checks. Reviewed51820438382 was superseded and cancellation requested, not confirmed at that earlier checkpoint. Useful Website51820016458 remained running, so main stayed frozen. The CI full Website list expected375cases across49files; unfiltered379included four local audits. That clarified collection scope without inventing browser passes or another dispatch.",
+        "At22:58native watch confirmed reviewed51820438382 completed and cancelled, with no qualification or deployment. The repair direction also narrowed: the generic Action fixture assumed legacy prepared goldens and cargo or hoodie models, so only that fixture would be bound to committed onboarding/registry.json IDs. Its entire original body and assertions would remain; all29dedicated cases for the ten new adapters, inventory and fresh Tools would still be required. The worker still needed to prove original two and new29collection, so no fix pass was recorded and no blocked photographs were manufactured. The default Website list did not define those conditional legacy fixtures when VALET_ONBOARDING_IDS was unset; it remained useful and current without claiming their execution."
+      ],
+      "evidence": [{"sourceId": "the-new-runs-already-existed", "locator": "Exact r2source/hash/readbacks, active/pending runs and recovered existing dispatch identities"}],
+      "capabilities": [
+        {"state": "verified", "text": "Parent reports15-file0452452repair/r2source0efefe20 pushed/remote-equal and independent1643source/40product/full-scope readbacks; r1unchanged."},
+        {"state": "limited", "text": "Test-only failed234domains27files/environment1pass then1of81browsercases/80notrun/Toolsnotrun. Refined legacy-registry generic fixture scope keeps entirebody/new29dedicated/inventory/Tools; original2/new29proof pending, no repair pass."},
+        {"state": "verified", "text": "Parent reports reviewed51820438382 nativewatch-confirmed completed/cancelled without qualification/deployment. Useful/current defaultWebsite375expected49files excludes conditionallegacyfixtures when VALET_ONBOARDING_IDS unset; not passes."},
+        {"state": "limited", "text": "Remote main frozen during qualification; no docs-lane commit/push/render/host/frozen-input or pose change."}
+      ]
+    },
     {
       "id": "vdc-the-fixture-could-not-load",
       "when": "2026-12-25T22:30:46.604+05:30",
