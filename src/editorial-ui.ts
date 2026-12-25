@@ -145,10 +145,11 @@ export function setupEditorialUI(root: HTMLElement, options: EditorialOptions): 
         }
         const time = document.createElement('time');
         time.dateTime = release.date.toISOString();
-        time.textContent = new Intl.DateTimeFormat('en-GB', {
+        const inIndia = new Intl.DateTimeFormat('en-GB', {
           day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
-          timeZone: 'UTC', timeZoneName: 'short',
+          timeZone: 'Asia/Kolkata',
         }).format(release.date);
+        time.textContent = `${inIndia} IST`;
         releaseDate.replaceChildren(release.kind === 'deployed' ? 'Last deployed: ' : 'Release built: ', time);
       });
     }

@@ -154,7 +154,7 @@ test('options support keyboard entry, Escape, outside dismissal and dialog retur
 
 const releaseFixture = {
   sourceSha: 'a'.repeat(40),
-  builtAt: '2026-01-20T17:03:00.000Z',
+  builtAt: '2026-01-20T19:00:00.000Z',
   workflowUrl: 'https://github.com/Zanark/Valet-de-chambre/actions/runs/1234',
 };
 const deploymentsApi = 'https://api.github.com/repos/Zanark/Valet-de-chambre/deployments';
@@ -168,16 +168,16 @@ test('options show a verified Pages release date directly above Editor’s note 
   await page.route(`${deploymentsApi}**`, route => {
     const url = new URL(route.request().url());
     const deployments = [2, 1].map(id => ({
-      id, sha: releaseFixture.sourceSha, environment: 'github-pages', created_at: '2026-01-20T17:04:00Z',
+      id, sha: releaseFixture.sourceSha, environment: 'github-pages', created_at: '2026-01-20T19:04:00Z',
     }));
     const status = {
       state: 'success', environment: 'github-pages', environment_url: 'https://zanark.github.io/Valet-de-chambre/',
-      created_at: '2026-01-20T17:05:06Z', updated_at: '2026-01-21T08:00:00Z',
+      created_at: '2026-01-20T19:05:06Z', updated_at: '2026-01-21T08:00:00Z',
       log_url: `${releaseFixture.workflowUrl}/job/5678`,
     };
     let json: unknown;
     if (url.pathname.endsWith('/2/statuses')) {
-      json = [{ ...status, log_url: status.log_url.replace('/1234/', '/1235/'), created_at: '2026-01-20T18:00:00Z' }];
+      json = [{ ...status, log_url: status.log_url.replace('/1234/', '/1235/'), created_at: '2026-01-20T20:00:00Z' }];
     } else if (url.pathname.endsWith('/1/statuses')) {
       json = [{ ...status, state: 'inactive', created_at: '2026-01-21T08:00:00Z' }, status];
     } else {
@@ -198,8 +198,8 @@ test('options show a verified Pages release date directly above Editor’s note 
     await page.setViewportSize(viewport);
     await toggle.focus(); await page.keyboard.press('ArrowDown');
     const status = panel.getByRole('status').and(row);
-    await expect(status).toHaveText('Last deployed: 20 Jan 2026, 17:05 UTC');
-    await expect(status.locator('time')).toHaveAttribute('datetime', '2026-01-20T17:05:06.000Z');
+    await expect(status).toHaveText('Last deployed: 21 Jan 2026, 00:35 IST');
+    await expect(status.locator('time')).toHaveAttribute('datetime', '2026-01-20T19:05:06.000Z');
     await expect(panel.locator('.editorial-menu-release-date + #about-button')).toBeFocused();
     const [box, menu] = await Promise.all([status.boundingBox(), panel.boundingBox()]);
     expect(box!.x).toBeGreaterThanOrEqual(0);
@@ -220,7 +220,7 @@ test('options distinguish a build timestamp from a deployment and show when neit
   await page.goto('./'); await enter(page); await openOptions(page);
   const status = page.getByRole('region', { name: 'Magazine options' })
     .getByRole('status').and(page.locator('.editorial-menu-release-date'));
-  await expect(status).toHaveText('Release built: 20 Jan 2026, 17:03 UTC');
+  await expect(status).toHaveText('Release built: 21 Jan 2026, 00:30 IST');
   await expect(status.locator('time')).toHaveAttribute('datetime', releaseFixture.builtAt);
 
   await page.unroute('**/release-status.json');
