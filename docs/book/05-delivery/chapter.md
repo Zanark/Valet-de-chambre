@@ -11,6 +11,43 @@ or mistaking a green local build for a public website.
 
 ### Public-only delivery supersedes the local-host plan
 
+Actual test-only51813652372 now reports227passes/five failures and reaches
+no browser stage. Website51813578482 remains failed on the original selector
+guard; local committed792279f has not been pushed. Neither a dispatched run
+nor227passing unit cases qualifies unexecuted browser identities. [S251]
+
+The parent's subsequent runtime/targeted repairs report37of38passing cases,
+with the remaining life-order assertion corrected afterward; no later full
+rerun is known. Adapter coverage independently returns to168keys per graphic
+tee/840total under14guards. The incomplete24-per-tee packet stays ignored
+and unpublished. Do not reuse it just because the adapter is now repaired.
+Fresh exact-source qualification and actual reviewed packet/publication
+evidence remain separate gates; no new Pages, localhost reopening, pose check
+or frozen-document renewal follows from these fixes.
+
+The next milestone crosses source publication, not website delivery.
+The parent commits/pushes138reviewed files as Zanark at exact29c6ae9438d637f33bbe2b5f52f509b6af0a8b71
+and verifies remote equality. Test-only51813652372 is dispatched for all ten
+items. Actual Website51813578482 fails its original13-case guard because the
+expected domain-selector array omits seven new suites; local unpublished
+792279fbeccfb6bccc3fb30f2b1c0acaacfb5c4f repairs the original/new guards25/25.
+The original failure stays recorded rather than being retroactively green. [S250]
+
+The more important stop occurs after40native product hashes/readback and
+review-packet generation. Actual verification finds only24of168keys per
+graphic tee: owned-outer token membership omitted720crew layers. Publication
+is stopped. Only the generated packet moves into ignored diagnostics; the
+worker is fixing the adapter and an actual regression, not weakening the
+verifier or rewriting the840-row runtime ledger. Source-master realhash
+registration and passing product hashes do not establish complete selection.
+
+The root result remains original101of105, followed by four separately passing
+specific corrections; three legacy endpoint files separately pass11/11.
+These are useful bounded results, not one newly qualified full suite. No
+completed hosted test-only run or Pages deployment is known. Keep source
+push, dispatch, failed gate, local repair and stopped packet separate; the
+public-only/no-localhost/frozen/pose boundaries remain unchanged.
+
 The21:34:30.686+05:30 checkpoint earns narrower current-source results:
 typecheck and24new-item/integration tests pass, with12new Action guards
 independently run by the parent and all passing. The no-host diagnostic

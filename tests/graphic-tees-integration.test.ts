@@ -3,9 +3,12 @@ import { graphicTeeEntries, graphicTeeIds, isGraphicTeeSelection } from '../src/
 import { wardrobe, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, validOutfit, type Outfit } from '../src/wardrobe';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours } from '../src/fashion';
-import { combinationRequest, matchCollection } from '../src/collection-builder';
-import { photographicPreviewPending, photoTemplateFor, outfitQuickLook } from '../src/outfit-template';
+import { combinationRequest, garmentLooks, matchCollection } from '../src/collection-builder';
+import { checkedShacketSleeves, photographicPreviewPending, photoTemplateFor, outfitQuickLook, setCheckedShacketSleeves } from '../src/outfit-template';
 import { garmentCollectionType } from '../src/collection-filters';
+import { preferenceExport } from '../src/preferences-export';
+import { initialLife } from '../src/life';
+import { initialPreferences } from '../src/storage';
 
 describe('Graphic Tees shared integration', () => {
   it('preserves every authored exact identity and forbids tucking the printed outer', () => {
@@ -63,6 +66,41 @@ describe('Graphic Tees shared integration', () => {
         graphicTeeHem: 'untucked', innerHem: layered ? 'tucked' : null,
       });
       expect(request.selection.pieces.find(g => g.id === id)?.reference.kind).toMatch(/print|photographic/i);
+    }
+  });
+
+  it('keeps cached single-piece looks independent from caller edits and validates every selection', () => {
+    const id = 'berserk-red-graphic-tee';
+    const first = garmentLooks(id), expected = first.map(outfitKey);
+    expect(first.length).toBeGreaterThan(0);
+    first[0].topId = 'not-an-owned-garment';
+    expect(garmentLooks(id).map(outfitKey)).toEqual(expected);
+    expect(() => garmentLooks([id, id])).toThrow('only be selected once');
+    expect(() => garmentLooks('not-an-owned-garment')).toThrow('Not an owned');
+  });
+
+  it('refreshes checked-sleeve exports without sharing old download masks or dropping graphic metadata', () => {
+    const id = 'olive-black-checked-shacket', previous = checkedShacketSleeves(id);
+    const input = { preferences: initialPreferences(), privateData: initialLife(), session: {}, storageWarnings: [] };
+    const checked = (data: ReturnType<typeof preferenceExport>) =>
+      data.outfitChoices.find(choice => choice.outfit.outerId === id && choice.outfit.topId === 'white-tee')!;
+    try {
+      setCheckedShacketSleeves(id, 'straight');
+      const first = preferenceExport(input), firstChoice = checked(first);
+      expect(firstChoice.template?.sleeves).toBe('straight');
+      firstChoice.template!.masks.bottom = 'tampered-download-mask';
+      setCheckedShacketSleeves(id, 'rolled');
+      const second = preferenceExport(input), secondChoice = checked(second);
+      expect(secondChoice.template?.sleeves).toBe('rolled');
+      expect(secondChoice.template?.masks.bottom).not.toBe('tampered-download-mask');
+      expect(firstChoice.template?.sleeves).toBe('straight');
+      expect(second.outfitChoices.filter(choice => isGraphicTeeSelection(choice.outfit))).toHaveLength(840);
+      expect(second.outfitChoices.filter(choice => isGraphicTeeSelection(choice.outfit))
+        .every(choice => choice.template === null && choice.modelPreview?.status === 'blocked-no-qualified-print-preserving-base')).toBe(true);
+      setCheckedShacketSleeves(id, 'straight');
+      expect(checked(preferenceExport(input)).template?.sleeves).toBe('straight');
+    } finally {
+      setCheckedShacketSleeves(id, previous);
     }
   });
 });

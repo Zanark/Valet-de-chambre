@@ -2,6 +2,29 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S251 records22:10:05.437+05:30: actual hosted test-only51813652372
+reports227pass/fivefail and reaches no browser stage. Website51813578482
+retains its failed original selector guard;792279f is locally committed,
+unpushed. Parent repairs life partner order,35carpenter/graphic joins and
+pending previews, with independent garment-look caching/incremental checked
+sleeve exports. Targeted38cases report37pass; the remaining life-order
+assertion is corrected afterward, not a new38-case green run. Scoped timings
+2441/2434/2074ms are not general guarantees. Fourteen adapter guards restore
+168keys per tee/840total; the invalid24-per-tee packet stays private and
+unpublished. No new Pages, completed browser qualification or frozen edition.
+
+Living S250 records21:57:59.692+05:30:138-file source29c6ae9438d637f33bbe2b5f52f509b6af0a8b71
+is committed/pushed/remote-equal as Zanark, parent-reported; test-only
+51813652372 is dispatched for all ten items, not yet qualified. Website
+51813578482 fails the original13-case guard because its expected domain
+selector omitted seven new suites. The25/25guard repair is local unpublished
+792279fbeccfb6bccc3fb30f2b1c0acaacfb5c4f. More importantly, the real packet
+verifier finds24instead of168keys per graphic tee: raw owned-outer membership
+lost720layers. Packet publication is stopped and only the generated packet
+moved to ignored diagnostics while the worker fixes the adapter/regression.
+Forty product hashes/native-source registrations and separate root/legacy
+corrections do not override that failure. No completed hosted/Pages claim.
+
 Living S249 closes this source-only checkpoint at21:34:30.686+05:30.
 The parent reports current typecheck/24new-item integration tests and its
 independent12Action guards pass. The inspected no-host diagnostic reconciles

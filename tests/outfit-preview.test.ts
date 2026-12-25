@@ -39,9 +39,14 @@ describe('main photographic preview selection', () => {
       if (preview.kind !== 'template') throw new Error(recipe.key);
       expect(preview.recipe.key).toBe(recipe.key);
       if (photographicPreviewPending(recipe)) {
-        expect(recipe.garmentIds[0]).toBe('spider-man-stitched-top');
-        expect(recipe.hem).toBe('tucked');
-        expect(outfitQuickLook(recipe)).toContain('Tucked model preview not available');
+        if (recipe.garmentIds[0] === 'spider-man-stitched-top') {
+          expect(recipe.hem).toBe('tucked');
+          expect(outfitQuickLook(recipe)).toContain('Tucked model preview not available');
+        } else {
+          expect(recipe.modelPreview?.status).toMatch(/^blocked-no-qualified-(full-button|print-preserving)-base$/);
+          expect(outfitQuickLook(recipe)).toContain('Model preview unavailable.');
+          expect(() => photoTemplateFor(recipe)).toThrow();
+        }
         expect(outfitQuickLook(recipe)).not.toContain('<canvas');
         continue;
       }

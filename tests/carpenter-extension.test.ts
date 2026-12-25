@@ -7,10 +7,11 @@ import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { fashionReview } from '../src/fashion-score';
 import { fashionDirections, fashionOutfit, fashionTrouserColours } from '../src/fashion';
 import { outfitCatalogue } from '../src/outfit-catalogue';
-import { photoTemplateFor } from '../src/outfit-template';
+import { photographicPreviewPending, photoTemplateFor } from '../src/outfit-template';
 import { initialLife, todayPickCandidates, validateLife } from '../src/life';
 import { boardForOutfit } from '../src/outfit-boards';
 import { wardrobeInsights } from '../src/wardrobe-insights';
+import { graphicTeeEntries } from '../src/graphic-tees-data';
 
 describe('carpenter sweatshirt extension', () => {
   it('keeps bounded controller facts identical to runtime without installing the pending descriptor', () => {
@@ -109,15 +110,24 @@ describe('carpenter sweatshirt extension', () => {
         .filter(look => look.bottomId === contract.pendingGarment.id).map(domain.outfitKey);
       const checkedKeys = looks.filter(look => look.topId === 'blue-ivory-checked-shacket' || look.outerId === 'blue-ivory-checked-shacket')
         .map(domain.outfitKey);
+      const graphicKeys = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+        .filter(key => key.split('--')[1] === contract.pendingGarment.id);
+      expect(graphicKeys).toHaveLength(35);
+      expect(looks.filter(look => graphicKeys.includes(domain.outfitKey(look))).map(domain.outfitKey).sort())
+        .toEqual([...graphicKeys].sort());
       const sweatshirtCount = contract.recipes.sweatshirt.topIds.length;
-      expect(looks.filter(look => !['colored-shirts', 'mandarin'].includes(domain.outfitMode(look)) && !checkedKeys.includes(domain.outfitKey(look)))).toHaveLength(110 + sweatshirtCount);
+      expect(looks.filter(look => !['colored-shirts', 'mandarin'].includes(domain.outfitMode(look))
+        && !checkedKeys.includes(domain.outfitKey(look)) && !graphicKeys.includes(domain.outfitKey(look)))).toHaveLength(110 + sweatshirtCount);
       expect(looks.filter(look => ['colored-shirts', 'mandarin'].includes(domain.outfitMode(look))).map(domain.outfitKey)).toEqual(shirtKeys);
-      expect(new Set(looks.map(domain.outfitKey)).size).toBe(110 + sweatshirtCount + shirtKeys.length + checkedKeys.length);
+      expect(new Set(looks.map(domain.outfitKey)).size).toBe(110 + sweatshirtCount + shirtKeys.length + checkedKeys.length + graphicKeys.length);
       expect(looks.every(domain.validOutfit)).toBe(true);
       expect(domain.sweatshirtCombinations().filter(look => look.bottomId === contract.pendingGarment.id)).toHaveLength(sweatshirtCount);
       expect(() => fashionReview(looks.find(look => look.topId === 'white-half-sleeve')!)).toThrow('exact authored assessment');
       const recipes = outfitImageCoverage().combinations.filter(recipe => recipe.garmentIds.at(-1) === contract.pendingGarment.id);
-      expect(recipes.filter(recipe => !['colored-shirts', 'mandarin'].includes(recipe.mode) && !recipe.garmentIds.includes('blue-ivory-checked-shacket'))).toHaveLength(98 + sweatshirtCount);
+      expect(recipes.filter(recipe => !['colored-shirts', 'mandarin'].includes(recipe.mode)
+        && !recipe.garmentIds.includes('blue-ivory-checked-shacket') && !graphicKeys.includes(recipe.privateOutfitKeys[0]))).toHaveLength(98 + sweatshirtCount);
+      expect(recipes.filter(recipe => graphicKeys.includes(recipe.privateOutfitKeys[0])).map(recipe => recipe.privateOutfitKeys[0]).sort())
+        .toEqual([...graphicKeys].sort());
       expect(recipes.filter(recipe => recipe.garmentIds.includes('blue-ivory-checked-shacket'))
         .map(recipe => recipe.privateOutfitKeys[0])).toEqual(checkedKeys);
       expect(recipes.filter(recipe => ['colored-shirts', 'mandarin'].includes(recipe.mode))
@@ -125,6 +135,11 @@ describe('carpenter sweatshirt extension', () => {
       for (const recipe of recipes) {
         expect(recipe.supportedByApp).toBe(true);
         expect(recipe.images).toBeNull();
+        if (photographicPreviewPending(recipe)) {
+          expect(recipe.modelPreview?.status).toMatch(/^blocked-no-qualified-(full-button|print-preserving)-base$/);
+          expect(() => photoTemplateFor(recipe)).toThrow();
+          continue;
+        }
         const base = photoTemplateFor(recipe);
         if (domain.getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt') {
           expect(base.family).toMatch(/^mandarin-/);

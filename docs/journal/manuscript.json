@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v228-the-counts-belonged-to-one-catalogue",
+  "edition": "v230-the-browser-stage-never-began",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-25T21:34:30.686+05:30",
-  "scopeNote": "Current source-only v228 cutoff21:34:30.686+05:30: parent reports current typecheck/24new-item integration tests and independent12Action guards all pass. Inspected ignored no-host diagnostic reconciles98garments/4203groups/4601variants/4176supported/4683private keys with no discrepancies;99Konoha exports50.4101ms after parent static exact-key map, scoped probe not generalized performance. Six workstreams149..154/issues148..153/actual Project22 items parent-verified; CRLF normalization fixes exact issue-body readback. Hosted qualification/publication pending; no localhost reopened/browser execution inferred. Private receipt excluded from journal render allowlist. Preserve all253prior scenes/sources/coverage, original S240/v222 release and frozen PDF/37-diagram/shared-Mesh/paused-pose/human-appearance limits. Correct reviewed packet route docs/releases/reviewed-additions retained, committed source Gitblob versus asset/dist SHA-256 unchanged. No docs-lane host/runtime test/commit/publish/dispatch/render/context/social/tracking action.",
+  "cutoff": "2026-12-25T22:10:05.437+05:30",
+  "scopeNote": "Current v230 cutoff22:10:05.437+05:30: actual hosted test-only51813652372 reports227pass/fivefail, no browser stage. Website51813578482 retains original selector failure; locally committed792279f unpushed. Parent repairs life partner order/35carpenter graphic joins/pending previews, caches independent garment looks/incremental checked-sleeve export. Targeted38cases37pass; remaining life-order assertion corrected afterward, no later complete rerun inferred. Scoped sweatshirt exhaustive2441ms/olive export2434ms/new export independence2074ms.14adapter guards restore168pertee/840total; invalid24pertee packet retained privately/not published. No new Pages or completed hosted/browser qualification; no localhost reopened. Preserve all255prior scenes/sources/coverage, original S240/v222 release/frozen PDF/37-diagram/shared-Mesh/paused-pose/human-appearance boundaries. Source-only documentation update, no docs-lane host/test/commit/push/dispatch/render/context/social/tracking action; private diagnostics excluded from rendering.",
   "sources": [
+    {
+      "id": "the-browser-stage-never-began",
+      "path": "docs/book/SOURCES.md",
+      "description": "S251; parent22:10:05.437+05:30 handoff. Actual hosted test-only51813652372 reports227pass/fivefail/no browser stage; Website51813578482 failed original selector guard, locally committed792279f unpushed. Parent repairs life partner order/35carpenter graphic joins/pending previews plus independent garment-look caching/incremental checked-sleeve export. Targeted38cases37pass; remaining life-order assertion corrected afterward, no later full rerun result. Scoped sweatshirt exhaustive2441ms/olive export2434ms/new export independence2074ms.14adapter guards restore168keys pertee/840total; invalid24pertee packet retained privately/not published. No new Pages or localhost/frozen/pose change. Parent-reported results, no docs-lane test execution."
+    },
+    {
+      "id": "the-packet-lost-the-outer-layers",
+      "path": "docs/book/SOURCES.md",
+      "description": "S250; parent21:57:59.692+05:30 handoff and inspected local exact commits29c6ae9438d637f33bbe2b5f52f509b6af0a8b71/792279fbeccfb6bccc3fb30f2b1c0acaacfb5c4f.138-file source29c6ae committed/pushed/remote-equal as Zanark parent-reported; test-only51813652372 dispatched all10. Website51813578482 fails original13-case guard due expected domain selector omitting7new suites; local unpublished792279f repairs25/25original/new guards.40native product hashes readback/source-master realhash registration repaired. Generated packet actual verifier finds24vs168keys per graphic tee: raw owned-outer membership omits720layers. Packet publication STOPPED, only generated packet moved to ignored diagnostic; worker adapter/real regression fix pending. Root original101/105 followed by four passing specific corrections; three legacy endpoint files11/11pass separately. No complete hosted/Pages result, no localhost/frozen render/pose check."
+    },
     {
       "id": "the-counts-belonged-to-one-catalogue",
       "path": "docs/book/SOURCES.md",
@@ -1086,6 +1096,18 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-the-browser-stage-never-began"],
+      "locator": "Actual failed hosted unit outcome, subsequent bounded runtime/test corrections and restored adapter coverage",
+      "note": "Preserve all255earlier scenes and failures.37/38plus later assertion correction is not a full green rerun; adapter restoration does not publish the invalid packet or qualify unexecuted browser cases.",
+      "sourceId": "the-browser-stage-never-began"
+    },
+    {
+      "entryIds": ["vdc-the-packet-lost-the-outer-layers"],
+      "locator": "Actual source publication/test-only dispatch, failed original Website guard/local repair and real incomplete-packet verification stop",
+      "note": "Parent-reported remote/run/test/hash outcomes; local commits inspected. Preserve all254earlier scenes and original failures. Generated packet and hashes do not prove semantic coverage; private packet excluded from rendering.",
+      "sourceId": "the-packet-lost-the-outer-layers"
+    },
     {
       "entryIds": ["vdc-the-counts-belonged-to-one-catalogue"],
       "locator": "Actual combined no-host count reconciliation/scoped99export timing and reported current typecheck/24tests/12guards/six tracking pairs",
@@ -2974,6 +2996,39 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-browser-stage-never-began",
+      "when": "2026-12-25T22:10:05.437+05:30",
+      "heading": "The browser stage never began",
+      "paragraphs": [
+        "The actual test-only run51813652372 now had an outcome:227passes and five failures, with no browser stage. The ordinary Website run51813578482 remained failed on its original selector guard. The repair792279f was locally committed but unpushed. The many passing units did not establish anything about the browser cases that the hosted lane never reached.",
+        "The parent repaired life partner order,35carpenter joins with the new graphics and pending previews, then added independent garment-look caching and incremental checked-sleeve export. The targeted38-case run had37passes; its remaining life-order assertion was corrected afterward, not reported as a later complete green run. The scoped measurements were2441milliseconds for exhaustive sweatshirt coverage,2434for olive export and2074for new export independence. They described those checks, not every future recommendation or browser.",
+        "The packet adapter reached a useful narrower recovery. Fourteen guards restored168keys for each graphic tee and840in total. The invalid packet that had included only24per tee stayed private and unpublished; fixing the adapter did not repair historical output by implication. No new Pages release was recorded. The source story could keep the restored exact-key coverage beside the failed hosted lane without reopening localhost, changing pose-review authority or renewing a frozen document."
+      ],
+      "evidence": [{"sourceId": "the-browser-stage-never-began", "locator": "Parent-reported227/5hosted outcome,37/38targeted corrections/scoped timings and14adapter guards/full graphic coverage"}],
+      "capabilities": [
+        {"state": "limited", "text": "Hosted test-only227pass/fivefail with no browser stage; original Website failure retained and local792279f unpushed."},
+        {"state": "implemented", "text": "Parent repairs life order/35carpenter graphic joins/pending previews and independent look cache/incremental checked-sleeve export; targeted37/38then assertion correction, no full rerun inferred."},
+        {"state": "verified", "text": "Parent reports14adapter guards restore168keys pertee/840total; invalid packet stays private/unpublished. No new Pages, browser qualification, localhost/frozen/pose change."}
+      ]
+    },
+    {
+      "id": "vdc-the-packet-lost-the-outer-layers",
+      "when": "2026-12-25T21:57:59.692+05:30",
+      "heading": "The packet lost the outer layers",
+      "paragraphs": [
+        "The additions crossed the source-publication boundary: the parent committed and pushed138files as Zanark at29c6ae9438d637f33bbe2b5f52f509b6af0a8b71 and verified remote equality. Test-only51813652372 was dispatched for all ten garments. That was real progress beyond a local snapshot, but it was not a successful hosted qualification or a Pages release.",
+        "The ordinary Website run51813578482 failed the original13-case guard. Its expected domain-selector array had not included seven new suites. The local unpublished repair792279fbeccfb6bccc3fb30f2b1c0acaacfb5c4f passed25original and new guards without making the earlier failed run green. The root result likewise remained101of105, followed by four specifically corrected cases passing; three legacy endpoint files separately passed11tests. Those different runs kept their own boundaries.",
+        "Forty native product hashes read back and the review packet was generated, but the actual verifier found a larger semantic gap. Each Graphic Tee should have168keys:24standalone and144crew layers. Raw token membership found only24because the layered key named the tee as its owned outer. Across five tees the packet had lost720authored layers even while the runtime catalogue still had its840graphic rows. Matching image bytes could not certify the missing selection.",
+        "Packet publication stopped. Only the generated packet moved into ignored diagnostics while the Actions worker repaired the adapter and a real regression. Source-master realhash registration was fixed, not offered as a reason to bypass the verifier. No completed hosted or Pages result was recorded, and no localhost service reopened. The story ended this checkpoint with an actual dispatch, a preserved failed guard and a publication stop that protected the exact compositions rather than hiding their absence."
+      ],
+      "evidence": [{"sourceId": "the-packet-lost-the-outer-layers", "locator": "Exact source/local repair commits, actual dispatched/failed run identities and incomplete-packet publication stop"}],
+      "capabilities": [
+        {"state": "verified", "text": "Parent reports138-file29c6ae source pushed/remote-equal as Zanark and test-only51813652372 dispatched ten IDs; exact commits inspected locally."},
+        {"state": "limited", "text": "Website51813578482 failed original guard;25/25repair local unpublished. Root101/105 and separate correction/legacy passes are not one full green run."},
+        {"state": "limited", "text": "Packet publication stopped after real24vs168per-tee verification omitted720layers; adapter/regression fix pending. No complete hosted/Pages success or localhost/frozen/pose change."}
+      ]
+    },
     {
       "id": "vdc-the-counts-belonged-to-one-catalogue",
       "when": "2026-12-25T21:34:30.686+05:30",

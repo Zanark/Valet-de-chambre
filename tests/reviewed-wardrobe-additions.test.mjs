@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { additions, manifestPath, mergeCompositions, snapshot, validateComposition, validateReview, verifyProducts } from '../scripts/reviewed-wardrobe-additions.mjs';
+import { additions, compositionHasGarment, manifestPath, mergeCompositions, snapshot, validateComposition, validateReview, verifyProducts } from '../scripts/reviewed-wardrobe-additions.mjs';
 import { sha256 } from '../scripts/qualification-action.mjs';
 
 const composition = {
@@ -92,6 +92,50 @@ test('explicit unavailable model support is represented honestly and cannot be s
   validateReview(manifest, actual, [id]);
   actual.garments[id].preview = 'invented-photographic-fallback';
   assert.throws(() => validateReview(manifest, actual, [id]), /snapshot/);
+});
+
+test('composition membership retains exact owned-outer identities without matching similar garment IDs', () => {
+  const id = 'berserk-red-graphic-tee';
+  assert.ok(compositionHasGarment(`${id}--blue-jeans`, id));
+  assert.ok(compositionHasGarment(`charcoal-tee--blue-jeans--owned-${id}`, id));
+  for (const member of [`dark-${id}`, `${id}-other`, `owned-${id}-other`, `owned-owned-${id}`]) {
+    assert.equal(compositionHasGarment(`charcoal-tee--blue-jeans--${member}`, id), false);
+  }
+});
+
+test('real installed Graphic Tee packets retain all 168 exact keys per tee, all 840 and every new-bottom join', () => {
+  const ids = Object.keys(additions);
+  const graphicIds = ids.filter(id => additions[id] === 'src/graphic-tees-data.ts');
+  const ledger = JSON.parse(readFileSync(join(process.cwd(), 'src', 'graphic-tees-assessments.json'), 'utf8'));
+  const files = {};
+  for (const id of ids) {
+    files[additions[id]] = sha256(readFileSync(join(process.cwd(), additions[id])));
+    for (const edition of ['opaque', 'transparent', 'outlined', ...(graphicIds.includes(id) ? ['front', 'back'] : [])]) {
+      const path = `public/editorial/garments/${edition === 'opaque' ? '' : `${edition}/`}${id}.webp`;
+      files[path] = sha256(readFileSync(join(process.cwd(), path)));
+    }
+  }
+  // Test-only source-map injection isolates membership; production commit admission remains unchanged.
+  const actual = snapshot(ids, process.cwd(), () => files);
+  const allKeys = [];
+  for (const id of graphicIds) {
+    const expected = Object.fromEntries(Object.entries(ledger).filter(([key]) =>
+      key.startsWith(`${id}--`) || key.endsWith(`--owned-${id}`)));
+    assert.equal(Object.keys(expected).length, 168, `Independent authored scope for ${id}`);
+    const compositions = actual.garments[id].compositions;
+    assert.equal(Object.keys(compositions).length, 168, `Complete packet for ${id}`);
+    assert.deepEqual(compositions, expected, `Exact keys, recommendations and assessments for ${id}`);
+    const keys = Object.keys(compositions);
+    assert.equal(keys.filter(key => key.startsWith(`${id}--`)).length, 24);
+    assert.equal(keys.filter(key => key.endsWith(`--owned-${id}`)).length, 144);
+    assert.ok(keys.every(key => !key.endsWith('--tucked') && !key.endsWith('--untucked')));
+    allKeys.push(...keys);
+  }
+  assert.equal(new Set(allKeys).size, 840);
+  for (const id of ['deep-black-straight-jeans', 'sand-cargo-joggers', 'deep-black-carpenter-jeans']) {
+    assert.equal(Object.keys(actual.garments[id].compositions).filter(key => Object.hasOwn(ledger, key)).length, 35,
+      `Existing Graphic Tee joins for ${id} stay complete`);
+  }
 });
 
 test('source adapter reads real imported entries, includes cross-endpoint keys and rejects missing public promotion', () => {

@@ -11,6 +11,19 @@ predict what happens when two filters have no common result.
 
 ### Measure the lookup you changed
 
+The subsequent targeted repair caches independent garment looks and exports
+checked sleeves incrementally. Parent-reported scoped timings are2441ms for
+exhaustive sweatshirt coverage,2434ms for olive export and2074ms for new
+export independence. Targeted38cases report37passes; the remaining life
+partner-order assertion is corrected afterward, without a later full rerun
+result. Parent also repairs35carpenter/graphic joins and pending previews.
+These changes do not establish complete hosted/browser qualification. [S251]
+
+The adapter's14guards now restore168keys per tee/840graphic keys. That is
+the exact coverage invariant the preceding packet failure lacked. Keep the
+invalid24-per-tee packet as private evidence; a repaired adapter cannot
+retroactively turn its old output into a complete reviewed packet. [S251]
+
 The later no-host diagnostic exports99Konoha combinations in50.4101ms after
 the parent's static exact-key map change. This is one observed scoped export
 probe, not a browser benchmark, recommendation latency guarantee or proof
@@ -26,6 +39,22 @@ scope alongside elapsed time; do not infer general speed from one changed
 workload or turn missing model photography into supported image production.
 
 ### Two-sided products do not double the outfit identity
+
+The real reviewed packet later exposed a second identity boundary. Each tee
+has24standalone plus144crew-layer keys,168total. Raw key-token membership
+found only the standalone24because the layer names its graphic garment as
+the owned outer. Across five tees that dropped720authored rows from the
+packet even though the runtime ledger still had840. A correct file hash
+therefore could certify an incomplete semantic selection. Publication stopped
+at the verifier; the worker's adapter and real regression fix were still
+pending. [S250]
+
+**Changed-condition retry:** qualify one tee's full168-key scope and assert
+both standalone and owned-outer membership, then qualify all five to840.
+Do not change the underlying authored keys or add a second rating identity
+just to make raw token matching easier. An exact-key regression must fail
+when any real crew-layer row is omitted; a successful generated packet or
+24standalone matches cannot substitute for it.
 
 The Graphic Tees contract admits five tees,24reviewed bottoms and six crew
 inners. Five times24 yields120standalone keys; adding each of the six inners

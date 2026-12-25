@@ -18,6 +18,7 @@ const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(ou
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
   variant.privateOutfitKeys.map(key => [key, variant] as const))));
 const matchableSets = new Map<string, Outfit[]>();
+const singleGarmentLooks = new Map<string, Outfit[]>();
 for (const outfit of ownedLooks) {
   if (!(hasOutfitArtwork(outfit) || isGraphicTeeSelection(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
     || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id || outfit.bottomId === deepBlackJeansId
@@ -50,12 +51,16 @@ export function garmentLooks(selection: string | readonly string[]): Outfit[] {
   const ids = typeof selection === 'string' ? [selection] : selection;
   selectedGarments(ids);
   if (!ids.length) return [];
+  const cached = ids.length === 1 ? singleGarmentLooks.get(ids[0]) : undefined;
+  if (cached) return cached.map(outfit => ({ ...outfit }));
   const looks = ownedLooks.filter(outfit => {
     const pieces = outfitGarmentIds(outfit);
     return ids.every(id => pieces.includes(id));
   });
-  return [...new Map(looks.map(outfit => [outfitImage(outfit), outfit])).values()]
+  const result = [...new Map(looks.map(outfit => [outfitImage(outfit), outfit])).values()]
     .sort((a, b) => Number(hasOutfitArtwork(b)) - Number(hasOutfitArtwork(a)));
+  if (ids.length === 1) singleGarmentLooks.set(ids[0], result);
+  return result.map(outfit => ({ ...outfit }));
 }
 
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {

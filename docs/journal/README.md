@@ -1,5 +1,38 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - The browser stage never began
+
+Living **v230-the-browser-stage-never-began** records
+22:10:05.437+05:30: actual hosted test-only51813652372 has227pass/fivefail,
+with no browser stage. Website51813578482 retains its original selector
+failure; local committed792279f remains unpushed.
+
+Parent repairs life partner order/35carpenter graphic joins/pending previews
+and adds independent garment-look caching/incremental checked-sleeve export.
+Targeted38cases report37pass, with the final life-order assertion corrected
+afterward; no complete rerun is claimed. Scoped sweatshirt/olive/new-export
+timings are2441/2434/2074ms.14adapter guards restore168keys per tee/840total,
+but the invalid24-per-tee packet remains private and unpublished.
+All255prior scenes and public-only/frozen/pose boundaries remain unchanged;
+no new Pages or completed browser qualification.
+
+## 25 December 2026 - The packet lost the outer layers
+
+Living **v229-the-packet-lost-the-outer-layers** records
+21:57:59.692+05:30. Source29c6ae9438d637f33bbe2b5f52f509b6af0a8b71
+publishes138files as Zanark with parent-verified remote equality; test-only
+51813652372 is dispatched all ten IDs. Website51813578482 fails its original
+13-case guard, missing seven new suites in its expected selector. Local
+unpublished792279f repairs25/25guards.
+
+Forty native product hashes and generated packet are not completion: the
+actual verifier finds24instead of168keys per tee, omitting720owned-outer
+layers. Packet publication stops; only that generated packet moves to ignored
+diagnostics while the worker repairs adapter/regression. Original root101/105,
+four later specific passes and three legacy endpoint files11/11remain
+separate. No completed hosted/Pages result or localhost reopening is claimed.
+All254earlier scenes and frozen/pose boundaries remain.
+
 ## 25 December 2026 - The counts finally belonged to one catalogue
 
 Living **v228-the-counts-belonged-to-one-catalogue** records

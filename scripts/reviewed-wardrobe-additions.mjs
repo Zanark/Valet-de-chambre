@@ -117,6 +117,10 @@ function applicationFiles(base) {
   return ordered(files);
 }
 
+export function compositionHasGarment(key, id) {
+  return key.split('--').some(member => member === id || member === `owned-${id}`);
+}
+
 export function snapshot(ids, base = root, readFiles = applicationFiles) {
   const files = readFiles(base);
   const owned = readOwnedInventory(base);
@@ -142,8 +146,11 @@ export function snapshot(ids, base = root, readFiles = applicationFiles) {
     const authored = entries.find(entry => entry.garment.id === id);
     assert.ok(authored, `Missing authored entries for ${id}`);
     assert.deepEqual(authored.garment, garment, `Installed garment differs from reviewed data: ${id}`);
-    const exact = ordered(Object.fromEntries(Object.entries(compositions).filter(([key]) => key.split('--').includes(id))));
+    const exact = ordered(Object.fromEntries(Object.entries(compositions).filter(([key]) => compositionHasGarment(key, id))));
     assert.ok(Object.keys(exact).length, `Missing exact compositions for ${id}`);
+    for (const key of Object.keys(authored.compositions)) {
+      assert.ok(Object.hasOwn(exact, key), `Missing authored composition for ${id}: ${key}`);
+    }
     const products = {};
     const graphic = additions[id] === 'src/graphic-tees-data.ts';
     const collared = additions[id] === 'src/collared-shirts-data.ts';

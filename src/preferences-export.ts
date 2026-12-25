@@ -5,7 +5,7 @@ import type { Preferences } from './storage';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
-import { checkedShacketSleeves, missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
+import { missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
 import { fullButtonCollaredPreviewMetadata } from './collared-shirts-preview';
 import { graphicTeePreviewMetadata } from './graphic-tees-preview';
@@ -31,6 +31,27 @@ export function captureFormDrafts(root: HTMLElement) {
   ]));
 }
 
+type CatalogueRecipe = ReturnType<typeof outfitCatalogue>[number]['variants'][number];
+
+function exportPreviewFields(recipe?: CatalogueRecipe) {
+  const unavailable = recipe ? missingOliveCheckTemplate(recipe) : undefined;
+  const template = recipe && !recipe.images && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
+  return {
+    modelPreview: recipe ? graphicTeePreviewMetadata(recipe) ?? fullButtonCollaredPreviewMetadata(recipe) : null,
+    template: template ? {
+      kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
+      fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,
+      style: template.family, masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
+      ...(template.sleeves ? { sleeves: template.sleeves, availableSleeves: template.availableSleeves } : {}),
+      ...(template.preserveTopPattern ? { preserveTopPattern: true } : {}),
+      ...(template.crop ? { crop: template.crop } : {}),
+      ...(template.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
+      approximate: true, limits: template.limits, generatedImageFiles: 0,
+    } : null,
+    ...(unavailable ? { templateUnavailable: unavailable } : {}),
+  };
+}
+
 function exportCatalogue() {
   const recipes = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
     variant.privateOutfitKeys.map(key => [key, variant] as const))));
@@ -39,23 +60,10 @@ function exportCatalogue() {
     choices: outfitCombinations().map(outfit => {
       const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
       const recipe = recipes.get(key);
-      const unavailable = recipe ? missingOliveCheckTemplate(recipe) : undefined;
-      const template = recipe && !recipe.images && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
       return {
         key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         combinationKey: garmentCombinationKey(outfit),
-        modelPreview: recipe ? graphicTeePreviewMetadata(recipe) ?? fullButtonCollaredPreviewMetadata(recipe) : null,
-        template: template ? {
-          kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
-          fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,
-          style: template.family, masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
-          ...(template.sleeves ? { sleeves: template.sleeves, availableSleeves: template.availableSleeves } : {}),
-          ...(template.preserveTopPattern ? { preserveTopPattern: true } : {}),
-          ...(template.crop ? { crop: template.crop } : {}),
-          ...(template.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
-          approximate: true, limits: template.limits, generatedImageFiles: 0,
-        } : null,
-        ...(unavailable ? { templateUnavailable: unavailable } : {}),
+        ...exportPreviewFields(recipe),
         fashionAssessment: fashionReview(outfit),
         recommendation: {
           title: recommendation.title, status: recommendation.status, rank: recommendation.score,
@@ -78,12 +86,20 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
   const saved = new Set(preferences.saved.map(outfitKey));
   // Only immutable published metadata is cached; each download owns its copies.
   const checkedIds = ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'];
-  const authoredSource = JSON.stringify([onboardedEntries, checkedIds.map(checkedShacketSleeves)]);
+  const authoredSource = JSON.stringify(onboardedEntries);
   if (!cachedCatalogue || authoredSource !== cachedAuthoredSource) {
     cachedCatalogue = exportCatalogue();
     cachedAuthoredSource = authoredSource;
   }
   const catalogue = structuredClone(cachedCatalogue);
+  const checkedRecipes = new Map(outfitCatalogue().flatMap(group => group.variants)
+    .filter(recipe => recipe.garmentIds.some(id => checkedIds.includes(id)))
+    .flatMap(recipe => recipe.privateOutfitKeys.map(key => [key, recipe] as const)));
+  for (const choice of catalogue.choices) {
+    if (choice.outfit.outerId && checkedIds.includes(choice.outfit.outerId)) {
+      Object.assign(choice, structuredClone(exportPreviewFields(checkedRecipes.get(choice.key))));
+    }
+  }
   return {
     format: 'valet-preference-handoff',
     version: 1,
