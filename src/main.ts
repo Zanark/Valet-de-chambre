@@ -1,5 +1,5 @@
 import './style.css';
-import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, outfitGarmentIds, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { blueIvoryCheckId, blueIvoryInner } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
@@ -26,7 +26,7 @@ import { garmentImageName } from './garment-art';
 import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
-import { missingOliveCheckTemplate, outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
+import { checkedShacketSleeves, setCheckedShacketSleeves, missingOliveCheckTemplate, outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
 import { outfitPreviewFor } from './outfit-preview';
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
@@ -108,8 +108,6 @@ const galleryUntucked: Record<string, boolean> = {};
 const galleryBottoms: Record<string, Partial<Record<TrouserKind, string>>> = {};
 const galleryShirts: Record<string, string> = {};
 const galleryOuterwear: Record<string, string> = {};
-let blueIvoryOpen = preferences.outfit.outerId === blueIvoryCheckId;
-let oliveCheckOpen = preferences.outfit.topId !== oliveCheckStyle.garment.id;
 let shacketSelection = preferences.outfit.outerId
   ?? ([blueIvoryCheckId, oliveCheckStyle.garment.id].includes(preferences.outfit.topId) ? preferences.outfit.topId : undefined);
 const cosplaySelections: Record<string, Outfit> = Object.fromEntries(cosplayStyle.looks.map(look =>
@@ -129,7 +127,7 @@ for (const style of fashionDirections) {
     fashionOuterwear(style).some(outer => outer.id === preferences.outfit.outerId)
       && (style.id !== 'autumn-shacket' || ![blueIvoryCheckId, oliveCheckStyle.garment.id].includes(preferences.outfit.outerId!))
       ? preferences.outfit.outerId! : style.variants[0].outfit.outerId;
-  galleryShirts[style.id] = style.id === 'blue-ivory-checked-shirt' && blueIvoryOpen ? preferences.outfit.topId : styleMatchesOutfit(style, preferences.outfit)
+  galleryShirts[style.id] = styleMatchesOutfit(style, preferences.outfit)
     && fashionShirts(style).some(garment => garment.id === preferences.outfit.topId)
     ? preferences.outfit.topId : style.variants[0].outfit.topId;
   galleryBottoms[style.id] = {};
@@ -155,7 +153,7 @@ if (!fashionOuterwear(fashionDirections.find(style => style.id === 'autumn-shack
 
 function activeShacketPanel(): string {
   return shacketSelection === blueIvoryCheckId ? 'blue-ivory-checked-shirt'
-    : shacketSelection === oliveCheckStyle.garment.id ? oliveCheckOpen ? 'olive-check-open' : 'olive-check-shirt'
+    : shacketSelection === oliveCheckStyle.garment.id ? 'olive-check-open'
     : 'autumn-shacket';
 }
 
@@ -166,9 +164,7 @@ function galleryLook(styleId: string, variant: FashionVariant): Outfit {
   if (styleId === 'cosplay' || standaloneCosplayFor(variant.outfit.topId)) return cosplaySelections[variant.id];
   if (styleId === 'blue-ivory-checked-shirt') {
     const bottomId = galleryBottoms[styleId]?.[trouserKind(variant.outfit.bottomId)] ?? variant.outfit.bottomId;
-    const outfit: Outfit = blueIvoryOpen
-      ? { topId: galleryShirts[styleId], bottomId, outerId: blueIvoryCheckId }
-      : { topId: blueIvoryCheckId, bottomId };
+    const outfit: Outfit = { topId: galleryShirts[styleId], bottomId, outerId: blueIvoryCheckId };
     if (!validOutfit(outfit)) throw new Error('Choose a qualified crew and eligible denim for the blue/ivory checked construction.');
     return outfit;
   }
@@ -180,7 +176,7 @@ function galleryLook(styleId: string, variant: FashionVariant): Outfit {
 }
 
 function galleryShirtChoices(style: FashionDirection) {
-  if (style.id === 'blue-ivory-checked-shirt') return blueIvoryOpen ? wardrobe.filter(blueIvoryInner) : [getGarment(blueIvoryCheckId)];
+  if (style.id === 'blue-ivory-checked-shirt') return wardrobe.filter(blueIvoryInner);
   const fixed = style.id === 'grunge' && (galleryOuter === 'cloud-white' || galleryOuter === 'light-olive')
     ? galleryOuter === 'cloud-white' ? 'lilac-tee' : 'white-tee' : undefined;
   return fashionShirts(style).filter(garment => fixed === undefined || garment.id === fixed || garment.id === spiderManStitched.garmentId);
@@ -189,10 +185,9 @@ function galleryShirtChoices(style: FashionDirection) {
 function styleMatchesOutfit(style: FashionDirection, outfit: Outfit): boolean {
   const standalone = standaloneCosplayFor(outfit.topId);
   if (standalone && 'styleId' in standalone) return style.id === standalone.styleId;
-  if (style.id === 'olive-check-shirt') return outfit.topId === oliveCheckStyle.garment.id && !outfit.outerId;
   if (style.id === 'olive-check-open') return outfit.outerId === oliveCheckStyle.garment.id;
   if (outfit.topId === oliveCheckStyle.garment.id || outfit.outerId === oliveCheckStyle.garment.id) return false;
-  if (style.id === 'blue-ivory-checked-shirt') return outfit.topId === blueIvoryCheckId || outfit.outerId === blueIvoryCheckId;
+  if (style.id === 'blue-ivory-checked-shirt') return outfit.outerId === blueIvoryCheckId;
   if (outfit.topId === blueIvoryCheckId || outfit.outerId === blueIvoryCheckId) return false;
   if (style.id === 'psuedo-pleats') return getGarment(outfit.bottomId).model === 'pleated-jogger'
     && !outfit.outerId && !outfit.layered && !outfit.shortSleeveColor
@@ -215,8 +210,7 @@ function fashionVariantControls(style: FashionDirection): string {
 }
 
 function fashionTuckControls(style: FashionDirection): string {
-  if (style.id === 'olive-check-shirt') return '<p class="shacket-layer-note">Closed checked shirt, tucked only. Black cargo jeans only.</p>';
-  if (style.id === 'blue-ivory-checked-shirt') return `<div class="gallery-tuck-options" role="group" aria-label="Checked shirt construction"><button data-blue-ivory-mode="closed" aria-pressed="${!blueIvoryOpen}">Closed shirt / untucked</button><button data-blue-ivory-mode="open" aria-pressed="${blueIvoryOpen}">Open shacket / tucked crew</button></div>`;
+  if (style.id === 'blue-ivory-checked-shirt' || style.id === 'olive-check-open') return '<p class="shacket-layer-note">Oversized, open and untucked. Full-sleeve inner tucked, sleeves down. Straight and rolled outer sleeves share the same outfit and personal rating.</p>';
   if (style.id === 'cosplay') return '';
   if (style.id === 'autumn-shacket' || style.id === 'olive-check-open') return '<p class="shacket-layer-note">Inner tucked. Shacket open and untucked.</p>';
   if (style.id === 'hoodie-fever') return '<p class="shacket-layer-note">Hoodie untucked. Baggy cargo joggers only. No layers.</p>';
@@ -241,7 +235,7 @@ function fashionCardContent(style: FashionDirection, variant: FashionVariant, ou
     : `${getGarment(outfit.topId).name} ${outfitTuck(outfit)}`;
   const picture = hasOutfitArtwork(outfit)
     ? photograph(outfitImage(outfit), `Fictional ${style.name}, ${variant.name.toLowerCase()} illustration. ${composition}.`, 'loading="lazy" width="600" height="800"')
-    : outfitQuickLook(boardForOutfit(outfit)!);
+    : outfitQuickLook(boardForOutfit(outfit)!, variant.sleeves);
   const standalone = standaloneCosplayFor(outfit.topId);
   return `<span class="style-art">${picture}</span><span class="style-info"><strong>${variant.name}</strong><span>${getGarment(outfit.bottomId).name}</span><small>${composition}</small>${!hasOutfitArtwork(outfit) ? outfitTemplateNote(boardForOutfit(outfit)!) : ''}${standalone ? `<small>${standalone.previewNote}</small>` : ''}${scoreBadge(outfit)}${personalBadge(outfit, false)}</span>`;
 }
@@ -283,7 +277,7 @@ function fashionFamily(style: FashionDirection, nested = false): string {
     }).join('')}${plannedFashionCards(style)}</div></div>`;
   if (nested) return `<section data-style-family="${style.id}" data-shacket-panel="${style.id}" aria-label="${style.name} options" hidden>${panel}</section>`;
   const shackets = style.id === 'autumn-shacket' ? `<div class="gallery-trouser-options"><label><span>Shacket colour / construction</span><select data-gallery-outerwear="autumn-shacket" aria-label="Autumn shacket outer">${fashionOuterwear(style).map(garment => `<option value="${garment.id}"${shacketSelection === garment.id ? ' selected' : ''}>${garment.name}</option>`).join('')}</select></label></div>
-    <div class="gallery-tuck-options" data-olive-check-controls role="group" aria-label="Olive checked shacket construction" hidden><button data-olive-check-mode="closed" aria-pressed="${!oliveCheckOpen}">Closed shirt / tucked</button><button data-olive-check-mode="open" aria-pressed="${oliveCheckOpen}">Open shacket / tucked crew</button></div>` : '';
+    <p class="shacket-layer-note" data-checked-shacket-controls hidden>Oversized checked shackets are worn open over full sleeves. Choose either sleeve preview below.</p>` : '';
   return `<details class="style-family has-variants" data-style-family="${style.id}" role="region" aria-labelledby="style-${style.id}-title">
     <summary class="style-overview" aria-label="${style.name}: View variants"><span class="style-art">${!style.overviewArt && !hasOutfitArtwork(hero) ? outfitQuickLook(boardForOutfit(hero)!) : photograph(style.overviewArt?.name ?? outfitImage(hero), style.overviewArt?.alt ?? `Fictional ${style.name} style example. Clothing options are inside View variants.`, 'loading="lazy" width="600" height="800"')}</span><span class="style-info"><strong id="style-${style.id}-title">${style.name}</strong><small>${description}</small><span class="style-variants-link"><span class="when-closed">View variants &rarr;</span><span class="when-open">View variants &uarr;</span></span></span></summary>
     ${shackets}${panel}${fashionDirections.filter(child => child.familyId === style.id).map(child => fashionFamily(child, true)).join('')}</details>`;
@@ -720,7 +714,9 @@ function renderOutfit(): void {
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = look.topId === shortSleeveReference.id;
   document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
   document.querySelector('#look-rating')!.innerHTML = scores(look, true);
-  document.querySelector('#current-description')!.textContent = standaloneCosplayFor(look.topId) ? standaloneCosplayFor(look.topId)!.description
+  document.querySelector('#current-description')!.textContent = retiredCheckedOutfit(look)
+    ? 'Historical closed styling, retained only for private-record recovery. This oversized shacket is now worn open over full sleeves.'
+    : standaloneCosplayFor(look.topId) ? standaloneCosplayFor(look.topId)!.description
     : isCosplayOutfit(look) ? `Named Cosplay. Full-sleeve inner beneath the half sleeve. ${outfitTuck(look) === 'tucked' ? 'Tucked' : 'Untucked'}.`
     : look.outerId ? 'Smooth crew tucked. Outer open and untucked.'
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
@@ -759,9 +755,7 @@ function renderCombinations(): void {
   document.querySelectorAll<HTMLElement>('[data-shacket-panel]').forEach(panel =>
     panel.hidden = panel.dataset.shacketPanel !== activeShacketPanel());
   document.querySelector<HTMLSelectElement>('[data-gallery-outerwear="autumn-shacket"]')!.value = shacketSelection!;
-  document.querySelector<HTMLElement>('[data-olive-check-controls]')!.hidden = shacketSelection !== oliveCheckStyle.garment.id;
-  document.querySelectorAll<HTMLButtonElement>('[data-olive-check-mode]').forEach(button =>
-    button.setAttribute('aria-pressed', String((button.dataset.oliveCheckMode === 'open') === oliveCheckOpen)));
+  document.querySelector<HTMLElement>('[data-checked-shacket-controls]')!.hidden = ![blueIvoryCheckId, oliveCheckStyle.garment.id].includes(shacketSelection!);
   const look = preferences.outfit;
   const stitchedSkater = galleryShirts[spiderManStitched.styleId] === spiderManStitched.garmentId;
   const pending = collectionSelection !== undefined && !matchCollection(collectionSelection, look);
@@ -778,7 +772,7 @@ function renderCombinations(): void {
     }
     card.setAttribute('aria-pressed', String(pending
       ? requestedLook !== undefined && outfitKey(outfit) === outfitKey(requestedLook)
-      : outfitKey(outfit) === outfitKey(look)));
+      : outfitKey(outfit) === outfitKey(look) && (!variant.sleeves || variant.sleeves === checkedShacketSleeves(outfit.outerId!))));
     card.querySelector('.personal-rating')!.outerHTML = personalBadge(outfit, false);
   }
   document.querySelectorAll<HTMLButtonElement>('[data-gallery-tuck]').forEach(button => {
@@ -791,8 +785,6 @@ function renderCombinations(): void {
   document.querySelector<HTMLElement>('[aria-label="Skater fashion outer colour"]')!.hidden = stitchedSkater;
   document.querySelector<HTMLElement>('[data-skater-stitched-controls]')!.hidden = !stitchedSkater;
   document.querySelector<HTMLSelectElement>('[data-skater-stitched-bottom]')!.value = cosplaySelections[spiderManStitched.id].bottomId;
-  document.querySelectorAll<HTMLButtonElement>('[data-blue-ivory-mode]').forEach(button =>
-    button.setAttribute('aria-pressed', String((button.dataset.blueIvoryMode === 'open') === blueIvoryOpen)));
   for (const style of fashionDirections) {
     if (style.id === 'cosplay') {
       for (const recipe of cosplayStyle.looks) {
@@ -842,10 +834,8 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
     cosplaySelections[standalone.id] = { ...stored, ...(tuck && standaloneHems(standalone).includes(tuck) ? { tuck } : {}) };
   }
   if (outfit.topId === blueIvoryCheckId || outfit.outerId === blueIvoryCheckId) {
-    blueIvoryOpen = outfit.outerId === blueIvoryCheckId;
     shacketSelection = blueIvoryCheckId;
   } else if (outfit.topId === oliveCheckStyle.garment.id || outfit.outerId === oliveCheckStyle.garment.id) {
-    oliveCheckOpen = outfit.outerId === oliveCheckStyle.garment.id;
     shacketSelection = oliveCheckStyle.garment.id;
   } else if (outfit.outerId && fashionOuterwear(fashionDirections.find(style => style.id === 'autumn-shacket')!).some(outer => outer.id === outfit.outerId)) {
     shacketSelection = outfit.outerId;
@@ -1045,21 +1035,11 @@ app.addEventListener('click', (event) => {
       const gallery = document.querySelector<HTMLElement>('#combination-pages')!;
       const top = button.getBoundingClientRect().top;
       const outfit = galleryLook(variant.directionId, variant);
+      if (variant.sleeves && outfit.outerId) setCheckedShacketSleeves(outfit.outerId, variant.sleeves);
       if (hasOutfitArtwork(outfit) || outfit.outerId) wear(outfit);
       else selectCollection(ownedPieces(outfit), outfit);
       gallery.scrollTop += button.getBoundingClientRect().top - top;
     }
-  }
-  if (button.dataset.blueIvoryMode) {
-    blueIvoryOpen = button.dataset.blueIvoryMode === 'open';
-    galleryShirts['blue-ivory-checked-shirt'] = blueIvoryOpen ? 'white-tee' : blueIvoryCheckId;
-    renderCombinations();
-    return;
-  }
-  if (button.dataset.oliveCheckMode) {
-    oliveCheckOpen = button.dataset.oliveCheckMode === 'open';
-    renderCombinations();
-    return;
   }
   if (button.dataset.galleryTuck && button.dataset.styleGroup) {
     galleryUntucked[button.dataset.styleGroup] = button.dataset.galleryTuck === 'untucked';
@@ -1289,7 +1269,7 @@ document.querySelector('#selection-restore')!.addEventListener('click', () => {
 });
 function imageGenerationPolicy(recipe?: OutfitBoardRecipe) {
   const rating = recipe ? tools?.ratingForCombination(recipe.garmentIds.join('--')) : undefined;
-  const status = !recipe ? 'choose-compatible-pieces' : !rating?.ready ? 'rating-unavailable'
+  const status = !recipe ? 'choose-compatible-pieces' : recipe.outfit && retiredCheckedOutfit(recipe.outfit) ? 'retired-styling' : !rating?.ready ? 'rating-unavailable'
     : rating.temporary ? 'visit-only-rating' : rating.value === undefined ? 'rate-first'
       : rating.value < 3 ? 'below-threshold' : 'eligible';
   return { minimumPersonalRating: 3, personalRating: rating?.ready ? rating.value ?? null : null,
@@ -1297,6 +1277,7 @@ function imageGenerationPolicy(recipe?: OutfitBoardRecipe) {
 }
 
 function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>): string {
+  if (policy.status === 'retired-styling') return 'Historical closed styling is retained for private recovery only, not eligible for new images. Current checked shackets are worn open over full sleeves.';
   if (policy.eligible) return `Your rating ${policy.personalRating}/5 meets the new AI-image threshold. Export remains a manual request; nothing is generated automatically.`;
   if (policy.status === 'below-threshold') return `Your rating ${policy.personalRating}/5 is below 3/5. Keep this colour template; new AI-image production is not eligible.`;
   if (policy.status === 'rate-first') return 'Not rated yet. Rate this combination 3/5 or higher before requesting new AI artwork. The colour template remains available.';
@@ -1314,6 +1295,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
       template: photo && recipe ? { kind: photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         fixedPhotograph: photo.fixedPhotograph ?? false, sourcePhoto: photo.photo,
         sourceSHA256: photo.sha256, masks: photo.masks, limits: photo.limits, ...(photo.crop ? { crop: photo.crop } : {}),
+        ...(photo.sleeves ? { sleeves: photo.sleeves, availableSleeves: photo.availableSleeves } : {}),
         ...(photo.preserveTopPattern ? { preserveTopPattern: true } : {}),
         ...(photo.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
         style: photo.family, garmentIds: recipe.garmentIds,

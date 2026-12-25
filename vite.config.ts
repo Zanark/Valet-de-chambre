@@ -34,5 +34,6 @@ function publishedImages(): Plugin {
 export default defineConfig({
   base: '/Valet-de-chambre/',
   plugins: [publishedImages()],
+  build: { outDir: process.env.VALET_BUILD_OUT_DIR || 'dist' },
   server: { watch: { ignored: ['**/.local/**'] } },
 });

@@ -1,4 +1,4 @@
-import { hasOutfitArtwork, isCosplayOutfit, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
+import { hasOutfitArtwork, isCosplayOutfit, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, retiredCheckedOutfit, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { garmentImageName } from './garment-art';
 import { fashionReview } from './fashion-score';
@@ -54,6 +54,8 @@ export function garmentLooks(selection: string | readonly string[]): Outfit[] {
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {
   const pieces = selectedGarments(ids);
   if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
+  if (current && retiredCheckedOutfit(current) && validOutfit(current)
+    && outfitGarmentIds(current).sort().join('|') === [...ids].sort().join('|')) return { ...current };
   const matches = matchableSets.get([...ids].sort().join('|')) ?? [];
   if (current) {
     if (matches.some(outfit => outfitKey(outfit) === outfitKey(current)) && validOutfit(current)) return { ...current };
@@ -84,7 +86,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
     sourceSite,
     selection: {
       garmentIds: styling ? outfitGarmentIds(styling) : pieces.map(item => item.id),
-      status: match ? 'catalogued' : 'missing',
+      status: exact && retiredCheckedOutfit(exact) ? 'retired' : match ? 'catalogued' : 'missing',
       matchedOutfitKey: match ? outfitKey(match) : null,
       ...(styling?.outerId ? { outerId: styling.outerId, requestedOutfitKey: outfitKey(styling),
         outerStyling: isCosplayOutfit(styling)
@@ -112,6 +114,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
     template: template ? {
       style: template.family, sourcePhoto: template.photo, sourceSHA256: template.sha256,
       masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
+      ...(template.sleeves ? { sleeves: template.sleeves, availableSleeves: template.availableSleeves } : {}),
       ...(template.preserveTopPattern ? { preserveTopPattern: true } : {}),
       ...(template.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
       approximate: true, limits: template.limits, generatedImageFiles: 0,

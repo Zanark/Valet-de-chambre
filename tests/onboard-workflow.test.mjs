@@ -63,18 +63,17 @@ test('Pages shards consume one exact build and every shard gates deployment', ()
   assert.match(config, /reuseExistingServer: false/);
 });
 
-test('full Website shards receive the installed blue-check golden previews without regenerating or skipping browser coverage', () => {
+test('full Website shards use checked sleeve source masks without rebuilding retired studio goldens or filtering their journeys', () => {
   const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const build = pages.match(/^  build:\n([\s\S]*?)(?=^  browser:)/m)?.[1];
   const browser = pages.match(/^  browser:\n([\s\S]*?)(?=^  deploy:)/m)?.[1];
   assert.ok(build && browser);
-  assert.match(build, /Get-Content onboarding\/registry\.json -Raw/);
-  assert.match(build, /blue_fixture: \$\{\{ steps\.fixtures\.outputs\.blue \}\}/);
-  assert.match(build, /python-version: '3\.12'/);
-  assert.match(build, /python -m pip install -r scripts\/requirements-onboarding\.txt/);
-  assert.equal((build.match(/python scripts\/prepare-garment-package\.py --id blue-ivory-checked-shacket/g) ?? []).length, 1);
-  assert.match(build, /if: steps\.fixtures\.outputs\.blue == 'true'[\s\S]*name: website-blue-ivory-previews[\s\S]*if-no-files-found: error/);
-  assert.match(browser, /uses: actions\/download-artifact@v4\n        if: needs\.build\.outputs\.blue_fixture == 'true'\n        with:\n          name: website-blue-ivory-previews\n          path: \.local\/prepared\/blue-ivory-checked-shacket\/previews/);
+  assert.doesNotMatch(build + browser, /website-blue-ivory-previews|blue_fixture|prepare-garment-package/);
+  const blue = readFileSync(new URL('./browser/blue-ivory-check-onboarding.spec.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(blue, /\.local|golden/);
+  assert.match(blue, /await expectPhotographicMasks\(template, photoTemplateFor\(variant, 'straight'\)\)/);
+  assert.match(blue, /availableSleeves: \['straight', 'rolled'\]/);
+  assert.match(browser, /npm run test:e2e -- --grep-invert '@local-visual-audit' --shard=/);
   assert.doesNotMatch(browser, /prepare-garment-package|VALET_ONBOARDING_IDS|continue-on-error/);
 });
 

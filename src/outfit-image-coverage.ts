@@ -45,7 +45,7 @@ export function outfitImageCoverage(includeRetired = false) {
       : match && isCosplayOutfit(match.outfit)
       ? { outerId: garmentIds[1]!, styling: `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${hem}` }
       : garmentIds.length === 2 && garmentIds[0] === oliveCheckStyle.garment.id
-      ? { styling: `Closed full-button spread-collar shirt / ${hem}` }
+      ? { styling: `Historical closed checked shirt / ${hem}; retired from current choices. Rejected model preview withdrawn; private records preserved.` }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
       ? { outerId: garmentIds[1]!, styling: 'Inner tucked / outer open, untucked' } : {};
     return {
@@ -81,14 +81,14 @@ export function outfitImageCoverage(includeRetired = false) {
   const longSleeves = tops.filter(g => g.model === 'long-sleeve');
   const halfSleeves = tops.filter(g => g.model === 'short-sleeve' && !cosplayGarmentIds.has(g.id));
   const combinations = [
-    ...wardrobe.filter(top => top.id === blueIvoryCheckId).flatMap(top =>
+    ...wardrobe.filter(top => includeRetired && top.id === blueIvoryCheckId).flatMap(top =>
       wardrobe.filter(blueIvoryBottom).map(bottom => entry([top.id, bottom.id], 'untucked'))),
     ...tops.filter(top => top.model !== 'hoodie' && top.model !== 'sweatshirt' && top.model !== 'mandarin-shirt' && top.model !== 'collared-popover-shirt' && !cosplayGarmentIds.has(top.id)).flatMap(top => bottoms.flatMap(bottom =>
       (['tucked', 'untucked'] as const).map(hem => entry([top.id, bottom.id], hem)))),
     ...longSleeves.filter(inner => inner.id !== konohaLeafId).flatMap(inner => halfSleeves.flatMap(outer => bottoms.map(bottom =>
       entry([inner.id, outer.id, bottom.id], null)))),
     ...shacketCombinations().map(outfit => entry(outfitGarmentIds(outfit), null)),
-    ...oliveCheckClosedCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
+    ...oliveCheckClosedCombinations(includeRetired).map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...hoodieCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...sweatshirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...mandarinCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
@@ -112,7 +112,7 @@ export function outfitImageCoverage(includeRetired = false) {
     format: 'valet-outfit-image-coverage',
     version: 1,
     scope: [
-      'The light-blue/pale-ivory checked shacket is one physical owned garment with a closed untucked shirt identity or an open untucked outer over a qualified tucked crew. Its own six-denim scope includes carpenter and cargo DENIM, excludes joggers and reddish/green/olive bottoms, and retains the Konoha Leaf colour-block inner through separate photographic bases.',
+      'Both checked shackets are owner-confirmed oversized open-only outers over qualified tucked full-sleeve inners. Straight and rolled outer sleeves are photographic presentation variants, not new combinations or personal-rating keys. Blue/ivory retains its six-denim scope; olive/black retains Black cargo jeans only. Historical closed identities appear only in explicit retired-record recovery, without rejected model previews.',
       'A combination is one ordered garment set. Tucked and untucked are variants of that combination, not additional outfits. Styled photo/file targets below count variant artwork, not combinations.',
       'Owned garments only: one crew, Henley or half-sleeve top with legacy trousers, tucked and untucked; one long-sleeve inner plus one owned half-sleeve outer with legacy trousers; the scoped smooth-crew-led open shacket style; one oversized hoodie untucked with scoped baggy cargo joggers; or one crew sweatshirt untucked with scoped cargo joggers or cargo jeans, without layers, plain straight-fit jeans or straight cargo trousers. Other tops with the cargo joggers remain unsupported.',
       'Layered styling uses the existing tucked-inner/untucked-outer convention; other layer orders, multiple bottoms, accessories and arbitrary garment subsets are not counted.',

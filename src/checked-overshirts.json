@@ -1,4 +1,18 @@
 {
+  "blue-ivory-checked-shacket": {
+    "color": "#a7bfd1",
+    "family": "blue",
+    "fit": "Oversized",
+    "feel": "Feel unknown",
+    "palette": ["#a7bfd1", "#eee9d9", "#c5d0ce", "#dddccf"]
+  },
+  "olive-black-checked-shacket": {
+    "color": "#343b2d",
+    "family": "olive",
+    "fit": "Oversized",
+    "feel": "Feel unknown",
+    "palette": ["#343b2d", "#171b17", "#242a21", "#2c3227"]
+  },
   "red-grey-checked-shacket": {
     "color": "#762e36",
     "family": "red",

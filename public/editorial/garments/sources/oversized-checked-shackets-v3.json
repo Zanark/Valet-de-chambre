@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "authority": "Owner25December2026: both checked shackets are oversized/open only; update garment thumbnails.",
+  "masters": {
+    "blue-ivory-checked-shacket": "24cb8f1c615652d85319a8a9acb1edbc0e783d804a96474edb1c0d60353174e1",
+    "olive-black-checked-shacket": "be89cd3dfafb15d9855e2c93635cc08ba33e27ec2380832c557278ff5ffb55e1"
+  },
+  "outputs": {
+    "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3.webp": "102ffa8004f62615a846d04f9d3fe0b8c089ec2d137d655b87b5321e1c0cac1d",
+    "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3-transparent.webp": "3aec044183e0b49d151cc146d9b690b10c7474e8d11b97e86fcfc6bd46999907",
+    "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3-outlined.webp": "44c484dc8cdf4eccfaf4688771929733e0caf844c96d51dba192816b33318c87",
+    "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3.webp": "ac8fc7488a3fc818d37ea252b3daffb76632b9c925b653062526e1502abbf497",
+    "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3-transparent.webp": "61f53ede8e8357e0a4c7e26e99d3d473e02e7c3d4cad7c63217777642386e074",
+    "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3-outlined.webp": "18d4ec4941fab2eb0448265e3cb2d44706515065313b1e1ed082ebbc3f9f600b"
+  },
+  "method": "Reference-conditioned AI garment-only oversized open products, white-background extraction and established smoothed white contours; realistic rasters, not actual owned-product photographs.",
+  "reviewScope": "Native masters inspected for respective colours/checks, open fronts, two blue flap pockets/one olive open patch pocket, full straight sleeves, complete hems and no people. Final derivatives require separate contact-sheet review.",
+  "limits": "Owner-confirmed oversized design, not verified dimensions, fibre or exact personal fit. Historical public product editions retained for provenance and private export recovery."
+}

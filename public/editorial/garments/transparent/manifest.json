@@ -1547,18 +1547,18 @@
     },
     {
       "id": "blue-ivory-checked-shacket",
-      "path": "../revisions/blue-ivory-checked-shacket-open-shacket-v2-transparent.webp",
-      "sha256": "02441b5be8866ac89735e0defc4238b0bc6f301b4a715564a426e10845935d11",
+      "path": "../revisions/blue-ivory-checked-shacket-oversized-open-v3-transparent.webp",
+      "sha256": "3aec044183e0b49d151cc146d9b690b10c7474e8d11b97e86fcfc6bd46999907",
       "width": 600,
       "height": 800,
       "source": "../blue-ivory-checked-shacket.webp",
       "sourceSHA256": "5f2813551d8404f04880296e71c16ac7c0405693ee1d31bb8ea16594a72f6b6c",
-      "opaqueSourceSHA256": "99f153d0da1ed88bbc382cfe4e9b82f2155e78bde3916f1dce9bd2f2f236fae5",
-      "method": "Owner-requested reference-conditioned AI open-front shacket product; no person or inner garment. White-background extraction,600x800 resampling and existing smoothed contour; construction/colour approximation, not an actual garment photograph.",
+      "opaqueSourceSHA256": "102ffa8004f62615a846d04f9d3fe0b8c089ec2d137d655b87b5321e1c0cac1d",
+      "method": "Owner-requested reference-conditioned oversized open-front product; native3:4 master,600x800 resampling, connected-white extraction and established smoothed contour. Approximation, not a photograph of the owned garment. Full straight sleeves; no person or inner garment.",
       "onboardingRequest": "onboarding/requests/blue-ivory-checked-shacket/manifest.json",
       "previousEdition": {
-        "path": "blue-ivory-checked-shacket.webp",
-        "sha256": "4d178f98bce63d74587c0ea040bc2f8bd8e1fd73d0fd9abbf1de0014c1443536"
+        "path": "../revisions/blue-ivory-checked-shacket-open-shacket-v2-transparent.webp",
+        "sha256": "02441b5be8866ac89735e0defc4238b0bc6f301b4a715564a426e10845935d11"
       }
     },
     {
@@ -1587,18 +1587,18 @@
     },
     {
       "id": "olive-black-checked-shacket",
-      "path": "../revisions/olive-black-checked-shacket-open-shacket-v2-transparent.webp",
-      "sha256": "f3a39705ad00cc0ccc2f02fb35b22bd209655985114e61f7f63bcfefeb4927c4",
+      "path": "../revisions/olive-black-checked-shacket-oversized-open-v3-transparent.webp",
+      "sha256": "61f53ede8e8357e0a4c7e26e99d3d473e02e7c3d4cad7c63217777642386e074",
       "width": 600,
       "height": 800,
       "source": "../olive-black-checked-shacket.webp",
       "sourceSHA256": "fb6f78c7cc939c0a161d89ec628955406266a3ecc98ff98f50c346f23cc4086c",
-      "opaqueSourceSHA256": "89d61bb2a13a2b8d8f11fba9e6f483957f757d5540ad8bab320b18fe55ef31b4",
-      "method": "Owner-requested reference-conditioned AI open-front shacket product; no person or inner garment. White-background extraction,600x800 resampling and existing smoothed contour; construction/colour approximation, not an actual garment photograph.",
+      "opaqueSourceSHA256": "ac8fc7488a3fc818d37ea252b3daffb76632b9c925b653062526e1502abbf497",
+      "method": "Owner-requested reference-conditioned oversized open-front product; native3:4 master,600x800 resampling, connected-white extraction and established smoothed contour. Approximation, not a photograph of the owned garment. Full straight sleeves; no person or inner garment.",
       "onboardingRequest": "onboarding/requests/olive-black-checked-shacket/manifest.json",
       "previousEdition": {
-        "path": "olive-black-checked-shacket.webp",
-        "sha256": "d577aaaa8a456fb67bd7cd9c886c583d6717e5d0e12871a0687b7d37e822d121"
+        "path": "../revisions/olive-black-checked-shacket-open-shacket-v2-transparent.webp",
+        "sha256": "f3a39705ad00cc0ccc2f02fb35b22bd209655985114e61f7f63bcfefeb4927c4"
       }
     },
     {

@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { shacketOuters } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
-import { click, enter, openStyle } from './viewport-helpers';
+import { enter, openStyle } from './viewport-helpers';
 
 for (const width of [1440, 390]) {
-  test(`checked shackets share Autumn and retain both restricted constructions at ${width}px`, async ({ page }) => {
+  test(`checked shackets share Autumn with open-only straight and rolled sleeves at ${width}px`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
@@ -28,25 +28,22 @@ for (const width of [1440, 390]) {
     const blue = autumn.locator('[data-shacket-panel="blue-ivory-checked-shirt"]');
     expect(await blue.locator('[data-gallery-bottom] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
       .toEqual(['black-cargos', 'blue-grey-carpenter-jeans', 'blue-jeans', 'deep-charcoal-cargos', 'indigo-cargo-jeans', 'light-grey-jeans']);
-    await click(page, blue.locator('[data-blue-ivory-mode="open"]'));
+    await expect(autumn.locator('[data-blue-ivory-mode],[data-olive-check-mode]')).toHaveCount(0);
     await blue.locator('[data-gallery-shirt]').selectOption('konoha-leaf-long-sleeve');
     await blue.locator('[data-gallery-bottom][data-trouser-kind="cargo"]').selectOption('black-cargos');
     await expect(blue.locator('[data-style="blue-ivory-cargo"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket');
-    await click(page, blue.locator('[data-blue-ivory-mode="closed"]'));
-    await expect(blue.locator('[data-style="blue-ivory-cargo"]')).toHaveAttribute('data-outfit-key', 'blue-ivory-checked-shacket--black-cargos');
+    await expect(blue.locator('[data-style="blue-ivory-cargo-rolled"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-blue-ivory-checked-shacket');
+    await expect(blue.locator('[data-style="blue-ivory-cargo-rolled"] [data-template-sleeves]')).toHaveAttribute('data-template-sleeves', 'rolled');
     await outer.selectOption('olive-black-checked-shacket');
-    await click(page, autumn.locator('[data-olive-check-mode="open"]'));
     const olive = autumn.locator('[data-shacket-panel="olive-check-open"]');
     await expect(olive.locator('[data-gallery-bottom] option')).toHaveCount(1);
     await olive.locator('[data-gallery-shirt]').selectOption('konoha-leaf-long-sleeve');
     await expect(olive.locator('[data-style="olive-check-open"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-olive-black-checked-shacket');
-    await click(page, autumn.locator('[data-olive-check-mode="closed"]'));
-    const closed = autumn.locator('[data-shacket-panel="olive-check-shirt"]');
-    await expect(closed).toBeVisible();
-    await expect(closed.locator('[data-gallery-tuck]')).toHaveCount(0);
-    await expect(closed.locator('[data-style="olive-check-closed"]')).toHaveAttribute('data-outfit-key', 'olive-black-checked-shacket--black-cargos');
+    await expect(autumn.locator('[data-shacket-panel="olive-check-shirt"]')).toHaveCount(0);
+    await expect(olive.locator('[data-gallery-tuck]')).toHaveCount(0);
+    await expect(olive.locator('[data-style="olive-check-open-rolled"]')).toHaveAttribute('data-outfit-key', 'konoha-leaf-long-sleeve--black-cargos--outer-olive-black-checked-shacket');
     const recipes = outfitCatalogue().flatMap(group => group.variants);
-    for (const [id, count] of [['blue-ivory-checked-shacket', 60], ['olive-black-checked-shacket', 10]] as const) {
+    for (const [id, count] of [['blue-ivory-checked-shacket', 54], ['olive-black-checked-shacket', 9]] as const) {
       expect(recipes.filter(recipe => recipe.supportedByApp && recipe.garmentIds.includes(id))).toHaveLength(count);
     }
     expect(errors).toEqual([]);
@@ -58,7 +55,7 @@ for (const width of [1440, 390]) {
     await page.locator('.panel-tabs [data-panel=wardrobe]').click();
     for (const id of ['blue-ivory-checked-shacket', 'olive-black-checked-shacket']) {
       const image = page.locator(`#garments [data-garment="${id}"] img`);
-      await expect(image).toHaveAttribute('src', new RegExp(`${id}-open-shacket-v2-outlined\\.webp\\?v=[a-f0-9]{12}$`));
+      await expect(image).toHaveAttribute('src', new RegExp(`${id}-oversized-open-v3-outlined\\.webp\\?v=[a-f0-9]{12}$`));
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(600);
     }

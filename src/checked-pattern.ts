@@ -9,6 +9,10 @@ export function checkedPattern(id: string) {
 export function checkedColour(id: string, x: number, y: number): string | undefined {
   const garment = checkedPattern(id);
   if (!garment) return undefined;
+  if (id === 'blue-ivory-checked-shacket' || id === 'olive-black-checked-shacket') {
+    const column = Math.floor(x / 38) % 2, row = Math.floor(y / 38) % 2;
+    return garment.palette[column === row ? column : 2];
+  }
   const column = Math.floor(x / 23) % 4;
   const row = Math.floor(y / 23) % 4;
   if (id === 'grey-red-checked-shirt') {

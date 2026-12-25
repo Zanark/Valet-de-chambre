@@ -241,28 +241,28 @@
       "sha256": "c57851f8df628c009bd93dcea65db32238ec460e0ac1b4d478b3b42287f587d0"
     },
     "garments/blue-ivory-checked-shacket": {
-      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2.webp",
-      "sha256": "99f153d0da1ed88bbc382cfe4e9b82f2155e78bde3916f1dce9bd2f2f236fae5"
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3.webp",
+      "sha256": "102ffa8004f62615a846d04f9d3fe0b8c089ec2d137d655b87b5321e1c0cac1d"
     },
     "garments/transparent/blue-ivory-checked-shacket": {
-      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2-transparent.webp",
-      "sha256": "02441b5be8866ac89735e0defc4238b0bc6f301b4a715564a426e10845935d11"
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3-transparent.webp",
+      "sha256": "3aec044183e0b49d151cc146d9b690b10c7474e8d11b97e86fcfc6bd46999907"
     },
     "garments/outlined/blue-ivory-checked-shacket": {
-      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-open-shacket-v2-outlined.webp",
-      "sha256": "72d4726484638c0e7e0578252bc3f91c537b75bebadacc33ba22c79ebde0bbd7"
+      "path": "editorial/garments/revisions/blue-ivory-checked-shacket-oversized-open-v3-outlined.webp",
+      "sha256": "44c484dc8cdf4eccfaf4688771929733e0caf844c96d51dba192816b33318c87"
     },
     "garments/olive-black-checked-shacket": {
-      "path": "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2.webp",
-      "sha256": "89d61bb2a13a2b8d8f11fba9e6f483957f757d5540ad8bab320b18fe55ef31b4"
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3.webp",
+      "sha256": "ac8fc7488a3fc818d37ea252b3daffb76632b9c925b653062526e1502abbf497"
     },
     "garments/transparent/olive-black-checked-shacket": {
-      "path": "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2-transparent.webp",
-      "sha256": "f3a39705ad00cc0ccc2f02fb35b22bd209655985114e61f7f63bcfefeb4927c4"
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3-transparent.webp",
+      "sha256": "61f53ede8e8357e0a4c7e26e99d3d473e02e7c3d4cad7c63217777642386e074"
     },
     "garments/outlined/olive-black-checked-shacket": {
-      "path": "editorial/garments/revisions/olive-black-checked-shacket-open-shacket-v2-outlined.webp",
-      "sha256": "097b3cb90e5cd0f6af8139e111c709446d34f05e3f09cff9fad5b6b52b511508"
+      "path": "editorial/garments/revisions/olive-black-checked-shacket-oversized-open-v3-outlined.webp",
+      "sha256": "18d4ec4941fab2eb0448265e3cb2d44706515065313b1e1ed082ebbc3f9f600b"
     }
   },
   "receipts": [
@@ -278,6 +278,7 @@
     "public/editorial/garments/sources/konoha-leaf-long-sleeve-product.json",
     "public/editorial/garments/sources/reddish-brown-carpenter-jeans-relaxed-v2.json",
     "public/editorial/garments/sources/olive-mandarin-full-button-v3.json",
-    "public/editorial/garments/sources/open-checked-shackets-v2.json"
+    "public/editorial/garments/sources/open-checked-shackets-v2.json",
+    "public/editorial/garments/sources/oversized-checked-shackets-v3.json"
   ]
 }

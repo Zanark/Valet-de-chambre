@@ -23,7 +23,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   const blackOuter = onboardedEntries.find(entry => entry.garment.id === 'black-corduroy-shacket');
   const addedKeys = Object.keys(blackOuter?.compositions ?? {}).filter(key => key.includes(`--${bottomId}--`));
   const checkedKeys = Object.keys(onboardedEntries.find(entry => entry.garment.id === blueIvoryCheckId)?.compositions ?? {})
-    .filter(key => key.includes(`--${bottomId}`));
+    .filter(key => key.includes(`--${bottomId}`) && !key.startsWith(`${blueIvoryCheckId}--`));
   const sweatshirtKeys = sweatshirtCombinations().filter(look => look.bottomId === bottomId).map(outfitKey);
   const cosplayKeys = cosplayCombinations().filter(look => look.bottomId === bottomId).map(outfitKey);
   const konohaKeys = Object.keys(konohaLeafEntries[0].compositions).filter(key => key.startsWith(`${konohaLeafId}--${bottomId}`));
@@ -78,7 +78,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
         continue;
       }
       if (variant.garmentIds.includes(blueIvoryCheckId)) {
-        expect(photoTemplateFor(variant).family).toMatch(/^blue-ivory-check-(closed-untucked|open|open-konoha)-cargo$/);
+        expect(photoTemplateFor(variant).family).toMatch(/^oversized-check-(konoha-)?straight-cargo$/);
         expect(variant.images).toBeNull();
         continue;
       }

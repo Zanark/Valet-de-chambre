@@ -2,6 +2,21 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S239 records complete local208domain/environment/33garment/three Tools
+qualification and the actual new protected5190host's six browser journeys.
+Chapter5 follows the empty old Tools selector and obsolete studio-fixture
+dependency into current required cases and source-mask CI coverage. Exact
+local bytes/remote chains are verified; publication/deployment/final custody
+remain pending. S238's earlier pending scene remains history.
+
+Living S238 follows the owner's oversized/open-only correction for both checked
+shackets. Chapter5 separates current eligibility from historical private
+recovery and explains why unchanged-pixel tests could pass an ugly mask.
+Twelve actual final previews and six product derivatives are visually reviewed;
+the complete local gate, new localhost and publication remain pending at this
+checkpoint. S237 below remains the preceding deployed release, not this change.
+Frozen editions and their separate production/review blockers are unchanged.
+
 Living S237 closes the renewed website release: exact6fa136c/Website51679500674/
 actual Pages8831842191 succeeds338hosted cases;335current ordinary-public
 cases pass, with three unchanged environmental fixtures explicitly local and

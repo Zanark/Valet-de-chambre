@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { browserArgs, createReceipt, options, plan, runDirectory, runStages, toolsTitle, verifyReport } from '../scripts/check-garment-onboarding.mjs';
+import { browserArgs, createReceipt, options, plan, runDirectory, runStages, toolsTitles, verifyReport } from '../scripts/check-garment-onboarding.mjs';
 import { domainArgs } from '../scripts/test-domain.mjs';
 
 function report(title = 'navy-half-sleeve onboarding exact export at 390px') {
@@ -83,14 +83,18 @@ test('Tools inventory moves exclusively into its own required fresh-process stag
   const cases = [
     ...Array.from({ length: 8 }, (_, index) => `inventory ${index} @onboarding-inventory`),
     ...batch.flatMap(id => [390, 1280].map(width => `${id} onboarding at ${width}px`)),
-    `${toolsTitle} @onboarding-inventory`,
+    ...toolsTitles.map(title => `${title} @onboarding-inventory`),
   ];
   assert.equal(cases.filter(title => selected(garment, title)).length, 16);
-  assert.equal(cases.filter(title => selected(tools, title)).length, 1);
+  assert.equal(cases.filter(title => selected(tools, title)).length, 3);
   for (const title of cases) assert.equal(Number(!!selected(garment, title)) + Number(!!selected(tools, title)), 1);
-  assert.equal(tools.requiredTitle, toolsTitle);
-  assert.equal(verifyReport(report(toolsTitle), undefined, tools.requiredTitle), 1);
-  assert.throws(() => verifyReport(report('unrelated inventory'), undefined, tools.requiredTitle), /Required browser case/);
+  assert.deepEqual(tools.requiredTitles, toolsTitles);
+  const complete = { errors: [], suites: toolsTitles.flatMap(title => report(title).suites) };
+  assert.equal(verifyReport(complete, undefined, tools.requiredTitles), 3);
+  for (const title of toolsTitles) {
+    const incomplete = { errors: [], suites: toolsTitles.filter(value => value !== title).flatMap(value => report(value).suites) };
+    assert.throws(() => verifyReport(incomplete, undefined, tools.requiredTitles), /Required browser case/);
+  }
   const args = browserArgs(garment, process.cwd());
   assert.equal(args[args.indexOf('--grep-invert') + 1], garment.grepInvert);
   assert.ok(!browserArgs(tools, process.cwd()).includes('--grep-invert'));

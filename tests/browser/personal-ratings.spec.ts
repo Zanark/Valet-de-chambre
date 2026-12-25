@@ -196,7 +196,7 @@ test('untucked Henley keeps its exact image, rating and save while legacy record
   expect(result.preferences.outfit.tuck).toBe('untucked');
   expect(result.session.wardrobe.untuckedByStyle).toEqual({
     minimal: false, texture: true, 'oversized-half-sleeve': false, 'psuedo-pleats': false, 'carpenter-jeans': false,
-    'colored-shirts': false, 'olive-check-shirt': false,
+    'colored-shirts': false,
   });
   expect(result.preferences.saved).toHaveLength(2);
   expect(result.privateTools.ratings).toEqual({ [base]: 1, [`${base}--untucked`]: 5 });

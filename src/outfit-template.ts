@@ -13,10 +13,11 @@ import carpenterContract from './carpenter-jeans-contract.json' with { type: 'js
 import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import coloredShirtsStyle from './colored-shirts-style.json' with { type: 'json' };
 import blueIvoryStyle from './blue-ivory-check-style.json' with { type: 'json' };
-import { blueIvoryCheckId, blueIvoryConstruction } from './blue-ivory-check';
+import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
+  sleeves?: 'straight' | 'rolled'; availableSleeves?: readonly ('straight' | 'rolled')[];
   constructionRepair?: { historicalPhoto: string; mask: string; maskSHA256: string; hiddenDrawcordMask: string; hiddenDrawcordMaskSHA256: string; generatedMasterPNG_SHA256: string };
   crop?: { x: number; y: number; width: number; height: number; sourceWidth: number; sourceHeight: number } };
 type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
@@ -25,12 +26,24 @@ const variants = new Map(outfitCatalogue().flatMap(group => group.variants.map(v
 const bases = new Map<string, Promise<PreparedBase>>();
 const linear = (value: number): number => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
 const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - .055));
+const sleeveSelections = new Map<string, 'straight' | 'rolled'>();
+
+export function checkedShacketSleeves(garmentId: string): 'straight' | 'rolled' {
+  return sleeveSelections.get(garmentId) ?? 'straight';
+}
+
+export function setCheckedShacketSleeves(garmentId: string, sleeves: 'straight' | 'rolled'): void {
+  if (![blueIvoryCheckId, oliveCheckStyle.garment.id].includes(garmentId)
+    || !['straight', 'rolled'].includes(sleeves)) throw new Error('Choose a checked shacket and a supported sleeve preview.');
+  // Sleeve presentation does not create another saved outfit or personal-rating key.
+  sleeveSelections.set(garmentId, sleeves);
+}
 
 export function photographicPreviewPending(recipe: OutfitVariant): boolean {
   return getGarment(recipe.garmentIds[0]).model === 'stitched-top' && recipe.hem === 'tucked';
 }
 
-export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
+export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
   const top = getGarment(recipe.garmentIds[0]);
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
   if (top.model === 'collared-popover-shirt') {
@@ -46,33 +59,21 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
     }
     return { ...base, limits: `${base.limits} ${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}` };
   }
-  if (recipe.garmentIds.includes(blueIvoryCheckId)) {
-    if (!recipe.outfit || !validOutfit(recipe.outfit)
-      || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')
-      || (recipe.outfit.outerId ? recipe.hem !== null : recipe.hem !== 'untucked')) {
-      throw new Error('Blue/ivory checked previews require their exact closed untucked or open crew/denim composition.');
-    }
-    const key = `blue-ivory-check-${recipe.outfit.outerId ? top.id === konohaLeafId ? 'open-konoha' : 'open' : 'closed'}-${blueIvoryConstruction(bottom)}`;
-    const base = templates[key];
-    if (!base || base.fixedPhotograph || !base.masks.bottom || base.masks.outer
-      || Boolean(base.masks.top) !== Boolean(recipe.outfit.outerId && top.id !== konohaLeafId)) {
-      throw new Error(`Missing construction-specific blue/ivory checked photographic base: ${key}.`);
-    }
-    return { ...base, limits: `${base.limits} ${blueIvoryStyle.limits}` };
-  }
-  if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) {
-    if (!recipe.outfit || !validOutfit(recipe.outfit)
+  if (recipe.garmentIds.some(id => id === blueIvoryCheckId || id === oliveCheckStyle.garment.id)) {
+    if (!recipe.outfit?.outerId || !validOutfit(recipe.outfit) || recipe.hem !== null
       || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')) {
-      throw new Error('Olive-check previews require the exact closed shirt or open shacket recipe with Black cargo jeans.');
+      throw new Error('Checked shacket previews are oversized open-only layers over qualified full sleeves. Historical closed previews are withdrawn.');
     }
-    const retainedInner = top.id === oliveCheckStyle.retainedInnerId;
-    const key = `${oliveCheckStyle.templatePrefix}-${recipe.outfit.outerId ? `open${retainedInner ? '-konoha' : ''}` : `closed-${recipe.hem}`}`;
+    const retainedInner = top.id === konohaLeafId;
+    const sleeveStyle = sleeves ?? checkedShacketSleeves(recipe.outfit.outerId);
+    const key = `oversized-check-${retainedInner ? 'konoha-' : ''}${sleeveStyle}-${bottom.model === 'jeans' ? 'jeans' : 'cargo'}`;
     const base = templates[key];
-    if (!base || base.fixedPhotograph || !base.masks.bottom || base.masks.outer
-      || (recipe.outfit.outerId && !retainedInner ? !base.masks.top : !!base.masks.top)) {
-      throw new Error(`Required separately photographed construction unavailable: ${key}. No unrelated shirt or open-front substitute.`);
+    if (!base || base.fixedPhotograph || !base.masks.bottom || !base.masks.outer
+      || Boolean(base.masks.top) === retainedInner) {
+      throw new Error(`Required open checked sleeve construction unavailable: ${key}. No rejected studio photograph substituted.`);
     }
-    return { ...base, limits: `${base.limits} ${oliveCheckStyle.limits}` };
+    return { ...base, sleeves: sleeveStyle, availableSleeves: ['straight', 'rolled'],
+      limits: `${base.limits} ${recipe.outfit.outerId === blueIvoryCheckId ? blueIvoryStyle.limits : oliveCheckStyle.limits}` };
   }
   if (top.model === 'mandarin-shirt') {
     const descriptor = mandarinStyle.garments.find(garment => garment.id === top.id);
@@ -191,8 +192,8 @@ export function photoTemplateFor(recipe: OutfitVariant): PhotoBase {
   return base;
 }
 
-export function outfitQuickLook(recipe: OutfitVariant): string {
-  if (!recipe.images) return outfitTemplate(recipe);
+export function outfitQuickLook(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
+  if (!recipe.images || missingOliveCheckTemplate(recipe)) return outfitTemplate(recipe, sleeves);
   if (!recipe.outfit) throw new Error('An existing model editorial needs its exact outfit identity.');
   return `<span class="outfit-quick-look" data-editorial-key="${recipe.key}">
     <span class="outfit-editorial-frame combination-editorial image-frame"><img src="${editorialAsset(outfitImage(recipe.outfit))}" alt="Fictional adult model editorial: ${recipe.garments.map(garment => garment.name).join(' + ')}. Generated garment approximation, not exact fit." loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Model editorial unavailable. No template substituted; the garment references remain available.</span></span>
@@ -200,21 +201,20 @@ export function outfitQuickLook(recipe: OutfitVariant): string {
 }
 
 export function missingOliveCheckTemplate(recipe: OutfitVariant): string | undefined {
-  return recipe.garmentIds.includes(oliveCheckStyle.garment.id) && !recipe.outfit?.outerId
-    && !templates[`${oliveCheckStyle.templatePrefix}-closed-${recipe.hem}`]
-    ? 'Closed-shirt photographic preview unavailable: this hem needs its own reviewed construction photograph. No open-front or different-hem photograph substituted.'
+  return !recipe.outfit?.outerId && recipe.garmentIds.some(id => id === blueIvoryCheckId || id === oliveCheckStyle.garment.id)
+    ? 'Historical closed styling is retired. Its rejected model preview has been withdrawn; saved pieces, garment boards and personal ratings remain available. This oversized shacket is now worn open over full sleeves.'
     : undefined;
 }
 
-export function outfitTemplate(recipe: OutfitVariant): string {
+export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
   if (photographicPreviewPending(recipe)) {
     return '<span class="style-preview-pending" role="status"><strong>Tucked model preview not available.</strong><small>The selected garment board, tucked styling, assessment and private rating remain available. The untucked photograph is not substituted.</small></span>';
   }
   const missing = missingOliveCheckTemplate(recipe);
   if (missing) return `<span class="outfit-template"><span class="template-error" role="status">${missing}</span></span>`;
-  const base = photoTemplateFor(recipe);
+  const base = photoTemplateFor(recipe, sleeves);
   const { width, height } = base.crop ?? { width: 600, height: 800 };
-  return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}">
+  return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}"${base.sleeves ? ` data-template-sleeves="${base.sleeves}"` : ''}>
     <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
@@ -224,6 +224,7 @@ export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (recipe.images) return '';
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
   if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) return `<span class="template-construction-note">${oliveCheckStyle.limits}</span>`;
+  if (recipe.garmentIds.includes(blueIvoryCheckId)) return `<span class="template-construction-note">${blueIvoryStyle.limits}</span>`;
   const notes = `${getGarment(recipe.garmentIds[0]).model === 'collared-popover-shirt'
       ? `<span class="template-construction-note">${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}</span>` : ''}
     ${recipe.garmentIds[0] === konohaLeafId
@@ -276,8 +277,8 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
   return { pixels: photo, masks };
 }
 
-async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant): Promise<void> {
-  const base = photoTemplateFor(recipe);
+async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): Promise<void> {
+  const base = photoTemplateFor(recipe, sleeves);
   const cacheKey = `${base.photo}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}`;
   let prepared = bases.get(cacheKey);
   if (!prepared) {
@@ -327,7 +328,8 @@ export function renderOutfitTemplates(root: ParentNode): void {
     element.dataset.templateReady = 'loading';
     const recipe = variants.get(element.dataset.templateKey!);
     const canvas = element.querySelector<HTMLCanvasElement>('canvas')!;
-    void (recipe ? draw(canvas, recipe) : Promise.reject(new Error('Unknown owned outfit template.'))).then(() => {
+    const sleeves = element.dataset.templateSleeves === 'rolled' ? 'rolled' : element.dataset.templateSleeves === 'straight' ? 'straight' : undefined;
+    void (recipe ? draw(canvas, recipe, sleeves) : Promise.reject(new Error('Unknown owned outfit template.'))).then(() => {
       if (element.isConnected) element.dataset.templateReady = 'true';
     }).catch(error => {
       console.warn('Photographic outfit preview could not be recoloured.', error);

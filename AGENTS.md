@@ -30,6 +30,13 @@ selection state, description-based search and visible image failures.
 Styles overview cards stay concise and consistent: name, short description
 and View variants. Keep construction/support/approximation explanations in
 the expanded options or relevant detail view, not long overview paragraphs.
+The blue/ivory and olive/black checked shackets are owner-confirmed oversized,
+open-only outers over tucked full-sleeve inners. Both have straight and rolled
+outer-sleeve previews, with inner sleeves down; reuse the corduroy construction
+at the owner's request and disclose retained weave/pocket geometry. Sleeve
+presentation shares the original ordered outfit/rating identity. Withdraw
+the rejected studio previews and closed looks from active choices, but retain
+historical private keys, ratings, boards and recovery/export metadata.
 The Mandarin table-tennis activity thumbnail uses the olive-green Mandarin
 full-button shirt with light buttons and black cargo jeans, at the owner's
 explicit correction. Its construction matches the brown Mandarin shirt,

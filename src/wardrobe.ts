@@ -276,7 +276,12 @@ export function oliveCheckInners(): Garment[] {
   return shacketInners().filter(inner => oliveCheckStyle.innerIds.includes(inner.id));
 }
 
-export function oliveCheckClosedCombinations(): Outfit[] {
+export function retiredCheckedOutfit(outfit: Outfit): boolean {
+  return !outfit.outerId && [blueIvoryCheckId, oliveCheckStyle.garment.id].includes(outfit.topId);
+}
+
+export function oliveCheckClosedCombinations(includeRetired = false): Outfit[] {
+  if (!includeRetired) return [];
   const top = oliveCheckGarment();
   return top ? oliveCheckStyle.bottomIds.flatMap(bottomId => wardrobe.some(bottom => bottom.id === bottomId
     && bottom.category === 'bottom' && bottom.model === 'cargo' && bottom.texture === 'denim')
@@ -571,9 +576,9 @@ export function outfitCombinations(includeRetired = false): Outfit[] {
     { topId: shortSleeveReference.id, bottomId: bottom.id, layered: false },
     { topId: 'white-tee', bottomId: bottom.id, layered: true, shortSleeveColor: 'light-olive' },
     ...(bottom.model === 'jeans' || bottom.id === cargoDenim.id ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
-  ]), ...wardrobe.filter(top => top.id === blueIvoryCheckId).flatMap(top =>
+  ]), ...wardrobe.filter(top => includeRetired && top.id === blueIvoryCheckId).flatMap(top =>
     wardrobe.filter(blueIvoryBottom).map(bottom => ({ topId: top.id, bottomId: bottom.id }))),
-  ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...oliveCheckClosedCombinations(), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...cosplayCombinations(includeRetired)].filter(look =>
+  ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...oliveCheckClosedCombinations(includeRetired), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...cosplayCombinations(includeRetired)].filter(look =>
     look.bottomId !== cargoDenim.id && look.topId !== konohaLeafId || validOutfit(look));
 }
 

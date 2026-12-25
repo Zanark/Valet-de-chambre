@@ -1,5 +1,30 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - The new address was not a release
+
+Living **v221-a-new-address-not-a-release** follows the empty retired Tools
+selector and obsolete studio-golden dependency into three required current
+Tools cases and direct source-mask CI. Complete local integration passes
+208domains/environment1/garment33/Tools3. A new protected5190host verifies
+exact bundles/eighteen rasters/two immutable remote chains and six actual-host
+journeys, without replacing5189. The first backslash-as-regex filename
+invocation finds no tests; basename selectors fix the command. Source
+publication/deployment/final custody remain pending, not implied by the new
+address. Earlier failed scenes and frozen editions remain unchanged.
+
+## 25 December 2026 - The stars could stay; the closed shirts could not
+
+Living **v220-the-mask-was-not-the-garment** follows the owner's correction:
+both checked shackets are oversized, worn open over full sleeves, with
+straight/rolled previews and new product thumbnails. Seven historical closed
+identities retain their saves and ratings, but not their rejected photographs.
+Actual canvas review catches speckles that protected-pixel tests miss, then a
+non-mutating read-only mask and partial-opacity navy folds. Final v8 previews
+and all six product editions are reviewed; the complete local gate, protected
+localhost and publication remain pending at this scene's cutoff. Earlier
+failed attempts and deployed S237/v219 remain history. No new frozen PDF,
+pose-uniqueness review or human appearance acceptance is inferred.
+
 ## 25 December 2026 - The last forty-three were not optional
 
 Living **v219-the-last-forty-three** closes the renewed release rather than

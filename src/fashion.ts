@@ -84,7 +84,7 @@ export function fashionOuterwear(style: FashionDirection) {
     ? outer.id === oliveCheckStyle.garment.id : outer.id !== oliveCheckStyle.garment.id && outer.id !== blueIvoryCheckId);
 }
 
-export type FashionVariant = { id: string; name: string; outfit: Outfit };
+export type FashionVariant = { id: string; name: string; outfit: Outfit; sleeves?: 'straight' | 'rolled' };
 export type FashionDirection = {
   id: string; name: string; note: string; variants: FashionVariant[];
   familyId?: string;
@@ -95,11 +95,14 @@ export type FashionDirection = {
 
 const blueIvoryDirections: FashionDirection[] = wardrobe.filter(garment => garment.id === blueIvoryCheckId).map(garment => ({
     id: 'blue-ivory-checked-shirt', familyId: 'autumn-shacket', name: 'Blue / ivory checked shacket',
-    note: 'One owned light-blue and pale ivory twin-flap-pocket piece, worn closed as an untucked shirt or open over a qualified tucked crew, including retained Konoha Leaf colour-block construction. Ivory has a very faint yellow tint, not clean white. Owned denim only, excluding reddish and green shades. No additional hem, inner ownership or accessories are inferred.',
+    note: 'Oversized and open only, over a tucked full-sleeve crew. Choose straight or rolled outer sleeves; the inner sleeves stay down. Both previews reuse the corduroy construction, with approximate checked colours and retained base weave/pockets. Ivory has a very faint yellow tint, not clean white. The existing denim scope and Konoha Leaf inner remain unchanged.',
     variants: ['jeans', 'cargo', 'carpenter-jeans'].flatMap(kind => {
       const bottom = wardrobe.find(item => blueIvoryBottom(item) && item.model === kind);
-      return bottom ? [{ id: `blue-ivory-${kind}`, name: `${kind === 'jeans' ? 'Plain denim' : kind === 'cargo' ? 'Cargo denim' : 'Carpenter denim'} variant`,
-        outfit: { topId: garment.id, bottomId: bottom.id } }] : [];
+      return bottom ? (['straight', 'rolled'] as const).map(sleeves => ({
+        id: `blue-ivory-${kind}${sleeves === 'rolled' ? '-rolled' : ''}`,
+        name: `${kind === 'jeans' ? 'Plain denim' : kind === 'cargo' ? 'Cargo denim' : 'Carpenter denim'} / ${sleeves} sleeves`,
+        sleeves, outfit: { topId: 'white-tee', bottomId: bottom.id, outerId: garment.id },
+      })) : [];
     }),
   }));
 export const fashionDirections: FashionDirection[] = [
@@ -141,7 +144,7 @@ export const fashionDirections: FashionDirection[] = [
     ] },
   ...shacketOuters().filter(outer => outer.id !== oliveCheckStyle.garment.id && outer.id !== blueIvoryCheckId).slice(0, 1).map(outer => ({
     id: 'autumn-shacket', name: 'Autumn shacket',
-    note: 'Choose an owned corduroy, checked or denim-look shacket. Open layers use an eligible tucked crew, including Konoha Leaf. The blue / ivory and olive / black checked pieces also offer their separately qualified closed-shirt constructions below; their own bottom, inner and hem limits remain unchanged. Black corduroy uses approximate colour-variant construction; pockets, collar and fibre are unconfirmed. Cotton and feel are owner descriptions; fit clearance remains approximate.',
+    note: 'Choose an owned corduroy, checked or denim-look shacket over an eligible tucked full-sleeve crew, including Konoha Leaf. Blue / ivory and olive / black are oversized, open only, with straight and rolled outer-sleeve previews. Each piece retains its own bottom and inner restrictions. Reused photographic construction, colour and fit remain approximate.',
     overviewOutfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id },
     overviewArt: { name: 'styles/shacket-autumn-coffee', alt: 'Style preview: a fictional adult Indian male walking and drinking coffee in a cold autumn park, wearing an open navy corduroy shacket over a tucked white smooth full-sleeve crew and wide washed-blue jeans. Coffee and accessories are styling props, not owned inventory. Reused style preview, not a dedicated outfit editorial.' },
     variants: [
@@ -151,15 +154,13 @@ export const fashionDirections: FashionDirection[] = [
     ],
   })),
   ...(oliveCheckGarment() ? [{
-    id: 'olive-check-shirt', familyId: 'autumn-shacket', name: 'Olive / black checked shacket, closed',
-    note: `${oliveCheckStyle.limits} Closed front, tucked only. The owner excludes the unpictured closed-untucked look.`,
-    overviewOutfit: { topId: oliveCheckStyle.garment.id, bottomId: 'black-cargos' },
-    variants: [{ id: 'olive-check-closed', name: 'Black cargo jeans', outfit: { topId: oliveCheckStyle.garment.id, bottomId: 'black-cargos' } }],
-  }, {
     id: 'olive-check-open', familyId: 'autumn-shacket', name: 'Olive / black checked shacket, open',
     note: `${oliveCheckStyle.limits} ${oliveCheckStyle.excluded}`,
     overviewOutfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: oliveCheckStyle.garment.id },
-    variants: [{ id: 'olive-check-open', name: 'Black cargo jeans', outfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: oliveCheckStyle.garment.id } }],
+    variants: (['straight', 'rolled'] as const).map(sleeves => ({
+      id: `olive-check-open${sleeves === 'rolled' ? '-rolled' : ''}`, name: `Black cargo jeans / ${sleeves} sleeves`, sleeves,
+      outfit: { topId: 'white-tee', bottomId: 'black-cargos', outerId: oliveCheckStyle.garment.id },
+    })),
   }] : []),
   ...hoodieTops().filter(() => hoodieBottoms().length > 0).slice(0, 1).map(top => ({
     id: hoodieStyle.styleId, name: 'Hoodie Fever',

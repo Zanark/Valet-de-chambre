@@ -99,11 +99,10 @@ export async function click(page: Page, locator: Locator): Promise<void> {
   await (await screen(page, locator)).click();
 }
 export async function openStyle(page: Page, id: string): Promise<Locator> {
-  if (['blue-ivory-checked-shirt', 'olive-check-open', 'olive-check-shirt'].includes(id)) {
+  if (['blue-ivory-checked-shirt', 'olive-check-open'].includes(id)) {
     const autumn = await openStyle(page, 'autumn-shacket');
     await autumn.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(
       id === 'blue-ivory-checked-shirt' ? 'blue-ivory-checked-shacket' : 'olive-black-checked-shacket');
-    if (id.startsWith('olive-check-')) await autumn.locator(`[data-olive-check-mode="${id === 'olive-check-open' ? 'open' : 'closed'}"]`).click();
     return page.locator(`[data-style-family="${id}"]`);
   }
   const family = page.locator(`[data-style-family="${id}"]`);

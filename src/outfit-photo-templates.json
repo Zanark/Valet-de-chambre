@@ -1022,127 +1022,6 @@
     },
     "limits": "New reusable fictional adult Indian male mandarin-popover style photograph, not a dedicated exact-outfit editorial, actual owned-garment photo, personal likeness or fit prediction. Upright band collar, chest-only four-button placket, wearer-left chest patch pocket, buttoned cuffs and curved untucked hem are photographed construction; colour/weave/cut remain approximate. Garment-only masked recolouring preserves every unmasked RGBA pixel. Reused style pose is intentional; pose-uniqueness checks are owner-paused. Relaxed straight/wide open-hem jogger geometry and approximate long raised front pintuck folds are retained; waistband/drawstring, exact fold depth, cloth weight and drape remain approximate. Bottle/store are illustrative props, not inventory. Pale mint/sage colour approximation over a native short chest-placket band-collar photograph. The product reference shows the owned shirt's light buttons, angled pocket corners, tonal emblem and rolled full sleeves; the reused model retains its photographed pocket, button detail and unrolled cuffs. Fine weave, curved high-low hem depth, dimensions and drape remain approximate, not a reconstruction of actual worn fit."
   },
-  "blue-ivory-check-closed-jeans": {
-    "family": "blue-ivory-check-closed-untucked-jeans",
-    "photo": "editorial/templates/blue-ivory-check/closed-jeans.webp",
-    "sha256": "d0b636e2894217c26bcd28cb95dac3331c721d069dbbe7b8dabfec8f62579333",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/closed-jeans-bottom.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Plain denim geometry."
-  },
-  "blue-ivory-check-open-jeans": {
-    "family": "blue-ivory-check-open-jeans",
-    "photo": "editorial/templates/blue-ivory-check/open-jeans.webp",
-    "sha256": "1d10337f75e7de8b2a17f54bcb5d260b724bdb043b7caf1c193315a7776f31e5",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/open-jeans-bottom.png",
-      "top": "editorial/templates/blue-ivory-check/open-jeans-top.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry."
-  },
-  "blue-ivory-check-closed-cargo": {
-    "family": "blue-ivory-check-closed-untucked-cargo",
-    "photo": "editorial/templates/blue-ivory-check/closed-cargo.webp",
-    "sha256": "d1c29ba7ade34b691a37ff890b4a13ab629ee73b3df9018b1caf418b5c594844",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/closed-cargo-bottom.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Cargo DENIM geometry, not joggers."
-  },
-  "blue-ivory-check-open-cargo": {
-    "family": "blue-ivory-check-open-cargo",
-    "photo": "editorial/templates/blue-ivory-check/open-cargo.webp",
-    "sha256": "56e6322b0c628aaa7c2a6b74f7b22e26a87ec25e64cdac4593fca970a00cb3c4",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/open-cargo-bottom.png",
-      "top": "editorial/templates/blue-ivory-check/open-cargo-top.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers."
-  },
-  "blue-ivory-check-closed-carpenter": {
-    "family": "blue-ivory-check-closed-untucked-carpenter",
-    "photo": "editorial/templates/blue-ivory-check/closed-carpenter.webp",
-    "sha256": "1af66dd80b48ea0e16b65c37c2a5c8b880fee1681aceba09258e47ed30b5bd93",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/closed-carpenter-bottom.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Closed shirt, untucked only. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
-  },
-  "blue-ivory-check-open-carpenter": {
-    "family": "blue-ivory-check-open-carpenter",
-    "photo": "editorial/templates/blue-ivory-check/open-carpenter.webp",
-    "sha256": "7c733369577906065de206e2407fdeb0c52348fc576cc49edd6f7f265fb5b23a",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png",
-      "top": "editorial/templates/blue-ivory-check/open-carpenter-top.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate."
-  },
-  "blue-ivory-check-open-konoha-jeans": {
-    "family": "blue-ivory-check-open-konoha-jeans",
-    "photo": "editorial/templates/blue-ivory-check/open-konoha-jeans.webp",
-    "sha256": "83bf74c91660f15b921b88563da736449138f19b4988fe7b1f91cb9103c8df92",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/open-jeans-bottom.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Plain denim geometry. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
-  },
-  "blue-ivory-check-open-konoha-cargo": {
-    "family": "blue-ivory-check-open-konoha-cargo",
-    "photo": "editorial/templates/blue-ivory-check/open-konoha-cargo.webp",
-    "sha256": "99263cab47055dc39793abb5f3ee8630445853ea3b0b0900f526beab29f57cb5",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/open-cargo-bottom.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Cargo DENIM geometry, not joggers. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
-  },
-  "blue-ivory-check-open-konoha-carpenter": {
-    "family": "blue-ivory-check-open-konoha-carpenter",
-    "photo": "editorial/templates/blue-ivory-check/open-konoha-carpenter.webp",
-    "sha256": "aaaad33cca7f2c529de33592a7dba2bf5dac3265aefe99a3511b9ceecdba95dc",
-    "masks": {
-      "bottom": "editorial/templates/blue-ivory-check/open-carpenter-bottom.png"
-    },
-    "colourScale": 0.68,
-    "limits": "Independent generated reusable photographic construction base. Native large light-blue and faint-yellow ivory checks, spread collar, silver snaps, two buttoned flap chest pockets, rolled full sleeves and untucked outer/closed-shirt hem are retained unmasked. Inner tucked; open outer stays untucked. Relaxed straight carpenter denim with front patch hip pockets, side tool pockets and hammer loop; exact dimensions approximate. Konoha Leaf uses a separately generated photographic inner edit retaining green rib crew collar, taupe yoke, rounded cream front, dark seam and leaf emblem. Only the original inner mask was composited; all outer, skin, shoes, trousers and backdrop pixels remain identical. No top recolouring. Covered sleeves and exact personal drape remain unknown."
-  },
-  "olive-check-closed-tucked": {
-    "family": "olive-check-closed-tucked",
-    "photo": "editorial/templates/olive-check/closed-tucked.webp",
-    "sha256": "6fdbbf7db1e578360b3324c6c334d42cc0a7062d29cfd54fc1cfda03774a759c",
-    "masks": {
-      "bottom": "editorial/templates/olive-check/closed-tucked-bottom-mask.png"
-    },
-    "limits": "New generated reusable fictional-model construction reference, not a dedicated exact-outfit editorial. Photographed muted olive/black checks, spread collar, single wearer-left patch pocket and full button cuffs are retained without recolouring. Straight black cargo-denim geometry and check scale are approximate. Closed tucked shirt; the separately required untucked base is currently unavailable."
-  },
-  "olive-check-open": {
-    "family": "olive-check-open",
-    "photo": "editorial/templates/olive-check/open.webp",
-    "sha256": "f7cf0b20629d34092114cedad6bc1c9446165f9aa9308fbf17a08078ba3157de",
-    "masks": {
-      "top": "editorial/templates/olive-check/open-top-mask.png",
-      "bottom": "editorial/templates/olive-check/open-bottom-mask.png"
-    },
-    "limits": "New generated reusable fictional-model construction reference, not a dedicated exact-outfit editorial. Photographed muted olive/black checks, spread collar, single wearer-left patch pocket and full button cuffs are retained without recolouring. Straight black cargo-denim geometry and check scale are approximate. Open full-button shacket, untucked; only the smooth crew-inner centre and black cargo jeans are masked."
-  },
-  "olive-check-open-konoha": {
-    "family": "olive-check-open-konoha",
-    "photo": "editorial/templates/olive-check/open-konoha.webp",
-    "sha256": "4b01f0fbfda5a87afebb49f2738763de93c940749a0f8324881088f77847a0ed",
-    "masks": {
-      "bottom": "editorial/templates/olive-check/open-konoha-bottom-mask.png"
-    },
-    "limits": "Separate generated photographic construction base, edited once to correct an initially untucked inner. Open olive/black checked shacket and tucked multicolour Konoha Leaf crew retained unchanged without top or outer recolouring; only black denim is masked. Cream panel, taupe yoke, forest-green collar, curved stitching and abstract leaf-like embroidered motif are approximate, not exact licensed artwork, garment photography or fit evidence. Clean neatly pressed presentation retains actual check weave, seams and natural drape. Complete face and shoes reviewed; pose uniqueness remains paused."
-  },
   "mandarin-olive-button-through-jeans": {
     "family": "mandarin-button-through",
     "photo": "editorial/templates/mandarin/olive-full-button-jeans-v3.webp",
@@ -1162,5 +1041,185 @@
       "bottom": "editorial/templates/mandarin/mandarin-button-through-pleated-bottom.png"
     },
     "limits": "New reusable fictional adult Indian male style photograph; actual band collar, full button front, one wearer-left patch pocket, buttoned cuffs and untucked curved hem are native photographic construction, not a crew-mask donor. Photographic cloth, colour, body and fit remain approximate; not an actual garment photograph, actual wear or a dedicated exact-outfit editorial. Open-hem relaxed joggers retain the photographed raised front fold/pintuck, pocket, volume and fabric approximation. Concealed waistband; no visible drawstring, not tailored waist pleats. Only actual shirt and trouser masks are recoloured; face, skin, hands, shoes and background remain unchanged. Reused style pose is intentional; pose-uniqueness verification remains owner-paused. Owner-corrected olive uses the brown shirt's full-button geometry, not a short placket. Only the small button disks were lightened in this reusable base; the dedicated top mask excludes their complete faces. Existing brown and other shirt photographs/masks are unchanged. Latest supplied colour reference has a pointed collar, which this retained band-collar interpretation does not reproduce."
+  },
+  "oversized-check-straight-jeans": {
+    "family": "oversized-check-straight-jeans",
+    "photo": "editorial/template-photos/shacket-jeans-central-v1.webp",
+    "sha256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c",
+    "masks": {
+      "top": "editorial/template-masks/shacket-jeans-top-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png",
+      "outer": "editorial/templates/oversized-checked-v8/straight-jeans-outer.png"
+    },
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    },
+    "limits": "Owner-authorized reusable corduroy construction; oversized open outer, straight outer sleeves over full-length inner sleeves. Straight and rolled are presentation variants, not separate outfit or rating identities. Rolled geometry is a reference-conditioned sleeve edit composited only inside the recorded sleeve/outer mask; all decoded pixels outside it remain identical to the historical source. Original face, hands, coffee, background, centre panels and shoes retained. Masked colours/checks retain photographic shading and approximate corduroy weave, flap-pocket/collar geometry, drape and fit. Not an exact checked-fabric or worn-fit photograph, personal likeness or new dedicated outfit editorial. Pose-uniqueness review remains owner-paused."
+  },
+  "oversized-check-rolled-jeans": {
+    "family": "oversized-check-rolled-jeans",
+    "photo": "editorial/templates/oversized-checked-v8/rolled-jeans.webp",
+    "sha256": "71fba08aa5a348d09eb4473025c086bd94e810d44ee5ab65308f909780df59a7",
+    "masks": {
+      "top": "editorial/templates/oversized-checked-v8/rolled-jeans-top.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png",
+      "outer": "editorial/templates/oversized-checked-v8/rolled-jeans-outer.png"
+    },
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    },
+    "limits": "Owner-authorized reusable corduroy construction; oversized open outer, rolled outer sleeves over full-length inner sleeves. Straight and rolled are presentation variants, not separate outfit or rating identities. Rolled geometry is a reference-conditioned sleeve edit composited only inside the recorded sleeve/outer mask; all decoded pixels outside it remain identical to the historical source. Original face, hands, coffee, background, centre panels and shoes retained. Masked colours/checks retain photographic shading and approximate corduroy weave, flap-pocket/collar geometry, drape and fit. Not an exact checked-fabric or worn-fit photograph, personal likeness or new dedicated outfit editorial. Pose-uniqueness review remains owner-paused.",
+    "sleeveRepair": {
+      "sourcePhoto": "editorial/template-photos/shacket-jeans-central-v1.webp",
+      "sourceSHA256": "87a72a1bd02f82c7b70c26170f2c3f490a29dc6008a3e9c562aa43d7c996ae6c",
+      "editMask": "editorial/templates/oversized-checked-v8/rolled-jeans-edit.png",
+      "editMaskSHA256": "49f70ac5e77f775582ee10004ad04f5a5f4b68f4e0b64b84a80b71d9bde8e3bd",
+      "generatedMasterSHA256": "7f79cc94b20b48618532d637d60498495ad8c1fe715f32e3bbeee1fe9576dfbe"
+    }
+  },
+  "oversized-check-konoha-straight-jeans": {
+    "family": "oversized-check-konoha-straight-jeans",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-shacket-jeans.webp",
+    "sha256": "196e8651995bfd56adb6b0a026a147fd53f6d1bcf6dba36ed07f6ae5dadf206a",
+    "masks": {
+      "outer": "editorial/templates/oversized-checked-v8/straight-jeans-outer.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png"
+    },
+    "retainTopPhotograph": true,
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    },
+    "limits": "Owner-authorized reusable corduroy construction; oversized open outer, straight outer sleeves over full-length inner sleeves. Straight and rolled are presentation variants, not separate outfit or rating identities. Rolled geometry is a reference-conditioned sleeve edit composited only inside the recorded sleeve/outer mask; all decoded pixels outside it remain identical to the historical source. Original face, hands, coffee, background, centre panels and shoes retained. Masked colours/checks retain photographic shading and approximate corduroy weave, flap-pocket/collar geometry, drape and fit. Not an exact checked-fabric or worn-fit photograph, personal likeness or new dedicated outfit editorial. Pose-uniqueness review remains owner-paused."
+  },
+  "oversized-check-konoha-rolled-jeans": {
+    "family": "oversized-check-konoha-rolled-jeans",
+    "photo": "editorial/templates/oversized-checked-v8/konoha-rolled-jeans.webp",
+    "sha256": "402f9f2994d0da516768d7d2d88ec347eea214620d4c273ab8d5ca67960aa18c",
+    "masks": {
+      "outer": "editorial/templates/oversized-checked-v8/rolled-jeans-outer.png",
+      "bottom": "editorial/template-masks/shacket-jeans-bottom-central-v1.png"
+    },
+    "retainTopPhotograph": true,
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    },
+    "limits": "Owner-authorized reusable corduroy construction; oversized open outer, rolled outer sleeves over full-length inner sleeves. Straight and rolled are presentation variants, not separate outfit or rating identities. Rolled geometry is a reference-conditioned sleeve edit composited only inside the recorded sleeve/outer mask; all decoded pixels outside it remain identical to the historical source. Original face, hands, coffee, background, centre panels and shoes retained. Masked colours/checks retain photographic shading and approximate corduroy weave, flap-pocket/collar geometry, drape and fit. Not an exact checked-fabric or worn-fit photograph, personal likeness or new dedicated outfit editorial. Pose-uniqueness review remains owner-paused.",
+    "sleeveRepair": {
+      "sourcePhoto": "editorial/templates/konoha-leaf/konoha-leaf-shacket-jeans.webp",
+      "sourceSHA256": "196e8651995bfd56adb6b0a026a147fd53f6d1bcf6dba36ed07f6ae5dadf206a",
+      "editMask": "editorial/templates/oversized-checked-v8/rolled-jeans-edit.png",
+      "editMaskSHA256": "49f70ac5e77f775582ee10004ad04f5a5f4b68f4e0b64b84a80b71d9bde8e3bd",
+      "generatedMasterSHA256": "7f79cc94b20b48618532d637d60498495ad8c1fe715f32e3bbeee1fe9576dfbe"
+    }
+  },
+  "oversized-check-straight-cargo": {
+    "family": "oversized-check-straight-cargo",
+    "photo": "editorial/template-photos/shacket-cargo-central-v1.webp",
+    "sha256": "92b675d0f9c98d810ed5e66c1d2a7b11b5fabe63b955b8be557e9a19bfe4cb57",
+    "masks": {
+      "top": "editorial/template-masks/shacket-cargo-top-central-v1.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png",
+      "outer": "editorial/templates/oversized-checked-v8/straight-cargo-outer.png"
+    },
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    },
+    "limits": "Owner-authorized reusable corduroy construction; oversized open outer, straight outer sleeves over full-length inner sleeves. Straight and rolled are presentation variants, not separate outfit or rating identities. Rolled geometry is a reference-conditioned sleeve edit composited only inside the recorded sleeve/outer mask; all decoded pixels outside it remain identical to the historical source. Original face, hands, coffee, background, centre panels and shoes retained. Masked colours/checks retain photographic shading and approximate corduroy weave, flap-pocket/collar geometry, drape and fit. Not an exact checked-fabric or worn-fit photograph, personal likeness or new dedicated outfit editorial. Pose-uniqueness review remains owner-paused."
+  },
+  "oversized-check-rolled-cargo": {
+    "family": "oversized-check-rolled-cargo",
+    "photo": "editorial/templates/oversized-checked-v8/rolled-cargo.webp",
+    "sha256": "be1e68691015751cd0f7391594a14f580fc70c4b905195309447e0f9661e8162",
+    "masks": {
+      "top": "editorial/templates/oversized-checked-v8/rolled-cargo-top.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png",
+      "outer": "editorial/templates/oversized-checked-v8/rolled-cargo-outer.png"
+    },
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    },
+    "limits": "Owner-authorized reusable corduroy construction; oversized open outer, rolled outer sleeves over full-length inner sleeves. Straight and rolled are presentation variants, not separate outfit or rating identities. Rolled geometry is a reference-conditioned sleeve edit composited only inside the recorded sleeve/outer mask; all decoded pixels outside it remain identical to the historical source. Original face, hands, coffee, background, centre panels and shoes retained. Masked colours/checks retain photographic shading and approximate corduroy weave, flap-pocket/collar geometry, drape and fit. Not an exact checked-fabric or worn-fit photograph, personal likeness or new dedicated outfit editorial. Pose-uniqueness review remains owner-paused.",
+    "sleeveRepair": {
+      "sourcePhoto": "editorial/template-photos/shacket-cargo-central-v1.webp",
+      "sourceSHA256": "92b675d0f9c98d810ed5e66c1d2a7b11b5fabe63b955b8be557e9a19bfe4cb57",
+      "editMask": "editorial/templates/oversized-checked-v8/rolled-cargo-edit.png",
+      "editMaskSHA256": "2db9865543c61b6540b32e9bd057ce37cda173f0a529dce110070a87346dbfed",
+      "generatedMasterSHA256": "7f79cc94b20b48618532d637d60498495ad8c1fe715f32e3bbeee1fe9576dfbe"
+    }
+  },
+  "oversized-check-konoha-straight-cargo": {
+    "family": "oversized-check-konoha-straight-cargo",
+    "photo": "editorial/templates/konoha-leaf/konoha-leaf-shacket-cargo.webp",
+    "sha256": "afbc37f7292c2e15d785e3184e72df343d847d39ef66f6671f698a05193e04a7",
+    "masks": {
+      "outer": "editorial/templates/oversized-checked-v8/straight-cargo-outer.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png"
+    },
+    "retainTopPhotograph": true,
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    },
+    "limits": "Owner-authorized reusable corduroy construction; oversized open outer, straight outer sleeves over full-length inner sleeves. Straight and rolled are presentation variants, not separate outfit or rating identities. Rolled geometry is a reference-conditioned sleeve edit composited only inside the recorded sleeve/outer mask; all decoded pixels outside it remain identical to the historical source. Original face, hands, coffee, background, centre panels and shoes retained. Masked colours/checks retain photographic shading and approximate corduroy weave, flap-pocket/collar geometry, drape and fit. Not an exact checked-fabric or worn-fit photograph, personal likeness or new dedicated outfit editorial. Pose-uniqueness review remains owner-paused."
+  },
+  "oversized-check-konoha-rolled-cargo": {
+    "family": "oversized-check-konoha-rolled-cargo",
+    "photo": "editorial/templates/oversized-checked-v8/konoha-rolled-cargo.webp",
+    "sha256": "db2e41003f2d048268e572f5425dcf5c06addd180eda923058dd14198e3c87d9",
+    "masks": {
+      "outer": "editorial/templates/oversized-checked-v8/rolled-cargo-outer.png",
+      "bottom": "editorial/template-masks/shacket-cargo-bottom-central-v1.png"
+    },
+    "retainTopPhotograph": true,
+    "crop": {
+      "x": 33,
+      "y": 0,
+      "width": 534,
+      "height": 800,
+      "sourceWidth": 600,
+      "sourceHeight": 800
+    },
+    "limits": "Owner-authorized reusable corduroy construction; oversized open outer, rolled outer sleeves over full-length inner sleeves. Straight and rolled are presentation variants, not separate outfit or rating identities. Rolled geometry is a reference-conditioned sleeve edit composited only inside the recorded sleeve/outer mask; all decoded pixels outside it remain identical to the historical source. Original face, hands, coffee, background, centre panels and shoes retained. Masked colours/checks retain photographic shading and approximate corduroy weave, flap-pocket/collar geometry, drape and fit. Not an exact checked-fabric or worn-fit photograph, personal likeness or new dedicated outfit editorial. Pose-uniqueness review remains owner-paused.",
+    "sleeveRepair": {
+      "sourcePhoto": "editorial/templates/konoha-leaf/konoha-leaf-shacket-cargo.webp",
+      "sourceSHA256": "afbc37f7292c2e15d785e3184e72df343d847d39ef66f6671f698a05193e04a7",
+      "editMask": "editorial/templates/oversized-checked-v8/rolled-cargo-edit.png",
+      "editMaskSHA256": "2db9865543c61b6540b32e9bd057ce37cda173f0a529dce110070a87346dbfed",
+      "generatedMasterSHA256": "7f79cc94b20b48618532d637d60498495ad8c1fe715f32e3bbeee1fe9576dfbe"
+    }
   }
 }

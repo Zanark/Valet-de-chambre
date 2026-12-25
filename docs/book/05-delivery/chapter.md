@@ -7,6 +7,97 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## A correction can retire a picture without retiring someone's rating
+
+The25December checked-shacket correction is about how two existing garments
+are worn, not two new inventory items. Both are oversized, open and untucked
+over full sleeves. The owner explicitly allows the corduroy photographs as
+construction bases and asks for straight and rolled outer sleeves. Current
+blue/ivory coverage therefore has54open recipes and olive/black has9; their
+seven old closed identities are no longer choices. [S238]
+
+**Worked example CH05-SHACKET-RECOVERY.** A browser can nevertheless contain
+a saved closed blue shacket with four personal stars. Deleting its key would
+damage the person's data. Treating it as a new open outfit would be worse:
+the stars would appear to rate a composition the person never selected.
+`matchCollection` therefore recovers that exact valid retired outfit only
+when it is already the explicit current selection and all selected IDs agree.
+Without that historical current outfit, selecting the same two pieces does
+not invent a new closed look. Historical boards retain their garment
+references, while the model preview clearly says its styling is withdrawn.
+The comprehensive export places these records in `retiredOutfitChoices`,
+separate from current choices, and retains their original ratings and saves.
+
+Straight and rolled sleeves are a different kind of variation. They present
+the same ordered garments, not two independent outfits. An in-memory sleeve
+choice changes the photograph/masks and accessible selected card, but not
+the personal-rating key. Reloading does not pretend the suggested presentation
+was actually worn. The two exports carry the available sleeve presentations
+without duplicating inventory or fabricating personal stars.
+
+### A protected-pixel test is not a garment-quality review
+
+The first mask checks correctly prove that unmasked pixels stay unchanged,
+yet the pale blue checks still look dirty. The historical colouring mask
+omits some dark fabric and paints other interior pixels at partial opacity.
+Those are not protected faces or hands: they are folds in the navy base.
+Leaving them unchanged preserves exactly the wrong thing. A later flood-fill
+attempt has a separate problem: a NumPy-backed read-only Pillow image does
+not mutate. The explicit writable copy and background readback expose and
+repair that failure instead of relying on the function returning.
+
+The final scoped repair admits source-navy gaps only within a closing
+envelope, fills enclosed fabric holes, makes interior fabric coverage opaque
+and feathers only the boundary. The rolled photograph is composited through
+recorded sleeve regions; newly exposed full inner sleeves receive their own
+mask. Konoha's original centre stays untouched. Actual final canvas contact
+sheets, rather than unrecoloured source photographs, qualify twelve selected
+straight/rolled, plain/cargo/carpenter and Konoha views. Pixel checks still
+matter: they independently reject altered background pixels, empty masks and
+old low-opacity dark-fold samples. Neither check substitutes for the other.
+
+<a id="ch05-mask-question"></a>
+**Prediction CH05-MASK.** If every background pixel is unchanged, has the new
+garment necessarily passed review? [Check the explanation](#ch05-mask-answer).
+
+**Changed condition CH05-SHACKET-RETRY.** Restore the olive closed record
+instead of the blue one. Its original personal key must still reopen and
+export, but no rejected studio URL may be requested. Then select a current
+three-piece open look: normal photographic preview and rating controls must
+work. This distinguishes preserved history from a silent image fallback.
+
+<a id="ch05-mask-answer"></a>
+**Explained answer CH05-MASK.** No. A perfectly protected background says
+nothing about whether the mask covers the whole garment or leaves navy
+speckles, whether the sleeves are correct, or whether the face and complete
+shoes are framed usefully. Check source-bound mask behavior and inspect the
+actual output. These are complementary claims, not competing confidence
+scores. [Return to the prediction](#ch05-mask-question).
+
+### A qualified local address is not a public release
+
+The final local integration passes208domain checks, the explicit storage/image
+environment case,33garment/inventory journeys and three Tools journeys.
+An earlier34-case pass still fails correctly: the runner's required Tools
+title no longer exists after optional maintenance receives separate tabs.
+The replacement selection requires all three real current cases, not just
+any successful Tools test. A second obsolete dependency would rebuild the
+withdrawn blue studio goldens in CI. Current photographic-mask journeys read
+the public sources directly, so that provisioning/artifact path is removed
+while all eight exact-build browser shards and stale-source deployment
+rejection remain. Historical request manifests are not rewritten. [S239]
+
+The qualified candidate becomes a new protected5190host, not a restart or
+overwrite of5189. Packaging copies125actual local files, including all18new
+rasters, and leaves1181unchanged, hash-matched images at their verified
+immutable remote URLs. The new host independently returns the expected
+HTML/bundle/raster bytes and passes six disposable browser journeys.
+Root-relative and Pages-prefixed missing-image requests both verify a
+302-to200chain, anonymous CORS and exact hash. Internet remains necessary
+for remote-backed photographs. This qualifies the local address; it does
+not yet establish a committed source, hosted test pass, public deployment
+or final pruning/custody. Those outcomes need later receipts.
+
 ## One artifact, independent browser runners
 
 ### Freeze the source, then verify the visitor's bytes

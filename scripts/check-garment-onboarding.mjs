@@ -6,8 +6,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-export const toolsTitle = 'all tools work without questionnaires and only optional garment or recovery forms remain';
-const toolsGrep = `(?:^|\\s)${toolsTitle}(?:\\s@|$)`;
+export const toolsTitle = 'automatic tools contain neither questionnaires nor repeated optional maintenance forms';
+export const toolsTitles = [toolsTitle, ...[1440, 390].map(width =>
+  `photos and backup have exclusive Tools workspaces and retain unsubmitted drafts at ${width}px`)];
+const toolsGrep = `(?:^|\\s)(?:${toolsTitles.join('|')})(?:\\s@|$)`;
 
 export function options(args) {
   const { values } = parseArgs({
@@ -32,7 +34,7 @@ export function plan({ garment, full }) {
     { name: 'domain', npm: ['test'] },
     { name: 'environment', grep: 'missing raster assets and blocked legacy storage remain explicit and usable' },
     { name: 'garment', grep: `@onboarding-inventory|(?:^|\\s)(?:${garments.join('|')}) onboarding\\b`, grepInvert: toolsGrep },
-    { name: 'tools', grep: toolsGrep, requiredTitle: toolsTitle },
+    { name: 'tools', grep: toolsGrep, requiredTitles: toolsTitles },
   ];
   if (full) stages.push({ name: 'complete' });
   return stages;
@@ -49,7 +51,7 @@ function specs(suite) {
   return [...(suite.specs ?? []), ...(suite.suites ?? []).flatMap(specs)];
 }
 
-export function verifyReport(report, garment, requiredTitle) {
+export function verifyReport(report, garment, requiredTitles = []) {
   const selected = specs(report);
   const tests = selected.flatMap(spec => spec.tests ?? []);
   if (report.errors?.length || !tests.length || selected.some(spec => !spec.tests?.length) || tests.some(test =>
@@ -62,8 +64,10 @@ export function verifyReport(report, garment, requiredTitle) {
       throw new Error(`No exact ${id} onboarding case ran. Add its focused regression before qualification.`);
     }
   }
-  if (requiredTitle && !selected.some(spec => spec.title === requiredTitle)) {
-    throw new Error(`Required browser case did not run: ${requiredTitle}`);
+  for (const title of [requiredTitles].flat()) {
+    if (!selected.some(spec => spec.title === title)) {
+      throw new Error(`Required browser case did not run: ${title}`);
+    }
   }
   return tests.length;
 }
@@ -165,7 +169,7 @@ function main(args) {
       if (result.status !== 0) throw new Error(`${stage.name} exited ${result.status}; later stages were not run.`);
       if (!stage.npm) {
         stage.tests = verifyReport(JSON.parse(readFileSync(report, 'utf8')),
-          stage.name === 'garment' ? settings.garment : undefined, stage.requiredTitle);
+          stage.name === 'garment' ? settings.garment : undefined, stage.requiredTitles);
       }
     }, save);
     if (fingerprint() !== receipt.inputSha256) {

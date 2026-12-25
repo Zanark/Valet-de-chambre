@@ -943,9 +943,9 @@ describe('one garment combination with hem variants', () => {
       ...(wardrobe.some(garment => garment.id === 'blue-denim-shacket') ? ['shacket-denim'] : []),
       ...(wardrobe.some(garment => garment.id === 'black-corduroy-shacket') ? ['shacket-corduroy'] : []),
       ...(wardrobe.some(garment => garment.id === blueIvoryCheckId)
-        ? ['closed-untucked', 'open', 'open-konoha'].flatMap(mode => ['jeans', 'cargo', 'carpenter'].map(bottom => `blue-ivory-check-${mode}-${bottom}`)) : []),
+        ? ['', 'konoha-'].flatMap(inner => ['jeans', 'cargo'].map(bottom => `oversized-check-${inner}straight-${bottom}`)) : []),
       ...(wardrobe.some(garment => garment.id === 'olive-black-checked-shacket')
-        ? ['olive-check-closed-tucked', 'olive-check-open', 'olive-check-open-konoha'] : []),
+        ? ['oversized-check-straight-cargo', 'oversized-check-konoha-straight-cargo'] : []),
       ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
       ...(wardrobeCounts.sweatshirts ? ['sweatshirt-oversized-untucked', 'sweatshirt-relaxed-untucked'] : []),
       ...(wardrobeCounts.coloredShirts ? ['colored-shirts-popover-tucked-jeans', 'colored-shirts-popover-untucked-jeans'] : []),
@@ -1240,7 +1240,7 @@ describe('realistic garment-only product assets', () => {
     for (const piece of request.selection.pieces) {
       const entry = manifest.garments.find((image: { id: string }) => image.id === piece.id);
       expect(entry.path).toBe(piece.id === 'reddish-brown-carpenter-jeans' ? `revisions/${piece.id}-relaxed-v2.webp`
-        : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(piece.id) ? `revisions/${piece.id}-open-shacket-v2.webp`
+        : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(piece.id) ? `revisions/${piece.id}-oversized-open-v3.webp`
         : piece.id === 'olive-green-mandarin-collar-shirt' ? `revisions/${piece.id}-full-button-v3.webp`
         : piece.id === 'pink-clay-sweatshirt' ? `revisions/${piece.id}-light-v3.webp`
         : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',
@@ -1262,7 +1262,7 @@ describe('realistic garment-only product assets', () => {
       expect(editorialRevision(garmentImageName(piece.id))).toBe(outline.sha256.slice(0, 12));
       expect(manifest.sources.some((source: { path: string }) => source.path === entry.source)).toBe(true);
       const productPath = piece.id === 'reddish-brown-carpenter-jeans' ? `editorial/garments/revisions/${piece.id}-relaxed-v2-outlined.webp`
-        : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(piece.id) ? `editorial/garments/revisions/${piece.id}-open-shacket-v2-outlined.webp`
+        : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(piece.id) ? `editorial/garments/revisions/${piece.id}-oversized-open-v3-outlined.webp`
         : piece.id === 'olive-green-mandarin-collar-shirt' ? `editorial/garments/revisions/${piece.id}-full-button-v3-outlined.webp`
         : piece.id === 'pink-clay-sweatshirt' ? `editorial/garments/revisions/${piece.id}-light-v3-outlined.webp`
         : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',
@@ -1643,7 +1643,7 @@ describe('owned inventory and pairings', () => {
     }
     expect(fashionDirections.map(d => d.name)).toEqual(['Skater fashion', 'Full-sleeve casual', 'Henley casual', 'Oversized Half Sleeve',
       ...(wardrobe.some(garment => garment.model === 'shacket') ? ['Autumn shacket'] : []),
-      ...(wardrobe.some(garment => garment.id === 'olive-black-checked-shacket') ? ['Olive / black checked shacket, closed', 'Olive / black checked shacket, open'] : []),
+      ...(wardrobe.some(garment => garment.id === 'olive-black-checked-shacket') ? ['Olive / black checked shacket, open'] : []),
       ...(wardrobeCounts.hoodies ? ['Hoodie Fever'] : []), ...(wardrobeCounts.sweatshirts ? ['Sweatshirts'] : []),
       ...(wardrobeCounts.coloredShirts ? ['Business Casual'] : []), ...(wardrobeCounts.mandarinShirts ? [mandarinStyle.name] : []),
       'Psuedo Pleats', 'Carpenter jeans', 'Cosplay',
@@ -1651,7 +1651,7 @@ describe('owned inventory and pairings', () => {
     expect(fashionDirections.filter(direction => direction.familyId).map(direction => [direction.id, direction.familyId]))
       .toEqual([
         ...(wardrobe.some(garment => garment.id === 'olive-black-checked-shacket')
-          ? [['olive-check-shirt', 'autumn-shacket'], ['olive-check-open', 'autumn-shacket']] : []),
+          ? [['olive-check-open', 'autumn-shacket']] : []),
         ...(wardrobe.some(garment => garment.id === blueIvoryCheckId)
           ? [['blue-ivory-checked-shirt', 'autumn-shacket']] : []),
       ]);

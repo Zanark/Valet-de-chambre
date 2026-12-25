@@ -5,7 +5,7 @@ import type { Preferences } from './storage';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
-import { missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
+import { checkedShacketSleeves, missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
 
 export type PreferenceExportInput = {
@@ -46,6 +46,7 @@ function exportCatalogue() {
           kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
           fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,
           style: template.family, masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
+          ...(template.sleeves ? { sleeves: template.sleeves, availableSleeves: template.availableSleeves } : {}),
           ...(template.preserveTopPattern ? { preserveTopPattern: true } : {}),
           ...(template.crop ? { crop: template.crop } : {}),
           ...(template.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
@@ -73,7 +74,8 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
   if (!includePhotos) privateData.photos = {};
   const saved = new Set(preferences.saved.map(outfitKey));
   // Only immutable published metadata is cached; each download owns its copies.
-  const authoredSource = JSON.stringify(onboardedEntries);
+  const checkedIds = ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'];
+  const authoredSource = JSON.stringify([onboardedEntries, checkedIds.map(checkedShacketSleeves)]);
   if (!cachedCatalogue || authoredSource !== cachedAuthoredSource) {
     cachedCatalogue = exportCatalogue();
     cachedAuthoredSource = authoredSource;
@@ -121,6 +123,17 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
       favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === choice.key).map(entry => entry.id),
       blocked: privateData.blocked.includes(choice.key),
     })),
+    retiredOutfitChoices: outfitCombinations(true).filter(outfit => !outfit.outerId && checkedIds.includes(outfit.topId)).map(outfit => {
+      const key = outfitKey(outfit);
+      return {
+        key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit),
+        retired: true, selectable: false, template: null,
+        templateUnavailable: 'Owner withdrew closed checked-shacket styling and its rejected model photographs. Private identity retained.',
+        fashionAssessment: fashionReview(outfit),
+        saved: saved.has(key), personalRating: privateData.ratings[key] ?? null,
+        effectivePersonalRating: privateData.combinationRatings[garmentCombinationKey(outfit)] ?? privateData.ratings[key] ?? null,
+      };
+    }),
   };
 }
 

@@ -9,8 +9,9 @@ import { blueIvoryCheckId, blueIvoryBottom } from '../src/blue-ivory-check';
 import { carpenterCombinations, carpenterInners, carpenterOuters, coloredShirtBottoms, coloredShirtCombinations, coloredShirtTops, hoodieCombinations, hoodieTops, mandarinBottoms, mandarinCombinations, mandarinTops, oliveCheckClosedCombinations, shacketCombinations, shacketOuters, sweatshirtCombinations, sweatshirtTops, wardrobe } from '../src/wardrobe';
 
 const blueBottoms = wardrobe.some(garment => garment.id === blueIvoryCheckId) ? wardrobe.filter(blueIvoryBottom) : [];
-const blueClosed = blueBottoms.length;
-const blueClosedLegacy = blueBottoms.filter(bottom => ['black-cargos', 'blue-jeans'].includes(bottom.id)).length;
+const blueClosed = 0;
+const blueClosedLegacy = 0;
+const oliveOpen = Number(wardrobe.some(garment => garment.id === 'olive-black-checked-shacket'));
 const long = onboardedEntries.filter(entry => entry.garment.model === 'long-sleeve' && entry.garment.id !== konohaLeafId).length;
 const shacketOnlyLong = onboardedEntries.filter(entry => entry.garment.id === konohaLeafId).length;
 const restricted = new Set([...cosplay.looks.map(look => look.outerId), raimon.garmentId]);
@@ -71,7 +72,7 @@ export const wardrobeCounts = {
   cosplayInnerLooks: (id: string) => cosplay.looks.reduce((sum, look) => sum + (look.innerIds.includes(id) ? look.bottomIds.length * cosplayHems(look).length : 0), 0),
   cosplayInnerGroups: (id: string) => cosplay.looks.reduce((sum, look) => sum + (look.innerIds.includes(id) ? look.bottomIds.length : 0), 0),
   unrestrictedOuterGroups: (5 + cargoDenim + pleated) * (1 + longCount) + carpenters * (1 + carpenterInners().length),
-  styleFamilies: 5 + Number(blueClosed > 0) + Number(outerwear > 0) + Number(hoodies > 0) + Number(sweatshirts > 0) + Number(pleated > 0) + Number(carpenters > 0) + Number(mandarinShirts > 0) + Number(coloredShirts > 0) + closedCheckGroups * 2,
-  styleVariants: 13 + (blueClosed ? 3 : 0) + standaloneJackets + standaloneHoodies + cosplay.looks.length - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 3 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds + closedCheckGroups * 2,
-  styleIdentities: 19 + (blueClosed ? 3 : 0) + standaloneJackets + standaloneHoodies + cosplay.looks.reduce((sum, look) => sum + cosplayHems(look).length, 0) - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 5 : 0) + (carpenters > 0 ? 5 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds * 2 + closedCheckGroups * 2,
+  styleFamilies: 5 + Number(blueBottoms.length > 0) + Number(outerwear > 0) + Number(hoodies > 0) + Number(sweatshirts > 0) + Number(pleated > 0) + Number(carpenters > 0) + Number(mandarinShirts > 0) + Number(coloredShirts > 0) + oliveOpen,
+  styleVariants: 13 + (blueBottoms.length ? 6 : 0) + standaloneJackets + standaloneHoodies + cosplay.looks.length - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 3 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds + oliveOpen * 2,
+  styleIdentities: 19 + (blueBottoms.length ? 3 : 0) + standaloneJackets + standaloneHoodies + cosplay.looks.reduce((sum, look) => sum + cosplayHems(look).length, 0) - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 5 : 0) + (carpenters > 0 ? 5 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds * 2 + oliveOpen,
 };
