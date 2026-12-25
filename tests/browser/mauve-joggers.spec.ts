@@ -16,7 +16,7 @@ test('mauve-cargo-joggers onboarding reviews every exact photographic preview, g
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./'); await enter(page);
   const hoodies = await openStyle(page, hoodie.styleId);
-  await expect(hoodies.locator(`[data-gallery-bottom] option[value="${mauveJoggerId}"]`)).toHaveCount(1);
+  await expect(hoodies.locator(`[data-gallery-bottom="${hoodie.styleId}"] option[value="${mauveJoggerId}"]`)).toHaveCount(1);
   await choosePieces(page, 'pink-clay-sweatshirt', mauveJoggerId);
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);

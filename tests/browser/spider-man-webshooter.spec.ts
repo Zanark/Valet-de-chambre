@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
-import { boardCard, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { boardCard, click, enter, openOptions, openStyle, select } from './viewport-helpers';
 
 const base = templates['cosplay-spider-man-untucked'];
 
@@ -14,10 +14,11 @@ test('webshooter revision preserves props outside masks and routes both exports 
   for (const [inner, bottom] of [['black-henley', 'black-cargo-joggers'], ['red-tee', 'brown-cargo-joggers']]) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const family = await openStyle(page, 'cosplay');
-    await family.locator('[data-cosplay-inner=spider-man]').selectOption(inner);
-    await family.locator('[data-cosplay-bottom=spider-man]').selectOption(bottom);
-    await family.locator('[data-cosplay-hem=spider-man]').selectOption('untucked');
-    await click(page, family.locator('[data-style=spider-man]'));
+    await family.locator('[data-gallery-outer=cosplay]').selectOption('spider-man-half-sleeve');
+    await family.locator('[data-gallery-top=cosplay]').selectOption(inner);
+    await family.locator('[data-gallery-bottom=cosplay]').selectOption(bottom);
+    await select(page, family.locator('details[data-style-options] [data-gallery-hem]'), 'untucked');
+    await click(page, family.locator('[data-use-style=cosplay]'));
     await page.locator('.panel-tabs [data-panel=preview]').click();
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-photo', base.photo);

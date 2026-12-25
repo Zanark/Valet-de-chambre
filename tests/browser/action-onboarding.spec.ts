@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { onboardedEntries } from '../../src/onboarded-garments.generated';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
-import { mandarinBottoms, outfitKey } from '../../src/wardrobe';
+import { getGarment, mandarinBottoms, outfitKey } from '../../src/wardrobe';
 import { click, enter, openOptions, openStyle } from './viewport-helpers';
 import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import { standaloneCosplayLooks } from '../../src/standalone-cosplay';
@@ -200,12 +200,20 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     }
     await page.getByRole('button', { name: 'Styles', exact: true }).click();
     if (oliveCheck) {
-      await expect(page.locator('[data-fashion="olive-check-shirt"],[data-style="olive-check-closed"]')).toHaveCount(0);
-      const family = await openStyle(page, 'olive-check-open');
-      await family.locator('[data-gallery-shirt="olive-check-open"]').selectOption('white-tee');
-      await expect(page.locator('[data-gallery-outerwear="autumn-shacket"]')).toHaveValue(id);
-      await expect(family.locator('[data-style="olive-check-open"]')).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
-      await click(page, family.locator('[data-style="olive-check-open"]'));
+      const family = await openStyle(page, 'autumn-shacket');
+      const top = family.locator('select[data-gallery-top="autumn-shacket"]');
+      const bottom = family.locator('select[data-gallery-bottom="autumn-shacket"]');
+      const outer = family.locator('select[data-gallery-outer="autumn-shacket"]');
+      const card = family.locator('button.style-card[data-use-style="autumn-shacket"]');
+      await outer.selectOption(id);
+      await expect(outer).toHaveValue(id);
+      await expect(family.locator('[data-style-family], label:not([hidden]) > [data-gallery-hem]')).toHaveCount(0);
+      await expect(top.locator(`option[value="${id}"]`)).toHaveCount(0);
+      await expect(bottom.locator('option')).toHaveCount(1);
+      await expect(bottom).toHaveValue('black-cargos');
+      await top.selectOption('white-tee');
+      await expect(card).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
+      await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
@@ -218,13 +226,19 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     } else if (shacket) {
       const family = await openStyle(page, 'autumn-shacket');
       await expect(family.locator('summary img')).toHaveAttribute('src', new RegExp(`${shacketCrop.assets['styles/shacket-autumn-coffee'].path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
-      await expect(family.locator('[data-gallery-outer],[data-gallery-tuck]')).toHaveCount(0);
-      const inners = family.locator('[data-gallery-shirt="autumn-shacket"]');
+      const inners = family.locator('select[data-gallery-top="autumn-shacket"]');
+      const bottom = family.locator('select[data-gallery-bottom="autumn-shacket"]');
+      const outer = family.locator('select[data-gallery-outer="autumn-shacket"]');
+      const card = family.locator('button.style-card[data-use-style="autumn-shacket"]');
       await inners.selectOption('white-tee');
-      await family.locator('[data-gallery-outerwear="autumn-shacket"]').selectOption(id);
+      await bottom.selectOption('black-cargos');
+      await outer.selectOption(id);
+      await expect(family.locator('[data-style-family], label:not([hidden]) > :is([data-gallery-hem],[data-gallery-sleeves])')).toHaveCount(0);
+      await expect(inners).toHaveValue('white-tee');
+      await expect(bottom).toHaveValue('black-cargos');
       await expect(inners.locator(`option[value="${id}"]`)).toHaveCount(0);
-      await expect(family.locator('[data-style="shacket-cargo"]')).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
-      await click(page, family.locator('[data-style="shacket-cargo"]'));
+      await expect(card).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
+      await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
@@ -234,22 +248,27 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
     } else if (mandarin || coloredShirt) {
       const style = coloredShirt ? 'colored-shirts' : 'mandarin-collar';
       const family = await openStyle(page, style);
-      const shirts = family.locator(`[data-gallery-shirt="${style}"]`);
+      const shirts = family.locator(`select[data-gallery-top="${style}"]`);
+      const bottom = family.locator(`select[data-gallery-bottom="${style}"]`);
       if (await shirts.locator('option').count() === 1) {
         await expect(shirts).toBeDisabled();
         await expect(shirts).toHaveValue(id);
       } else {
         await shirts.selectOption(id);
       }
-      await family.locator(`[data-gallery-bottom="${style}"][data-trouser-kind="cargo"]`).selectOption('black-cargos');
-      await expect(family.locator('[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
+      await bottom.selectOption('black-cargos');
+      await expect(family.locator('label:not([hidden]) > :is([data-gallery-outer],[data-gallery-sleeves])')).toHaveCount(0);
       if (coloredShirt) {
-        await expect(family.locator('[data-gallery-tuck]')).toHaveCount(2);
-        await click(page, family.locator('[data-gallery-tuck="tucked"]'));
-        await expect(family.locator('[data-gallery-bottom][data-trouser-kind="pleated-jogger"]')).toHaveCount(0);
-      } else await expect(family.locator('[data-gallery-tuck]')).toHaveCount(0);
-      await expect(family.locator('[data-gallery-bottom][data-trouser-kind="cargo-jogger"]')).toHaveCount(0);
-      const button = family.locator(`[data-style="${coloredShirt ? 'colored-shirts-cargo' : 'mandarin-cargo'}"]`);
+        const options = family.locator('details[data-style-options]');
+        const hem = options.locator(`select[data-gallery-hem="${style}"]`);
+        await expect(hem.locator('option')).toHaveCount(2);
+        if (!await options.evaluate((details: HTMLDetailsElement) => details.open)) await options.locator('summary').click();
+        await hem.selectOption('tucked');
+      } else await expect(family.locator('label:not([hidden]) > [data-gallery-hem]')).toHaveCount(0);
+      const bottomIds = await bottom.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
+      if (coloredShirt) expect(bottomIds.some(bottomId => getGarment(bottomId).model === 'pleated-jogger')).toBe(false);
+      expect(bottomIds.some(bottomId => getGarment(bottomId).model === 'cargo-jogger')).toBe(false);
+      const button = family.locator(`button.style-card[data-use-style="${style}"]`);
       const key = `${id}--black-cargos`;
       await expect(button).toHaveAttribute('data-outfit-key', key);
       await click(page, button);
@@ -286,10 +305,12 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       }
     } else if (carpenter) {
       const family = await openStyle(page, 'carpenter-jeans');
-      await family.locator('[data-gallery-shirt="carpenter-jeans"]').selectOption('deep-black-oversized-tee');
-      await family.locator('[data-gallery-bottom="carpenter-jeans"]').selectOption(id);
-      await click(page, family.locator('[data-gallery-tuck="untucked"]'));
-      const button = family.locator('[data-style="carpenter-half"]');
+      await family.locator('select[data-gallery-top="carpenter-jeans"]').selectOption('deep-black-oversized-tee');
+      await family.locator('select[data-gallery-bottom="carpenter-jeans"]').selectOption(id);
+      const options = family.locator('details[data-style-options]');
+      if (!await options.evaluate((details: HTMLDetailsElement) => details.open)) await options.locator('summary').click();
+      await options.locator('select[data-gallery-hem="carpenter-jeans"]').selectOption('untucked');
+      const button = family.locator('button.style-card[data-use-style="carpenter-jeans"]');
       const key = `deep-black-oversized-tee--${id}`;
       await expect(button).toHaveAttribute('data-outfit-key', key);
       await click(page, button);
@@ -315,9 +336,12 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       }
     } else if (cargoDenim) {
       const family = await openStyle(page, 'minimal');
-      await family.locator('[data-gallery-shirt="minimal"]').selectOption('white-tee');
-      await family.locator('[data-gallery-bottom="minimal"][data-trouser-kind="cargo"]').selectOption(id);
-      const button = family.locator('[data-style="minimal"]');
+      await family.locator('select[data-gallery-top="minimal"]').selectOption('white-tee');
+      await family.locator('select[data-gallery-bottom="minimal"]').selectOption(id);
+      const options = family.locator('details[data-style-options]');
+      if (!await options.evaluate((details: HTMLDetailsElement) => details.open)) await options.locator('summary').click();
+      await options.locator('select[data-gallery-hem="minimal"]').selectOption('tucked');
+      const button = family.locator('button.style-card[data-use-style="minimal"]');
       await expect(button).toHaveAttribute('data-outfit-key', `white-tee--${id}`);
       await click(page, button);
       await page.locator('.panel-tabs [data-panel=preview]').click();
@@ -353,24 +377,33 @@ for (const entry of onboardedEntries.filter(entry => requested.has(entry.garment
       const joggerId = entry.garment.model === 'cargo-jogger' ? id : 'black-cargo-joggers';
       const family = await openStyle(page, 'hoodie-fever');
       await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/hoodie-fever-freeze\.webp\?v=/);
-      await family.locator('[data-gallery-shirt="hoodie-fever"]').selectOption(hoodieId);
-      await family.locator('[data-gallery-bottom="hoodie-fever"]').selectOption(joggerId);
-      await expect(family.locator('[data-gallery-tuck],[data-gallery-outer]')).toHaveCount(0);
-      await click(page, family.locator('[data-style="hoodie-cargo"]'));
+      await family.locator('select[data-gallery-top="hoodie-fever"]').selectOption(hoodieId);
+      await family.locator('select[data-gallery-bottom="hoodie-fever"]').selectOption(joggerId);
+      await expect(family.locator('label:not([hidden]) > :is([data-gallery-hem],[data-gallery-sleeves],[data-gallery-outer])')).toHaveCount(0);
+      const card = family.locator('button.style-card[data-use-style="hoodie-fever"]');
+      await expect(card).toHaveAttribute('data-outfit-key', `${hoodieId}--${joggerId}`);
+      await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
       await expect(page.locator('#look-rating [data-personal-rating]'))
         .toHaveAttribute('data-personal-rating', `${hoodieId}--${joggerId}`);
     } else if (entry.garment.model === 'short-sleeve') {
-      await click(page, page.locator('[data-style-family="oversized-half-sleeve"] summary'));
-      await page.getByRole('combobox', { name: 'Oversized Half Sleeve shirt', exact: true }).selectOption(id);
-      await click(page, page.locator('[data-style-family="grunge"] summary'));
-      await click(page, page.locator(`[data-gallery-outer="owned-${id}"]`));
-      await expect(page.locator(`[data-gallery-outer="owned-${id}"]`)).toHaveAttribute('aria-pressed', 'true');
+      const standalone = await openStyle(page, 'oversized-half-sleeve');
+      const top = standalone.locator('select[data-gallery-top="oversized-half-sleeve"]');
+      await top.selectOption(id);
+      await expect(top).toHaveValue(id);
+      const grunge = await openStyle(page, 'grunge');
+      const outer = grunge.locator('select[data-gallery-outer="grunge"]');
+      await outer.selectOption(id);
+      await expect(outer).toHaveValue(id);
+      await grunge.locator('select[data-gallery-top="grunge"]').selectOption('white-tee');
+      await grunge.locator('select[data-gallery-bottom="grunge"]').selectOption('black-cargos');
+      await expect(grunge.locator('button.style-card[data-use-style="grunge"]'))
+        .toHaveAttribute('data-outfit-key', `white-tee--black-cargos--owned-${id}`);
     } else {
-      const family = entry.garment.neckline === 'henley' ? 'texture' : 'minimal';
-      await click(page, page.locator(`[data-style-family="${family}"] summary`));
-      const shirts = page.locator(`[data-gallery-shirt="${family}"]`);
+      const style = entry.garment.neckline === 'henley' ? 'texture' : 'minimal';
+      const family = await openStyle(page, style);
+      const shirts = family.locator(`select[data-gallery-top="${style}"]`);
       await shirts.selectOption(id);
       await expect(shirts).toHaveValue(id);
     }

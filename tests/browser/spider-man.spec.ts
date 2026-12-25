@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import cosplay from '../../src/cosplay-style.json' with { type: 'json' };
 import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
-import { bounds, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { bounds, click, enter, openOptions, openStyle, select } from './viewport-helpers';
 
 const config = cosplay.looks.find(look => look.id === 'spider-man')!;
 const bases: Record<string, { masks: { top?: string; bottom?: string } }> = templates;
@@ -12,21 +12,25 @@ test('spider-man-half-sleeve onboarding preserves all 24 masked hem previews, ex
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   const family = await openStyle(page, 'cosplay');
-  await expect(family.locator('[data-cosplay-hem=spider-man]')).toHaveValue('untucked');
-  expect(await family.locator('[data-cosplay-inner=spider-man] option').evaluateAll(options =>
-    options.map(option => (option as HTMLOptionElement).value))).toEqual(config.innerIds);
-  expect(await family.locator('[data-cosplay-bottom=spider-man] option').evaluateAll(options =>
-    options.map(option => (option as HTMLOptionElement).value))).toEqual(config.bottomIds);
+  const inner = family.locator('[data-gallery-top=cosplay]');
+  const bottom = family.locator('[data-gallery-bottom=cosplay]');
+  const galleryHem = family.locator('details[data-style-options] [data-gallery-hem]');
+  const card = family.locator('[data-use-style=cosplay]');
+  await family.locator('[data-gallery-outer=cosplay]').selectOption(config.outerId);
+  await expect(galleryHem).toHaveValue('untucked');
+  expect((await inner.locator('option').evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value))).sort()).toEqual([...config.innerIds].sort());
+  expect((await bottom.locator('option').evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value))).sort()).toEqual([...config.bottomIds].sort());
   await mkdir('.local/garment-onboarding/spider-man-half-sleeve/rendered', { recursive: true });
   for (const hem of ['untucked', 'tucked']) {
     for (const topId of config.innerIds) for (const bottomId of config.bottomIds) {
       await page.locator('.panel-tabs [data-panel=combinations]').click();
       await openStyle(page, 'cosplay');
-      await family.locator('[data-cosplay-inner=spider-man]').selectOption(topId);
-      await family.locator('[data-cosplay-bottom=spider-man]').selectOption(bottomId);
-      await family.locator('[data-cosplay-hem=spider-man]').selectOption(hem);
+      await inner.selectOption(topId);
+      await bottom.selectOption(bottomId);
+      await select(page, galleryHem, hem);
       const key = `${topId}--${bottomId}--outer-${config.outerId}${hem === 'tucked' ? '--tucked' : ''}`;
-      const card = family.locator('[data-style=spider-man]');
       await expect(card).toHaveAttribute('data-outfit-key', key);
       await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();

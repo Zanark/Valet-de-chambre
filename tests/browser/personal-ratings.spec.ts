@@ -25,33 +25,37 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'grunge');
-  const cargo = family.locator('[data-style=grunge]');
+  const card = family.locator('[data-use-style=grunge]');
+  const outer = family.locator('[data-gallery-outer=grunge]');
+  const bottom = family.locator('[data-gallery-bottom=grunge]');
   const original = await page.locator('#look-photo img').getAttribute('src');
-  await (await screen(page, family.getByRole('button', { name: 'Olive green', exact: true }))).focus();
-  await page.keyboard.press('Space');
-  const pictured = family.locator('[data-style=grunge],[data-style=skater]');
-  await expect(pictured).toHaveCount(2);
-  for (const card of await pictured.all()) {
+  await outer.selectOption('olive-half-sleeve');
+  await expect(card).toHaveCount(1);
+  for (const bottomId of ['black-cargos', 'blue-jeans']) {
+    await bottom.selectOption(bottomId);
+    await expect(card).toHaveAttribute('data-outfit-key', `white-tee--${bottomId}--light-olive`);
     await expect(card.locator('img')).toHaveAttribute('src', /--light-olive.webp/);
   }
-  for (const id of ['skater-pleated', 'skater-carpenter']) {
-    const preview = family.locator(`[data-style="${id}"] [data-template-key]`);
+  for (const bottomId of ['grey-pleated-joggers', 'olive-green-carpenter-jeans']) {
+    await bottom.selectOption(bottomId);
+    const preview = card.locator('[data-template-key]');
     await screen(page, preview);
     await expect(preview).toHaveAttribute('data-template-ready', 'true');
   }
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
   await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.filter(style => !style.familyId).length);
-  await click(page, cargo);
+  await bottom.selectOption('black-cargos');
+  await click(page, card);
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--light-olive');
   await expect(page.locator('#current-description')).toHaveText('Half sleeve over full sleeve.');
   await expect(page.locator('#selected-look [data-selected-piece=olive-half-sleeve]')).toContainText('Owned piece');
   await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await click(page, current(page)); await rate(page, 4);
   await click(page, page.locator('#save-look'));
-  await click(page, family.getByRole('button', { name: 'Charcoal', exact: true }));
-  await expect(cargo.locator('img')).toHaveAttribute('src', /--charcoal.webp/);
+  await select(page, outer, 'charcoal-half-sleeve');
+  await expect(card.locator('img')).toHaveAttribute('src', /--charcoal.webp/);
   await expect(current(page)).toContainText('4/5');
-  await click(page, cargo);
+  await click(page, card);
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--reference');
   await expect(current(page)).toContainText('Rate outfit');
   await page.locator('[data-nav=saved]').click();
@@ -62,20 +66,21 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /--light-olive.webp/);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   await openStyle(page, 'grunge');
-  await expect(family.getByRole('button', { name: 'Olive green', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(outer).toHaveValue('olive-half-sleeve');
   await page.setViewportSize({ width: 320, height: 640 });
-  const oliveButton = await screen(page, family.getByRole('button', { name: 'Olive green', exact: true }));
-  const buttonBounds = await oliveButton.boundingBox();
-  expect(buttonBounds!.x).toBeGreaterThanOrEqual(0);
-  expect(buttonBounds!.x + buttonBounds!.width).toBeLessThanOrEqual(320);
-  expect(buttonBounds!.height).toBeGreaterThanOrEqual(44);
+  const control = await screen(page, outer);
+  const box = await control.boundingBox();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+  expect(box!.height).toBeGreaterThanOrEqual(44);
 });
 
 test('legacy olive-layer records retain their exact pieces and style identity in the private handoff', async ({ page }) => {
   await page.goto('./'); await enter(page);
   const family = await openStyle(page, 'grunge');
-  await click(page, family.getByRole('button', { name: 'Olive green', exact: true }));
-  await click(page, family.locator('[data-style=skater]'));
+  await family.locator('[data-gallery-outer=grunge]').selectOption('olive-half-sleeve');
+  await family.locator('[data-gallery-bottom=grunge]').selectOption('blue-jeans');
+  await click(page, family.locator('[data-use-style=grunge]'));
   await page.locator('[data-nav=tools]').click();
   await restoreLegacyOutfit(page, { topId: 'white-tee', bottomId: 'blue-jeans', shortSleeveColor: 'light-olive', layered: true }, 'Preserved olive-layer fixture');
   await tool(page, 'board');
@@ -88,7 +93,9 @@ test('legacy olive-layer records retain their exact pieces and style identity in
   if (!filename) throw new Error('No olive reference handoff download.');
   const exported = JSON.parse(await readFile(filename, 'utf8'));
   expect(exported.privateTools.diary[0]).toMatchObject({ topId: 'white-tee', bottomId: 'blue-jeans', shortSleeveColor: 'light-olive', layered: true });
-  expect(exported.session.wardrobe.outerByStyle).toEqual({ grunge: 'light-olive' });
+  expect(exported.session.wardrobe.styleLooks.grunge).toEqual({
+    outfit: { topId: 'white-tee', bottomId: 'blue-jeans', shortSleeveColor: 'light-olive', layered: true },
+  });
   await page.keyboard.press('Escape');
   await expect(page.locator('#diary-form,#plan-form')).toHaveCount(0);
 });
@@ -136,11 +143,14 @@ test('personal ratings edit, cancel, remove and persist across random and reopen
 test('one layered style keeps cargo and denim ratings, saves and AI scores independent', async ({ page }) => {
   await page.goto('./'); await enter(page); await expect(current(page)).toBeEnabled();
   const keys: string[] = [], scores: string[] = [];
-  for (const [index, variant] of ['grunge', 'skater'].entries()) {
+  const bottoms = ['black-cargos', 'blue-jeans'];
+  for (const [index, bottomId] of bottoms.entries()) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const family = await openStyle(page, 'grunge');
-    await click(page, family.getByRole('button', { name: 'Charcoal', exact: true }));
-    const card = family.locator(`[data-style="${variant}"]`);
+    await family.locator('[data-gallery-outer=grunge]').selectOption('charcoal-half-sleeve');
+    await family.locator('[data-gallery-top=grunge]').selectOption('white-tee');
+    await family.locator('[data-gallery-bottom=grunge]').selectOption(bottomId);
+    const card = family.locator('[data-use-style=grunge]');
     scores.push((await card.locator('.fashion-score').getAttribute('data-score'))!);
     await click(page, card);
     await click(page, page.locator('#combination-preview'));
@@ -152,9 +162,10 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
   expect(new Set(keys).size).toBe(2);
   await page.reload(); await enter(page); await expect(current(page)).toBeEnabled();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await openStyle(page, 'grunge');
-  for (const [index, variant] of ['grunge', 'skater'].entries()) {
-    const card = page.locator(`[data-style-family=grunge] [data-style="${variant}"]`);
+  const family = await openStyle(page, 'grunge');
+  const card = family.locator('[data-use-style=grunge]');
+  for (const [index, bottomId] of bottoms.entries()) {
+    await family.locator('[data-gallery-bottom=grunge]').selectOption(bottomId);
     await expect(card.locator('.personal-rating')).toContainText(index ? '5/5' : '1/5');
     await expect(card.locator('.fashion-score')).toHaveAttribute('data-score', scores[index]);
     await expect(card.locator('.personal-rating')).toHaveAttribute('data-personal-rating', keys[index]);
@@ -173,8 +184,10 @@ test('untucked Henley keeps its exact image, rating and save while legacy record
   for (const index of [0, 1]) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const family = await openStyle(page, 'texture');
-    await click(page, family.getByRole('button', { name: index ? 'Untucked' : 'Tucked', exact: true }));
-    const card = family.locator('[data-style=texture]');
+    await family.locator('[data-gallery-top=texture]').selectOption('brown-waffle');
+    await family.locator('[data-gallery-bottom=texture]').selectOption('blue-jeans');
+    await select(page, family.locator('details[data-style-options] [data-gallery-hem]'), index ? 'untucked' : 'tucked');
+    const card = family.locator('[data-use-style=texture]');
     await click(page, card); await click(page, page.locator('#combination-preview'));
     await expect(current(page)).toHaveAttribute('data-personal-rating', `${base}${index ? '--untucked' : ''}`);
     await expect(page.locator('#look-photo img')).toHaveAttribute('src',
@@ -194,9 +207,8 @@ test('untucked Henley keeps its exact image, rating and save while legacy record
   if (!filename) throw new Error('No preference handoff download.');
   const result = JSON.parse(await readFile(filename, 'utf8'));
   expect(result.preferences.outfit.tuck).toBe('untucked');
-  expect(result.session.wardrobe.untuckedByStyle).toEqual({
-    minimal: false, texture: true, 'oversized-half-sleeve': false, 'psuedo-pleats': false, 'carpenter-jeans': false,
-    'colored-shirts': false,
+  expect(result.session.wardrobe.styleLooks.texture).toEqual({
+    outfit: { topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' },
   });
   expect(result.preferences.saved).toHaveLength(2);
   expect(result.privateTools.ratings).toEqual({ [base]: 1, [`${base}--untucked`]: 5 });
@@ -252,12 +264,11 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and saved hems 
   await expect(page.locator('#lock-piece')).toBeEnabled();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'oversized-half-sleeve');
-  const variants = fashionDirections.find(style => style.id === 'oversized-half-sleeve')!.variants;
-  await expect(family.locator('.style-card')).toHaveCount(variants.length);
-  for (const variant of variants) await expect(family.locator(`[data-style="${variant.id}"]`)).toHaveCount(1);
-  await expect(family.getByRole('group')).toHaveCount(1);
-  await click(page, family.getByRole('button', { name: 'Untucked', exact: true }));
-  const card = family.locator('[data-style=half-denim]');
+  const card = family.locator('[data-use-style=oversized-half-sleeve]');
+  const hem = family.locator('details[data-style-options] [data-gallery-hem]');
+  await expect(card).toHaveCount(1);
+  await family.locator('[data-gallery-bottom=oversized-half-sleeve]').selectOption('blue-jeans');
+  await select(page, hem, 'untucked');
   await click(page, card);
   const key = await card.getAttribute('data-outfit-key');
   if (!key) throw new Error('Owned half-sleeve card has no exact identity.');
@@ -270,7 +281,7 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and saved hems 
   await click(page, current(page)); await rate(page, 5);
   await click(page, page.locator('#save-look'));
   await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await click(page, family.getByRole('button', { name: 'Tucked', exact: true }));
+  await select(page, hem, 'tucked');
   const tuckedKey = await card.getAttribute('data-outfit-key');
   const tuckedImage = await card.locator('img').getAttribute('src');
   expect(tuckedKey).toBeTruthy();
@@ -340,8 +351,8 @@ test('owned half-sleeve handoffs preserve legacy records and reload each saved h
   await useSaved(page, key);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'oversized-half-sleeve');
-  const card = family.locator('[data-style=half-denim]');
-  await expect(family.getByRole('button', { name: 'Untucked', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  const card = family.locator('[data-use-style=oversized-half-sleeve]');
+  await expect(family.locator('details[data-style-options] [data-gallery-hem]')).toHaveValue('untucked');
   await expect(card).toHaveAttribute('data-outfit-key', key);
 });
 

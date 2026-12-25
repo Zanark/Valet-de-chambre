@@ -6,7 +6,7 @@ import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import artwork from '../../src/graphic-tees-templates.json' with { type: 'json' };
 import { outfitCatalogue } from '../../src/outfit-catalogue';
-import { boardCard, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { boardCard, click, enter, openOptions, openStyle } from './viewport-helpers';
 
 for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width of [1440, 390]) {
   test(`${topId} onboarding Graphic Tees untucked print-safe boards and exact exports at ${width}`, async ({ page }) => {
@@ -14,10 +14,25 @@ for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     const style = await openStyle(page, 'graphic-tees');
-    await expect(style.locator(`[data-gallery-shirt] option[value="${topId}"]`)).toHaveCount(1);
-    expect(await style.locator('[data-gallery-tuck=tucked]').count()).toBe(0);
-    await choosePieces(page, topId, 'deep-black-straight-jeans');
+    const inner = style.locator('select[data-gallery-top="graphic-tees"]');
+    const outer = style.locator('select[data-gallery-outer="graphic-tees"]');
+    const bottom = style.locator('select[data-gallery-bottom="graphic-tees"]');
+    const preview = style.locator('button.style-card[data-use-style="graphic-tees"]');
+    await expect(style.locator('button.style-card')).toHaveCount(1);
+    await expect(outer).toHaveAccessibleName('Outer');
+    await expect(inner.locator('option[value=""]')).toHaveText('No inner');
+    await click(page, style.locator('details[data-style-options] > summary'));
+    await expect(style.locator('[data-gallery-hem="graphic-tees"]')).toBeHidden();
+    await outer.selectOption(topId);
+    await bottom.selectOption('deep-black-straight-jeans');
+    await inner.selectOption('white-tee');
+    await expect(preview).toHaveAttribute('data-outfit-key', `white-tee--deep-black-straight-jeans--owned-${topId}`);
+    await inner.selectOption('');
+    await expect(preview).toHaveAttribute('data-outfit-key', `${topId}--deep-black-straight-jeans`);
+    await click(page, preview);
     await page.locator('.panel-tabs [data-panel=preview]').click();
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-top', topId);
+    await expect(page.locator('#selected-look')).toHaveAttribute('data-bottom', 'deep-black-straight-jeans');
     const product = page.locator(`#selected-look [data-selected-piece="${topId}"] img`);
     await expect(product).toHaveAttribute('src', new RegExp(`${topId}.*\\.(?:webp|png)\\?v=[a-f0-9]{12}$`));
     await expect(product).toHaveAttribute('alt', /front left and back right/);

@@ -25,11 +25,11 @@ test('konoha-leaf-long-sleeve onboarding retains multicolour panels across all n
   await click(page, product);
   await expect(page.locator(`[data-selected-piece="${id}"]`)).toHaveCount(1);
   const full = await openStyle(page, 'minimal');
-  await expect(full.locator(`option[value="${id}"]`)).toHaveCount(1);
+  await expect(full.locator(`[data-gallery-top=minimal] option[value="${id}"]`)).toHaveCount(1);
   const skater = await openStyle(page, 'grunge');
-  await expect(skater.locator(`option[value="${id}"]`)).toHaveCount(0);
+  await expect(skater.locator(`[data-gallery-top=grunge] option[value="${id}"]`)).toHaveCount(0);
   const shacket = await openStyle(page, 'autumn-shacket');
-  await expect(shacket.locator(`[data-gallery-shirt="autumn-shacket"] option[value="${id}"]`)).toHaveCount(1);
+  await expect(shacket.locator(`[data-gallery-top=autumn-shacket] option[value="${id}"]`)).toHaveCount(1);
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption(id);
   await expect(page.locator('#boards-count')).toContainText(`${72 + additionalLooks.length} of`);

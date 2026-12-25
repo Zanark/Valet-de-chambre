@@ -14,7 +14,7 @@ for (const width of [1440, 390]) test(`deep-black-straight-jeans onboarding plai
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   const style = await openStyle(page, 'minimal');
-  await expect(style.locator(`[data-gallery-bottom] option[value="${deepBlackJeansId}"]`)).toHaveCount(1);
+  await expect(style.locator(`[data-gallery-bottom=minimal] option[value="${deepBlackJeansId}"]`)).toHaveCount(1);
   await choosePieces(page, 'white-tee', deepBlackJeansId);
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator(`#selected-look [data-selected-piece="${deepBlackJeansId}"] img`))

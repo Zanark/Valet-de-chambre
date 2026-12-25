@@ -81,17 +81,24 @@ if (entry && (!requested.size || requested.has(id))) {
         await expect(page.locator(`#compare-${side}-hem-label`)).toBeHidden();
       }
       await page.getByRole('button', { name: 'Styles', exact: true }).click();
-      const family = await openStyle(page, 'blue-ivory-checked-shirt');
-      await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
-      const bottoms = await family.locator('[data-gallery-bottom] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
+      const family = await openStyle(page, 'autumn-shacket');
+      const outer = family.locator('select[data-gallery-outer="autumn-shacket"]');
+      const top = family.locator('select[data-gallery-top="autumn-shacket"]');
+      const bottom = family.locator('select[data-gallery-bottom="autumn-shacket"]');
+      const button = family.locator('button.style-card[data-use-style="autumn-shacket"]');
+      const options = family.locator('details[data-style-options]');
+      const sleeveControl = options.locator('select[data-gallery-sleeves="autumn-shacket"]');
+      await outer.selectOption(id);
+      await expect(family.locator('[data-style-family],[data-blue-ivory-mode], label:not([hidden]) > [data-gallery-hem]')).toHaveCount(0);
+      await expect(family.locator('.style-card')).toHaveCount(1);
+      const bottoms = await bottom.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value));
       expect(bottoms.filter(bottomId => bottomId !== deepBlackJeansId).sort())
         .toEqual(['black-cargos', 'blue-grey-carpenter-jeans', 'blue-jeans', 'deep-charcoal-cargos', 'indigo-cargo-jeans', 'light-grey-jeans']);
       expect(bottoms.sort()).toEqual([...currentBottomIds].sort());
-      await family.locator('[data-gallery-bottom][data-trouser-kind="cargo"]').selectOption('black-cargos');
-      const button = family.locator('[data-style="blue-ivory-cargo"]');
-      await expect(family.locator('[data-blue-ivory-mode]')).toHaveCount(0);
-      await family.locator('[data-gallery-shirt]').selectOption('white-tee');
-      await expect(button).toHaveAttribute('data-outfit-key', `white-tee--black-cargos--outer-${id}`);
+      await bottom.selectOption('black-cargos');
+      await top.selectOption('white-tee');
+      const whiteCargo = `white-tee--black-cargos--outer-${id}`;
+      await expect(button).toHaveAttribute('data-outfit-key', whiteCargo);
       await click(page, button);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
@@ -101,31 +108,47 @@ if (entry && (!requested.size || requested.has(id))) {
         .toEqual({ topId: 'white-tee', bottomId: 'black-cargos', outerId: id });
       await page.reload(); await enter(page);
       await page.getByRole('button', { name: 'Styles', exact: true }).click();
-      const restored = await openStyle(page, 'blue-ivory-checked-shirt');
-      await expect(restored.locator('[data-blue-ivory-mode]')).toHaveCount(0);
-      const closed = `white-tee--black-cargos--outer-${id}`;
-      const rolled = restored.locator('[data-style="blue-ivory-cargo-rolled"]');
-      await expect(rolled).toHaveAttribute('data-outfit-key', closed);
-      await expectPhotographicMasks(rolled.locator('[data-template-key]'),
-        photoTemplateFor(variants.find(variant => variant.outfit!.topId === 'white-tee' && variant.outfit!.bottomId === 'black-cargos')!, 'rolled'));
-      for (const trouser of ['jeans', 'cargo', 'carpenter-jeans']) for (const sleeve of ['straight', 'rolled'] as const) {
-        const template = restored.locator(`[data-style="blue-ivory-${trouser}${sleeve === 'rolled' ? '-rolled' : ''}"] [data-template-key]`);
-        const key = await template.getAttribute('data-template-key');
-        const recipe = variants.find(variant => variant.key === key)!;
-        await expectPhotographicMasks(template, photoTemplateFor(recipe, sleeve));
-        await writeFile(testInfo.outputPath(`blue-white-${trouser}-${sleeve}.png`),
-          Buffer.from(await template.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL('image/png').split(',')[1]), 'base64'));
+      await openStyle(page, 'autumn-shacket');
+      await expect(outer).toHaveValue(id);
+      await expect(top).toHaveValue('white-tee');
+      await expect(bottom).toHaveValue('black-cargos');
+      await expect(button).toHaveAttribute('data-outfit-key', whiteCargo);
+      expect(await sleeveControl.locator('option').evaluateAll(elements =>
+        elements.map(element => (element as HTMLOptionElement).value).sort())).toEqual(['rolled', 'straight']);
+      const selectSleeves = async (sleeves: 'straight' | 'rolled') => {
+        if (!await options.evaluate((details: HTMLDetailsElement) => details.open)) await options.locator('summary').click();
+        await sleeveControl.selectOption(sleeves);
+      };
+      const stylePreview = button.locator('[data-template-key]');
+      for (const [trouser, bottomId] of [['jeans', 'blue-jeans'], ['cargo', 'black-cargos'], ['carpenter-jeans', 'blue-grey-carpenter-jeans']]) {
+        await bottom.selectOption(bottomId);
+        const recipe = variants.find(variant => variant.outfit!.topId === 'white-tee' && variant.outfit!.bottomId === bottomId)!;
+        for (const sleeves of ['straight', 'rolled'] as const) {
+          await selectSleeves(sleeves);
+          await expect(button).toHaveAttribute('data-outfit-key', `white-tee--${bottomId}--outer-${id}`);
+          await expect(stylePreview).toHaveAttribute('data-template-key', recipe.key);
+          await expectPhotographicMasks(stylePreview, photoTemplateFor(recipe, sleeves));
+          await writeFile(testInfo.outputPath(`blue-white-${trouser}-${sleeves}.png`),
+            Buffer.from(await stylePreview.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL('image/png').split(',')[1]), 'base64'));
+        }
       }
-      await restored.locator('[data-gallery-shirt]').selectOption('konoha-leaf-long-sleeve');
+      await bottom.selectOption('black-cargos');
+      await top.selectOption('konoha-leaf-long-sleeve');
+      const konoha = variants.find(variant => variant.outfit!.topId === 'konoha-leaf-long-sleeve'
+        && variant.outfit!.bottomId === 'black-cargos')!;
+      await expect(bottom).toHaveValue('black-cargos');
       for (const sleeves of ['straight', 'rolled'] as const) {
-        const template = restored.locator(`[data-style="blue-ivory-cargo${sleeves === 'rolled' ? '-rolled' : ''}"] [data-template-key]`);
-        await expectPhotographicMasks(template, photoTemplateFor(variants.find(variant => variant.outfit!.topId === 'konoha-leaf-long-sleeve'
-          && variant.outfit!.bottomId === 'black-cargos')!, sleeves));
+        await selectSleeves(sleeves);
+        await expect(button).toHaveAttribute('data-outfit-key', `konoha-leaf-long-sleeve--black-cargos--outer-${id}`);
+        await expect(stylePreview).toHaveAttribute('data-template-key', konoha.key);
+        await expectPhotographicMasks(stylePreview, photoTemplateFor(konoha, sleeves));
         await writeFile(testInfo.outputPath(`blue-konoha-${sleeves}.png`),
-          Buffer.from(await template.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL('image/png').split(',')[1]), 'base64'));
+          Buffer.from(await stylePreview.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL('image/png').split(',')[1]), 'base64'));
       }
-      await restored.locator('[data-gallery-shirt]').selectOption('white-tee');
-      await click(page, rolled);
+      await top.selectOption('white-tee');
+      await expect(sleeveControl).toHaveValue('rolled');
+      await expect(button).toHaveAttribute('data-outfit-key', whiteCargo);
+      await click(page, button);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
       await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', id);
@@ -136,14 +159,14 @@ if (entry && (!requested.size || requested.has(id))) {
       await click(page, page.locator('#save-look'));
       await page.reload(); await enter(page);
       await page.locator('.panel-tabs [data-panel=preview]').click();
-      await expect(page.locator('#look-rating button.personal-rating')).toHaveAttribute('data-personal-rating', closed);
+      await expect(page.locator('#look-rating button.personal-rating')).toHaveAttribute('data-personal-rating', whiteCargo);
       await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
       await openOptions(page); await page.locator('#export-data').click();
       const pending = page.waitForEvent('download'); await page.locator('#download-preferences').click();
       const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       expect(handoff.preferences.outfit).toEqual({ topId: 'white-tee', bottomId: 'black-cargos', outerId: id });
-      expect(handoff.preferences.saved.some((look: { id: string }) => look.id === closed)).toBe(true);
-      expect(handoff.privateTools.ratings[closed]).toBe(4);
+      expect(handoff.preferences.saved.some((look: { id: string }) => look.id === whiteCargo)).toBe(true);
+      expect(handoff.privateTools.ratings[whiteCargo]).toBe(4);
       const exportedVariants: { garmentIds: string[]; key: string; privateOutfitKeys: string[] }[] =
         handoff.imageCoverage.combinations.filter((recipe: { garmentIds: string[] }) => recipe.garmentIds.includes(id));
       expect(exportedVariants.filter(recipe => blueIvoryStyle.bottomIds.includes(recipe.garmentIds.at(-1)!))).toHaveLength(54);

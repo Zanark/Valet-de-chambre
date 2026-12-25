@@ -8,15 +8,21 @@ test('yuji-itadori-hoodie onboarding preserves three restricted bottoms, bottom-
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   const family = await openStyle(page, 'cosplay');
-  await expect(family.locator(`[data-cosplay-inner="${yuji.id}"]`)).toHaveCount(0);
-  expect(await family.locator(`[data-cosplay-bottom="${yuji.id}"] option`).evaluateAll(options =>
-    options.map(option => (option as HTMLOptionElement).value))).toEqual(yuji.bottomIds);
+  const top = family.locator('[data-gallery-outer=cosplay]');
+  const bottom = family.locator('[data-gallery-bottom=cosplay]');
+  const use = family.locator('[data-use-style=cosplay]');
+  await top.selectOption(yuji.garmentId);
+  await expect(top).toHaveAccessibleName('Top');
+  await expect(family.locator('[data-gallery-top=cosplay]')).toBeHidden();
+  expect((await bottom.locator('option').evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value))).sort()).toEqual([...yuji.bottomIds].sort());
   await mkdir('.local/garment-onboarding/yuji-itadori-hoodie/rendered', { recursive: true });
   for (const bottomId of yuji.bottomIds) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     await openStyle(page, 'cosplay');
-    await family.locator(`[data-cosplay-bottom="${yuji.id}"]`).selectOption(bottomId);
-    await click(page, family.locator(`[data-style="${yuji.id}"]`));
+    await bottom.selectOption(bottomId);
+    await expect(use).toHaveAttribute('data-outfit-key', `${yuji.garmentId}--${bottomId}`);
+    await click(page, use);
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);

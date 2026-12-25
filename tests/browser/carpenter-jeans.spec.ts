@@ -30,22 +30,29 @@ for (const garment of carpenterJeansProducts) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const family = await openStyle(page, 'carpenter-jeans');
     await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/carpenter-jeans-workbench\.webp\?v=/);
-    await expect(family.locator('.combination-note').first()).toContainText('black tank top');
-    await expect(family.locator('.combination-note').first()).toContainText('not newly owned inventory');
+    const notes = family.locator('details[data-style-options] [data-style-notes]');
+    await expect(notes).toContainText('black tank top');
+    await expect(notes).toContainText('not newly owned inventory');
     const directory = `.local/carpenter-jeans/browser/${garment.id}`;
     await mkdir(directory, { recursive: true });
     for (const route of [
-      { style: 'carpenter-jeans', card: 'carpenter-half', top: 'white-half-sleeve', hem: 'tucked', base: 'half-tucked' },
-      { style: 'carpenter-jeans', card: 'carpenter-half', top: 'navy-half-sleeve', hem: 'untucked', base: 'half-untucked' },
-      { style: 'grunge', card: 'skater-carpenter', top: 'grey-ribbed', hem: 'layered', base: 'skater' },
+      { style: 'carpenter-jeans', top: 'white-half-sleeve', hem: 'tucked', base: 'half-tucked', suffix: '--tucked' },
+      { style: 'carpenter-jeans', top: 'navy-half-sleeve', hem: 'untucked', base: 'half-untucked', suffix: '' },
+      { style: 'grunge', top: 'grey-ribbed', hem: 'layered', base: 'skater', suffix: '--warm-sand' },
     ]) {
       await page.locator('.panel-tabs [data-panel=combinations]').click();
       const current = await openStyle(page, route.style);
-      if (route.style === 'grunge') await click(page, current.locator('[data-gallery-outer="warm-sand"]'));
-      await current.locator('[data-gallery-shirt]').selectOption(route.top);
-      await current.locator('[data-gallery-bottom][data-trouser-kind="carpenter-jeans"]').selectOption(garment.id);
-      if (route.hem !== 'layered') await click(page, current.locator(`[data-gallery-tuck="${route.hem}"]`));
-      await click(page, current.locator(`[data-style="${route.card}"]`));
+      if (route.style === 'grunge') await current.locator('select[data-gallery-outer="grunge"]').selectOption('sand-half-sleeve');
+      await current.locator(`select[data-gallery-top="${route.style}"]`).selectOption(route.top);
+      await current.locator(`select[data-gallery-bottom="${route.style}"]`).selectOption(garment.id);
+      if (route.hem !== 'layered') {
+        const options = current.locator('details[data-style-options]');
+        if (!await options.evaluate((details: HTMLDetailsElement) => details.open)) await options.locator('summary').click();
+        await options.locator('select[data-gallery-hem="carpenter-jeans"]').selectOption(route.hem);
+      }
+      const card = current.locator(`button.style-card[data-use-style="${route.style}"]`);
+      await expect(card).toHaveAttribute('data-outfit-key', `${route.top}--${garment.id}${route.suffix}`);
+      await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       const preview = page.locator('#look-photo [data-template-key]');
       await expect(preview).toHaveAttribute('data-template-family', `carpenter-${garment.construction}-${route.base}`);

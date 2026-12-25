@@ -5,7 +5,7 @@ import registeredTemplates from '../../src/outfit-photo-templates.json' with { t
 import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
 import graphicProducts from '../../src/graphic-tees-sticker-products.json' with { type: 'json' };
 import { wardrobe } from '../../src/wardrobe';
-import { boardCard, click, enter, explorePiece, setTheme } from './viewport-helpers';
+import { boardCard, click, enter, explorePiece, openStyle, setTheme } from './viewport-helpers';
 
 async function expectDuskyBlue(template: Locator): Promise<void> {
   const photo = await template.getAttribute('data-template-photo');
@@ -227,10 +227,14 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
     }
     await page.locator('#board-mode').selectOption('');
     await page.getByRole('button', { name: 'Styles', exact: true }).click();
-    await click(page, page.locator('[data-style-family="texture"] summary'));
-    await page.getByRole('combobox', { name: 'Henley casual shirt', exact: true }).selectOption(garmentId);
-    await expect(page.getByRole('combobox', { name: 'Henley casual shirt', exact: true })).toHaveValue(garmentId);
-    await expect(page.locator(`[data-gallery-shirt="minimal"] option[value="${garmentId}"]`)).toHaveCount(0);
+    const henley = await openStyle(page, 'texture');
+    const top = henley.locator('select[data-gallery-top="texture"]');
+    await top.selectOption(garmentId);
+    await expect(top).toHaveValue(garmentId);
+    const minimal = await openStyle(page, 'minimal');
+    const crew = minimal.locator('select[data-gallery-top="minimal"]');
+    await expect(crew).toHaveCount(1);
+    await expect(crew.locator(`option[value="${garmentId}"]`)).toHaveCount(0);
   });
 }
 

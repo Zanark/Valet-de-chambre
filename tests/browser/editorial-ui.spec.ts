@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { bounds, choosePieces, click, enter, openOptions, openPanel, openStyle, screen, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, openOptions, openPanel, openStyle, screen, select, setTheme } from './viewport-helpers';
 
 async function surface(page: Page) {
   return page.evaluate(() => {
@@ -76,8 +76,10 @@ test('the corrected Henley cover keeps its outfit and clean saved photograph acr
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'texture');
-  await click(page, family.getByRole('button', { name: 'Tucked', exact: true }));
-  await click(page, family.locator('[data-style=texture]'));
+  await family.locator('[data-gallery-top=texture]').selectOption('brown-waffle');
+  await family.locator('[data-gallery-bottom=texture]').selectOption('blue-jeans');
+  await select(page, family.locator('details[data-style-options] [data-gallery-hem]'), 'tucked');
+  await click(page, family.locator('[data-use-style=texture]'));
   await click(page, page.locator('#combination-preview'));
   const cover = /editorial\/brand\/v1\/brown-waffle--blue-jeans--tucked\.webp\?v=[a-f0-9]{12}$/;
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', cover);
@@ -663,21 +665,22 @@ test('native dropdown options use opaque contrasting theme colours and preserve 
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'texture');
-  const select = family.getByRole('combobox', { name: 'Henley casual cargo colour', exact: true });
+  const bottom = family.locator('[data-gallery-bottom=texture]');
   for (const theme of ['light', 'dark'] as const) {
     await setTheme(page, theme);
-    const popup = await select.evaluate(node => {
+    const popup = await bottom.evaluate(node => {
       const option = getComputedStyle(node.querySelector('option')!);
       return { ink: option.color, background: option.backgroundColor, scheme: getComputedStyle(node).colorScheme };
     });
     expect(popup.scheme).toBe(theme);
     expect(popup.background).toBe(theme === 'dark' ? 'rgb(35, 37, 33)' : 'rgb(244, 240, 232)');
     expect(popup.ink).toBe(theme === 'dark' ? 'rgb(245, 240, 229)' : 'rgb(36, 42, 40)');
-    await select.focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter');
-    await expect(select).toHaveValue('deep-charcoal-cargos');
+    await bottom.selectOption('black-cargos');
+    await bottom.focus(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Enter');
+    await expect(bottom).toHaveValue('deep-charcoal-cargos');
   }
   await page.emulateMedia({ forcedColors: 'active' });
-  const forced = await select.evaluate(node => {
+  const forced = await bottom.evaluate(node => {
     const style = getComputedStyle(node.querySelector('option')!);
     return { ink: style.color, background: style.backgroundColor, adjust: style.forcedColorAdjust };
   });
@@ -689,11 +692,12 @@ test('clean galleries open lettered covers with an independent, keyboard-interac
   await page.goto('./'); await enter(page);
   await choosePieces(page, 'white-tee', 'black-cargos');
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
-  await page.locator('.panel-tabs [data-panel=combinations]').click();
-  await expect(page.locator('[data-style=minimal] img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
+  const full = await openStyle(page, 'minimal');
+  await expect(full.locator('[data-use-style=minimal] img')).toHaveAttribute('src', /combinations\/editorial\/white-tee--black-cargos--tucked\.webp\?v=[a-f0-9]{12}$/);
   const skater = await openStyle(page, 'grunge');
-  await click(page, skater.getByRole('button', { name: 'White over lilac / denim', exact: true }));
-  await expect(page.locator('[data-style=skater] img')).toHaveAttribute('src', /combinations\/editorial\/lilac-tee--blue-jeans--cloud-white\.webp\?v=[a-f0-9]{12}$/);
+  await skater.locator('[data-gallery-outer=grunge]').selectOption('white-half-sleeve');
+  await skater.locator('[data-gallery-bottom=grunge]').selectOption('blue-jeans');
+  await expect(skater.locator('[data-use-style=grunge] img')).toHaveAttribute('src', /combinations\/editorial\/lilac-tee--blue-jeans--cloud-white\.webp\?v=[a-f0-9]{12}$/);
   await click(page, page.locator('#combination-preview'));
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { konohaLeafId } from '../../src/konoha-leaf-data';
-import { click, enter, openStyle } from './viewport-helpers';
+import { click, enter, openStyle, select } from './viewport-helpers';
 
 test('Konoha Styles and The look share registered photos with construction notes outside the image', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -10,14 +10,15 @@ test('Konoha Styles and The look share registered photos with construction notes
   });
   await page.goto('./'); await enter(page);
   const family = await openStyle(page, 'minimal');
-  await family.locator('[data-gallery-shirt]').selectOption(konohaLeafId);
-  await family.locator('[data-gallery-bottom][data-trouser-kind="cargo"]').selectOption('olive-cargos');
-  const card = family.locator('[data-style="minimal"]');
+  await family.locator('[data-gallery-top=minimal]').selectOption(konohaLeafId);
+  await family.locator('[data-gallery-bottom=minimal]').selectOption('olive-cargos');
+  const card = family.locator('[data-use-style=minimal]');
   for (const hem of ['tucked', 'untucked']) {
-    await click(page, family.locator(`[data-gallery-tuck="${hem}"]`));
+    await select(page, family.locator('details[data-style-options] [data-gallery-hem]'), hem);
     await expect(card.locator('[data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     await expect(card.locator('.style-art .template-construction-note')).toHaveCount(0);
-    await expect(card.locator('.style-info .template-construction-note')).toContainText('not a worn-fit photograph');
+    await expect(family.locator('details[data-style-options] [data-style-notes] .template-construction-note'))
+      .toContainText('not a worn-fit photograph');
     await click(page, card);
     await page.locator('.panel-tabs [data-panel=preview]').click();
     const preview = page.locator('#look-photo [data-template-key]');

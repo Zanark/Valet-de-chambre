@@ -138,17 +138,23 @@ for (const width of [1440, 390]) {
     await page.goto('./');
     await enter(page);
     for (const route of [
-      { style: 'carpenter-jeans', card: 'carpenter-half', top: 'white-half-sleeve', hem: 'untucked', privateKey: key, family: 'carpenter-regular-half-untucked' },
-      { style: 'carpenter-jeans', card: 'carpenter-half', top: 'white-half-sleeve', hem: 'tucked', privateKey: `${key}--tucked`, family: 'carpenter-regular-half-tucked' },
-      { style: 'grunge', card: 'skater-carpenter', top: 'grey-ribbed', hem: 'layered', privateKey: `grey-ribbed--${id}--warm-sand`, family: 'carpenter-regular-skater' },
+      { style: 'carpenter-jeans', top: 'white-half-sleeve', hem: 'untucked', privateKey: key, family: 'carpenter-regular-half-untucked' },
+      { style: 'carpenter-jeans', top: 'white-half-sleeve', hem: 'tucked', privateKey: `${key}--tucked`, family: 'carpenter-regular-half-tucked' },
+      { style: 'grunge', top: 'grey-ribbed', hem: 'layered', privateKey: `grey-ribbed--${id}--warm-sand`, family: 'carpenter-regular-skater' },
     ]) {
       await page.locator('.panel-tabs [data-panel=combinations]').click();
       const family = await openStyle(page, route.style);
-      if (route.hem === 'layered') await click(page, family.locator('[data-gallery-outer="warm-sand"]'));
-      await family.locator('[data-gallery-shirt]').selectOption(route.top);
-      await family.locator('[data-gallery-bottom][data-trouser-kind="carpenter-jeans"]').selectOption(id);
-      if (route.hem !== 'layered') await click(page, family.locator(`[data-gallery-tuck="${route.hem}"]`));
-      await click(page, family.locator(`[data-style="${route.card}"]`));
+      if (route.hem === 'layered') await family.locator('select[data-gallery-outer="grunge"]').selectOption('sand-half-sleeve');
+      await family.locator(`select[data-gallery-top="${route.style}"]`).selectOption(route.top);
+      await family.locator(`select[data-gallery-bottom="${route.style}"]`).selectOption(id);
+      if (route.hem !== 'layered') {
+        const options = family.locator('details[data-style-options]');
+        if (!await options.evaluate((details: HTMLDetailsElement) => details.open)) await options.locator('summary').click();
+        await options.locator('select[data-gallery-hem="carpenter-jeans"]').selectOption(route.hem);
+      }
+      const card = family.locator(`button.style-card[data-use-style="${route.style}"]`);
+      await expect(card).toHaveAttribute('data-outfit-key', route.privateKey);
+      await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       const template = page.locator('#look-photo [data-template-key]');
       await expect(template).toHaveAttribute('data-template-family', route.family);

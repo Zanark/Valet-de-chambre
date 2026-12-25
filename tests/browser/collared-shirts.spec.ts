@@ -17,8 +17,8 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     const style = await openStyle(page, 'colored-shirts');
-    await expect(style.locator(`[data-gallery-top] option[value="${topId}"]`)).toHaveCount(1);
-    const bottomIds = await style.locator('[data-gallery-bottom] option').evaluateAll(options =>
+    await expect(style.locator(`[data-gallery-top=colored-shirts] option[value="${topId}"]`)).toHaveCount(1);
+    const bottomIds = await style.locator('[data-gallery-bottom=colored-shirts] option').evaluateAll(options =>
       options.map(option => (option as HTMLOptionElement).value));
     expect(bottomIds.sort()).toEqual([...contract.bottomIdsAtReview].sort());
     await choosePieces(page, topId, 'deep-black-straight-jeans');

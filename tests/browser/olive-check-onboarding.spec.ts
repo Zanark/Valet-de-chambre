@@ -43,13 +43,28 @@ for (const width of [1440, 390]) {
       await click(page, page.locator('#board-close'));
     }
     await page.getByRole('button', { name: 'Styles', exact: true }).click();
-    const family = await openStyle(page, 'olive-check-open');
+    const family = await openStyle(page, 'autumn-shacket');
+    await family.locator('select[data-gallery-outer="autumn-shacket"]').selectOption(style.garment.id);
+    const top = family.locator('select[data-gallery-top="autumn-shacket"]');
+    const bottom = family.locator('select[data-gallery-bottom="autumn-shacket"]');
+    const options = family.locator('details[data-style-options]');
+    const sleeveControl = options.locator('select[data-gallery-sleeves="autumn-shacket"]');
+    const card = family.locator('button.style-card[data-use-style="autumn-shacket"]');
+    await expect(bottom.locator('option')).toHaveCount(1);
+    await expect(bottom).toHaveValue('black-cargos');
+    await expect(options.locator('label:not([hidden]) > [data-gallery-hem]')).toHaveCount(0);
+    expect(await top.locator('option').evaluateAll(elements =>
+      elements.map(element => (element as HTMLOptionElement).value).sort())).toEqual([...style.innerIds].sort());
     for (const inner of ['white-tee', style.retainedInnerId]) {
-      await family.locator('[data-gallery-shirt]').selectOption(inner);
+      await top.selectOption(inner);
       const recipe = outfitCatalogue().flatMap(group => group.variants).find(recipe =>
         recipe.key === `${inner}--${style.garment.id}--black-cargos--layered`)!;
       for (const sleeves of ['straight', 'rolled'] as const) {
-        const template = family.locator(`[data-style="olive-check-open${sleeves === 'rolled' ? '-rolled' : ''}"] [data-template-key]`);
+        if (!await options.evaluate((details: HTMLDetailsElement) => details.open)) await options.locator('summary').click();
+        await sleeveControl.selectOption(sleeves);
+        await expect(card).toHaveAttribute('data-outfit-key', `${inner}--black-cargos--outer-${style.garment.id}`);
+        const template = card.locator('[data-template-key]');
+        await expect(template).toHaveAttribute('data-template-key', recipe.key);
         await expectPhotographicMasks(template, photoTemplateFor(recipe, sleeves));
         await writeFile(testInfo.outputPath(`olive-${inner}-${sleeves}.png`),
           Buffer.from(await template.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL('image/png').split(',')[1]), 'base64'));

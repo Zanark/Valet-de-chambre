@@ -29,7 +29,8 @@ test('tablet preview keeps both readable scores beside the Saved heart', async (
 
 async function spiderMan(page: Page): Promise<void> {
   const family = await openStyle(page, 'cosplay');
-  await click(page, family.locator('[data-style=spider-man]'));
+  await family.locator('[data-gallery-outer=cosplay]').selectOption('spider-man-half-sleeve');
+  await click(page, family.locator('[data-use-style=cosplay]'));
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
 }
@@ -40,8 +41,9 @@ for (const id of ['mint-mandarin-popover-shirt', 'olive-green-mandarin-collar-sh
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     const family = await openStyle(page, 'mandarin-collar');
-    await family.locator('[data-gallery-shirt="mandarin-collar"]').selectOption(id);
-    await click(page, family.locator('[data-style="mandarin-cargo"]'));
+    await family.locator('[data-gallery-top=mandarin-collar]').selectOption(id);
+    await family.locator('[data-gallery-bottom=mandarin-collar]').selectOption('black-cargos');
+    await click(page, family.locator('[data-use-style=mandarin-collar]'));
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     await expect(page.locator('#look-preview-context')).toContainText('approximate');

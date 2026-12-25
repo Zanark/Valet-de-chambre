@@ -17,14 +17,21 @@ test('ben-10-alien-force-jacket onboarding preserves two exact denim identities,
   await choosePieces(page, style.garmentId, 'indigo-cargo-jeans');
   await expect(page.locator('#selected-look')).toHaveAttribute('data-top', style.garmentId);
   const family = await openStyle(page, 'cosplay');
-  await expect(family.locator(`[data-cosplay-inner="${style.id}"]`)).toHaveCount(0);
-  expect(await family.locator(`[data-cosplay-bottom="${style.id}"] option`).evaluateAll(options =>
-    options.map(option => (option as HTMLOptionElement).value))).toEqual(style.bottomIds);
+  const top = family.locator('[data-gallery-outer=cosplay]');
+  const bottom = family.locator('[data-gallery-bottom=cosplay]');
+  const use = family.locator('[data-use-style=cosplay]');
+  await top.selectOption(style.garmentId);
+  await expect(top).toHaveAccessibleName('Top');
+  await expect(family.locator('[data-gallery-top=cosplay]')).toBeHidden();
+  await expect(family.locator('details[data-style-options] [data-gallery-hem]')).toBeHidden();
+  expect((await bottom.locator('option').evaluateAll(options =>
+    options.map(option => (option as HTMLOptionElement).value))).sort()).toEqual([...style.bottomIds].sort());
   let fingerprint = '';
   for (const [index, bottomId] of style.bottomIds.entries()) {
     await openStyle(page, 'cosplay');
-    await family.locator(`[data-cosplay-bottom="${style.id}"]`).selectOption(bottomId);
-    await click(page, family.locator(`[data-style="${style.id}"]`));
+    await bottom.selectOption(bottomId);
+    await expect(use).toHaveAttribute('data-outfit-key', `${style.garmentId}--${bottomId}`);
+    await click(page, use);
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);

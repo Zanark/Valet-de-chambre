@@ -10,19 +10,23 @@ test('dark-brown-oversized-hoodie onboarding joins all scoped exact untucked pai
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./'); await enter(page);
   const family = await openStyle(page, style.styleId);
-  expect(await family.locator('[data-gallery-shirt] option').evaluateAll(options =>
+  const top = family.locator(`select[data-gallery-top="${style.styleId}"]`);
+  const bottom = family.locator(`select[data-gallery-bottom="${style.styleId}"]`);
+  const card = family.locator(`button.style-card[data-use-style="${style.styleId}"]`);
+  expect(await top.locator('option').evaluateAll(options =>
     options.map(option => (option as HTMLOptionElement).value))).toEqual(style.garmentIds);
-  expect(await family.locator('[data-gallery-bottom] option').evaluateAll(options =>
+  expect(await bottom.locator('option').evaluateAll(options =>
     options.map(option => (option as HTMLOptionElement).value))).toEqual(style.bottomIds);
-  await expect(family.locator('[data-gallery-tuck],[data-gallery-outer]')).toHaveCount(0);
+  await expect(family.locator('label:not([hidden]) > :is([data-gallery-hem],[data-gallery-sleeves],[data-gallery-outer])')).toHaveCount(0);
   await mkdir('.local/garment-onboarding/dark-brown-oversized-hoodie/rendered', { recursive: true });
 
   for (const bottomId of style.bottomIds) {
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     await openStyle(page, style.styleId);
-    await family.locator('[data-gallery-shirt]').selectOption(darkBrownHoodieId);
-    await family.locator('[data-gallery-bottom]').selectOption(bottomId);
-    await click(page, family.locator('[data-style=hoodie-cargo]'));
+    await top.selectOption(darkBrownHoodieId);
+    await bottom.selectOption(bottomId);
+    await expect(card).toHaveAttribute('data-outfit-key', `${darkBrownHoodieId}--${bottomId}`);
+    await click(page, card);
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', darkBrownHoodieId);

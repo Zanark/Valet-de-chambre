@@ -63,7 +63,7 @@ async function inspect(page: Page, surface: string): Promise<Census> {
         issues.add(`Text height overflow ${name(element)}: ${element.scrollHeight} > ${element.clientHeight}`);
       }
     }
-    for (const parent of elements.filter(element => element.matches('nav,.rating-actions,.board-actions,.selection-actions,.saved-actions,.recommendation-actions,.gallery-tuck-options'))) {
+    for (const parent of elements.filter(element => element.matches('nav,.rating-actions,.board-actions,.selection-actions,.saved-actions,.recommendation-actions,.style-controls,.style-tops'))) {
       const children = [...parent.children].filter(visible);
       if (parent.matches('.panel-tabs')) {
         const rows = new Map<number, number>();
@@ -162,17 +162,29 @@ for (const size of [
           await capture(`${theme}/compare-swapped`);
         }
         if (panel === 'combinations') {
-          const ids = await page.locator('[data-style-family]').evaluateAll(families => families.map(family => (family as HTMLElement).dataset.styleFamily!));
+          const ids = await page.locator('.style-family[data-style-family]').evaluateAll(families => families.map(family => (family as HTMLElement).dataset.styleFamily!));
           for (const id of ids) {
             const family = await openStyle(page, id);
             await capture(`${theme}/style-${id}-expanded`);
-            for (const select of await family.locator('select').all()) {
+            for (const field of ['outer', 'top', 'bottom']) {
+              const select = family.locator(`[data-gallery-${field}="${id}"]`);
               if (!await select.isVisible() || !await select.isEnabled()) continue;
               const last = await select.locator('option').last().getAttribute('value');
               await select.selectOption(last!);
             }
+            const options = family.locator('details[data-style-options]');
+            const summary = options.locator(':scope>summary');
+            if (await summary.isVisible()) {
+              if (!await options.evaluate(node => (node as HTMLDetailsElement).open)) await summary.click();
+              for (const field of ['hem', 'sleeves']) {
+                const select = family.locator(`details[data-style-options] [data-gallery-${field}]`);
+                if (!await select.isVisible() || !await select.isEnabled()) continue;
+                const last = await select.locator('option').last().getAttribute('value');
+                await select.selectOption(last!);
+              }
+            }
             await capture(`${theme}/style-${id}-alternate-options`);
-            await family.locator('xpath=ancestor-or-self::details[contains(@class,"style-family")]/summary').click();
+            await family.locator(':scope>summary').click();
           }
         }
         if (panel === 'boards') {

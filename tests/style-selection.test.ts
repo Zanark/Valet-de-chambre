@@ -6,8 +6,9 @@ const defaultLook = (style: string) => initialStyleLook(style, { topId: 'white-t
 
 describe('Style clothing pickers', () => {
   it('normalizes illustrative defaults to selectable outfits with the same keys', () => {
-    for (const { id } of styleFamilies) expect(validOutfit(defaultLook(id).outfit), id).toBe(true);
-    expect(defaultLook('minimal').outfit).toEqual({ topId: 'lilac-tee', bottomId: 'blue-jeans' });
+    const starter = { topId: 'sand-tee', bottomId: 'black-cargos', layered: true };
+    for (const { id } of styleFamilies) expect(validOutfit(initialStyleLook(id, starter).outfit), id).toBe(true);
+    expect(initialStyleLook('minimal', starter).outfit).toEqual({ topId: 'lilac-tee', bottomId: 'blue-jeans' });
   });
 
   it('keeps one compatible set of bottoms and does not replace a valid selection', () => {

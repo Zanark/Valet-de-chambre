@@ -39,20 +39,22 @@ test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only 
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'hoodie-fever');
   await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/hoodie-fever-freeze\.webp/);
-  await expect(family.locator('[data-gallery-tuck],[data-gallery-outer]')).toHaveCount(0);
+  await expect(family.locator('label:not([hidden]) > :is([data-gallery-hem],[data-gallery-sleeves],[data-gallery-outer])')).toHaveCount(0);
+  const preview = family.locator('button.style-card[data-use-style="hoodie-fever"]');
   await expect(family.locator('.style-card')).toHaveCount(1);
-  const shirt = family.locator('[data-gallery-shirt]');
-  const bottom = family.locator('[data-gallery-bottom]');
-  expect(await shirt.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
+  const top = family.locator('select[data-gallery-top="hoodie-fever"]');
+  const bottom = family.locator('select[data-gallery-bottom="hoodie-fever"]');
+  await expect(top).toHaveCount(1);
+  await expect(bottom).toHaveCount(1);
+  expect(await top.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
     .toEqual([...style.garmentIds].sort());
   expect(await bottom.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
     .toEqual([...style.bottomIds].sort());
-  await expect(bottom).toHaveAttribute('data-trouser-kind', 'cargo-jogger');
-  await shirt.selectOption('pink-oversized-hoodie');
+  await top.selectOption('pink-oversized-hoodie');
   await bottom.selectOption('beige-cargo-joggers');
   const key = 'pink-oversized-hoodie--beige-cargo-joggers';
-  await expect(family.locator('.style-card')).toHaveAttribute('data-outfit-key', key);
-  await click(page, family.locator('.style-card'));
+  await expect(preview).toHaveAttribute('data-outfit-key', key);
+  await click(page, preview);
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'hoodie');
   await expect(page.locator('#current-description')).toContainText('untucked');
@@ -62,8 +64,9 @@ test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only 
   await click(page, page.locator('#save-look'));
   await page.reload(); await enter(page);
   const restored = await openStyle(page, 'hoodie-fever');
-  await expect(restored.locator('[data-gallery-shirt]')).toHaveValue('pink-oversized-hoodie');
-  await expect(restored.locator('[data-gallery-bottom]')).toHaveValue('beige-cargo-joggers');
+  await expect(restored.locator('[data-gallery-top="hoodie-fever"]')).toHaveValue('pink-oversized-hoodie');
+  await expect(restored.locator('[data-gallery-bottom="hoodie-fever"]')).toHaveValue('beige-cargo-joggers');
+  await expect(preview).toHaveAttribute('data-outfit-key', key);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('valet-wardrobe-v1')!));
   expect(saved.outfit).toEqual({ topId: 'pink-oversized-hoodie', bottomId: 'beige-cargo-joggers' });
   expect(saved.saved).toContainEqual({ ...saved.outfit, id: key });

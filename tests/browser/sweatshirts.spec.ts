@@ -5,7 +5,6 @@ import style from '../../src/sweatshirt-style.json' with { type: 'json' };
 import cargoDenim from '../../src/cargo-denim-style.json' with { type: 'json' };
 import colours from '../../src/sweatshirt-colours.json' with { type: 'json' };
 import { getGarment, sweatshirtBottoms } from '../../src/wardrobe';
-import { fashionDirections } from '../../src/fashion';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
 import { wardrobeCounts } from '../wardrobe-counts';
@@ -36,32 +35,35 @@ for (const id of style.garmentIds) {
     const family = await openStyle(page, 'sweatshirts');
     await expect(family.locator('summary img')).toHaveAttribute('src', /styles\/sweatshirts-courtyard\.webp\?v=/);
     await expect.poll(() => family.locator('summary img').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth >= 1000)).toBe(true);
-    await expect(family.locator('[data-gallery-tuck],[data-gallery-outer],[data-gallery-outerwear]')).toHaveCount(0);
-    const variants = fashionDirections.find(direction => direction.id === 'sweatshirts')!.variants;
-    await expect(family.locator('.style-card')).toHaveCount(variants.length);
-    for (const variant of variants) await expect(family.locator(`[data-style="${variant.id}"]`)).toHaveCount(1);
-    expect(await family.locator('[data-gallery-shirt] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
-      .toEqual(style.garmentIds);
-    expect(await family.locator('[data-gallery-bottom][data-trouser-kind=cargo] option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value)))
-      .toEqual(['indigo-cargo-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos']);
-    await family.locator('[data-gallery-shirt]').selectOption(id);
+    await expect(family.locator('label:not([hidden]) > :is([data-gallery-hem],[data-gallery-sleeves],[data-gallery-outer])')).toHaveCount(0);
+    await expect(family.locator('.style-card')).toHaveCount(1);
+    const topControl = family.locator('select[data-gallery-top="sweatshirts"]');
+    const bottomControl = family.locator('select[data-gallery-bottom="sweatshirts"]');
+    const card = family.locator('button.style-card[data-use-style="sweatshirts"]');
+    await expect(topControl).toHaveCount(1);
+    await expect(bottomControl).toHaveCount(1);
+    await expect(bottomControl.locator('optgroup')).toHaveCount(4);
+    expect(await topControl.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
+      .toEqual([...style.garmentIds].sort());
+    expect(await bottomControl.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
+      .toEqual(sweatshirtBottoms().map(bottom => bottom.id).sort());
+    expect(await bottomControl.locator('optgroup').filter({ has: page.locator('option[value="indigo-cargo-jeans"]') })
+      .locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value).sort()))
+      .toEqual(['black-cargos', 'deep-charcoal-cargos', 'indigo-cargo-jeans', 'olive-cargos']);
+    await topControl.selectOption(id);
     await mkdir('.local/garment-onboarding/sweatshirts/rendered', { recursive: true });
     const boardPages = new Map<string, string>();
 
     const newColour = colours.products.some(product => product.id === id);
     const bottoms = newColour ? sweatshirtBottoms().map(bottom => bottom.id) : style.bottomIds;
     for (const bottom of bottoms) {
-      const kind = getGarment(bottom).model === 'pleated-jogger' ? 'pleated-jogger'
-        : getGarment(bottom).model === 'carpenter-jeans' ? 'carpenter-jeans'
-          : bottom.endsWith('-cargo-joggers') ? 'cargo-jogger' : 'cargo';
       await page.locator('.panel-tabs [data-panel=combinations]').click();
-      const currentFamily = await openStyle(page, 'sweatshirts');
-      await currentFamily.locator(`[data-gallery-bottom][data-trouser-kind="${kind}"]`).selectOption(bottom);
-      const variant = currentFamily.locator(`[data-style="${kind === 'cargo' ? 'sweatshirt-cargo-denim'
-        : kind === 'pleated-jogger' ? 'sweatshirt-pleated' : kind === 'carpenter-jeans' ? 'sweatshirt-carpenter' : 'sweatshirt-joggers'}"]`);
+      await openStyle(page, 'sweatshirts');
+      await bottomControl.selectOption(bottom);
+      await expect(topControl).toHaveValue(id);
       const key = `${id}--${bottom}`;
-      await expect(variant).toHaveAttribute('data-outfit-key', key);
-      await click(page, variant);
+      await expect(card).toHaveAttribute('data-outfit-key', key);
+      await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'sweatshirt');
       await expect(page.locator('#current-description')).toContainText('untucked');

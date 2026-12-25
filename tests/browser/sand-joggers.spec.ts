@@ -87,8 +87,10 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await page.goto('./'); await enter(page);
     for (const style of [hoodie, sweatshirt]) {
       const family = await openStyle(page, style.styleId);
-      await expect(family.locator(`[data-gallery-bottom] option[value="${sandJoggerId}"]`)).toHaveCount(1);
-      await expect(family.locator('[data-gallery-tuck],[data-gallery-outer]')).toHaveCount(0);
+      const bottoms = family.locator(`select[data-gallery-bottom="${style.styleId}"]`);
+      await expect(bottoms).toHaveCount(1);
+      await expect(bottoms.locator(`option[value="${sandJoggerId}"]`)).toHaveCount(1);
+      await expect(family.locator('label:not([hidden]) > :is([data-gallery-hem],[data-gallery-sleeves],[data-gallery-outer])')).toHaveCount(0);
     }
 
     for (const { topId, family, rating } of representatives) {
