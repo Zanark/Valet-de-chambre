@@ -6,6 +6,9 @@ import {
 } from '../src/graphic-tees-data';
 import contract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import { graphicTeePreviewMetadata } from '../src/graphic-tees-preview';
+import { compositeGraphicPrint } from '../src/graphic-print-composite';
+import { photoTemplateFor, outfitQuickLook } from '../src/outfit-template';
+import { outfitCatalogue } from '../src/outfit-catalogue';
 
 describe('Graphic Tees independent untucked contract', () => {
   it('covers every current ordinary bottom and qualified crew, including the three latest bottoms', () => {
@@ -53,15 +56,34 @@ describe('Graphic Tees independent untucked contract', () => {
       expect(row.recommendation.reason).toBe(row.assessment.note);
     }
   });
-  it('blocks generic recolouring but never suppresses an existing exact editorial or its failure route', () => {
+  it('covers every exact composition with print-preserving templates and retains exact editorial priority', () => {
     for (const look of graphicTeeCombinations()) {
       const recipe = { garmentIds: graphicTeeGarmentIds(look), hem: look.layered ? 'tucked' : 'untucked' };
       expect(graphicTeePreviewMetadata(recipe)).toMatchObject({
-        status: 'blocked-no-qualified-print-preserving-base', graphicTeeHem: 'untucked',
-        family: null, sourcePhoto: null, generatedImageFiles: 0,
+        status: 'ready-masked-photographic-template', graphicTeeHem: 'untucked',
+        family: look.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone',
+        generatedImageFiles: 0, printPreserving: true,
       });
       expect(graphicTeePreviewMetadata({ ...recipe, images: { clean: 'exact-existing' } })).toBeNull();
     }
     expect(graphicTeePreviewMetadata({ garmentIds: ['navy-half-sleeve', 'black-cargos'] })).toBeNull();
+    const recipe = outfitCatalogue().flatMap(group => group.variants)
+      .find(recipe => recipe.garmentIds[0] === contract.garmentIds[0])!;
+    expect(() => photoTemplateFor({ ...recipe, hem: 'tucked' })).toThrow();
+    const image = { repositoryPath: 'public/retained.webp', webPath: 'retained.webp', revision: null };
+    const existing = { ...recipe, images: { clean: image, cover: image } };
+    const html = outfitQuickLook(existing);
+    expect(html).toContain('data-editorial-key');
+    expect(html).toContain('No template substituted');
+    expect(html).not.toContain('data-template-key');
+  });
+  it('transfers exact supplied RGB without touching unmasked or transparent photographic pixels', () => {
+    const output = { width: 3, height: 1, data: new Uint8ClampedArray([20, 30, 40, 255, 50, 60, 70, 255, 80, 90, 100, 255]) };
+    const artwork = { width: 3, height: 1, data: new Uint8ClampedArray([201, 7, 11, 255, 255, 0, 0, 255, 0, 255, 0, 0]) };
+    const mask = new Uint8ClampedArray([255, 255, 255, 255, 0, 0, 0, 255, 255, 255, 255, 255]);
+    compositeGraphicPrint(output, artwork, mask);
+    expect([...output.data]).toEqual([201, 7, 11, 255, 50, 60, 70, 255, 80, 90, 100, 255]);
+    expect(() => compositeGraphicPrint(output, { ...artwork, width: 1 }, mask)).toThrow(/dimensions/);
+    expect(() => compositeGraphicPrint(output, artwork, new Uint8ClampedArray(12))).toThrow(/intersect/);
   });
 });

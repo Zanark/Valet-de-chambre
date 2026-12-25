@@ -224,7 +224,7 @@ function fashionVariantControls(style: FashionDirection): string {
 }
 
 function fashionTuckControls(style: FashionDirection): string {
-  if (style.id === 'graphic-tees') return '<p class="shacket-layer-note">Graphic tees are always untucked. The layered card keeps its crew full-sleeve inner tucked. Product arrangements show front above back; model previews remain unavailable until a print-preserving photograph is qualified.</p>';
+  if (style.id === 'graphic-tees') return '<p class="shacket-layer-note">Graphic tees are always untucked; the layered card keeps its crew full-sleeve inner tucked. Separate reused fictional-model photographs transfer supplied front print inside garment masks, without redrawing it. Source resolution, print edges, fabric and fit remain approximate. Both-side product references show the back artwork; the activity thumbnail is not an outfit preview.</p>';
   if (style.id === 'blue-ivory-checked-shirt' || style.id === 'olive-check-open') return '<p class="shacket-layer-note">Oversized, open and untucked. Full-sleeve inner tucked, sleeves down. Straight and rolled outer sleeves share the same outfit and personal rating.</p>';
   if (style.id === 'cosplay') return '';
   if (style.id === 'autumn-shacket' || style.id === 'olive-check-open') return '<p class="shacket-layer-note">Inner tucked. Shacket open and untucked.</p>';

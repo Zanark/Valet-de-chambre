@@ -17,7 +17,8 @@ import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { fullButtonCollaredPreviewPending, fullButtonCollaredPreviewLimits } from './collared-shirts-preview';
-import { graphicTeePreviewPending, graphicTeePreviewLimits } from './graphic-tees-preview';
+import { graphicTeeArtwork, graphicTeePreviewPending, graphicTeePreviewLimits, graphicTeeTemplateRoute } from './graphic-tees-preview';
+import { compositeGraphicPrint } from './graphic-print-composite';
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
   sleeves?: 'straight' | 'rolled'; availableSleeves?: readonly ('straight' | 'rolled')[];
@@ -50,6 +51,21 @@ export function photographicPreviewPending(recipe: OutfitVariant): boolean {
 export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
   if (graphicTeePreviewPending(recipe)) throw new Error(graphicTeePreviewLimits);
   const top = getGarment(recipe.garmentIds[0]);
+  const graphicRoute = graphicTeeTemplateRoute(recipe);
+  if (graphicRoute) {
+    if (!recipe.outfit || !validOutfit(recipe.outfit)
+      || outfitGarmentIds(recipe.outfit).join('--') !== recipe.garmentIds.join('--')
+      || (recipe.garmentIds.length === 3 && recipe.hem !== 'tucked')) {
+      throw new Error('Graphic Tees require an exact legal standalone untucked or crew-inner skater recipe.');
+    }
+    const base = templates[graphicRoute];
+    if (!base || base.fixedPhotograph || !base.masks.bottom
+      || (recipe.garmentIds.length === 3 ? !base.masks.outer || !base.masks.top : !base.masks.top || base.masks.outer)
+      || !graphicTeeArtwork(recipe)?.length) {
+      throw new Error('Graphic Tees require a native photographic base, actual garment masks and exact supplied print artwork.');
+    }
+    return { ...base, limits: `${base.limits} ${graphicTeePreviewLimits}` };
+  }
   if (top.model === 'collared-shirt') throw new Error('No qualified full-button spread-collar photograph/template exists for this shirt. Short popover and withdrawn checked studio are not substitutes.');
   const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
   if (top.model === 'collared-popover-shirt') {
@@ -227,7 +243,7 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
   const base = photoTemplateFor(recipe, sleeves);
   const { width, height } = base.crop ?? { width: 600, height: 800 };
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}"${base.sleeves ? ` data-template-sleeves="${base.sleeves}"` : ''}>
-    <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
+    <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : graphicTeeTemplateRoute(recipe) ? 'Print-preserving photographic template' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }
@@ -235,6 +251,7 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
 export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (recipe.images) return '';
   if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewLimits}</span>`;
+  if (graphicTeeTemplateRoute(recipe)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
   if (fullButtonCollaredPreviewPending(recipe)) return `<span class="template-construction-note">${fullButtonCollaredPreviewLimits}</span>`;
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
   if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) return `<span class="template-construction-note">${oliveCheckStyle.limits}</span>`;
@@ -293,6 +310,22 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
   return { pixels: photo, masks };
 }
 
+async function graphicPrintPixels(path: string, box: number[], width: number, height: number): Promise<ImageData> {
+  const image = new Image();
+  image.crossOrigin = 'anonymous';
+  image.src = `${import.meta.env.BASE_URL}${path}`;
+  await image.decode();
+  const scale = Math.min(box[2] / image.naturalWidth, box[3] / image.naturalHeight);
+  if (!(scale > 0)) throw new Error('Exact supplied print artwork is empty.');
+  const canvas = document.createElement('canvas');
+  canvas.width = width; canvas.height = height;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Graphic print canvas is unavailable.');
+  const printWidth = image.naturalWidth * scale, printHeight = image.naturalHeight * scale;
+  context.drawImage(image, box[0] + (box[2] - printWidth) / 2, box[1] + (box[3] - printHeight) / 2, printWidth, printHeight);
+  return context.getImageData(0, 0, width, height);
+}
+
 async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): Promise<void> {
   const base = photoTemplateFor(recipe, sleeves);
   const cacheKey = `${base.photo}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}`;
@@ -324,6 +357,14 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 
       for (let channel = 0; channel < 3; channel++) {
         const replacement = pixelTarget[channel] * shading / (1 + pixelTarget[channel] * (shading - 1));
         output.data[offset + channel] = Math.round(source.pixels.data[offset + channel] * (1 - weight) + srgb(Math.max(0, Math.min(1, replacement))) * weight);
+      }
+    }
+    if (graphicTeeTemplateRoute(recipe)) {
+      const teeMask = source.masks.find(mask => mask.role === (recipe.garmentIds.length === 3 ? 'outer' : 'top'));
+      if (!teeMask) throw new Error('Exact print transfer requires the actual photographed tee mask.');
+      for (const fragment of graphicTeeArtwork(recipe)) {
+        const print = await graphicPrintPixels(fragment.path, fragment.box, width, height);
+        compositeGraphicPrint(output, print, teeMask.pixels);
       }
     }
   }

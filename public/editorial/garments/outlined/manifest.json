@@ -946,28 +946,404 @@
     },
     {
       "id": "black-white-checked-collared-shirt",
-      "path": "black-white-checked-collared-shirt.webp",
+      "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
+      "revision": "ironed-20261225",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
+      "path": "../black-white-checked-collared-shirt-ironed-20261225.webp",
+      "sha256": "7904b3ade6b82e1455dd34c06c36d5b505da91bde89dc22376783c636af79544",
       "width": 600,
       "height": 800,
-      "sha256": "3a10c964b29304895350d8dfbfe06a7b3f685854dc9f05fecf6214e441677231",
-      "revision": "collared-photo-extraction-v3",
-      "limits": "Actual photographed checks, spread collar and full button-through front retained. Sleeves remain in the owner laid-out positions; no studio geometry reconstruction. Fine background fringe and photographic wrinkles are not garment construction.",
-      "method": "Reviewed privacy-safe supplied-photo extraction; qualified native smoothed white contour/shadow beneath unchanged fabric pixels.",
-      "source": "../transparent/black-white-checked-collared-shirt.webp",
-      "sourceSHA256": "642d0db44d3f4b9c926cec0fe1ee038dd79bf0fdaf21c0a3e474363d2417a7fd"
+      "source": "../native/black-white-checked-collared-shirt-ironed-20261225.webp",
+      "sourceSHA256": "2dcbc016c4d0fdabcc5e73b7b83fcb1651953ec83989da1f2d0168f984ff61e9"
     },
     {
       "id": "washed-blue-snap-collared-shirt",
-      "path": "washed-blue-snap-collared-shirt.webp",
+      "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
+      "revision": "ironed-20261225",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
+      "path": "../washed-blue-snap-collared-shirt-ironed-20261225.webp",
+      "sha256": "38a57ba8bc669c5f064f8e0b974e66a53a5a33e3bec32b237872f3b7ef0b908f",
       "width": 600,
       "height": 800,
-      "sha256": "3f98439f08c0e42e7e5f42f53106162f9651e5ddda8a5cf98e3720f380d234b9",
-      "revision": "collared-photo-extraction-v3",
-      "limits": "Actual washed-blue cotton appearance, orange stitching, two flap pockets and open press-stud front retained. Small plastic-hanger areas inside the neckline locally inpainted from neighbouring pixels, not recovered actual fabric. Supplied overview clips rear collar tip and lowest hem edge; unseen fabric is not recovered. Rolled cuffs/open placket are photographic presentation, not additional supported variants.",
-      "method": "Reviewed privacy-safe supplied-photo extraction; qualified native smoothed white contour/shadow beneath unchanged fabric pixels.",
-      "source": "../transparent/washed-blue-snap-collared-shirt.webp",
-      "sourceSHA256": "9b95d6fa80ded991290455570ab02e064a478aefde1db50023b0f038110c89e7"
+      "source": "../native/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+      "sourceSHA256": "10578b3db0c339da55e1347ef940971508736fdab463ea3acd6a5c04095eed71"
     },
+    {
+      "id": "berserk-red-graphic-tee",
+      "revision": "ironed-graphic-v2",
+      "layout": "front-above-back",
+      "printFragments": [
+        {
+          "side": "front",
+          "sourceSHA256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            86,
+            350,
+            299,
+            502
+          ],
+          "rotationCounterclockwise": 0,
+          "nativeFragmentSHA256": "0e76f3c858d0f6e87dd49321eac2caeccf94a589b8f1d181f715505db62b0065",
+          "placement": [
+            231,
+            292,
+            318,
+            227
+          ],
+          "horizontalCenter": 390,
+          "method": "Deterministic source RGB transfer with binary ink alpha; proportional resize only. No generated print or lettering."
+        },
+        {
+          "side": "front",
+          "part": "sleeve",
+          "sourceSHA256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            382,
+            357,
+            450,
+            480
+          ],
+          "nativeFragmentSHA256": "ad68f027ab9723fafea1ac8495d66d2730ef02c209d4699e5c6ebbc18a897a43",
+          "placement": [
+            645,
+            400,
+            47,
+            85
+          ]
+        },
+        {
+          "side": "back",
+          "sourceSHA256": "faf68c56bdeb57d3429b0116889cd35d4f29618be2243182f28e2821deae63ae",
+          "crop": [
+            165,
+            245,
+            469,
+            716
+          ],
+          "rotationCounterclockwise": 0,
+          "nativeFragmentSHA256": "0de13a45bb4e809355d755c1ee3e8a62b1649e81cf3b93b301ca0d900085b3d0",
+          "placement": [
+            226,
+            247,
+            315,
+            488
+          ],
+          "horizontalCenter": 383,
+          "method": "Deterministic source RGB transfer with binary ink alpha; proportional resize only. No generated print or lettering."
+        },
+        {
+          "side": "back",
+          "part": "sleeve",
+          "sourceSHA256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6",
+          "crop": [
+            382,
+            357,
+            450,
+            480
+          ],
+          "nativeFragmentSHA256": "ad68f027ab9723fafea1ac8495d66d2730ef02c209d4699e5c6ebbc18a897a43",
+          "placement": [
+            85,
+            400,
+            47,
+            85
+          ]
+        }
+      ],
+      "limits": "Fresh ironed photographic construction is approximate. Retained ink RGB is not redrawn or recoloured; proportional resampling and binary alpha extraction are not a pixel-identical reconstruction of the complete original print. Original source print creases, perspective, low resolution and edge clipping cannot be recovered. No claimed exact sizing or fabric fibre. No white outline.",
+      "path": "../ironed-graphic-v2/berserk-red-graphic-tee-both.webp",
+      "sha256": "71175a3ad5704f729b21ccf4ebda8c497ddb24e21e680911459fdf889aa97657",
+      "width": 600,
+      "height": 800,
+      "generatedBlank": {
+        "path": "../ironed-graphic-v2/blank-black-front-back.png",
+        "sha256": "d85daf367d18bcef34361698cc5a804212eac714a1bb975b9f807a5bac416fc1",
+        "width": 1536,
+        "height": 1024,
+        "method": "New text-to-image garment-only ironed photographic blank; no private photo upload."
+      },
+      "source": "../ironed-graphic-v2/blank-black-front-back.png",
+      "sourceSHA256": "d85daf367d18bcef34361698cc5a804212eac714a1bb975b9f807a5bac416fc1",
+      "method": "Ironed photographic blank with retained, non-regenerated source-print transfer"
+    },
+    {
+      "id": "chainsaw-white-graphic-tee",
+      "revision": "ironed-graphic-v2",
+      "layout": "front-above-back",
+      "printFragments": [
+        {
+          "side": "front",
+          "sourceSHA256": "36cc4ec0fda996271735c57d550f0e1ae891c6b9a56bb1ed4184c94c52deb7a8",
+          "crop": [
+            268,
+            326,
+            364,
+            452
+          ],
+          "rotationCounterclockwise": 0,
+          "nativeFragmentSHA256": "7aad5a1aeba6364576c9c6f3b79bcc6018b51095d3f293178637bd305edaa734",
+          "placement": [
+            343,
+            280,
+            94,
+            123
+          ],
+          "horizontalCenter": 390,
+          "method": "Deterministic source RGB transfer with binary ink alpha; proportional resize only. No generated print or lettering."
+        },
+        {
+          "side": "back",
+          "sourceSHA256": "4c3deea9ed56d5a376c98fa8530cb0bfd2e7bb2f3767e6f9f4fcd1e3a3a11a58",
+          "crop": [
+            58,
+            224,
+            329,
+            610
+          ],
+          "rotationCounterclockwise": 0,
+          "nativeFragmentSHA256": "c506a828dd7291755ba76ee3a4b87ac5ced65bf976f18ff632e01e7ada713c22",
+          "placement": [
+            230,
+            238,
+            306,
+            436
+          ],
+          "horizontalCenter": 383,
+          "method": "Deterministic source RGB transfer with binary ink alpha; proportional resize only. No generated print or lettering."
+        }
+      ],
+      "limits": "Fresh ironed photographic construction is approximate. Retained ink RGB is not redrawn or recoloured; proportional resampling and binary alpha extraction are not a pixel-identical reconstruction of the complete original print. Original source print creases, perspective, low resolution and edge clipping cannot be recovered. No claimed exact sizing or fabric fibre. No white outline.",
+      "path": "../ironed-graphic-v2/chainsaw-white-graphic-tee-both.webp",
+      "sha256": "f7c881a6ef9dabd40b185e067bbd138526fc39de534067bc7638259cd85cf349",
+      "width": 600,
+      "height": 800,
+      "generatedBlank": {
+        "path": "../ironed-graphic-v2/blank-white-front-back.png",
+        "sha256": "b4dbe793a2b2aa3dd8443ea4eb39ef9f677ac682b8390c298e75fd14ce653535",
+        "width": 1536,
+        "height": 1024,
+        "method": "New text-to-image garment-only ironed photographic blank; no private photo upload."
+      },
+      "source": "../ironed-graphic-v2/blank-white-front-back.png",
+      "sourceSHA256": "b4dbe793a2b2aa3dd8443ea4eb39ef9f677ac682b8390c298e75fd14ce653535",
+      "method": "Ironed photographic blank with retained, non-regenerated source-print transfer"
+    },
+    {
+      "id": "berserk-monochrome-graphic-tee",
+      "revision": "ironed-graphic-v2",
+      "layout": "front-above-back",
+      "printFragments": [
+        {
+          "side": "front",
+          "sourceSHA256": "5f80fda8c187a050ed906e956ea7c05e8e0f1ad92c5ce609acc8ec3fe2b36108",
+          "crop": [
+            342,
+            602,
+            505,
+            719
+          ],
+          "rotationCounterclockwise": 90,
+          "nativeFragmentSHA256": "de2cb712273a91bbd7a67f7c80ed7376a00df66f9f3fe21aa8781c26897d3e8f",
+          "placement": [
+            338,
+            285,
+            105,
+            146
+          ],
+          "horizontalCenter": 390,
+          "method": "Deterministic source RGB transfer with binary ink alpha; proportional resize only. No generated print or lettering."
+        },
+        {
+          "side": "back",
+          "sourceSHA256": "47a03fb916712e89be6f62dbf0110809f88c9c943b65fe5b00b57fd31aa17096",
+          "crop": [
+            225,
+            345,
+            535,
+            828
+          ],
+          "rotationCounterclockwise": 0,
+          "nativeFragmentSHA256": "c6b5275523503c15e8f6df21ecb6c338ad59fd6212280769a181c96fc88abe4b",
+          "placement": [
+            233,
+            242,
+            300,
+            467
+          ],
+          "horizontalCenter": 383,
+          "method": "Deterministic source RGB transfer with binary ink alpha; proportional resize only. No generated print or lettering."
+        }
+      ],
+      "limits": "Fresh ironed photographic construction is approximate. Retained ink RGB is not redrawn or recoloured; proportional resampling and binary alpha extraction are not a pixel-identical reconstruction of the complete original print. Original source print creases, perspective, low resolution and edge clipping cannot be recovered. No claimed exact sizing or fabric fibre. No white outline.",
+      "path": "../ironed-graphic-v2/berserk-monochrome-graphic-tee-both.webp",
+      "sha256": "4f51e744e230a12b3228ce455843b69db6618a28a76ab2a38323dc28fa08b1ab",
+      "width": 600,
+      "height": 800,
+      "generatedBlank": {
+        "path": "../ironed-graphic-v2/blank-black-front-back.png",
+        "sha256": "d85daf367d18bcef34361698cc5a804212eac714a1bb975b9f807a5bac416fc1",
+        "width": 1536,
+        "height": 1024,
+        "method": "New text-to-image garment-only ironed photographic blank; no private photo upload."
+      },
+      "source": "../ironed-graphic-v2/blank-black-front-back.png",
+      "sourceSHA256": "d85daf367d18bcef34361698cc5a804212eac714a1bb975b9f807a5bac416fc1",
+      "method": "Ironed photographic blank with retained, non-regenerated source-print transfer"
+    },
+    {
+      "id": "green-red-lineart-graphic-tee",
+      "revision": "ironed-graphic-v3-restored-neutral-ink",
+      "layout": "front-above-back",
+      "printFragments": [
+        {
+          "side": "front",
+          "sourceSHA256": "e00d4a88e05cc58460788d4dbca25146a4b8226c4885b5a086d394e30090f4a6",
+          "crop": [
+            160,
+            249,
+            191,
+            269
+          ],
+          "rotationCounterclockwise": 0,
+          "nativeFragmentSHA256": "a32e633f70ba55cf8a36eb29b8d13186ce4e37c634b14cf78dd9d70a7dc4ff3e",
+          "placement": [
+            359,
+            294,
+            62,
+            40
+          ],
+          "horizontalCenter": 390,
+          "method": "Deterministic source RGB transfer with binary ink alpha; proportional resize only. No generated print or lettering."
+        },
+        {
+          "side": "back",
+          "sourceSHA256": "4d591ad6ed00c8a81d2e603d0508a9fc9e973ebfc2a167cdf0217bef22946541",
+          "crop": [
+            244,
+            170,
+            419,
+            479
+          ],
+          "rotationCounterclockwise": 0,
+          "nativeFragmentSHA256": "969d929c5d59e9ba1bc368dcd40d6e60ca7fdd55ac89b28f26719b1808086be0",
+          "placement": [
+            241,
+            230,
+            284,
+            501
+          ],
+          "horizontalCenter": 383,
+          "method": "Deterministic source RGB transfer with binary ink alpha; proportional resize only. No generated print or lettering."
+        }
+      ],
+      "limits": "Fresh ironed photographic construction is approximate. Retained ink RGB is not redrawn or recoloured; proportional resampling and binary alpha extraction are not a pixel-identical reconstruction of the complete original print. Original source print creases, perspective, low resolution and edge clipping cannot be recovered. No claimed exact sizing or fabric fibre. No white outline.",
+      "path": "../ironed-graphic-v2/green-red-lineart-graphic-tee-both-ink-v3.webp",
+      "sha256": "fa1ac6d7382324bd886c14bfc4d86498a9a583ff86fd7f630d35c0e3c3d91340",
+      "width": 600,
+      "height": 800,
+      "generatedBlank": {
+        "path": "../ironed-graphic-v2/blank-black-front-back.png",
+        "sha256": "d85daf367d18bcef34361698cc5a804212eac714a1bb975b9f807a5bac416fc1",
+        "width": 1536,
+        "height": 1024,
+        "method": "New text-to-image garment-only ironed photographic blank; no private photo upload."
+      },
+      "source": "../ironed-graphic-v2/blank-black-front-back.png",
+      "sourceSHA256": "d85daf367d18bcef34361698cc5a804212eac714a1bb975b9f807a5bac416fc1",
+      "method": "Ironed photographic blank with retained, non-regenerated source-print transfer"
+    },
+    {
+      "id": "van-gogh-skull-graphic-tee",
+      "revision": "owner-fixed-6803ca-v3",
+      "layout": "front-left-back-right",
+      "fixedPhotograph": true,
+      "sourceSHA256": "fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd",
+      "sideCrops": [
+        [
+          0,
+          0,
+          768,
+          1024
+        ],
+        [
+          768,
+          0,
+          1536,
+          1024
+        ]
+      ],
+      "limits": "Exact owner-approved supplied diptych retained byte-for-byte. Front/back editions are lossless native half crops only, no resize, generation, redraw, text repair, colour change or outline. This is approved artwork, not proof of actual garment photography, fibre or fit.",
+      "path": "../ironed-graphic-v2/van-gogh-owner-approved-6803ca.png",
+      "sha256": "fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd",
+      "width": 1536,
+      "height": 1024,
+      "source": "../ironed-graphic-v2/van-gogh-owner-approved-6803ca.png",
+      "method": "Unchanged owner-approved supplied garment-only image"
+    }
+  ],
+  "review": {
+    "date": "2026-12-20",
+    "scope": "All16 complete output garments inspected against dark background; full sand output reviewed on light and dark backgrounds after owner rejected first white-contour candidate. Round-contour regularisation removes stepped extraction bumps; soft whole-object shadow adds separation. All6 supplied sand references inspected. Agent review, not owner acceptance."
+  },
+  "additions": [
+    {
+      "id": "ben-10-alien-force-jacket",
+      "reviewed": "2026-12-23",
+      "scope": "Agent inspection of actual generated master and three raster editions: green jacket, black stand collar/zipper, wearer-left white stripe/10 applique, two wearer-right forearm bands, full cuffs/hem, no person. Unknown sizing/fibre/fit; not human acceptance."
+    }
+  ],
+  "sources": [
+    {
+      "path": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
+      "sha256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-directed greener olive correction of the existing photographic product; linear-light colour-only derivative, unchanged geometry and alpha, not a new actual garment photograph."
+    },
+    {
+      "path": "../revisions/olive-green-mandarin-collar-shirt-full-button-v3-transparent.webp",
+      "sha256": "f5ef1a9cf7308a64cefaecb8ba3490481d45494d8ac6d23f5a6484288cdbe80d",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-corrected full-button construction: photographic brown-shirt geometry, reference-led dark green, locally lightened full-length buttons excluded from recolouring. Approximation, not an actual owned-garment photograph."
+    },
+    {
+      "path": "../ironed-graphic-v2/blank-black-front-back.png",
+      "sha256": "d85daf367d18bcef34361698cc5a804212eac714a1bb975b9f807a5bac416fc1",
+      "width": 1536,
+      "height": 1024,
+      "method": "New text-to-image garment-only ironed photographic blank; no private photo upload."
+    },
+    {
+      "path": "../ironed-graphic-v2/blank-white-front-back.png",
+      "sha256": "b4dbe793a2b2aa3dd8443ea4eb39ef9f677ac682b8390c298e75fd14ce653535",
+      "width": 1536,
+      "height": 1024,
+      "method": "New text-to-image garment-only ironed photographic blank; no private photo upload."
+    },
+    {
+      "path": "../ironed-graphic-v2/van-gogh-owner-approved-6803ca.png",
+      "sha256": "fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd",
+      "width": 1536,
+      "height": 1024,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../native/black-white-checked-collared-shirt-ironed-20261225.webp",
+      "sha256": "2dcbc016c4d0fdabcc5e73b7b83fcb1651953ec83989da1f2d0168f984ff61e9",
+      "width": 1086,
+      "height": 1448,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../native/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+      "sha256": "10578b3db0c339da55e1347ef940971508736fdab463ea3acd6a5c04095eed71",
+      "width": 1086,
+      "height": 1448,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    }
+  ],
+  "historicalEditions": [
     {
       "id": "berserk-red-graphic-tee",
       "path": "berserk-red-graphic-tee.webp",
@@ -1266,33 +1642,30 @@
       ],
       "source": "../transparent/van-gogh-skull-graphic-tee.webp",
       "sourceSHA256": "d1ce1d9a2890522b4f8dd06ea4f3bf58890a0ea5ce31e2126adf16019e8bc67d"
-    }
-  ],
-  "review": {
-    "date": "2026-12-20",
-    "scope": "All16 complete output garments inspected against dark background; full sand output reviewed on light and dark backgrounds after owner rejected first white-contour candidate. Round-contour regularisation removes stepped extraction bumps; soft whole-object shadow adds separation. All6 supplied sand references inspected. Agent review, not owner acceptance."
-  },
-  "additions": [
-    {
-      "id": "ben-10-alien-force-jacket",
-      "reviewed": "2026-12-23",
-      "scope": "Agent inspection of actual generated master and three raster editions: green jacket, black stand collar/zipper, wearer-left white stripe/10 applique, two wearer-right forearm bands, full cuffs/hem, no person. Unknown sizing/fibre/fit; not human acceptance."
-    }
-  ],
-  "sources": [
-    {
-      "path": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
-      "sha256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d",
-      "width": 600,
-      "height": 800,
-      "method": "Owner-directed greener olive correction of the existing photographic product; linear-light colour-only derivative, unchanged geometry and alpha, not a new actual garment photograph."
     },
     {
-      "path": "../revisions/olive-green-mandarin-collar-shirt-full-button-v3-transparent.webp",
-      "sha256": "f5ef1a9cf7308a64cefaecb8ba3490481d45494d8ac6d23f5a6484288cdbe80d",
+      "id": "black-white-checked-collared-shirt",
+      "path": "black-white-checked-collared-shirt.webp",
       "width": 600,
       "height": 800,
-      "method": "Owner-corrected full-button construction: photographic brown-shirt geometry, reference-led dark green, locally lightened full-length buttons excluded from recolouring. Approximation, not an actual owned-garment photograph."
+      "sha256": "3a10c964b29304895350d8dfbfe06a7b3f685854dc9f05fecf6214e441677231",
+      "revision": "collared-photo-extraction-v3",
+      "limits": "Actual photographed checks, spread collar and full button-through front retained. Sleeves remain in the owner laid-out positions; no studio geometry reconstruction. Fine background fringe and photographic wrinkles are not garment construction.",
+      "method": "Reviewed privacy-safe supplied-photo extraction; qualified native smoothed white contour/shadow beneath unchanged fabric pixels.",
+      "source": "../transparent/black-white-checked-collared-shirt.webp",
+      "sourceSHA256": "642d0db44d3f4b9c926cec0fe1ee038dd79bf0fdaf21c0a3e474363d2417a7fd"
+    },
+    {
+      "id": "washed-blue-snap-collared-shirt",
+      "path": "washed-blue-snap-collared-shirt.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "3f98439f08c0e42e7e5f42f53106162f9651e5ddda8a5cf98e3720f380d234b9",
+      "revision": "collared-photo-extraction-v3",
+      "limits": "Actual washed-blue cotton appearance, orange stitching, two flap pockets and open press-stud front retained. Small plastic-hanger areas inside the neckline locally inpainted from neighbouring pixels, not recovered actual fabric. Supplied overview clips rear collar tip and lowest hem edge; unseen fabric is not recovered. Rolled cuffs/open placket are photographic presentation, not additional supported variants.",
+      "method": "Reviewed privacy-safe supplied-photo extraction; qualified native smoothed white contour/shadow beneath unchanged fabric pixels.",
+      "source": "../transparent/washed-blue-snap-collared-shirt.webp",
+      "sourceSHA256": "9b95d6fa80ded991290455570ab02e064a478aefde1db50023b0f038110c89e7"
     }
   ]
 }

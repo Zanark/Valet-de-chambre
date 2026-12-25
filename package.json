@@ -10,7 +10,7 @@
     "images:plan": "node scripts/published-images.mjs prune",
     "images:prune": "node scripts/published-images.mjs prune --apply",
     "images:restore": "node scripts/published-images.mjs restore",
-    "test:images": "node --test tests/published-images.test.mjs",
+    "test:images": "node --test tests/published-images.test.mjs tests/current-product-editions.test.mjs",
     "prebuild": "node scripts/published-images.mjs restore",
     "pretest": "node scripts/published-images.mjs restore",
     "pretest:e2e": "node scripts/published-images.mjs restore",

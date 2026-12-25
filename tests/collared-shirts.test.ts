@@ -8,6 +8,9 @@ import { combinationRequest } from '../src/collection-builder';
 import { fashionReview } from '../src/fashion-score';
 import { garmentCollectionType } from '../src/collection-filters';
 import { assessPurchase } from '../src/life';
+import { garmentImageName } from '../src/garment-art';
+import products from '../src/collared-shirts-products.json';
+import revisions from '../src/garment-product-revisions.json';
 
 describe('full-button Business Casual integration', () => {
   it('keeps full-button shirts in the existing collared family with all denim partners and canonical hems', () => {
@@ -49,7 +52,30 @@ describe('full-button Business Casual integration', () => {
     }
   });
 
-  it('exports exact order, hem, reviewed score and truthful photo-extraction/blocked-preview metadata', () => {
+  it('routes new ironed products through selection, boards and exports without rejected outlines', () => {
+    for (const product of products.garments) {
+      const route = garmentImageName(product.id);
+      expect(route).toBe(`garments/${product.id}-ironed-20261225`);
+      expect(revisions.assets).toHaveProperty(route, {
+        path: product.editions.opaque.path,
+        sha256: product.editions.opaque.sha256,
+      });
+      for (const [prefix, edition] of [
+        ['garments', product.editions.opaque],
+        ['garments/transparent', product.editions.transparent],
+        ['garments/outlined', product.editions.opaque],
+      ] as const) {
+        expect(revisions.assets).toHaveProperty(`${prefix}/${product.id}`, {
+          path: edition.path, sha256: edition.sha256,
+        });
+      }
+    }
+    expect(garmentImageName('deep-black-collared-popover-shirt'))
+      .toBe('garments/outlined/deep-black-collared-popover-shirt');
+    expect(garmentImageName('private-photo-override')).toBe('private-photo-override');
+  });
+
+  it('exports exact order, hem, reviewed score and truthful ironed-product/blocked-preview metadata', () => {
     for (const topId of collaredShirtIds) for (const tuck of ['tucked', 'untucked'] as const) {
       const look = { topId, bottomId: 'deep-black-carpenter-jeans', tuck };
       const request = combinationRequest([look.topId, look.bottomId],
@@ -58,8 +84,9 @@ describe('full-button Business Casual integration', () => {
       expect(request.selection.requestedHem).toBe(tuck);
       expect(request.assessment?.edition).toBe(collaredShirtsEdition);
       expect(request.template).toBeNull();
-      expect(request.selection.pieces[0].reference.kind).toContain('supplied-photo');
-      expect(request.selection.pieces[0].reference.url).toMatch(/outlined\/.*\.webp\?v=[a-f0-9]{12}$/);
+      expect(request.selection.pieces[0].reference.kind).toContain('AI-generated ironed');
+      expect(request.selection.pieces[0].reference.url)
+        .toMatch(/garments\/[^/]+-ironed-20261225\.webp\?v=[a-f0-9]{12}$/);
       expect(request).toHaveProperty('modelPreview.status', 'blocked-no-qualified-full-button-base');
     }
   });

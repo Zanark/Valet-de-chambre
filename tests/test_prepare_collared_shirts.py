@@ -14,19 +14,19 @@ SPEC.loader.exec_module(MODULE)
 
 
 class CollaredShirtProducts(unittest.TestCase):
-    def test_public_editions_are_bound_to_reviewed_local_rasters_not_raw_photographs(self):
+    def test_public_editions_are_bound_to_reviewed_ironed_rasters_not_private_sources(self):
         manifest = json.loads((ROOT / "src" / "collared-shirts-products.json").read_text(encoding="utf-8"))
         for garment in manifest["garments"]:
             for name, edition in garment["editions"].items():
                 path = ROOT / "public" / edition["path"]
                 self.assertEqual(sha256(path.read_bytes()).hexdigest(), edition["sha256"])
                 with Image.open(path) as image:
-                    self.assertEqual(image.size, (600, 800))
+                    self.assertEqual(image.size, (edition["width"], edition["height"]))
                     self.assertEqual(len(image.getexif()), 0)
-                    if name != "opaque":
+                    if name == "transparent":
                         self.assertEqual(image.convert("RGBA").getchannel("A").getextrema(), (0, 255))
                         self.assertEqual(image.convert("RGBA").getchannel("A").getpixel((0, 0)), 0)
-            self.assertIn("supplied-photo", garment["method"])
+            self.assertIn("AI-generated ironed", garment["method"])
         self.assertNotIn("copilot-image-", json.dumps(manifest))
 
     def test_wrong_overview_dimensions_are_rejected_instead_of_publishing_a_rectangle(self):

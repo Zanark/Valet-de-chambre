@@ -13,7 +13,7 @@ import { pleatedJoggerIds } from './pleated-jogger-data';
 import { carpenterJeansIds } from './carpenter-jeans-data';
 import { konohaLeafId } from './konoha-leaf-data';
 import { blueIvoryCheckId, blueIvoryBottom, blueIvoryInner } from './blue-ivory-check';
-import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, isGraphicTeeSelection } from './graphic-tees-data';
+import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, isGraphicTeeSelection, graphicTeesOverviewArt } from './graphic-tees-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans';
@@ -235,6 +235,7 @@ export const fashionDirections: FashionDirection[] = [
   ...blueIvoryDirections,
   { id: 'graphic-tees', name: 'Graphic Tees',
     note: 'Oversized printed half sleeves, always untucked. Wear alone or over crew full sleeves.',
+    overviewArt: graphicTeesOverviewArt,
     variants: [
       { id: 'graphic-standalone', name: 'Standalone', outfit: { topId: 'berserk-red-graphic-tee', bottomId: 'black-cargos', tuck: 'untucked' } },
       { id: 'graphic-denim', name: 'Plain denim', outfit: { topId: 'chainsaw-white-graphic-tee', bottomId: 'blue-jeans', tuck: 'untucked' } },

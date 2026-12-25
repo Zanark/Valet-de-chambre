@@ -18,7 +18,7 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     await choosePieces(page, topId, 'deep-black-straight-jeans');
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator(`#selected-look [data-selected-piece="${topId}"] img`))
-      .toHaveAttribute('src', new RegExp(`outlined/${topId}\\.webp\\?v=[a-f0-9]{12}$`));
+      .toHaveAttribute('src', new RegExp(`garments/${topId}-ironed-20261225\\.webp\\?v=[a-f0-9]{12}$`));
     await expect(page.locator('#look-photo')).toContainText(/model preview (unavailable|not available)/i);
     await expect(page.locator('#look-photo canvas')).toHaveCount(0);
     await click(page, page.locator('#look-rating button.personal-rating'));
@@ -56,7 +56,7 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     expect(request.assessment.edition).toBe(collaredShirtsEdition);
     expect(request.template).toBeNull();
     expect(request.modelPreview.status).toBe('blocked-no-qualified-full-button-base');
-    expect(request.selection.pieces[0].reference.kind).toContain('supplied-photo');
+    expect(request.selection.pieces[0].reference.kind).toContain('AI-generated ironed');
     await click(page, page.locator('#board-close'));
     await openOptions(page); await page.locator('#export-data').click();
     const pending = page.waitForEvent('download');
@@ -73,7 +73,7 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
 }
 
 for (const topId of collaredShirtIds) test(`${topId} onboarding missing photographic product remains a visible failure`, async ({ page }) => {
-  await page.route(new RegExp(`${topId}\\.webp`), route => route.abort());
+  await page.route(new RegExp(`${topId}-ironed-20261225\\.webp`), route => route.abort());
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();
   await page.locator('#search').fill(topId === collaredShirtIds[0] ? 'checked collared' : 'cotton snap');

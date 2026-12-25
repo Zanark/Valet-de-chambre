@@ -2,6 +2,56 @@
   "schemaVersion": 1,
   "evidence": "First successful GitHub Pages deployment containing the owned inventory record; never file timestamps, purchases, requests or review dates.",
   "garments": {
+    "deep-black-straight-jeans": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "sand-cargo-joggers": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "deep-black-carpenter-jeans": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "black-white-checked-collared-shirt": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "washed-blue-snap-collared-shirt": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "berserk-red-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "chainsaw-white-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "berserk-monochrome-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "green-red-lineart-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "van-gogh-skull-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
     "albedo-omniverse-half-sleeve": {
       "addedAt": "2026-12-22T17:39:56Z",
       "sourceCommit": "314cc6343c7d7de05f67593a4a3446b985f14d10",

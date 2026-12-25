@@ -1,5 +1,68 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - Registration succeeded; the full tests did not
+
+Living **v239-registration-succeeded-the-full-tests-did-not** records
+00:22:59.436+05:30: all seven products register in three manifests after six
+stale shirt aliases are repaired, with no first-attempt writes and old rows/
+URLs retained. Build/typecheck/seven fast checks/two manifest guards and
+Python three-shirt/two-graphic tests pass.
+
+Required curated npm tests still report229pass/13fail: ten stale assertions
+and three unchanged5s timeouts. Priorba60full51825275643 fails five browser
+jobs; public remains minimalba60. Fast-source push is next, not done;
+fixture/runtime repair follows fast publication. No full-suite green, new
+delivery or owner approval inferred. All264prior scenes/frozen limits remain.
+
+## 26 December 2026 - The new pictures were ready, not delivered
+
+Living **v238-the-new-pictures-were-ready-not-delivered** records
+00:10:56.054+05:30: two smooth collared masters/six editions pass parent
+contact-sheet review; metadata is Copilot-reviewed, not owner-approved.
+Five graphic products/green v3white-ink correction are ready, fixed Van Gogh
+unchanged; Meteor brown-jogger activity supersedes rejected squat.
+
+Two native1024×1536standalone/Skater model bases cover840graphic identities,
+with14domain/typecheck/two Edge passes/zero outside-mask changes reported.
+They are previews, not dedicated photos, fit or pose-uniqueness proof; source-
+print/back limits remain. Registrar preserves seven old rows/three histories,
+with two Node guards passing. Registration/build/public push are not done.
+All263prior scenes/actualba60public/owner corrections/frozen limits remain.
+
+## 25 December 2026 - The rows stayed exact; the pictures still needed work
+
+Living **v237-the-rows-stayed-exact** records23:54:15.034+05:30:
+ten first-online dates now use verified25December17:57:08Z/Pages8847820805,
+with seven Collection tests/typecheck passing. Insights preserves4176ordered
+rows across dense/mixed/sparse hashes; Today shares one snapshot/decorates
+sorting once and recording stays fresh.27related tests pass/5sunchanged.
+Private dense1079→629ms and noisy sparse169→334ms are not browser/general
+speed proof or new public delivery.
+
+Owner requires all five ironed/centered graphic front/back products and models;
+fixed Van Gogh `copilot-image-6803ca.png` stays unchanged. Rejected squat
+thumbnail is superseded by reviewed native rear-view Meteor350 brown-tank/
+brown-jogger/black-red Berserk activity art, not deployed; far shoe occluded,
+bike a display prop. Graphic/model work remains pending. All262prior scenes,
+actualba60public/failures/frozen/pose boundaries remain unchanged.
+
+## 25 December 2026 - The site arrived before the shirts looked right
+
+Living **v236-the-site-arrived-before-the-shirts-looked-right** records
+23:38:46.527+05:30: fast51825275630 succeeds build52s/deploy24s; the actual
+public receipt independently identifies exactba60e9fsource as minimal-tests.
+Parent verifies JS/CSS/all ten IDs and1240public images/314295010bytes/
+pruning with protected hashes/stores/retained copies intact. Full51825275643
+remains separately monitored.
+
+The owner rejects both collared thumbnails' white outlines/wrinkles:
+"I asked you to make sure that you create the galary thumbnail with a proper
+ironed version of these shirts". Two new native smooth product masters are
+generated/reviewed; URL integration is pending, not deployed or owner-accepted.
+Date-added descending also fails to bring all new items to top; separate
+repair is pending. Earlier40technical asset checks do not settle appearance.
+All261prior scenes and frozen/public-only/pose boundaries remain unchanged.
+
 ## 25 December 2026 - The owner changed the delivery gate
 
 Living **v235-the-owner-changed-the-delivery-gate** records

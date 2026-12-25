@@ -3,48 +3,60 @@
   "garments": [
     {
       "id": "black-white-checked-collared-shirt",
-      "method": "privacy-safe supplied-photo raster extraction",
-      "revision": "collared-photo-extraction-v3",
+      "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
+      "revision": "ironed-20261225",
       "width": 600,
       "height": 800,
-      "limits": "Actual photographed black/white checks, spread collar and full button-through front retained. Sleeves remain in the owner's laid-out positions; no studio geometry reconstruction. Fine background fringe and photographic wrinkles are not garment construction.",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
       "editions": {
+        "native": {
+          "path": "editorial/garments/native/black-white-checked-collared-shirt-ironed-20261225.webp",
+          "sha256": "2dcbc016c4d0fdabcc5e73b7b83fcb1651953ec83989da1f2d0168f984ff61e9",
+          "width": 1086,
+          "height": 1448
+        },
         "opaque": {
-          "path": "editorial/garments/black-white-checked-collared-shirt.webp",
-          "sha256": "733b1b1d72847f0bb252b30f0e2d08e47d3162a2058c7b3c0bc4342db32ffef7"
+          "path": "editorial/garments/black-white-checked-collared-shirt-ironed-20261225.webp",
+          "sha256": "7904b3ade6b82e1455dd34c06c36d5b505da91bde89dc22376783c636af79544",
+          "width": 600,
+          "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/transparent/black-white-checked-collared-shirt.webp",
-          "sha256": "642d0db44d3f4b9c926cec0fe1ee038dd79bf0fdaf21c0a3e474363d2417a7fd"
-        },
-        "outlined": {
-          "path": "editorial/garments/outlined/black-white-checked-collared-shirt.webp",
-          "sha256": "3a10c964b29304895350d8dfbfe06a7b3f685854dc9f05fecf6214e441677231"
+          "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
+          "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
+          "width": 600,
+          "height": 800
         }
       }
     },
     {
       "id": "washed-blue-snap-collared-shirt",
-      "method": "privacy-safe supplied-photo raster extraction",
-      "revision": "collared-photo-extraction-v3",
+      "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
+      "revision": "ironed-20261225",
       "width": 600,
       "height": 800,
-      "limits": "Actual washed-blue cotton appearance, orange stitching, two flap pockets and open full-length press-stud front retained; visible stud halves are not ordinary buttons. Small plastic-hanger areas within the neckline are locally inpainted from neighboring photograph pixels, not recovered actual fabric. The supplied overview clips the rear collar tip and lowest hem edge: extraction cannot recover unseen fabric. Rolled cuffs and open placket are photographic presentation, not additional supported outfit variants.",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
       "editions": {
+        "native": {
+          "path": "editorial/garments/native/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+          "sha256": "10578b3db0c339da55e1347ef940971508736fdab463ea3acd6a5c04095eed71",
+          "width": 1086,
+          "height": 1448
+        },
         "opaque": {
-          "path": "editorial/garments/washed-blue-snap-collared-shirt.webp",
-          "sha256": "e4f4dee0667fb4b38f1495c4125e73f727c227c3d3451b8d83afc6bc322d9ebd"
+          "path": "editorial/garments/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+          "sha256": "38a57ba8bc669c5f064f8e0b974e66a53a5a33e3bec32b237872f3b7ef0b908f",
+          "width": 600,
+          "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt.webp",
-          "sha256": "9b95d6fa80ded991290455570ab02e064a478aefde1db50023b0f038110c89e7"
-        },
-        "outlined": {
-          "path": "editorial/garments/outlined/washed-blue-snap-collared-shirt.webp",
-          "sha256": "3f98439f08c0e42e7e5f42f53106162f9651e5ddda8a5cf98e3720f380d234b9"
+          "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
+          "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
+          "width": 600,
+          "height": 800
         }
       }
     }
   ],
-  "limits": "Garment-only local photographic derivatives, not new generated studio photographs. No person, room, hanger or original EXIF is published. Exact unseen fabric, sizing, drape and worn fit are not reconstructed."
+  "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim."
 }

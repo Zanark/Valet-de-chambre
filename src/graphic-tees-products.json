@@ -385,5 +385,7 @@
     "path": "editorial/garments/transparent/navy-half-sleeve.webp",
     "sha256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
   },
-  "limits": "Photographic product-template composites, not actual owned-garment or worn-fit photographs. Retained smooth base construction and front-collar geometry on the back are approximate. Supplied print colours, creases and source resolution limits retained; no new detail is invented. No persons, private backgrounds, hands, hangers or EXIF. No remote image service."
+  "limits": "Photographic product-template composites, not actual owned-garment or worn-fit photographs. Retained smooth base construction and front-collar geometry on the back are approximate. Supplied print colours, creases and source resolution limits retained; no new detail is invented. No persons, private backgrounds, hands, hangers or EXIF. No remote image service.",
+  "currentEdition": "src/graphic-tees-ironed-products.json",
+  "currentEditionLimits": "Four new ironed photographic blanks with source ink transfer; exact fixed Van Gogh master. Current studio photographic products have no white outline. Studio backgrounds remain on these raster products, including the legacy transparent logical alias; no claim of isolated-alpha garment silhouettes."
 }

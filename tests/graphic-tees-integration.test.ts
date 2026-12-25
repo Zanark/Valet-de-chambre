@@ -43,7 +43,7 @@ describe('Graphic Tees shared integration', () => {
     }
   });
 
-  it('exports exact boards and ratings keys without claiming a print-preserving photograph exists', () => {
+  it('exports distinct standalone and skater templates without changing exact boards and rating keys', () => {
     const variants = outfitCatalogue().flatMap(group => group.variants);
     for (const id of graphicTeeIds) for (const layered of [false, true]) {
       const look: Outfit = layered
@@ -53,18 +53,24 @@ describe('Graphic Tees shared integration', () => {
       const recipe = variants.find(r => r.privateOutfitKeys.includes(outfitKey(look)))!;
       expect(recipe).toBeTruthy();
       expect(matchCollection(ids, look)).toEqual(look);
-      expect(photographicPreviewPending(recipe)).toBe(true);
-      expect(photoTemplateFor.bind(null, recipe)).toThrow(/print/i);
-      expect(outfitQuickLook(recipe)).toContain('Model preview unavailable.');
+      expect(photographicPreviewPending(recipe)).toBe(false);
+      const base = photoTemplateFor(recipe);
+      expect(base.family).toBe(layered ? 'graphic-tees-skater' : 'graphic-tees-standalone');
+      expect(base.crop).toMatchObject({ width: 1024, height: 1536 });
+      expect(base.masks.bottom).toBeTruthy();
+      expect(!!base.masks.outer).toBe(layered);
+      expect(outfitQuickLook(recipe)).toContain('Print-preserving photographic template');
       const request = combinationRequest(ids, 'https://zanark.github.io/Valet-de-chambre/', undefined, look);
       expect(request.selection.garmentIds).toEqual(ids);
       expect(request.selection.matchedOutfitKey).toBe(outfitKey(look));
       expect(request.selection.status).toBe('catalogued');
-      expect(request.template).toBeNull();
+      expect(request.template).toMatchObject({ style: base.family, generatedImageFiles: 0 });
       expect(request.modelPreview).toMatchObject({
-        status: 'blocked-no-qualified-print-preserving-base',
+        status: 'ready-masked-photographic-template', printPreserving: true,
         graphicTeeHem: 'untucked', innerHem: layered ? 'tucked' : null,
       });
+      expect(request.modelPreview && 'artwork' in request.modelPreview
+        ? request.modelPreview.artwork[0].path : null).toContain(`${id}-front`);
       expect(request.selection.pieces.find(g => g.id === id)?.reference.kind).toMatch(/print|photographic/i);
     }
   });
@@ -96,7 +102,8 @@ describe('Graphic Tees shared integration', () => {
       expect(firstChoice.template?.sleeves).toBe('straight');
       expect(second.outfitChoices.filter(choice => isGraphicTeeSelection(choice.outfit))).toHaveLength(840);
       expect(second.outfitChoices.filter(choice => isGraphicTeeSelection(choice.outfit))
-        .every(choice => choice.template === null && choice.modelPreview?.status === 'blocked-no-qualified-print-preserving-base')).toBe(true);
+        .every(choice => choice.template?.generatedImageFiles === 0
+          && choice.modelPreview?.status === 'ready-masked-photographic-template')).toBe(true);
       setCheckedShacketSleeves(id, 'straight');
       expect(checked(preferenceExport(input)).template?.sleeves).toBe('straight');
     } finally {

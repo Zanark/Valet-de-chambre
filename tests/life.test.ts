@@ -1,9 +1,25 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { addWear, assessPurchase, buildCapsule, dailyLooks, initialLife, matchInspiration, outfitKey, pickForToday, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife } from '../src/life';
 import { historicalGarments, outfitImage, ownedCombinations, recommendations, wardrobe } from '../src/wardrobe';
 import { fashionReview } from '../src/fashion-score';
+import * as insightModel from '../src/wardrobe-insights';
 
 describe('personal outfit ratings', () => {
+  it('shares one insight snapshot within a draw but revalidates changed ratings before recording', () => {
+    const spy = vi.spyOn(insightModel, 'wardrobeInsights');
+    try {
+      const state = initialLife();
+      const { look } = pickForToday(state, '2026-12-25', undefined, () => .5);
+      expect(look).toBeDefined();
+      expect(spy).toHaveBeenCalledTimes(1);
+      rateOutfit(state, look!, 1);
+      expect(() => recordTodayPick(state, '2026-12-25', look!)).toThrow('no longer eligible');
+      expect(spy).toHaveBeenCalledTimes(2);
+      expect(state.recommendationHistory).toEqual([]);
+    } finally {
+      spy.mockRestore();
+    }
+  });
   it('keeps new purchase partners inside the supported hoodie and cargo-jogger construction boundary', () => {
     expect(assessPurchase('top', '#171719', 'hoodie').partners.map(garment => garment.id).sort())
       .toEqual(wardrobe.filter(garment => garment.model === 'cargo-jogger').map(garment => garment.id).sort());

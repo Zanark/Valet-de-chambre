@@ -11,6 +11,85 @@ or mistaking a green local build for a public website.
 
 ### Public-only delivery supersedes the local-host plan
 
+The00:22prepublication checkpoint completes the actual registrar transition:
+seven current products are registered in three manifests after six stale shirt
+aliases are repaired. The initial rejected attempt writes nothing, and old
+rows/URLs survive. Build/typecheck, seven fast checks/two manifest guards and
+five scoped Python tests pass. Required curated npm tests remain229pass/
+13fail, including ten stale assertions and three unchanged5s timeouts. [S260]
+
+The priorba60full Website51825275643 also fails five browser jobs. Public
+remains the actual minimalba60snapshot; current fast-source push is next,
+not performed. Parent plans fixture/runtime repair after fast publication under
+the owner's explicit snapshot gate. Record that sequence without claiming
+full-suite green, concealing the failures or granting owner approval to the
+new products. Local registration/build do not establish new public responses.
+
+The26December00:10checkpoint makes the replacement assets ready without
+publishing them. Parent review of `contact-sheet-final.png` checks two
+ironed/smooth collared masters and six editions for checks/snaps, two pockets,
+yokes, crisp straight presentation and no white outline. The metadata's
+owner-reviewed label is corrected to Copilot-reviewed: the owner has not
+approved these new products. Five graphic products are also ready, with the
+green v3white-ink correction and exact fixed Van Gogh diptych retained.
+[S259]
+
+The model worker completes two native photographic standalone/Skater bases
+and840identity coverage with narrow domain/typecheck/Edge and outside-mask
+checks. Source-print/back limitations remain; these are templates, not new
+dedicated editorials or fit/pose-uniqueness verification. Meteor brown-jogger
+activity art retains its supersession of the rejected squat and remains
+separate from exact outfit/model/product representation.
+
+The new history-preserving product registrar has two passing Node guards,
+but registration/build/public push are next, not completed. Seven old current
+rows in all three manifest histories must survive the transition. Keep ready,
+Copilot-reviewed, owner-approved, registered and actually deployed as distinct
+states; neither a contact sheet nor two browser passes renews the full release
+or any frozen document. Publicba60keeps its actual source identity.
+
+The next scoped checkpoint repairs ten missing Collection first-online dates
+and preserves exact Insights rows with narrow passing tests. Those source
+results do not update the publicba60snapshot by implication. No new full
+qualification or delivery is reported. Dense private timing improves while
+sparse is slower/noisy; record both rather than using one as browser proof.
+[S258]
+
+The owner's graphic visual direction is now explicit: all five front/back
+products should be ironed and accurately centered, with model templates.
+The supplied exact Van Gogh diptych `copilot-image-6803ca.png` must be used
+unchanged, not regenerated or altered to satisfy a generic cleanup rule.
+Graphic/model workers remain in progress; no completed model base or new
+unrated dedicated editorial is inferred.
+
+The newly rejected Slavic squat activity thumbnail is superseded by rear-view
+seated motorcycle art: Royal Enfield Meteor350 with brown fuel tank, brown
+cargo joggers and the black/red Berserk tee. A native replacement is generated/
+reviewed, not deployed. Its far shoe is occluded; do not claim complete-shoe
+visibility or pose uniqueness. The motorcycle is a display prop, not inventory,
+and this activity thumbnail is not an exact-combination worn-fit editorial.
+
+The fast lane now has an actual public result. Run51825275630 succeeds with
+52sbuild/24sdeploy. The live release receipt independently identifies
+ba60e9f7b671f4122cc48bf7e0085920137fc8ad as `minimal-tests`; parent readback
+matches JS/CSS to the local build and finds all ten new IDs. The independent
+full51825275643 is still monitored, not silently claimed green. This is a
+delivered minimal snapshot, not the former fully qualified release gate. [S257]
+
+Final image custody is also concrete:1240public images/314295010bytes
+verify/prune;1397dist/protected Git-index hashes remain unchanged, with50
+nested Git stores and185retained copies protected. Parent reports old/new
+raw GitHub HEAD responses200. These are technical byte/location/custody
+results, not measured free-space gains or human approval.
+
+The owner nevertheless rejects the two collared gallery cutouts' white
+outlines and wrinkles, asking for proper ironed thumbnails. New native smooth
+product masters are generated/visually reviewed; new URLs are integrating,
+not deployed. The separate date-added ordering correction is also pending.
+Keep the actualba60e9fpublic delivery intact as history while describing what
+its pictures and controls still fail to satisfy. No new product-master review
+is an acceptance decision on the owner's behalf or a pose-uniqueness check.
+
 The owner explicitly changes the gate at23:18:01.987+05:30:
 "how you work right now is seriously slowing me down". A fast Action may
 deploy latest source after minimal passing non-garment tests, without waiting

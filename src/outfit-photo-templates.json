@@ -1221,5 +1221,42 @@
       "editMaskSHA256": "2db9865543c61b6540b32e9bd057ce37cda173f0a529dce110070a87346dbfed",
       "generatedMasterSHA256": "7f79cc94b20b48618532d637d60498495ad8c1fe715f32e3bbeee1fe9576dfbe"
     }
+  },
+  "graphic-tees-standalone": {
+    "family": "graphic-tees-standalone",
+    "photo": "editorial/graphic-templates/standalone-native.webp",
+    "sha256": "991f39d8a197ce0f6a2a9df4117b0c0ea091616399672985a70f8ca72edacb0b",
+    "masks": {
+      "top": "editorial/graphic-templates/standalone-top.png",
+      "bottom": "editorial/graphic-templates/standalone-bottom.png"
+    },
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 1536,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536
+    },
+    "limits": "Reused native fictional adult Indian male photograph, not a dedicated outfit editorial, actual wear, exact fit or likeness. Oversized graphic tee always untucked; separate standalone and tucked-full-sleeve-inner photographic bases. Exact supplied front print is composited only inside the tee mask, without redrawing, recolouring or generating lettering. Back print remains in both-side garment references, not invented on this front view. Retained cargo-denim pockets, cut and straight legs approximate every selected denim, cargo, jogger, pleated or carpenter bottom; their exact identities and boards are unchanged. All unmasked model, skin, shoes and background pixels are preserved. Pose-uniqueness verification remains paused."
+  },
+  "graphic-tees-skater": {
+    "family": "graphic-tees-skater",
+    "photo": "editorial/graphic-templates/skater-native.webp",
+    "sha256": "c22cb13f0bc892088cdf9015b068e0d97b94d394b1341eab09b13dec029893ec",
+    "masks": {
+      "outer": "editorial/graphic-templates/skater-outer.png",
+      "top": "editorial/graphic-templates/skater-top.png",
+      "bottom": "editorial/graphic-templates/skater-bottom.png"
+    },
+    "crop": {
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 1536,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536
+    },
+    "limits": "Reused native fictional adult Indian male photograph, not a dedicated outfit editorial, actual wear, exact fit or likeness. Oversized graphic tee always untucked; separate standalone and tucked-full-sleeve-inner photographic bases. Exact supplied front print is composited only inside the tee mask, without redrawing, recolouring or generating lettering. Back print remains in both-side garment references, not invented on this front view. Retained cargo-denim pockets, cut and straight legs approximate every selected denim, cargo, jogger, pleated or carpenter bottom; their exact identities and boards are unchanged. All unmasked model, skin, shoes and background pixels are preserved. Pose-uniqueness verification remains paused."
   }
 }

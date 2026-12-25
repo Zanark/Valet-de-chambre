@@ -41,6 +41,19 @@ describe('inventory-and-ratings insights', () => {
     expect(related.every(entry => !entry.excluded && entry.affinity < 0 && entry.affinity > -2)).toBe(true);
   });
 
+  it('weights two-piece evidence against a negative one-piece sample without borrowing a garment ban', () => {
+    const entries = wardrobeInsights({
+      'grey-ribbed--black-cargos--charcoal': 5,
+      'lilac-tee--black-cargos': 1,
+    });
+    const related = entries.find(entry => entry.look.topId !== 'grey-ribbed' && entry.garmentIds.length === 3
+      && ['black-cargos', 'charcoal-half-sleeve'].every(id => entry.garmentIds.includes(id)))!;
+    expect(related.relatedRatings).toBe(2);
+    expect(related.affinity).toBeCloseTo(4 / 15, 14);
+    expect(related.rating).toBeUndefined();
+    expect(related.excluded).toBe(false);
+  });
+
   it('generates suggestions, not wear records, with honest repeats and an empty disliked pool', () => {
     const entries = wardrobeInsights({});
     const rotation = suggestedRotation(entries, '2026-12-29');

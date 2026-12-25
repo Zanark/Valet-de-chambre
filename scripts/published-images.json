@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "c05ad6244ba9205490b381d326c5ede51b90049f",
-  "verifiedAt": "2026-12-25T02:27:06.681Z",
+  "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+  "verifiedAt": "2026-12-25T18:00:48.984Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -3305,6 +3305,36 @@
       "sha256": "4100f62c4c6a4d62f4dc0350b38a4829a893dadfaebdeb3e25144c93cbb5a3ba"
     },
     {
+      "path": "editorial/garments/back/berserk-monochrome-graphic-tee.webp",
+      "blob": "372ca3f4b26b70cd544eff92ee263b19da064f6f",
+      "bytes": 115004,
+      "sha256": "efad83ba2ea401a78deb22e0e69d11aadea0e033e0d4b928bc597ee9f70fd362"
+    },
+    {
+      "path": "editorial/garments/back/berserk-red-graphic-tee.webp",
+      "blob": "b241bd4e6b62d5808969b73c8e5721a5b8078f1d",
+      "bytes": 128290,
+      "sha256": "f9d4a667ff905ab3257625bf94f182d30fb72c0554f9a4ef6ab82c7b44ca1db7"
+    },
+    {
+      "path": "editorial/garments/back/chainsaw-white-graphic-tee.webp",
+      "blob": "3f79f4092d146b1432a3c4a002b5fbd9ea44b2b7",
+      "bytes": 140936,
+      "sha256": "d1eec7c3c64cc1557f1fa09a225a1652f2e5145be8d43c370bc536810df4adcc"
+    },
+    {
+      "path": "editorial/garments/back/green-red-lineart-graphic-tee.webp",
+      "blob": "7a97d6c70cb5a60d2c8138c38c0c840da494a5bd",
+      "bytes": 110306,
+      "sha256": "4d991e79b9f69e6558ba0158844e99495b8983c2d7721bd52ba640ef2c43b995"
+    },
+    {
+      "path": "editorial/garments/back/van-gogh-skull-graphic-tee.webp",
+      "blob": "6b226ea74ba5151d007905c6ada8adf1d9628c15",
+      "bytes": 141244,
+      "sha256": "d523d5c91339193cb5b108c3c747de1b657c9797ea86bac3c29392e850570ed0"
+    },
+    {
       "path": "editorial/garments/beige-cargo-joggers.webp",
       "blob": "d48ca6fb4852c4a5127a6a8e14417af8f52174f1",
       "bytes": 278066,
@@ -3333,6 +3363,18 @@
       "blob": "236841ae9bbd506adac35e6d3e84edbc3ffac465",
       "bytes": 25298,
       "sha256": "9ea3ffe888de2326e40990566a215862aa1b56a79dbfc5f77afd2831d67f7431"
+    },
+    {
+      "path": "editorial/garments/berserk-monochrome-graphic-tee.webp",
+      "blob": "569c8f5152b495576bc7288ba1a1c91aff1af3bf",
+      "bytes": 84156,
+      "sha256": "9ce4ca89ae17e891a27ec7f241d2ccb9d1e7b8ea4d15ab51ebe7e2527ca1c4c5"
+    },
+    {
+      "path": "editorial/garments/berserk-red-graphic-tee.webp",
+      "blob": "647d1d0b1de10508524e225e37bdcd298918f7c2",
+      "bytes": 108396,
+      "sha256": "9bd58c5bfcf3b9545db3285943e4b8480800663b8c96b58afd26b7c779b816fc"
     },
     {
       "path": "editorial/garments/black-cargo-joggers.webp",
@@ -3381,6 +3423,12 @@
       "blob": "b20049dfd6bbf958c8b283ac2cfedfa1bdb28a58",
       "bytes": 60504,
       "sha256": "42f04781a508e74e7307154978dbfe9cb6c57a012be31e347d8e6879b2aa8dcf"
+    },
+    {
+      "path": "editorial/garments/black-white-checked-collared-shirt.webp",
+      "blob": "c5891b0809b91ac53ae72bc061f4953bc1118a00",
+      "bytes": 129642,
+      "sha256": "733b1b1d72847f0bb252b30f0e2d08e47d3162a2058c7b3c0bc4342db32ffef7"
     },
     {
       "path": "editorial/garments/blue-denim-shacket.webp",
@@ -3449,6 +3497,12 @@
       "sha256": "3cf4e4dfc45cf2f007d1834e894abf15ac12d0bda7e53c1c74b04f9ee51a60c1"
     },
     {
+      "path": "editorial/garments/chainsaw-white-graphic-tee.webp",
+      "blob": "6a4a290c115e05b6bddf354627dc6a416c65a1d6",
+      "bytes": 94714,
+      "sha256": "a7b6c87a2c64bc637672b11e93da8bcd86631c8a7c284e957874c7fcee7bf3c1"
+    },
+    {
       "path": "editorial/garments/charcoal-half-sleeve.webp",
       "blob": "1dfe1be8465d2074964d5da83dd82acb6b58004d",
       "bytes": 54462,
@@ -3485,6 +3539,12 @@
       "sha256": "7da89c51ec53607a9d4b4c05d1015114e2dd9677320d87e4abf50e5c07daef72"
     },
     {
+      "path": "editorial/garments/deep-black-carpenter-jeans.webp",
+      "blob": "211f3a3e66d094d94b171ad5fe354498f89b7a1e",
+      "bytes": 68636,
+      "sha256": "1473130e11a0687ee6b69b84d238eba5ff0e7f2e6692485d8427843a34f5fcfa"
+    },
+    {
       "path": "editorial/garments/deep-black-collared-popover-shirt.webp",
       "blob": "4e9666172b098736ddf6fdc1bcbb2827789ad54a",
       "bytes": 237042,
@@ -3497,6 +3557,12 @@
       "sha256": "0c3bff88fd70a83f297c28d78b1b070ea0b67be3fb071175b0eb1081b65df692"
     },
     {
+      "path": "editorial/garments/deep-black-straight-jeans.webp",
+      "blob": "ee3e3560541cdc1a677d39f36fc38ece56dd374a",
+      "bytes": 78948,
+      "sha256": "e62f6e2a7807089739da53f3eb1e8576fa9a1f5f7e58eab5bcda9eac2846c4cd"
+    },
+    {
       "path": "editorial/garments/deep-charcoal-cargos.webp",
       "blob": "ab7dc364ac1c631a899b449421cfe2c0825359ff",
       "bytes": 41774,
@@ -3507,6 +3573,36 @@
       "blob": "173eb7ce06604b946d1acf30087d7bd783ec15c3",
       "bytes": 61452,
       "sha256": "50b0bc4a6642c00453cf5169e7eb839ba96169d76635a4eeba8911dceeea8342"
+    },
+    {
+      "path": "editorial/garments/front/berserk-monochrome-graphic-tee.webp",
+      "blob": "1bf85c202deee018f6775d1c67af2dfc069245c9",
+      "bytes": 61194,
+      "sha256": "157112255a9337b5cfc93c242b116c9b688c56f5f41375ad2fa8c2916e24d411"
+    },
+    {
+      "path": "editorial/garments/front/berserk-red-graphic-tee.webp",
+      "blob": "181a6ed6b611b01f786cb312bc6f67242da4e94c",
+      "bytes": 92212,
+      "sha256": "eb75fd945f209959076c69cd644ee4d2464bdc3787b7bb686cd2c7e7a10111e4"
+    },
+    {
+      "path": "editorial/garments/front/chainsaw-white-graphic-tee.webp",
+      "blob": "ff3fb846175174835ecf3e193a958476f16422a0",
+      "bytes": 50508,
+      "sha256": "053d2ee53433f1b01c36befeca15c2ac875a48e25edfb065f834812e106658ef"
+    },
+    {
+      "path": "editorial/garments/front/green-red-lineart-graphic-tee.webp",
+      "blob": "e7e43e55ce931284e3995fdd0b55575f1eaf3d0c",
+      "bytes": 53960,
+      "sha256": "2e349c7797565e6744e97f4d6fb6025c073b49eff9fe3d86f6b471472e711260"
+    },
+    {
+      "path": "editorial/garments/front/van-gogh-skull-graphic-tee.webp",
+      "blob": "3b875e23bf85434949b031e7fe71a37aeef87d97",
+      "bytes": 60238,
+      "sha256": "105297125a8359cbedc18f2e67fcc8c3d56eb28f1fce89c5b2fa75040a6148a7"
     },
     {
       "path": "editorial/garments/green-cargo-joggers.webp",
@@ -3525,6 +3621,12 @@
       "blob": "1cb49206a347f4ff2b8f53e7bf1a9ab46ee45319",
       "bytes": 201742,
       "sha256": "4fe6afbab89ee43df0ea4a5612800af0e1f617cdf1c895498707216c8fcead5f"
+    },
+    {
+      "path": "editorial/garments/green-red-lineart-graphic-tee.webp",
+      "blob": "fc8521ebd499469bbf96d0539962466bf4e33a6d",
+      "bytes": 84228,
+      "sha256": "fa607c844def933e6a42451072a82af681e8f475bbaa0a24552515e1f11ec30b"
     },
     {
       "path": "editorial/garments/grey-cargo-joggers.webp",
@@ -3779,6 +3881,18 @@
       "sha256": "3a55f2ddcdf034ebc288d6c209cc7c7cb575fc6e892ff5d5ed145f0370006c51"
     },
     {
+      "path": "editorial/garments/outlined/berserk-monochrome-graphic-tee.webp",
+      "blob": "148adb4971412ae2d16238e8b906c83c20a7c074",
+      "bytes": 104510,
+      "sha256": "039cbefc6d5e21560682ca0cd9baa36f1d024773d22c5e81112dcf192e3d9c5b"
+    },
+    {
+      "path": "editorial/garments/outlined/berserk-red-graphic-tee.webp",
+      "blob": "7b61c831cd3c9b747d9ac4feed586938712425ab",
+      "bytes": 129570,
+      "sha256": "73f1225ff7190c0ab061315ad511cefbf1c2bf5d784d2133962dad28c1271fc4"
+    },
+    {
       "path": "editorial/garments/outlined/black-cargo-joggers.webp",
       "blob": "84aac3ea2dfe14add00979af6e57faee7aac0bb8",
       "bytes": 188750,
@@ -3825,6 +3939,12 @@
       "blob": "45dbceff8a1e06f8c8280ea1177431b114a223e7",
       "bytes": 81072,
       "sha256": "4931103e77dd38b61814c7938afe2f513f44f0329b57f28920381340779b3b84"
+    },
+    {
+      "path": "editorial/garments/outlined/black-white-checked-collared-shirt.webp",
+      "blob": "7c6a9cb4b3dc75c1f44aee0201655cb63a7f0002",
+      "bytes": 148488,
+      "sha256": "3a10c964b29304895350d8dfbfe06a7b3f685854dc9f05fecf6214e441677231"
     },
     {
       "path": "editorial/garments/outlined/blue-denim-shacket.webp",
@@ -3893,6 +4013,12 @@
       "sha256": "cf98d285bd152a4d4cf872bc170b45637eca090fb8025f99c78e35471ec81664"
     },
     {
+      "path": "editorial/garments/outlined/chainsaw-white-graphic-tee.webp",
+      "blob": "7efe5b3aa616a936e52d259e55cf26ac3cef250f",
+      "bytes": 112348,
+      "sha256": "845484cb0d373799fb0fa6d215f2168cf9de429d55cb9fac5fc238ca5912e132"
+    },
+    {
       "path": "editorial/garments/outlined/charcoal-half-sleeve.webp",
       "blob": "ec8227df479fbd69e1ecef65efd5680d17f7f7db",
       "bytes": 159386,
@@ -3929,6 +4055,12 @@
       "sha256": "0bbe866a0eb4a72918284fbd5b093d1b47779dca1d63ce548c4055f6fe7bed60"
     },
     {
+      "path": "editorial/garments/outlined/deep-black-carpenter-jeans.webp",
+      "blob": "cd2f43ecd21d11ec2424daa4d84f935b5a1fd6f3",
+      "bytes": 87246,
+      "sha256": "530218aff44999df9003a1d44b0b142f3cbc877417a074328e816ca9d569e048"
+    },
+    {
       "path": "editorial/garments/outlined/deep-black-collared-popover-shirt.webp",
       "blob": "796279daf3136f13123c8260f044227179c33203",
       "bytes": 268030,
@@ -3939,6 +4071,12 @@
       "blob": "17684a478d25dcf2a9cb18a52b3c5e8b1e3af4e1",
       "bytes": 206092,
       "sha256": "e4854cf76ea6ebb34898dc857d6df243f05c5338daac6951dec1509d33d8e9a1"
+    },
+    {
+      "path": "editorial/garments/outlined/deep-black-straight-jeans.webp",
+      "blob": "2291d1d4db419a25f68ad9796169234c3988e889",
+      "bytes": 110584,
+      "sha256": "483f8b9af2549e7e93a63a0957757cd692e0304c98a22ba01ece818a423855ac"
     },
     {
       "path": "editorial/garments/outlined/deep-charcoal-cargos.webp",
@@ -3969,6 +4107,12 @@
       "blob": "152c9a2e12c9bc119be692b5bfcbd33fe2c22d42",
       "bytes": 226770,
       "sha256": "ce7d155310ce0e5e66f707b3a16026d51b0fb260de84e008bfb75b7782541c51"
+    },
+    {
+      "path": "editorial/garments/outlined/green-red-lineart-graphic-tee.webp",
+      "blob": "3616028c60507146738c1f0c47816e0e46af2200",
+      "bytes": 100758,
+      "sha256": "bf6c966e9bea88fa2bc2e38dc9532928542966e5f6a0e0d24c61f937590a106f"
     },
     {
       "path": "editorial/garments/outlined/grey-cargo-joggers.webp",
@@ -4211,6 +4355,12 @@
       "sha256": "06f03c802f20d0dc72c404871170b9a06853094f60240523c3de770c050178d5"
     },
     {
+      "path": "editorial/garments/outlined/sand-cargo-joggers.webp",
+      "blob": "de2de8deaeac887385c25a7ce7e8bcd89e15693f",
+      "bytes": 183260,
+      "sha256": "ee29a5a01505b7605ba9caa7cfca13b627b17426150ce5bdaeb40fe0250789d4"
+    },
+    {
       "path": "editorial/garments/outlined/sand-half-sleeve.webp",
       "blob": "1555fe6a4c4a2f8e57aad2bf31072d1d96521241",
       "bytes": 140580,
@@ -4233,6 +4383,18 @@
       "blob": "fe980dfbb7352f50c974d9c5b3651464905c195f",
       "bytes": 158860,
       "sha256": "12145137960aa5db8dac9333ae387804ee28d380ee733e798c83d1aa6403fa57"
+    },
+    {
+      "path": "editorial/garments/outlined/van-gogh-skull-graphic-tee.webp",
+      "blob": "215ae41c11d8244be05b64f34082cb6813117017",
+      "bytes": 121742,
+      "sha256": "82a34e97198edb155fe21a88d4dfd4febe7ab1bee016130892247b48bd0e2aec"
+    },
+    {
+      "path": "editorial/garments/outlined/washed-blue-snap-collared-shirt.webp",
+      "blob": "5a4d3239dccfb0df796c9d54a8d4a61bd7e77bad",
+      "bytes": 165860,
+      "sha256": "3f98439f08c0e42e7e5f42f53106162f9651e5ddda8a5cf98e3720f380d234b9"
     },
     {
       "path": "editorial/garments/outlined/white-half-sleeve.webp",
@@ -4581,6 +4743,12 @@
       "blob": "1a9608e39a93daf7637e1865d5be18b92c8fa59e",
       "bytes": 212780,
       "sha256": "c83d64d8f2f27d22a45e718ab786b35e4634e741cf8cf65018f4e9cd312a09ec"
+    },
+    {
+      "path": "editorial/garments/sand-cargo-joggers.webp",
+      "blob": "0a9cc3d56aa409f7c921e13b10977dec14028c1b",
+      "bytes": 156906,
+      "sha256": "9dd770acf825f12b8fe26a773c06881e5f12f6e62231a091e4f26a1d72f1c095"
     },
     {
       "path": "editorial/garments/sand-half-sleeve.webp",
@@ -4991,6 +5159,12 @@
       "sha256": "a9c0daf521c36b281943a782ec77c203b98c0a5f041cd126fb4f1e4d58e7067b"
     },
     {
+      "path": "editorial/garments/sources/sand-cargo-joggers-colour-v1.png",
+      "blob": "bf2cdb7daa1ac3e8f974f5d6af68a21f53a50391",
+      "bytes": 486725,
+      "sha256": "edd70ecf8d82b21bd6161f5d12f11615844548fb7a63a1d21d0245f2fb29bd8e"
+    },
+    {
       "path": "editorial/garments/sources/smooth-tops.png",
       "blob": "15c9072f484c6f15fc52dad5f2126b7ccc6bcb1a",
       "bytes": 1888758,
@@ -5099,6 +5273,18 @@
       "sha256": "8ac27f2785bbb8cf969f16864a1d9e0d416ea7fb7f468abe8f783e7a3642e01e"
     },
     {
+      "path": "editorial/garments/transparent/berserk-monochrome-graphic-tee.webp",
+      "blob": "3d5f73e1215a1450551b635d3ee504300ca8a748",
+      "bytes": 86430,
+      "sha256": "3ba016f4417a319296b33bdd981b6fdfd299ab69da5a6d1bd79c7eb107075426"
+    },
+    {
+      "path": "editorial/garments/transparent/berserk-red-graphic-tee.webp",
+      "blob": "dddd8ee8d2f31fe1bae4b5a7bc8255d03a3ab6b4",
+      "bytes": 112054,
+      "sha256": "882ea455fc4ff4216cfca596aabd1267ba3fabf217566018b4aa5005d6fd72e8"
+    },
+    {
       "path": "editorial/garments/transparent/black-cargo-joggers.webp",
       "blob": "0d79174ae62d0aeb4fb5b55e8c2e00adf8eb8af7",
       "bytes": 174834,
@@ -5145,6 +5331,12 @@
       "blob": "be654a2fab953d97aa85ef3feb30ce12cf50917a",
       "bytes": 226714,
       "sha256": "02ca660d5316d03e66863cf87baac72f6b2ab6712f41ac3c61db20a8cbc011d1"
+    },
+    {
+      "path": "editorial/garments/transparent/black-white-checked-collared-shirt.webp",
+      "blob": "8514e91fc7359005963601ea3f8c32667317b56f",
+      "bytes": 138850,
+      "sha256": "642d0db44d3f4b9c926cec0fe1ee038dd79bf0fdaf21c0a3e474363d2417a7fd"
     },
     {
       "path": "editorial/garments/transparent/blue-denim-shacket.webp",
@@ -5213,6 +5405,12 @@
       "sha256": "844fe267fcd13938fe8190fd8b4cec5f6d7e61ae3d4c4ff31cb6554df683e8d0"
     },
     {
+      "path": "editorial/garments/transparent/chainsaw-white-graphic-tee.webp",
+      "blob": "18c0de3596a3f12d0b3f6741c3fc2d4bf69ced35",
+      "bytes": 97424,
+      "sha256": "ff4f8de5f2c8bae7f30e02d6e18f56aca8204186f2c79801b0fa397878b17cbd"
+    },
+    {
       "path": "editorial/garments/transparent/charcoal-half-sleeve.webp",
       "blob": "2dc76009629ddd56802aa46be20e980db6c896cf",
       "bytes": 180350,
@@ -5249,6 +5447,12 @@
       "sha256": "e47a34f2f8e124e6b0df9f94cbb210bd642b28c63f0961ba5c80476a6dc21d7f"
     },
     {
+      "path": "editorial/garments/transparent/deep-black-carpenter-jeans.webp",
+      "blob": "c1a4b0da0ab239a000e87061fd978b95a3693481",
+      "bytes": 74220,
+      "sha256": "6fa93755dbf5c64362e9f07ba20f09bc8a5fac39c8c7ff9735e93a19ce31ae60"
+    },
+    {
       "path": "editorial/garments/transparent/deep-black-collared-popover-shirt.webp",
       "blob": "6f8675679221c637a4831ee7ce39e9ee174bc478",
       "bytes": 252900,
@@ -5259,6 +5463,12 @@
       "blob": "432837b802843067c46a2226f3eaeb505e96534e",
       "bytes": 197328,
       "sha256": "88e27057ff332f4d81a2bee6866f06c789e37d7ce9294e5bd546bffa09ef7b48"
+    },
+    {
+      "path": "editorial/garments/transparent/deep-black-straight-jeans.webp",
+      "blob": "5e62693dd01657e1dabe611b7315c03a771c53d8",
+      "bytes": 112562,
+      "sha256": "ab573b6849bdcbf6539b7accbd07bbb0dd7ce02ca6ce8985f92f54633cd5677c"
     },
     {
       "path": "editorial/garments/transparent/deep-charcoal-cargos.webp",
@@ -5289,6 +5499,12 @@
       "blob": "05ae25a99f1471a2dc0937fbd09c2581d5a083af",
       "bytes": 209430,
       "sha256": "84f3e9726865e331bc0078affbd678e1d897bf7d613c5eb2b8c4239d5c2e99e5"
+    },
+    {
+      "path": "editorial/garments/transparent/green-red-lineart-graphic-tee.webp",
+      "blob": "bb72844eaa0509a4ebe78b6464f0560814d56e99",
+      "bytes": 85092,
+      "sha256": "bcab22589f965d6817f0ee90a1c04747c18a69a98640ca66c5ccbd283dc32e80"
     },
     {
       "path": "editorial/garments/transparent/grey-cargo-joggers.webp",
@@ -5531,6 +5747,12 @@
       "sha256": "fcf5965eea27cf4647be3d25151e4989627d47f63187d09dda8fd6534d5cea65"
     },
     {
+      "path": "editorial/garments/transparent/sand-cargo-joggers.webp",
+      "blob": "5a66b73c12eeb687156a631ba677272950b7dd1e",
+      "bytes": 296598,
+      "sha256": "8cdeacecbfbcb38cf9489c97529aed82b2b4ec739d7f1c4f96a7b19e37444cd0"
+    },
+    {
       "path": "editorial/garments/transparent/sand-half-sleeve.webp",
       "blob": "4284fc623064c457fd08124aa34bd3398f0da9ca",
       "bytes": 135742,
@@ -5555,6 +5777,18 @@
       "sha256": "8bb37eb1964dc19b111c18762347a2d6a461cd5cd183b279e1071859347417da"
     },
     {
+      "path": "editorial/garments/transparent/van-gogh-skull-graphic-tee.webp",
+      "blob": "732f35c6ae222a220c9d1db0f74a97b4c98bb67f",
+      "bytes": 102430,
+      "sha256": "d1ce1d9a2890522b4f8dd06ea4f3bf58890a0ea5ce31e2126adf16019e8bc67d"
+    },
+    {
+      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt.webp",
+      "blob": "c781ba12ffbbff02cb09304c31210f4624f5f858",
+      "bytes": 156176,
+      "sha256": "9b95d6fa80ded991290455570ab02e064a478aefde1db50023b0f038110c89e7"
+    },
+    {
       "path": "editorial/garments/transparent/white-half-sleeve.webp",
       "blob": "16ed3527397e9c3ecc26f681b59057f1e7d21b6f",
       "bytes": 171578,
@@ -5577,6 +5811,18 @@
       "blob": "0ddbf2c880ca47eaab69edf2a2eae1481fda1c38",
       "bytes": 251366,
       "sha256": "c347e77a23b7b99016ac426bc0f8f7044539b3c17c631374755bb8edb6eb6235"
+    },
+    {
+      "path": "editorial/garments/van-gogh-skull-graphic-tee.webp",
+      "blob": "c14429f1c52797f11e4ceb641d7d4b831d6d4216",
+      "bytes": 100828,
+      "sha256": "52c9187a64e4526f44c513ec98bf0c69e8c150d85e1c7b7d5e7cfe93c442c905"
+    },
+    {
+      "path": "editorial/garments/washed-blue-snap-collared-shirt.webp",
+      "blob": "a0afe968b89286451c59bb2f68cc818c8ab7fca1",
+      "bytes": 146008,
+      "sha256": "e4f4dee0667fb4b38f1495c4125e73f727c227c3d3451b8d83afc6bc322d9ebd"
     },
     {
       "path": "editorial/garments/white-half-sleeve.webp",

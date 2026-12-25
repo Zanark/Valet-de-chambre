@@ -120,11 +120,17 @@ const ownedPickAliases = new Map(outfitCombinations().filter(ownedPickSupported)
 const ownedPicks = [...new Map(outfitCombinations().filter(ownedPickSupported)
   .map(look => [pickIdentity(look), look])).values()].map(describeOutfit);
 
-export function todayPickCandidates(state: LifeState): Recommendation[] {
-  const order = new Map(wardrobeInsights(effectiveRatings(state.ratings, state.combinationRatings)).filter(entry => !entry.excluded)
+function candidatesFromInsights(insights: ReturnType<typeof wardrobeInsights>): Recommendation[] {
+  const order = new Map(insights.filter(entry => !entry.excluded)
     .map((entry, index) => [entry.key, index]));
-  return ownedPicks.filter(look => order.has(pickIdentity(look)))
-    .sort((a, b) => order.get(pickIdentity(a))! - order.get(pickIdentity(b))!);
+  return ownedPicks.map(look => ({ look, position: order.get(pickIdentity(look)) }))
+    .filter(candidate => candidate.position !== undefined)
+    .sort((a, b) => a.position! - b.position!)
+    .map(candidate => candidate.look);
+}
+
+export function todayPickCandidates(state: LifeState): Recommendation[] {
+  return candidatesFromInsights(wardrobeInsights(effectiveRatings(state.ratings, state.combinationRatings)));
 }
 
 function recentPickHistory(state: LifeState, date: string): LifeState['recommendationHistory'] {
@@ -144,7 +150,8 @@ export function pickForToday(state: LifeState, date: string, previous?: Outfit, 
     const identity = ownedPickAliases.get(entry.key);
     if (identity && (!seen.has(identity) || seen.get(identity)! < entry.date)) seen.set(identity, entry.date);
   }
-  const eligible = todayPickCandidates(state);
+  const insights = wardrobeInsights(effectiveRatings(state.ratings, state.combinationRatings));
+  const eligible = candidatesFromInsights(insights);
   const alternatives = eligible.filter(look => !previous || pickIdentity(look) !== pickIdentity(previous));
   const choices = alternatives.length ? alternatives : eligible;
   const fresh = choices.filter(look => !seen.has(pickIdentity(look)));
@@ -156,7 +163,7 @@ export function pickForToday(state: LifeState, date: string, previous?: Outfit, 
   }
   const draw = random();
   if (!Number.isFinite(draw) || draw < 0 || draw >= 1) throw new Error('The outfit draw must be between zero and one.');
-  const preferences = new Map(wardrobeInsights(effectiveRatings(state.ratings, state.combinationRatings)).map(entry => [entry.key, entry.rating]));
+  const preferences = new Map(insights.map(entry => [entry.key, entry.rating]));
   const preference = (look: Outfit) => Math.max(3, preferences.get(pickIdentity(look)) ?? 3);
   const highest = Math.max(...pool.map(preference));
   pool = pool.filter(look => preference(look) === highest);

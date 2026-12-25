@@ -13,14 +13,14 @@ export const collaredShirtProducts: Garment[] = [
     name: 'Black / white checked collared shirt',
     category: 'top', model: 'collared-shirt', neckline: 'spread',
     texture: 'checks', color: '#343639', family: 'black', size: null,
-    detail: 'Explicitly owned · Black / white checks · Folded pointed spread collar · Full sleeves · FULL button-through placket with ordinary light buttons, not the three-button popover · Garment-only local supplied-photo extraction; photographic wrinkles and laid-out sleeves retained · Colour and geometry approximate · Size, fibre, weight, dimensions and personal fit unknown · Standalone Business Casual with plain jeans, cargo DENIM or carpenter jeans, both hems; no joggers or layers',
+    detail: 'Explicitly owned · Black / white checks · Folded pointed spread collar · Full sleeves · FULL button-through placket with ordinary light buttons, not the three-button popover · Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment · Colour, collar and geometry approximate · Size, fibre, weight, dimensions and personal fit unknown · Standalone Business Casual with plain jeans, cargo DENIM or carpenter jeans, both hems; no joggers or layers',
   },
   {
     id: 'washed-blue-snap-collared-shirt',
     name: 'Washed-blue cotton snap shirt',
     category: 'top', model: 'collared-shirt', neckline: 'spread',
     color: '#7595ad', family: 'blue', size: null,
-    detail: 'Explicitly owned · Washed-blue denim-looking COTTON, owner-confirmed fibre; not a claim of denim fabric · Folded pointed spread collar · Full sleeves · FULL press-stud SNAP placket, not ordinary buttons or a short popover · Two flap chest pockets with snaps · Orange contrast stitching · Garment-only local supplied-photo extraction with small hanger-area inpainting; open front and rolled cuffs are source presentation, not extra outfit variants · Source clips rear collar tip and lowest hem edge · Colour and geometry approximate · Size, weight, dimensions and personal fit unknown · Standalone Business Casual with plain jeans, cargo DENIM or carpenter jeans, both hems; no joggers or layers',
+    detail: 'Explicitly owned · Washed-blue denim-looking COTTON, owner-confirmed fibre; not a claim of denim fabric · Folded pointed spread collar · Full sleeves · FULL press-stud SNAP placket, not ordinary buttons or a short popover · Two flap chest pockets with snaps · Orange contrast stitching · Copilot-reviewed AI-generated ironed garment-only product approximation with straight unrolled sleeves and closed front, not extra outfit variants or a photograph of the actual owned garment · Colour, fabric and geometry approximate · Size, weight, dimensions and personal fit unknown · Standalone Business Casual with plain jeans, cargo DENIM or carpenter jeans, both hems; no joggers or layers',
   },
 ];
 

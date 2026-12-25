@@ -36,17 +36,41 @@ export function wardrobeInsights(ratings: Readonly<Record<string, number>>): War
       relatedRatings: 0, affinity: 0, editorialRank: editorialRanks.get(outfitKey(look))! };
   });
   const samples = entries.filter(entry => entry.rating !== undefined);
+  const sampleSizes = samples.map(sample => new Set(sample.garmentIds).size);
+  const samplesByGarment = new Map<string, { index: number; count: number }[]>();
+  samples.forEach((sample, index) => {
+    const counts = new Map<string, number>();
+    for (const id of sample.garmentIds) counts.set(id, (counts.get(id) ?? 0) + 1);
+    for (const [id, count] of counts) {
+      const matches = samplesByGarment.get(id) ?? [];
+      matches.push({ index, count });
+      samplesByGarment.set(id, matches);
+    }
+  });
+  const overlaps = new Uint32Array(samples.length), shared = new Uint32Array(samples.length);
+  const related: number[] = [];
   for (const entry of entries) {
     let weighted = 0, weight = 0;
-    for (const sample of samples) {
+    const ids = new Set(entry.garmentIds);
+    for (const id of ids) {
+      for (const { index, count } of samplesByGarment.get(id) ?? []) {
+        if (!overlaps[index]) related.push(index);
+        overlaps[index] += count;
+        shared[index]++;
+      }
+    }
+    // Preserve sample order so floating-point affinity and tie rankings remain unchanged.
+    related.sort((a, b) => a - b);
+    for (const index of related) {
+      const sample = samples[index], overlap = overlaps[index], intersection = shared[index];
+      overlaps[index] = 0; shared[index] = 0;
       if (sample.key === entry.key) continue;
-      const overlap = sample.garmentIds.filter(id => entry.garmentIds.includes(id)).length;
-      if (!overlap) continue;
-      const similarity = overlap / new Set([...sample.garmentIds, ...entry.garmentIds]).size;
+      const similarity = overlap / (sampleSizes[index] + ids.size - intersection);
       weighted += (sample.rating! - 3) * similarity;
       weight += similarity;
       entry.relatedRatings++;
     }
+    related.length = 0;
     // Shared pieces are tentative evidence about a combination, never a garment ban.
     entry.affinity = weight ? weighted / weight * entry.relatedRatings / (entry.relatedRatings + 3) : 0;
   }

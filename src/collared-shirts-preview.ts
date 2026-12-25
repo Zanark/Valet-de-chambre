@@ -26,4 +26,4 @@ export function fullButtonCollaredPreviewMetadata(recipe: {
 }
 
 export const collaredShirtProductReferenceKind =
-  'Local garment-only supplied-photo raster extraction with disclosed neckline cleanup; colour, unseen fabric and geometry remain approximate. Not a generated studio image or worn-fit photograph.';
+  'Copilot-reviewed AI-generated ironed garment-only product approximation; colour, collar, fabric and geometry remain approximate. Not a photograph of the actual owned garment or a worn-fit photograph.';

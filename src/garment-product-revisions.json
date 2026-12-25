@@ -301,48 +301,156 @@
       "sha256": "530218aff44999df9003a1d44b0b142f3cbc877417a074328e816ca9d569e048"
     },
     "garments/black-white-checked-collared-shirt": {
-      "path": "editorial/garments/black-white-checked-collared-shirt.webp",
-      "sha256": "733b1b1d72847f0bb252b30f0e2d08e47d3162a2058c7b3c0bc4342db32ffef7"
+      "path": "editorial/garments/black-white-checked-collared-shirt-ironed-20261225.webp",
+      "sha256": "7904b3ade6b82e1455dd34c06c36d5b505da91bde89dc22376783c636af79544"
     },
     "garments/washed-blue-snap-collared-shirt": {
-      "path": "editorial/garments/washed-blue-snap-collared-shirt.webp",
-      "sha256": "e4f4dee0667fb4b38f1495c4125e73f727c227c3d3451b8d83afc6bc322d9ebd"
+      "path": "editorial/garments/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+      "sha256": "38a57ba8bc669c5f064f8e0b974e66a53a5a33e3bec32b237872f3b7ef0b908f"
     },
     "garments/transparent/black-white-checked-collared-shirt": {
-      "path": "editorial/garments/transparent/black-white-checked-collared-shirt.webp",
-      "sha256": "642d0db44d3f4b9c926cec0fe1ee038dd79bf0fdaf21c0a3e474363d2417a7fd"
+      "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
+      "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec"
     },
     "garments/transparent/washed-blue-snap-collared-shirt": {
-      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt.webp",
-      "sha256": "9b95d6fa80ded991290455570ab02e064a478aefde1db50023b0f038110c89e7"
+      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
+      "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68"
     },
     "garments/outlined/black-white-checked-collared-shirt": {
-      "path": "editorial/garments/outlined/black-white-checked-collared-shirt.webp",
-      "sha256": "3a10c964b29304895350d8dfbfe06a7b3f685854dc9f05fecf6214e441677231"
+      "path": "editorial/garments/black-white-checked-collared-shirt-ironed-20261225.webp",
+      "sha256": "7904b3ade6b82e1455dd34c06c36d5b505da91bde89dc22376783c636af79544"
     },
     "garments/outlined/washed-blue-snap-collared-shirt": {
-      "path": "editorial/garments/outlined/washed-blue-snap-collared-shirt.webp",
-      "sha256": "3f98439f08c0e42e7e5f42f53106162f9651e5ddda8a5cf98e3720f380d234b9"
+      "path": "editorial/garments/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+      "sha256": "38a57ba8bc669c5f064f8e0b974e66a53a5a33e3bec32b237872f3b7ef0b908f"
     },
     "garments/outlined/berserk-red-graphic-tee": {
-      "path": "editorial/garments/outlined/berserk-red-graphic-tee.webp",
-      "sha256": "73f1225ff7190c0ab061315ad511cefbf1c2bf5d784d2133962dad28c1271fc4"
+      "path": "editorial/garments/ironed-graphic-v2/berserk-red-graphic-tee-both.webp",
+      "sha256": "71175a3ad5704f729b21ccf4ebda8c497ddb24e21e680911459fdf889aa97657"
     },
     "garments/outlined/chainsaw-white-graphic-tee": {
-      "path": "editorial/garments/outlined/chainsaw-white-graphic-tee.webp",
-      "sha256": "845484cb0d373799fb0fa6d215f2168cf9de429d55cb9fac5fc238ca5912e132"
+      "path": "editorial/garments/ironed-graphic-v2/chainsaw-white-graphic-tee-both.webp",
+      "sha256": "f7c881a6ef9dabd40b185e067bbd138526fc39de534067bc7638259cd85cf349"
     },
     "garments/outlined/berserk-monochrome-graphic-tee": {
-      "path": "editorial/garments/outlined/berserk-monochrome-graphic-tee.webp",
-      "sha256": "039cbefc6d5e21560682ca0cd9baa36f1d024773d22c5e81112dcf192e3d9c5b"
+      "path": "editorial/garments/ironed-graphic-v2/berserk-monochrome-graphic-tee-both.webp",
+      "sha256": "4f51e744e230a12b3228ce455843b69db6618a28a76ab2a38323dc28fa08b1ab"
     },
     "garments/outlined/green-red-lineart-graphic-tee": {
-      "path": "editorial/garments/outlined/green-red-lineart-graphic-tee.webp",
-      "sha256": "bf6c966e9bea88fa2bc2e38dc9532928542966e5f6a0e0d24c61f937590a106f"
+      "path": "editorial/garments/ironed-graphic-v2/green-red-lineart-graphic-tee-both-ink-v3.webp",
+      "sha256": "fa1ac6d7382324bd886c14bfc4d86498a9a583ff86fd7f630d35c0e3c3d91340"
     },
     "garments/outlined/van-gogh-skull-graphic-tee": {
-      "path": "editorial/garments/outlined/van-gogh-skull-graphic-tee.webp",
-      "sha256": "82a34e97198edb155fe21a88d4dfd4febe7ab1bee016130892247b48bd0e2aec"
+      "path": "editorial/garments/ironed-graphic-v2/van-gogh-owner-approved-6803ca.png",
+      "sha256": "fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd"
+    },
+    "garments/native/black-white-checked-collared-shirt-ironed-20261225": {
+      "path": "editorial/garments/native/black-white-checked-collared-shirt-ironed-20261225.webp",
+      "sha256": "2dcbc016c4d0fdabcc5e73b7b83fcb1651953ec83989da1f2d0168f984ff61e9"
+    },
+    "garments/black-white-checked-collared-shirt-ironed-20261225": {
+      "path": "editorial/garments/black-white-checked-collared-shirt-ironed-20261225.webp",
+      "sha256": "7904b3ade6b82e1455dd34c06c36d5b505da91bde89dc22376783c636af79544"
+    },
+    "garments/native/washed-blue-snap-collared-shirt-ironed-20261225": {
+      "path": "editorial/garments/native/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+      "sha256": "10578b3db0c339da55e1347ef940971508736fdab463ea3acd6a5c04095eed71"
+    },
+    "garments/washed-blue-snap-collared-shirt-ironed-20261225": {
+      "path": "editorial/garments/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+      "sha256": "38a57ba8bc669c5f064f8e0b974e66a53a5a33e3bec32b237872f3b7ef0b908f"
+    },
+    "garments/berserk-red-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/berserk-red-graphic-tee-both.webp",
+      "sha256": "71175a3ad5704f729b21ccf4ebda8c497ddb24e21e680911459fdf889aa97657"
+    },
+    "garments/transparent/berserk-red-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/berserk-red-graphic-tee-both.webp",
+      "sha256": "71175a3ad5704f729b21ccf4ebda8c497ddb24e21e680911459fdf889aa97657"
+    },
+    "garments/front/berserk-red-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/berserk-red-graphic-tee-front.webp",
+      "sha256": "099d850124155eceb601eac0b1c8b396dc535df3469d024bd8123c6eefe6884a"
+    },
+    "garments/back/berserk-red-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/berserk-red-graphic-tee-back.webp",
+      "sha256": "c060b2ba8510ac60db553584926e33382dd7258b97bda3b70ccc115d1b5d408e"
+    },
+    "garments/chainsaw-white-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/chainsaw-white-graphic-tee-both.webp",
+      "sha256": "f7c881a6ef9dabd40b185e067bbd138526fc39de534067bc7638259cd85cf349"
+    },
+    "garments/transparent/chainsaw-white-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/chainsaw-white-graphic-tee-both.webp",
+      "sha256": "f7c881a6ef9dabd40b185e067bbd138526fc39de534067bc7638259cd85cf349"
+    },
+    "garments/front/chainsaw-white-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/chainsaw-white-graphic-tee-front.webp",
+      "sha256": "aff48532a9c8d1f1f17b97922a608daed32530c944248f90db3656732c8988a3"
+    },
+    "garments/back/chainsaw-white-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/chainsaw-white-graphic-tee-back.webp",
+      "sha256": "b5e02324f32b9a0efbef6fe7b8f0dc75f94ad41ce3bed60e0bb54d8d4ec881af"
+    },
+    "garments/berserk-monochrome-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/berserk-monochrome-graphic-tee-both.webp",
+      "sha256": "4f51e744e230a12b3228ce455843b69db6618a28a76ab2a38323dc28fa08b1ab"
+    },
+    "garments/transparent/berserk-monochrome-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/berserk-monochrome-graphic-tee-both.webp",
+      "sha256": "4f51e744e230a12b3228ce455843b69db6618a28a76ab2a38323dc28fa08b1ab"
+    },
+    "garments/front/berserk-monochrome-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/berserk-monochrome-graphic-tee-front.webp",
+      "sha256": "5c3ccae6919f3d4e6c71be07937fe414289a6020a52ea35de785a99245009c7a"
+    },
+    "garments/back/berserk-monochrome-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/berserk-monochrome-graphic-tee-back.webp",
+      "sha256": "8f6a1983bef332faba660363e68a791296f81bb58493a8ce868aa3108f90fb3a"
+    },
+    "garments/green-red-lineart-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/green-red-lineart-graphic-tee-both-ink-v3.webp",
+      "sha256": "fa1ac6d7382324bd886c14bfc4d86498a9a583ff86fd7f630d35c0e3c3d91340"
+    },
+    "garments/transparent/green-red-lineart-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/green-red-lineart-graphic-tee-both-ink-v3.webp",
+      "sha256": "fa1ac6d7382324bd886c14bfc4d86498a9a583ff86fd7f630d35c0e3c3d91340"
+    },
+    "garments/front/green-red-lineart-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/green-red-lineart-graphic-tee-front-ink-v3.webp",
+      "sha256": "bd286eecc6b7738358315110d45c921d4a2fd223cbd5506e83801f397c63721c"
+    },
+    "garments/back/green-red-lineart-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/green-red-lineart-graphic-tee-back.webp",
+      "sha256": "7651c9429fc8c8d9efcfe9fe943a75d7c5b674e2f277ca22c17ce3e65688059c"
+    },
+    "garments/van-gogh-skull-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/van-gogh-owner-approved-6803ca.png",
+      "sha256": "fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd"
+    },
+    "garments/transparent/van-gogh-skull-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/van-gogh-owner-approved-6803ca.png",
+      "sha256": "fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd"
+    },
+    "garments/front/van-gogh-skull-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/van-gogh-skull-graphic-tee-front.webp",
+      "sha256": "15e4a682c2b8af332bac83a24a3d32c80e6727d3d7f1c9d65712b5351f501996"
+    },
+    "garments/back/van-gogh-skull-graphic-tee": {
+      "path": "editorial/garments/ironed-graphic-v2/van-gogh-skull-graphic-tee-back.webp",
+      "sha256": "4a7304b2dcf6db2c88faf6a99736683ef5d363cfb0ebe86ef71fc9f38b7b191e"
+    },
+    "styles/graphic-tees-meteor-brown-v1": {
+      "path": "editorial/styles/graphic-tees-meteor-brown-v1.png",
+      "sha256": "0645695ffbcb4d07127174aceb26d3f7e4ffe44dd8864040b7dc466715e4c552"
+    },
+    "garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3": {
+      "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
+      "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec"
+    },
+    "garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3": {
+      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
+      "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68"
     }
   },
   "receipts": [
@@ -360,6 +468,7 @@
     "public/editorial/garments/sources/olive-mandarin-full-button-v3.json",
     "public/editorial/garments/sources/open-checked-shackets-v2.json",
     "public/editorial/garments/sources/oversized-checked-shackets-v3.json",
-    "src/graphic-tees-products.json"
+    "src/graphic-tees-products.json",
+    "src/graphic-tees-ironed-products.json"
   ]
 }

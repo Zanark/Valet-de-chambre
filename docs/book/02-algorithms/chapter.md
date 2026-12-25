@@ -11,6 +11,60 @@ predict what happens when two filters have no common result.
 
 ### Measure the lookup you changed
 
+Actual product registration first encounters six stale shirt aliases and
+writes nothing; after repair all seven current products enter all three
+manifests with old rows and URLs retained. That preservation result is distinct
+from test fixture currency. Current curated npm tests still report229passes/
+13failures: ten stale availability/family/PNG/current-path assertions and three
+unchanged5s timeouts. Narrow fast/manifest/Python checks and build/typecheck
+pass, but none turns that curated result green or proves a timeout cause.
+[S260]
+
+The completed graphic template worker now preserves all840identities across
+two native1024×1536photographic bases, separate standalone and Skater looks.
+Zero outside-mask changes test the protected-pixel invariant;14domain cases/
+typecheck/two Edge passes are reported. These checks do not make840dedicated
+editorials or prove exact fabric/back-print geometry, personal fit or unique
+poses. Retain the disclosed source-print/back limitations and unchanged fixed
+Van Gogh product. Earlier unavailable-base scenes remain dated history.
+[S259]
+
+The product registrar applies a different preservation invariant: seven old
+current rows must survive in all three manifest histories when new editions
+become current. Two Node guards pass for the helper, but actual registration
+and build are still next. Do not confuse a guarded writer with an executed
+new public image route, or overwrite historical current URLs to make the
+pending smooth products look already delivered. [S259]
+
+The current shared-piece index preserves all4176Insights rows in their exact
+order across dense, mixed and sparse three-hash comparisons. Today shares one
+Insights snapshot and decorates its sorting once while the recorded result
+remains fresh. Parent reports27related tests passing with unchanged5s
+deadlines. Private warm dense timing improves1079to629ms, but sparse grows
+169to334ms noisily; neither is browser proof or a universal speed guarantee.
+Exact row preservation, fresh recording and measured cost are distinct checks.
+[S258]
+
+The date-order correction also has a source-bound result: ten missing records
+now use the first successful Pages2026-12-25T17:57:08Z/deployment8847820805.
+Seven Collection tests/typecheck pass, parent-reported. This fixes the current
+source data without inventing purchase dates, owner request times or a new
+public deployment. Public sorting still needs its own delivered readback.
+[S258]
+
+Actual fast-public delivery demonstrates why technical and visual evidence
+remain separate. The earlier40product checks identify files and routes, but
+the owner rejects both collared gallery cutouts for white outlines/wrinkles
+and requests proper ironed versions. Two new smooth native garment-product
+masters are generated/reviewed; their new URL integration is not yet deployed
+or accepted. A matching hash cannot settle that appearance requirement. [S257]
+
+Date-added descending has a separate observed failure: it does not bring all
+new garments to the top as the owner expects. An independent worker is fixing
+it; no cause, corrected chronology or passing sorting result is known yet.
+Do not use actual all-ten-ID publication to imply their ordering is correct.
+Keep ordering evidence distinct from presence and asset identity. [S257]
+
 A later owner-directed fast delivery gate changes release timing, not the
 meaning of algorithmic verification. Minimal passing non-garment tests may
 precede a public snapshot; they do not prove garment recipe completeness,

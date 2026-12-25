@@ -1,9 +1,29 @@
 import { describe, expect, it } from 'vitest';
 import { collectionTypes, garmentCollectionType, matchesCollection } from '../src/collection-filters';
 import { getGarment, wardrobe } from '../src/wardrobe';
-import { sortCollection } from '../src/collection-sort';
+import { collectionAddedDates, sortCollection } from '../src/collection-sort';
 
 describe('Collection browsing categories', () => {
+  it('places all ten newly published garments first descending and last among dated garments ascending with stable ties', () => {
+    const newestIds = new Set([
+      'deep-black-straight-jeans', 'sand-cargo-joggers', 'deep-black-carpenter-jeans',
+      'black-white-checked-collared-shirt', 'washed-blue-snap-collared-shirt',
+      'berserk-red-graphic-tee', 'chainsaw-white-graphic-tee', 'berserk-monochrome-graphic-tee',
+      'green-red-lineart-graphic-tee', 'van-gogh-skull-graphic-tee',
+    ]);
+    const original = [...wardrobe];
+    const newest = original.filter(item => newestIds.has(item.id));
+    expect(newest).toHaveLength(10);
+    const descending = sortCollection(wardrobe, 'added', 'desc');
+    const ascending = sortCollection(wardrobe, 'added', 'asc');
+    const ascendingRecorded = ascending.filter(item => collectionAddedDates[item.id]);
+    expect(descending.slice(0, 10)).toEqual(newest);
+    expect(ascendingRecorded.slice(-10)).toEqual(newest);
+    expect(descending.slice(10).every(item => !newestIds.has(item.id))).toBe(true);
+    expect(ascendingRecorded.slice(0, -10).every(item => !newestIds.has(item.id))).toBe(true);
+    expect(wardrobe).toEqual(original);
+    expect([...descending, ...ascending].every(item => original.includes(item))).toBe(true);
+  });
   it('orders newly deployed Mandarin garments by their successful publications rather than leaving them behind older pieces', () => {
     const newest = ['navy-striped-mandarin-shirt', 'baby-pink-textured-mandarin-shirt',
       'mint-mandarin-popover-shirt', 'dark-maroon-mandarin-collar-shirt', 'white-tee'];

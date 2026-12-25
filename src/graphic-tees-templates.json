@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "side": "front",
+  "garments": {
+    "berserk-red-graphic-tee": [
+      { "path": "editorial/graphic-templates/artwork/berserk-red-graphic-tee-front.png", "sha256": "0e76f3c858d0f6e87dd49321eac2caeccf94a589b8f1d181f715505db62b0065", "sourceSHA256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6", "sourceCrop": [86, 350, 299, 502], "box": [414, 355, 185, 225] },
+      { "path": "editorial/graphic-templates/artwork/berserk-red-graphic-tee-sleeve.png", "sha256": "ad68f027ab9723fafea1ac8495d66d2730ef02c209d4699e5c6ebbc18a897a43", "sourceSHA256": "92ada55be04504a5e19b3dec2d825642c8364de4cd0ba66f748779f978b38fe6", "sourceCrop": [382, 357, 450, 480], "box": [695, 431, 32, 62] }
+    ],
+    "chainsaw-white-graphic-tee": [
+      { "path": "editorial/graphic-templates/artwork/chainsaw-white-graphic-tee-front.png", "sha256": "7aad5a1aeba6364576c9c6f3b79bcc6018b51095d3f293178637bd305edaa734", "sourceSHA256": "36cc4ec0fda996271735c57d550f0e1ae891c6b9a56bb1ed4184c94c52deb7a8", "sourceCrop": [268, 326, 364, 452], "box": [465, 350, 106, 135] }
+    ],
+    "berserk-monochrome-graphic-tee": [
+      { "path": "editorial/graphic-templates/artwork/berserk-monochrome-graphic-tee-front.png", "sha256": "de2cb712273a91bbd7a67f7c80ed7376a00df66f9f3fe21aa8781c26897d3e8f", "sourceSHA256": "5f80fda8c187a050ed906e956ea7c05e8e0f1ad92c5ce609acc8ec3fe2b36108", "sourceCrop": [342, 602, 505, 719], "rotationCounterclockwise": 90, "box": [468, 350, 90, 93] }
+    ],
+    "green-red-lineart-graphic-tee": [
+      { "path": "editorial/graphic-templates/artwork/green-red-lineart-graphic-tee-front-ink-v3.png", "sha256": "a32e633f70ba55cf8a36eb29b8d13186ce4e37c634b14cf78dd9d70a7dc4ff3e", "sourceSHA256": "e00d4a88e05cc58460788d4dbca25146a4b8226c4885b5a086d394e30090f4a6", "sourceCrop": [160, 249, 191, 269], "box": [444, 350, 146, 36] }
+    ],
+    "van-gogh-skull-graphic-tee": [
+      { "path": "editorial/graphic-templates/artwork/van-gogh-skull-graphic-tee-front.png", "sha256": "c66048dd9a85f133ae342a34083d93a2cb567de4c0377833984f17638b106319", "sourceSHA256": "fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd", "sourceCrop": [300, 299, 480, 402], "box": [418, 349, 190, 51] }
+    ]
+  }
+}

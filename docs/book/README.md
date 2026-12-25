@@ -2,6 +2,53 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S260 records00:22:59.436+05:30: all seven current products register
+successfully in three manifests after six stale shirt aliases are repaired;
+the first attempt writes nothing, old rows/URLs remain. Build/typecheck,
+seven fast checks/two manifest guards and three shirt/two graphic Python tests
+pass. Required curated current npm tests report229pass/13fail: ten stale
+availability/family/PNG/current-path assertions and three unchanged5s
+timeouts. Priorba60full51825275643 fails five browser jobs; public remains
+minimalba60. Fast-source push is next, not completed; parent repairs remaining
+fixtures/runtime after fast publication. No full-suite green or owner approval.
+
+Living S259 records26December00:10:56.054+05:30: two smooth collared product
+masters/six editions are ready; parent review checks collar closures, checks/
+snaps/two pockets/yokes/crisp straight presentation/no outline. Metadata now
+correctly says Copilot-reviewed, not owner-approved. Five graphic products and
+green v3/38white-ink-pixel correction are ready; fixed Van Gogh remains exact.
+Model worker completes two native1024×1536standalone/skater photographic
+bases covering840graphic identities,14domain/typecheck/two Edge passes and
+zero outside-mask changes—not dedicated editorials/fit/unique-pose proof.
+History-preserving product registrar has two Node guards; actual registration/
+build/public push are next, not completed. Source-print/back limitations and
+earlier publicba60/owner corrections remain visible.
+
+Living S258 records23:54:15.034+05:30: ten missing first-online dates are
+fixed from actual successful Pages17:57:08Z/deployment8847820805; entries
+were inspected, seven Collection tests/typecheck pass, parent-reported.
+Insights retains all4176ordered rows across dense/mixed/sparse hash comparisons;
+Today shares one snapshot/decorates sorting once while recording stays fresh.
+27related tests pass at unchanged5s. Private dense1079→629ms improves, sparse
+169→334ms is noisy/slower—not browser or universal speed proof.
+Owner requests ironed/centered front/back products and models for all five
+graphics, fixing Van Gogh to unchanged `copilot-image-6803ca.png`.
+Rejected squat thumbnail is superseded by a reviewed native rear-view Meteor350
+brown-tank/brown-jogger/Berserk activity thumbnail—not deployed, far shoe
+occluded, motorcycle prop not inventory. Graphic/model workers remain active.
+
+Living S257 records23:38:46.527+05:30: fast51825275630 actually succeeds
+(build52s/deploy24s), and public release-status independently identifies
+ba60e9f7b671f4122cc48bf7e0085920137fc8ad as `minimal-tests`.
+Parent verifies JS/CSS/local-build parity/all ten IDs; full51825275643 remains
+separately monitored.1240public images/314295010bytes verify/prune with
+1397dist/protected-index hashes unchanged,50nested Git stores/185retained
+copies preserved. This technical delivery is not visual acceptance: the owner
+rejects both collared gallery cutouts' white outlines/wrinkles and requests
+proper ironed versions. Two new native smooth product masters are generated/
+reviewed; new URLs are integrating, not deployed. Date-added descending also
+fails the owner's new-item ordering expectation; separate repair is pending.
+
 Living S256 records the owner's23:18:01.987+05:30 delivery-gate correction:
 "how you work right now is seriously slowing me down". The owner explicitly
 authorizes a fast Action deploying latest source after minimal passing

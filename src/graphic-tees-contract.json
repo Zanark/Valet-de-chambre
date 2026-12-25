@@ -12,13 +12,15 @@
   "excluded": ["tucked graphic tee", "Henley inner", "Konoha Leaf inner", "named costume palettes", "hoodie or sweatshirt inner", "shacket or jacket outer", "historical unowned outer studies"],
   "product": {
     "layout": "front-above-back",
+    "layoutOverrides": { "van-gogh-skull-graphic-tee": "front-left-back-right" },
+    "currentEdition": "src/graphic-tees-ironed-products.json",
     "identityCountPerTee": 1,
-    "method": "Local exact supplied print fragments composited onto a reviewed smooth photographic garment-only crew template; not an actual owned-shirt photograph.",
-    "limits": "Print colours and source imperfections are retained, not recoloured or redrawn. Smooth template fabric, seams, sleeve width, collar and back neckline are retained approximations, not recovered owned construction. No size or fibre confirmation. Original photographs, people, hands, hangers, backgrounds and EXIF stay private."
+    "method": "Four new smooth ironed photographic front/back blanks receive supplied source RGB artwork without redraw or recolour. Van Gogh uses the exact owner-approved 6803ca diptych and native lossless half crops only. Current products have no outline; studio photographic backgrounds are retained.",
+    "limits": "Four transferred products retain original source print creases, perspective, resolution and binary-alpha clipping limitations; this is not exact whole-print reconstruction. Fresh smooth blank fabric, seams, sleeve width, collar and separate front/back necklines are approximate, not recovered owned construction. The Van Gogh approved master has no generation, text repair, redraw or recolour. No size or fibre confirmation. Original private photographs, people, hands, hangers, backgrounds and EXIF remain private."
   },
   "preview": {
-    "status": "blocked-no-qualified-print-preserving-base",
-    "family": null,
-    "limits": "Model preview unavailable: no qualified print-preserving Graphic Tees photographic base exists. A plain tee, generic masked recolouring or a source-person crop is not a substitute. Both-side garment boards remain available as arrangements, not worn-fit photographs. Exact existing editorials take priority if registered; editorial load failures stay visible. New dedicated editorials require this exact ordered combination's readable durably saved personal rating of at least 3/5 and separate production authority."
+    "status": "ready-masked-photographic-template",
+    "family": "graphic-tees",
+    "limits": "Reusable fictional-model front previews transfer supplied print RGB through garment-only masks, without redrawing or recolouring artwork. Source creases, resolution and binary ink-edge clipping remain; this is not exact whole-print reconstruction or personal fit. Back artwork remains available in the separate garment references. Exact existing editorials take priority; failed editorials and missing print assets remain visibly failed, never replaced with a plain tee or board. New dedicated editorials still require this exact ordered combination's readable durably saved personal rating of at least 3/5 and separate production authority; these reused templates do not authorize production."
   }
 }

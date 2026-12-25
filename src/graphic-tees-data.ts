@@ -2,11 +2,16 @@ import type { Garment, Outfit } from './wardrobe';
 import type { OnboardedEntry } from './garment-onboarding';
 import contract from './graphic-tees-contract.json' with { type: 'json' };
 import assessments from './graphic-tees-assessments.json' with { type: 'json' };
+import ironedProducts from './graphic-tees-ironed-products.json' with { type: 'json' };
 
 const reviewedCompositions = assessments as OnboardedEntry['compositions'];
 export type GraphicTeeGarment = Omit<Garment, 'model'> & { model: 'graphic-tee' };
 export const graphicTeeIds: ReadonlySet<string> = new Set(contract.garmentIds);
 export const graphicTeesEdition = 'valet-fashion-v56-graphic-tees';
+export const graphicTeesOverviewArt = {
+  name: 'styles/graphic-tees-meteor-brown-v1',
+  alt: 'Graphic Tees Styles thumbnail only: rear three-quarter view of a fictional adult Indian man seated on a parked Royal Enfield Meteor 350 with a brown fuel tank, wearing the untucked black/red Berserk tee and brown cargo joggers. Back print, brown cargo pockets and cuffs, full motorcycle and right shoe visible; far shoe occluded by the motorcycle. Printed artwork and motorcycle are generated approximations. Bike and shoes are display props, not owned inventory. Not an outfit template, exact editorial, personal likeness or fit evidence; no face or pose-uniqueness verification claimed.',
+};
 const facts = [
   ['berserk-red-graphic-tee', 'Black / red Berserk graphic tee', '#202124', 'black', 'Red / black rectangular Berserk chest print, white lettering and red sleeve emblem · Large distinct red / black / white back print'],
   ['chainsaw-white-graphic-tee', 'White Chainsaw graphic tee', '#eeeeec', 'white', 'Small red / black character chest print · Large distinct red / black / pale character back print and red lettering'],
@@ -16,13 +21,15 @@ const facts = [
 ] as const;
 export const graphicTeeProducts: GraphicTeeGarment[] = facts.map(([id, name, color, family, print]) => ({
   id, name, color, family, category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
-  detail: `Explicitly owned · Owner-confirmed oversized half sleeves · ${print} · Graphic tee ALWAYS untucked, standalone or over qualified crew full sleeves with inner tucked · Both realistic garment-only sides share one inventory identity · ${contract.product.method} ${contract.product.limits}`,
+  detail: `Explicitly owned · Owner-confirmed oversized half sleeves · ${print} · Graphic tee ALWAYS untucked, standalone or over qualified crew full sleeves with inner tucked · Both realistic garment-only sides share one inventory identity · ${ironedProducts.garments.find(product => product.id === id)!.limits}`,
 }));
 
 export function graphicTeeImageAlt(id: string): string {
   const product = graphicTeeProducts.find(garment => garment.id === id);
   if (!product) throw new Error('Unknown Graphic Tees product.');
-  return `${product.name}: realistic garment-only front above back, showing both distinct prints on one tee. Local photographic composite; construction approximate.`;
+  const edition = ironedProducts.garments.find(garment => garment.id === id)!;
+  const arrangement = edition.layout === 'front-left-back-right' ? 'front left and back right' : 'front above back';
+  return `${product.name}: realistic garment-only ${arrangement}, showing both distinct prints on one tee. ${edition.limits}`;
 }
 
 export function graphicTeeBottomAllowed(garment: Pick<Garment, 'id' | 'category' | 'model'>): boolean {
