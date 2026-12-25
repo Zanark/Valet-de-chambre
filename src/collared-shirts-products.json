@@ -26,6 +26,12 @@
           "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
           "width": 600,
           "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
+          "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
+          "width": 600,
+          "height": 800
         }
       }
     },
@@ -50,6 +56,12 @@
           "height": 800
         },
         "transparent": {
+          "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
+          "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
           "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
           "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
           "width": 600,

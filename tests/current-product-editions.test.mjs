@@ -52,3 +52,20 @@ test('asset drift or an unknown edition rejects registration before any manifest
     assert.deepEqual(input.files.map(filename => readFileSync(filename, 'utf8')), original);
   } finally { rmSync(input.root, { recursive: true }); }
 });
+
+test('an explicitly admitted new garment is added once while an unknown replacement is refused', () => {
+  const input = fixture();
+  try {
+    const garments = [{ id: 'new-tee', editions: { product: input.edition } }];
+    const revisions = Object.fromEntries(['', 'transparent/', 'outlined/'].map(kind => [`garments/${kind}new-tee`, input.edition]));
+    assert.throws(() => registerCurrentProducts(input.root, garments, revisions), /Missing/);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      registerCurrentProducts(input.root, garments, revisions, new Set(['new-tee']));
+      for (const filename of input.files) {
+        const manifest = JSON.parse(readFileSync(filename, 'utf8'));
+        assert.deepEqual(manifest.garments.map(garment => garment.id), ['test-tee', 'new-tee']);
+        assert.deepEqual(manifest.historicalEditions, []);
+      }
+    }
+  } finally { rmSync(input.root, { recursive: true }); }
+});

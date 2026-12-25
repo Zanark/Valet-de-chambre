@@ -12,7 +12,8 @@ import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { collaredShirtIds } from './collared-shirts-data';
 import { collaredShirtProductReferenceKind, fullButtonCollaredPreviewMetadata } from './collared-shirts-preview';
 import { isGraphicTeeSelection, graphicTeeIds } from './graphic-tees-data';
-import { graphicTeeProductReferenceKind, graphicTeePreviewMetadata } from './graphic-tees-preview';
+import { graphicTeePreviewMetadata } from './graphic-tees-preview';
+import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
@@ -116,7 +117,9 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
             repositoryPath: `public/${editorialPath(name)}`,
             url: url.href,
             revision: revision ?? null,
-            kind: graphicTeeIds.has(garment.id) ? graphicTeeProductReferenceKind : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
+            kind: graphicTeeIds.has(garment.id)
+              ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
+              : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
           },
         };
       }),

@@ -2,6 +2,7 @@ import { outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfi
 import { outfitCatalogue, outfitComposition } from './outfit-catalogue';
 import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
 import { standaloneCosplayFor } from './standalone-cosplay';
+import { graphicTeeIds } from './graphic-tees-data';
 
 type Side = 'left' | 'right';
 
@@ -91,9 +92,11 @@ export class OutfitComparison {
       : outfitBoard(recipe, this.photoFor)}</div>`;
     const pending = Boolean(result.querySelector('.style-preview-pending'));
     const standalone = standaloneCosplayFor(recipe.garmentIds[0]);
+    const styling = recipe.garmentIds.some(id => graphicTeeIds.has(id)) ? recipe.styling
+      : recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling';
     this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? pending ? 'Model preview unavailable / garment references retained' : recipe.cosplayId === 'naruto' || recipe.cosplayId === 'ben-10-alien-force' ? 'Unchanged shared photograph / approximate construction and fit' : 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
-      <p>${recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling'}</p>${model ? outfitTemplateNote(recipe) : ''}${standalone ? `<p>${standalone.note}</p>` : ''}`;
+      <p>${styling}</p>${model ? outfitTemplateNote(recipe) : ''}${standalone ? `<p>${standalone.note}</p>` : ''}`;
     renderOutfitTemplates(result);
   }
 }

@@ -133,7 +133,8 @@ export function snapshot(ids, base = root, readFiles = applicationFiles) {
     const arrays = values.filter(value => Array.isArray(value) && value.length &&
       value.every(entry => entry?.garment && entry?.compositions));
     assert.equal(arrays.length, 1, `Expected exactly one authored entries export: ${path}`);
-    entries.push(...arrays[0].filter(entry => owned.some(item => item.id === entry.garment.id)));
+    entries.push(...arrays[0].filter(entry => additions[entry.garment.id] === path
+      && owned.some(item => item.id === entry.garment.id)));
   }
   const compositions = mergeCompositions(entries);
   for (const key of Object.keys(compositions)) {
@@ -154,11 +155,14 @@ export function snapshot(ids, base = root, readFiles = applicationFiles) {
     const products = {};
     const graphic = additions[id] === 'src/graphic-tees-data.ts';
     const collared = additions[id] === 'src/collared-shirts-data.ts';
+    const revisions = graphic || collared
+      ? JSON.parse(readFileSync(join(base, 'src/garment-product-revisions.json'), 'utf8')).assets : {};
     if (graphic || collared) {
-      const productData = JSON.parse(readFileSync(join(base, `src/${graphic ? 'graphic-tees' : 'collared-shirts'}-products.json`), 'utf8'));
+      const productData = JSON.parse(readFileSync(join(base, `src/${graphic ? 'graphic-tees-sticker' : 'collared-shirts'}-products.json`), 'utf8'));
       const editions = productData.garments.find(item => item.id === id)?.editions;
       assert.ok(editions, `Missing public product manifest for ${id}`);
       for (const [edition, product] of Object.entries(editions)) {
+        if (edition === 'native') continue;
         assert.ok(['opaque', 'transparent', 'outlined', ...(graphic ? ['front', 'back'] : [])].includes(edition));
         assert.ok(typeof product.path === 'string');
         const path = product.path.replace(/^\/Valet-de-chambre\//, '').replace(/^\//, '');
@@ -172,15 +176,19 @@ export function snapshot(ids, base = root, readFiles = applicationFiles) {
     }
     assert.deepEqual(Object.keys(products).sort(), (graphic ? ['opaque', 'transparent', 'outlined', 'front', 'back'] : ['opaque', 'transparent', 'outlined']).sort());
     for (const [edition, product] of Object.entries(products)) {
-      assert.equal(product.path, `public/editorial/garments/${edition === 'opaque' ? '' : `${edition}/`}${id}.webp`,
+      const stem = `garments/${edition === 'opaque' ? '' : `${edition}/`}${id}`;
+      const revision = revisions[stem];
+      const expected = graphic || collared ? revision?.path : `editorial/${stem}.webp`;
+      assert.equal(product.path, `public/${expected}`,
         `Product must retain the exact garment and edition identity: ${id}/${edition}`);
+      if (graphic || collared) assert.equal(product.sha256, revision?.sha256, `Current edition hash differs: ${id}/${edition}`);
       assert.match(product.sha256, hashPattern);
       assert.ok(!lstatSync(join(base, product.path)).isSymbolicLink());
       assert.equal(sha256(readFileSync(join(base, product.path))), product.sha256, `Reviewed product differs: ${product.path}`);
     }
     garments[id] = { garment, module: additions[id], compositions: exact, products,
       preview: collared ? 'blocked-no-qualified-full-button-base'
-        : graphic ? 'blocked-no-qualified-print-preserving-base' : 'existing-photographic-templates' };
+        : graphic ? 'ready-masked-photographic-template' : 'existing-photographic-templates' };
   }
   for (const item of Object.values(garments)) {
     assert.ok(files[item.module], 'Reviewed module must be committed before Actions can qualify it.');

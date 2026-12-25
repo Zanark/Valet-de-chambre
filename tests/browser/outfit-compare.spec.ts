@@ -7,6 +7,7 @@ import { bounds, click, enter, screen, select, setTheme, tool } from './viewport
 for (const width of [1440, 390]) test(`Compare includes every Graphic Tee group and preserves honest unavailable previews at ${width}px`,
   { tag: '@onboarding-inventory' }, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
+    await page.route('**/editorial/graphic-templates/artwork/berserk-red-graphic-tee-front.png', route => route.abort());
     await page.goto('./'); await enter(page);
     const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
@@ -17,9 +18,11 @@ for (const width of [1440, 390]) test(`Compare includes every Graphic Tee group 
     await expect(page.locator('#compare-left option')).toHaveCount(wardrobeCounts.groups);
     const right = await page.locator('#compare-right-result').getAttribute('data-recipe');
     await page.locator('#compare-left').selectOption('berserk-red-graphic-tee--black-cargos--untucked');
-    await expect(page.locator('#compare-left-result .style-preview-pending')).toContainText('Model preview unavailable');
-    await expect(page.locator('#compare-left-copy .compare-kind')).toContainText('Model preview unavailable');
-    await expect(page.locator('#compare-left-result canvas,#compare-left-result img,#compare-left-result .outfit-board')).toHaveCount(0);
+    const result = page.locator('#compare-left-result');
+    await expect(result.locator('[data-template-key]')).toHaveAttribute('data-template-ready', 'failed');
+    await expect(result.locator('.template-error')).toContainText('Photographic preview unavailable');
+    await expect(result.locator('canvas')).toBeHidden();
+    await expect(result.locator('img, .outfit-board')).toHaveCount(0);
     await page.locator('#compare-display').selectOption('board');
     expect(await page.locator('#compare-left-result [data-board-piece]').evaluateAll(pieces =>
       pieces.map(piece => (piece as HTMLElement).dataset.boardPiece))).toEqual(['berserk-red-graphic-tee', 'black-cargos']);

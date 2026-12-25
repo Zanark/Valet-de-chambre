@@ -2,6 +2,8 @@ import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator } from '@playwright/test';
 import registeredTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
+import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
+import graphicProducts from '../../src/graphic-tees-sticker-products.json' with { type: 'json' };
 import { wardrobe } from '../../src/wardrobe';
 import { boardCard, click, enter, explorePiece, setTheme } from './viewport-helpers';
 
@@ -87,16 +89,25 @@ async function expectSmoothHenley(template: Locator, garmentId: string): Promise
   expect(result.shades).toBeGreaterThan(15);
 }
 
-test('all owned default garment references have antialiased white contours and transparent margins', { tag: '@onboarding-inventory' }, async ({ page }) => {
+test('all owned default garment references preserve original contours and current product editions', { tag: '@onboarding-inventory' }, async ({ page }) => {
   test.setTimeout(90000);
   await page.goto('./'); await enter(page);
   const references = await page.locator('#garments [data-garment] img').evaluateAll(images =>
-    images.map(image => (image as HTMLImageElement).src));
+    images.map(image => ({ id: image.closest<HTMLElement>('[data-garment]')!.dataset.garment!,
+      src: (image as HTMLImageElement).src })));
   expect(references).toHaveLength(wardrobeCounts.garments);
-  for (const src of references) {
-    expect(src).toMatch(/\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|reddish-brown-carpenter-jeans-relaxed-v2|olive-green-mandarin-collar-shirt-full-button-v3|(?:blue-ivory|olive-black)-checked-shacket-oversized-open-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+  for (const { id, src } of references) {
+    const graphicEdition = graphicProducts.garments.find(product => product.id === id)?.editions.outlined;
+    const edition = graphicEdition ?? collaredProducts.garments.find(product => product.id === id)?.editions.outlined;
+    if (edition) {
+      const url = new URL(src);
+      expect(url.pathname).toBe(`/Valet-de-chambre/${edition.path}`);
+      expect(url.search).toBe(`?v=${edition.sha256.slice(0, 12)}`);
+    } else {
+      expect(src).toMatch(/\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|reddish-brown-carpenter-jeans-relaxed-v2|olive-green-mandarin-collar-shirt-full-button-v3|(?:blue-ivory|olive-black)-checked-shacket-oversized-open-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+    }
     const pixels = await page.evaluate(async path => {
-      const image = new Image(); image.src = path; await image.decode();
+      const image = new Image(); image.crossOrigin = 'anonymous'; image.src = path; await image.decode();
       const canvas = document.createElement('canvas'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
       const context = canvas.getContext('2d')!; context.drawImage(image, 0, 0);
       const bytes = context.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -107,9 +118,19 @@ test('all owned default garment references have antialiased white contours and t
       }
       return { width: canvas.width, height: canvas.height, white, feather, corner: bytes[3] };
     }, src);
-    expect(pixels).toMatchObject({ width: 600, height: 800, corner: 0 });
-    expect(pixels.white).toBeGreaterThan(500);
-    expect(pixels.feather).toBeGreaterThan(500);
+    if (graphicEdition) {
+      expect(pixels).toMatchObject({ width: graphicEdition.width, height: graphicEdition.height, corner: 0 });
+      expect(pixels.white).toBeGreaterThan(500);
+      expect(pixels.feather).toBeGreaterThan(500);
+    } else if (edition) {
+      expect(pixels).toMatchObject({ width: edition.width, height: edition.height, corner: 0 });
+      expect(pixels.feather).toBeGreaterThan(0);
+      expect(pixels.white).toBeLessThan(500);
+    } else {
+      expect(pixels).toMatchObject({ width: 600, height: 800, corner: 0 });
+      expect(pixels.white).toBeGreaterThan(500);
+      expect(pixels.feather).toBeGreaterThan(500);
+    }
   }
 });
 

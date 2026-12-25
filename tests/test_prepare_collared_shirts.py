@@ -17,15 +17,19 @@ class CollaredShirtProducts(unittest.TestCase):
     def test_public_editions_are_bound_to_reviewed_ironed_rasters_not_private_sources(self):
         manifest = json.loads((ROOT / "src" / "collared-shirts-products.json").read_text(encoding="utf-8"))
         for garment in manifest["garments"]:
+            self.assertEqual(garment["editions"]["outlined"], garment["editions"]["transparent"])
             for name, edition in garment["editions"].items():
                 path = ROOT / "public" / edition["path"]
                 self.assertEqual(sha256(path.read_bytes()).hexdigest(), edition["sha256"])
                 with Image.open(path) as image:
                     self.assertEqual(image.size, (edition["width"], edition["height"]))
                     self.assertEqual(len(image.getexif()), 0)
-                    if name == "transparent":
-                        self.assertEqual(image.convert("RGBA").getchannel("A").getextrema(), (0, 255))
-                        self.assertEqual(image.convert("RGBA").getchannel("A").getpixel((0, 0)), 0)
+                    if name == "outlined":
+                        self.assertIn("A", image.getbands())
+                        alpha = image.getchannel("A")
+                        self.assertEqual(alpha.getpixel((image.width // 2, image.height // 2)), 255)
+                        left, top, right, bottom = alpha.getbbox()
+                        self.assertTrue(0 < left < right < image.width and 0 < top < bottom < image.height)
             self.assertIn("AI-generated ironed", garment["method"])
         self.assertNotIn("copilot-image-", json.dumps(manifest))
 

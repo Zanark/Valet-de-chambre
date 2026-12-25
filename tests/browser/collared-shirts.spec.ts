@@ -2,7 +2,13 @@ import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { collaredShirtIds, collaredShirtsEdition } from '../../src/collared-shirts-data';
 import contract from '../../src/collared-shirts-contract.json' with { type: 'json' };
-import { choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
+import products from '../../src/collared-shirts-products.json' with { type: 'json' };
+import { choosePieces, click, enter, openOptions, openStyle, openTools, tool } from './viewport-helpers';
+
+function cutoutUrl(id: string): string {
+  const { path, sha256 } = products.garments.find(product => product.id === id)!.editions.outlined;
+  return `/Valet-de-chambre/${path}?v=${sha256.slice(0, 12)}`;
+}
 
 for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
   test(`${topId} onboarding full-button Business Casual both hems, denim partners, blocked preview and private exports at ${width}`, async ({ page }) => {
@@ -16,9 +22,11 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
       options.map(option => (option as HTMLOptionElement).value));
     expect(bottomIds.sort()).toEqual([...contract.bottomIdsAtReview].sort());
     await choosePieces(page, topId, 'deep-black-straight-jeans');
+    await expect(page.locator(`#garments [data-garment="${topId}"] img`))
+      .toHaveAttribute('src', cutoutUrl(topId));
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator(`#selected-look [data-selected-piece="${topId}"] img`))
-      .toHaveAttribute('src', new RegExp(`garments/${topId}-ironed-20261225\\.webp\\?v=[a-f0-9]{12}$`));
+      .toHaveAttribute('src', cutoutUrl(topId));
     await expect(page.locator('#look-photo')).toContainText(/model preview (unavailable|not available)/i);
     await expect(page.locator('#look-photo canvas')).toHaveCount(0);
     await click(page, page.locator('#look-rating button.personal-rating'));
@@ -42,12 +50,17 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
         await expect(page.locator('#compare-left-result canvas')).toHaveCount(0);
       }
     }
+    await page.locator('#compare-display').selectOption('board');
+    await expect(page.locator(`#compare-left-result [data-board-piece="${topId}"] img`))
+      .toHaveAttribute('src', cutoutUrl(topId));
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(topId);
     await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(contract.bottomIdsAtReview.length);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     await click(page, page.locator(`[data-open-board="${topId}--deep-black-carpenter-jeans--tucked"]`));
     await expect(page.locator('#board-detail')).toContainText(/full-button|button-through|press-stud/i);
+    await expect(page.locator(`#board-detail [data-board-piece="${topId}"] img`))
+      .toHaveAttribute('src', cutoutUrl(topId));
     const pendingRequest = page.waitForEvent('download');
     await click(page, page.locator('#board-export'));
     const request = JSON.parse(await readFile((await (await pendingRequest).path())!, 'utf8'));
@@ -57,6 +70,8 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     expect(request.template).toBeNull();
     expect(request.modelPreview.status).toBe('blocked-no-qualified-full-button-base');
     expect(request.selection.pieces[0].reference.kind).toContain('AI-generated ironed');
+    const reference = new URL(request.selection.pieces[0].reference.url);
+    expect(reference.pathname + reference.search).toBe(cutoutUrl(topId));
     await click(page, page.locator('#board-close'));
     await openOptions(page); await page.locator('#export-data').click();
     const pending = page.waitForEvent('download');
@@ -72,8 +87,33 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
   });
 }
 
+test('full-button shirt cards in Tools Spending use cutouts with transparent margins', async ({ page }) => {
+  await page.goto('./'); await enter(page);
+  await openTools(page); await tool(page, 'spending');
+  await page.locator('#spending-category').selectOption('colored-shirts');
+  for (const topId of collaredShirtIds) {
+    const image = page.locator(`[data-spending-piece="${topId}"] img`);
+    await expect(image).toHaveAttribute('src', cutoutUrl(topId));
+    const alpha = await image.evaluate(async (element: HTMLImageElement) => {
+      const raster = new Image();
+      raster.crossOrigin = 'anonymous';
+      raster.src = element.src;
+      await raster.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = raster.naturalWidth; canvas.height = raster.naturalHeight;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(raster, 0, 0);
+      return [
+        context.getImageData(0, 0, 1, 1).data[3],
+        context.getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data[3],
+      ];
+    });
+    expect(alpha).toEqual([0, 255]);
+  }
+});
+
 for (const topId of collaredShirtIds) test(`${topId} onboarding missing photographic product remains a visible failure`, async ({ page }) => {
-  await page.route(new RegExp(`${topId}-ironed-20261225\\.webp`), route => route.abort());
+  await page.route(url => url.pathname + url.search === cutoutUrl(topId), route => route.abort());
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();
   await page.locator('#search').fill(topId === collaredShirtIds[0] ? 'checked collared' : 'cotton snap');

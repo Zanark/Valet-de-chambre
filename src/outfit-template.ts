@@ -17,7 +17,7 @@ import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { fullButtonCollaredPreviewPending, fullButtonCollaredPreviewLimits } from './collared-shirts-preview';
-import { graphicTeeArtwork, graphicTeePreviewPending, graphicTeePreviewLimits, graphicTeeTemplateRoute } from './graphic-tees-preview';
+import { graphicTeeArtwork, graphicTeePreviewIssue, graphicTeePreviewPending, graphicTeePreviewLimits, graphicTeeTemplateRoute } from './graphic-tees-preview';
 import { compositeGraphicPrint } from './graphic-print-composite';
 
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
@@ -49,7 +49,7 @@ export function photographicPreviewPending(recipe: OutfitVariant): boolean {
 }
 
 export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
-  if (graphicTeePreviewPending(recipe)) throw new Error(graphicTeePreviewLimits);
+  if (graphicTeePreviewPending(recipe)) throw new Error(graphicTeePreviewIssue(recipe)!);
   const top = getGarment(recipe.garmentIds[0]);
   const graphicRoute = graphicTeeTemplateRoute(recipe);
   if (graphicRoute) {
@@ -230,7 +230,7 @@ export function missingOliveCheckTemplate(recipe: OutfitVariant): string | undef
 
 export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
   if (graphicTeePreviewPending(recipe)) {
-    return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${graphicTeePreviewLimits}</small></span>`;
+    return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${graphicTeePreviewIssue(recipe)}</small></span>`;
   }
   if (fullButtonCollaredPreviewPending(recipe)) {
     return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${fullButtonCollaredPreviewLimits}</small></span>`;
@@ -250,7 +250,7 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
 
 export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (recipe.images) return '';
-  if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewLimits}</span>`;
+  if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewIssue(recipe)}</span>`;
   if (graphicTeeTemplateRoute(recipe)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
   if (fullButtonCollaredPreviewPending(recipe)) return `<span class="template-construction-note">${fullButtonCollaredPreviewLimits}</span>`;
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
@@ -359,13 +359,13 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 
         output.data[offset + channel] = Math.round(source.pixels.data[offset + channel] * (1 - weight) + srgb(Math.max(0, Math.min(1, replacement))) * weight);
       }
     }
-    if (graphicTeeTemplateRoute(recipe)) {
-      const teeMask = source.masks.find(mask => mask.role === (recipe.garmentIds.length === 3 ? 'outer' : 'top'));
-      if (!teeMask) throw new Error('Exact print transfer requires the actual photographed tee mask.');
-      for (const fragment of graphicTeeArtwork(recipe)) {
-        const print = await graphicPrintPixels(fragment.path, fragment.box, width, height);
-        compositeGraphicPrint(output, print, teeMask.pixels);
-      }
+  }
+  if (graphicTeeTemplateRoute(recipe)) {
+    const teeMask = source.masks.find(mask => mask.role === (recipe.garmentIds.length === 3 ? 'outer' : 'top'));
+    if (!teeMask) throw new Error('Exact print transfer requires the actual photographed tee mask.');
+    for (const fragment of graphicTeeArtwork(recipe)) {
+      const print = await graphicPrintPixels(fragment.path, fragment.box, width, height);
+      compositeGraphicPrint(output, print, teeMask.pixels);
     }
   }
   const context = canvas.getContext('2d');

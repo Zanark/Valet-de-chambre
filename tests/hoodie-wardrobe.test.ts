@@ -56,7 +56,7 @@ import { describeOutfit, getGarment, hoodieBottoms, hoodieCombinations, hoodieTo
   outfitGarmentIds, outfitImage, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference,
   ownedCombinations, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours, trouserKind } from '../src/fashion';
-import { fashionReview } from '../src/fashion-score';
+import { fashionReview, fashionReviewIfAvailable } from '../src/fashion-score';
 import { collectionTypes, garmentCollectionType, matchesCollection } from '../src/collection-filters';
 import { boardForOutfit, outfitBoard } from '../src/outfit-boards';
 import { outfitCatalogue } from '../src/outfit-catalogue';
@@ -96,12 +96,15 @@ describe('Hoodie Fever owned construction', () => {
     }
     for (const top of wardrobe.filter(g => g.category === 'top' && g.model !== 'hoodie' && g.model !== 'sweatshirt' && g.id !== 'raimon-jersey')) {
       const candidate = { ...look, topId: top.id };
-      const authored = graphicTeeEntries.find(entry => entry.compositions[outfitKey(candidate)])
-        ?.compositions[outfitKey(candidate)];
-      expect(validOutfit(candidate)).toBe(Boolean(authored));
+      const key = outfitKey(candidate);
+      const graphic = graphicTeeEntries.find(entry => entry.garment.id === top.id);
+      const authored = graphic?.compositions[key];
+      expect(validOutfit(candidate)).toBe(Boolean(authored || graphic?.pendingRecommendations?.[key]));
       if (authored) {
         expect(fashionReview(candidate)).toMatchObject({ edition: authored.assessment.version,
           points: authored.assessment.points, reference: false });
+      } else if (graphic?.pendingRecommendations?.[key]) {
+        expect(fashionReviewIfAvailable(candidate, false)).toBeNull();
       } else expect(() => fashionReview(candidate)).toThrow(/valid wardrobe composition/);
     }
     for (const extra of [{ tuck: 'tucked' }, { layered: true }, { shortSleeveColor: 'charcoal' },
@@ -188,7 +191,9 @@ describe('Hoodie Fever owned construction', () => {
     const joggerLooks = garmentLooks(look.bottomId);
     expect(joggerLooks.filter(outfit => !outfitGarmentIds(outfit).some(id => graphicTeeIds.has(id))))
       .toHaveLength(style.garmentIds.length + wardrobeCounts.sweatshirts + wardrobeCounts.cosplayGreyJoggerLooks);
-    const graphicKeys = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+    const graphicKeys = graphicTeeEntries.flatMap(entry => [
+      ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+    ])
       .filter(key => key.split('--')[1] === look.bottomId);
     expect(joggerLooks.filter(outfit => outfitGarmentIds(outfit).some(id => graphicTeeIds.has(id)))
       .map(outfitKey).sort()).toEqual(graphicKeys.sort());

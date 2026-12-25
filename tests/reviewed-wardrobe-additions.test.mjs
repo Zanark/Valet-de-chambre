@@ -107,11 +107,13 @@ test('real installed Graphic Tee packets retain all 168 exact keys per tee, all 
   const ids = Object.keys(additions);
   const graphicIds = ids.filter(id => additions[id] === 'src/graphic-tees-data.ts');
   const ledger = JSON.parse(readFileSync(join(process.cwd(), 'src', 'graphic-tees-assessments.json'), 'utf8'));
+  const current = JSON.parse(readFileSync(join(process.cwd(), 'src', 'garment-product-revisions.json'), 'utf8')).assets;
   const files = {};
   for (const id of ids) {
     files[additions[id]] = sha256(readFileSync(join(process.cwd(), additions[id])));
     for (const edition of ['opaque', 'transparent', 'outlined', ...(graphicIds.includes(id) ? ['front', 'back'] : [])]) {
-      const path = `public/editorial/garments/${edition === 'opaque' ? '' : `${edition}/`}${id}.webp`;
+      const stem = `garments/${edition === 'opaque' ? '' : `${edition}/`}${id}`;
+      const path = `public/${current[stem]?.path ?? `editorial/${stem}.webp`}`;
       files[path] = sha256(readFileSync(join(process.cwd(), path)));
     }
   }

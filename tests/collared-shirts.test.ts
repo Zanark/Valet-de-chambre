@@ -9,8 +9,10 @@ import { fashionReview } from '../src/fashion-score';
 import { garmentCollectionType } from '../src/collection-filters';
 import { assessPurchase } from '../src/life';
 import { garmentImageName } from '../src/garment-art';
+import { editorialAsset, editorialPath, editorialRevision } from '../src/editorial-assets';
+import { boardForOutfit, outfitBoard } from '../src/outfit-boards';
+import { spendingView } from '../src/spending-ui';
 import products from '../src/collared-shirts-products.json';
-import revisions from '../src/garment-product-revisions.json';
 
 describe('full-button Business Casual integration', () => {
   it('keeps full-button shirts in the existing collared family with all denim partners and canonical hems', () => {
@@ -52,23 +54,24 @@ describe('full-button Business Casual integration', () => {
     }
   });
 
-  it('routes new ironed products through selection, boards and exports without rejected outlines', () => {
+  it('routes the collared products to the transparent ironed raster in Spending and pairing boards', () => {
     for (const product of products.garments) {
       const route = garmentImageName(product.id);
-      expect(route).toBe(`garments/${product.id}-ironed-20261225`);
-      expect(revisions.assets).toHaveProperty(route, {
-        path: product.editions.opaque.path,
-        sha256: product.editions.opaque.sha256,
-      });
-      for (const [prefix, edition] of [
-        ['garments', product.editions.opaque],
-        ['garments/transparent', product.editions.transparent],
-        ['garments/outlined', product.editions.opaque],
-      ] as const) {
-        expect(revisions.assets).toHaveProperty(`${prefix}/${product.id}`, {
-          path: edition.path, sha256: edition.sha256,
-        });
-      }
+      const { outlined, opaque } = product.editions;
+      expect(route).toBe(`garments/outlined/${product.id}`);
+      expect(editorialPath(route)).toBe(outlined.path);
+      expect(editorialRevision(route)).toBe(outlined.sha256.slice(0, 12));
+      const historical = `garments/${product.id}-${product.revision}`;
+      expect(editorialPath(historical)).toBe(opaque.path);
+      expect(editorialRevision(historical)).toBe(opaque.sha256.slice(0, 12));
+      const source = editorialAsset(route);
+      expect(spendingView({}, product.id, 'colored-shirts', 'all', () => undefined, true, ''))
+        .toContain(`<img src="${source}"`);
+      const recipe = boardForOutfit({ topId: product.id, bottomId: 'deep-black-carpenter-jeans', tuck: 'tucked' })!;
+      expect(outfitBoard(recipe, () => undefined)).toContain(`<img src="${source}"`);
+      expect(recipe.board.pieces[0]).toEqual({ garmentId: product.id, image: {
+        repositoryPath: `public/${outlined.path}`, webPath: outlined.path, revision: outlined.sha256.slice(0, 12),
+      } });
     }
     expect(garmentImageName('deep-black-collared-popover-shirt'))
       .toBe('garments/outlined/deep-black-collared-popover-shirt');
@@ -76,7 +79,7 @@ describe('full-button Business Casual integration', () => {
   });
 
   it('exports exact order, hem, reviewed score and truthful ironed-product/blocked-preview metadata', () => {
-    for (const topId of collaredShirtIds) for (const tuck of ['tucked', 'untucked'] as const) {
+    for (const { id: topId, editions } of products.garments) for (const tuck of ['tucked', 'untucked'] as const) {
       const look = { topId, bottomId: 'deep-black-carpenter-jeans', tuck };
       const request = combinationRequest([look.topId, look.bottomId],
         'https://zanark.github.io/Valet-de-chambre/', undefined, look);
@@ -85,8 +88,10 @@ describe('full-button Business Casual integration', () => {
       expect(request.assessment?.edition).toBe(collaredShirtsEdition);
       expect(request.template).toBeNull();
       expect(request.selection.pieces[0].reference.kind).toContain('AI-generated ironed');
-      expect(request.selection.pieces[0].reference.url)
-        .toMatch(/garments\/[^/]+-ironed-20261225\.webp\?v=[a-f0-9]{12}$/);
+      expect(request.selection.pieces[0].reference).toMatchObject({
+        repositoryPath: `public/${editions.outlined.path}`,
+        url: `https://zanark.github.io/Valet-de-chambre/${editions.outlined.path}?v=${editions.outlined.sha256.slice(0, 12)}`,
+      });
       expect(request).toHaveProperty('modelPreview.status', 'blocked-no-qualified-full-button-base');
     }
   });

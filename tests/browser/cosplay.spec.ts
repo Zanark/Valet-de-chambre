@@ -359,7 +359,9 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
   expect(classicChoices[0]).toMatchObject({ key: classicKey, personalRating: 4,
     outfit: { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' } });
   expect(classicChoices.some(choice => choice.outfit.topId === 'charcoal-tee')).toBe(false);
-  const graphicKeys = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+  const graphicKeys = graphicTeeEntries.flatMap(entry => [
+    ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+  ])
     .filter(key => key.split('--')[1] === 'green-cargo-joggers');
   const graphicChoices = greenChoices.filter(choice => graphicKeys.includes(choice.key));
   expect(graphicChoices.map(choice => choice.key).sort()).toEqual([...graphicKeys].sort());
@@ -371,9 +373,10 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
     expect(choice.outfit.outerId).toBeUndefined();
     expect(choice.personalRating).toBeNull();
     expect(choice.artworkAvailable).toBe(false);
-    expect(choice.template).toBeNull();
-    expect(choice.modelPreview).toMatchObject({ status: 'blocked-no-qualified-print-preserving-base',
-      family: null, sourcePhoto: null, graphicTeeHem: 'untucked',
+    const family = choice.outfit.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+    expect(choice.template).toMatchObject({ style: family, generatedImageFiles: 0 });
+    expect(choice.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
+      family, graphicTeeHem: 'untucked', printPreserving: true,
       innerHem: choice.outfit.layered ? 'tucked' : null, generatedImageFiles: 0 });
   }
   expect(handoff.imageCoverage.combinations.filter((look: { cosplayId: string | null }) =>

@@ -90,6 +90,15 @@ These are different source photographs, not recolouring or mirroring one
 universal model. Existing source photographs and garment masks are reused;
 only16 small trouser masks and a registry are added.
 
+The lavender Gojo oversized tee is the sixth Graphic Tee. It uses the same
+24 bottoms and six qualified crew inners: 24 standalone looks and 144 crew
+layers. The graphic tee always stays untucked; only the inner is tucked.
+The reusable model preview carries the small front print, while the
+garment-only reference also shows the larger Gojo ORA ORA back print.
+The 168 exact keys enter independent Fashion Scoring as pending, without
+inheriting the five earlier tees’ 840 authored assessments or adding any
+dedicated editorials.
+
 The browser decodes a photograph and its masks, measures masked luminance,
 and applies the selected garment colour while retaining photographic shading.
 Pixels outside all masks stay exactly unchanged. Smooth-layer masks separate

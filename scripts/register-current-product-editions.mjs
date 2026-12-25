@@ -3,9 +3,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export function registerCurrentProducts(root, garments, revisions) {
+export function registerCurrentProducts(root, garments, revisions, additions = new Set()) {
   const publicRoot = resolve(root, 'public');
-  const sourceFor = garment => garment.generatedBlank ?? garment.editions.native ?? garment.editions.product;
+  const sourceFor = garment => garment.generatedBlank ?? garment.editions.native ?? garment.editions.opaque ?? garment.editions.product;
   const verify = edition => {
     const path = resolve(publicRoot, edition.path);
     if (!path.startsWith(publicRoot + sep)
@@ -21,7 +21,7 @@ export function registerCurrentProducts(root, garments, revisions) {
     const assetPath = edition => relative(directory, resolve(publicRoot, edition.path)).split(sep).join('/');
     for (const garment of garments) {
       const index = manifest.garments.findIndex(entry => entry.id === garment.id);
-      if (index < 0 || manifest.garments.filter(entry => entry.id === garment.id).length !== 1) {
+      if (index < 0 ? !additions.has(garment.id) : manifest.garments.filter(entry => entry.id === garment.id).length !== 1) {
         throw new Error(`Missing or duplicated current product identity: ${garment.id}`);
       }
       const alias = `garments/${kind ? kind + '/' : ''}${garment.id}`;
@@ -31,12 +31,12 @@ export function registerCurrentProducts(root, garments, revisions) {
       const source = sourceFor(garment);
       verify(edition); verify(source);
       const previous = manifest.garments[index];
-      if ((previous.sha256 !== edition.sha256 || previous.path !== assetPath(edition))
+      if (previous && (previous.sha256 !== edition.sha256 || previous.path !== assetPath(edition))
         && !historical.some(entry => entry.id === previous.id && entry.path === previous.path && entry.sha256 === previous.sha256)) {
         historical.push(previous);
       }
       const { editions: _, width: _width, height: _height, generatedBlank, ...metadata } = garment;
-      manifest.garments[index] = {
+      manifest.garments[index < 0 ? manifest.garments.length : index] = {
         ...metadata, ...edition,
         ...(generatedBlank ? { generatedBlank: { ...generatedBlank, path: assetPath(generatedBlank) } } : {}),
         path: assetPath(edition),
@@ -68,10 +68,8 @@ export function registerCurrentProducts(root, garments, revisions) {
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const root = process.cwd();
   const read = filename => JSON.parse(readFileSync(resolve(root, filename), 'utf8'));
-  const garments = [
-    ...read(resolve('src', 'graphic-tees-ironed-products.json')).garments,
-    ...read(resolve('src', 'collared-shirts-products.json')).garments,
-  ];
-  const files = registerCurrentProducts(root, garments, read(resolve('src', 'garment-product-revisions.json')).assets);
+  const graphic = read(resolve('src', 'graphic-tees-sticker-products.json'));
+  const garments = [...graphic.garments, ...read(resolve('src', 'collared-shirts-products.json')).garments];
+  const files = registerCurrentProducts(root, garments, read(resolve('src', 'garment-product-revisions.json')).assets, new Set(graphic.additions));
   console.log(`Registered ${garments.length} current product identities in ${files.length} manifests; historical rows and image bytes retained.`);
 }

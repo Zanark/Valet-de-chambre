@@ -3,29 +3,35 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import products from '../src/graphic-tees-ironed-products.json' with { type: 'json' };
+import stickerProducts from '../src/graphic-tees-sticker-products.json' with { type: 'json' };
 import { editorialPath, editorialRevision } from '../src/editorial-assets';
-import { graphicTeeImageAlt, graphicTeesOverviewArt } from '../src/graphic-tees-data';
+import { graphicTeeIds, graphicTeeImageAlt, graphicTeesOverviewArt } from '../src/graphic-tees-data';
 import { fashionDirections } from '../src/fashion';
 
 const digest = (path: string) => createHash('sha256').update(readFileSync(join('public', path))).digest('hex');
 
 describe('Ironed Graphic Tees immutable product and Styles routing', () => {
-  it('routes every product/side alias to the new unoutlined bytes, without changing identities', () => {
+  it('preserves each historical ironed raster and routes all active aliases to the current sticker editions', () => {
     for (const garment of products.garments) {
-      for (const [directory, edition] of [
-        ['', 'product'], ['outlined/', 'product'], ['transparent/', 'product'],
-        ['front/', 'front'], ['back/', 'back'],
-      ] as const) {
-        const asset = garment.editions[edition];
-        const logical = `garments/${directory}${garment.id}`;
-        expect(editorialPath(logical)).toBe(asset.path);
-        expect(editorialRevision(logical)).toBe(asset.sha256.slice(0, 12));
+      for (const asset of Object.values(garment.editions)) {
         expect(digest(asset.path)).toBe(asset.sha256);
         expect(asset.path).toContain('ironed-graphic-v2');
       }
     }
-    expect(graphicTeeImageAlt('berserk-red-graphic-tee')).toContain('front above back');
-    expect(graphicTeeImageAlt('van-gogh-skull-graphic-tee')).toContain('front left and back right');
+    expect(new Set(stickerProducts.garments.map(garment => garment.id))).toEqual(graphicTeeIds);
+    for (const garment of stickerProducts.garments) {
+      for (const [directory, edition] of [
+        ['', 'opaque'], ['outlined/', 'outlined'], ['transparent/', 'transparent'],
+        ['front/', 'front'], ['back/', 'back'],
+      ] as const) {
+        const current = garment.editions[edition];
+        const logical = `garments/${directory}${garment.id}`;
+        expect(digest(current.path)).toBe(current.sha256);
+        expect(editorialPath(logical)).toBe(current.path);
+        expect(editorialRevision(logical)).toBe(current.sha256.slice(0, 12));
+      }
+      expect(graphicTeeImageAlt(garment.id)).toContain('front left and back right');
+    }
   });
   it('retains the approved Van Gogh master without repainting or colour/text corrections', () => {
     const garment = products.garments.find(product => product.id === 'van-gogh-skull-graphic-tee')!;

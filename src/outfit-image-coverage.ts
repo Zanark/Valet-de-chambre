@@ -11,7 +11,7 @@ import { konohaLeafId } from './konoha-leaf-data';
 import { blueIvoryCheckId, blueIvoryBottom } from './blue-ivory-check';
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { fullButtonCollaredPreviewMetadata } from './collared-shirts-preview';
-import { graphicTeeCombinations } from './graphic-tees-data';
+import { graphicTeeCombinations, isGraphicTeeSelection } from './graphic-tees-data';
 import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
@@ -46,6 +46,8 @@ export function outfitImageCoverage(includeRetired = false) {
       ? { styling: hem && !standaloneHems(standalone).includes(hem)
         ? `Historical ${hem} styling, retired from current choices. Preserved for private-record recovery only.`
         : standalone.styling }
+      : match && isGraphicTeeSelection(match.outfit)
+      ? { styling: match.outfit.layered ? 'Crew inner tucked / graphic tee outer untucked' : 'Graphic tee untucked' }
       : match && isCosplayOutfit(match.outfit)
       ? { outerId: garmentIds[1]!, styling: `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${hem}` }
       : garmentIds.length === 2 && garmentIds[0] === oliveCheckStyle.garment.id

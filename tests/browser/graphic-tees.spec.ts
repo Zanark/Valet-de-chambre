@@ -1,13 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import contract from '../../src/graphic-tees-contract.json' with { type: 'json' };
-import { graphicTeeGarmentIds, graphicTeeProducts, graphicTeesEdition } from '../../src/graphic-tees-data';
+import { gojoGraphicTeeId, graphicTeeGarmentIds, graphicTeeProducts, graphicTeesEdition } from '../../src/graphic-tees-data';
+import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import artwork from '../../src/graphic-tees-templates.json' with { type: 'json' };
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { boardCard, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
 
-for (const topId of contract.garmentIds) for (const width of [1440, 390]) {
+for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) for (const width of [1440, 390]) {
   test(`${topId} onboarding Graphic Tees untucked print-safe boards and exact exports at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -17,8 +18,9 @@ for (const topId of contract.garmentIds) for (const width of [1440, 390]) {
     expect(await style.locator('[data-gallery-tuck=tucked]').count()).toBe(0);
     await choosePieces(page, topId, 'deep-black-straight-jeans');
     await page.locator('.panel-tabs [data-panel=preview]').click();
-    await expect(page.locator(`#selected-look [data-selected-piece="${topId}"] img`))
-      .toHaveAttribute('src', new RegExp(`${topId}.*\\.webp\\?v=[a-f0-9]{12}$`));
+    const product = page.locator(`#selected-look [data-selected-piece="${topId}"] img`);
+    await expect(product).toHaveAttribute('src', new RegExp(`${topId}.*\\.(?:webp|png)\\?v=[a-f0-9]{12}$`));
+    await expect(product).toHaveAttribute('alt', /front left and back right/);
     await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     await expect(page.locator('#look-photo canvas')).toHaveCount(1);
     await click(page, page.locator('#look-rating button.personal-rating'));
@@ -40,6 +42,10 @@ for (const topId of contract.garmentIds) for (const width of [1440, 390]) {
       await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
       await expect(page.locator('#compare-left-result canvas')).toHaveCount(1);
     }
+    if (topId === gojoGraphicTeeId) {
+      await page.locator('#compare-left').selectOption(`white-tee--${topId}--sand-cargo-joggers--tucked`);
+      await expect(page.locator('#compare-left-copy')).toContainText('Crew inner tucked / graphic tee outer untucked');
+    }
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(topId);
     await expect(page.locator('#boards-count')).toContainText(`${expected.length} of`);
@@ -51,7 +57,9 @@ for (const topId of contract.garmentIds) for (const width of [1440, 390]) {
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       const look = outfitCatalogue().flatMap(group => group.variants).find(recipe => recipe.key === key)!.outfit!;
       expect(request.selection.garmentIds).toEqual(graphicTeeGarmentIds(look));
-      expect(request.assessment.edition).toBe(graphicTeesEdition);
+      if (topId === gojoGraphicTeeId) {
+        expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
+      } else expect(request.assessment.edition).toBe(graphicTeesEdition);
       expect(request.template.generatedImageFiles).toBe(0);
       expect(request.modelPreview.status).toBe('ready-masked-photographic-template');
       expect(request.modelPreview.graphicTeeHem).toBe('untucked');
@@ -65,17 +73,18 @@ for (const topId of contract.garmentIds) for (const width of [1440, 390]) {
     const choices = handoff.outfitChoices.filter((choice: { outfit: { topId: string; shortSleeveColor?: string } }) =>
       choice.outfit.topId === topId || choice.outfit.shortSleeveColor === `owned-${topId}`);
     expect(choices).toHaveLength(expected.length);
-    expect(choices.every((choice: { fashionAssessment: { edition: string } }) =>
-      choice.fashionAssessment.edition === graphicTeesEdition)).toBe(true);
+    expect(choices.every((choice: { fashionAssessment: { edition: string } | null }) => topId === gojoGraphicTeeId
+      ? choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric
+      : choice.fashionAssessment?.edition === graphicTeesEdition)).toBe(true);
     expect(handoff.imageCoverage.combinations.filter((entry: { garmentIds: string[] }) => entry.garmentIds.includes(topId)))
       .toHaveLength(expected.length);
   });
 }
-    test('all five Graphic Tees transfer supplied front ink only inside native photographic masks', async ({ page }) => {
+    test('all six Graphic Tees transfer supplied front ink only inside native photographic masks', async ({ page }) => {
       test.setTimeout(120000);
       await page.goto('./'); await enter(page);
       await page.getByRole('button', { name: 'Compare', exact: true }).click();
-      for (const id of contract.garmentIds) for (const layered of [false, true]) {
+      for (const id of [...contract.garmentIds, gojoGraphicTeeId]) for (const layered of [false, true]) {
         const base = photoTemplates[layered ? 'graphic-tees-skater' : 'graphic-tees-standalone'];
         await page.locator('#compare-left').selectOption(layered ? `white-tee--${id}--black-cargos--tucked` : `${id}--black-cargos--untucked`);
         const template = page.locator('#compare-left-result [data-template-key]');
@@ -131,8 +140,8 @@ for (const topId of contract.garmentIds) for (const width of [1440, 390]) {
       await expect(template.locator('.template-error')).toBeVisible();
       await expect(template.locator('img, svg')).toHaveCount(0);
     });
-for (const topId of contract.garmentIds) test(`${topId} onboarding missing both-side product remains visible`, async ({ page }) => {
-  await page.route(new RegExp(`${topId}.*\\.webp`), route => route.abort());
+for (const topId of [...contract.garmentIds, gojoGraphicTeeId]) test(`${topId} onboarding missing both-side product remains visible`, async ({ page }) => {
+  await page.route(new RegExp(`${topId}.*\\.(?:webp|png)`), route => route.abort());
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();
   await page.locator('#search').fill(graphicTeeProducts.find(product => product.id === topId)!.name);

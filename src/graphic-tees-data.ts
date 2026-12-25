@@ -1,12 +1,15 @@
-import type { Garment, Outfit } from './wardrobe';
+import type { Garment, Outfit, Recommendation } from './wardrobe';
 import type { OnboardedEntry } from './garment-onboarding';
 import contract from './graphic-tees-contract.json' with { type: 'json' };
 import assessments from './graphic-tees-assessments.json' with { type: 'json' };
 import ironedProducts from './graphic-tees-ironed-products.json' with { type: 'json' };
+import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
 
 const reviewedCompositions = assessments as OnboardedEntry['compositions'];
 export type GraphicTeeGarment = Omit<Garment, 'model'> & { model: 'graphic-tee' };
-export const graphicTeeIds: ReadonlySet<string> = new Set(contract.garmentIds);
+export const gojoGraphicTeeId = 'lavender-gojo-graphic-tee';
+// The contract's five reviewed IDs also anchor the immutable legacy asset and assessment fixtures.
+export const graphicTeeIds: ReadonlySet<string> = new Set([...contract.garmentIds, gojoGraphicTeeId]);
 export const graphicTeesEdition = 'valet-fashion-v56-graphic-tees';
 export const graphicTeesOverviewArt = {
   name: 'styles/graphic-tees-meteor-brown-v1',
@@ -19,15 +22,22 @@ const facts = [
   ['green-red-lineart-graphic-tee', 'Black green / red line-art graphic tee', '#202124', 'black', 'Tiny green front lettering · Distinct large red back headline above white line-art'],
   ['van-gogh-skull-graphic-tee', 'Black Van Gogh skull graphic tee', '#202124', 'black', 'White Vincent van Gogh front lettering · Distinct cream text arch, skull and blue flowers with white back lettering'],
 ] as const;
-export const graphicTeeProducts: GraphicTeeGarment[] = facts.map(([id, name, color, family, print]) => ({
+const reviewedProducts: GraphicTeeGarment[] = facts.map(([id, name, color, family, print]) => ({
   id, name, color, family, category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
   detail: `Explicitly owned · Owner-confirmed oversized half sleeves · ${print} · Graphic tee ALWAYS untucked, standalone or over qualified crew full sleeves with inner tucked · Both realistic garment-only sides share one inventory identity · ${ironedProducts.garments.find(product => product.id === id)!.limits}`,
 }));
+const gojo: GraphicTeeGarment = {
+  id: gojoGraphicTeeId, name: 'Lavender Gojo oversized graphic tee', color: '#b7a4d3', family: 'lilac',
+  category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
+  detail: 'Owned lavender oversized tee · Smooth body · Short sleeves · Crew neck · Small wearer-left chest graphic on the front · Larger white, ivory and purple Gojo ORA ORA back print · Always untucked, alone or over a tucked qualified crew full sleeve · Size and fibre unknown',
+};
+export const graphicTeeProducts = [...reviewedProducts, gojo];
 
 export function graphicTeeImageAlt(id: string): string {
   const product = graphicTeeProducts.find(garment => garment.id === id);
   if (!product) throw new Error('Unknown Graphic Tees product.');
-  const edition = ironedProducts.garments.find(garment => garment.id === id)!;
+  const edition = stickerProducts.garments.find(garment => garment.id === id);
+  if (!edition) throw new Error(`Missing current Graphic Tees product: ${id}`);
   const arrangement = edition.layout === 'front-left-back-right' ? 'front left and back right' : 'front above back';
   return `${product.name}: realistic garment-only ${arrangement}, showing both distinct prints on one tee. ${edition.limits}`;
 }
@@ -50,15 +60,19 @@ export function isGraphicTeeSelection(value: unknown): boolean {
       && (outfit.tuck === undefined || outfit.tuck === 'untucked');
   }
   return contract.innerIdsAtReview.includes(String(outfit.topId)) && outfit.layered === true
-    && outfit.tuck === undefined && contract.garmentIds.some(id => outfit.shortSleeveColor === `owned-${id}`);
+    && outfit.tuck === undefined && typeof outfit.shortSleeveColor === 'string'
+    && outfit.shortSleeveColor.startsWith('owned-') && graphicTeeIds.has(outfit.shortSleeveColor.slice('owned-'.length));
 }
-export function graphicTeeCombinations(): Outfit[] {
-  return contract.garmentIds.flatMap(topId => contract.bottomIdsAtReview.flatMap(bottomId => [
+function combinationsForTee(topId: string): Outfit[] {
+  return contract.bottomIdsAtReview.flatMap(bottomId => [
     { topId, bottomId, tuck: 'untucked' as const },
     ...contract.innerIdsAtReview.map(inner => ({
       topId: inner, bottomId, layered: true, shortSleeveColor: `owned-${topId}`,
     } as Outfit)),
-  ]));
+  ]);
+}
+export function graphicTeeCombinations(): Outfit[] {
+  return [...graphicTeeIds].flatMap(combinationsForTee);
 }
 export function graphicTeeKey(outfit: Outfit): string {
   if (!isGraphicTeeSelection(outfit)) throw new Error('Unsupported Graphic Tees selection.');
@@ -70,8 +84,27 @@ export function graphicTeeGarmentIds(outfit: Outfit): string[] {
     ? [outfit.topId, outfit.shortSleeveColor!.slice('owned-'.length), outfit.bottomId]
     : [outfit.topId, outfit.bottomId];
 }
-export const graphicTeeEntries = graphicTeeProducts.map(garment => ({
-  garment,
-  compositions: Object.fromEntries(Object.entries(reviewedCompositions).filter(([key]) =>
-    key.startsWith(`${garment.id}--`) || key.endsWith(`--owned-${garment.id}`))),
-})) satisfies { garment: GraphicTeeGarment; compositions: OnboardedEntry['compositions'] }[];
+export const graphicTeeEntries: OnboardedEntry[] = [
+  ...reviewedProducts.map(garment => ({
+    garment,
+    compositions: Object.fromEntries(Object.entries(reviewedCompositions).filter(([key]) =>
+      key.startsWith(`${garment.id}--`) || key.endsWith(`--owned-${garment.id}`))),
+  })),
+  {
+    garment: gojo,
+    compositions: {},
+    pendingRecommendations: Object.fromEntries(combinationsForTee(gojo.id).map(outfit => {
+      const bottom = outfit.bottomId.replaceAll('-', ' ');
+      const inner = outfit.layered ? outfit.topId.replaceAll('-', ' ') : null;
+      return [graphicTeeKey(outfit), {
+        title: `${gojo.name}${inner ? ` over ${inner}` : ''} / ${bottom}`,
+        mood: 'statement', score: 0, status: 'held',
+        reason: inner
+          ? 'The oversized lavender tee stays untucked over a tucked crew inner. The small front graphic and the bolder back print create different focal points.'
+          : 'The oversized lavender tee stays untucked. The small chest graphic keeps the front quieter than the bold back print.',
+        principle: 'Untucked graphic tee styling with the exact selected owned pieces',
+        focalPoint: 'Small chest graphic in front and larger Gojo ORA ORA print on the back',
+      } satisfies Omit<Recommendation, keyof Outfit>];
+    })),
+  },
+];
