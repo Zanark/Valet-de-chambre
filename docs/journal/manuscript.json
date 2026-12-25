@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v230-the-browser-stage-never-began",
+  "edition": "v232-the-fixture-could-not-load",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-25T22:10:05.437+05:30",
-  "scopeNote": "Current v230 cutoff22:10:05.437+05:30: actual hosted test-only51813652372 reports227pass/fivefail, no browser stage. Website51813578482 retains original selector failure; locally committed792279f unpushed. Parent repairs life partner order/35carpenter graphic joins/pending previews, caches independent garment looks/incremental checked-sleeve export. Targeted38cases37pass; remaining life-order assertion corrected afterward, no later complete rerun inferred. Scoped sweatshirt exhaustive2441ms/olive export2434ms/new export independence2074ms.14adapter guards restore168pertee/840total; invalid24pertee packet retained privately/not published. No new Pages or completed hosted/browser qualification; no localhost reopened. Preserve all255prior scenes/sources/coverage, original S240/v222 release/frozen PDF/37-diagram/shared-Mesh/paused-pose/human-appearance boundaries. Source-only documentation update, no docs-lane host/test/commit/push/dispatch/render/context/social/tracking action; private diagnostics excluded from rendering.",
+  "cutoff": "2026-12-25T22:32:25.722+05:30",
+  "scopeNote": "Current v232 source cutoff22:32:25.722+05:30 reconciles the existing22:30:46.604scene without adding a scene: exact logs independently confirm bothc248test-only51816630879/reviewed publish51816630683 completed234domain tests across27files, then failed environment browser collection on missing collared-fixture JSON type attribute. Parent import repair/typecheck pass and no-host Playwright collection379cases49files/alltenIDs29exact cases, not browser passes. Independent Website51816567577 originalAction12failed29passed; historical fixture excludes only two later denim additions, new real-current regression requires four exact hems, Action42/42pass with no runtime/controller/deadline/retry/gate change. Guided tutorial51816567928 succeeds independently. Successful successor/Pages/public delivery pending. Preserve all257prior scenes/sources/coverage, original S240/v222/frozen PDFs/37-diagram/shared-Mesh/paused-pose/human-appearance limits and public-only/no owner's-PC localhost. No docs-lane host/test/commit/push/dispatch/render/frozen-input/context/social/tracking action.",
   "sources": [
+    {
+      "id": "the-fixture-could-not-load",
+      "path": "docs/book/SOURCES.md",
+      "description": "S253; parent22:30:46.604+05:30 handoff, count reconciliation22:32:25.722+05:30. Exact logs independently confirm bothc248test-only51816630879/reviewed publish51816630683 completed234domain tests across27files before failing environment browser collection because collared-shirts.spec.ts JSON import lacks type attribute. Parent adds with { type: 'json' }; typecheck passes, no-host Playwright discovery379cases49files/alltenIDs29exact cases, not browser passes. Independent Website51816567577 originalAction12failed29passed; historical fixture excludes only two later denim additions and real-current admission regression proves four new exact hems still required; npm run test:action42/42passes. No runtime/controller/deadline/retry/gate changes. Guided tutorial51816567928 succeeds independently; successor/Pages/public outcome pending. Parent-reported/log-confirmed, no docs-lane execution/frozen change."
+    },
+    {
+      "id": "the-complete-packet-joined-the-queue",
+      "path": "docs/book/SOURCES.md",
+      "description": "S252; parent22:15:46.127+05:30 handoff. Repair5fdd8ca committed; complete packet/sourcec2488377c74ed15dda30e6ab93061f8add1cdd8b pushed/remote-verified. Packet SHA-256 e50de175c086217979040a462cfca21bc308f073583e95b585e4df9d3c5b405c; output SHA-256 0dc571e298ca41b6a3c5c000fc6db8b905434f2ccd284dde97232603e9cbc335.1643source files/40product editions verified; each graphic168/840total, bottom scopes258/51/169, shirts22each. All27Actions guards/typecheck pass; life corrected assertion1pass after37/38targeted, not a new full rerun. No-host scoped cold1506ms/warm166/rolled223 versus prior rolled1482;99Konoha27.6ms/counts unchanged. Test-only51816630879 and reviewed publish51816630683 dispatched exactc248/current queued; public remains old until verified. Parent-reported, no docs-lane execution/frozen change."
+    },
     {
       "id": "the-browser-stage-never-began",
       "path": "docs/book/SOURCES.md",
@@ -1096,6 +1106,18 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-the-fixture-could-not-load"],
+      "locator": "Actual two failed exact-source runs, missing JSON attribute/collection-only repair and separate historical guard/tutorial outcomes",
+      "note": "Preserve all257earlier scenes and run failures. Both failed runs completed234domain tests across27files; discovery379/49and29exact cases are not browser passes, tutorial success not garment release qualification.",
+      "sourceId": "the-fixture-could-not-load"
+    },
+    {
+      "entryIds": ["vdc-the-complete-packet-joined-the-queue"],
+      "locator": "Committed/pushed complete exact-source packet, verified scopes/hashes, separate passing checks/scoped timings and new queued run identities",
+      "note": "Preserve all256prior scenes and invalid packet; current queued dispatches are not hosted/Pages/public success. No full38-case rerun or generalized timing claim.",
+      "sourceId": "the-complete-packet-joined-the-queue"
+    },
     {
       "entryIds": ["vdc-the-browser-stage-never-began"],
       "locator": "Actual failed hosted unit outcome, subsequent bounded runtime/test corrections and restored adapter coverage",
@@ -2996,6 +3018,39 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-the-fixture-could-not-load",
+      "when": "2026-12-25T22:30:46.604+05:30",
+      "heading": "The fixture could not load",
+      "paragraphs": [
+        "Both queued runs against exactc248now had failed outcomes. Test-only51816630879 and reviewed-publish51816630683 reached environment browser collection, where the collared-shirt fixture imported JSON without its required type attribute. Later independent exact-log reconciliation confirmed both had completed234domain tests across27files first. The failure was not hidden behind those earlier stages, and it did not establish a Pages release.",
+        "The parent added with { type: 'json' } to the browser import and typechecking passed. No-host Playwright collection then discovered379cases across49files, with29exact cases for all ten garment IDs. That resolved the earlier uncertain case total and showed the fixture could load. It did not execute the browser cases or convert either hosted failure into a pass.",
+        "The independent Website run51816567577 had another historical-input failure:12originalAction guards failed and29passed. The parent excluded only two later denim additions from historical fixture inputs, then added a real-current admission regression proving that all four new exact hems were still required. Action tests passed42of42without a runtime, controller, deadline, retry or gate change. Earlier evidence could remain historical without weakening the current contract.",
+        "Guided tutorial51816567928 succeeded independently. That useful success was not borrowed as proof for the garment release, whose successor still needed actual hosted qualification and public verification. The journal kept the two failed runs, repaired discovery and separate guard result alongside one another, without reopening localhost or changing any frozen edition or pose-review boundary."
+      ],
+      "evidence": [{"sourceId": "the-fixture-could-not-load", "locator": "Actual failed exactc248runs, import/typecheck/discovery repair,42Action tests and independent tutorial success"}],
+      "capabilities": [
+        {"state": "limited", "text": "Both exactc248runs completed234domain tests across27files, independently log-confirmed, then failed browser collection.379cases/49files/29exact ten-ID cases are discovery, not browser passes."},
+        {"state": "verified", "text": "Parent reports repaired import/typecheck and42/42Action tests with current four-hem admission preserved; no runtime/controller/deadline/retry/gate weakening."},
+        {"state": "verified", "text": "Guided tutorial51816567928 succeeds independently; no successor/Pages/public garment-delivery success or localhost/frozen/pose change inferred."}
+      ]
+    },
+    {
+      "id": "vdc-the-complete-packet-joined-the-queue",
+      "when": "2026-12-25T22:15:46.127+05:30",
+      "heading": "The complete packet joined the queue",
+      "paragraphs": [
+        "The next packet had its own complete identity instead of inheriting the failed one. The parent committed repairs5fdd8ca, then pushed and verified remote equality for packet/sourcec2488377c74ed15dda30e6ab93061f8add1cdd8b. Its1643source files and40product editions verified alongside the restored composition scopes:168keys per graphic tee,840in total, three bottom scopes258/51/169 and22keys per shirt. Separate packet and output hashes retained those exact boundaries. The invalid24-per-tee packet stayed historical evidence rather than becoming complete by renaming it.",
+        "All27Actions guards and typechecking passed. The corrected life assertion passed separately after the37-of38targeted run, leaving that earlier result intact. The no-host observations distinguished cold1506milliseconds, warm166and rolled223from the prior rolled1482;99Konoha exports took27.6milliseconds and the catalogue counts were unchanged. Those scoped results were useful without claiming every browser or recommendation had the same latency.",
+        "The parent dispatched test-only51816630879 and reviewed-publish51816630683 against the exact currentc248source. Both were queued at this checkpoint. The public website still belonged to the old release until actual hosted qualification, Pages completion and public verification established another one. A complete reviewed packet and a publication request had crossed real boundaries, but neither was yet the visitor's new website. No localhost reopened and no frozen document was rebuilt."
+      ],
+      "evidence": [{"sourceId": "the-complete-packet-joined-the-queue", "locator": "Exact source/packet/output identities, verified complete scopes and queued test-only/reviewed publication runs"}],
+      "capabilities": [
+        {"state": "verified", "text": "Parent reports complete c248packet/source pushed/remote-equal,1643source files/40products/full exact scopes and27guards/typecheck; corrected life assertion separately passes."},
+        {"state": "verified", "text": "Parent reports scoped no-host cold/warm/rolled1506/166/223ms and99Konoha27.6ms with unchanged counts, not generalized performance."},
+        {"state": "limited", "text": "Exactc248test-only51816630879/reviewed publish51816630683 queued; public remains old until verified. No completed hosted/Pages or frozen/localhost/pose change."}
+      ]
+    },
     {
       "id": "vdc-the-browser-stage-never-began",
       "when": "2026-12-25T22:10:05.437+05:30",

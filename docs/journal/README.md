@@ -1,5 +1,37 @@
 # A wardrobe, not a shopping list
 
+## 25 December 2026 - The fixture could not load
+
+Living **v232-the-fixture-could-not-load** records22:30:46.604+05:30.
+Both exactc248runs51816630879/51816630683 fail environment browser collection
+on a missing JSON type attribute in the collared fixture. Exact logs independently
+confirm both completed234domain tests across27files. The parent's import repair
+and typecheck pass produce no-host discovery379cases/49files and29exact
+cases across ten IDs, not executed browser passes.
+
+Independent Website51816567577 reports12failed/29passed originalAction
+guards. Historical fixture repair excludes only two later denim additions;
+a current-admission regression still requires four new hems, and Action
+tests pass42/42without runtime/controller/deadline/retry/gate changes.
+Guided tutorial51816567928 succeeds separately. Successor/public delivery
+remains pending; all257prior scenes and frozen/public-only/pose limits remain.
+
+## 25 December 2026 - The complete packet joined the queue
+
+Living **v231-the-complete-packet-joined-the-queue** records
+22:15:46.127+05:30: repair5fdd8ca committed and complete packet/source
+c2488377c74ed15dda30e6ab93061f8add1cdd8b pushed/remote-verified.
+1643source files/40product editions/full168-per-tee840graphic scope,
+bottom258/51/169 and shirts22each verify. Packet/output SHA-256 identities
+are recorded separately in the source register.
+
+All27Actions guards/typecheck pass; the corrected life assertion separately
+passes after37/38. No-host cold/warm/rolled1506/166/223ms versus prior
+rolled1482ms and99Konoha27.6ms are scoped observations; counts unchanged.
+Exactc248test-only51816630879 and reviewed-publish51816630683 are queued,
+not successful hosted/Pages outcomes. Public remains old until verified.
+All256prior scenes and invalid-packet/public-only/frozen/pose boundaries remain.
+
 ## 25 December 2026 - The browser stage never began
 
 Living **v230-the-browser-stage-never-began** records

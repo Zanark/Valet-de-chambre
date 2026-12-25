@@ -2,6 +2,29 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living S253 records22:30:46.604+05:30: both exactc248runs51816630879/
+51816630683 fail during environment browser collection because the collared
+fixture imports JSON without a type attribute. Independent log readback
+confirms both runs completed234domain tests across27files before that failure.
+Parent adds `with { type: 'json' }`;
+no-host collection discovers379cases/49files and29exact cases for all ten
+IDs, not browser passes. Typecheck passes. Independent Website51816567577
+fails originalAction guards12failed/29passed; historical fixture repair and
+real-current four-hem admission regression yield42/42Action tests without
+runtime/controller/deadline/retry/gate changes. Guided tutorial51816567928
+succeeds independently. Successor qualification/public delivery remains pending.
+
+Living S252 records22:15:46.127+05:30: repairs5fdd8ca are committed and the
+complete packet/sourcec2488377c74ed15dda30e6ab93061f8add1cdd8b is pushed/
+remote-verified by the parent.1643source files/40product editions and full
+graphic168-per-tee/840total scopes verify; bottom scopes258/51/169 and
+shirts22each are recorded. All27Actions guards/typecheck pass, with the
+corrected life assertion separately passing after37/38. Scoped no-host
+cold/warm/rolled observations1506/166/223ms versus prior rolled1482ms and
+99Konoha27.6ms do not establish general latency. Exactc248test-only51816630879
+and reviewed-publish51816630683 are queued. Public remains the old release
+until hosted/Pages/public evidence qualifies the new one; no frozen renewal.
+
 Living S251 records22:10:05.437+05:30: actual hosted test-only51813652372
 reports227pass/fivefail and reaches no browser stage. Website51813578482
 retains its failed original selector guard;792279f is locally committed,

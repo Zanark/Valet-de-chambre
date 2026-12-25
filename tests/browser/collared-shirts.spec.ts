@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { collaredShirtIds, collaredShirtsEdition } from '../../src/collared-shirts-data';
-import contract from '../../src/collared-shirts-contract.json';
+import contract from '../../src/collared-shirts-contract.json' with { type: 'json' };
 import { choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
 
 for (const topId of collaredShirtIds) for (const width of [1440, 390]) {

@@ -9,7 +9,10 @@ import { generatedEntriesSource, inventory, qualificationArgs, recipes, request,
 
 const manifest = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-black-oversized-tee/manifest.json', import.meta.url), 'utf8'));
 const registered = new Set(JSON.parse(readFileSync(new URL('../onboarding/registry.json', import.meta.url), 'utf8')).entries.map(entry => entry.garment.id));
-const owned = inventory().filter(item => !registered.has(item.id) && item.id !== manifest.garment.id);
+const newDenimIds = ['deep-black-straight-jeans', 'deep-black-carpenter-jeans'];
+// Historical request fixtures retain their original denim scope, not a new qualification.
+const preNewDenimInventory = () => inventory().filter(item => !newDenimIds.includes(item.id));
+const owned = preNewDenimInventory().filter(item => !registered.has(item.id) && item.id !== manifest.garment.id);
 const copy = () => structuredClone(manifest);
 const shacket = {
   id: 'navy-corduroy-shacket', name: 'Navy corduroy shacket', category: 'outerwear',
@@ -76,7 +79,7 @@ test('Action qualification forwards only bounded domain concurrency without chan
 
 test('Colored Shirts admits only the named collared popover with both exact hems and no joggers', () => {
   const value = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-black-collared-popover-shirt/manifest.json', import.meta.url), 'utf8'));
-  const current = inventory().filter(item => item.id !== value.garment.id);
+  const current = preNewDenimInventory().filter(item => item.id !== value.garment.id);
   const expected = validateManifest(value, current);
   assert.equal(expected.length, 18);
   assert.equal(new Set(expected.map(recipe => recipe.garmentIds.join('--'))).size, 9);
@@ -95,12 +98,25 @@ test('Colored Shirts admits only the named collared popover with both exact hems
   assert.throws(() => validateManifest(extraJogger, current), /Invalid exact composition/);
 });
 
+test('historical collared assessments cannot qualify newly installed denim without every new exact hem', () => {
+  const value = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-black-collared-popover-shirt/manifest.json', import.meta.url), 'utf8'));
+  const previous = preNewDenimInventory().filter(item => item.id !== value.garment.id);
+  const current = inventory().filter(item => item.id !== value.garment.id);
+  const oldKeys = new Set(validateManifest(value, previous).map(recipe => recipe.key));
+  const additions = recipes(value.garment, current).filter(recipe => !oldKeys.has(recipe.key));
+  assert.deepEqual(additions.map(recipe => recipe.key).sort(), newDenimIds.flatMap(id => [
+    `${value.garment.id}--${id}`, `${value.garment.id}--${id}--untucked`,
+  ]).sort());
+  assert.equal(current.filter(item => newDenimIds.includes(item.id)).length, 2);
+  assert.throws(() => validateManifest(value, current), /Missing exact hem\/inner\/outer\/bottom assessments/);
+});
+
 test('independent mandarin requests bind their real construction and only installed untucked denim or pleated partners', () => {
   for (const descriptor of mandarin.garments) {
     const garment = { id: descriptor.id, name: 'Owned band-collar shirt', detail: 'Owned woven construction; measurements unknown.',
       category: 'top', model: mandarin.model, neckline: mandarin.neckline, size: null,
       color: descriptor.color, family: descriptor.family, ...(descriptor.texture ? { texture: descriptor.texture } : {}) };
-    const current = inventory().filter(item => item.id !== garment.id && item.id !== carpenter.pendingGarment.id);
+    const current = preNewDenimInventory().filter(item => item.id !== garment.id && item.id !== carpenter.pendingGarment.id);
     const expected = recipes(garment, current);
     assert.equal(expected.length, 14);
     assert(expected.every(recipe => recipe.key === recipe.garmentIds.join('--') && recipe.hem === 'untucked'
@@ -245,7 +261,7 @@ test('Hoodie Fever rejects construction aliases, missing partners and invented c
 });
 
 test('shacket recipes preserve explicit outer order and exclude joggers, ribs and Henleys', () => {
-  const current = inventory().filter(item => item.id !== shacket.id && item.id !== 'indigo-cargo-jeans');
+  const current = preNewDenimInventory().filter(item => item.id !== shacket.id && item.id !== 'indigo-cargo-jeans');
   const partners = [...current, { ...current.find(item => item.model === 'cargo'), id: 'test-joggers', model: 'jogger' }];
   const expected = recipes(shacket, partners);
   assert.equal(expected.length, 40);
@@ -262,7 +278,7 @@ test('shacket recipes preserve explicit outer order and exclude joggers, ribs an
 });
 
 test('shacket admission requires the qualified navy corduroy spread-collar construction', () => {
-  const current = inventory().filter(item => item.id !== shacket.id && item.id !== 'indigo-cargo-jeans');
+  const current = preNewDenimInventory().filter(item => item.id !== shacket.id && item.id !== 'indigo-cargo-jeans');
   const value = copy();
   value.garment = shacket;
   value.product.path = `onboarding/requests/${shacket.id}/product.png`;
@@ -279,7 +295,7 @@ test('checked cotton outers retain their own forty exact three-piece assessments
   const keys = new Set();
   for (const id of ['red-grey-checked-shacket', 'grey-red-checked-shirt']) {
     const value = JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8'));
-    const current = inventory().filter(item => item.id !== id && item.id !== 'indigo-cargo-jeans');
+    const current = preNewDenimInventory().filter(item => item.id !== id && item.id !== 'indigo-cargo-jeans');
     const expected = validateManifest(value, current);
     assert.equal(expected.length, 40);
     assert.equal(value.garment.texture, 'checks');
@@ -304,7 +320,7 @@ test('checked cotton outers retain their own forty exact three-piece assessments
 
 test('deep-black corduroy admits its own palette and all48 exact open layers', () => {
   const value = JSON.parse(readFileSync(new URL('../onboarding/requests/black-corduroy-shacket/manifest.json', import.meta.url), 'utf8'));
-  const current = inventory().filter(item => item.id !== value.garment.id);
+  const current = preNewDenimInventory().filter(item => item.id !== value.garment.id);
   const expected = validateManifest(value, current);
   assert.equal(expected.length, 48);
   assert(expected.every(recipe => recipe.template.startsWith('shacket-corduroy-') && recipe.hem === null));
@@ -321,7 +337,7 @@ test('deep-black corduroy admits its own palette and all48 exact open layers', (
 
 test('blue denim shacket admits only its exact construction and agrees on reverse-inner preview routes', () => {
   const value = JSON.parse(readFileSync(new URL('../onboarding/requests/blue-denim-shacket/manifest.json', import.meta.url), 'utf8'));
-  const current = inventory().filter(item => item.id !== value.garment.id && item.id !== 'indigo-cargo-jeans');
+  const current = preNewDenimInventory().filter(item => item.id !== value.garment.id && item.id !== 'indigo-cargo-jeans');
   const expected = validateManifest(value, current);
   assert.equal(expected.length, 40);
   assert.equal(value.garment.texture, 'denim');
@@ -400,7 +416,7 @@ test('one reviewed four-garment batch retains every independent recipe, includin
   const packages = ids.map(id => ({
     manifest: JSON.parse(readFileSync(new URL(`../onboarding/requests/${id}/manifest.json`, import.meta.url), 'utf8')),
   }));
-  const current = inventory().filter(item => !ids.includes(item.id));
+  const current = preNewDenimInventory().filter(item => !ids.includes(item.id));
   assert.doesNotThrow(() => validateBatch(packages, current));
   const combined = [...current, ...packages.map(entry => entry.manifest.garment)];
   for (const { manifest: value } of packages) {

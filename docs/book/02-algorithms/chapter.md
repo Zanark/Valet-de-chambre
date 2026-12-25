@@ -11,6 +11,34 @@ predict what happens when two filters have no common result.
 
 ### Measure the lookup you changed
 
+A later historical-fixture repair has to preserve current admission rather
+than make both inputs smaller. Independent Website51816567577 reports
+12failed/29passed originalAction guards. The parent excludes only two later
+denim additions from historical fixture inputs, then adds a real-current
+regression proving all four new exact hems remain required. The Action suite
+passes42/42without changing runtime, controller, deadlines, retries or gates.
+This is a test-input/history boundary, not permission for a current packet
+to omit newly owned partners. [S253]
+
+Exact log reconciliation confirms234domain tests across27files completed in
+each failedc248run; that domain coverage does not qualify the later browser
+collection or the29discovered exact garment cases. [S253]
+
+The subsequent no-host observations distinguish cold1506ms, warm166ms and
+rolled223ms from the earlier rolled1482ms, with99Konoha exports27.6ms.
+Catalogue counts remain unchanged. These parent-reported scoped observations
+support this measured path, not universal latency or a newly qualified
+browser. All27Actions guards and typecheck pass; the corrected life assertion
+passes separately after the37/38targeted run. Do not relabel the earlier run
+as one uninterrupted38-case success. [S252]
+
+The complete new packet now verifies168keys per graphic tee/840total,
+three bottom scopes258/51/169 and22keys per shirt. That closes the semantic
+scope omission under a new packet identity, while the original invalid
+24-per-tee packet remains historical private evidence.1643source files and
+40product editions establish their own snapshot/hash boundaries; none
+substitutes for hosted tests or a public deployment. [S252]
+
 The subsequent targeted repair caches independent garment looks and exports
 checked sleeves incrementally. Parent-reported scoped timings are2441ms for
 exhaustive sweatshirt coverage,2434ms for olive export and2074ms for new

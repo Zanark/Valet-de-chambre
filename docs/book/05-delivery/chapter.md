@@ -11,6 +11,37 @@ or mistaking a green local build for a public website.
 
 ### Public-only delivery supersedes the local-host plan
 
+Both exactc248dispatches51816630879/51816630683 subsequently fail at
+environment browser collection: `collared-shirts.spec.ts` imports JSON without
+the required type attribute. Independent exact-log reconciliation confirms
+both runs completed234domain tests across27files before that error. The parent adds
+`with { type: 'json' }`, typecheck passes, and no-host collection reports
+379cases/49files with29exact garment cases across all ten IDs. Collection
+proves the fixture can load and the cases exist, not that any browser case
+passed. No successful successor or new Pages result is known. [S253]
+
+The independent Website51816567577 also fails originalAction guards,
+12failed/29passed. Historical fixture inputs are repaired without dropping
+current admission, and42/42Action tests pass locally. Guided tutorial
+51816567928 succeeds independently; neither that success nor the repaired
+collection qualifies the pending garment release. Preserve all actual run
+identities and do not overwrite their failures with a later local check.
+
+The22:15:46.127+05:30 handoff crosses the next exact-source boundary:
+repairs5fdd8ca are committed, and complete packet/sourcec2488377c74ed15dda30e6ab93061f8add1cdd8b
+is pushed with remote equality verified by the parent. The new packet and
+output have separate SHA-256 identities in S252. Its1643source files,
+40product editions and restored exact composition scopes verify; the old
+invalid packet is not silently promoted as this new one.
+
+Test-only51816630879 and reviewed-publish51816630683 are dispatched against
+that exact currentc248source and queued. All27Actions guards/typecheck and
+the separately corrected life assertion are useful pre-dispatch evidence,
+not results from the queued hosted runs. The public website remains the old
+release until actual qualification/Pages/public artifact evidence verifies
+the successor. Do not describe a publication request as deployment success.
+No localhost or frozen-input operation is part of this checkpoint. [S252]
+
 Actual test-only51813652372 now reports227passes/five failures and reaches
 no browser stage. Website51813578482 remains failed on the original selector
 guard; local committed792279f has not been pushed. Neither a dispatched run
