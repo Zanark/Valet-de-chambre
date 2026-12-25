@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - 'config/owner-profile.json'
+      - 'config/garment-spending.json'
       - 'onboarding/requests/**'
       - '.github/skills/onboard-garment-action/**'
       - 'docs/**'
@@ -57,7 +57,7 @@ jobs:
           RELEASE_VERIFICATION: full
       - run: npm run build && npm test
         env:
-          VALET_OWNER_PROFILE_SHA256: ${{ needs.config_sync.outputs.sha256 }}
+          VALET_SPENDING_SHA256: ${{ needs.config_sync.outputs.sha256 }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

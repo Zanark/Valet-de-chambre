@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths-ignore:
-      - 'config/owner-profile.json'
+      - 'config/garment-spending.json'
       - 'docs/**'
       - 'TODO/**'
       - 'onboarding/requests/**'
@@ -38,7 +38,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --no-fund --no-audit
-      - name: Verify committed encrypted owner profile
+      - name: Verify committed garment prices and links
         id: config
         run: node scripts/sync-website-config.mjs sync
       - name: Minimal non-garment checks
@@ -51,7 +51,7 @@ jobs:
           RELEASE_VERIFICATION: minimal
       - run: npm run build
         env:
-          VALET_OWNER_PROFILE_SHA256: ${{ steps.config.outputs.sha256 }}
+          VALET_SPENDING_SHA256: ${{ steps.config.outputs.sha256 }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

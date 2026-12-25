@@ -28,7 +28,7 @@ const cliResult = (events, result = {}) => ({
 const cliReply = (content, model) => ({ type: 'assistant.message', data: { content, model } });
 const unavailable = { type: 'session.error', data: { errorType: 'query', errorCode: 'model_not_supported' } };
 
-test('config projection seals only the explicitly supported private collections and keeps exact values', () => {
+test('config projection keeps exact prices and product links without copying other collections', () => {
   const saved = [{ ...outfit, id: key }];
   const spending = { 'sand-tee': { amountInr: 99, shoppingUrl: 'https://example.invalid/receipt?size=L#details' } };
   const ratings = { [key]: 3 };
@@ -38,20 +38,16 @@ test('config projection seals only the explicitly supported private collections 
     privateTools: { version: 1, garmentSpending: spending, photos: { 'garment:sand-tee': 'private' }, ratings, combinationRatings: {} },
     session: { note: 'private' },
   };
-  const expected = { garmentSpending: spending, ratings, combinationRatings: {}, saved };
-  assert.deepEqual(compiler.project(raw), expected);
-  const { saved: _, ...privateFields } = expected;
-  assert.deepEqual(compiler.project({ format: 'valet-private-tools', version: 1, data: { ...raw.privateTools, version: 1 } }), privateFields);
-  const recoveryKey = Buffer.alloc(32, 7).toString('base64url');
-  const sealed = compiler.seal(expected, recoveryKey, 1);
-  assert.deepEqual(compiler.open(sealed, recoveryKey), expected);
-  assert.ok(!JSON.stringify(sealed).includes(spending['sand-tee'].shoppingUrl));
-  assert.ok(!JSON.stringify(sealed).includes(recoveryKey));
-  assert.throws(() => compiler.open({ ...sealed, revision: 2 }, recoveryKey), /could not be decrypted/);
-  assert.throws(() => compiler.open(sealed, Buffer.alloc(32, 8).toString('base64url')), /could not be decrypted/);
-  assert.throws(() => compiler.verify(raw), /Never commit/);
-  assert.throws(() => compiler.project({ ...raw, storageWarnings: ['visit only'] }), /storage warnings/);
-  assert.throws(() => compiler.project({ ...raw, preferences: { saved: [{ ...outfit, id: 'wrong-key' }] } }), /saved outfit/);
+  const product = { 'sand-tee': { amountInr: 99, shoppingUrl: 'https://example.invalid/product/sand-tee' } };
+  assert.throws(() => compiler.project(raw), /public HTTPS product links/);
+  raw.privateTools.garmentSpending = product;
+  assert.deepEqual(compiler.project(raw), product);
+  assert.deepEqual(compiler.project({ format: 'valet-private-tools', version: 1, data: raw.privateTools }), product);
+  assert.deepEqual(compiler.verify({ format: 'valet-garment-spending', version: 1, garmentSpending: product }), product);
+  assert.throws(() => compiler.verify(raw), /never a browser export/);
+  assert.throws(() => compiler.project({ ...raw, privateTools: { ...raw.privateTools, garmentSpending: {
+    'sand-tee': { shoppingUrl: 'https://example.invalid/orders/secret' },
+  } } }), /public HTTPS product links/);
 });
 
 test('spending-only sync patches current tagged garments and ignores stale inventory, saved looks and ratings', () => {
@@ -59,8 +55,8 @@ test('spending-only sync patches current tagged garments and ignores stale inven
     'white-tee': { amountInr: 50 } };
   const incoming = { format: 'valet-private-tools', version: 1, data: { version: 1,
     ratings: { 'no-longer-a-key': 5 }, garmentSpending: { 'sand-tee': { amountInr: 0 }, 'old-unowned-piece': { amountInr: 75 } } } };
-  assert.deepEqual(compiler.spending(incoming), { 'sand-tee': { amountInr: 0 } });
-  assert.deepEqual(compiler.mergeSpending(prior, compiler.spending(incoming)).spending,
+  assert.deepEqual(compiler.project(incoming), { 'sand-tee': { amountInr: 0 } });
+  assert.deepEqual(compiler.merge(prior, compiler.project(incoming)).spending,
     { ...prior, 'sand-tee': { ...prior['sand-tee'], amountInr: 0 } });
 });
 

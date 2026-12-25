@@ -18,7 +18,7 @@ export type PreferenceExportInput = {
 };
 
 export function captureFormDrafts(root: HTMLElement) {
-  return Object.fromEntries([...root.querySelectorAll<HTMLFormElement>('form[id]')].filter(form => form.id !== 'unlock-owner-profile').map(form => [
+  return Object.fromEntries([...root.querySelectorAll<HTMLFormElement>('form[id]')].map(form => [
     form.id,
     [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]')].map(input => ({
       name: input.name,

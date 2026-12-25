@@ -27,7 +27,7 @@ export function spendingView(spending: Spending, selected: string, category: str
         </div>
         <p class="spending-progress" role="status">${readable ? `${summary.recorded} of ${summary.owned} costs recorded · ${summary.unknown} unknown. One piece at a time is plenty.` : 'Saved spending is unavailable. Existing records were not replaced; reload or restore a private backup.'}</p>
         ${readable ? `<progress class="spending-coverage" max="${summary.owned}" value="${summary.recorded}" aria-label="Recorded costs: ${summary.recorded} of ${summary.owned} owned pieces">${summary.recorded} of ${summary.owned}</progress>` : ''}
-        <p class="spending-overview-state"${warning ? ' role="status"' : ''}>${warning ? escape(warning) : 'Private to this browser. Every detail is optional.'}</p>
+        <p class="spending-overview-state"${warning ? ' role="status"' : ''}>${warning ? escape(warning) : 'Published prices and product links are available by default. Your edits stay in this browser.'}</p>
       </section>
     </header>
     <p class="spending-lede">Tag an owned piece with what you paid in INR, a shopping link, or both. No scraping, price lookup, account or automatic shopping requests.</p>
@@ -38,7 +38,7 @@ export function spendingView(spending: Spending, selected: string, category: str
       <label>Amount paid (INR, optional)<input id="spending-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Unknown — leave blank" value="${entry.amountInr ?? ''}" ${readable ? '' : 'disabled'}></label>
       <label>Shopping URL (optional)<input id="spending-url" name="url" type="url" maxlength="8192" placeholder="https://any-shop.example/item" value="${escape(entry.shoppingUrl ?? '')}" ${readable ? '' : 'disabled'}></label>
       <button id="spending-save" class="primary-button" ${readable ? '' : 'disabled'}>Keep garment tag</button>
-      <p>Clear either field and save to remove that detail. Both blank removes the tag. Saved only in this browser; include it in a private export before clearing browser data.</p>
+      <p>Clear either field and save to remove your local override. An available published value will show again. Your edits are private to this browser.</p>
     </form>
     <div class="spending-filters"><label>Garment subcategory<select id="spending-category"><option value="">All owned pieces</option>${collectionTypes.filter(type => summary.groups.some(group => group.id === type.id)).map(type => `<option value="${type.id}"${category === type.id ? ' selected' : ''}>${escape(type.label)}</option>`).join('')}</select></label>
       <label>Costs<select id="spending-filter">${[['all', 'All pieces'], ['unknown', 'Unknown costs'], ['recorded', 'Recorded costs']].map(([id, label]) => `<option value="${id}"${filter === id ? ' selected' : ''}>${label}</option>`).join('')}</select></label></div>

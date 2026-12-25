@@ -5,13 +5,13 @@ import { needsConfigDeploy } from '../scripts/config-sync-route.mjs';
 
 const workflow = name => readFileSync(new URL(`../.github/workflows/${name}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
-test('config sync runs on its own or in Website updates without receiving a key or raw export', () => {
+test('config sync binds only the published garment spending file to a site build', () => {
   const config = workflow('config-sync.yml'), full = workflow('pages.yml'), fast = workflow('fast-pages.yml');
   assert.match(config, /workflow_dispatch:/);
   assert.match(config, /workflow_call:/);
   assert.match(config, /ref: \$\{\{ github\.sha \}\}/);
   assert.match(config, /run: node scripts\/sync-website-config\.mjs sync/);
-  assert.match(config, /push:\n    branches: \[main\]\n    paths:\n      - 'config\/owner-profile\.json'/);
+  assert.match(config, /push:\n    branches: \[main\]\n    paths:\n      - 'config\/garment-spending\.json'/);
   assert.ok(config.includes(`github.workflow == '${JSON.parse(config.split('\n')[0].slice(6))}'`));
   assert.match(config, /github\.event_name == 'push' \|\| inputs\.publish == true/);
   assert.match(config, /\[\[ "\$current" != "\$GITHUB_SHA" \]\]/);
@@ -19,13 +19,13 @@ test('config sync runs on its own or in Website updates without receiving a key 
   assert.doesNotMatch(config, /contents: write|secrets\.|upload-artifact|git push|deploy-pages|\.key/);
   assert.match(full, /config_sync:\n    permissions:\n      contents: read\n      actions: write\n    uses: \.\/\.github\/workflows\/config-sync\.yml\n  validation:\n    if:/);
   assert.match(full, /build:\n    needs: config_sync/);
-  assert.match(full, /VALET_OWNER_PROFILE_SHA256: \$\{\{ needs\.config_sync\.outputs\.sha256 \}\}/);
-  assert.match(fast, /VALET_OWNER_PROFILE_SHA256: \$\{\{ steps\.config\.outputs\.sha256 \}\}/);
-  for (const site of [fast, full]) assert.match(site, /paths-ignore:\n\s*- 'config\/owner-profile\.json'/);
+  assert.match(full, /VALET_SPENDING_SHA256: \$\{\{ needs\.config_sync\.outputs\.sha256 \}\}/);
+  assert.match(fast, /VALET_SPENDING_SHA256: \$\{\{ steps\.config\.outputs\.sha256 \}\}/);
+  for (const site of [fast, full]) assert.match(site, /paths-ignore:\n\s*- 'config\/garment-spending\.json'/);
   assert.match(full, /needs: \[build, browser, validation\]/);
   const changes = paths => paths.map(filename => ({ filename }));
-  assert.equal(needsConfigDeploy(changes(['config/owner-profile.json', 'docs/WEBSITE-AUTOMATION.md'])), true);
-  assert.equal(needsConfigDeploy(changes(['config/owner-profile.json', 'src/fashion.ts'])), false);
+  assert.equal(needsConfigDeploy(changes(['config/garment-spending.json', 'docs/WEBSITE-AUTOMATION.md'])), true);
+  assert.equal(needsConfigDeploy(changes(['config/garment-spending.json', 'src/fashion.ts'])), false);
   assert.equal(needsConfigDeploy(changes([...Array.from({ length: 300 }, (_, i) => `docs/${i}.md`), 'src/fashion.ts'])), true);
   assert.equal(needsConfigDeploy([{ filename: 'docs/new.ts', previous_filename: 'src/old.ts' }]), false);
 });

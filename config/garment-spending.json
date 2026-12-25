@@ -1,0 +1,182 @@
+{
+  "format": "valet-garment-spending",
+  "version": 1,
+  "garmentSpending": {
+    "baby-pink-long-sleeve": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "beige-cargo-joggers": {
+      "amountInr": 999,
+      "shoppingUrl": "https://amzn.in/d/06OMTgOb"
+    },
+    "black-cargo-joggers": {
+      "amountInr": 1199,
+      "shoppingUrl": "https://amzn.in/d/03JEgGIk"
+    },
+    "black-cargos": {
+      "amountInr": 850,
+      "shoppingUrl": "https://amzn.in/d/03F6vxDi"
+    },
+    "black-corduroy-shacket": {
+      "amountInr": 949,
+      "shoppingUrl": "https://amzn.in/d/02uHSMv3"
+    },
+    "black-henley": {
+      "amountInr": 369,
+      "shoppingUrl": "https://amzn.in/d/01CKgCQJ"
+    },
+    "black-oversized-hoodie": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0iZpNXME"
+    },
+    "brown-cargo-joggers": {
+      "amountInr": 999,
+      "shoppingUrl": "https://amzn.in/d/09nSHfRo"
+    },
+    "brown-waffle": {
+      "amountInr": 329,
+      "shoppingUrl": "https://amzn.in/d/0heodxnl"
+    },
+    "camel-ribbed": {
+      "amountInr": 299,
+      "shoppingUrl": "https://amzn.in/d/078tg4Y5"
+    },
+    "charcoal-half-sleeve": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/02cGNs0J"
+    },
+    "charcoal-ribbed": {
+      "amountInr": 299,
+      "shoppingUrl": "https://amzn.in/d/078tg4Y5"
+    },
+    "charcoal-tee": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "dark-brown-oversized-hoodie": {
+      "amountInr": 799,
+      "shoppingUrl": "https://amzn.in/d/0iZpNXME"
+    },
+    "deep-black-oversized-tee": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/02cGNs0J"
+    },
+    "deep-charcoal-cargos": {
+      "amountInr": 850,
+      "shoppingUrl": "https://amzn.in/d/03F6vxDi"
+    },
+    "green-cargo-joggers": {
+      "amountInr": 999,
+      "shoppingUrl": "https://amzn.in/d/06OMTgOb"
+    },
+    "green-henley": {
+      "amountInr": 369,
+      "shoppingUrl": "https://amzn.in/d/01CKgCQJ"
+    },
+    "green-oversized-hoodie": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0iZpNXME"
+    },
+    "grey-cargo-joggers": {
+      "amountInr": 999,
+      "shoppingUrl": "https://amzn.in/d/09nSHfRo"
+    },
+    "grey-ribbed": {
+      "amountInr": 299,
+      "shoppingUrl": "https://amzn.in/d/078tg4Y5"
+    },
+    "indigo-cargo-jeans": {
+      "amountInr": 850,
+      "shoppingUrl": "https://amzn.in/d/03F6vxDi"
+    },
+    "konoha-leaf-long-sleeve": {
+      "amountInr": 1299,
+      "shoppingUrl": "https://www.thesouledstore.com/product/naruto-symbol-of-konoha-men-oversized-full-sleeve-t-shirts"
+    },
+    "light-blue-long-sleeve": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "light-blue-oversized-hoodie": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0iZpNXME"
+    },
+    "lilac-tee": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "maroon-henley": {
+      "amountInr": 369,
+      "shoppingUrl": "https://amzn.in/d/01CKgCQJ"
+    },
+    "maroon-oversized-tee": {
+      "amountInr": 399,
+      "shoppingUrl": "https://amzn.in/d/0bIkzQyA"
+    },
+    "mauve-cargo-joggers": {
+      "amountInr": 999,
+      "shoppingUrl": "https://amzn.in/d/06OMTgOb"
+    },
+    "navy-blue-long-sleeve": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "navy-corduroy-shacket": {
+      "amountInr": 949,
+      "shoppingUrl": "https://amzn.in/d/02uHSMv3"
+    },
+    "navy-half-sleeve": {
+      "amountInr": 399,
+      "shoppingUrl": "https://amzn.in/d/0im2zoR4"
+    },
+    "olive-cargos": {
+      "amountInr": 850,
+      "shoppingUrl": "https://amzn.in/d/03F6vxDi"
+    },
+    "olive-green-ribbed": {
+      "amountInr": 299,
+      "shoppingUrl": "https://amzn.in/d/078tg4Y5"
+    },
+    "olive-half-sleeve": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/02cGNs0J"
+    },
+    "pink-oversized-hoodie": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0iZpNXME"
+    },
+    "raimon-jersey": {
+      "amountInr": 999,
+      "shoppingUrl": "https://amzn.in/d/005ocNVv"
+    },
+    "red-tee": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "sand-half-sleeve": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/02cGNs0J"
+    },
+    "sand-tee": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "spider-man-stitched-top": {
+      "amountInr": 1199,
+      "shoppingUrl": "https://www.bonkerscorner.com/products/spider-signal-long-sleeve-t-shirt"
+    },
+    "white-half-sleeve": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/02cGNs0J"
+    },
+    "white-henley": {
+      "amountInr": 369,
+      "shoppingUrl": "https://amzn.in/d/01CKgCQJ"
+    },
+    "white-tee": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    }
+  }
+}

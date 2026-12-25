@@ -1425,10 +1425,7 @@ tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
       document.querySelector('#random-result .personal-rating')!.outerHTML = personalBadge(randomLook);
       if (!tools?.eligibleForToday(randomLook)) document.querySelector('#random-status')!.textContent = [randomNotice, 'This previously shown look is excluded from future picks by your current outfit ratings.'].filter(Boolean).join(' ');
     }
-  }, { element: stylist, refresh: () => stylistPager?.refresh() }, saved => {
-    savePreferences(window.localStorage, { ...loadPreferences(window.localStorage), saved });
-    preferences = { ...preferences, saved };
-  });
+  }, { element: stylist, refresh: () => stylistPager?.refresh() });
 setupPersonalRatings(app, () => tools, notify);
 boards = new OutfitBoards(document.querySelector<HTMLElement>('#outfit-boards')!,
   id => tools?.photoFor(id), (recipe, editorial) => {

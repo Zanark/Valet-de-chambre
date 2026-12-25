@@ -1,20 +1,20 @@
-name: "Config | Sync Owner Records | Auto on config push / Manual optional deploy"
+name: "Config | Sync Garment Spending | Auto on config push / Manual optional deploy"
 
 on:
   push:
     branches: [main]
     paths:
-      - 'config/owner-profile.json'
+      - 'config/garment-spending.json'
   workflow_dispatch:
     inputs:
       publish:
-        description: Request a Fast Pages refresh for the committed encrypted profile
+        description: Request a Snapshot refresh for the committed public prices and links
         type: boolean
         default: false
   workflow_call:
     outputs:
       sha256:
-        description: SHA-256 of the encrypted owner profile for the exact caller source
+        description: SHA-256 of the garment spending config for the exact caller source
         value: ${{ jobs.sync.outputs.sha256 }}
 
 permissions:
@@ -29,7 +29,7 @@ jobs:
       contents: read
     outputs:
       sha256: ${{ steps.compile.outputs.sha256 }}
-      revision: ${{ steps.compile.outputs.revision }}
+      count: ${{ steps.compile.outputs.count }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,16 +42,16 @@ jobs:
       - run: npm ci --no-fund --no-audit
       - id: compile
         run: node scripts/sync-website-config.mjs sync
-      - name: Record the synced revision
+      - name: Record the synced input
         env:
           CONFIG_SHA: ${{ steps.compile.outputs.sha256 }}
-          CONFIG_REVISION: ${{ steps.compile.outputs.revision }}
+          CONFIG_COUNT: ${{ steps.compile.outputs.count }}
         run: |
-          printf 'Source: `%s`\n\nEncrypted owner profile revision: `%s` (SHA-256 `%s`).\n' \
-            "$GITHUB_SHA" "$CONFIG_REVISION" "$CONFIG_SHA" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Source: `%s`\n\nPublic garment spending: `%s` records (SHA-256 `%s`).\n' \
+            "$GITHUB_SHA" "$CONFIG_COUNT" "$CONFIG_SHA" >> "$GITHUB_STEP_SUMMARY"
   publish:
     needs: sync
-    if: github.workflow == 'Config | Sync Owner Records | Auto on config push / Manual optional deploy' && (github.event_name == 'push' || inputs.publish == true)
+    if: github.workflow == 'Config | Sync Garment Spending | Auto on config push / Manual optional deploy' && (github.event_name == 'push' || inputs.publish == true)
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions:
