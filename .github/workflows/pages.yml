@@ -18,11 +18,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    if: github.repository == 'Zanark/Valet-de-chambre'
+  config_sync:
+    uses: ./.github/workflows/config-sync.yml
+  validation:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -30,11 +34,26 @@ jobs:
       - run: npm run test:onboarding
       - run: npm run test:action
       - run: npm run test:images
+      - run: node --test tests/website-automation.test.mjs tests/website-automation-workflows.test.mjs
+  build:
+    needs: config_sync
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit
       - name: Identify the full-suite publication lane
         run: node scripts/write-release-status.mjs
         env:
           RELEASE_VERIFICATION: full
       - run: npm run build && npm test
+        env:
+          VALET_OWNER_PROFILE_SHA256: ${{ needs.config_sync.outputs.sha256 }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -74,7 +93,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   deploy:
-    needs: [build, browser]
+    needs: [build, browser, validation]
     runs-on: ubuntu-24.04
     concurrency:
       group: wardrobe-pages

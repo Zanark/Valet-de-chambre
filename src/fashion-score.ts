@@ -11,12 +11,45 @@ import { konohaLeafId } from './konoha-leaf-data';
 import ben10AlienForce from './ben-10-alien-force-style.json' with { type: 'json' };
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
+import generated from './fashion-scores.generated.json' with { type: 'json' };
+import { fashionAutomationReassessments, fashionAutomationRubric, fashionEvidence, fashionEvidenceRevision } from './fashion-evidence';
 
 export { scoreEdition, scoreRubric };
 
-export function fashionReview(outfit: Outfit) {
+export type AutomatedReview = {
+  rubric: string; revision: string; model: string; reviewed: string; sourceSha: string; runId: string;
+  points: number[]; rationale: string[]; strength: string; limitation: string;
+};
+const automated: Readonly<Record<string, AutomatedReview>> = generated.reviews;
+const baseline: Readonly<Record<string, string>> = generated.baseline;
+const escape = (value: string): string => value.replace(/[&<>"']/g, character =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
+class AssessmentPending extends Error {}
+const bandFor = (total: number) => total >= 90 ? 'Exceptional in this edit' : total >= 80 ? 'Strong pairing'
+  : total >= 70 ? 'Considered pairing' : total >= 60 ? 'Conditional pairing' : 'Needs refinement';
+
+export function fashionReview(outfit: Outfit) { return reviewOutfit(outfit, true); }
+
+function reviewOutfit(outfit: Outfit, useAutomated: boolean) {
   if (!validOutfit(outfit)) throw new Error('Fashion review requires a valid wardrobe composition.');
   const key = outfitKey(outfit);
+  const generatedReview = useAutomated ? automated[key] : undefined;
+  const revision = useAutomated && (generatedReview || baseline[key]) ? fashionEvidenceRevision(fashionEvidence(outfit)) : undefined;
+  const generatedCurrent = generatedReview && generatedReview.rubric === fashionAutomationRubric && generatedReview.revision === revision;
+  if (generatedCurrent) {
+    const reference = outfitUsesReference(outfit) || historicalGarments.some(item => item.id === outfit.topId);
+    const total = generatedReview.points.reduce((sum, points) => sum + points, 0);
+    return {
+      edition: generatedReview.rubric, reviewed: generatedReview.reviewed, reviewer: `GitHub Copilot / ${generatedReview.model}`,
+      evidence: `Metadata-led Actions review at source ${generatedReview.sourceSha}, run ${generatedReview.runId}. No photographs or private data inspected.`,
+      points: generatedReview.points, note: `${generatedReview.strength} ${generatedReview.limitation}`,
+      rationale: generatedReview.rationale, total, reference, image: outfitImage(outfit), band: bandFor(total),
+      basis: reference ? 'Provisional / illustrated reference' : 'Owned pairing / AI editorial',
+      scope: 'Scores the exact described garments and styling only. Colours are approximate; actual fit, fabric, weight and drape are not established.',
+    };
+  }
+  const awaitingUpdate = useAutomated && (!!generatedReview || (baseline[key] !== undefined && baseline[key] !== revision)
+    || Object.hasOwn(fashionAutomationReassessments, outfit.topId));
   const mode = outfitMode(outfit);
   const outer = outfit.shortSleeveColor ?? 'charcoal';
   const family = getGarment(outfit.topId).family;
@@ -31,13 +64,13 @@ export function fashionReview(outfit: Outfit) {
   const correctedReviews: Record<string, { points: number[]; note: string }> = oliveMandarinColourReview.reviews;
   const corrected = outfit.topId === oliveMandarinColourReview.garmentId && ![deepBlackJeansId, 'deep-black-carpenter-jeans'].includes(outfit.bottomId) ? correctedReviews[outfit.bottomId] : undefined;
   const authored = corrected ? { ...oliveMandarinColourReview.edition, ...corrected } : onboarded?.compositions[key]?.assessment;
-  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) throw new Error('The onboarded garment needs an exact authored assessment.');
+  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) throw new AssessmentPending('The onboarded garment needs an exact authored assessment.');
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];
   const points = authored?.points ?? row?.[0][bottomIndex];
   if (!points || points.length !== scoreRubric.length || !(authored?.note ?? row?.[1]) || (!authored && !bottomId)
     || points.some((value, i) => !Number.isInteger(value) || value < 0 || value > scoreRubric[i].maximum)) {
-    throw new Error('Fashion review is missing or outside its reviewed rubric. A new Copilot assessment is required.');
+    throw new AssessmentPending('Fashion review is missing or outside its reviewed rubric. A new Copilot assessment is required.');
   }
   const note = authored?.note ?? `${row[1]} ${reviewBottomNotes[bottomId]}${row[2]?.[bottomId] ? ` ${row[2][bottomId]}` : ''}`;
   const total = points.reduce((sum, value) => sum + value, 0);
@@ -77,12 +110,12 @@ export function fashionReview(outfit: Outfit) {
   return {
     edition: edition.version, reviewed: edition.reviewed, reviewer: edition.reviewer, evidence: edition.evidence,
     total, points, note, reference, image: outfitImage(outfit),
-    band: total >= 90 ? 'Exceptional in this edit' : total >= 80 ? 'Strong pairing'
-      : total >= 70 ? 'Considered pairing' : total >= 60 ? 'Conditional pairing' : 'Needs refinement',
+    band: bandFor(total),
     basis: withdrawn ? 'Historical reference / ownership withdrawn' : reference ? 'Provisional / pictured reference'
       : cutCorrection ? 'Owned pairing / cut reassessment pending'
       : denimCorrection ? 'Owned pairing / denim reassessment pending'
       : outfit.outerId ? 'Owned layering / authored assessment' : 'Owned pairing / AI editorial',
+    ...(awaitingUpdate ? { updatePending: true } : {}),
     scope: (outfit.topId === oliveCheckStyle.garment.id || outfit.outerId === oliveCheckStyle.garment.id
       ? `${oliveCheckStyle.limits} Scores this ${outfit.outerId ? 'exact plain crew inner beneath the open checked outer' : `closed full-button shirt with its ${outfitTuck(outfit)} hem`} and owner-authorized black cargo denim, not model, footwear, pose, skin, lighting or photographic polish. Component points are metadata-led authored judgments; no personal stars are inferred.`
       : outfit.topId === konohaLeafId
@@ -104,14 +137,25 @@ export function fashionReview(outfit: Outfit) {
         ? 'Scores the product-reference muted khaki-olive outer with crossed V stitching over white sleeves and the selected trousers. Olive ownership, calibrated cloth colour and actual fit are not confirmed; historical darker olive identities are unchanged.'
         : `Scores the illustrated ${outer} short sleeve${mode === 'layered' ? ' over the selected long sleeve' : ''}, not a confirmed owned garment identity. The separately owned charcoal half sleeve does not convert this historical reference selection into inventory or establish its actual construction.`
       : `Scores the described owned ${isRaimonOutfit(outfit) ? 'standalone yellow-and-blue Raimon jersey and selected owned bottoms, without an inner layer' : isCosplayOutfit(outfit) ? 'named cosplay half-sleeve outer over its allowed full-sleeve inner and cargo bottoms' : outfit.outerId ? `smooth crew inner tucked beneath the ${outfit.outerId === 'navy-corduroy-shacket' ? 'open untucked corduroy shacket' : 'selected open untucked outer'} and trousers` : mode === 'hoodie' ? 'smooth oversized pullover hoodie and heavy-duty baggy cargo joggers, wide through the ankles with gathered cuffs, two stacked flap cargo pockets on one leg and one cargo pocket on the opposite leg (three total), plus ordinary hip pockets, without layers, denim or straight cargos' : mode === 'layered' ? 'inner, half-sleeve outer and trousers' : 'top and trousers'}${mode === 'short' ? ` with the half sleeve ${outfitTuck(outfit)}` : outfitTuck(outfit) === 'untucked' ? ' with a free untucked hem' : ''}, not personal fit, exact fabric, footwear, set lighting or the model.`) + (getGarment(outfit.bottomId).model === 'pleated-jogger'
-        ? ' These are owner-confirmed joggers: drawstring waist, relaxed straight / wide open hems and front vertical pintuck / crease detailing, not tailored pleats, cargo pockets or gathered cuffs. Grey has no supplied photograph; its colour is approximate. No fibre, size or actual fit inferred.' : '') + cutCorrection + denimCorrection,
+        ? ' These are owner-confirmed joggers: drawstring waist, relaxed straight / wide open hems and front vertical pintuck / crease detailing, not tailored pleats, cargo pockets or gathered cuffs. Grey has no supplied photograph; its colour is approximate. No fibre, size or actual fit inferred.' : '') + cutCorrection + denimCorrection
+      + (awaitingUpdate ? ' This earlier score has not been reassessed against the current garment evidence and rubric.' : ''),
   };
+}
+
+export function fashionReviewIfAvailable(outfit: Outfit, useAutomated = true) {
+  try { return reviewOutfit(outfit, useAutomated); }
+  catch (error) {
+    if (error instanceof AssessmentPending) return null;
+    throw error;
+  }
 }
 
 export function scoreBadge(outfit: Outfit, interactive = false): string {
   if (!validOutfit(outfit)) throw new Error('Fashion score requires a valid wardrobe composition.');
-  const review = fashionReview(outfit), tag = interactive ? 'button' : 'span';
-  return `<${tag} class="fashion-score" data-score="${review.total}" data-score-basis="${review.reference ? 'reference' : 'owned'}"${interactive ? ` type="button" data-fashion-score="${outfitKey(outfit)}" aria-haspopup="dialog" aria-label="Fashion score ${review.total} out of 100. ${review.basis}. Read the breakdown"` : ''}><span>Fashion score</span><strong>${review.total}<small>/100</small></strong><em>${review.basis}</em></${tag}>`;
+  const review = fashionReviewIfAvailable(outfit), tag = interactive ? 'button' : 'span';
+  if (!review) return '<span class="fashion-score"><span>Fashion score</span><em>Editorial assessment pending</em></span>';
+  const basis = 'updatePending' in review ? 'Earlier assessment / update pending' : review.basis;
+  return `<${tag} class="fashion-score" data-score="${review.total}" data-score-basis="${review.reference ? 'reference' : 'owned'}"${interactive ? ` type="button" data-fashion-score="${outfitKey(outfit)}" aria-haspopup="dialog" aria-label="Fashion score ${review.total} out of 100. ${basis}. Read the breakdown"` : ''}><span>Fashion score</span><strong>${review.total}<small>/100</small></strong><em>${basis}</em></${tag}>`;
 }
 
 export function scoreBreakdown(identity: string | Outfit): string {
@@ -119,7 +163,7 @@ export function scoreBreakdown(identity: string | Outfit): string {
   let outfit = typeof identity === 'string' ? combinations.find(look => outfitKey(look) === identity) : identity;
   if (!outfit && typeof identity === 'string') {
     const pictures = combinations.filter(look => outfitImage(look) === identity);
-    if (new Set(pictures.map(look => JSON.stringify(fashionReview(look)))).size > 1) {
+    if (new Set(pictures.map(look => JSON.stringify(fashionReviewIfAvailable(look)))).size > 1) {
       throw new Error('This illustration has distinct owned and reference reviews. Choose an exact outfit identity.');
     }
     outfit = pictures[0];
@@ -128,5 +172,8 @@ export function scoreBreakdown(identity: string | Outfit): string {
   const review = fashionReview(outfit);
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const paletteName = (color: ShortSleeveColor): string => shortSleeveColors.find(candidate => candidate.id === color)!.name;
-  return `<p class="score-total">${review.total}<small>/100</small><span>${review.band}</span></p><p class="score-basis">${review.basis}</p><p>${review.scope}</p><dl class="score-components">${scoreRubric.map((part, i) => `<div><dt>${part.name}</dt><dd>${review.points[i]}<span>/${part.maximum}</span></dd></div>`).join('')}</dl><h3>The reasoning</h3><p>${review.note}</p>${review.reference && !withdrawn ? `<p>The ${paletteName(outfit.shortSleeveColor ?? 'charcoal')} short-sleeve colour belongs to the pictured study, not confirmed inventory.${outfitMode(outfit) === 'layered' ? ` The owned inner/trouser base separately scores ${fashionReview({ topId: outfit.topId, bottomId: outfit.bottomId }).total}/100.` : ''}</p>` : ''}<p class="score-method">AI-authored editorial judgment, not a fit prediction or measured percentage. No runtime AI requests.</p><details class="score-provenance"><summary>Assessment method and review limits</summary><p class="score-method">${review.reviewer} applied rubric ${review.edition} on ${review.reviewed}. ${review.evidence} Points are a subjective current editorial judgment, not a measured percentage of attractiveness or scientific colour accuracy. Model appearance, lighting and backdrop earn no points. No AI request occurs when you open or change a look. Historical records remain readable; eligibility follows current ownership and the authored recommendation edit.</p></details>`;
+  const base = review.reference && !withdrawn && outfitMode(outfit) === 'layered'
+    ? fashionReviewIfAvailable({ topId: outfit.topId, bottomId: outfit.bottomId }) : null;
+  const reasons = review.rationale?.map((reason, index) => `<li><strong>${scoreRubric[index].name}:</strong> ${escape(reason)}</li>`).join('');
+  return `<p class="score-total">${review.total}<small>/100</small><span>${review.band}</span></p><p class="score-basis">${review.basis}</p><p>${review.scope}</p><dl class="score-components">${scoreRubric.map((part, i) => `<div><dt>${part.name}</dt><dd>${review.points[i]}<span>/${part.maximum}</span></dd></div>`).join('')}</dl><h3>The reasoning</h3><p>${escape(review.note)}</p>${reasons ? `<details><summary>Why each component scored this way</summary><ul>${reasons}</ul></details>` : ''}${review.reference && !withdrawn ? `<p>The ${paletteName(outfit.shortSleeveColor ?? 'charcoal')} short-sleeve colour belongs to the pictured study, not confirmed inventory.${base ? ` The owned inner/trouser base separately scores ${base.total}/100.` : ''}</p>` : ''}<p class="score-method">AI-authored editorial judgment, not a fit prediction or measured percentage. No runtime AI requests.</p><details class="score-provenance"><summary>Assessment method and review limits</summary><p class="score-method">${escape(review.reviewer)} applied rubric ${escape(review.edition)} on ${escape(review.reviewed)}. ${escape(review.evidence)} Points are a subjective current editorial judgment, not a measured percentage of attractiveness or scientific colour accuracy. Model appearance, lighting and backdrop earn no points. No AI request occurs when you open or change a look. Historical records remain readable; eligibility follows current ownership and the authored recommendation edit.</p></details>`;
 }

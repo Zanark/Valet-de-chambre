@@ -241,7 +241,7 @@ describe('Action-installed mandarin construction', () => {
     const exported = preferenceExport({ preferences, privateData: state, session: {}, storageWarnings: [] });
     const choice = exported.outfitChoices.find(choice => choice.key === key)!;
     expect(choice.template?.style).toBe('mandarin-button-through');
-    expect(choice.fashionAssessment.edition).toBe('test-mandarin-only');
+    expect(choice.fashionAssessment?.edition).toBe('test-mandarin-only');
     expect(choice.personalRating).toBe(4);
     expect(choice.recommendation.rank).toBe(0);
   });

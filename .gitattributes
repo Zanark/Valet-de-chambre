@@ -9,3 +9,4 @@ docs/readme/magazine.html text eol=lf
 # Hash-bound onboarding JSON must survive Windows checkout unchanged.
 onboarding/**/*.json text eol=lf
 public/editorial/garments/sources/*-templates.json text eol=lf
+config/owner-profile.json text eol=lf

@@ -28,7 +28,13 @@ export function generatedEntriesSource(entries, previous) {
   }
   const imports = source.statements.filter(ts.isImportDeclaration).map(node => node.getText(source)).join('\n');
   const authored = elements.filter(ts.isSpreadElement).map(node => `  ${node.getText(source)},\n`).join('');
-  return `${imports}\n\nexport const onboardedEntries: OnboardedEntry[] = [\n${authored}${JSON.stringify(entries, null, 2).slice(2, -2)}\n];\n`;
+  const projected = entries.map(({ garment, compositions }) => {
+    const pendingRecommendations = Object.fromEntries(Object.entries(compositions)
+      .filter(([, row]) => row.assessment === null).map(([key, row]) => [key, row.recommendation]));
+    return { garment, compositions: Object.fromEntries(Object.entries(compositions).filter(([, row]) => row.assessment !== null)),
+      ...(Object.keys(pendingRecommendations).length ? { pendingRecommendations } : {}) };
+  });
+  return `${imports}\n\nexport const onboardedEntries: OnboardedEntry[] = [\n${authored}${JSON.stringify(projected, null, 2).slice(2, -2)}\n];\n`;
 }
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hashPattern = /^[a-f0-9]{64}$/;
@@ -343,7 +349,10 @@ export function recipes(garment, owned) {
 }
 export function validateManifest(manifest, owned) {
   fields(manifest, ['schemaVersion', 'mode', 'garment', 'ownership', 'publicSafe', 'sessionId', 'product', 'review', 'compositions'], 'manifest');
-  if (manifest.schemaVersion !== 1 || !['add', 'verify-existing'].includes(manifest.mode) || manifest.publicSafe !== true) fail('An explicit v1 public-safe add or verify-existing request is required.');
+  if (![1, 2].includes(manifest.schemaVersion) || !['add', 'verify-existing'].includes(manifest.mode)
+    || (manifest.schemaVersion === 2 && manifest.mode !== 'add') || manifest.publicSafe !== true) {
+    fail('Use an explicit public-safe v1 add/rehearsal or v2 add request.');
+  }
   fields(manifest.garment, ['id', 'name', 'category', 'color', 'family', 'detail', 'size', 'model', 'texture', 'neckline'], 'garment');
   const garment = manifest.garment;
   const shacket = garment.model === 'shacket';
@@ -386,7 +395,9 @@ export function validateManifest(manifest, owned) {
   }
   if (!expected.length) fail('Unsupported construction: no qualified Actions recipes.');
   fields(manifest.compositions, expected.map(recipe => recipe.key), 'exact composition');
-  if (Object.keys(manifest.compositions).length !== expected.length) fail('Missing exact hem/inner/outer/bottom assessments.');
+  if (Object.keys(manifest.compositions).length !== expected.length) {
+    fail(manifest.schemaVersion === 1 ? 'Missing exact hem/inner/outer/bottom assessments.' : 'Missing exact hem/inner/outer/bottom recipes.');
+  }
   for (const recipe of expected) {
     const composition = manifest.compositions[recipe.key];
     fields(composition, ['recommendation', 'assessment'], recipe.key);
@@ -396,6 +407,7 @@ export function validateManifest(manifest, owned) {
       || !Number.isInteger(recommendation.score) || recommendation.score < 0 || recommendation.score > 100) fail('Invalid separate recommendation disposition/rank.');
     for (const key of ['title', 'reason', 'principle', 'focalPoint']) text(recommendation[key], key);
     const assessment = composition.assessment;
+    if (assessment === null && manifest.schemaVersion === 2 && recommendation.status === 'held' && recommendation.score === 0) continue;
     fields(assessment, ['points', 'note', 'version', 'reviewed', 'reviewer', 'evidence'], 'authored assessment');
     if (!Array.isArray(assessment.points) || assessment.points.length !== 5
       || assessment.points.some((point, index) => !Number.isInteger(point) || point < 0 || point > [30, 20, 20, 15, 15][index])) fail('Five authored rubric components are required.');

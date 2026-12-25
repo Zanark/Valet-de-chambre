@@ -118,7 +118,8 @@ describe('Konoha Leaf rules and identities', () => {
     const first = preferenceExport(input);
     const firstChoice = first.outfitChoices.find(choice => choice.key === key)!;
     expect(firstChoice.personalRating).toBe(2);
-    Reflect.set(firstChoice.fashionAssessment.points, 0, -1);
+    expect(firstChoice.fashionAssessment).not.toBeNull();
+    Reflect.set(firstChoice.fashionAssessment!.points, 0, -1);
     firstChoice.template!.masks.bottom = 'invalid-export-mutation.png';
     first.imageCoverage.combinations[0].garmentIds[0] = 'invalid-export-mutation';
     rateOutfit(privateData, standalone, 5);
@@ -128,7 +129,7 @@ describe('Konoha Leaf rules and identities', () => {
     expect(secondChoice.personalRating).toBe(5);
     expect(secondChoice.saved).toBe(true);
     expect(firstChoice.saved).toBe(false);
-    expect(secondChoice.fashionAssessment.points).toEqual(fashionReview(standalone).points);
+    expect(secondChoice.fashionAssessment?.points).toEqual(fashionReview(standalone).points);
     expect(secondChoice.template!.masks.bottom).not.toBe('invalid-export-mutation.png');
     expect(second.imageCoverage.combinations[0].garmentIds[0]).not.toBe('invalid-export-mutation');
   });

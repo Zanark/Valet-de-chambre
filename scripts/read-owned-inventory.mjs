@@ -15,6 +15,17 @@ export function readOwnedInventory(base) {
   if (previous && [...previous.files].every(([path, stamp]) => existsSync(path) && revision(path) === stamp)) {
     return structuredClone(previous.wardrobe);
   }
+  const { load, files } = sourceLoader(base);
+  const { wardrobe } = load('wardrobe.ts');
+  if (!Array.isArray(wardrobe) || !wardrobe.length || new Set(wardrobe.map(item => item.id)).size !== wardrobe.length) {
+    throw new Error('Owned inventory must contain unique installed garment identities.');
+  }
+  snapshots.set(sourceRoot, { files, wardrobe: structuredClone(wardrobe) });
+  return structuredClone(wardrobe);
+}
+
+export function sourceLoader(base) {
+  const sourceRoot = realpathSync(join(base, 'src'));
   const cache = new Map();
   const files = new Map();
   function load(filename) {
@@ -34,20 +45,15 @@ export function readOwnedInventory(base) {
       const target = resolve(dirname(path), specifier);
       return load(existsSync(target) ? target : `${target}.ts`);
     };
-    const compiled = ts.transpileModule(readFileSync(path, 'utf8'), {
+    const compiled = ts.transpileModule(readFileSync(path, 'utf8').replace(/\bimport\.meta\.env\.BASE_URL\b/g, '"/Valet-de-chambre/"'), {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
       fileName: path,
     }).outputText;
-    // This executes only the trusted application data graph, never a request or its product.
+    // Load trusted committed source, never code from an export or model output.
     compileFunction(compiled, ['exports', 'require', 'module', '__filename', '__dirname'], {
       filename: path,
     })(module.exports, require, module, path, dirname(path));
     return module.exports;
   }
-  const { wardrobe } = load(join(sourceRoot, 'wardrobe.ts'));
-  if (!Array.isArray(wardrobe) || !wardrobe.length || new Set(wardrobe.map(item => item.id)).size !== wardrobe.length) {
-    throw new Error('Owned inventory must contain unique installed garment identities.');
-  }
-  snapshots.set(sourceRoot, { files, wardrobe: structuredClone(wardrobe) });
-  return structuredClone(wardrobe);
+  return { load: file => load(join(sourceRoot, file)), files };
 }

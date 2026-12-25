@@ -25,7 +25,7 @@ test('website releases exclude explicit local visual audits and retain the other
   assert.equal(scripts['test:visual'], 'playwright test --max-failures=1 --grep @local-visual-audit');
 });
 const job = name => {
-  const value = workflow.match(new RegExp(`^  ${name}:\\n([\\s\\S]*?)(?=^  [a-z]+:|$(?![\\s\\S]))`, 'm'));
+  const value = workflow.match(new RegExp(`^  ${name}:\\n([\\s\\S]*?)(?=^  [a-z-]+:|$(?![\\s\\S]))`, 'm'));
   assert.ok(value, `Missing ${name} job`);
   return value[1];
 };
@@ -54,7 +54,7 @@ test('Pages shards consume one exact build and every shard gates deployment', ()
   assert.match(browser, /PLAYWRIGHT_JSON_OUTPUT_NAME: test-results\/shard-\$\{\{ matrix\.shard \}\}\.json/);
   assert.doesNotMatch(browser, /npm run build|continue-on-error|LIVE_URL|reuseExistingServer/);
   assert.match(browser, /if: always\(\)[\s\S]*name: browser-results-\$\{\{ matrix\.shard \}\}[\s\S]*path: test-results[\s\S]*retention-days: 7/);
-  assert.match(deploy, /needs: \[build, browser\]/);
+  assert.match(deploy, /needs: \[build, browser, validation\]/);
   assert.doesNotMatch(deploy, /if: always\(\)|continue-on-error/);
   const config = readFileSync(new URL('../playwright.config.ts', import.meta.url), 'utf8');
   assert.match(config, /fullyParallel: Boolean\(process\.env\.CI\)/);
@@ -100,9 +100,14 @@ test('write permissions and token use are isolated from preparation and validati
   assert.equal((workflow.match(/pages: write/g) ?? []).length, 1);
   assert.equal((workflow.match(/id-token: write/g) ?? []).length, 1);
   assert.match(job('deploy'), /permissions:\n      pages: write\n      id-token: write/);
-  assert.equal((workflow.match(/GH_TOKEN:/g) ?? []).length, 1);
+  assert.equal((workflow.match(/GH_TOKEN:/g) ?? []).length, 2);
   assert.match(step(job('publish'), 'Compare-and-swap publish source and verify the remote SHA'),
     /env:\n          GH_TOKEN: \$\{\{ github\.token \}\}\n        run: node scripts\/onboard-garment\.mjs publish --prepared \.local\/prepared/);
+  const scoring = job('request-scoring');
+  assert.match(scoring, /needs: \[plan, publish, deploy\]/);
+  assert.match(scoring, /permissions:\n      actions: write/);
+  assert.match(scoring, /gh workflow run fashion-scoring\.yml .*source_sha="\$SOURCE_SHA"/);
+  assert.doesNotMatch(scoring, /contents: write|pages: write|copilot-requests/);
   assert.doesNotMatch(workflow, /persist-credentials: true|git config --global|--force|rebase|secrets\./);
   assert.equal((workflow.match(/uses: actions\/checkout@/g) ?? []).length, (workflow.match(/persist-credentials: false/g) ?? []).length);
 });

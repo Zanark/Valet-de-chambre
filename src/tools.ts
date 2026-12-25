@@ -12,6 +12,8 @@ import { automaticCapsule, compositionIdentity, suggestedRotation, wardrobeInsig
 import './tools.css';
 import { mergeSpending, spendingEntry, spendingFromExport, tagSpending } from './spending';
 import { spendingView } from './spending-ui';
+import { openOwnerProfile, ownerProfileRevision } from './owner-profile';
+import type { SavedLook } from './storage';
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 import navigation from './navigation.json' with { type: 'json' };
 
@@ -53,7 +55,8 @@ export class WardrobeTools {
 
   constructor(private root: HTMLElement, private current: () => Outfit,
     private choose: (look: Outfit) => void, private changed: () => void,
-    private pairings: { element: HTMLElement; refresh: () => void }) {
+    private pairings: { element: HTMLElement; refresh: () => void },
+    private saveOwnerOutfits: (saved: SavedLook[]) => void) {
     root.classList.add('automatic-tools');
     root.addEventListener('click', event => {
       const target = (event.target as HTMLElement).closest<HTMLButtonElement>('button');
@@ -94,6 +97,10 @@ export class WardrobeTools {
       event.preventDefault();
       if (!form.reportValidity()) return;
       const data = new FormData(form);
+      if (form.id === 'unlock-owner-profile') {
+        data.set('key', form.querySelector<HTMLInputElement>('#owner-profile-key')!.value);
+        form.reset();
+      }
       void this.run(() => this.submit(form.id, data));
     });
     root.addEventListener('change', event => {
@@ -363,6 +370,14 @@ export class WardrobeTools {
       <details class="tool-details" data-maintenance="backup"><summary id="backup-heading">Private backup, restore and storage limits</summary><p>Optional recovery, not a daily chore. Ratings, optional garment spending and shopping links, and photos stay in this browser&apos;s IndexedDB, do not sync and can be lost when browser data is cleared. Personal 1-5 ratings and all legacy diary, laundry, blocked-pair, calendar, board, reference and capsule records are retained in backups. Legacy records no longer guide automatic suggestions. Older backups without spending restore with no spending tags; blank costs remain unknown, not zero.</p>
       <p>Up to 40 photos; JPEG/PNG/WebP input, 12 MB and 32 MP each, resized locally to 1,200 pixels and recompressed without original metadata. Browser quota still applies. Backups include personal images: keep them private. Existing Saved outfits have their separate export.</p>
       <div class="tool-actions">${action('backup', 'Download private tools backup')}</div>
+      ${ownerProfileRevision ? `<div class="owner-profile">
+        <p><strong>Published owner profile (revision ${ownerProfileRevision})</strong></p>
+        <p>Use your recovery key to load prices, garment links, saved outfits and personal ratings on this device. These collections will match the published snapshot; other private records and display settings are not replaced. Keep a backup first if you have newer edits.</p>
+        <form id="unlock-owner-profile" class="tool-form" aria-label="Unlock published owner profile">
+          <label>Recovery key<input id="owner-profile-key" type="password" autocomplete="off" maxlength="64" required></label>
+          <label class="tool-check"><input name="replace" type="checkbox" required> Replace this browser&apos;s prices, links, saved outfits and ratings with the published snapshot.</label>
+          <button id="owner-profile-unlock" class="secondary-button">Unlock owner profile</button>
+        </form></div>` : ''}
       <form id="spending-import-form" class="tool-form" aria-label="Import garment prices and shopping links" aria-describedby="spending-import-note">
         <p id="spending-import-note">Move prices and shopping links from a Valet private tools backup or preferences export. A price or link in the file updates that field for the same garment. Anything missing from the file stays as it is. No other data is imported and nothing is uploaded.</p>
         <label>Valet export file<input id="spending-import-file" name="spendingFile" type="file" accept="application/json,.json" required></label>
@@ -377,7 +392,8 @@ export class WardrobeTools {
     const focused = focusOrigin ?? (document.activeElement instanceof HTMLElement && this.root.contains(document.activeElement) ? document.activeElement : undefined);
     const active = focused?.id;
     const activeButton = focused instanceof HTMLButtonElement ? { tool: focused.dataset.tool, action: focused.dataset.action, id: focused.dataset.id ?? '' } : undefined;
-    const drafts = [...this.root.querySelectorAll<HTMLFormElement>('form')].filter(form => !this.resetForms.has(form.id)).map(form => ({
+    const drafts = [...this.root.querySelectorAll<HTMLFormElement>('form')].filter(form => !this.resetForms.has(form.id)
+      && form.id !== 'unlock-owner-profile').map(form => ({
       id: form.id, fields: [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[name]')].map(input => ({
         name: input.name, value: input instanceof HTMLInputElement && input.type === 'checkbox' ? input.checked
           : input instanceof HTMLInputElement && input.type === 'file' ? [...(input.files ?? [])] : input.value,
@@ -471,6 +487,35 @@ export class WardrobeTools {
     throw new Error('Unknown wardrobe action.');
   }
   private async submit(name: string, data: FormData): Promise<void> {
+    if (name === 'unlock-owner-profile') {
+      if (!this.canSave || !this.ratingsReadable || this.notice) throw new Error('Reload or restore your private wardrobe before unlocking an owner profile.');
+      if (data.get('replace') !== 'on') throw new Error('Confirm which local collections will be replaced.');
+      const incoming = await openOwnerProfile(String(data.get('key') ?? ''));
+      const { saved, ...records } = incoming;
+      const before = this.state;
+      let after: LifeState;
+      try { after = await writeLife({ ...before, ...records }, before.revision); }
+      catch (error) {
+        if (error instanceof Error && error.message.includes('Another tab')) {
+          this.canSave = false; this.ratingsReadable = false;
+          this.changed();
+        }
+        throw new Error('This browser could not store the owner profile. Nothing was changed. Reload before retrying.');
+      }
+      try { this.saveOwnerOutfits(saved); }
+      catch {
+        try { this.state = await writeLife(before, after.revision); }
+        catch {
+          this.canSave = false; this.ratingsReadable = false;
+          this.changed();
+          throw new Error('Saved outfits could not be stored, and rollback failed. Reload and check the private records before retrying.');
+        }
+        throw new Error('Saved outfits could not be stored. The existing private records were restored.');
+      }
+      this.state = after; this.changed();
+      this.message = 'Owner profile saved in this browser. Prices, links, saved outfits and ratings are ready.';
+      return;
+    }
     if (name === 'spending-import-form') {
       if (!this.canSave || !this.ratingsReadable || this.notice) {
         throw new Error('Reload or restore your private wardrobe before importing prices. Download a private backup first if you have unsaved edits.');

@@ -161,6 +161,6 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     const handoff = preferenceExport({ preferences, privateData: life, session: {}, storageWarnings: [] });
     expect(handoff.preferences.outfit).toEqual(outfit);
     expect(handoff.privateTools.combinationRatings[combination]).toBe(4);
-    expect(handoff.outfitChoices.find(choice => choice.key === key)!.fashionAssessment.edition).toBe('valet-fashion-v24-indigo-cargo-denim');
+    expect(handoff.outfitChoices.find(choice => choice.key === key)!.fashionAssessment?.edition).toBe('valet-fashion-v24-indigo-cargo-denim');
   });
 });

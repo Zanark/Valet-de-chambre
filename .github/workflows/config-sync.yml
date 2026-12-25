@@ -1,0 +1,57 @@
+name: Sync Valet owner config
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Request a Fast Pages refresh for the committed encrypted profile
+        type: boolean
+        default: false
+  workflow_call:
+    outputs:
+      sha256:
+        description: SHA-256 of the encrypted owner profile for the exact caller source
+        value: ${{ jobs.sync.outputs.sha256 }}
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    outputs:
+      sha256: ${{ steps.compile.outputs.sha256 }}
+      revision: ${{ steps.compile.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - id: compile
+        run: node scripts/sync-website-config.mjs sync
+      - name: Record the synced revision
+        env:
+          CONFIG_SHA: ${{ steps.compile.outputs.sha256 }}
+          CONFIG_REVISION: ${{ steps.compile.outputs.revision }}
+        run: |
+          printf 'Source: `%s`\n\nEncrypted owner profile revision: `%s` (SHA-256 `%s`).\n' \
+            "$GITHUB_SHA" "$CONFIG_REVISION" "$CONFIG_SHA" >> "$GITHUB_STEP_SUMMARY"
+  publish:
+    needs: sync
+    if: github.event_name == 'workflow_dispatch' && inputs.publish == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Request source-bound Pages refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run fast-pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f source_sha="$GITHUB_SHA"

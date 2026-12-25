@@ -1,7 +1,7 @@
 import { hasOutfitArtwork, isCosplayOutfit, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, retiredCheckedOutfit, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { garmentImageName } from './garment-art';
-import { fashionReview } from './fashion-score';
+import { fashionReviewIfAvailable } from './fashion-score';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { konohaLeafId } from './konoha-leaf-data';
 import { outfitCatalogue } from './outfit-catalogue';
@@ -121,7 +121,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
         };
       }),
     },
-    assessment: styling ? fashionReview(styling) : null,
+    assessment: styling ? fashionReviewIfAvailable(styling) : null,
     modelPreview: recipe ? graphicTeePreviewMetadata(recipe) ?? fullButtonCollaredPreviewMetadata(recipe) : null,
     template: template ? {
       style: template.family, sourcePhoto: template.photo, sourceSHA256: template.sha256,

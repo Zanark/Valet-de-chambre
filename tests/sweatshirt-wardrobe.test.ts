@@ -4,7 +4,7 @@ import { sweatshirtEntries } from '../src/sweatshirt-data';
 import { getGarment, wardrobe, sweatshirtTops, sweatshirtBottoms, sweatshirtCombinations, validOutfit, outfitKey, outfitTuck, outfitMode, outfitGarmentIds, outfitCombinations, hasOutfitArtwork, describeOutfit } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours } from '../src/fashion';
 import { garmentCollectionType } from '../src/collection-filters';
-import { fashionReview, scoreRubric } from '../src/fashion-score';
+import { fashionReview, fashionReviewIfAvailable, scoreRubric } from '../src/fashion-score';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { boardForOutfit, outfitBoard } from '../src/outfit-boards';
 import { photoTemplateFor } from '../src/outfit-template';
@@ -72,7 +72,7 @@ describe('owned Sweatshirts construction boundary', () => {
       .filter(key => looks.some(look => outfitKey(look) === key)).sort())
       .toEqual(looks.filter(look => ![mauveJoggerId, sandJoggerId].includes(look.bottomId)).map(outfitKey).sort());
     for (const look of looks) {
-      const review = fashionReview(look);
+      const review = fashionReviewIfAvailable(look, false)!;
       expect(review).toMatchObject({ edition: reviewEdition(look.topId, look.bottomId), reference: false });
       expect(review.points).toHaveLength(5);
       review.points.forEach((point, index) => {
@@ -133,9 +133,10 @@ describe('owned Sweatshirts construction boundary', () => {
       expect(matchCollection(ids, row.outfit)).toEqual(row.outfit);
       const request = combinationRequest(ids, 'https://zanark.github.io/Valet-de-chambre/', '2026-12-22T06:26:10.069Z', row.outfit);
       expect(request.selection).toMatchObject({ garmentIds: ids, requestedHem: 'untucked', layerOrder: [row.outfit.topId], status: 'catalogued' });
-      expect(request.assessment!.edition).toBe(reviewEdition(row.outfit.topId, row.outfit.bottomId));
+      expect(request.assessment).toEqual(fashionReview(row.outfit));
       for (const piece of request.selection.pieces) {
-        expect(piece.reference.repositoryPath).toBe(piece.id === 'pink-clay-sweatshirt' ? `public/editorial/garments/revisions/${piece.id}-light-v3-outlined.webp`
+        expect(piece.reference.repositoryPath).toBe(piece.id === 'light-green-sweatshirt' ? `public/editorial/garments/revisions/${piece.id}-reference-v2-outlined.webp`
+          : piece.id === 'pink-clay-sweatshirt' ? `public/editorial/garments/revisions/${piece.id}-light-v3-outlined.webp`
           : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers'].includes(piece.id)
             ? `public/editorial/garments/revisions/${piece.id}-clean-v2-outlined.webp`
             : `public/editorial/garments/outlined/${piece.id}.webp`);

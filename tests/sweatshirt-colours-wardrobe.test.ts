@@ -6,7 +6,10 @@ import { sweatshirtColourEntries } from '../src/sweatshirt-colour-data';
 import { getGarment, outfitCombinations, outfitKey, sweatshirtBottoms, validOutfit, wardrobe } from '../src/wardrobe';
 import { boardForOutfit } from '../src/outfit-boards';
 import { photoTemplateFor } from '../src/outfit-template';
-import { fashionReview, scoreRubric } from '../src/fashion-score';
+import { fashionReview, fashionReviewIfAvailable, scoreRubric } from '../src/fashion-score';
+import { fashionAutomationRubric } from '../src/fashion-evidence';
+import { editorialPath } from '../src/editorial-assets';
+import { garmentImageName } from '../src/garment-art';
 import { combinationRequest, matchCollection } from '../src/collection-builder';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
 import { initialLife, rateOutfit, validateLife } from '../src/life';
@@ -39,7 +42,7 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
       for (const extra of [{ tuck: 'tucked' }, { layered: true }, { shortSleeveColor: 'charcoal' }, { outerId: 'navy-corduroy-shacket' }]) {
         expect(validOutfit({ ...look, ...extra })).toBe(false);
       }
-      const review = fashionReview(look);
+      const review = fashionReviewIfAvailable(look, false)!;
       const edition = look.bottomId === sandJoggerId ? sandJoggerEdition : look.bottomId === 'deep-black-carpenter-jeans' ? deepBlackCarpenterEntries[0].compositions[outfitKey(look)].assessment.version : look.bottomId === mauveJoggerId ? mauveJoggerEdition : colours.version;
       expect(review).toMatchObject({ edition,
         reference: false, basis: 'Owned pairing / AI editorial' });
@@ -50,12 +53,15 @@ describe('five owner-confirmed Olive-cut sweatshirt colours', () => {
       expect(recipe).toMatchObject({ hem: 'untucked', supportedByApp: true, imageStatus: 'missing' });
       expect(photoTemplateFor(recipe).masks).toMatchObject({ top: expect.any(String), bottom: expect.any(String) });
       const request = combinationRequest([look.topId, look.bottomId], 'https://zanark.github.io/Valet-de-chambre/', '2026-12-24T01:47:40.415Z', look);
-      expect(request.assessment!.edition).toBe(edition);
+      expect(request.assessment).toEqual(fashionReview(look));
+      if (look.topId === 'light-green-sweatshirt' && request.assessment?.edition !== fashionAutomationRubric) {
+        expect(request.assessment).toHaveProperty('updatePending', true);
+      }
       expect(request.selection).toMatchObject({ requestedHem: 'untucked', layerOrder: [look.topId] });
       const piece = request.selection.pieces.find(piece => piece.id === look.topId)!;
       const bytes = readFileSync(piece.reference.repositoryPath);
       const revision = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
-      expect(piece.reference.url).toContain(`garments/outlined/${look.topId}.webp?v=${revision}`);
+      expect(piece.reference.url).toContain(`${editorialPath(garmentImageName(look.topId))}?v=${revision}`);
       expect(matchCollection([look.topId, look.bottomId], look)).toEqual(look);
     }
   });

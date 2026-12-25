@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { configCompiler } from '../scripts/sync-website-config.mjs';
+import { applyCandidate, parseJudgments, scoringContext, selectReviews } from '../scripts/score-fashion.mjs';
+import { sourceLoader } from '../scripts/read-owned-inventory.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const compiler = configCompiler(root);
+const context = scoringContext(root);
+const outfit = { topId: 'sand-tee', bottomId: 'black-cargos' };
+const key = 'sand-tee--black-cargos';
+const judgment = {
+  points: [23, 16, 16, 10, 12],
+  rationale: [
+    'Warm sand adds a clear accent above neutral black.',
+    'The lighter torso leads while dark pockets remain subdued.',
+    'A tucked oversized crew makes the utility waist visible.',
+    'Smooth upper cloth leaves room for the denim pocket detail.',
+    'A restrained two-colour palette supports casual utility styling.',
+  ],
+  strength: 'The light sand upper field holds the focal point.',
+  limitation: 'Actual waist bulk from the tuck is unknown.',
+};
+
+test('config projection seals only the explicitly supported private collections and keeps exact values', () => {
+  const saved = [{ ...outfit, id: key }];
+  const spending = { 'sand-tee': { amountInr: 99, shoppingUrl: 'https://example.invalid/receipt?size=L#details' } };
+  const ratings = { [key]: 3 };
+  const raw = {
+    format: 'valet-preference-handoff', version: 1, storageWarnings: [],
+    preferences: { theme: 'dark', saved },
+    privateTools: { version: 1, garmentSpending: spending, photos: { 'garment:sand-tee': 'private' }, ratings, combinationRatings: {} },
+    session: { note: 'private' },
+  };
+  const expected = { garmentSpending: spending, ratings, combinationRatings: {}, saved };
+  assert.deepEqual(compiler.project(raw), expected);
+  const { saved: _, ...privateFields } = expected;
+  assert.deepEqual(compiler.project({ format: 'valet-private-tools', version: 1, data: { ...raw.privateTools, version: 1 } }), privateFields);
+  const recoveryKey = Buffer.alloc(32, 7).toString('base64url');
+  const sealed = compiler.seal(expected, recoveryKey, 1);
+  assert.deepEqual(compiler.open(sealed, recoveryKey), expected);
+  assert.ok(!JSON.stringify(sealed).includes(spending['sand-tee'].shoppingUrl));
+  assert.ok(!JSON.stringify(sealed).includes(recoveryKey));
+  assert.throws(() => compiler.open({ ...sealed, revision: 2 }, recoveryKey), /could not be decrypted/);
+  assert.throws(() => compiler.open(sealed, Buffer.alloc(32, 8).toString('base64url')), /could not be decrypted/);
+  assert.throws(() => compiler.verify(raw), /Never commit/);
+  assert.throws(() => compiler.project({ ...raw, storageWarnings: ['visit only'] }), /storage warnings/);
+  assert.throws(() => compiler.project({ ...raw, preferences: { saved: [{ ...outfit, id: 'wrong-key' }] } }), /saved outfit/);
+});
+
+test('scoring scope derives active exact keys and binds palette, hem and ordered pieces to the reviewed evidence', () => {
+  const { rows, eligible } = selectReviews(context, { scope: 'refresh', garmentIds: 'navy-half-sleeve', limit: 3 });
+  assert.equal(rows.length, 3);
+  assert.ok(eligible > rows.length);
+  assert.ok(rows.every(row => row.evidence.garments.some(garment => garment.id === 'navy-half-sleeve')));
+  assert.equal(new Set(rows.map(row => row.evidence.key)).size, 3);
+  assert.ok([...context.compositions.values()].some(row =>
+    row.evidence.garments.map(item => item.id).join() === 'white-tee,navy-half-sleeve,black-cargos'));
+  const wanted = selectReviews(context, { scope: 'pending', garmentIds: 'light-green-sweatshirt', limit: 1 });
+  // A hosted score publish can legitimately have cleared this request by the time the test runs.
+  const needsReview = [...context.compositions.values()].filter(row => row.evidence.reassessment && row.pending);
+  assert.equal(wanted.eligible, needsReview.length);
+  const { load } = sourceLoader(root);
+  const { fashionEvidence, fashionEvidenceRevision } = load('fashion-evidence.ts');
+  const exact = context.compositions.get(key);
+  const evidence = fashionEvidence(outfit);
+  assert.deepEqual(evidence.garments.map(g => g.role), ['top', 'bottom']);
+  assert.equal(exact.revision, fashionEvidenceRevision(evidence));
+  assert.notEqual(exact.revision, fashionEvidenceRevision(fashionEvidence({ ...outfit, tuck: 'untucked' })));
+  assert.notEqual(exact.revision, fashionEvidenceRevision({ ...evidence, garments: [{ ...evidence.garments[0], color: '#000000' }, evidence.garments[1]] }));
+  assert.throws(() => selectReviews(context, { garmentIds: 'not-actually-owned' }), /active scoring catalogue/);
+});
+
+test('partial, fabricated, malformed or stale scoring results cannot replace the ledger', () => {
+  const { maxima } = context;
+  const response = (rows) => JSON.stringify({ reviews: rows });
+  const good = { key, ...judgment };
+  assert.deepEqual(parseJudgments(response([good]), [key], maxima), { [key]: judgment });
+  assert.throws(() => parseJudgments(response([good, good]), [key, 'white-tee--black-cargos'], maxima), /duplicate/);
+  assert.throws(() => parseJudgments(response([{ ...good, points: [31, 16, 16, 10, 12] }]), [key], maxima), /bounded/);
+  assert.throws(() => parseJudgments(response([{ ...good, strength: '<img src=x onerror=alert(1)>' }]), [key], maxima), /plain-text/);
+  assert.throws(() => parseJudgments(response([{ ...good, personalRating: 5 }]), [key], maxima), /Unexpected model fields/);
+  assert.throws(() => parseJudgments(response([{ key, unassessable: 'The supplied hem cannot be established.' }]), [key], maxima), /insufficient evidence/);
+  const candidate = { sourceSha: 'a'.repeat(40), runId: '12345', reviewed: '2026-12-26', totalEligible: 1,
+    reviews: { [key]: { ...judgment, revision: context.compositions.get(key).revision } } };
+  const next = applyCandidate(candidate, context, candidate.sourceSha, candidate.runId);
+  assert.deepEqual(next.baseline, context.ledger.baseline);
+  assert.deepEqual(next.reviews[key].points, judgment.points);
+  assert.equal(next.reviews[key].sourceSha, candidate.sourceSha);
+  assert.equal(next.reviews[key].rubric, context.rubric);
+  assert.throws(() => applyCandidate(candidate, context, 'b'.repeat(40), candidate.runId), /provenance/);
+  assert.throws(() => applyCandidate({ ...candidate, reviews: { [key]: { ...candidate.reviews[key], revision: '0'.repeat(16) } } },
+    context, candidate.sourceSha, candidate.runId), /garments differ/);
+});

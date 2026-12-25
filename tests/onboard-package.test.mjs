@@ -465,6 +465,25 @@ test('rejects duplicate ownership, partial scores, path traversal and unsupporte
   const unowned = copy(); unowned.ownership.confirmed = false;
   assert.throws(() => validateManifest(unowned, owned), /ownership/);
 });
+test('only v2 add packets may defer scores, and they must retain exact held recipes', () => {
+  const deferred = copy();
+  deferred.schemaVersion = 2;
+  for (const row of Object.values(deferred.compositions)) {
+    row.assessment = null;
+    row.recommendation.status = 'held';
+    row.recommendation.score = 0;
+  }
+  assert.deepEqual(validateManifest(deferred, owned), validateManifest(manifest, owned));
+  const generated = generatedEntriesSource([{ garment: deferred.garment, compositions: deferred.compositions }],
+    'export const onboardedEntries: OnboardedEntry[] = [];');
+  assert.match(generated, /"compositions": \{\},\n +?"pendingRecommendations"/);
+  assert.doesNotMatch(generated, /"assessment": null/);
+  assert.throws(() => validateManifest({ ...deferred, schemaVersion: 1 }, owned), /assessment/);
+  Object.values(deferred.compositions)[0].recommendation.status = 'recommended';
+  assert.throws(() => validateManifest(deferred, owned), /assessment/);
+  delete deferred.compositions[Object.keys(deferred.compositions)[0]];
+  assert.throws(() => validateManifest(deferred, owned), /Missing exact/);
+});
 test('light blue and pink are supported colour families without accepting arbitrary palette values', () => {
   const blue = copy();
   blue.garment.color = '#9bc6dc';

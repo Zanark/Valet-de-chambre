@@ -499,3 +499,17 @@ jobs:
         shell: bash
         run: |
           printf '## Pages deployment\n- Source: %s\n- Deployment URL: %s\n- Public-site verification: not performed.\n' "$SOURCE_SHA" "$PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
+
+  request-scoring:
+    needs: [plan, publish, deploy]
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main' && needs.publish.outputs.source_sha != '' && vars.VALET_AUTO_SCORE != 'off'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Request scoring independently of garment publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ needs.publish.outputs.source_sha }}
+        run: gh workflow run fashion-scoring.yml --repo "$GITHUB_REPOSITORY" --ref main -f source_sha="$SOURCE_SHA"

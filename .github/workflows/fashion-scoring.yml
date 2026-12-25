@@ -1,0 +1,160 @@
+name: Score Valet outfits
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Pending reviews, all not yet assessed by Actions, or re-evaluate a selected batch
+        type: choice
+        options: [pending, unscored-by-actions, refresh]
+        default: pending
+      garments:
+        description: Optional comma-separated garment IDs
+        type: string
+      limit:
+        description: Maximum exact outfit keys to assess (1-48)
+        type: number
+        default: 24
+      plan_only:
+        description: Show the exact scope without making AI requests or publishing
+        type: boolean
+        default: false
+      source_sha:
+        description: Optional exact source binding for an integration-triggered run
+        type: string
+  workflow_run:
+    workflows: [Website updates - full tests and deploy latest code]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wardrobe-fashion-scoring
+  cancel-in-progress: false
+
+jobs:
+  score:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (vars.VALET_AUTO_SCORE != 'off' && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    permissions:
+      contents: read
+      copilot-requests: write
+    outputs:
+      count: ${{ steps.score.outputs.count }}
+      source: ${{ steps.admit.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - name: Admit current main before calling Copilot
+        id: admit
+        env:
+          EXPECTED_SHA: ${{ inputs.source_sha }}
+          SCORE_LIMIT: ${{ github.event_name == 'workflow_run' && 24 || inputs.limit }}
+        run: |
+          set -euo pipefail
+          [[ "$SCORE_LIMIT" =~ ^([1-9]|[1-3][0-9]|4[0-8])$ ]] || { echo 'Select a limit from 1 to 48.'; exit 1; }
+          head="$(git rev-parse HEAD)"
+          if [[ -n "$EXPECTED_SHA" && "$head" != "$EXPECTED_SHA" ]]; then
+            echo 'The dispatched source does not match current main.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          main="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [[ "$head" != "$main" ]]; then
+            echo 'This site revision is no longer current; no AI requests made.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "source=$head" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.admit.outputs.source != ''
+        with:
+          node-version: '22'
+          cache: npm
+      - if: steps.admit.outputs.source != ''
+        run: npm ci --no-fund --no-audit
+      - name: Plan exact review scope without inference
+        id: plan
+        if: steps.admit.outputs.source != ''
+        env:
+          SCORING_SCOPE: ${{ inputs.scope || 'pending' }}
+          SCORING_GARMENTS: ${{ inputs.garments }}
+          SCORING_LIMIT: ${{ github.event_name == 'workflow_run' && 24 || inputs.limit }}
+        run: node scripts/score-fashion.mjs plan
+      - name: Install pinned Copilot CLI in runner staging
+        if: steps.plan.outputs.count != '' && inputs.plan_only != true
+        run: |
+          npm install --prefix "$RUNNER_TEMP/valet-copilot" --no-fund --no-audit @github/copilot@1.0.129
+          echo "$RUNNER_TEMP/valet-copilot/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Assess exact public outfit evidence
+        id: score
+        if: steps.plan.outputs.count != '' && inputs.plan_only != true
+        env:
+          SCORING_SOURCE_SHA: ${{ steps.admit.outputs.source }}
+          SCORING_SCOPE: ${{ inputs.scope || 'pending' }}
+          SCORING_GARMENTS: ${{ inputs.garments }}
+          SCORING_LIMIT: ${{ github.event_name == 'workflow_run' && 24 || inputs.limit }}
+          GITHUB_TOKEN: ${{ github.token }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.VALET_COPILOT_TOKEN }}
+        run: node scripts/score-fashion.mjs score
+      - uses: actions/upload-artifact@v4
+        if: steps.score.outputs.count != ''
+        with:
+          name: fashion-scoring-${{ github.run_id }}
+          path: .local/fashion-scoring/candidate.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: score
+    if: needs.score.outputs.count != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.score.outputs.source }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - uses: actions/download-artifact@v4
+        with:
+          name: fashion-scoring-${{ github.run_id }}
+          path: .local/fashion-scoring
+      - name: Recheck the exact input and validate model output as data
+        env:
+          SCORING_SOURCE_SHA: ${{ needs.score.outputs.source }}
+        run: node scripts/score-fashion.mjs apply
+      - name: Verify score ledger builds with public config
+        run: npm run build
+      - name: Commit only the score ledger and request the fast site refresh
+        env:
+          SOURCE_SHA: ${{ needs.score.outputs.source }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git_auth() { git -c credential.helper= -c 'credential.helper=!gh auth git-credential' "$@"; }
+          current="$(git_auth ls-remote origin refs/heads/main | cut -f1)"
+          test "$current" = "$SOURCE_SHA" || { echo 'Main advanced; refusing to publish superseded scores.'; exit 1; }
+          if git diff --quiet -- src/fashion-scores.generated.json; then
+            echo 'No ledger bytes changed.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git add -- src/fashion-scores.generated.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Publish exact Valet fashion assessments' -m "Fashion-Scoring-Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git_auth push origin HEAD:refs/heads/main
+          published="$(git rev-parse HEAD)"
+          test "$(git_auth ls-remote origin refs/heads/main | cut -f1)" = "$published"
+          printf 'Score ledger pushed: `%s`\n\n' "$published" >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run fast-pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f source_sha="$published"
+          echo 'Fast Pages refresh requested. Deployment and live readback are separate.' >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-import { fashionReview, scoreEdition, scoreRubric } from './fashion-score';
+import { fashionReviewIfAvailable, scoreEdition, scoreRubric } from './fashion-score';
 import { validateLife, type LifeState } from './life';
 import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
@@ -18,7 +18,7 @@ export type PreferenceExportInput = {
 };
 
 export function captureFormDrafts(root: HTMLElement) {
-  return Object.fromEntries([...root.querySelectorAll<HTMLFormElement>('form[id]')].map(form => [
+  return Object.fromEntries([...root.querySelectorAll<HTMLFormElement>('form[id]')].filter(form => form.id !== 'unlock-owner-profile').map(form => [
     form.id,
     [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[name]')].map(input => ({
       name: input.name,
@@ -64,7 +64,7 @@ function exportCatalogue() {
         key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         combinationKey: garmentCombinationKey(outfit),
         ...exportPreviewFields(recipe),
-        fashionAssessment: fashionReview(outfit),
+        fashionAssessment: fashionReviewIfAvailable(outfit),
         recommendation: {
           title: recommendation.title, status: recommendation.status, rank: recommendation.score,
           mood: recommendation.mood, reason: recommendation.reason,
@@ -148,7 +148,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
         key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit),
         retired: true, selectable: false, template: null,
         templateUnavailable: 'Owner withdrew closed checked-shacket styling and its rejected model photographs. Private identity retained.',
-        fashionAssessment: fashionReview(outfit),
+        fashionAssessment: fashionReviewIfAvailable(outfit),
         saved: saved.has(key), personalRating: privateData.ratings[key] ?? null,
         effectivePersonalRating: privateData.combinationRatings[garmentCombinationKey(outfit)] ?? privateData.ratings[key] ?? null,
       };

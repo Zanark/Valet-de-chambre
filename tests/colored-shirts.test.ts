@@ -95,7 +95,7 @@ describe('Colored Shirts closed construction', () => {
     const choice = exported.outfitChoices.find(choice => choice.key === key)!;
     expect(choice.template?.style).toBe('colored-shirts-popover-untucked-jeans');
     expect(choice.personalRating).toBe(4);
-    expect(choice.fashionAssessment.edition).toBe('valet-fashion-v40-deep-black-collared-popover');
+    expect(choice.fashionAssessment?.edition).toBe('valet-fashion-v40-deep-black-collared-popover');
     expect(wardrobeCounts.garments).toBe(domain.wardrobe.length);
     expect(wardrobeCounts.groups).toBe(outfitCatalogue().length);
     });

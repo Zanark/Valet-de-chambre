@@ -3,6 +3,10 @@
 This is a static TypeScript/Vite/Three.js application. Keep browser runtime code
 under `src`, tests under `tests`, public-safe static assets under `public`.
 No server, account, analytics, credentials, or remote AI is part of V1.
+Build-time Fashion Scoring may send only public garment facts and exact styling
+to Copilot in Actions. No model requests occur in the website. Owner config
+updates commit only an encrypted snapshot of explicitly supported private
+collections. The recovery key stays off GitHub and the site unlocks locally.
 
 The ongoing product inputs are owned garments and personal outfit ratings.
 Tools must derive useful output from those inputs without wear logging,

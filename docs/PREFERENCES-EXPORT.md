@@ -37,8 +37,8 @@ Format `valet-preference-handoff`, version1, deliberately differs from
   Perlin and garment-background-transparency settings. The backing preference
   fades only generated-default backing, not clothes or personal photo overrides.
 - `privateTools`: ratings, wear diary and its explicit favourites, boards,
-  laundry, blocked pairs, skipped ideas, plans, capsules, reference swatches
-  and revision. Stored photo bytes are optional.
+  laundry, blocked pairs, skipped ideas, plans, capsules, reference swatches,
+  garment spending and revision. Stored photo bytes are optional.
 - `session`: this page's start time, main view/panel, search/category/mood,
   locked garment, recommendation index and current random pick; current
   automatic tool/input-policy marker, error/message and optional garment-photo
@@ -60,6 +60,35 @@ their existing behaviour or persist across reloads. Pending selected files
 contribute filename/type/size/last-modified metadata, never unsubmitted bytes.
 The file does not enumerate unrelated origin storage or browser information.
 
+## Moving only garment prices and shopping links
+
+On the browser where you want the records, open **Tools > Spending >
+Import from a Valet export**, choose either your private tools backup or your
+preferences export, then select **Import prices and shopping links**. Do not
+use **Restore private tools backup** for this transfer: full restore replaces
+other private tools records too.
+
+The file is read in the browser, not uploaded. Only `garmentSpending` is
+applied, keyed by existing garment ID. A provided price or shopping URL
+updates that field; omitted fields and garments are left alone. INR amounts
+and complete HTTP(S) link strings are preserved, including queries and
+fragments. Valet does not visit the links. Reimporting an unchanged file
+doesn't write a new revision. Invalid or unsaved imports show an error
+without a partial write. Ratings, photos, history, saved outfits and theme
+are not imported by this action. Data stays on the browser/device used
+for the import; it does not sync.
+
+For your export → commit → deploy workflow, use the separate
+[encrypted owner profile](WEBSITE-AUTOMATION.md#config-sync-durable-owner-data).
+It makes prices, links, Saved outfits and ratings recoverable on a new device
+without committing the raw export or publishing their plaintext.
+
+Published at `bb8ac468ed093d8fe3de3acf23d1c45397516123`
+([fast Pages run](https://github.com/Zanark/Valet-de-chambre/actions/runs/51841854991)).
+A disposable phone-sized browser against actual Pages confirmed exact prices
+and URL strings in IndexedDB after reload, the Spending total/link display,
+and no additional write on reimport. No export, link or amount was published.
+
 ## Private content and optional photographs
 
 Notes, plans, diary history, draft text and file names can be private even
@@ -67,8 +96,9 @@ when no photos are included. Keep the download private. **Include stored
 personal photos** starts unchecked each time the dialog opens.
 `storedPhotoKeys` records available identities; `omittedPhotoKeys` identifies
 the byte omissions. Diary photo references can therefore remain without
-their image bytes in the default handoff. This intentional, labelled export
-is not a valid replacement for the separate restorable private backup.
+their image bytes in the default handoff. The spending import above does not
+depend on those bytes. This handoff still cannot replace the separate backup
+for full private tools restore.
 
 Selecting the photo option includes only images already kept in the private
 store, not unsubmitted files. The existing limit is40 re-encoded pictures,

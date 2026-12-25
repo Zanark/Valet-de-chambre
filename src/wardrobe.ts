@@ -667,7 +667,11 @@ export function describeOutfit(outfit: Outfit): Recommendation {
     ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
   if (onboarded) {
     const composition = onboarded.compositions[key];
-    if (!composition) throw new Error('The onboarded garment is missing its exact composition assessment.');
+    if (!composition) return onboarded.pendingRecommendations?.[key] ? { ...outfit, ...onboarded.pendingRecommendations[key] } : {
+      ...outfit, title: outfitLabel(outfit), mood: 'everyday', score: 0, status: 'held',
+      principle: 'Outside the curated recommendation edit', focalPoint: 'Your selected pieces',
+      reason: 'This exact composition is selectable but has no authored recommendation. Fashion assessments are handled separately.',
+    };
     if (outfit.topId === oliveMandarinColour.garmentId && ![deepBlackJeansId, 'deep-black-carpenter-jeans'].includes(outfit.bottomId)) {
       const corrected = oliveMandarinReviews[outfit.bottomId];
       if (!corrected) throw new Error('The corrected olive shirt needs its exact current colour review.');
