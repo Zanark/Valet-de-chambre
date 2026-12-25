@@ -1,8 +1,9 @@
-name: Website updates - full tests and deploy latest code
+name: "Website | Qualify Website Release | Auto on push / Manual deploy"
 on:
   push:
     branches: [main]
     paths-ignore:
+      - 'config/owner-profile.json'
       - 'onboarding/requests/**'
       - '.github/skills/onboard-garment-action/**'
       - 'docs/**'
@@ -19,6 +20,9 @@ concurrency:
 
 jobs:
   config_sync:
+    permissions:
+      contents: read
+      actions: write
     uses: ./.github/workflows/config-sync.yml
   validation:
     if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'

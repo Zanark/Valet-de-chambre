@@ -12,7 +12,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 export function configCompiler(base = root) {
   const { load } = sourceLoader(base);
   const { validateOwnerEnvelope, decodeProfileKey, ownerProfileAAD } = load('owner-profile-envelope.ts');
-  const { ownerProfileFromExport, validateOwnerProfile } = load('owner-profile-data.ts');
+  const { ownerProfileFromExport, ownerSpendingFromExport, validateOwnerProfile } = load('owner-profile-data.ts');
+  const { mergeSpending } = load('spending.ts');
   const seal = (value, recoveryKey, revision) => {
     const data = validateOwnerProfile(value);
     const nonce = randomBytes(12);
@@ -34,7 +35,7 @@ export function configCompiler(base = root) {
     catch { throw new Error('The existing profile could not be decrypted with the local recovery key. Nothing was changed.'); }
     return validateOwnerProfile(JSON.parse(decoded));
   };
-  return { verify: validateOwnerEnvelope, project: ownerProfileFromExport, seal, open };
+  return { verify: validateOwnerEnvelope, project: ownerProfileFromExport, spending: ownerSpendingFromExport, mergeSpending, seal, open };
 }
 
 function read(path, limit) {
@@ -70,13 +71,17 @@ function main([command, ...args]) {
     console.log(`Verified sealed owner profile revision ${packet.revision} (${digest}). The runner has no recovery key.`);
     return;
   }
-  if (command === 'seal' && args.length) {
+  if (['seal', 'seal-spending'].includes(command) && args.length) {
     if (process.env.GITHUB_ACTIONS) throw new Error('Seal exports locally. GitHub Actions must never receive the raw exports or key.');
-    const patches = args.map(file => compiler.project(parse(read(resolve(file), 100 * 1024 * 1024))));
+    const spendingOnly = command === 'seal-spending';
+    const patches = args.map(file => parse(read(resolve(file), 100 * 1024 * 1024)))
+      .map(spendingOnly ? compiler.spending : compiler.project);
     const keyPath = join(process.env.LOCALAPPDATA || homedir(), 'Valet-de-chambre', 'owner-profile.key');
     const recoveryKey = keyFor(keyPath, !packet.revision);
     const prior = compiler.open(packet, recoveryKey);
-    const data = Object.assign({}, prior, ...patches);
+    const data = spendingOnly
+      ? { ...prior, garmentSpending: patches.reduce((spending, patch) => compiler.mergeSpending(spending, patch).spending, prior.garmentSpending) }
+      : Object.assign({}, prior, ...patches);
     if (!isDeepStrictEqual(data, prior)) {
       const next = compiler.seal(data, recoveryKey, packet.revision + 1);
       const temp = `${path}.${process.pid}.tmp`;
@@ -91,7 +96,7 @@ function main([command, ...args]) {
       exactRatings: Object.keys(data.ratings).length, combinationRatings: Object.keys(data.combinationRatings).length, saved: data.saved.length }));
     return;
   }
-  throw new Error('Use seal <local-export> [<local-export> ...] or sync.');
+  throw new Error('Use seal or seal-spending <local-export> [<local-export> ...], or sync.');
 }
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {

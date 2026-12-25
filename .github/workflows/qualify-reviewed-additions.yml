@@ -1,4 +1,4 @@
-name: Qualify reviewed wardrobe additions - optional Pages
+name: "Qualify | Validate Reviewed Additions | Agent manual / Optional deploy"
 
 on:
   workflow_dispatch:

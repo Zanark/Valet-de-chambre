@@ -1,15 +1,5 @@
-name: Guided tutorial - prepare and qualify
+name: "Tutorial | Check Guided Tour | Agent manual / No deploy"
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'scripts/prepare-tutorial.mjs'
-      - 'tests/browser/tutorial.spec.ts'
-      - 'tests/tutorial-package.test.mjs'
-      - '.github/workflows/tutorial.yml'
   workflow_dispatch:
 
 permissions:

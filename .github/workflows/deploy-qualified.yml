@@ -1,4 +1,4 @@
-name: Manual rollback - restore Henley build (816331d)
+name: "Rollback | Restore Historical Site | Disabled / Emergency only"
 
 on:
   workflow_dispatch:

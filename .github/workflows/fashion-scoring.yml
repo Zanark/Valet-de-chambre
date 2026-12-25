@@ -1,4 +1,4 @@
-name: Score Valet outfits
+name: "Scoring | Assess Outfit Combinations | Auto after Website / Manual score and deploy"
 
 on:
   workflow_dispatch:
@@ -23,7 +23,7 @@ on:
         description: Optional exact source binding for an integration-triggered run
         type: string
   workflow_run:
-    workflows: [Website updates - full tests and deploy latest code]
+    workflows: ["Website | Qualify Website Release | Auto on push / Manual deploy"]
     branches: [main]
     types: [completed]
 

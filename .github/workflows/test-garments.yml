@@ -1,4 +1,4 @@
-name: Test clothing only - immutable scoped tests
+name: "Check | Test Installed Garments | Agent manual / No deploy"
 
 on:
   workflow_dispatch:

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -122,27 +122,47 @@ export function applyCandidate(candidate, context, sourceSha, runId) {
   return { ...context.ledger, reviews: ordered(reviews) };
 }
 
+const runnerContext = /^(?:path|systemroot|windir|comspec|temp|tmp|lang|lc_.*|node_extra_ca_certs|ci|github_(?:actions|repository|repository_id|repository_owner|repository_owner_id|server_url|api_url|graphql_url|actor|actor_id|event_name|ref|ref_name|sha|workflow|workflow_ref|run_id|run_attempt))$/i;
+
+function inferenceDiagnostic(scratch, result) {
+  const logDir = join(scratch, 'logs');
+  let logs = '';
+  try {
+    for (const entry of readdirSync(logDir, { withFileTypes: true }).filter(entry => entry.isFile()).slice(-3)) {
+      const path = join(logDir, entry.name);
+      if (statSync(path).size <= 512 * 1024) logs += readFileSync(path, 'utf8');
+    }
+  } catch { /* CLI startup can fail before creating its log directory. */ }
+  const diagnostic = `${result.stderr ?? ''}\n${result.stdout ?? ''}\n${logs}`;
+  if (result.error?.code === 'ETIMEDOUT') return 'timeout';
+  if (result.error?.code === 'ENOENT') return 'Copilot CLI executable not found';
+  if (result.error?.code === 'ENOBUFS') return 'model output exceeded the runner limit';
+  if (/\b429\b|rate limit|quota|AI credits/i.test(diagnostic)) return 'quota or rate limit';
+  if (/unknown option|unsupported option|unknown tool/i.test(diagnostic)) return 'incompatible Copilot CLI option';
+  if (/(?:model.*(?:not available|not supported|not found)|unknown model)/i.test(diagnostic)) return 'model unavailable to this Copilot entitlement';
+  if (/\b40[13]\b|authoriz|authenticat|access denied|permission|not logged in|not signed in|no credentials/i.test(diagnostic)) {
+    return 'authentication or access; check the repository owner entitlement or VALET_COPILOT_TOKEN';
+  }
+  return `Copilot CLI exit ${Number.isInteger(result.status) ? result.status : 'without status'} or no model response`;
+}
+
 function runCopilot(prompt) {
   const scratch = mkdtempSync(join(tmpdir(), 'valet-fashion-'));
   try {
-    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
-      /^(?:path|systemroot|windir|comspec|temp|tmp|lang|lc_.*|node_extra_ca_certs)$/i.test(key)));
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => runnerContext.test(key)));
     const tokenName = process.env.COPILOT_GITHUB_TOKEN ? 'COPILOT_GITHUB_TOKEN' : 'GITHUB_TOKEN';
     assert.ok(process.env[tokenName], 'Hosted Copilot authentication is unavailable.');
     const result = spawnSync('copilot', [
       '-p', prompt, '--model', model, '--reasoning-effort', 'medium', '--silent', '--stream', 'off', '--no-color',
       '--no-ask-user', '--no-custom-instructions', '--disable-builtin-mcps', '--disable-client-telemetry',
-      '--no-auto-update', '--available-tools=valet_no_tools', '--log-level', 'none',
+      '--no-auto-update', '--available-tools=valet_no_tools', '--log-dir', join(scratch, 'logs'), '--log-level', 'warning',
     ], {
       cwd: scratch, encoding: 'utf8', timeout: 160_000, maxBuffer: 512 * 1024,
-      env: { ...env, HOME: scratch, USERPROFILE: scratch, COPILOT_HOME: scratch, [tokenName]: process.env[tokenName] },
+      env: { ...env, HOME: scratch, USERPROFILE: scratch, COPILOT_HOME: scratch,
+        COPILOT_ALLOW_PROCESS_SPAWN: '0', [tokenName]: process.env[tokenName] },
     });
     if (result.error || result.status !== 0 || !result.stdout?.trim()) {
-      const diagnostic = `${result.stderr ?? ''}\n${result.stdout ?? ''}`;
-      const category = /429|rate limit|quota|AI credits/i.test(diagnostic) ? 'quota or rate limit'
-        : /401|403|authoriz|authenticat|access denied|permission/i.test(diagnostic) ? 'authentication or access'
-        : result.error?.code === 'ETIMEDOUT' ? 'timeout' : 'check Copilot model access and workflow logs';
-      throw new Error(`Copilot inference failed (${category}). No scores published.`);
+      throw new Error(`Copilot inference failed (${inferenceDiagnostic(scratch, result)}). No scores published.`);
     }
     return result.stdout;
   } finally { rmSync(scratch, { recursive: true }); }

@@ -49,6 +49,16 @@ test('config projection seals only the explicitly supported private collections 
   assert.throws(() => compiler.project({ ...raw, preferences: { saved: [{ ...outfit, id: 'wrong-key' }] } }), /saved outfit/);
 });
 
+test('spending-only sync patches current tagged garments and ignores stale inventory, saved looks and ratings', () => {
+  const prior = { 'sand-tee': { amountInr: 25, shoppingUrl: 'https://example.invalid/keep' },
+    'white-tee': { amountInr: 50 } };
+  const incoming = { format: 'valet-private-tools', version: 1, data: { version: 1,
+    ratings: { 'no-longer-a-key': 5 }, garmentSpending: { 'sand-tee': { amountInr: 0 }, 'old-unowned-piece': { amountInr: 75 } } } };
+  assert.deepEqual(compiler.spending(incoming), { 'sand-tee': { amountInr: 0 } });
+  assert.deepEqual(compiler.mergeSpending(prior, compiler.spending(incoming)).spending,
+    { ...prior, 'sand-tee': { ...prior['sand-tee'], amountInr: 0 } });
+});
+
 test('scoring scope derives active exact keys and binds palette, hem and ordered pieces to the reviewed evidence', () => {
   const { rows, eligible } = selectReviews(context, { scope: 'refresh', garmentIds: 'navy-half-sleeve', limit: 3 });
   assert.equal(rows.length, 3);

@@ -1,4 +1,4 @@
-name: Add clothing - create previews, update inventory and deploy
+name: "Clothing | Onboard Owned Garments | Auto on request push / Manual optional deploy"
 
 on:
   push:

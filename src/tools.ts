@@ -96,7 +96,7 @@ export class WardrobeTools {
       if (!(form instanceof HTMLFormElement)) return;
       event.preventDefault();
       if (!form.reportValidity()) return;
-      const data = new FormData(form);
+      const data = new FormData(form, (event as SubmitEvent).submitter ?? undefined);
       if (form.id === 'unlock-owner-profile') {
         data.set('key', form.querySelector<HTMLInputElement>('#owner-profile-key')!.value);
         form.reset();
@@ -367,16 +367,17 @@ export class WardrobeTools {
     return `<details class="tool-details"><summary>Garment photographs (optional)</summary><p>These replace pictures of existing owned garments only. New inventory is added through the wardrobe-update workflow. Your photos are resized locally and never uploaded.</p>
       <form id="garment-photo-form" class="tool-form"><label>Garment<select name="garment">${wardrobe.map(g => `<option value="${g.id}">${escape(g.name)}</option>`).join('')}</select></label><label>Garment photo<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label><button class="primary-button">Keep garment photo locally</button></form>
       <div class="tool-actions" data-photo-actions></div></details>
-      <details class="tool-details" data-maintenance="backup"><summary id="backup-heading">Private backup, restore and storage limits</summary><p>Optional recovery, not a daily chore. Ratings, optional garment spending and shopping links, and photos stay in this browser&apos;s IndexedDB, do not sync and can be lost when browser data is cleared. Personal 1-5 ratings and all legacy diary, laundry, blocked-pair, calendar, board, reference and capsule records are retained in backups. Legacy records no longer guide automatic suggestions. Older backups without spending restore with no spending tags; blank costs remain unknown, not zero.</p>
+      <details class="tool-details" data-maintenance="backup"><summary id="backup-heading">Private backup, restore and storage limits</summary><p>Optional recovery, not a daily chore. Ratings, garment spending, shopping links and photos are stored privately in this browser and local changes do not sync automatically. Backups preserve ratings and legacy records. Older backups without spending restore with no spending tags; blank costs remain unknown, not zero.</p>
       <p>Up to 40 photos; JPEG/PNG/WebP input, 12 MB and 32 MP each, resized locally to 1,200 pixels and recompressed without original metadata. Browser quota still applies. Backups include personal images: keep them private. Existing Saved outfits have their separate export.</p>
       <div class="tool-actions">${action('backup', 'Download private tools backup')}</div>
       ${ownerProfileRevision ? `<div class="owner-profile">
         <p><strong>Published owner profile (revision ${ownerProfileRevision})</strong></p>
-        <p>Use your recovery key to load prices, garment links, saved outfits and personal ratings on this device. These collections will match the published snapshot; other private records and display settings are not replaced. Keep a backup first if you have newer edits.</p>
+        <p>Use your recovery key to load the published snapshot on this device. Applying only prices and links preserves newer ratings and saved outfits. Apply the full profile to replace all four collections; other private records and display settings stay unchanged.</p>
         <form id="unlock-owner-profile" class="tool-form" aria-label="Unlock published owner profile">
           <label>Recovery key<input id="owner-profile-key" type="password" autocomplete="off" maxlength="64" required></label>
-          <label class="tool-check"><input name="replace" type="checkbox" required> Replace this browser&apos;s prices, links, saved outfits and ratings with the published snapshot.</label>
-          <button id="owner-profile-unlock" class="secondary-button">Unlock owner profile</button>
+          <label class="tool-check"><input name="replace" type="checkbox" required> I want to apply the selected data from the published snapshot to this browser.</label>
+          <div class="tool-actions"><button id="owner-profile-unlock" name="scope" value="spending" class="secondary-button">Apply prices and links</button>
+          <button id="owner-profile-unlock-all" name="scope" value="full" class="secondary-button">Apply full owner profile</button></div>
         </form></div>` : ''}
       <form id="spending-import-form" class="tool-form" aria-label="Import garment prices and shopping links" aria-describedby="spending-import-note">
         <p id="spending-import-note">Move prices and shopping links from a Valet private tools backup or preferences export. A price or link in the file updates that field for the same garment. Anything missing from the file stays as it is. No other data is imported and nothing is uploaded.</p>
@@ -491,17 +492,18 @@ export class WardrobeTools {
       if (!this.canSave || !this.ratingsReadable || this.notice) throw new Error('Reload or restore your private wardrobe before unlocking an owner profile.');
       if (data.get('replace') !== 'on') throw new Error('Confirm which local collections will be replaced.');
       const incoming = await openOwnerProfile(String(data.get('key') ?? ''));
-      const { saved, ...records } = incoming;
-      const before = this.state;
-      let after: LifeState;
-      try { after = await writeLife({ ...before, ...records }, before.revision); }
-      catch (error) {
-        if (error instanceof Error && error.message.includes('Another tab')) {
-          this.canSave = false; this.ratingsReadable = false;
+      if (data.get('scope') !== 'full') {
+        const { spending, updated } = mergeSpending(this.state.garmentSpending, incoming.garmentSpending);
+        if (updated) {
+          this.state = await this.writeProfileRecords({ ...this.state, garmentSpending: spending });
           this.changed();
         }
-        throw new Error('This browser could not store the owner profile. Nothing was changed. Reload before retrying.');
+        this.message = 'Published prices and links are ready in Spending. Your saved outfits and ratings were not changed.';
+        return;
       }
+      const { saved, ...records } = incoming;
+      const before = this.state;
+      const after = await this.writeProfileRecords({ ...before, ...records });
       try { this.saveOwnerOutfits(saved); }
       catch {
         try { this.state = await writeLife(before, after.revision); }
@@ -582,5 +584,16 @@ export class WardrobeTools {
       this.page = 0; this.resetForms.add(name); this.changed(); return;
     }
     throw new Error('Unknown wardrobe form.');
+  }
+
+  private async writeProfileRecords(next: LifeState): Promise<LifeState> {
+    try { return await writeLife(next, this.state.revision); }
+    catch (error) {
+      if (error instanceof Error && error.message.includes('Another tab')) {
+        this.canSave = false; this.ratingsReadable = false;
+        this.changed();
+      }
+      throw new Error('This browser could not store the owner profile. Nothing was changed. Reload before retrying.');
+    }
   }
 }

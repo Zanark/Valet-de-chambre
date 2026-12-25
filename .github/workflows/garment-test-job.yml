@@ -1,4 +1,4 @@
-name: Shared immutable garment qualification
+name: "Shared | Verify Garment Scope | Called only / No deploy"
 
 on:
   workflow_call:

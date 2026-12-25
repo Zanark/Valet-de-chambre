@@ -2,7 +2,7 @@
 
 ## Fashion scoring
 
-**Actions → Score Valet outfits** works without a Website updates run. Pick
+**Actions → Scoring | Assess Outfit Combinations** can run on demand. Pick
 `pending` (missing or changed evidence), `unscored-by-actions` (also reassess
 legacy scores), or `refresh` (the first matching exact keys in key order).
 Optional comma-separated garment IDs narrow the scope. Use `plan_only=true`
@@ -10,8 +10,8 @@ to preview counts at no inference cost. Each run is bounded to 1–48 exact
 keys; a repeat in the first two modes continues from the remaining work.
 Automatic runs use `pending` and a limit of 24.
 
-The scorer also starts when a trusted, current-main **Website updates — full
-tests and deploy** run completes, even if validation failed. Scoring is not a
+The scorer also starts when a trusted, current-main **Website | Qualify
+Website Release** run completes, even if validation failed. Scoring is not a
 website validation prerequisite. Successful Add clothing deployments submit
 the exact installed source separately; their Actions-token push does not
 start push-triggered workflows on its own. Set the repository Actions
@@ -72,15 +72,17 @@ publish a local CLI/Git credential. See
    copy it to a password manager or another private store. Do not paste it
    into GitHub, chat, actions variables, URLs or logs. Without the key,
    the encrypted files remain unreadable, including old published versions.
-4. **Actions → Sync Valet owner config** can check the committed snapshot
-   independently, with `publish=true` to request a source-bound Fast Pages
-   refresh. Website updates also calls the same action in parallel with
+4. A config-only push triggers **Config | Sync Owner Records** and its
+   source-bound Snapshot deploy. For a manual refresh use `publish=true`;
+   mixed site pushes are deployed by Snapshot or Website without a second
+   dispatch from Config. Website also calls the same action in parallel with
    validation and binds the build to the returned SHA-256. The fast lane
    performs the same check. Only the encrypted, hash-named asset ships;
    neither Actions nor Copilot scoring receives the key or plaintext.
 5. On [Valet](https://zanark.github.io/Valet-de-chambre/), open **Tools →
-   Backup & restore → Unlock owner profile**, enter the key and confirm which
-   collections to replace. Browser cryptography verifies the shipped bytes
+   Backup & restore**, enter the recovery key and select **Apply prices and
+   links** to preserve your other local collections, or **Apply full owner
+   profile** when you want all four published collections. Browser cryptography verifies the shipped bytes
    and decrypts with AES-256-GCM. Other private records and theme are not
    replaced. Each device keeps a private local copy; unlock each published
    revision to apply it. This is not an account or continuous cloud sync.
@@ -90,3 +92,15 @@ it cannot read or validate decrypted records. That check happens locally when
 sealing, and again in the browser when unlocking. Merely downloading an export
 does not trigger a publication. A separate [private spending import and full
 backup](PREFERENCES-EXPORT.md) remain available.
+
+For older exports that are meant to update **prices and links only**, use:
+
+```powershell
+node scripts\sync-website-config.mjs seal-spending "<local export>" "<optional second export>"
+```
+
+This merges only tagged fields for currently owned IDs and ignores retired or
+unknown IDs and other export collections. A second file only overwrites the
+matching fields it actually supplies. Absent prices, links and garments are
+not deleted. The first two exports used with this workflow matched 44 owned
+garments and were already represented in sealed revision 1.

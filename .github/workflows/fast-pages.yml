@@ -1,8 +1,13 @@
-name: Fast website snapshot - minimal tests and deploy
+name: "Snapshot | Deploy Fast Snapshot | Auto on push / Manual deploy"
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'config/owner-profile.json'
+      - 'docs/**'
+      - 'TODO/**'
+      - 'onboarding/requests/**'
   workflow_dispatch:
     inputs:
       source_sha:
