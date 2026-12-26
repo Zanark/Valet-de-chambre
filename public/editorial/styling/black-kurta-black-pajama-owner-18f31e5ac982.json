@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "verifiedAtUtc": "2026-12-26T19:40:49Z",
+  "provenance": "Owner-supplied PNG; local staging only, not published.",
+  "asset": {
+    "filename": "black-kurta-black-pajama-owner-18f31e5ac982.png",
+    "sizeBytes": 1893961,
+    "sha256": "18f31e5ac98206c617680ef746b085c86d80eae4c978b305f260a84b505cf2f9",
+    "sourceSha256": "18f31e5ac98206c617680ef746b085c86d80eae4c978b305f260a84b505cf2f9",
+    "byteIdenticalToSource": true,
+    "windowsReadOnly": true,
+    "changes": []
+  },
+  "outfit": {
+    "top": {
+      "id": "black-kurta",
+      "name": "Black Kurta"
+    },
+    "bottom": {
+      "id": "black-kurta-pajama",
+      "name": "Black Pajama"
+    },
+    "dupatta": false,
+    "hem": "untucked",
+    "privateKey": "black-kurta--black-kurta-pajama",
+    "boardKey": "black-kurta--black-kurta-pajama--untucked"
+  },
+  "pngVerification": {
+    "format": "PNG",
+    "width": 864,
+    "height": 1152,
+    "bitDepthPerChannel": 8,
+    "decodedMode": "RGBA",
+    "frames": 1,
+    "decodedRgbaSha256": "8c82deffc735f05f966ff4743de99f13b903a03183485f20e63045ed9c94efd0",
+    "alphaRange": [
+      255,
+      255
+    ],
+    "chunksInOrder": [
+      {
+        "type": "IHDR",
+        "dataBytes": 13
+      },
+      {
+        "type": "IDAT",
+        "dataBytes": 1893904
+      },
+      {
+        "type": "IEND",
+        "dataBytes": 0
+      }
+    ],
+    "allChunkCrcsValid": true,
+    "ancillaryChunks": [],
+    "embeddedMetadataKeys": [],
+    "bytesAfterIend": 0
+  },
+  "visualReview": {
+    "method": "Inspected full source image; verified staged file is byte-identical.",
+    "outfitMatches": true,
+    "fullFaceVisible": true,
+    "bothShoesFullyInFrame": true,
+    "visibleMark": "Pale four-point sparkle in lower-right floor area, retained unchanged.",
+    "observations": "Untucked black kurta over black pajama, with no visible dupatta. Both the planted and raised shoes are fully in frame."
+  }
+}

@@ -2,7 +2,7 @@ import { fashionReviewIfAvailable, scoreEdition, scoreRubric } from './fashion-s
 import { validateLife, type LifeState } from './life';
 import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
-import { catalogueImageCoverage, combinationRating, garmentCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
+import { catalogueImageCoverage, combinationRating, combinationRatingKey, explicitCombinationRating, garmentCombinationKey, legacyCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 import { missingOliveCheckTemplate, nativePhotoTemplateMetadata, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
@@ -62,6 +62,7 @@ function exportCatalogue() {
       return {
         key, outfit, garmentIds: outfitGarmentIds(outfit), label: outfitLabel(outfit), mode: outfitMode(outfit), artworkAvailable: hasOutfitArtwork(outfit),
         combinationKey: garmentCombinationKey(outfit),
+        ...(recipe?.accessoryId ? { accessoryId: recipe.accessoryId } : {}),
         ...exportPreviewFields(recipe),
         fashionAssessment: fashionReviewIfAvailable(outfit),
         recommendation: {
@@ -130,14 +131,16 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     imageCoverage: catalogue.imageCoverage,
     combinationChoices: outfitCatalogue().map(group => ({
       key: group.key, variants: group.variants.map(variant => variant.key),
+      ...(combinationRatingKey(group.key) !== group.key ? { ratingKey: combinationRatingKey(group.key) } : {}),
+      ...(legacyCombinationKey(group.key) ? { legacyCombinationKey: legacyCombinationKey(group.key) } : {}),
       personalRating: combinationRating(group, privateData.ratings, privateData.combinationRatings) ?? null,
-      explicitCombinationRating: privateData.combinationRatings[group.key] ?? null,
+      explicitCombinationRating: explicitCombinationRating(group.key, privateData.combinationRatings) ?? null,
     })),
     outfitChoices: catalogue.choices.map(choice => ({
       ...choice,
       saved: saved.has(choice.key),
       personalRating: privateData.ratings[choice.key] ?? null,
-      effectivePersonalRating: privateData.combinationRatings[choice.combinationKey] ?? privateData.ratings[choice.key] ?? null,
+      effectivePersonalRating: explicitCombinationRating(choice.combinationKey, privateData.combinationRatings) ?? privateData.ratings[choice.key] ?? null,
       favoriteWearEntryIds: privateData.diary.filter(entry => entry.favorite && outfitKey(entry) === choice.key).map(entry => entry.id),
       blocked: privateData.blocked.includes(choice.key),
     })),

@@ -1,18 +1,19 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { outfitCatalogue, type OutfitVariant } from '../../src/outfit-catalogue';
+import { initialLife } from '../../src/life';
+import { outfitCatalogue, suppliedWornPreview, type OutfitVariant } from '../../src/outfit-catalogue';
 import { photoTemplateFor, photographicPreviewPending } from '../../src/outfit-template';
-import { traditionalStyleId } from '../../src/traditional-wear-data';
-import { boardCard, click, enter, expectedOutlinedProduct, expectPreviewNotes, openOptions, openStyle, screen, tool } from './viewport-helpers';
+import { aquaDupattaCombinationKey, aquaMintKurtaId, legacyAquaDupattaKey, silverGrayDupattaId, silverGreyLinenTrousersId, traditionalStyleId } from '../../src/traditional-wear-data';
+import { boardCard, click, enter, expectedOutlinedProduct, expectPreviewNotes, explorePiece, openOptions, openStyle, screen, seedPrivateWardrobe, tool } from './viewport-helpers';
 
 const choices = [
-  ['black-kurta', 'Black Kurta', ['black-kurta-pajama']],
+  ['black-kurta', 'Black Kurta', ['black-kurta-pajama', silverGreyLinenTrousersId]],
   ['yellow-kurta', 'Yellow Kurta', ['beige-pleated-joggers']],
-  ['mehendi-kurta', 'Mehendi Kurta', ['black-pleated-joggers', 'beige-pleated-joggers']],
+  ['mehendi-kurta', 'Mehendi Kurta', ['black-pleated-joggers', 'beige-pleated-joggers', silverGreyLinenTrousersId]],
   ['full-size-sherwani', 'Full Size Sherwani', ['burgundy-sherwani-trousers']],
   ['vest-jacket-sherwani', 'Vest Jacket Sherwani', ['pink-sherwani-trousers']],
-  ['gold-accents-kurta', 'Gold Accents', ['gold-accents-trousers']],
-  ['cyan-silver-dupatta-kurta', 'Cyan with a Silver Dupatta', ['cyan-silver-dupatta-trousers']],
+  ['gold-accents-kurta', 'Gold Accents', ['gold-accents-trousers', silverGreyLinenTrousersId]],
+  [aquaMintKurtaId, 'Aqua-Mint Kurta', [silverGreyLinenTrousersId]],
 ] as const;
 
 const compareStyling: Record<string, string> = {
@@ -23,7 +24,8 @@ const compareStyling: Record<string, string> = {
 };
 const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.mode === 'traditional');
 const recipeFor = (key: string) => recipes.find(recipe => recipe.key === `${key}--untucked`)!;
-const baseFor = (recipe: OutfitVariant) => photographicPreviewPending(recipe) ? undefined : photoTemplateFor(recipe);
+const plainPrivateKey = (key: string) => key === legacyAquaDupattaKey ? `${key}--without-dupatta` : key;
+const baseFor = (recipe: OutfitVariant) => suppliedWornPreview(recipe) || photographicPreviewPending(recipe) ? undefined : photoTemplateFor(recipe);
 
 async function openTraditionalBoard(page: Page, recipe: OutfitVariant) {
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
@@ -33,6 +35,15 @@ async function openTraditionalBoard(page: Page, recipe: OutfitVariant) {
 }
 
 async function expectPreview(host: Locator, recipe: OutfitVariant) {
+  const supplied = suppliedWornPreview(recipe);
+  if (supplied) {
+    const photo = host.locator(`[data-supplied-worn-key="${recipe.key}"] img`);
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toBeVisible();
+    await expect(photo).toHaveAttribute('src', new RegExp(`${supplied.image.revision}$`));
+    await expect(host.locator('canvas')).toHaveCount(0);
+    return;
+  }
   const base = baseFor(recipe);
   const template = host.locator(`[data-template-key="${recipe.key}"]`);
   if (!base) {
@@ -145,11 +156,16 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
     else await expect(bottom).toBeDisabled();
     await expect(family.getByRole('combobox', { name: 'Outer', exact: true })).toHaveCount(0);
     await expect(family.getByRole('combobox', { name: 'Hem', exact: true })).toHaveCount(0);
+    const accessory = family.getByRole('combobox', { name: 'Accessory', exact: true });
+    const kurta = id !== 'full-size-sherwani' && id !== 'vest-jacket-sherwani';
+    if (kurta) expect(await optionIds(accessory)).toEqual(['', silverGrayDupattaId]);
+    else await expect(accessory).toBeHidden();
     const tile = family.locator(`[data-use-style="${traditionalStyleId}"]`);
     const key = `${id}--${bottoms[0]}`;
     const recipe = recipeFor(key);
     const base = baseFor(recipe);
-    await expect(tile).toHaveAttribute('data-outfit-key', key);
+    const supplied = suppliedWornPreview(recipe);
+    await expect(tile).toHaveAttribute('data-outfit-key', plainPrivateKey(key));
     const title = tile.locator('.style-info > strong');
     await expect(title).toContainText(name);
     await expect(title).toBeVisible();
@@ -168,16 +184,16 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', id);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-bottom', bottoms[0]);
-    await expect(page.locator('#look-rating [data-personal-rating]')).toHaveAttribute('data-personal-rating', key);
+    await expect(page.locator('#look-rating [data-personal-rating]')).toHaveAttribute('data-personal-rating', plainPrivateKey(key));
     const look = page.locator('#look-photo');
     await expectPreview(look, recipe);
-    await expect(look.locator('.outfit-editorial-frame')).toHaveCount(0);
-    if (base) {
+    if (supplied) {
+      await expect(look.locator('[data-board-piece]')).toHaveCount(0);
+      await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), supplied.limits);
+    } else if (base) {
+      await expect(look.locator('.outfit-editorial-frame')).toHaveCount(0);
       await expect(look.locator('[data-board-piece]')).toHaveCount(0);
       await expectRenderedMasks(look.locator('[data-template-key]'), base);
-      if (id === 'full-size-sherwani') {
-        await expect(look.locator('canvas')).toHaveAttribute('aria-description', /not a dedicated outfit editorial.*brooch.*not reproduced/);
-      }
     } else {
       await expect(look.locator('[data-board-piece]')).toHaveCount(2);
       await expect(look.getByRole('status')).toContainText('Model preview unavailable');
@@ -197,10 +213,10 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-mode').selectOption('traditional');
     await page.locator('#board-garment').selectOption(id);
-    await expect(page.locator('#boards-count')).toHaveText(new RegExp(`^${bottoms.length} of `));
-    await expect(page.locator('#board-grid').locator('canvas,[data-template-key],[data-editorial-key]')).toHaveCount(0);
+    await expect(page.locator('#boards-count')).toHaveText(new RegExp(`^${bottoms.length * (kurta ? 2 : 1)} of `));
+    await expect(page.locator('#board-grid').locator('canvas,[data-template-key],[data-editorial-key],[data-supplied-worn-key]')).toHaveCount(0);
     await click(page, await boardCard(page, recipe.key));
-    await expect(page.locator('#board-preview-label')).toContainText(base ? 'NOT A TRY-ON' : 'NOT A WORN PHOTO');
+    await expect(page.locator('#board-preview-label')).toContainText(supplied ? 'SUPPLIED STYLING PHOTO' : base ? 'NOT A TRY-ON' : 'NOT A WORN PHOTO');
     const detail = page.locator('#board-detail');
     await expect(detail.locator('[data-board-piece]')).toHaveCount(2);
     await expectPreview(detail, recipe);
@@ -209,36 +225,60 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
     test(`${id} Compare preserves the model and garment board distinction`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
-      const recipe = recipeFor(`${id}--${bottoms[0]}`);
+      const recipe = recipeFor(id === aquaMintKurtaId ? aquaDupattaCombinationKey : `${id}--${bottoms[0]}`);
       await page.getByRole('button', { name: 'Compare', exact: true }).click();
       await page.locator('#compare-left').selectOption(recipe.key);
       await expectPreview(page.locator('#compare-left-result'), recipe);
-      await expectPreviewNotes(page, page.locator('#compare-left-copy button'), compareStyling[id]);
+      await expectPreviewNotes(page, page.locator('#compare-left-copy button'), suppliedWornPreview(recipe)?.limits ?? compareStyling[id]);
       await page.locator('#compare-display').selectOption('board');
-      await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
+      await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(recipe.garmentIds.length);
     });
     test(`${id} exports exact metadata without an automatic editorial`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
       const key = `${id}--${bottoms[0]}`;
-      const recipe = recipeFor(key);
+      const recipe = recipeFor(id === aquaMintKurtaId ? aquaDupattaCombinationKey : key);
       const base = baseFor(recipe);
+      const supplied = suppliedWornPreview(recipe);
       await openTraditionalBoard(page, recipe);
       const pending = page.waitForEvent('download');
       await click(page, page.locator('#board-export'));
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       expect(request).toMatchObject({
-        selection: { garmentIds: [id, bottoms[0]], requestedHem: 'untucked', matchedOutfitKey: key },
+        selection: { garmentIds: recipe.garmentIds, requestedHem: 'untucked', matchedOutfitKey: key },
         template: base ? { sourcePhoto: base.photo, sourceSHA256: base.sha256, masks: base.masks,
           maskSHA256: base.maskSHA256, width: base.width, height: base.height, generatedImageFiles: 0 } : null,
-        modelPreview: { status: base ? 'ready-masked-photographic-template' : 'traditional-product-only', sourcePhoto: base?.photo ?? null },
+        modelPreview: supplied ?? { status: base ? 'ready-masked-photographic-template' : 'traditional-product-only', sourcePhoto: base?.photo ?? null },
         imageGeneration: { eligible: false, automaticGeneration: false, personalRating: null },
       });
     });
   }
 }
 
-test('Traditional preference handoff includes all eight choices, without counting templates as editorials', async ({ page }) => {
+test(`${silverGreyLinenTrousersId} onboarding finds the standalone piece and its Gold Accents pairing`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.locator('#search').fill('relaxed fit');
+  const garment = page.locator(`#garments [data-garment="${silverGreyLinenTrousersId}"]`);
+  await expect(garment).toContainText('Silver-Grey Linen Trousers');
+  const { url } = expectedOutlinedProduct(silverGreyLinenTrousersId, page.url());
+  const image = garment.locator('img');
+  await expect(image).toHaveAttribute('src', `${new URL(url).pathname}${new URL(url).search}`);
+  await expect(image).toHaveAttribute('alt', /^Pressed relaxed-fit linen trouser approximation/);
+  await explorePiece(page, silverGreyLinenTrousersId);
+  const key = `gold-accents-kurta--${silverGreyLinenTrousersId}`;
+  const recipe = recipeFor(key);
+  await expect(page.locator(`#garment-looks-list [data-garment-look="${key}"]`)).toHaveCount(1);
+  await openTraditionalBoard(page, recipe);
+  const detail = page.locator('#board-detail');
+  await expect(detail.locator(`[data-board-piece="${silverGreyLinenTrousersId}"] img`))
+    .toHaveAttribute('src', `${new URL(url).pathname}${new URL(url).search}`);
+  await expectPreview(detail, recipe);
+  await expectPreviewNotes(page, page.locator('#board-score button'), 'does not reproduce linen weave or the relaxed drape');
+});
+
+test('Traditional preference handoff includes the exact choices without counting templates as editorials', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
   await openOptions(page); await page.locator('#export-data').click();
@@ -247,15 +287,120 @@ test('Traditional preference handoff includes all eight choices, without countin
   const data = JSON.parse(await readFile((await (await handoff).path())!, 'utf8'));
   const exported = data.outfitChoices.filter((choice: { mode: string }) => choice.mode === 'traditional');
   expect(exported.map((choice: { key: string }) => choice.key).sort())
-    .toEqual(choices.flatMap(([topId, , bottomIds]) => bottomIds.map(bottomId => `${topId}--${bottomId}`)).sort());
+    .toEqual(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort());
   for (const recipe of recipes) {
     const base = baseFor(recipe);
-    expect(exported.find((choice: { key: string }) => choice.key === recipe.garmentIds.join('--'))).toMatchObject({
+    expect(exported.find((choice: { key: string }) => recipe.privateOutfitKeys.includes(choice.key))).toMatchObject({
       artworkAvailable: false, modelPreview: recipe.modelPreview,
       template: base ? { sourcePhoto: base.photo, sourceSHA256: base.sha256, masks: base.masks,
-        maskSHA256: base.maskSHA256, width: base.width, height: base.height, generatedImageFiles: 0 } : null,
+        maskSHA256: base.maskSHA256, width: base.width, height: base.height, generatedImageFiles: 0,
+        ...(base.accessoryOverlay ? { accessoryOverlay: base.accessoryOverlay } : {}),
+      } : null,
     });
   }
+});
+
+test('silver-gray-dupatta onboarding separates the product, model and saved rating from bare Aqua-Mint', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const state = initialLife();
+  state.combinationRatings[legacyAquaDupattaKey] = 4;
+  await seedPrivateWardrobe(page, state);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.locator('[data-category=accessory]').click();
+  await click(page, page.locator('[data-collection-type=dupatta]'));
+  const product = await screen(page, page.locator(`#garments [data-garment="${silverGrayDupattaId}"] img`));
+  const edition = expectedOutlinedProduct(silverGrayDupattaId, page.url());
+  expect(await product.evaluate(async (img: HTMLImageElement) => { await img.decode(); return img.currentSrc; })).toBe(edition.url);
+
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const family = await openStyle(page, traditionalStyleId);
+  await family.getByRole('combobox', { name: 'Top', exact: true }).selectOption(aquaMintKurtaId);
+  const accessory = family.getByRole('combobox', { name: 'Accessory', exact: true });
+  const tile = family.locator('[data-use-style]');
+  await accessory.selectOption('');
+  await expectPreview(tile, recipeFor(legacyAquaDupattaKey));
+  await click(page, tile);
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
+  await expect(page.locator('#look-rating [data-personal-rating]')).toHaveAttribute('data-rating', 'unrated');
+
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  await accessory.selectOption(silverGrayDupattaId);
+  await expectPreview(tile, recipeFor(aquaDupattaCombinationKey));
+  await click(page, tile);
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
+  await expect(page.locator('#look-rating [data-personal-rating]')).toHaveAttribute('data-rating', '4');
+  await click(page, page.locator('#save-look'));
+  await page.reload(); await enter(page);
+  await expect(page.locator('#look-rating [data-personal-rating]')).toHaveAttribute('data-personal-rating', legacyAquaDupattaKey);
+  await expect(page.locator('#look-rating [data-personal-rating]')).toHaveAttribute('data-rating', '4');
+});
+
+test('silver-gray-dupatta onboarding overlays only the selected scarf on the Gold Accents linen preview', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  const plain = recipeFor(`gold-accents-kurta--${silverGreyLinenTrousersId}`);
+  const adorned = recipeFor(`gold-accents-kurta--${silverGrayDupattaId}--${silverGreyLinenTrousersId}`);
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  await page.locator('#compare-left').selectOption(plain.key);
+  await page.locator('#compare-right').selectOption(adorned.key);
+  const left = page.locator('#compare-left-result'), right = page.locator('#compare-right-result');
+  await expectPreview(left, plain);
+  await expectPreview(right, adorned);
+  const overlay = photoTemplateFor(adorned).accessoryOverlay!;
+  const result = await page.evaluate(async path => {
+    const read = (selector: string) => {
+      const canvas = document.querySelector<HTMLCanvasElement>(`${selector} canvas`)!;
+      return canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
+    };
+    const without = read('#compare-left-result'), withIt = read('#compare-right-result');
+    const image = new Image();
+    image.crossOrigin = 'anonymous';
+    image.src = new URL(path, document.baseURI).href;
+    await image.decode();
+    const matte = document.createElement('canvas');
+    matte.width = image.width; matte.height = image.height;
+    const context = matte.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, matte.width, matte.height).data;
+    let changed = 0, changedOutside = 0;
+    for (let offset = 0; offset < pixels.length; offset += 4) {
+      if (withIt[offset] === without[offset] && withIt[offset + 1] === without[offset + 1] && withIt[offset + 2] === without[offset + 2]) continue;
+      if (pixels[offset + 3]) changed++;
+      else changedOutside++;
+    }
+    return { changed, changedOutside };
+  }, overlay.path);
+  expect(result.changed).toBeGreaterThan(10000);
+  expect(result.changedOutside).toBe(0);
+  await page.locator('#compare-display').selectOption('board');
+  await expect(left.locator('[data-board-piece]')).toHaveCount(2);
+  await expect(right.locator('.board-piece-role')).toHaveText(['Top', 'Accessory', 'Trousers']);
+
+  await openTraditionalBoard(page, adorned);
+  const download = page.waitForEvent('download');
+  await click(page, page.locator('#board-export'));
+  const request = JSON.parse(await readFile((await (await download).path())!, 'utf8'));
+  expect(request).toMatchObject({ selection: { garmentIds: adorned.garmentIds, accessoryId: silverGrayDupattaId },
+    assessment: null, template: { accessoryOverlay: overlay } });
+  expect(request.agentBrief).toEqual(expect.arrayContaining([
+    expect.stringContaining('separate draped accessory over the untucked kurta'),
+  ]));
+});
+
+test('silver-gray-dupatta onboarding reports a missing scarf overlay without a bare-kurta fallback', async ({ page }) => {
+  const recipe = recipeFor(`black-kurta--${silverGrayDupattaId}--${silverGreyLinenTrousersId}`);
+  const { path } = photoTemplateFor(recipe).accessoryOverlay!;
+  await page.route(url => url.pathname.endsWith(`/${path}`), route => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  await openTraditionalBoard(page, recipe);
+  const frame = page.locator(`#board-detail [data-template-key="${recipe.key}"]`);
+  await expect(frame).toHaveAttribute('data-template-ready', 'failed');
+  await expect(frame.getByRole('status')).toContainText('Photographic preview unavailable.');
+  await expect(frame.locator('canvas')).toBeHidden();
+  await expect(page.locator(`#board-detail [data-board-piece="${silverGrayDupattaId}"]`)).toBeVisible();
 });
 
 test('Traditional Saved and Tools retain real previews, exact boards and rating controls', async ({ page }) => {
@@ -298,7 +443,7 @@ test('Traditional Saved and Tools retain real previews, exact boards and rating 
 
 test('A blocked Traditional mask shows a visible error without substituting a different outfit', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const recipe = recipeFor('black-kurta--black-kurta-pajama');
+  const recipe = recipeFor(`black-kurta--${silverGreyLinenTrousersId}`);
   const key = recipe.garmentIds.join('--');
   const base = photoTemplateFor(recipe);
   await page.route(url => url.pathname.endsWith(`/${base.masks.bottom}`), route => route.abort());
@@ -306,6 +451,7 @@ test('A blocked Traditional mask shows a visible error without substituting a di
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, traditionalStyleId);
   await family.getByRole('combobox', { name: 'Top', exact: true }).selectOption(recipe.garmentIds[0]);
+  await family.getByRole('combobox', { name: 'Bottom', exact: true }).selectOption(silverGreyLinenTrousersId);
   await click(page, family.locator('[data-use-style]'));
   await page.locator('.panel-tabs [data-panel=preview]').click();
   const preview = page.locator(`#look-photo [data-template-key="${recipe.key}"]`);

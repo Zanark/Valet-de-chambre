@@ -3,12 +3,32 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v258-fashion-score-and-floral-sticker",
+  "edition": "v262-traditional-wear-corrections",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T22:37:31.5517907+05:30",
-  "scopeNote": "Living source records the Collection repair, the decision to move outfit explanations into Fashion Score, and the Grey floral sticker correction. Older entries retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-27T01:14:17+05:30",
+  "scopeNote": "Living source records Traditional Wear corrections and the existing Collection and Fashion Score history. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "traditional-accessory-photos",
+      "path": "TODO/176_SUPPLIED_ACCESSORY_AND_KURTA_PREVIEWS.todo",
+      "description": "Four supplied reference choices with exact bottom and accessory boundaries and no new scoring."
+    },
+    {
+      "id": "aqua-mint-dupatta-split",
+      "path": "TODO/173_AQUA_MINT_KURTA_AND_DUPATTA.todo",
+      "description": "Optional Dupatta, independent product stickers, exact preview routing and durable history for the pictured Aqua-Mint set."
+    },
+    {
+      "id": "silver-grey-linen-trousers",
+      "path": "TODO/174_SILVER_GREY_LINEN_TROUSERS.todo",
+      "description": "Owner-confirmed relaxed fit and linen, revised product reference and expanded standalone kurta compatibility."
+    },
+    {
+      "id": "traditional-owner-photos",
+      "path": "docs/book/SOURCES.md",
+      "description": "S277: Five exact Traditional Wear photo replacements, byte and identity preservation, and the source-specific manual Scoring boundary."
+    },
     {
       "id": "grey-floral-sticker",
       "path": "TODO/170_GREY_FLORAL_STICKER.todo",
@@ -1226,6 +1246,30 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "traditional-accessory-photos",
+      "locator": "Exact ordered product IDs, untouched photo bytes and route verification",
+      "entryIds": ["vdc-traditional-accessory-photos"],
+      "note": "Keep both Black previews distinct, Aqua accented from bare, and Gold ivory from linen. Preserve the old templates and show actual failure instead of substituting them."
+    },
+    {
+      "sourceId": "aqua-mint-dupatta-split",
+      "locator": "Owner correction, paired choices, rendering and private identity checks",
+      "entryIds": ["vdc-aqua-mint-dupatta-split"],
+      "note": "Include the separate accessory, preserved Cyan key, bare reconstruction, excluded Sherwanis, and the visible crease problem that numeric tests did not catch."
+    },
+    {
+      "sourceId": "silver-grey-linen-trousers",
+      "locator": "Owner correction, product review and exact Gold Accents history",
+      "entryIds": ["vdc-silver-grey-linen-trousers"],
+      "note": "Keep the original ivory pairing, distinguish the widened reference from a measurement, and record the failed pending-score selector before its passing rerun."
+    },
+    {
+      "sourceId": "traditional-owner-photos",
+      "locator": "S277 and linked exact-preview tests and source receipts",
+      "entryIds": ["vdc-traditional-owner-photos"],
+      "note": "Include both Sherwanis and the three named kurta and trouser pairs. Separate visible styling and actual product fit, retired templates and active image failures, and the owner's scoring decision from deployment."
+    },
     {
       "entryIds": ["vdc-combine-score-row"],
       "locator": "One-row score layout and padding",
@@ -3258,6 +3302,66 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-traditional-accessory-photos",
+      "when": "2026-12-27",
+      "heading": "The scarf is the switch",
+      "paragraphs": [
+        "The two Black Kurta pictures finally put the new accessory control to work. Both show the same Black Pajama. One leaves the kurta bare; the other has the silver dupatta flying across the frame. The owner specified that the second photo should appear only when the accessory is selected.",
+        "The other two choices were just as specific. Gold with ivory gets its own picture, not one to be borrowed by the linen version. Aqua-Mint with linen and the dupatta gets the terrace photograph; take away the scarf and the wardrobe goes back to the bare preview. The old stars still belong to the original adorned Aqua choice.",
+        "The final model census now includes nine supplied Traditional previews and no missing variants. The draft sticker did not receive the same easy pass: the pressed Aqua product went back for a second native review. The new cutout keeps the collar, buttons and rolled cuffs while removing the crossing creases the first crop left behind."
+      ],
+      "evidence": [{"sourceId": "traditional-accessory-photos", "locator": "Owner photo assignment and exact recipe regression"}],
+      "capabilities": [
+        {"state": "verified", "text": "The local audit covers 9,891 variants, with nine exact owner-supplied Traditional previews and no dropped catalogue keys."},
+        {"state": "implemented", "text": "Black with and without dupatta, Aqua's full three-piece option and Gold with ivory select distinct verified image assets, with no new scores or dedicated editorials."}
+      ]
+    },
+    {
+      "id": "vdc-aqua-mint-dupatta-split",
+      "when": "2026-12-27",
+      "heading": "Take the dupatta off without losing the rating",
+      "paragraphs": [
+        "The Aqua-Mint Kurta and silver dupatta had been one selection, though the supplied reference showed two separate pieces. The owner wanted to wear the scarf with other kurtas too, but not with the Sherwanis. That meant giving the scarf its own place in Collection and its own choice in Styles, rather than retitling the old combined image.",
+        "The old key still says which look the owner rated: the one with the dupatta. Bare Aqua-Mint has its own choice and a separate rating. A photographic base reconstructs the covered part for the bare preview. On other kurtas the scarf is an overlay, and the separate garment photographs tell you what was selected.",
+        "A native check still found strong crisscross creases on the first Aqua sticker after the numeric checks passed. That was a product-appearance failure, not a missing white edge. The wardrobe's file and pixel checks can enforce transparency and registration, but they cannot tell whether the front looks pressed."
+      ],
+      "evidence": [{"sourceId": "aqua-mint-dupatta-split", "locator": "Old rating route, separate products, exact optional accessory and review corrections"}],
+      "capabilities": [
+        {"state": "verified", "text": "The first joined preview audit covered all 9,891 variants, with no dropped keys. Both Sherwanis keep their existing compatibility rules."},
+        {"state": "limited", "text": "Composited dupatta drape and the reconstructed bare Aqua-Mint preview are approximations, not new dedicated editorials or evidence of fit."}
+      ]
+    },
+    {
+      "id": "vdc-silver-grey-linen-trousers",
+      "when": "2026-12-27",
+      "heading": "The trousers were not tied to one set",
+      "paragraphs": [
+        "The owner identified the silver-grey trousers as linen with a relaxed fit, not just a matching piece in one picture. They already wore them with Gold Accents. That gave the wardrobe a concrete choice to make room for: the familiar gold floral kurta could still use its ivory trousers, but the standalone linen pair belonged in the same Bottom picker too.",
+        "The sticker needed to show the fuller leg. Widening the photographic cutout left an edge blemish where the two legs parted, so that join was cleaned before checking the exact white-edged product over light and dark. The model template tells a different story: changing the bottom colour does not change its cut, drape or weave. The preview notes say so.",
+        "In the first focused browser check, the new Gold look opened but the test waited for a badge used by scored outfits. This one is pending. The corrected check opened the actual Fashion Score details control and read the linen note without asking the scoring pipeline to fill in a number."
+      ],
+      "evidence": [{"sourceId": "silver-grey-linen-trousers", "locator": "Owner request, final garment sticker and exact pending outfit note"}],
+      "capabilities": [
+        {"state": "verified", "text": "The wider silver-grey sticker passed the Collection source and built-file checks, and the Gold Accents linen choice passed the exact Collection-to-preview Edge journey."},
+        {"state": "limited", "text": "Worn templates do not reproduce true relaxed linen drape. No garment size or personal fit was inferred."}
+      ]
+    },
+    {
+      "id": "vdc-traditional-owner-photos",
+      "when": "2026-12-27",
+      "heading": "The photograph belongs to the exact outfit",
+      "paragraphs": [
+        "Coverage had just turned green, but the owner still had specific pictures in mind. One showed the long burgundy Sherwani. Another showed the pink vest over its matching kurta and trousers. The Yellow Kurta and the two Mehendi looks each had a separate photo and an exact bottom named with it.",
+        "That changed one part of each look, not the outfit itself. The phone and desktop can show the original picture without recolouring it. The old template stays on disk instead of taking over when a supplied image fails. Garment boards still show the owned pieces; the pale trousers in the photos do not establish the fit or pintucks of the real joggers.",
+        "The owner also reserved Fashion Scoring for their own pipeline run. Website checks still have to pass, but replacing an image and running those checks does not need to spend a scoring call."
+      ],
+      "evidence": [{"sourceId": "traditional-owner-photos", "locator": "S277: source attachment bytes, routes, exact keys, export tests and release admission test"}],
+      "capabilities": [
+        {"state": "verified", "text": "Local comparison of the two model-preview reports preserves all 9,879 existing variant keys and changes exactly five routes to supplied styling photos."},
+        {"state": "implemented", "text": "The exact source can opt out of automatic Fashion Scoring without disabling manual dispatch or the Website release checks."}
+      ]
+    },
     {
       "id": "vdc-grey-floral-sticker",
       "when": "2026-12-26T22:07:15.105+05:30",

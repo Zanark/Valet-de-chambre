@@ -1,5 +1,33 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The scarf is the switch
+
+The owner supplied two Black Kurta photos for the same pajama, one with
+the silver dupatta and one without. They also supplied the three-piece
+Aqua-Mint look and Gold with ivory. The exact selection now decides
+which original appears. See `vdc-traditional-accessory-photos`.
+
+## 27 December 2026 - Take the dupatta off without losing the rating
+
+The Aqua-Mint Kurta and its silver dupatta became separate pieces. That
+made the original pictured look worth preserving: if an older rating says
+nothing about an accessory, it still belongs to the look that had one.
+See `vdc-aqua-mint-dupatta-split`.
+
+## 27 December 2026 - The trousers were not tied to one set
+
+The owner identified the silver-grey trousers as relaxed-fit linen and
+named Gold Accents as another way to wear them. The wider garment sticker
+shows that construction without asking the old outfit photos to simulate
+linen drape. See `vdc-silver-grey-linen-trousers`.
+
+## 27 December 2026 - The photograph belongs to the exact outfit
+
+The two Sherwanis, Yellow with beige and Mehendi with either beige or
+black now have the owner's exact photographs. The garments and their
+ratings stayed put; the worn preview changed. The owner kept automated
+Fashion Scoring for a separate manual run. See `vdc-traditional-owner-photos`.
+
 ## 26 December 2026 - The last rectangle was intentional until it wasn't
 
 The Grey floral source had been kept opaque at the owner's earlier request.

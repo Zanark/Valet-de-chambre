@@ -23,7 +23,7 @@ import { plainBrownOrBlackTee, solidOversizedTee } from './solid-oversized-tees'
 import ringerMasks from './solid-ringer-masks.json' with { type: 'json' };
 import { oliveRibbedPreviewLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import ribbedShacketMasks from './olive-ribbed-shacket-masks.json' with { type: 'json' };
-import { businessCasualBraces } from './business-casual-braces-data';
+import { suppliedWornReferenceFor } from './supplied-worn-photos';
 import { traditionalPhotoTemplateFor } from './traditional-wear-templates';
 import { registeredShirtPhotoTemplateFor } from './registered-shirt-construction';
 
@@ -31,10 +31,11 @@ type ContrastTrim = { role: 'top' | 'outer'; path: string; sha256: string; color
 export type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
   width?: number; height?: number; maskSHA256?: { top?: string; outer?: string; bottom?: string };
   contrastTrim?: ContrastTrim;
+  accessoryOverlay?: { path: string; sha256: string };
   sleeves?: 'straight' | 'rolled'; availableSleeves?: readonly ('straight' | 'rolled')[];
   constructionRepair?: { historicalPhoto: string; mask: string; maskSHA256: string; hiddenDrawcordMask: string; hiddenDrawcordMaskSHA256: string; generatedMasterPNG_SHA256: string };
   crop?: { x: number; y: number; width: number; height: number; sourceWidth: number; sourceHeight: number } };
-type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[]; trim?: Uint8ClampedArray };
+type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[]; trim?: Uint8ClampedArray; accessory?: ImageData };
 const templates: Record<string, PhotoBase> = registeredTemplates;
 const variants = new Map(outfitCatalogue().flatMap(group => group.variants.map(variant => [variant.key, variant] as const)));
 const bases = new Map<string, Promise<PreparedBase>>();
@@ -42,10 +43,11 @@ const linear = (value: number): number => value <= .04045 ? value / 12.92 : ((va
 const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - .055));
 const sleeveSelections = new Map<string, 'straight' | 'rolled'>();
 
-export function nativePhotoTemplateMetadata({ width, height, maskSHA256, colourScale }: PhotoBase) {
+export function nativePhotoTemplateMetadata({ width, height, maskSHA256, colourScale, accessoryOverlay }: PhotoBase) {
   return {
     ...(width && height ? { width, height, ...(colourScale !== undefined ? { colourScale } : {}) } : {}),
     ...(maskSHA256 ? { maskSHA256 } : {}),
+    ...(accessoryOverlay ? { accessoryOverlay } : {}),
   };
 }
 
@@ -294,9 +296,11 @@ function stylePhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
 
 export function outfitQuickLook(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
   if (suppliedWornPreview(recipe)) {
-    const { name, alt, width, height } = businessCasualBraces.photo;
+    const photo = suppliedWornReferenceFor(recipe.key)?.photo;
+    if (!photo) throw new Error('Missing registration for the supplied worn photo.');
+    const { name, alt, width, height } = photo;
     return `<span class="outfit-quick-look supplied-worn-preview" data-supplied-worn-key="${recipe.key}">
-      <span class="outfit-editorial-frame image-frame"><img src="${editorialAsset(name)}" alt="${alt}" loading="lazy" decoding="async" width="${width}" height="${height}"><span class="image-failure" hidden>Supplied styling photo unavailable. No substitute used; the garment references remain available.</span></span>
+      <span class="outfit-editorial-frame image-frame"><img crossorigin="anonymous" src="${editorialAsset(name)}" alt="${alt}" loading="lazy" decoding="async" width="${width}" height="${height}"><span class="image-failure" hidden>Supplied styling photo unavailable. No substitute used; the garment references remain available.</span></span>
     </span>`;
   }
   if (!recipe.images || missingOliveCheckTemplate(recipe)) return outfitTemplate(recipe, sleeves);
@@ -387,7 +391,9 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
     return { role, pixels: mask.data, reference };
   }));
   const trim = base.contrastTrim ? (await pixels(base.contrastTrim.path, width, height)).data : undefined;
-  return { pixels: photo, masks, trim };
+  const accessory = base.accessoryOverlay
+    ? await pixels(base.accessoryOverlay.path, width, height, base.accessoryOverlay.sha256) : undefined;
+  return { pixels: photo, masks, trim, accessory };
 }
 
 async function graphicPrintPixels(path: string, box: number[], width: number, height: number): Promise<ImageData> {
@@ -408,7 +414,7 @@ async function graphicPrintPixels(path: string, box: number[], width: number, he
 
 async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): Promise<void> {
   const base = photoTemplateFor(recipe, sleeves);
-  const cacheKey = `${base.photo}|${base.sha256}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}|${JSON.stringify(base.maskSHA256)}|${base.contrastTrim?.path ?? ''}`;
+  const cacheKey = `${base.photo}|${base.sha256}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}|${JSON.stringify(base.maskSHA256)}|${base.contrastTrim?.path ?? ''}|${base.accessoryOverlay?.sha256 ?? ''}`;
   let prepared = bases.get(cacheKey);
   if (!prepared) {
     prepared = prepare(base);
@@ -451,6 +457,19 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 
       const print = await graphicPrintPixels(fragment.path, fragment.box, width, height);
       compositeGraphicPrint(output, print, teeMask.pixels);
     }
+  }
+  if (source.accessory) {
+    const accessory = source.accessory.data;
+    let applied = false;
+    for (let offset = 0; offset < accessory.length; offset += 4) {
+      const alpha = accessory[offset + 3] / 255;
+      if (!alpha) continue;
+      applied = true;
+      for (let channel = 0; channel < 3; channel++) {
+        output.data[offset + channel] = Math.round(output.data[offset + channel] * (1 - alpha) + accessory[offset + channel] * alpha);
+      }
+    }
+    if (!applied) throw new Error('The selected accessory overlay is empty.');
   }
   const context = canvas.getContext('2d');
   if (!context) throw new Error('Canvas 2D is unavailable.');

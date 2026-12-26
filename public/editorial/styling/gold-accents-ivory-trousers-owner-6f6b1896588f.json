@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "type": "local-exact-photo-review",
+  "reviewedAt": "2026-12-27T01:10:24+05:30",
+  "scope": {
+    "look": "Gold Accents + Matching Ivory Trousers without dupatta",
+    "privateKey": "gold-accents-kurta--gold-accents-trousers",
+    "boardVariantKey": "gold-accents-kurta--gold-accents-trousers--untucked",
+    "excludedMappings": [
+      "linen",
+      "dupatta",
+      "accessories",
+      "all other board variants"
+    ]
+  },
+  "source": {
+    "provenance": "owner-supplied",
+    "bytes": 1812881,
+    "sha256": "6f6b1896588f1ebd514b4457db85681ec11fbd86e12daa7323a7ff248b56a9ed"
+  },
+  "artifact": {
+    "fileName": "gold-accents-ivory-trousers-owner-6f6b1896588f.png",
+    "mediaType": "image/png",
+    "bytes": 1812881,
+    "sha256": "6f6b1896588f1ebd514b4457db85681ec11fbd86e12daa7323a7ff248b56a9ed",
+    "byteIdenticalToSource": true,
+    "decodedPixelsIdenticalToSource": true,
+    "decoded": {
+      "format": "PNG",
+      "width": 864,
+      "height": 1152,
+      "aspectRatio": "3:4",
+      "frames": 1,
+      "mode": "RGBA",
+      "bytes": 3981312,
+      "pixelSha256": "cfe28a1229b5a5639be91bdf35ba81f26d6d2248811860f3de5ab58ed2b6a455",
+      "alphaMinMax": [
+        255,
+        255
+      ]
+    },
+    "png": {
+      "bitDepth": 8,
+      "colorType": 6,
+      "compressionMethod": 0,
+      "filterMethod": 0,
+      "interlaceMethod": 0,
+      "chunks": [
+        {
+          "type": "IHDR",
+          "payloadBytes": 13
+        },
+        {
+          "type": "IDAT",
+          "payloadBytes": 1812824
+        },
+        {
+          "type": "IEND",
+          "payloadBytes": 0
+        }
+      ],
+      "chunkCrcsVerified": true,
+      "trailingBytes": 0,
+      "embeddedMetadata": "None: no ancillary, text, EXIF, GPS or ICC chunks."
+    }
+  },
+  "visualReview": {
+    "garments": "Gold-patterned ivory kurta worn untucked over matching ivory trousers; no dupatta visible.",
+    "faceFullyVisible": true,
+    "bothShoesFullyInFrame": true,
+    "mark": "Pale four-point mark near the lower right retained in the unchanged raster.",
+    "privacy": "No obvious sensitive details or readable identifiers observed in the scene."
+  },
+  "disposition": "Local review only. No image alteration, release-rights verification or publication."
+}

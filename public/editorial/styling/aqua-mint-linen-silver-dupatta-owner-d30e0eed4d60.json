@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "asset": "aqua-mint-linen-silver-dupatta-owner-d30e0eed4d60.png",
+  "provenance": "owner-supplied outfit image",
+  "sha256": "d30e0eed4d603d7db1695c69d79c47170041d915da7832767eabf8abda96aa86",
+  "sourceSha256": "d30e0eed4d603d7db1695c69d79c47170041d915da7832767eabf8abda96aa86",
+  "byteLength": 1955178,
+  "copyMode": "byte-for-byte",
+  "orderedGarmentIds": [
+    "cyan-silver-dupatta-kurta",
+    "silver-gray-dupatta",
+    "cyan-silver-dupatta-trousers"
+  ],
+  "orderedGarmentNames": [
+    "Aqua-Mint Kurta",
+    "Silver-Gray Dupatta",
+    "Silver-Grey Linen Trousers"
+  ],
+  "hem": "untucked",
+  "legacyPrivateKey": "cyan-silver-dupatta-kurta--cyan-silver-dupatta-trousers",
+  "allowedUse": "This exact ordered three-piece outfit, untucked only.",
+  "bareAquaUseAllowed": false,
+  "imageAudit": {
+    "width": 864,
+    "height": 1152,
+    "mode": "RGBA",
+    "bitDepth": 8,
+    "frames": 1,
+    "decodedPixelSha256": "a698dffd1fd6d821e36688c8dfdc9fca898b3d680787a7eac70ecedb7fb4ec49",
+    "decodedPixelEncoding": "row-major RGBA8",
+    "alphaRange": [
+      255,
+      255
+    ],
+    "chunks": [
+      {
+        "type": "IHDR",
+        "length": 13,
+        "crc32": "99712ea8"
+      },
+      {
+        "type": "IDAT",
+        "length": 1955121,
+        "crc32": "ce8ea442"
+      },
+      {
+        "type": "IEND",
+        "length": 0,
+        "crc32": "ae426082"
+      }
+    ],
+    "chunkCrcsVerified": true,
+    "ancillaryChunks": [],
+    "exifFields": [],
+    "decoderMetadataKeys": [],
+    "trailingBytes": 0
+  },
+  "visualReview": "Aqua-mint stand-collar kurta has a visibly untucked hem over silver-grey trousers. The silver-gray dupatta hangs on both sides, with its drop fringe visible. The face, both complete white lace-up shoes, original portrait framing and lower-right sparkle mark are all visible and unchanged.",
+  "imageEdits": [],
+  "status": "locally staged; not published"
+}

@@ -22,6 +22,11 @@ and tests masks against their photographic bases. It does not claim visual
 approval, exact fit, unpictured back prints or a separate editorial for every
 outfit.
 
+The Traditional correction routes nine supplied photos across exact garment
+and accessory choices. The media census reports these as `supplied`, not
+`editorial`. It checks each registered route, dimensions and image hash.
+The Collection product gate separately checks the garment stickers.
+
 The job summary highlights missing keys and reasons. Download the
 `model-preview-coverage-<full SHA>` artifact for the complete Markdown list
 and JSON containing every exact variant, affected assets and diagnostics. If

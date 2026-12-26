@@ -318,33 +318,74 @@
     },
     {
       "id": "cyan-silver-dupatta-kurta",
-      "revision": "traditional-sticker-v2",
+      "revision": "traditional-pressed-v4",
       "layout": "front-only",
-      "sourceSHA256": "474f645d5944e368daf6a4fd178a59039abdfd5b9973fb949de19e299a6f4cbf",
-      "crop": {
-        "left": 72,
-        "top": 48,
-        "right": 632,
-        "bottom": 848
+      "sourceSHA256": "817d83ff79a0ff0ad6fdb5d0f896f1f77dbd0aa8700123105ff249069fe9842b",
+      "sourceEdition": {
+        "path": "editorial/garments/traditional-split-v3/cyan-silver-dupatta-kurta-transparent.webp",
+        "sha256": "b458542114feed5d5647b991b74da97f4bf53afa7adf19f3f8a01bb29a6e572a",
+        "width": 600,
+        "height": 800,
+        "method": "Transparent Aqua-Mint garment cutout from the owner's split product reference; immediate input of the pressed derivative."
       },
-      "method": "Source-bound transparent and outlined product cutout; the photographed rolled sleeves, silver drape and fringe are preserved.",
-      "limits": "Front view of the cyan kurta with turned cuffs and complete silver dupatta fringe. Treat the pictured drape as fixed in the upper reference, not a separately selectable item. Fibre, unrolled sleeve length, size and fit are unknown.",
+      "crop": {
+        "left": 16,
+        "top": 205,
+        "right": 506,
+        "bottom": 910
+      },
+      "method": "Local retouch confined to the front body panel removes crossing storage creases and retains the weave, drape, contour, collar, placket, buttons, rolled cuffs, hem and side vents. The official renderer adds the white contour to the pressed transparent raster.",
+      "limits": "Pressed Aqua-Mint Kurta front reference, not an actual garment photograph or evidence of textile, dimensions or worn fit. Earlier references remain historical.",
       "editions": {
         "opaque": {
-          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
-          "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
-          "width": 560,
+          "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-opaque.webp",
+          "sha256": "2a3cfed64a445330c22ae359e305705fd91492ef07f7b442e2bc31fa27d94906",
+          "width": 600,
           "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-transparent.webp",
-          "sha256": "bf37c443130a95437237a8407e607b49d98080cc0aaea1b827d9fa03477a29af",
+          "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-transparent.webp",
+          "sha256": "51c7f6aa5f8455311d5fc27c390855c5a5cc29d9f3c5adec363bd2768d5401a0",
           "width": 600,
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-outlined.webp",
-          "sha256": "7ea901c58550fda1e3f7b1a90b0291502578dc01edf5055e0c4d2f84d7b87b0a",
+          "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-outlined.webp",
+          "sha256": "2d4bae19494f3beac2ef41788d44710db7d41805d085395ac57a4628337bc212",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "silver-gray-dupatta",
+      "revision": "traditional-sticker-v3",
+      "layout": "front-only",
+      "sourceSHA256": "817d83ff79a0ff0ad6fdb5d0f896f1f77dbd0aa8700123105ff249069fe9842b",
+      "crop": {
+        "left": 519,
+        "top": 214,
+        "right": 804,
+        "bottom": 949
+      },
+      "method": "Local photographic silhouette extraction with a narrow feathered white contour to preserve the folds and fine, separated drop-fringe ornaments.",
+      "limits": "Silver-Gray Dupatta only, in a product-display drape. Approximate supplied product reference, not proof of fibre or worn length.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/traditional-split-v3/silver-gray-dupatta-opaque.webp",
+          "sha256": "852213253be94175ff427319e702e58c5eb20b9b8fb25730cf2f4792b2dad458",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/traditional-split-v3/silver-gray-dupatta-transparent.webp",
+          "sha256": "ca0b6991ddf3d473caa66982e46751a61313e62b0b3484291f678b8abf0cd8dd",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/traditional-sticker-v3/silver-gray-dupatta-outlined.webp",
+          "sha256": "5a08b4835bce6d1b1862f3b12656c357694f2c8d9b27ad966f453950a076f5b7",
           "width": 600,
           "height": 800
         }
@@ -352,7 +393,7 @@
     },
     {
       "id": "cyan-silver-dupatta-trousers",
-      "revision": "traditional-pressed-v3",
+      "revision": "traditional-linen-v1",
       "layout": "front-only",
       "sourceSHA256": "474f645d5944e368daf6a4fd178a59039abdfd5b9973fb949de19e299a6f4cbf",
       "crop": {
@@ -361,8 +402,15 @@
         "right": 1002,
         "bottom": 848
       },
-      "method": "Source-bound pressed display derivative with a transparent background and white contour. The waistband, hems, fly seams, garment cut and original opaque product are retained; minor natural folds remain.",
-      "limits": "Front view of the matching pale silver-grey trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
+      "sourceEdition": {
+        "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-transparent.webp",
+        "sha256": "4708f0f67d96a5b09a5666a3e6c2207c756aaabe01b53040b0a9437882363793",
+        "width": 600,
+        "height": 800,
+        "method": "Retained prior pressed transparent trouser reference; immediate input of the relaxed-cut derivative."
+      },
+      "method": "Local photographic derivative of the existing pressed transparent cutout. The leg width is eased out below the fly, silver-grey chroma is gently reduced, and the white contour follows the revised silhouette. The waistband, fly seams, cloth shading and full open hems are retained.",
+      "limits": "Front-only standalone Silver-Grey Linen Trousers approximation. Relaxed cut and linen are owner-confirmed; visible weave, weight, size, exact dimensions and personal fit are not established. The opaque edition remains the earlier product crop, not this relaxed-cut revision.",
       "editions": {
         "opaque": {
           "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
@@ -371,14 +419,14 @@
           "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-transparent.webp",
-          "sha256": "4708f0f67d96a5b09a5666a3e6c2207c756aaabe01b53040b0a9437882363793",
+          "path": "editorial/garments/traditional-linen-v1/silver-grey-linen-trousers-transparent.webp",
+          "sha256": "36de695839dbffaec6ccdb33941782869ecf84653c5225c6e71b7f3177cfecdd",
           "width": 600,
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-outlined.webp",
-          "sha256": "a054ff9091d039625185e431a177ec18553921798e250c8de93e3d8f991fe1c5",
+          "path": "editorial/garments/traditional-linen-v1/silver-grey-linen-trousers-outlined.webp",
+          "sha256": "deebad5dc75e5dcea14b6abb7aeb43752ee35a15803a9a49b892d4e54b60ef72",
           "width": 600,
           "height": 800
         }

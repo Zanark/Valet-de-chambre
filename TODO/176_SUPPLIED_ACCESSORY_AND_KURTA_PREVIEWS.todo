@@ -1,0 +1,20 @@
+# Use four more exact Traditional Wear photos
+
+Status: DONE
+Milestone: Aqua-Mint with linen and dupatta, Gold with ivory, and both Black Kurta/Pajama options use the owner-selected worn photos.
+Dependencies: TODO173 (separate accessory), TODO174 (linen trouser), and the exact supplied-photo registry.
+Purpose: Let the accessory and bottom controls determine the photograph instead of showing an approximate composite when an exact supplied image exists.
+Tasks:
+- [x] Verify and register the four unchanged supplied PNGs.
+- [x] Verify the three-piece and two-piece routes, both exports, and no reuse under other selections.
+Acceptance criteria:
+- Aqua-Mint shows its supplied photo only with both linen trousers and Silver-Gray Dupatta selected; its bare option and rating stay separate.
+- Gold with Matching Ivory Trousers shows only its no-dupatta photo. The linen and adorned options do not reuse it.
+- Black with Black Pajama switches between two different supplied photographs as the dupatta is removed or selected.
+- Collection garment products, editorial availability and the owner's Fashion Scoring pipeline stay independent.
+Completion evidence: Four unchanged hashes and decoded native 864x1152 photos bound to exact ordered recipes. All nine new supplied Traditional photos load through the rendered board and The Look, and both exports preserve their exact keys and provenance. Full local audit covers all 9,891 variants with zero gaps. The new bare and adorned Black photos have distinct keys and byte hashes.
+Completion log:
+- 2026-12-27 - Disposable Edge confirmed the two Black branches, the Aqua three-piece choice and Gold with ivory. Changing the accessory or selecting linen does not reuse the Gold/ivory photo. No Fashion Scores were produced.
+- 2026-12-27 - The owner supplied each of the four previews separately and directed parallel work.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/175

@@ -8,6 +8,7 @@ import { konohaLeafId } from '../src/konoha-leaf-data';
 import { blueIvoryCheckId, blueIvoryBottom } from '../src/blue-ivory-check';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import { solidOversizedTees } from '../src/solid-oversized-tees';
+import { isTraditionalKurta, traditionalRecipes } from '../src/traditional-wear-data';
 import { carpenterCombinations, carpenterInners, carpenterOuters, coloredShirtBottoms, coloredShirtCombinations, coloredShirtTops, hoodieCombinations, hoodieTops, mandarinBottoms, mandarinCombinations, mandarinTops, oliveCheckClosedCombinations, shacketCombinations, shacketOuters, sweatshirtCombinations, sweatshirtTops, wardrobe } from '../src/wardrobe';
 
 const blueBottoms = wardrobe.some(garment => garment.id === blueIvoryCheckId) ? wardrobe.filter(blueIvoryBottom) : [];
@@ -56,7 +57,8 @@ const poloLegacy = poloShirts * 2;
 const poloStyles = Number(poloShirts > 0);
 const traditionalTops = wardrobe.filter(g => g.model === 'kurta' || g.model === 'sherwani').length;
 const traditionalBottoms = wardrobe.filter(g => g.model === 'traditional-bottom').length;
-const traditionalLooks = traditionalTops + Number(wardrobe.some(g => g.id === 'mehendi-kurta'));
+const traditionalPairs = traditionalRecipes.length;
+const traditionalLooks = traditionalPairs + traditionalRecipes.filter(({ topId }) => isTraditionalKurta(topId)).length;
 const traditionalStyles = Number(traditionalTops > 0);
 const bracesSet = Number(wardrobe.some(g => g.id === 'mint-dress-shirt'));
 const accessories = wardrobe.filter(g => g.category === 'accessory').length;
@@ -79,7 +81,7 @@ export const wardrobeCounts = {
   halfSleeves: 5 + short + restricted.size, graphicTees, graphicGroups, unrestrictedHalfSleeves: halfCount, restrictedTops: restricted.size, hoodies, hoodieLooks, sweatshirts, sweatshirtLooks, mandarinShirts, mandarinLooks, coloredShirts, coloredShirtGroups, coloredShirtLooks, groups, variants, supported, prospective: 103 + 32 * plainBlack + 10 * long + cargoDenim * (longCount * halfCount - cargoLayers) + pleated * (longCount * halfCount - cargoLayers + 1),
   cosplayGreyJoggerLooks: cosplay.looks.reduce((sum, look) => sum + (look.bottomIds.includes('grey-cargo-joggers') ? look.innerIds.length : 0), 0) + standaloneCosplayLooks.filter(look => look.bottomIds.includes('grey-cargo-joggers')).length,
   poloShirts, poloGroups,
-  traditionalTops, traditionalLooks,
+  traditionalTops, traditionalPairs, traditionalLooks,
   bracesSet,
   unrestrictedOuterLooks: (5 + plainBlack + cargoDenim + pleated) * (longCount + 2) + carpenters * (carpenterInners().length + 2),
   privateKeys: bracesSet + traditionalLooks + poloLooks + graphicGroups + 727 + 154 * plainBlack + newPlainBlackVariants + blueClosed + 2 * shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (6 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayLooks
@@ -94,6 +96,6 @@ export const wardrobeCounts = {
   cosplayInnerGroups: (id: string) => cosplay.looks.reduce((sum, look) => sum + (look.innerIds.includes(id) ? look.bottomIds.length : 0), 0),
   unrestrictedOuterGroups: (5 + plainBlack + cargoDenim + pleated) * (1 + longCount) + carpenters * (1 + carpenterInners().length),
   styleFamilies: traditionalStyles + poloStyles + Number(graphicTees > 0) + 5 + Number(blueBottoms.length > 0) + Number(outerwear > 0) + Number(hoodies > 0) + Number(sweatshirts > 0) + Number(pleated > 0) + Number(carpenters > 0) + Number(mandarinShirts > 0) + Number(coloredShirts > 0) + oliveOpen,
-  styleVariants: bracesSet + traditionalLooks + 2 * poloStyles + 6 * Number(graphicTees > 0) + 13 + (blueBottoms.length ? 6 : 0) + standaloneJackets + standaloneHoodies + cosplay.looks.length - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 3 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds + oliveOpen * 2,
-  styleIdentities: bracesSet + traditionalLooks + 4 * poloStyles + 6 * Number(graphicTees > 0) + 19 + (blueBottoms.length ? 3 : 0) + standaloneJackets + standaloneHoodies + cosplay.looks.reduce((sum, look) => sum + cosplayHems(look).length, 0) - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 4 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 5 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds * 2 + oliveOpen,
+  styleVariants: bracesSet + traditionalPairs + 2 * poloStyles + 6 * Number(graphicTees > 0) + 13 + (blueBottoms.length ? 6 : 0) + standaloneJackets + standaloneHoodies + cosplay.looks.length - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 3 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 3 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds + oliveOpen * 2,
+  styleIdentities: bracesSet + traditionalPairs + 4 * poloStyles + 6 * Number(graphicTees > 0) + 19 + (blueBottoms.length ? 3 : 0) + standaloneJackets + standaloneHoodies + cosplay.looks.reduce((sum, look) => sum + cosplayHems(look).length, 0) - 4 + (outerwear > 0 ? 2 : 0) + Number(hoodies > 0) + 4 * Number(sweatshirts > 0) + (pleated > 0 ? 4 : 0) + (carpenters > 0 ? 5 : 0) + (mandarinShirts > 0 ? mandarinKinds : 0) + Number(coloredShirts > 0) * coloredKinds * 2 + oliveOpen,
 };

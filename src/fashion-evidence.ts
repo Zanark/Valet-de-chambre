@@ -1,5 +1,6 @@
 import { businessCasualBraces, businessCasualBracesRole, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 import { floralCollaredShirtId, floralSourceDescription, floralStickerDescription } from './collared-shirts-data';
+import { traditionalAccessory } from './traditional-wear-data';
 import {
   getGarment, historicalGarments, isCosplayOutfit, outfitGarmentIds, outfitKey, outfitMode, outfitOuter,
   outfitTuck, outfitUsesReference, shortSleeveColors, shortSleeveReference, type Garment, type Outfit,
@@ -39,9 +40,11 @@ export function fashionEvidence(outfit: Outfit) {
   });
   const ids = outfitGarmentIds(outfit);
   const braces = isBusinessCasualBracesOutfit(outfit);
+  const accessory = mode === 'traditional' ? traditionalAccessory(outfit) : undefined;
   const garments = ids.map((id, index) => {
     const role = index === ids.length - 1 ? 'bottom' : braces
       ? index === 0 ? 'top' : businessCasualBracesRole(id)!.toLowerCase()
+      : accessory ? id === accessory ? 'accessory' : 'top'
       : ids.length === 2 ? 'top' : index === 0 ? 'inner' : 'outer';
     return pieces(id === shortSleeveReference.id ? referenceTee : getGarment(id), role);
   });
@@ -52,7 +55,9 @@ export function fashionEvidence(outfit: Outfit) {
       : outfitUsesReference(outfit) ? 'illustrated reference' : 'owned composition',
     mode, hem, garments, reassessment: Object.hasOwn(fashionAutomationReassessments, outfit.topId)
       ? fashionAutomationReassessments[outfit.topId] : null,
-    styling: braces ? businessCasualBraces.styling : garments.length < 3 ? hem ?? 'historical illustrative styling'
+    styling: braces ? businessCasualBraces.styling
+      : accessory ? 'Untucked kurta with the Silver-Gray Dupatta draped over it'
+      : garments.length < 3 ? hem ?? 'historical illustrative styling'
       : isCosplayOutfit(outfit) ? `Named half-sleeve outer over full-sleeve inner; ${hem ?? 'no separate hem option'}`
       : outfit.outerId ? 'Tucked inner under open, untucked shacket'
       : `Tucked inner under untucked ${outfitOuter(outfit)?.model === 'graphic-tee' ? 'graphic tee' : 'half sleeve'}`,

@@ -110,23 +110,41 @@ These are different source photographs, not recolouring or mirroring one
 universal model. Existing source photographs and garment masks are reused;
 only16 small trouser masks and a registry are added.
 
-Indian Traditional Wear resolves its eight existing untucked selections by
-exact ordered top/bottom pair. The Traditional registry binds each available
-native base and both registered masks; directories or product photographs do
-not implicitly authorize another route. An unregistered pair remains rateable
-and exportable, with garment references instead of a model preview. A registered
-file that fails to decode shows an error, not a substitute. The separate Diwali
-overview does not count as preview or editorial coverage.
+Indian Traditional Wear resolves its supported untucked selections by
+exact ordered outfit. Nine choices use unchanged supplied photos: the two
+Sherwani sets, Yellow/Beige, Mehendi/Beige, Mehendi/Black, Gold/Matching
+Ivory, Black/Black Pajama with and without the dupatta, and Aqua-Mint with
+both Silver-Grey Linen Trousers and the dupatta. The two beige photos retain
+lighter, slimmer depicted trousers. The supplied photos do not establish
+the owned pieces' exact construction or fit. No other bottom or accessory
+option uses one of those supplied routes. For the remaining choices, the Traditional
+registry binds each photographic base and the relevant garment masks. An
+unregistered choice can still be rated and exported, with garment references
+instead of a model preview. A registered file that fails to decode shows an
+error, not its old template or another outfit. The separate Diwali overview
+does not count as preview or editorial coverage.
 
-The Cyan preview keeps the photographed rolled sleeves, silver dupatta and
-fringe. The dupatta stays outside both masks and is not a removable layer.
-The pink vest and kurta remain one upper selection. Gold retains its
-photographed top to preserve the warm motif colours. Full Size Sherwani
-recolours the long button-through coat and matching trousers on separate
-masks; the geometric weave approximates the source and the brooch is
-not reproduced. These previews are illustrative; they change
-neither garment boards nor ratings and do not satisfy the dedicated-editorial
-production gate.
+The original Aqua-Mint outfit now uses the supplied photo with its
+photographed rolled sleeves, silver dupatta and fringe. The former template
+stays in the repository. The bare Aqua-Mint option uses a reconstruction
+of only the area that the older dupatta hid. Other kurta choices can wear the
+separate Silver-Gray Dupatta, composited over their existing recoloured
+templates; pixels outside its overlay stay unchanged. The drape and fringe
+are approximate. The two Sherwani sets do not offer the accessory. The
+pink vest and kurta remain one upper selection. Gold retains its
+photographed top to preserve the warm motif colours. The former Full Size
+Sherwani example recoloured the coat and matching trousers separately; those
+historical assets remain, but the exact supplied photograph replaces that
+route. These previews are illustrative, not dedicated editorials. Switching
+from a template to a supplied photo does not change ratings or the board.
+
+Silver-Grey Linen Trousers are an independent relaxed-fit bottom, not an
+obligatory part of a set. Gold Accents can use its original ivory trousers or
+the linen pair. Black and Mehendi can also choose the linen trousers. Their
+recoloured worn previews retain the photographed drape and seams; use the new
+garment-only reference to see the intended fuller shape. Every admitted kurta
+with linen also offers the dupatta. Neither image proves personal fit or the
+weave of the owned garment.
 
 Each Oversized Polo and full-button Colored Shirt now has separate tucked and
 untucked photographic bases, including Forest's botanical pattern and the Grey

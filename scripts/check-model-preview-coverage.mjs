@@ -43,6 +43,7 @@ function templateAssets(base, print, layered) {
   const result = [asset(base.photo, 'model base', base.sha256, size)];
   for (const [role, path] of masks) result.push(asset(path, `${role} mask`, base.maskSHA256?.[role], size, base.photo));
   if (base.contrastTrim) result.push(asset(base.contrastTrim.path, 'trim mask', base.contrastTrim.sha256, size));
+  if (base.accessoryOverlay) result.push(asset(base.accessoryOverlay.path, 'accessory photo overlay', base.accessoryOverlay.sha256, size));
   for (const fragment of print) {
     const [x, y, w, h] = fragment.box;
     if (fragment.box.length !== 4 || !fragment.box.every(Number.isFinite) || x < 0 || y < 0
@@ -97,7 +98,7 @@ export function collectModelPreviewRows(load) {
       if (supplied) {
         row.kind = 'supplied';
         if (!markup.includes(`data-supplied-worn-key="${recipe.key}"`) || preview?.kind !== 'supplied-reference') throw new Error('Supplied worn photo is not routed to both preview surfaces.');
-        row.assets.push(asset(supplied.image.webPath, 'supplied worn photo', supplied.sourceSHA256));
+        row.assets.push(asset(supplied.image.webPath, 'supplied worn photo', supplied.sourceSHA256, [supplied.width, supplied.height]));
       } else if (recipe.images) {
         row.kind = 'editorial';
         if (!markup.includes(`data-editorial-key="${recipe.key}"`) || preview?.kind !== 'editorial') throw new Error('Existing editorial is not routed to both preview surfaces.');

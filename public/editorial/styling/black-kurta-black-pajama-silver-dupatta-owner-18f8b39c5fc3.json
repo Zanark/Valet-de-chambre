@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner-supplied-outfit-preview-asset",
+  "reviewedAtUtc": "2026-12-26T19:41:44.728910+00:00",
+  "outfit": "Black Kurta + Silver-Gray Dupatta + Black Pajama",
+  "garmentIds": [
+    "black-kurta",
+    "silver-gray-dupatta",
+    "black-kurta-pajama"
+  ],
+  "hem": "untucked",
+  "boardKey": "black-kurta--silver-gray-dupatta--black-kurta-pajama--untucked",
+  "privateKey": "black-kurta--black-kurta-pajama--accessory-silver-gray-dupatta",
+  "asset": {
+    "file": "black-kurta-black-pajama-silver-dupatta-owner-18f8b39c5fc3.png",
+    "mediaType": "image/png",
+    "sha256": "18f8b39c5fc39126b5bec429a4eba5f3b4d80f386832ded8ae4d06ba417e8b4e",
+    "expectedSourceSha256": "18f8b39c5fc39126b5bec429a4eba5f3b4d80f386832ded8ae4d06ba417e8b4e",
+    "byteLength": 1894851,
+    "byteIdenticalToSource": true,
+    "decodedRgbaSha256": "9becfa3a461dd22d0709b6d6a2572ec410361cd243c5d73c3723ba38fae3f11c",
+    "width": 864,
+    "height": 1152,
+    "bitDepth": 8,
+    "colorType": "RGBA (6)",
+    "alphaRange": [
+      255,
+      255
+    ],
+    "frameCount": 1,
+    "interlaced": false,
+    "chunks": [
+      {
+        "type": "IHDR",
+        "dataBytes": 13,
+        "crc32": "99712ea8"
+      },
+      {
+        "type": "IDAT",
+        "dataBytes": 1894794,
+        "crc32": "24dca72c"
+      },
+      {
+        "type": "IEND",
+        "dataBytes": 0,
+        "crc32": "ae426082"
+      }
+    ],
+    "allChunkCrcsValid": true,
+    "idatInflatesToCompleteScanlines": true,
+    "trailingBytes": 0,
+    "ancillaryChunkCount": 0,
+    "embeddedMetadata": {
+      "text": false,
+      "exif": false,
+      "iccProfile": false,
+      "xmp": false
+    },
+    "immutability": "SHA-256-bound basename, exclusive creation, and Windows read-only flag"
+  },
+  "visualReview": {
+    "composition": "Black patterned kurta with its hem worn outside the black pajama, and a silver-gray dupatta draped across the outfit.",
+    "fullFaceVisible": true,
+    "bothShoesFullyInFrame": true,
+    "visibleMarkRetained": true,
+    "visibleMark": "Pale four-point sparkle near the lower-right corner; attribution not inferred.",
+    "note": "Head, face and both black shoes are visible without frame-edge clipping. No obvious anatomy issue or legible personal identifiers observed. This is a visual preview, not evidence of fit, likeness, physical garment fidelity or pose uniqueness."
+  },
+  "handling": {
+    "source": "Owner-supplied attachment",
+    "processing": "Exact binary copy; no crop, recolor, re-encoding or generation.",
+    "staging": "Git-ignored local review only; not integrated, published or externally transferred.",
+    "publicSafetyScope": "PNG metadata and visible-content review only, not independent rights clearance."
+  }
+}

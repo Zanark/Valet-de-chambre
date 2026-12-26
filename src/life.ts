@@ -2,7 +2,8 @@ import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfi
 import { businessCasualBracesRole } from './business-casual-braces-data';
 export { outfitKey } from './wardrobe';
 import { wardrobeInsights } from './wardrobe-insights';
-import { combinationKeys, effectiveRatings } from './outfit-catalogue';
+import { combinationKeys, combinationRatingKey, effectiveRatings, legacyCombinationKey, storedCombinationRatingKeys } from './outfit-catalogue';
+import { isLegacyAquaPair, silverGrayDupattaId } from './traditional-wear-data';
 import { validSpending, type Spending } from './spending';
 
 export type WearEntry = Outfit & {
@@ -60,7 +61,7 @@ export function validateLife(value: unknown): LifeState {
       || !Object.entries(value.ratings).every(([key, rating]) => pairKeys.has(key)
         && typeof rating === 'number' && Number.isInteger(rating) && rating >= 1 && rating <= 5)))
     || (value.combinationRatings !== undefined && (!record(value.combinationRatings)
-      || !Object.entries(value.combinationRatings).every(([key, rating]) => combinationKeys.has(key)
+      || !Object.entries(value.combinationRatings).every(([key, rating]) => storedCombinationRatingKeys.has(key)
         && typeof rating === 'number' && Number.isInteger(rating) && rating >= 1 && rating <= 5)))
     || (value.recommendationHistory !== undefined && !list(value.recommendationHistory, pairKeys.size * 4,
       v => record(v) && validDate(v.date) && typeof v.key === 'string' && pairKeys.has(v.key)))
@@ -78,7 +79,8 @@ export function validateLife(value: unknown): LifeState {
       && v.outfits.length > 0 && v.outfits.length <= Number(v.requested)
       && new Set(v.outfits.filter(validOutfit).map(outfitKey)).size <= Number(v.possible)
       && v.outfits.every(o => validOutfit(o) && o.shortSleeveColor === undefined && ownedPairKeys.has(outfitKey(o))
-        && Array.isArray(v.garments) && outfitGarmentIds(o).every(id => (v.garments as unknown[]).includes(id))))) {
+        && Array.isArray(v.garments) && outfitGarmentIds(o).every(id => (v.garments as unknown[]).includes(id)
+          || id === silverGrayDupattaId && isLegacyAquaPair(o) && o.accessoryId === undefined)))) {
     throw new Error('Private wardrobe data is invalid or from an unsupported version. Existing data was not replaced.');
   }
   const state = value as LifeState;
@@ -96,8 +98,12 @@ export function validateLife(value: unknown): LifeState {
 export function rateCombination(state: LifeState, key: string, rating?: number): void {
   if (!combinationKeys.has(key)) throw new Error('Choose an owned garment combination.');
   if (rating !== undefined && (!Number.isInteger(rating) || rating < 1 || rating > 5)) throw new Error('Choose a whole-number personal rating from 1 to 5.');
-  if (rating === undefined) delete state.combinationRatings[key];
-  else state.combinationRatings[key] = rating;
+  if (rating === undefined) {
+    const legacy = legacyCombinationKey(key);
+    if (legacy) delete state.combinationRatings[legacy];
+    delete state.combinationRatings[combinationRatingKey(key)];
+  }
+  else state.combinationRatings[combinationRatingKey(key)] = rating;
 }
 
 export function rateOutfit(state: LifeState, outfit: Outfit, rating?: number): void {

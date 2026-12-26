@@ -1,0 +1,41 @@
+{
+  "aquaPlain": {
+    "photo": "editorial/templates/kurta-accessory-v1/aqua-mint-plain.webp",
+    "sha256": "1f5508ddfae160b34740cb3938c161a6b0530253d8b453a568b26142712e915d",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/kurta-accessory-v1/aqua-mint-plain-top.png",
+      "bottom": "editorial/templates/kurta-accessory-v1/aqua-mint-plain-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "1c9a0ae1484f4414b362a14c8f9d594c20e9716e01c4c9e487106fd34a4d9c28",
+      "bottom": "394e073397028b0695611543d0f86ed0bee1b214761e4c56792eab0ef8f38908"
+    },
+    "retainTopPhotograph": false,
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph. The area originally hidden by the dupatta was reconstructed locally from neighbouring photographic fabric and backdrop; the scarf is absent and the rolled sleeves remain. Kurta and trouser construction are approximate, not actual garment photographs or evidence of fit."
+  },
+  "overlays": {
+    "editorial/templates/traditional-v1/black-kurta-set.webp": {
+      "path": "editorial/templates/kurta-accessory-v1/black-kurta-set-dupatta.webp",
+      "sha256": "ccf37f30c5530f884b416d9c6a426c2f3b1e9b2802968a6fed776008aea521f0"
+    },
+    "editorial/templates/traditional-v1/gold-accents-set.webp": {
+      "path": "editorial/templates/kurta-accessory-v1/gold-accents-set-dupatta.webp",
+      "sha256": "131b71300bdb5ec497bf4d6ffec555414e3f46feec68348bc7ad6c1804d5d111"
+    },
+    "editorial/templates/traditional-v1/mehendi-kurta-beige.webp": {
+      "path": "editorial/templates/kurta-accessory-v1/mehendi-kurta-beige-dupatta.webp",
+      "sha256": "70e032fe789096a46c72a1a090a32c35b4ee984abaa67863db8906674cde86ec"
+    },
+    "editorial/templates/traditional-v1/mehendi-kurta-black.webp": {
+      "path": "editorial/templates/kurta-accessory-v1/mehendi-kurta-black-dupatta.webp",
+      "sha256": "3b6e5b3b3af5eaba04fb90ac075fe79140cda5143f8db36609ed80fd88fb91e6"
+    },
+    "editorial/templates/traditional-v1/yellow-kurta-beige.webp": {
+      "path": "editorial/templates/kurta-accessory-v1/yellow-kurta-beige-dupatta.webp",
+      "sha256": "e5a7f26840cf2d6ba30291285015877041c2fb665daf65c0fb1c1ee2e536e5d7"
+    }
+  }
+}

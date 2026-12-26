@@ -1,0 +1,20 @@
+# Make the silver-grey linen trousers reusable
+
+Status: DONE
+Milestone: The relaxed-fit silver-grey linen trousers have their own accurate Collection reference and can be selected with compatible kurtas.
+Dependencies: The existing silver-grey trouser identity, current traditional recipe rules, and the owner's fabric and fit correction.
+Purpose: Stop treating the trousers as a dedicated matching part of only one look.
+Tasks:
+- [x] Update the trousers' display metadata and replace the product thumbnail with an independently reviewed linen trouser sticker.
+- [x] Expose the trousers with compatible kurtas including Gold Accents, preserving their previous wardrobe ID and existing outfits.
+- [x] Verify selection, product routes, worn previews and both exports; leave Fashion Scoring to the owner.
+Acceptance criteria:
+- The garment is identified as relaxed-fit linen independently of a paired outfit. Its size is not inferred.
+- Gold Accents and the other supported kurta pairings can choose it; the two matching Sherwani sets stay restricted.
+- The actual outlined product is garment-only, realistically pressed, transparent and white-edged. Model previews disclose retained construction rather than claiming exact drape or fit.
+Completion evidence: The existing garment ID now shows a reviewed relaxed-fit silver-grey linen product sticker, with the old editions retained. The exact Gold Accents route and independent rating identity passed domain and local Edge tests. Collection verifies the active product hash in source and the build; the style preview explicitly retains the base drape.
+Completion log:
+- 2026-12-27 - Native and card-scale light/dark review passed for the finished sticker. The first added browser test used a numeric-score selector for a pending look; using the actual details button verified the construction note without running Scoring.
+- 2026-12-27 - The owner confirmed relaxed-fit linen and specifically named Gold Accents as an additional pairing.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/173

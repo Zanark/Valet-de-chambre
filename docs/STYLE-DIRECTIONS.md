@@ -16,6 +16,18 @@ Any supported hem or sleeve presentation is in **Styling details**. Styling
 details also explains approximation or unavailable imagery. The change does
 not add shoes, change a catalogue recipe, or combine private outfit keys.
 
+## Indian Traditional Wear
+
+The pink vest and long pink kurta remain one upper selection. The two
+Sherwani sets always keep their named matching trousers. The standalone
+Silver-Grey Linen Trousers are owner-confirmed relaxed fit; Gold Accents can
+choose them or its original Matching Ivory Trousers. Black, Mehendi and
+Aqua-Mint also have the linen option. Yellow keeps its beige pleated pair.
+For a kurta, **Accessory** offers **No dupatta** or **Silver-Gray Dupatta**.
+Changing bottoms keeps the current choice when allowed; Sherwanis hide that
+control. The garment board shows which pieces were actually chosen. A
+reused worn photo does not establish linen weave or the real relaxed drape.
+
 ## Spider-Man is a Skater dropdown choice
 
 The owner's latest correction moves the existing black/red stitched-sleeve top

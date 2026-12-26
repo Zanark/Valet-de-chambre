@@ -1,0 +1,63 @@
+{
+  "kind": "owner-supplied-worn-reference",
+  "baseCommit": "e7f194434f6116efff3c8f3ebb3c04247b2b1601",
+  "recipeId": "vest-jacket-sherwani-set",
+  "garmentIds": ["vest-jacket-sherwani", "pink-sherwani-trousers"],
+  "combinationKey": "vest-jacket-sherwani--pink-sherwani-trousers",
+  "privateOutfitKey": "vest-jacket-sherwani--pink-sherwani-trousers",
+  "variantKey": "vest-jacket-sherwani--pink-sherwani-trousers--untucked",
+  "hem": "untucked",
+  "asset": "vest-jacket-sherwani-pink-owner-7f8aa6ed1725.png",
+  "assetName": "styling/vest-jacket-sherwani-pink-owner-7f8aa6ed1725",
+  "webPath": "editorial/styling/vest-jacket-sherwani-pink-owner-7f8aa6ed1725.png",
+  "mimeType": "image/png",
+  "bytes": 1924017,
+  "sha256": "7f8aa6ed1725f2ef8912e460fa2d350ed64d4a3a0ca8cd5683c0cc3bda08d23a",
+  "revision": "7f8aa6ed1725",
+  "width": 864,
+  "height": 1152,
+  "alt": "Owner-supplied styling reference: a patterned pink vest over a long-sleeved pink kurta, matching pink trousers and pale gold jutti in a courtyard.",
+  "source": {
+    "kind": "PNG supplied by the owner for this exact worn preview",
+    "bytes": 1924017,
+    "sha256": "7f8aa6ed1725f2ef8912e460fa2d350ed64d4a3a0ca8cd5683c0cc3bda08d23a"
+  },
+  "method": "Original PNG bytes copied locally without generation, recompression, cropping, resizing, rotation, recolouring or mark removal.",
+  "verification": {
+    "sourceAndAssetBytesIdentical": true,
+    "sourceAndAssetDecodedRgbaIdentical": true,
+    "decodedPixelCount": 995328,
+    "decodedRgbaSHA256": "382f37043ba38c5da4029dde0763470d8c4fadd86c9f9549eeebb932bb1dc10f",
+    "decodedRgbaHashInput": "Unpremultiplied 8-bit RGBA, row-major from top left, no header.",
+    "frames": 1,
+    "alphaRange": [255, 255],
+    "pngChunks": ["IHDR", "IDAT", "IEND"],
+    "pngChunkCrcsValid": true,
+    "trailingBytes": 0,
+    "metadataStripped": false,
+    "metadataNote": "No ancillary chunks or trailing payload were present; there was no embedded text, EXIF, GPS, XMP or other ancillary metadata to strip."
+  },
+  "visualReview": {
+    "scope": "Local inspection of the original and exact final raster at native resolution; no pose comparison or browser integration check.",
+    "clothing": "Patterned buttoned sleeveless vest, plain long-sleeved untucked kurta and matching pink narrow-leg trousers are readable.",
+    "framing": "One full-length subject in a 3:4 portrait. The face and hair are clear, both pale gold shoes are fully inside the frame with floor below, and no frame-edge anatomy clipping or obvious anatomical anomaly was observed.",
+    "originalVisibleMark": "The pale four-point sparkle at the lower right remains visible and byte-for-byte unchanged."
+  },
+  "previousPreview": {
+    "kind": "ready-masked-photographic-template",
+    "family": "traditional-vest-jacket-sherwani-set",
+    "webPath": "editorial/templates/traditional-v1/vest-jacket-sherwani-set.webp",
+    "sha256": "0bda8102b5462f9044e9fe8215793b4a16c64f5229ffd1ae4677ed2ae8f4081e",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/vest-jacket-sherwani-set-top.png",
+      "bottom": "editorial/templates/traditional-v1/vest-jacket-sherwani-set-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "4723fd29c2f19fd161e85532c4d81332c57e7632c0d5ee074ad5f863b2c40599",
+      "bottom": "8e5b31bb226f0bb64f824f56f1f98843cd829185ca10ea3d4931e23140551e6e"
+    }
+  },
+  "limits": "Worn styling reference for this exact ordered untucked pair only. Not a try-on, actual-fit or likeness claim, garment product image, style overview, recolourable template, or dedicated clean/cover editorial. The photographed shoes are not inventory."
+}

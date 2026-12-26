@@ -78,11 +78,11 @@ the deployed source.
 
 **Changed condition CH04-COLLECTION-SORT-RETRY.** A new garment has been
 integrated privately but its publication has not succeeded. Should a build
-timestamp make it the newest online arrival? No. A missing date stays unknown,
-last in either direction, until a successful publication supplies evidence.
-Name and Garment type sorting still work. Equal dates retain original relative
-order instead of shuffling when the arrow changes. These choices preserve
-honesty without making browsing depend on another account or daily update.
+timestamp make it the newest dated arrival? No. A newly integrated piece is
+pending first-live evidence and appears before dated pieces in newest-first
+order. Entries known to lack historical dates remain last in either
+direction. Neither state invents a date. Name and Garment type sorting still
+work; equal dates retain their relative inventory order.
 
 **Check your model.** Does changing this arrow alter a Saved outfit? It must
 not: the comparator changes only gallery order. Does refreshing the date ledger
@@ -119,6 +119,22 @@ up the authored score independently and can explain a preview when the
 assessment is pending. A prospective board has no selectable outfit key
 at all; it gets notes and no number. Neither path writes a saved outfit
 or a personal rating. [S275]
+
+**Worked example: a new photo, not a new outfit.** The Full Size Sherwani
+still saves with the same burgundy trouser key. The asset registry binds the
+untucked ordered pair to the supplied PNG, and both exports give its revision
+and provenance. The old mask remains in the repository without being a
+fallback. Change to the pink vest set and the key and photo both change.
+Block only the burgundy PNG and its view shows the error while a garment
+board stays available as a separate display choice. [S277]
+
+**Changed condition:** An old Aqua-Mint record has no accessory field because
+the dupatta was part of the pictured upper. Treat that exact historical pair
+as dupatta-on, not bare. The bare selection saves an explicit null and a
+distinct rating key. The old two-piece combination-rating key is only a
+legacy read for the adorned look; a new bare rating cannot replace it.
+Changing a photo URL alone would have needed none of this compatibility work.
+[S279]
 
 **Changed condition:** Switch only the right Compare side to untucked and
 open its score. Expect the untucked details, even if the left side and

@@ -1,0 +1,19 @@
+# Use the two supplied Sherwani model previews
+
+Status: DONE
+Milestone: Both exact Sherwani sets use their own owner-supplied worn photograph.
+Dependencies: Indian Traditional Wear's existing exact pairings and the supplied-photo preview route.
+Purpose: Replace the shown models without replacing garment photographs, approved combinations or private outfit identities.
+Tasks:
+- [x] Bind the burgundy and pink images to the exact sets and retain the previous assets.
+- [x] Verify the worn routes, garment boards, ratings, both exports and visible image failures.
+Acceptance criteria:
+- Full Size Sherwani with Matching Burgundy Trousers and Vest Jacket Sherwani with Matching Pink Trousers each show their own supplied photograph with the complete existing framing.
+- Neither photograph becomes a garment thumbnail, a new dedicated AI editorial, nor a fallback for other recipes.
+- Saved looks, existing ratings and exact outfit keys continue to resolve. A failed supplied image remains visible as an error.
+Completion evidence: Both supplied 864x1152 PNGs match their original SHA-256 hashes; the adjacent receipts identify each exact route. Local browser tests passed for both Sherwani Looks and All outfits cards. Export regressions verify that board product images and private keys are retained. The former templates remain in the repository without silent fallback.
+Completion log:
+- 2026-12-27 - Exact photo, framing, export and local browser checks passed. Source publication is a separate step.
+- 2026-12-27 - The owner supplied one image for each exact Sherwani set.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/171

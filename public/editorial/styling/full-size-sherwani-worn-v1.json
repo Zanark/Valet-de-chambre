@@ -1,0 +1,12 @@
+{
+  "kind": "owner-supplied-worn-reference",
+  "asset": "full-size-sherwani-worn-v1.png",
+  "sha256": "420317ae6444aac4ce23d0352844268e3c082bd0e08b58bfd8ab9b878a3fa455",
+  "bytes": 1862162,
+  "width": 864,
+  "height": 1152,
+  "garmentIds": ["full-size-sherwani", "burgundy-sherwani-trousers"],
+  "hem": "untucked",
+  "method": "Owner-supplied PNG retained byte for byte, including the original framing, pixels and visible mark. No crop, edit, recolouring or generation.",
+  "limits": "Worn styling preview for this exact pair only, not a dedicated outfit editorial, product photo, try-on or fit evidence. The pictured brooch, watch and shoes are not inventory. The earlier masked construction template is retained, but not used as a fallback."
+}

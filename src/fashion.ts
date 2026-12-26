@@ -15,7 +15,7 @@ import { konohaLeafId } from './konoha-leaf-data';
 import { blueIvoryCheckId, blueIvoryBottom, blueIvoryInner } from './blue-ivory-check';
 import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, isGraphicTeeSelection, graphicTeesOverviewArt } from './graphic-tees-data';
 import { golfGreenPoloId, poloOverview, poloStyleId, poloStyleName } from './polo-data';
-import { isTraditionalTop, traditionalOverview, traditionalRecipes, traditionalStyleId, traditionalStyleName } from './traditional-wear-data';
+import { isLegacyAquaPair, isTraditionalTop, traditionalOverview, traditionalRecipes, traditionalStyleId, traditionalStyleName } from './traditional-wear-data';
 import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
@@ -253,7 +253,7 @@ export const fashionDirections: FashionDirection[] = [
     ],
   },
   { id: traditionalStyleId, name: traditionalStyleName,
-    note: 'Kurtas and sherwanis with their specified bottoms. No additional hem or layer choices.',
+    note: 'Specified bottoms and an untucked hem. Kurtas can be worn with or without the Silver-Gray Dupatta.',
     overviewOutfit: { topId: 'yellow-kurta', bottomId: 'beige-pleated-joggers' },
     overviewArt: traditionalOverview,
     variants: traditionalRecipes.map(({ id, topId, bottomId }) => ({
@@ -282,7 +282,8 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
     return outfit;
   }
   if (isTraditionalTop(variant.outfit.topId)) {
-    const outfit = { topId: shirtId ?? variant.outfit.topId, bottomId };
+    const pair = { topId: shirtId ?? variant.outfit.topId, bottomId };
+    const outfit: Outfit = isLegacyAquaPair(pair) ? { ...pair, accessoryId: null } : pair;
     if (!isTraditionalTop(outfit.topId) || !validOutfit(outfit)) {
       throw new Error('Choose an owned traditional top and its specified bottom.');
     }

@@ -2,6 +2,20 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living **S280** adds exact supplied photos for the named accessory and
+bottom choices. Neither Black Kurta preview can substitute for the other.
+
+Living **S278–S279** explain an independent linen bottom and the optional
+Silver-Gray Dupatta: compatibility edges describe what can be worn, the
+complete ordered selection identifies its preview, and old personal ratings
+continue to identify the original pictured outfit.
+
+Living **S277** distinguishes an exact supplied styling photo from a
+reusable garment board, an authored assessment and a dedicated editorial.
+The five new routes use existing model choice identities. The release can
+leave assessment work to the owner's manual dispatch. Earlier frozen
+editions do not contain this update.
+
 Living **S275–S276** show two independent changes: Fashion Score now owns
 outfit explanations, and Grey Floral's new transparent product sticker
 retains the approved opaque original. Neither change redefines an outfit key

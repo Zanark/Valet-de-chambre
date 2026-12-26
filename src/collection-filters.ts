@@ -30,6 +30,7 @@ export const collectionTypes = [
   { id: 'traditional-bottoms', label: 'Traditional bottoms', category: 'bottom' },
   { id: 'tailored-trousers', label: 'Tailored trousers', category: 'bottom' },
   { id: 'business-casual-accessories', label: 'Business Casual accessories', category: 'accessory' },
+  { id: 'dupatta', label: 'Dupatta', category: 'accessory' },
 ] as const;
 export type CollectionType = typeof collectionTypes[number]['id'];
 
@@ -49,6 +50,7 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'tailored-trousers': return 'tailored-trousers';
     case 'necktie':
     case 'suspenders': return 'business-casual-accessories';
+    case 'dupatta': return 'dupatta';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';

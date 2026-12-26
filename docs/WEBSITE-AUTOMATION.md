@@ -17,6 +17,10 @@ website validation prerequisite. Successful Add clothing deployments submit
 the exact installed source separately; their Actions-token push does not
 start push-triggered workflows on its own. Set the repository Actions
 variable `VALET_AUTO_SCORE=off` to pause automatic scoring, not manual runs.
+For one Website release whose scores the owner will run manually, place
+`Valet-Fashion-Scoring: manual` in the release commit trailers. The completion
+trigger skips inference on that source; an explicit Scoring dispatch still
+works, and later releases keep their ordinary behavior.
 
 The planner reads the exact app-supported outfit keys, ordered garment roles
 and hems from the same TypeScript used by the site. It sends small batches of

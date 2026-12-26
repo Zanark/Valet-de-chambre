@@ -68,7 +68,9 @@ describe('main photographic preview selection', () => {
       const base = photoTemplateFor(preview.recipe);
       if (recipe.mode === 'traditional') {
         expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template', sourcePhoto: base.photo });
-        expect(base.photo).toMatch(/^editorial\/templates\/traditional-v1\/[^/]+\.webp$/);
+        if (recipe.garmentIds[0] === 'cyan-silver-dupatta-kurta' && !recipe.accessoryId) {
+          expect(base.photo).toBe('editorial/templates/kurta-accessory-v1/aqua-mint-plain.webp');
+        } else expect(base.photo).toMatch(/^editorial\/templates\/traditional-v1\/[^/]+\.webp$/);
       } else expect(photos.has(base.photo), recipe.key).toBe(true);
       families.add(base.family);
     }

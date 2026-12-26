@@ -59,6 +59,17 @@ JS and CSS matched that source's build. The Scoring run still reported
 an external quota or rate limit separately. Neither the provider failure
 nor the five disclosed test exclusions relabels the successful deployment.
 
+### A website release need not run Scoring
+
+Website can pass or fail without changing a Fashion Score. There is still a
+second connection to account for: the Scoring workflow listens for completed
+Website runs. An owner who wants to assess a particular release manually can
+put `Valet-Fashion-Scoring: manual` on that source commit. The Scoring
+admission step checks the current exact source and stops before planning or
+inference for that automatic event. An explicit manual dispatch remains
+available. The trailer is not a release waiver, a repository-wide pause, or
+an instruction to treat pending scores as zero. [S277]
+
 ## A loaded garment photograph can still fail its job
 
 A PNG that decodes is not necessarily a usable sticker. A cream rectangle can

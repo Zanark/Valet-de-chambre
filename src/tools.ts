@@ -2,7 +2,7 @@ import { getGarment, outfitLabel, wardrobe, type Outfit, type Recommendation } f
 import { scoreBadge, scoreDetailsButton } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
 import { initialLife, outfitKey, pickForToday, rateCombination, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife, type LifeState } from './life';
-import { combinationRating, effectiveRatings, garmentCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
+import { combinationRating, effectiveRatings, explicitCombinationRating, garmentCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
 import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import { captureFormDrafts } from './preferences-export';
@@ -154,7 +154,7 @@ export class WardrobeTools {
     });
   }
   ratingFor(look: Outfit): { value?: number; ready: boolean; temporary: boolean } {
-    return { value: this.state.combinationRatings[garmentCombinationKey(look)] ?? this.state.ratings[outfitKey(look)], ready: this.ready, temporary: !this.canSave || !!this.notice };
+    return { value: explicitCombinationRating(garmentCombinationKey(look), this.state.combinationRatings) ?? this.state.ratings[outfitKey(look)], ready: this.ready, temporary: !this.canSave || !!this.notice };
   }
   ratingForCombination(key: string): { value?: number; ready: boolean; temporary: boolean } {
     const group = outfitCatalogue().find(group => group.key === key);
@@ -194,7 +194,7 @@ export class WardrobeTools {
     let result: { saved: boolean; message: string } | undefined;
     await this.run(async () => {
       const next = structuredClone(this.state);
-      if (next.combinationRatings[garmentCombinationKey(look)] !== undefined) rateCombination(next, garmentCombinationKey(look), value);
+      if (explicitCombinationRating(garmentCombinationKey(look), next.combinationRatings) !== undefined) rateCombination(next, garmentCombinationKey(look), value);
       else rateOutfit(next, look, value);
       await this.commit(next, value === undefined ? 'Your rating removed' : `Your rating ${value}/5 kept`);
       result = { saved: this.canSave && !this.notice, message: this.notice || this.message };
@@ -277,6 +277,7 @@ export class WardrobeTools {
         const recipe = group.variants.find(variant => variant.key === this.combinationHems.get(group.key))
           ?? group.variants.find(variant => variant.images) ?? group.variants[0];
         const value = unread ? undefined : rated(group.key);
+        const explicit = explicitCombinationRating(group.key, this.state.combinationRatings);
         const legacy = group.variants.flatMap(variant => variant.privateOutfitKeys).filter(key => this.state.ratings[key] !== undefined);
         return `<article class="tool-card combination-card" data-combination="${group.key}">
           <p class="eyebrow">${unread ? 'RATING UNAVAILABLE' : value === undefined ? 'NOT YET RATED' : `YOUR RATING / ${value} OF 5`}</p>
@@ -286,9 +287,9 @@ export class WardrobeTools {
           ${scoreDetailsButton(recipe.outfit, { recipeKey: recipe.key })}
           ${group.variants.length > 1 ? `<label>Styling variant<select id="combination-hem-${group.key}" data-combination-hem="${group.key}" aria-label="Styling variant for ${escape(group.key)}">${group.variants.map(variant => `<option value="${variant.key}"${variant.key === recipe.key ? ' selected' : ''}>${variant.hem}</option>`).join('')}</select></label>` : ''}
           ${recipe.images || suppliedWornPreview(recipe) ? '' : '<p class="combination-placeholder">Dedicated outfit image not created</p>'}
-          ${legacy.length ? `<p class="combination-legacy">${legacy.length} existing variant rating${legacy.length === 1 ? '' : 's'} preserved${new Set(legacy.map(key => this.state.ratings[key])).size > 1 ? ' with different values' : ''}. ${this.state.combinationRatings[group.key] === undefined ? 'Lowest existing rating is shown; any existing rating counts as reviewed.' : 'Your combination rating takes priority.'}</p>` : ''}
+          ${legacy.length ? `<p class="combination-legacy">${legacy.length} existing variant rating${legacy.length === 1 ? '' : 's'} preserved${new Set(legacy.map(key => this.state.ratings[key])).size > 1 ? ' with different values' : ''}. ${explicit === undefined ? 'Lowest existing rating is shown; any existing rating counts as reviewed.' : 'Your combination rating takes priority.'}</p>` : ''}
           <form id="combination-rating-${group.key}" class="combination-rating-form"><input type="hidden" name="combination" value="${group.key}"><label>Your combination rating<select name="rating" aria-label="Rating for ${escape(group.key)}" required${unread ? ' disabled' : ''}><option value="">Choose 1-5</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}"${value === n ? ' selected' : ''}>${n} / 5</option>`).join('')}</select></label><button class="primary-button"${unread ? ' disabled' : ''}>Save rating</button></form>
-          ${this.state.combinationRatings[group.key] !== undefined ? action('remove-combination-rating', 'Remove combination rating', group.key) : ''}
+          ${explicit !== undefined ? action('remove-combination-rating', 'Remove combination rating', group.key) : ''}
           </article>`;
       }).join('') || '<p class="tool-callout">No unrated combinations match. Choose All combinations or another garment.</p>'}</div>
       ${pages > 1 ? `<nav class="tool-pages" aria-label="Combination pages">${this.page ? action('previous-page', 'Previous combinations') : ''}<span>Page ${this.page + 1} of ${pages}</span>${this.page + 1 < pages ? action('next-page', 'More combinations') : ''}</nav>` : ''}

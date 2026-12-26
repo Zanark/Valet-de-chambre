@@ -1,0 +1,18 @@
+# Use the supplied Yellow and Mehendi Kurta model previews
+
+Status: DONE
+Milestone: Three exact kurta and jogger outfits each use their own supplied model photograph.
+Dependencies: The exact Indian Traditional Wear catalogue, the supplied-photo preview route, and the optional Dupatta choices.
+Purpose: Show the owner's supplied styling for the existing kurta and jogger selections without borrowing the images for another bottom or accessory option.
+Tasks:
+- [x] Register the Yellow/Beige and the two Mehendi/Black and Mehendi/Beige worn images.
+- [x] Verify the three active routes, retained garment boards, both exports and no substitution on image failure.
+Acceptance criteria:
+- Each photograph is used for its exact untucked pairing without a dupatta. A changed pair or an added dupatta does not use that photograph.
+- The Yellow Diwali style thumbnail, existing garment-only products, outfit identities and private ratings stay distinct.
+Completion evidence: Local build, browser image-byte checks and both export regressions passed. Before adding new recipe choices, all 9,879 variant keys remain unchanged and the two Sherwani and three named Kurta/Bottom routes alone switch to supplied photos. A blocked Mehendi/Black image reports a failure and leaves the separate board available.
+Completion log:
+- 2026-12-27 - The three unchanged PNGs contain no ancillary metadata. Yellow's Diwali style thumbnail stays on its separate route.
+- 2026-12-27 - The owner supplied three images and named the exact bottom for each one.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/174

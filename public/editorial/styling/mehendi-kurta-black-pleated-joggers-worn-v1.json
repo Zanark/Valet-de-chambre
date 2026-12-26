@@ -1,0 +1,22 @@
+{
+  "kind": "owner-supplied-worn-reference",
+  "asset": "mehendi-kurta-black-pleated-joggers-worn-v1.png",
+  "sha256": "1ae4a94427d36f5681fce73c7cbcde21ee837cf4602855145f95a6e629facede",
+  "bytes": 2145026,
+  "width": 864,
+  "height": 1152,
+  "sourceCommit": "e7f194434f6116efff3c8f3ebb3c04247b2b1601",
+  "traditionalRecipeId": "mehendi-kurta-black",
+  "garmentIds": ["mehendi-kurta", "black-pleated-joggers"],
+  "hem": "untucked",
+  "privateOutfitKey": "mehendi-kurta--black-pleated-joggers",
+  "boardKey": "mehendi-kurta--black-pleated-joggers",
+  "coverageKey": "mehendi-kurta--black-pleated-joggers--untucked",
+  "method": "Owner-supplied PNG retained byte for byte. The single opaque frame decodes fully and contains only IHDR, IDAT and IEND chunks; no embedded metadata or trailing data was found. No crop, recolouring, resizing or generation.",
+  "visualReview": {
+    "framing": "The seated figure's complete head and face and both black embroidered shoes are in frame. The pale four-point mark near the lower-right edge is part of the supplied raster and remains unchanged.",
+    "top": "The olive kurta has a stand collar, short button placket, reflective diamond detailing and sleeves pushed up to the forearms. It is worn untucked, with no dupatta on the figure.",
+    "bottom": "The lowers read black in the warm lighting and hang in straight-to-slightly-tapered legs with open ankle hems. The seated pose and untucked kurta obscure the waistband and upper pleats; the image does not establish the joggers' exact construction, colour or fit."
+  },
+  "limits": "Exact worn-preview assignment for the Mehendi Kurta and Black Pleated Joggers without Dupatta only. Not for other bottoms, Dupatta variants, garment-only products, boards, the style overview or editorial covers. This is a supplied styling reference, not a try-on, fit or likeness claim. Pictured footwear and props are not inventory."
+}

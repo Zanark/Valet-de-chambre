@@ -1,0 +1,21 @@
+# Separate the Aqua-Mint Kurta and Silver-Gray Dupatta
+
+Status: DONE
+Milestone: The kurta and removable accessory have independent Collection entries and usable, distinct kurta outfit choices.
+Dependencies: The prior cyan kurta set, the current traditional recipe list, and the supplied separate-item product reference.
+Purpose: Let the owner use the same dupatta with other compatible kurta outfits, or wear the Aqua-Mint Kurta without it.
+Tasks:
+- [x] Keep the existing kurta ID and give the kurta and accessory independent product stickers.
+- [x] Add the optional accessory to compatible kurta recipes; exclude both Sherwani sets.
+- [x] Verify the model preview, board, saved identity and both exports for choices with and without the accessory.
+Acceptance criteria:
+- The Collection shows Aqua-Mint Kurta and Silver-Gray Dupatta separately, with reviewed garment-only transparent white-edge product images.
+- The selected accessory is visible in model previews and garment boards and absent from bare-kurta choices.
+- Existing private history is retained. New compositions do not inherit unrelated Fashion Scores; the owner will run Scoring independently.
+Completion evidence: The final pressed Aqua-Mint sticker and independent Dupatta sticker passed the visual and actual built-byte gates, with 43 reviewed and 92 unchanged transition routes. Nine eligible kurta/trouser pairs each support both accessory states; two fixed Sherwani sets do not. Exact Edge and domain tests verify the legacy Aqua rating, distinct bare look, the overlay pixel boundary, visible failures and both exports.
+Completion log:
+- 2026-12-27 - Final pressed product passed native/card review on both themes. The audit reports 9,891 covered variants with zero gaps. The owner-supplied three-piece Aqua photo supersedes the earlier adorned template without changing that selection's old private key.
+- 2026-12-27 - The first split crop retained prominent front creases on the Aqua-Mint product. The release requires a genuinely pressed derivative, not just a passing alpha and outline check. Full selected-model coverage already passes on the joined candidate.
+- 2026-12-27 - The owner replaced the combined display name with Aqua-Mint Kurta and requested a separate optional dupatta for kurtas, not sherwanis.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/172

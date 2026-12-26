@@ -1,6 +1,6 @@
 import { hasOutfitArtwork, isCosplayOutfit, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, retiredCheckedOutfit, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
 import { editorialPath, editorialRevision } from './editorial-assets';
-import { garmentImageName, goldAccentsProductLimits } from './garment-art';
+import { garmentImageName, goldAccentsProductLimits, silverGreyLinenProductLimits } from './garment-art';
 import { fashionReviewIfAvailable } from './fashion-score';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { konohaLeafId } from './konoha-leaf-data';
@@ -16,7 +16,7 @@ import stickerProducts from './graphic-tees-sticker-products.json' with { type: 
 import { solidOversizedTee, solidOversizedTeeIn } from './solid-oversized-tees';
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import { poloProductFor } from './polo-data';
-import { isSuppliedTraditionalReference, isTraditionalTop } from './traditional-wear-data';
+import { isLegacyAquaPair, isSuppliedTraditionalReference, isTraditionalTop, silverGreyLinenTrousersId, traditionalAccessory } from './traditional-wear-data';
 import { businessCasualBracesRole } from './business-casual-braces-data';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
@@ -84,15 +84,19 @@ export function matchCollection(ids: readonly string[], current?: Outfit): Outfi
 }
 
 export function combinationRequest(ids: readonly string[], sourceSite: string, exportedAt = new Date().toISOString(), styling?: Outfit) {
-  const pieces = selectedGarments(ids);
+  const orderedIds = styling && isLegacyAquaPair(styling) && styling.accessoryId === undefined
+    && ids.length === 2 && ids.includes(styling.topId) && ids.includes(styling.bottomId)
+    ? outfitGarmentIds(styling) : ids;
+  const pieces = selectedGarments(orderedIds);
   if (pieces.length < 2) throw new Error('Select at least two pieces before exporting a combination request.');
   if (styling && (!validOutfit(styling) || outfitUsesReference(styling)
-    || outfitGarmentIds(styling).length !== pieces.length || !outfitGarmentIds(styling).every(id => ids.includes(id)))) {
+    || outfitGarmentIds(styling).length !== pieces.length || !outfitGarmentIds(styling).every(id => orderedIds.includes(id)))) {
     throw new Error('Requested styling must use exactly the selected owned pieces.');
   }
-  const match = matchCollection(ids, styling);
+  const match = matchCollection(orderedIds, styling);
   const exact = styling ?? match;
   const recipe = exact ? recipesByPrivateKey.get(outfitKey(exact)) : undefined;
+  const accessoryId = exact && traditionalAccessory(exact);
   const supplied = suppliedWornPreview(recipe);
   const template = recipe && !recipe.images && !supplied && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
   return {
@@ -105,6 +109,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       garmentIds: styling ? outfitGarmentIds(styling) : pieces.map(item => item.id),
       status: exact && retiredCheckedOutfit(exact) ? 'retired' : match ? 'catalogued' : 'missing',
       matchedOutfitKey: match ? outfitKey(match) : null,
+      ...(accessoryId ? { accessoryId, requestedOutfitKey: outfitKey(exact!) } : {}),
       ...(styling?.outerId ? { outerId: styling.outerId, requestedOutfitKey: outfitKey(styling),
         outerStyling: isCosplayOutfit(styling)
           ? `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${outfitTuck(styling)}.`
@@ -126,6 +131,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
               ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
               : garment.id === oliveRibbedShacketId ? oliveRibbedProductLimits
               : garment.id === 'gold-accents-kurta' ? goldAccentsProductLimits
+              : garment.id === silverGreyLinenTrousersId ? silverGreyLinenProductLimits
               : businessCasualBracesRole(garment.id) ? 'Garment-only reference based on the supplied Business Casual product sheet. Not a worn image or proof of fit.'
               : poloProductFor(garment.id) ? 'Standalone product reference derived from the supplied polo photograph. Size and fit are unknown.'
               : isSuppliedTraditionalReference(garment.id) ? 'Standalone traditional garment reference based on the supplied product, not proof of fabric, sizing or worn fit.'
@@ -150,7 +156,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
     privacy: 'Only these selected inventory details and illustrative reference paths are included. No personal photos, ratings, saved looks, diary or account data.',
     agentBrief: [
       'Use every selected garment ID; do not silently drop, replace or add owned pieces. If the selection cannot be worn together, explain that before proposing alternatives.',
-      supplied ? 'Preserve the four ordered pieces, tucked shirt and unchanged supplied styling photo. Do not generate a substitute or add the photographed shoes or watch to inventory.'
+      supplied ? `Preserve the ordered pieces and ${supplied.hem ?? 'layered'} styling. ${supplied.limits} Do not generate a substitute.`
         : styling ? `Preserve the explicitly requested hem and inner-to-outer layer order.${recipe?.images ? ' Use the existing exact editorial.' : ' No exact editorial is registered for this choice.'}`
         : 'Propose layering and tucked/untucked styling explicitly; neither layer order nor hem has been chosen in this request.',
       'Assess the exact combination using the existing fashion rubric. Keep an authored assessment separate from personal ratings and recommendation eligibility.',

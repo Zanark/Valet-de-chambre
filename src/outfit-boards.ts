@@ -1,24 +1,29 @@
 import { editorialAsset } from './editorial-assets';
 import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
-import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
-import { garmentOnlyPreview, outfitCatalogue, outfitComposition, suppliedWornPreview } from './outfit-catalogue';
+import { getGarment, outfitGarmentIds, outfitTuck, validOutfit, type Outfit } from './wardrobe';
+import { catalogueImageCoverage, garmentOnlyPreview, outfitCatalogue, outfitComposition, suppliedWornPreview } from './outfit-catalogue';
 import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 import { businessCasualBracesRole } from './business-casual-braces-data';
 import { scoreDetailsButton } from './fashion-score';
 
 export type OutfitBoardRecipe = ReturnType<typeof outfitImageCoverage>['combinations'][number];
 
-const recipes = outfitImageCoverage().combinations;
-const recipesByKey = new Map(outfitImageCoverage(true).combinations.map(recipe => [recipe.key, recipe]));
+const recipes = catalogueImageCoverage.combinations;
+const recipesByKey = new Map(recipes.map(recipe => [recipe.key, recipe]));
+let historicalRecipesByKey: Map<string, OutfitBoardRecipe> | undefined;
 export function outfitBoardRecipes(): OutfitBoardRecipe[] { return recipes; }
 
 export function boardForOutfit(outfit: Outfit): OutfitBoardRecipe | undefined {
   const ids = outfitGarmentIds(outfit);
-  return recipesByKey.get(`${ids.join('--')}--${outfitTuck(outfit) ?? 'layered'}`);
+  const key = `${ids.join('--')}--${outfitTuck(outfit) ?? 'layered'}`;
+  const recipe = recipesByKey.get(key) ?? (historicalRecipesByKey ??=
+    new Map(outfitImageCoverage(true).combinations.map(item => [item.key, item]))).get(key);
+  return suppliedWornPreview(recipe) && !validOutfit(outfit) ? undefined : recipe;
 }
 
 export function boardStyling(recipe: OutfitBoardRecipe): string {
+  if (recipe.accessoryId) return 'Untucked / dupatta draped over the kurta';
   if (!recipe.hem && recipe.outerId) return 'Inner tucked / outer open, untucked';
   return recipe.garmentIds.length === 3 && (!recipe.hem || recipe.mode === 'layered' && !recipe.cosplayId)
     ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling';
@@ -30,7 +35,9 @@ export function outfitBoard(recipe: OutfitBoardRecipe, photoFor: (id: string) =>
       const local = photoFor(id);
       const garment = getGarment(id);
       const role = businessCasualBracesRole(id)
-        ?? (index === recipe.garmentIds.length - 1 ? 'Trousers' : recipe.garmentIds.length === 3 ? index === 0 ? 'Inner' : 'Outer' : 'Top');
+        ?? (garment.category === 'accessory' ? 'Accessory'
+          : index === recipe.garmentIds.length - 1 ? 'Trousers'
+          : recipe.mode === 'layered' ? index === 0 ? 'Inner' : 'Outer' : 'Top');
       return `<span class="board-piece" data-board-piece="${id}"><span class="board-piece-photo image-frame"><img src="${local ?? editorialAsset(garmentImageName(id))}" alt="${local ? 'Your local garment photograph' : garmentPhotoDescription(id)}: ${garment.name}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${garment.name}. No substitute used.</span></span><span class="board-piece-role">${role}</span>${compact ? '' : `<strong>${garment.name}</strong>`}</span>`;
     }).join('')}
     ${compact ? '' : `<span class="board-hem">${boardStyling(recipe)}</span>`}
@@ -45,10 +52,10 @@ export class OutfitBoards {
   private returnFocus?: HTMLElement;
   constructor(private readonly root: HTMLElement, private readonly photoFor: (id: string) => string | undefined,
     private readonly use: (recipe: OutfitBoardRecipe, editorial: boolean) => void) {
-    const garments = outfitImageCoverage().inventory;
+    const garments = catalogueImageCoverage.inventory;
     root.innerHTML = `<header class="boards-heading"><p class="eyebrow">EVERY COMBINATION. NO NEW GENERATIONS.</p><h2 id="boards-title">Your complete <em>outfit boards.</em></h2>
       <p>${outfitCatalogue().length} combinations / ${this.recipes.length} styling variants / ${garments.garments} reusable garment images. Existing model editorials remain separate.</p>
-      <p class="boards-limit">One garment board per combination. Open a card to see its existing AI editorial, or a reused style photograph recoloured inside garment masks. Each style has its own base; standalone hems use separate photographs. Colours, fabric and fit remain approximations. New AI images require a saved personal rating of 3/5 or higher; nothing generates automatically.</p></header>
+      <p class="boards-limit">One garment board per combination. Open a card to see its existing model editorial, supplied styling photo, or reused style photograph recoloured inside garment masks. Each style has its own base; standalone hems use separate photographs. Colours, fabric and fit remain approximations. New AI images require a saved personal rating of 3/5 or higher; nothing generates automatically.</p></header>
       <div class="boards-filters"><label>Include a piece<select id="board-garment"><option value="">All owned pieces</option>${[...new Set(this.recipes.flatMap(recipe => recipe.garmentIds))].map(id => `<option value="${id}">${getGarment(id).name}</option>`).join('')}</select></label>
       <label>Composition<select id="board-mode"><option value="">All compositions</option><option value="long">Full sleeves</option><option value="short">Half sleeves</option><option value="hoodie">Hoodies</option><option value="sweatshirt">Sweatshirts</option><option value="mandarin">Mandarin Collar Full Sleeve Shirts</option><option value="colored-shirts">Business Casual</option><option value="polo">Oversized Polo Shirts</option><option value="traditional">Indian Traditional Wear</option><option value="skater">Skater fashion</option><option value="layered">Layered</option><option value="cosplay">Cosplay</option></select></label>
       <label>Hem<select id="board-hem"><option value="">All styling</option><option value="tucked">Tucked</option><option value="untucked">Untucked</option><option value="layered">Layered convention</option></select></label>

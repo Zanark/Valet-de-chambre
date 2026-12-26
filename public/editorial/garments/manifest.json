@@ -972,6 +972,34 @@
       "width": 600,
       "height": 800,
       "method": "Previously published garment-only reference used to condition the pressed approximation."
+    },
+    {
+      "path": "traditional-pressed-v3/cyan-silver-dupatta-trousers-transparent.webp",
+      "sha256": "4708f0f67d96a5b09a5666a3e6c2207c756aaabe01b53040b0a9437882363793",
+      "width": 600,
+      "height": 800,
+      "method": "Retained prior pressed transparent trouser reference; immediate input of the relaxed-cut derivative."
+    },
+    {
+      "path": "traditional-split-v3/cyan-silver-dupatta-kurta-opaque.webp",
+      "sha256": "875d1dec4c16945b3e6a4cf1f63dab183972c228b273e0e1f388f1247c2e7f3f",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "traditional-split-v3/silver-gray-dupatta-opaque.webp",
+      "sha256": "852213253be94175ff427319e702e58c5eb20b9b8fb25730cf2f4792b2dad458",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "traditional-split-v3/cyan-silver-dupatta-kurta-transparent.webp",
+      "sha256": "b458542114feed5d5647b991b74da97f4bf53afa7adf19f3f8a01bb29a6e572a",
+      "width": 600,
+      "height": 800,
+      "method": "Transparent Aqua-Mint garment cutout from the owner's split product reference; immediate input of the pressed derivative."
     }
   ],
   "garments": [
@@ -2861,41 +2889,41 @@
     },
     {
       "id": "cyan-silver-dupatta-kurta",
-      "revision": "traditional-sticker-v2",
+      "revision": "traditional-pressed-v4",
       "layout": "front-only",
-      "sourceSHA256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+      "sourceSHA256": "b458542114feed5d5647b991b74da97f4bf53afa7adf19f3f8a01bb29a6e572a",
       "crop": {
-        "left": 72,
-        "top": 48,
-        "right": 632,
-        "bottom": 848
+        "left": 16,
+        "top": 205,
+        "right": 506,
+        "bottom": 910
       },
-      "method": "Source-bound transparent and outlined product cutout; the photographed rolled sleeves, silver drape and fringe are preserved.",
-      "limits": "Front view of the cyan kurta with turned cuffs and complete silver dupatta fringe. Treat the pictured drape as fixed in the upper reference, not a separately selectable item. Fibre, unrolled sleeve length, size and fit are unknown.",
-      "path": "traditional-v1/cyan-silver-dupatta-kurta.png",
-      "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
-      "width": 560,
+      "method": "Local retouch confined to the front body panel removes crossing storage creases and retains the weave, drape, contour, collar, placket, buttons, rolled cuffs, hem and side vents. The official renderer adds the white contour to the pressed transparent raster.",
+      "limits": "Pressed Aqua-Mint Kurta front reference, not an actual garment photograph or evidence of textile, dimensions or worn fit. Earlier references remain historical.",
+      "path": "traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-opaque.webp",
+      "sha256": "2a3cfed64a445330c22ae359e305705fd91492ef07f7b442e2bc31fa27d94906",
+      "width": 600,
       "height": 800,
-      "source": "traditional-v1/cyan-silver-dupatta-kurta.png"
+      "source": "traditional-split-v3/cyan-silver-dupatta-kurta-transparent.webp"
     },
     {
       "id": "cyan-silver-dupatta-trousers",
-      "revision": "traditional-pressed-v3",
+      "revision": "traditional-linen-v1",
       "layout": "front-only",
-      "sourceSHA256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
+      "sourceSHA256": "4708f0f67d96a5b09a5666a3e6c2207c756aaabe01b53040b0a9437882363793",
       "crop": {
         "left": 680,
         "top": 48,
         "right": 1002,
         "bottom": 848
       },
-      "method": "Source-bound pressed display derivative with a transparent background and white contour. The waistband, hems, fly seams, garment cut and original opaque product are retained; minor natural folds remain.",
-      "limits": "Front view of the matching pale silver-grey trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
+      "method": "Local photographic derivative of the existing pressed transparent cutout. The leg width is eased out below the fly, silver-grey chroma is gently reduced, and the white contour follows the revised silhouette. The waistband, fly seams, cloth shading and full open hems are retained.",
+      "limits": "Front-only standalone Silver-Grey Linen Trousers approximation. Relaxed cut and linen are owner-confirmed; visible weave, weight, size, exact dimensions and personal fit are not established. The opaque edition remains the earlier product crop, not this relaxed-cut revision.",
       "path": "traditional-v1/cyan-silver-dupatta-trousers.png",
       "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
       "width": 322,
       "height": 800,
-      "source": "traditional-v1/cyan-silver-dupatta-trousers.png"
+      "source": "traditional-pressed-v3/cyan-silver-dupatta-trousers-transparent.webp"
     },
     {
       "id": "mint-dress-shirt",
@@ -2996,6 +3024,25 @@
       "height": 800,
       "source": "transparent/navy-half-sleeve.webp",
       "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+    },
+    {
+      "id": "silver-gray-dupatta",
+      "revision": "traditional-sticker-v3",
+      "layout": "front-only",
+      "sourceSHA256": "852213253be94175ff427319e702e58c5eb20b9b8fb25730cf2f4792b2dad458",
+      "crop": {
+        "left": 519,
+        "top": 214,
+        "right": 804,
+        "bottom": 949
+      },
+      "method": "Local photographic silhouette extraction with a narrow feathered white contour to preserve the folds and fine, separated drop-fringe ornaments.",
+      "limits": "Silver-Gray Dupatta only, in a product-display drape. Approximate supplied product reference, not proof of fibre or worn length.",
+      "path": "traditional-split-v3/silver-gray-dupatta-opaque.webp",
+      "sha256": "852213253be94175ff427319e702e58c5eb20b9b8fb25730cf2f4792b2dad458",
+      "width": 600,
+      "height": 800,
+      "source": "traditional-split-v3/silver-gray-dupatta-opaque.webp"
     }
   ],
   "visualReview": {
@@ -3694,6 +3741,44 @@
       "source": "transparent/olive-ribbed-shacket.webp",
       "sourceSHA256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347",
       "method": "Owner-supplied front photograph rotated and cut out locally. The torso and visible sleeves are photographic. Only the missing sleeve ends and cuff bands were reconstructed using visible sleeve fabric and approximate cuff geometry. Exact cuffs, fibre and fit are unknown."
+    },
+    {
+      "id": "cyan-silver-dupatta-kurta",
+      "revision": "traditional-sticker-v2",
+      "layout": "front-only",
+      "sourceSHA256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+      "crop": {
+        "left": 72,
+        "top": 48,
+        "right": 632,
+        "bottom": 848
+      },
+      "method": "Source-bound transparent and outlined product cutout; the photographed rolled sleeves, silver drape and fringe are preserved.",
+      "limits": "Front view of the cyan kurta with turned cuffs and complete silver dupatta fringe. Treat the pictured drape as fixed in the upper reference, not a separately selectable item. Fibre, unrolled sleeve length, size and fit are unknown.",
+      "path": "traditional-v1/cyan-silver-dupatta-kurta.png",
+      "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+      "width": 560,
+      "height": 800,
+      "source": "traditional-v1/cyan-silver-dupatta-kurta.png"
+    },
+    {
+      "id": "cyan-silver-dupatta-kurta",
+      "revision": "traditional-sticker-v3",
+      "layout": "front-only",
+      "sourceSHA256": "875d1dec4c16945b3e6a4cf1f63dab183972c228b273e0e1f388f1247c2e7f3f",
+      "crop": {
+        "left": 16,
+        "top": 205,
+        "right": 506,
+        "bottom": 910
+      },
+      "method": "Local photographic silhouette extraction from the owner-supplied garment reference with true transparency and a smoothed white contour. The previous combined reference is retained as history.",
+      "limits": "Front view of the Aqua-Mint Kurta only, with rolled cuffs and side vents. Approximate product reference, not proof of material, dimensions or worn fit.",
+      "path": "traditional-split-v3/cyan-silver-dupatta-kurta-opaque.webp",
+      "sha256": "875d1dec4c16945b3e6a4cf1f63dab183972c228b273e0e1f388f1247c2e7f3f",
+      "width": 600,
+      "height": 800,
+      "source": "traditional-split-v3/cyan-silver-dupatta-kurta-opaque.webp"
     }
   ]
 }

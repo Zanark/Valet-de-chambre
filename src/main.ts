@@ -2,7 +2,7 @@ import './style.css';
 import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { blueIvoryCheckId } from './blue-ivory-check';
 import { poloStyleId } from './polo-data';
-import { isTraditionalTop, traditionalStyleId } from './traditional-wear-data';
+import { isTraditionalTop, silverGrayDupattaId, traditionalStyleId } from './traditional-wear-data';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, trouserKind, type FashionDirection, type TrouserKind } from './fashion';
@@ -156,6 +156,7 @@ function fashionFamily(style: FashionDirection): string {
       <div class="style-controls">
         <fieldset class="style-tops"><legend>Top</legend>${select('top', 'Top')}${select('outer', 'Outer')}</fieldset>
         ${select('bottom', 'Bottom')}
+        ${style.id === traditionalStyleId ? select('accessory', 'Accessory') : ''}
         <details class="style-options" data-style-options>
           <summary>Styling details</summary>
           ${style.id === 'graphic-tees' ? `<button type="button" class="secondary-button" data-add-style-inner="${style.id}">Add inner layer</button>` : ''}
@@ -517,7 +518,7 @@ function renderUncataloguedSelection(): void {
     recipe.garmentIds.length === count && recipe.garmentIds.every(id => collectionSelection!.includes(id)));
   const unsupportedJoggers = !recipe && collectionSelection!.some(id => getGarment(id).model === 'cargo-jogger');
   const unsupportedPolo = !recipe && collectionSelection!.some(id => getGarment(id).model === 'polo-shirt');
-  const unsupportedTraditional = !recipe && collectionSelection!.some(id => isTraditionalTop(id) || getGarment(id).model === 'traditional-bottom');
+  const unsupportedTraditional = !recipe && collectionSelection!.some(id => isTraditionalTop(id) || getGarment(id).model === 'traditional-bottom' || id === silverGrayDupattaId);
   const incompleteBracesSet = !recipe && collectionSelection!.some(id => businessCasualBracesRole(id));
   document.querySelector('#selection-board')!.innerHTML = recipe
     ? `<div class="combination-visuals">${outfitQuickLook(recipe)}<div>${outfitBoard(recipe, id => tools?.photoFor(id))}</div></div>${requestedLook ? '' : scoreDetailsButton(recipe.outfit, { recipeKey: recipe.key })}` : '';
@@ -548,7 +549,7 @@ function renderUncataloguedSelection(): void {
   document.querySelector('#combination-empty-title')!.textContent = complete ? 'Not in the catalogue. Yet.' : count ? 'Add another piece.' : 'Start with a piece.';
   document.querySelector('#combination-empty-message')!.textContent = complete
     ? unsupportedPolo ? 'Choose one oversized polo with straight-fit jeans or pleated joggers, tucked or untucked. Cargo, carpenter jeans and layers are outside this style.'
-    : unsupportedTraditional ? 'Choose one traditional top and its specified bottom. These are untucked looks without additional layers.'
+    : unsupportedTraditional ? 'Choose a traditional top and its specified bottom. The Silver-Gray Dupatta is optional with kurtas only.'
     : incompleteBracesSet ? 'For this Business Casual look, choose all four pieces: the mint shirt, checked tie, black braces and charcoal tailored trousers.'
     : unsupportedJoggers ? 'These cargo joggers support Hoodie Fever or Sweatshirts, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
     : recipe ? 'No dedicated editorial preview for this exact selection.' : 'No compatible colour template exists for these pieces.'
@@ -685,6 +686,10 @@ function renderStyle(style: FashionDirection, active: Outfit | undefined): void 
   select('outer', namedPiece && !layered ? 'Top' : 'Outer', styleOptions(style.id, look, 'outer'), pieces.outer,
     layered || namedPiece, id => style.id === 'cosplay' ? cosplayLookFor(id)?.name ?? standaloneCosplayFor(id)?.name ?? garmentName(id) : garmentName(id));
   select('bottom', 'Bottom', styleOptions(style.id, look, 'bottom'), pieces.bottom, true, garmentName);
+  if (style.id === traditionalStyleId) {
+    const accessories = styleOptions(style.id, look, 'accessory');
+    select('accessory', 'Accessory', accessories, pieces.accessory ?? '', accessories.length > 0, id => id ? garmentName(id) : 'No dupatta');
+  }
   const hems = styleOptions(style.id, look, 'hem');
   select('hem', 'Hem', hems, pieces.hem, hems.length > 1, stylingName);
   const sleeves = hasSleeveOptions(outfit) ? styleSleeves.get(outfit.outerId) ?? checkedShacketSleeves(outfit.outerId) : undefined;
@@ -737,7 +742,7 @@ function renderCombinations(styleId?: string): void {
   document.querySelector('#combination-summary')!.textContent = pending
     ? 'Browsing only changes the preview. Choose Use this outfit to apply your selection.'
     : outfitUsesReference(look) ? 'Historical reference; select a current owned look below.'
-    : `${outfitEditorialTitle(look)} ${isBusinessCasualBracesOutfit(look) ? 'Four' : outfitMode(look) === 'layered' ? 'Three' : 'Two'} owned pieces.`;
+    : `${outfitEditorialTitle(look)} ${['', '', 'Two', 'Three', 'Four'][outfitGarmentIds(look).length]} owned pieces.`;
   renderOutfitTemplates(document.querySelector('#studio-view')!);
 }
 
@@ -749,6 +754,7 @@ function wear(outfit: Outfit, keepCollectionSelection = false): void {
   }
   preferences.outfit = { topId: outfit.topId, bottomId: outfit.bottomId,
     ...(outfit.outerId ? { outerId: outfit.outerId } : {}),
+    ...(outfit.accessoryId !== undefined ? { accessoryId: outfit.accessoryId } : {}),
     ...(outfit.layered !== undefined ? { layered: outfit.layered } : {}),
     ...(outfit.shortSleeveColor ? { shortSleeveColor: outfit.shortSleeveColor } : {}),
     ...(outfit.tuck ? { tuck: outfit.tuck } : {}) };
@@ -965,8 +971,8 @@ app.addEventListener('change', event => {
     document.querySelector<HTMLSelectElement>(`[data-saved-variant="${CSS.escape(select.dataset.savedVariant)}"]`)!.focus({ preventScroll: true });
     return;
   }
-  const { galleryTop, galleryOuter, galleryBottom, galleryHem, gallerySleeves } = select.dataset;
-  const styleId = galleryTop ?? galleryOuter ?? galleryBottom ?? galleryHem ?? gallerySleeves;
+  const { galleryTop, galleryOuter, galleryBottom, galleryHem, gallerySleeves, galleryAccessory } = select.dataset;
+  const styleId = galleryTop ?? galleryOuter ?? galleryBottom ?? galleryHem ?? gallerySleeves ?? galleryAccessory;
   if (!styleId) return;
   const look = styleLooks.get(styleId)!;
   if (gallerySleeves) {
@@ -976,7 +982,7 @@ app.addEventListener('change', event => {
     }
     return;
   }
-  const field = galleryTop ? 'top' : galleryOuter ? 'outer' : galleryBottom ? 'bottom' : 'hem';
+  const field = galleryTop ? 'top' : galleryOuter ? 'outer' : galleryBottom ? 'bottom' : galleryAccessory ? 'accessory' : 'hem';
   styleLooks.set(styleId, changeStyleLook(styleId, look, field, select.value));
   renderCombinations(styleId);
   if (styleId === 'graphic-tees' && field === 'top' && !select.value) {
@@ -1030,7 +1036,7 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
       ${scores(look, true)}
       <section class="random-section" aria-labelledby="random-pieces-title"><h4 id="random-pieces-title">The pieces</h4><dl class="random-pieces">${outfitGarmentIds(look).map((id, index) => {
         const garment = getGarment(id);
-        return `<div><dt>${businessCasualBracesRole(id) ?? (garment.category === 'bottom' ? 'Trousers' : layered ? index === 0 ? 'Inner layer' : 'Outer layer' : 'Top')}</dt><dd>${garment.name}</dd></div>`;
+        return `<div><dt>${businessCasualBracesRole(id) ?? (garment.category === 'accessory' ? 'Accessory' : garment.category === 'bottom' ? 'Trousers' : layered ? index === 0 ? 'Inner layer' : 'Outer layer' : 'Top')}</dt><dd>${garment.name}</dd></div>`;
       }).join('')}${hem ? `<div><dt>Shirt hem</dt><dd>${hem === 'tucked' ? 'Tucked in' : 'Untucked'}</dd></div>` : ''}</dl></section>`;
     const recipe = !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
     document.querySelector('#random-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
@@ -1143,7 +1149,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
       agentBrief: [
         'New AI-image production requires this exact combination’s current durable personal rating of 3/5 or higher and explicit production authority. Recheck stale ratings; ineligible requests are metadata/catalogue work only. Never erase existing editorials because of this prospective policy.',
         ...base.agentBrief.map((brief, index) => index === 1 && recipe
-          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${supplied ? supplied.limits : recipe.images ? 'Use the existing AI editorial instead of a template.' : recipe.cosplayId === 'ben-10-alien-force' ? 'Reuse the one owner-authorized unchanged Ben 10: Alien Force photograph for dark indigo cargo jeans and black cargo jeans, with no recolouring or additional image variants. Pictured black-denim geometry and colour are retained for dark-indigo selection; keep distinct ratings, boards and export keys. This item-specific reuse authority does not change the generic new-editorial production gate.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : productOnly ?? 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
+          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${supplied ? supplied.limits : recipe.images ? 'Use the existing AI editorial instead of a template.' : recipe.cosplayId === 'ben-10-alien-force' ? 'Reuse the one owner-authorized unchanged Ben 10: Alien Force photograph for dark indigo cargo jeans and black cargo jeans, with no recolouring or additional image variants. Pictured black-denim geometry and colour are retained for dark-indigo selection; keep distinct ratings, boards and export keys. This item-specific reuse authority does not change the generic new-editorial production gate.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : recipe.accessoryId ? 'Keep the Silver-Gray Dupatta as a separate draped accessory over the untucked kurta. The model composite is approximate, not evidence of worn fit.' : productOnly ?? 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
       ] };
     downloadJson(`valet-combination-${request.exportedAt.replace(/[:.]/g, '-')}.json`, request);
     status.setAttribute('role', 'status');

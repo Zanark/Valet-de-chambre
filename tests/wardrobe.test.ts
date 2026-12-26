@@ -1011,7 +1011,10 @@ describe('one garment combination with hem variants', () => {
     const unavailable: string[] = [];
     for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
       if (recipe.modelPreview?.status === 'owner-supplied-worn-reference') {
-        expect(recipe).toMatchObject({ supportedByApp: true, hem: 'tucked', images: null });
+        expect(recipe).toMatchObject({
+          supportedByApp: true, hem: isTraditionalTop(recipe.garmentIds[0]) ? 'untucked' : 'tucked', images: null,
+        });
+        expect(recipe.modelPreview).toMatchObject({ garmentIds: recipe.garmentIds, hem: recipe.hem });
         expect(() => photoTemplateFor(recipe)).toThrow('does not use a recoloured template');
         continue;
       }
@@ -1461,15 +1464,14 @@ describe('realistic garment-only product assets', () => {
         ?? (polo && sticker ? { editions: { opaque: polo, ...sticker.editions } } : undefined)
         ?? (piece.id === oliveRibbedShacketId ? pressedShacket : undefined);
       if (scopedProduct) {
-        const source = piece.id === oliveRibbedShacketId ? pressedShacket.sourceEdition : scopedProduct.editions.opaque;
+        const source = ('sourceEdition' in scopedProduct ? scopedProduct.sourceEdition : undefined) ?? scopedProduct.editions.opaque;
         for (const [directory, current, edition] of [[root, manifest, scopedProduct.editions.opaque],
           [new URL('transparent/', root), cutouts, scopedProduct.editions.transparent],
           [new URL('outlined/', root), outlined, scopedProduct.editions.outlined]] as const) {
           const record = current.garments.find((row: { id: string }) => row.id === piece.id);
           if (!record) throw new Error(`Missing registered product: ${piece.id}`);
-          expect(record).toMatchObject({ sha256: edition.sha256, sourceSHA256: source.sha256,
-            width: edition.width, height: edition.height });
-          expect(new URL(record.path, directory).href).toBe(new URL(`../public/${edition.path}`, import.meta.url).href);
+          expectMappedEdition(record, edition, directory);
+          expectMappedSource(record, source, current.sources, directory);
           expect(createHash('sha256').update(readFileSync(new URL(record.path, directory))).digest('hex')).toBe(edition.sha256);
         }
         const { path, sha256 } = scopedProduct.editions.outlined, revision = sha256.slice(0, 12);
@@ -1831,7 +1833,7 @@ describe('owned inventory and pairings', () => {
     const owned = ownedCombinations();
     expect(owned.filter(look => !outfitGarmentIds(look).some(id => graphicTeeIds.has(id))))
       .toHaveLength((wardrobeCounts.tops - graphicTeeIds.size - wardrobeCounts.restrictedTops - wardrobeCounts.hoodies - wardrobeCounts.sweatshirts - wardrobeCounts.standaloneHoodies - wardrobeCounts.stitchedTops - wardrobeCounts.coloredShirts - wardrobeCounts.mandarinShirts - wardrobeCounts.poloShirts - wardrobeCounts.traditionalTops - wardrobeCounts.bracesSet) * wardrobeCounts.ordinaryBottoms
-      + wardrobeCounts.hoodieLooks + wardrobeCounts.sweatshirtLooks + wardrobeCounts.carpenters * carpenterOuters().length + wardrobeCounts.coloredShirtGroups + wardrobeCounts.mandarinLooks + wardrobeCounts.poloGroups + wardrobeCounts.traditionalLooks + wardrobeCounts.bracesSet + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0));
+      + wardrobeCounts.hoodieLooks + wardrobeCounts.sweatshirtLooks + wardrobeCounts.carpenters * carpenterOuters().length + wardrobeCounts.coloredShirtGroups + wardrobeCounts.mandarinLooks + wardrobeCounts.poloGroups + wardrobeCounts.traditionalPairs + wardrobeCounts.bracesSet + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0));
     expect(owned.filter(look => outfitGarmentIds(look).some(id => graphicTeeIds.has(id))).map(outfitKey).sort())
       .toEqual(graphicTeeEntries.flatMap(entry => [
         ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),

@@ -1,6 +1,7 @@
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { outfitGarmentIds, type Outfit } from './wardrobe';
 import { standaloneCosplayFor } from './standalone-cosplay';
+import { aquaDupattaCombinationKey, legacyAquaDupattaKey } from './traditional-wear-data';
 
 export const garmentCombinationKey = (look: Outfit): string => outfitGarmentIds(look).join('--');
 export const catalogueImageCoverage = outfitImageCoverage();
@@ -31,9 +32,27 @@ export function outfitComposition(recipe: OutfitVariant): string {
 }
 export const combinationKeys: ReadonlySet<string> = new Set(groups.keys());
 
+export function combinationRatingKey(key: string): string {
+  return key === legacyAquaDupattaKey ? `${key}--without-dupatta` : key;
+}
+
+export function legacyCombinationKey(key: string): string | undefined {
+  return key === aquaDupattaCombinationKey ? legacyAquaDupattaKey : undefined;
+}
+
+export const storedCombinationRatingKeys: ReadonlySet<string> = new Set([
+  ...[...combinationKeys].map(combinationRatingKey), legacyAquaDupattaKey,
+]);
+
+export function explicitCombinationRating(key: string, ratings: Readonly<Record<string, number>>): number | undefined {
+  const legacy = legacyCombinationKey(key);
+  return ratings[combinationRatingKey(key)] ?? (legacy ? ratings[legacy] : undefined);
+}
+
 export function combinationRating(group: OutfitCombination, ratings: Readonly<Record<string, number>>,
   combinationRatings: Readonly<Record<string, number>> = {}): number | undefined {
-  if (combinationRatings[group.key] !== undefined) return combinationRatings[group.key];
+  const explicit = explicitCombinationRating(group.key, combinationRatings);
+  if (explicit !== undefined) return explicit;
   const values = group.variants.flatMap(variant => variant.privateOutfitKeys)
     .map(key => ratings[key]).filter(value => value !== undefined);
   return values.length ? Math.min(...values) : undefined;
@@ -42,7 +61,7 @@ export function combinationRating(group: OutfitCombination, ratings: Readonly<Re
 export function effectiveRatings(ratings: Readonly<Record<string, number>>, combinationRatings: Readonly<Record<string, number>>): Record<string, number> {
   const result = { ...ratings };
   for (const group of groups.values()) {
-    const value = combinationRatings[group.key];
+    const value = explicitCombinationRating(group.key, combinationRatings);
     if (value === undefined) continue;
     for (const variant of group.variants) for (const key of variant.privateOutfitKeys) result[key] = value;
   }

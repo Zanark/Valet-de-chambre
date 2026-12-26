@@ -3,12 +3,12 @@ import { isGraphicTeeSelection } from './graphic-tees-data';
 import { outfitCatalogue } from './outfit-catalogue';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { poloStyleId } from './polo-data';
-import { traditionalStyleId } from './traditional-wear-data';
+import { traditionalAccessory, traditionalStyleId } from './traditional-wear-data';
 import { getGarment, isCosplayOutfit, outfitKey, outfitMode, validOutfit, type Outfit } from './wardrobe';
 
 export const styleFamilies = fashionDirections.filter(style => !style.familyId);
-export type StyleField = 'top' | 'outer' | 'bottom' | 'hem';
-type StylePieces = Record<StyleField, string>;
+export type StyleField = 'top' | 'outer' | 'bottom' | 'hem' | 'accessory';
+type StylePieces = Record<Exclude<StyleField, 'accessory'>, string> & { accessory?: string };
 export type StyleLook = { outfit: Outfit; pieces: StylePieces };
 type Choice = StyleLook & { keys: readonly string[] };
 
@@ -44,9 +44,12 @@ for (const group of outfitCatalogue()) for (const recipe of group.variants) {
   const { outfit, garmentIds, hem, privateOutfitKeys } = recipe;
   if (!outfit || !validOutfit(outfit)) continue;
   for (const styleId of styleIds(outfit)) {
-    const [top, outer] = garmentIds.length === 3 ? garmentIds
+    const [top, outer] = garmentIds.length === 3 && recipe.mode !== 'traditional' ? garmentIds
       : signatureStyle(styleId) ? ['', outfit.topId] : [outfit.topId, ''];
-    choicesByStyle.get(styleId)?.push({ outfit, keys: privateOutfitKeys, pieces: { top, outer, bottom: outfit.bottomId, hem: hem ?? '' } });
+    choicesByStyle.get(styleId)?.push({ outfit, keys: privateOutfitKeys, pieces: {
+      top, outer, bottom: outfit.bottomId, hem: hem ?? '',
+      ...(styleId === traditionalStyleId ? { accessory: traditionalAccessory(outfit) ?? '' } : {}),
+    } });
   }
 }
 
@@ -85,7 +88,9 @@ export function initialStyleLook(styleId: string, outfit: Outfit): StyleLook {
 
 function browseChoices(styleId: string, look: StyleLook, field: StyleField): Choice[] {
   const { top, outer, bottom } = look.pieces;
+  if (field === 'accessory' && (styleId !== traditionalStyleId || getGarment(top).model !== 'kurta')) return [];
   return (choicesByStyle.get(styleId) ?? []).filter(({ pieces }) => {
+    if (field === 'accessory') return top === pieces.top && bottom === pieces.bottom;
     if (field === 'hem') return top === pieces.top && outer === pieces.outer && bottom === pieces.bottom;
     if (field === 'bottom') return top === pieces.top && outer === pieces.outer;
     if (field === 'top') return !outer || outer === pieces.outer
@@ -95,7 +100,7 @@ function browseChoices(styleId: string, look: StyleLook, field: StyleField): Cho
 }
 
 export function styleOptions(styleId: string, look: StyleLook, field: StyleField): string[] {
-  return [...new Set(browseChoices(styleId, look, field).map(choice => choice.pieces[field]))];
+  return [...new Set(browseChoices(styleId, look, field).map(choice => choice.pieces[field] ?? ''))];
 }
 
 export function changeStyleLook(styleId: string, look: StyleLook, field: StyleField, value: string): StyleLook {
@@ -105,9 +110,9 @@ export function changeStyleLook(styleId: string, look: StyleLook, field: StyleFi
   // Keep the current layers, bottom and hem in that order before consulting the style defaults.
   const preferred = defaultsByStyle.get(styleId)?.find(preset => preset.pieces[field] === value)?.pieces
     ?? defaultsByStyle.get(styleId)?.[0]?.pieces;
-  const fields = ['outer', 'top', 'bottom', 'hem'] as const;
+  const fields: readonly StyleField[] = ['accessory', 'outer', 'top', 'bottom', 'hem'];
   const rank = (next: StylePieces): number =>
-    fields.reduce((score, part) => score * 2 + Number(next[part] === current[part]), 0) * 16
+    fields.reduce((score, part) => score * 2 + Number(next[part] === current[part]), 0) * (2 ** fields.length)
       + fields.reduce((score, part) => score * 2 + Number(next[part] === preferred?.[part]), 0);
   let best: Choice | undefined;
   for (const candidate of candidates) if (!best || rank(candidate.pieces) > rank(best.pieces)) best = candidate;

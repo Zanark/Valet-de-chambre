@@ -841,28 +841,40 @@
       "sha256": "391bcb13f965e5784370b9121246d1ab62a1d5d49a804012c106b042a5633cf3"
     },
     "garments/cyan-silver-dupatta-kurta": {
-      "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
-      "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c"
+      "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-opaque.webp",
+      "sha256": "2a3cfed64a445330c22ae359e305705fd91492ef07f7b442e2bc31fa27d94906"
     },
     "garments/transparent/cyan-silver-dupatta-kurta": {
-      "path": "editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-transparent.webp",
-      "sha256": "bf37c443130a95437237a8407e607b49d98080cc0aaea1b827d9fa03477a29af"
+      "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-transparent.webp",
+      "sha256": "51c7f6aa5f8455311d5fc27c390855c5a5cc29d9f3c5adec363bd2768d5401a0"
     },
     "garments/outlined/cyan-silver-dupatta-kurta": {
-      "path": "editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-outlined.webp",
-      "sha256": "7ea901c58550fda1e3f7b1a90b0291502578dc01edf5055e0c4d2f84d7b87b0a"
+      "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-outlined.webp",
+      "sha256": "2d4bae19494f3beac2ef41788d44710db7d41805d085395ac57a4628337bc212"
+    },
+    "garments/silver-gray-dupatta": {
+      "path": "editorial/garments/traditional-split-v3/silver-gray-dupatta-opaque.webp",
+      "sha256": "852213253be94175ff427319e702e58c5eb20b9b8fb25730cf2f4792b2dad458"
+    },
+    "garments/transparent/silver-gray-dupatta": {
+      "path": "editorial/garments/traditional-split-v3/silver-gray-dupatta-transparent.webp",
+      "sha256": "ca0b6991ddf3d473caa66982e46751a61313e62b0b3484291f678b8abf0cd8dd"
+    },
+    "garments/outlined/silver-gray-dupatta": {
+      "path": "editorial/garments/traditional-sticker-v3/silver-gray-dupatta-outlined.webp",
+      "sha256": "5a08b4835bce6d1b1862f3b12656c357694f2c8d9b27ad966f453950a076f5b7"
     },
     "garments/cyan-silver-dupatta-trousers": {
       "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
       "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da"
     },
     "garments/transparent/cyan-silver-dupatta-trousers": {
-      "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-transparent.webp",
-      "sha256": "4708f0f67d96a5b09a5666a3e6c2207c756aaabe01b53040b0a9437882363793"
+      "path": "editorial/garments/traditional-linen-v1/silver-grey-linen-trousers-transparent.webp",
+      "sha256": "36de695839dbffaec6ccdb33941782869ecf84653c5225c6e71b7f3177cfecdd"
     },
     "garments/outlined/cyan-silver-dupatta-trousers": {
-      "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-outlined.webp",
-      "sha256": "a054ff9091d039625185e431a177ec18553921798e250c8de93e3d8f991fe1c5"
+      "path": "editorial/garments/traditional-linen-v1/silver-grey-linen-trousers-outlined.webp",
+      "sha256": "deebad5dc75e5dcea14b6abb7aeb43752ee35a15803a9a49b892d4e54b60ef72"
     },
     "garments/mint-dress-shirt": {
       "path": "editorial/garments/business-casual-braces-v1/mint-dress-shirt.png",

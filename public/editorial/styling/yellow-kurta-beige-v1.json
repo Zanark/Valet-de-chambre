@@ -1,0 +1,16 @@
+{
+  "kind": "owner-supplied-worn-reference",
+  "asset": "yellow-kurta-beige-v1.png",
+  "sha256": "ab11b2b9102f5635c5f3b86eca19d680aa92c1c1b7cfd74f28a18a0c6c613f01",
+  "bytes": 1963864,
+  "width": 864,
+  "height": 1152,
+  "recipeId": "yellow-kurta-beige",
+  "garmentIds": ["yellow-kurta", "beige-pleated-joggers"],
+  "hem": "untucked",
+  "privateOutfitKey": "yellow-kurta--beige-pleated-joggers",
+  "boardKey": "yellow-kurta--beige-pleated-joggers--untucked",
+  "method": "Owner-supplied PNG retained byte for byte. The PNG contains only its header, image data and end chunks, with no embedded metadata or trailing data. No crop, recolouring or retouching; the visible lower-right mark is retained.",
+  "visualReview": "The full face and both complete shoes are in frame. The golden-yellow kurta has a stand collar and short button placket; its sleeves are shown rolled and no dupatta is visible. The pictured lower reads pale cream-beige, with slimmer, tapered legs and open-looking ankle hems rather than a clear relaxed straight or wide silhouette. The waistband and drawstring are obscured; the owned joggers' raised front pintucks are not clearly visible.",
+  "limits": "Exact-pairing worn preview only, not a try-on, likeness or product photograph. The shoes and handheld diya are styling details, not inventory. Leave the Diwali style thumbnail, garment boards, product photographs, other bottoms and Dupatta variants unchanged."
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "owner-supplied-worn-reference",
+  "asset": "mehendi-kurta-beige-pleated-joggers-v1.png",
+  "sha256": "abd4b359c5712c15a694006a3db5bce2711dc9d7e283f28ae2f3d94ee1585fc5",
+  "bytes": 2186042,
+  "width": 864,
+  "height": 1152,
+  "sourceCommit": "e7f194434f6116efff3c8f3ebb3c04247b2b1601",
+  "recipeId": "mehendi-kurta-beige",
+  "garmentIds": ["mehendi-kurta", "beige-pleated-joggers"],
+  "hem": "untucked",
+  "privateOutfitKey": "mehendi-kurta--beige-pleated-joggers",
+  "boardKey": "mehendi-kurta--beige-pleated-joggers--untucked",
+  "method": "Owner-supplied PNG retained byte for byte. The single-frame raster decodes successfully; validated PNG chunks contain only IHDR, IDAT and IEND, with no trailing bytes. No crop, recolouring, retouching or new artwork.",
+  "visualReview": "The adult model's face and both shoes are fully in frame. The untucked olive kurta has a stand collar, short placket, rolled sleeves and reflective detailing, with no dupatta visible. The original four-point mark at lower right is intact.",
+  "limits": "Exact selection only, not an exact construction or fit reference. The photographed lower looks cream to near-ivory and narrows at the ankle, rather than visibly matching the owned joggers' relaxed wide-leg shape. The kurta obscures the waist, and the sewn pintucks cannot be confirmed. No likeness claim; shoes are not inventory. Do not use for another bottom, any dupatta variant, a product image or a garment board."
+}

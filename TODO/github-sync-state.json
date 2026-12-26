@@ -1141,6 +1141,41 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVU50M",
       "bodyHash": "bfd32a4a00c515f9c7dd4bc37fd65278a3a9a3250aa2e56eeaca2742c64845ea",
       "status": "In Progress"
+    },
+    "172_SUPPLIED_SHERWANI_PREVIEWS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/171",
+      "number": 171,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVWIKQ",
+      "bodyHash": "a57d6ca9c1f4f72f0e446c2cbba665c372ac1d155e77bc34257b3ac54a0ab913",
+      "status": "Done"
+    },
+    "173_AQUA_MINT_KURTA_AND_DUPATTA.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/172",
+      "number": 172,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVWIO4",
+      "bodyHash": "75bba9ca3ba87f29fbbfe2841ae87883ccd698d5185279e189257746418f6413",
+      "status": "Done"
+    },
+    "174_SILVER_GREY_LINEN_TROUSERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/173",
+      "number": 173,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVWITg",
+      "bodyHash": "9bad6293847073a751183641e09e8541c8110c25463069211768c88ae34b3a3d",
+      "status": "Done"
+    },
+    "175_SUPPLIED_KURTA_PREVIEWS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/174",
+      "number": 174,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVWM38",
+      "bodyHash": "69889e213a62121fbcecf46ae15b2dcdb1d0467ae965778a666712c59017ca35",
+      "status": "Done"
+    },
+    "176_SUPPLIED_ACCESSORY_AND_KURTA_PREVIEWS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/175",
+      "number": 175,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVWsFM",
+      "bodyHash": "fc7c8cc19c891b3babed6088f94130aca21772b072b84f9fdc30871f3af3b3fe",
+      "status": "Done"
     }
   },
   "project": {

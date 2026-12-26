@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
+import { silverGrayDupattaId } from '../../src/traditional-wear-data';
 import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openPanel, openStyle, screen } from './viewport-helpers';
 
 const ids = ['mint-dress-shirt', 'teal-checked-necktie', 'black-clip-on-braces', 'charcoal-tailored-trousers'];
@@ -86,8 +87,10 @@ for (const id of ids.slice(1, 3)) {
     await enterCollection(page);
     await page.locator('[data-category=accessory]').click();
     expect(await page.locator('#garments [data-garment]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
-      .toEqual(ids.slice(1, 3).sort());
+      .toEqual([...ids.slice(1, 3), silverGrayDupattaId].sort());
     await click(page, page.locator('[data-collection-type=business-casual-accessories]'));
+    expect(await page.locator('#garments [data-garment]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
+      .toEqual(ids.slice(1, 3).sort());
     await click(page, await verifyProduct(page, id));
     await openPanel(page, 'preview');
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);

@@ -249,22 +249,31 @@ the current hem can stay selected. Neither change alters the product image.
 ### A named set is an explicit join, not a cross-product
 
 Indian Traditional Wear uses the same Bottom picker for both flexible and
-fixed looks. The Black Kurta links to its Pajama; the two sherwanis link to
-their matching trousers. Only Mehendi has two bottom choices. The original
-five named looks produced six exact untucked keys. Gold Accents and
-Cyan with a Silver Dupatta add one edge each, not a cross-product of the new
-tops and bottoms. The pink vest over its kurta and the cyan kurta with its
-dupatta each stay together as one upper selection, without treating the
-pictured components as physically attached. The matched bottom is still a
-separate inventory item.
+fixed looks. The two Sherwanis still link only to their matching trousers,
+and the pink vest over its kurta stays one upper selection. The original
+five named looks produced six exact untucked keys; Gold Accents and the
+original cyan set added one each. The standalone linen correction adds
+explicit edges to compatible tops. It does not make every traditional
+bottom interchangeable. Gold with ivory and Gold with linen have different
+keys despite sharing an upper. [S278]
 The validator checks both ends before applying general compatibility rules.
 Otherwise a casual top could still pick a reserved sherwani trouser even
 when the sherwani's own choices were correct. [S269] [S270]
 
+Each permitted kurta and trouser edge now branches into two ordered choices:
+without a dupatta, or with the one owned Silver-Gray Dupatta. That produces
+18 kurta choices from nine edges. The two fixed Sherwani edges do not branch.
+The preview join uses the complete `[top, accessory, bottom]` order, so the
+old no-accessory photo can't be selected for the adorned look. There is no
+new photo for every tuple: a transparent accessory layer is composited over
+the same pinned construction base, while the board uses three independent
+product images. [S279]
+
 **Changed-condition retry:** change from Mehendi with black pleated joggers
 to Yellow Kurta. Black is not a valid bottom for Yellow, so the picker falls
 back to beige. The thumbnail can still illustrate a Diwali scene, but it
-does not supply a worn photograph for either exact recipe.
+is not the worn photograph for either exact recipe. The matching supplied
+image can be registered without opening any new compatibility edges. [S277]
 
 ### One outfit key can identify four separate pieces
 

@@ -171,10 +171,10 @@
     },
     {
       "garmentId": "cyan-silver-dupatta-kurta",
-      "path": "public/editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-outlined.webp",
-      "sha256": "7ea901c58550fda1e3f7b1a90b0291502578dc01edf5055e0c4d2f84d7b87b0a",
-      "reviewer": "GitHub Copilot (Traditional Wear upper review)",
-      "reviewedAt": "2026-12-26T21:00:38+05:30",
+      "path": "public/editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-outlined.webp",
+      "sha256": "2d4bae19494f3beac2ef41788d44710db7d41805d085395ac57a4628337bc212",
+      "reviewer": "GitHub Copilot (native pressed Aqua-Mint product review)",
+      "reviewedAt": "2026-12-27T01:09:00+05:30",
       "criteria": {
         "garmentOnly": true,
         "wellPressed": true,
@@ -183,10 +183,10 @@
     },
     {
       "garmentId": "cyan-silver-dupatta-trousers",
-      "path": "public/editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-outlined.webp",
-      "sha256": "a054ff9091d039625185e431a177ec18553921798e250c8de93e3d8f991fe1c5",
-      "reviewer": "GitHub Copilot (Traditional Wear trouser review)",
-      "reviewedAt": "2026-12-26T20:55:17.524+05:30",
+      "path": "public/editorial/garments/traditional-linen-v1/silver-grey-linen-trousers-outlined.webp",
+      "sha256": "deebad5dc75e5dcea14b6abb7aeb43752ee35a15803a9a49b892d4e54b60ef72",
+      "reviewer": "GitHub Copilot (native and card-scale light/dark review)",
+      "reviewedAt": "2026-12-27T00:38:50.365+05:30",
       "criteria": {
         "garmentOnly": true,
         "wellPressed": true,
@@ -487,6 +487,18 @@
       "sha256": "5a63f2a1feda2c32109d79cafd87899aaf4c5f846cbf494290b301f2215492ef",
       "reviewer": "GitHub Copilot (native recent Collection audit)",
       "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "silver-gray-dupatta",
+      "path": "public/editorial/garments/traditional-sticker-v3/silver-gray-dupatta-outlined.webp",
+      "sha256": "5a08b4835bce6d1b1862f3b12656c357694f2c8d9b27ad966f453950a076f5b7",
+      "reviewer": "GitHub Copilot (Silver-Gray Dupatta product review)",
+      "reviewedAt": "2026-12-27T00:39:29+05:30",
       "criteria": {
         "garmentOnly": true,
         "wellPressed": true,

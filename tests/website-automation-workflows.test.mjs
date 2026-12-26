@@ -51,6 +51,14 @@ test('fashion scoring is independent and scoped; only a separate publisher can w
   assert.doesNotMatch(program, /--allow-all|readLife|privateTools|garmentSpending/);
 });
 
+test('a source commit can reserve Fashion Scoring for manual dispatch without bypassing Website', () => {
+  const fashion = workflow('fashion-scoring.yml');
+  const admission = fashion.split('name: Admit current main before calling Copilot')[1].split('- uses: actions/setup-node')[0];
+  assert.match(admission, /if \[\[ "\$GITHUB_EVENT_NAME" == 'workflow_run' \]\]; then\n\s+trailers="\$\(git log -1 --format=%B \| git interpret-trailers --parse\)"/);
+  assert.match(admission, /if grep -Fxq 'Valet-Fashion-Scoring: manual' <<< "\$trailers"; then[\s\S]*?exit 0\n\s+fi\n\s+fi\n\s+echo "source=\$head"/);
+  assert.match(fashion, /name: Plan exact review scope without inference\n\s+id: plan\n\s+if: steps\.admit\.outputs\.source != ''/);
+});
+
 test('every workflow title explains its trigger and deployment role in the requested three-part form', () => {
   const folder = new URL('../.github/workflows/', import.meta.url);
   const names = readdirSync(folder).filter(name => /\.ya?ml$/.test(name));

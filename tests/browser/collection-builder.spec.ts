@@ -5,7 +5,7 @@ import { boardForOutfit } from '../../src/outfit-boards';
 import { photographicPreviewPending } from '../../src/outfit-template';
 import { oliveRibbedShacketId } from '../../src/olive-ribbed-shacket-data';
 import { poloProductFor } from '../../src/polo-data';
-import { isSuppliedTraditionalReference } from '../../src/traditional-wear-data';
+import { isSuppliedTraditionalReference, silverGreyLinenTrousersId } from '../../src/traditional-wear-data';
 import { businessCasualBracesRole } from '../../src/business-casual-braces-data';
 import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
 import stickerProducts from '../../src/graphic-tees-sticker-products.json' with { type: 'json' };
@@ -352,6 +352,7 @@ test('Collection shows garments without models while outfit editorials keep thei
         : /realistic garment-only (?:front left and back right|front above back), showing both distinct prints on one tee/
       : id === 'mint-dress-shirt' ? /^Pressed garment approximation based on the supplied product: /
         : id === 'gold-accents-kurta' ? /^Pressed Gold Accents garment approximation; floral detail may differ: /
+        : id === silverGreyLinenTrousersId ? /^Pressed relaxed-fit linen trouser approximation: /
         : businessCasualBracesRole(id) || poloProductFor(id) ? `Garment cutout from the supplied product image: ${name}`
           : collared && 'ownerSupplied' in collared && collared.ownerSupplied ? `Garment cutout from the supplied product image: ${name}`
             : isSuppliedTraditionalReference(id) ? /^Supplied traditional garment reference: /

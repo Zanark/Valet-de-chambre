@@ -1,5 +1,41 @@
 # Source and claim register
 
+S280 adds four exact supplied routes: Black Kurta and Black Pajama with
+and without the dupatta, Gold with ivory, and Aqua-Mint with linen and the
+dupatta. The exact-route test compares both three-piece hashes with the
+originals and checks that a different bottom or accessory does not borrow
+the same photo. The final census contains nine supplied Traditional
+previews out of 20 choices. Between the two photos of one Black pairing, the
+accessory changes the actual choice rather than just the decoration.
+
+S279 records the Aqua-Mint and Silver-Gray Dupatta split.
+`src/traditional-wear-data.ts`, `src/wardrobe.ts` and
+`src/registered-kurta-accessory-construction.json` distinguish the upper,
+the optional accessory and the reusable linen bottom. The old pictured
+look retains its private key; the bare selection has a new rating key.
+`tests/traditional-wear.test.ts` checks the explicit joins, old backups,
+and both exports. The preview coverage report accounts for all 9,891
+current variants, including 20 Traditional choices. Colour and drape stay
+approximate; neither those checks nor an owner-supplied preview makes a
+new clean/cover editorial. No new Fashion Scores are authored.
+
+S278 records the relaxed-fit linen correction. `src/traditional-wear-data.ts`
+retains `cyan-silver-dupatta-trousers` and its first-live date; the display name
+and construction metadata no longer imply that the trouser belongs to one
+set. The new exact joins include Gold Accents. The active reviewed sticker in
+`config/collection-product-reviews.json` and the narrower retained drape of
+the underlying model templates are different visual claims.
+
+S277 records the five supplied Traditional Wear preview routes.
+`src/supplied-worn-photos.ts` identifies the exact ordered garment IDs and
+hem for each PNG. Its adjacent `public/editorial/styling` receipts bind the
+native files; `tests/supplied-traditional-preview.test.ts` verifies the
+attachment hashes, separate product boards and both exports. The show-only
+photo doesn't change fit, garment identity, rating or editorial counts.
+`fashion-scoring.yml` reads the commit trailer at admission for an automatic
+Website follow-up; explicit scoring dispatch remains unchanged. The workflow
+guards and local admission smoke check do not run Fashion Scoring.
+
 S276 records the Grey Floral correction in TODO170.
 `src/collared-shirts-products.json` and `src/garment-product-revisions.json`
 keep the original opaque PNG and activate the native cutout and sticker

@@ -15,9 +15,10 @@ import { graphicTeeCombinations, isGraphicTeeSelection } from './graphic-tees-da
 import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 import { solidOversizedTee } from './solid-oversized-tees';
 import { poloPreviewMetadata, poloProductFor } from './polo-data';
-import { isTraditionalTop } from './traditional-wear-data';
+import { isTraditionalTop, traditionalAccessory } from './traditional-wear-data';
 import { traditionalPreviewMetadata } from './traditional-wear-templates';
 import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
+import { suppliedWornReferenceFor } from './supplied-worn-photos';
 import { registeredShirtPreviewMetadata } from './registered-shirt-construction';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
@@ -46,11 +47,14 @@ export function outfitImageCoverage(includeRetired = false) {
   const entry = (garmentIds: string[], hem: Hem) => {
     const key = coverageKey(garmentIds, hem), match = supported.get(key);
     const standalone = standaloneCosplayFor(garmentIds[0]);
-    const cosplay = garmentIds.length === 3 ? cosplayLookFor(garmentIds[1]) : standalone;
+    const traditional = isTraditionalTop(garmentIds[0]);
+    const cosplay = garmentIds.length === 3 && !traditional ? cosplayLookFor(garmentIds[1]) : standalone;
     const available = !!match && hasOutfitArtwork(match.outfit);
-    const supplied = !!match && isBusinessCasualBracesOutfit(match.outfit);
+    const braces = !!match && isBusinessCasualBracesOutfit(match.outfit);
+    const supplied = !available && match ? suppliedWornReferenceFor(key) : undefined;
     const polo = garmentIds.length === 2 && poloProductFor(garmentIds[0]);
-    const traditional = garmentIds.length === 2 && isTraditionalTop(garmentIds[0]);
+    const accessory = traditional && match && traditionalAccessory(match.outfit);
+    const model = getGarment(garmentIds[0]).model;
     const construction: { outerId?: string; styling?: string } = standalone
       ? { styling: hem && !standaloneHems(standalone).includes(hem)
         ? `Historical ${hem} styling, retired from current choices. Preserved for private-record recovery only.`
@@ -61,9 +65,9 @@ export function outfitImageCoverage(includeRetired = false) {
       ? { outerId: garmentIds[1]!, styling: `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${hem}` }
       : garmentIds.length === 2 && garmentIds[0] === oliveCheckStyle.garment.id
       ? { styling: `Historical closed checked shirt / ${hem}; retired from current choices. Rejected model preview withdrawn; private records preserved.` }
-      : supplied ? { styling: businessCasualBraces.styling }
+      : braces ? { styling: businessCasualBraces.styling }
       : polo ? { styling: `Standalone oversized polo / ${hem}` }
-      : traditional ? { styling: 'Untucked traditional top with its specified bottom' }
+      : traditional ? { styling: `Untucked traditional top with its specified bottom${accessory ? ' and Silver-Gray Dupatta' : ''}` }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
       ? { outerId: garmentIds[1]!, styling: solidOversizedTee(garmentIds[0])
         ? 'Short-sleeve crew tucked / shacket open, untucked'
@@ -71,23 +75,30 @@ export function outfitImageCoverage(includeRetired = false) {
     return {
       key,
       cosplayId: cosplay?.id ?? null,
-      name: supplied ? businessCasualBraces.name : cosplay?.id === 'spider-man' && match ? outfitEditorialTitle(match.outfit) : cosplay?.name ?? null,
+      name: braces ? businessCasualBraces.name : cosplay?.id === 'spider-man' && match ? outfitEditorialTitle(match.outfit) : cosplay?.name ?? null,
       garmentIds,
       garments: garmentIds.map(id => ({ id, name: getGarment(id).name })),
-      mode: garmentIds.length === 3 ? 'layered' : traditional ? 'traditional' : polo ? 'polo' : garmentIds[0] === blueIvoryCheckId ? 'shacket-shirt' : ['collared-popover-shirt', 'collared-shirt'].includes(getGarment(garmentIds[0]!).model) ? 'colored-shirts' : getGarment(garmentIds[0]!).model === 'mandarin-shirt' ? 'mandarin' : getGarment(garmentIds[0]!).model === 'stitched-top' ? 'stitched-top' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
-        : getGarment(garmentIds[0]!).model === 'graphic-tee' ? 'graphic-tees' : getGarment(garmentIds[0]!).model === 'short-sleeve' ? 'short' : 'long',
+      mode: traditional ? 'traditional' : garmentIds.length === 3 ? 'layered' : polo ? 'polo'
+        : garmentIds[0] === blueIvoryCheckId ? 'shacket-shirt'
+        : ['collared-popover-shirt', 'collared-shirt'].includes(model) ? 'colored-shirts'
+        : model === 'mandarin-shirt' ? 'mandarin'
+        : model === 'graphic-tee' ? 'graphic-tees'
+        : model === 'short-sleeve' ? 'short'
+        : model === 'stitched-top' || model === 'jacket' || model === 'sweatshirt' || model === 'hoodie' ? model : 'long',
       hem,
       layerOrder: garmentIds.slice(0, -1),
+      ...(accessory ? { accessoryId: accessory } : {}),
       ...construction,
       supportedByApp: !!match,
       outfit: match?.outfit ?? null,
       privateOutfitKeys: match ? [...match.privateKeys] : [],
       imageStatus: available ? 'available' : 'missing',
       modelPreview: supplied ? {
-        status: 'owner-supplied-worn-reference' as const, family: businessCasualBraces.id,
-        sourcePhoto: businessCasualBraces.photo.path, sourceSHA256: businessCasualBraces.photo.sha256,
-        image: imageReference(businessCasualBraces.photo.name), garmentIds, hem,
-        generatedImageFiles: 0, limits: businessCasualBraces.limits,
+        status: 'owner-supplied-worn-reference' as const, family: supplied.id,
+        sourcePhoto: supplied.photo.path, sourceSHA256: supplied.photo.sha256,
+        width: supplied.photo.width, height: supplied.photo.height,
+        image: imageReference(supplied.photo.name), garmentIds, hem,
+        generatedImageFiles: 0, limits: supplied.limits,
       } : graphicTeePreviewMetadata({ garmentIds, hem, images: available ? true : null })
         ?? registeredShirtPreviewMetadata({ garmentIds, hem, outfit: match?.outfit, images: available })
         ?? fullButtonCollaredPreviewMetadata({ garmentIds, hem, outfit: match?.outfit, images: available })
@@ -154,7 +165,7 @@ export function outfitImageCoverage(includeRetired = false) {
       'Installed mandarin-collar shirts have one standalone untucked variant per owned plain-denim, true cargo-denim, carpenter-jeans or pleated-jogger bottom; no cargo joggers, tucked versions or layers. Brown, black and dark-maroon button-through shirts and the olive popover use distinct honest construction bases. Registry descriptors alone do not install garments.',
       'Oversized Polo Shirts have tucked and untucked standalone variants with straight-fit jeans or pleated joggers only. Registered per-shirt and hem quick looks, supplied products and the golf style thumbnail are distinct references.',
       'Full-button Colored Shirts use their exact ordered denim and carpenter options and both hems. A registered shirt/hem template changes bottom colour only, and does not count as exact editorial coverage.',
-      'Indian Traditional Wear is limited to the specified untucked kurta and sherwani pairings. Registered garment masks and fictional model bases provide approximate construction previews, not new dedicated editorials. The pink upper ensemble is one fixed selection, not two swappable layers. The Diwali photograph belongs to the style overview only; garment boards are separate arrangements.',
+      'Indian Traditional Wear uses specified untucked kurta and sherwani pairings. The Silver-Gray Dupatta is optional with kurtas only. Registered owner-supplied worn photos are unchanged and apply only to their exact ordered outfit. Other photographic bases, masks and accessory composites are approximate. The pink upper ensemble is one fixed selection. The Diwali thumbnail and garment boards are separate.',
       'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',
       'The Konoha Leaf graphic full sleeve has both standalone hems and compatible owned open shackets only. No ordinary half-over-full or historical outer studies, cargo joggers, carpenter jeans or closed costume jackets are in its scope.',
       'Private-key aliases and retained or held older image versions are not additional covered outfit photographs.',
@@ -166,7 +177,7 @@ export function outfitImageCoverage(includeRetired = false) {
       'Pleated Joggers are a separate owned open-hem drawstring construction, not cargo joggers or denim. Ordinary long/half tops retain both legal hems; sweatshirts stay untucked; existing smooth-crew open-shacket and restricted half-over-full rules remain. Hoodie Fever and named cosplay recipes do not gain these bottoms. Grey has no supplied reference photograph.',
       'Carpenter jeans retain distinct constructions: reddish brown has owner-corrected relaxed / baggy straight legs and large front patch pockets; olive is wider with long panels and horizontal seams. When installed by Add clothing, muted blue-grey joins the relaxed straight family, not wide olive. Oversized half sleeves (both hems), crew-inner skater layers and every owned standalone untucked sweatshirt are scoped. No full sleeves alone, Henleys, shackets, hoodies, tucked sweatshirts or cosplay. Carpenter sweatshirt previews retain cargo-denim pockets, seams and leg geometry, not exact carpenter details. A black tank and tools in the style overview remain props.',
     ],
-    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, graphicTees: tops.filter(g => g.model === 'graphic-tee').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, mandarinShirts: mandarinTops().length, coloredShirts: coloredShirtTops().length, poloShirts: poloTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length },
+    inventory: { garments: wardrobe.length, tops: tops.length, longSleeves: longSleeves.length, halfSleeves: tops.filter(g => g.model === 'short-sleeve').length, graphicTees: tops.filter(g => g.model === 'graphic-tee').length, hoodies: hoodieTops().length, sweatshirts: sweatshirtTops().length, mandarinShirts: mandarinTops().length, coloredShirts: coloredShirtTops().length, poloShirts: poloTops().length, bottoms: allBottoms.length, outerwear: wardrobe.filter(g => g.category === 'outerwear').length, accessories: wardrobe.filter(g => g.category === 'accessory').length },
     summary: {
       garmentCombinations: groupedVariants.size,
       styledPhotoTarget: combinations.length,

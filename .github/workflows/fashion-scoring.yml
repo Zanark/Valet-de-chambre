@@ -72,6 +72,13 @@ jobs:
             echo 'This site revision is no longer current; no AI requests made.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          if [[ "$GITHUB_EVENT_NAME" == 'workflow_run' ]]; then
+            trailers="$(git log -1 --format=%B | git interpret-trailers --parse)"
+            if grep -Fxq 'Valet-Fashion-Scoring: manual' <<< "$trailers"; then
+              echo 'This release reserves scoring for manual dispatch; no AI requests made.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
           echo "source=$head" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         if: steps.admit.outputs.source != ''
