@@ -59,6 +59,27 @@ JS and CSS matched that source's build. The Scoring run still reported
 an external quota or rate limit separately. Neither the provider failure
 nor the five disclosed test exclusions relabels the successful deployment.
 
+## A loaded garment photograph can still fail its job
+
+A PNG that decodes is not necessarily a usable sticker. A cream rectangle can
+hide the Collection background, and a white outline does not make a wrinkled
+shacket look pressed. Check the actual bytes the Collection resolves, not an
+earlier source photo or a manifest field named `transparent`.
+
+Keep the source and the active thumbnail as different editions. The olive
+shacket correction retains the original photograph-derived editions and
+registers a pressed approximation under new paths and hashes. Its ribs, flap
+pockets and long sleeves still carry the garment's identity. The sticker
+changes what visitors see, not the date the garment joined Collection or which
+outfit ratings and exports belong to it. [S274]
+
+Use two gates: a pixel check for real alpha and a continuous white exterior,
+and a review of the exact hash-bound result for garment identity and pressing.
+A sleeve gap or necktie loop is not an error to paint shut. The new checks
+run on source and against what the static build will actually publish. They
+show which legacy editions are unchanged, rather than retroactively declaring
+their appearance approved. [S274]
+
 ## A correction can retire a picture without retiring someone's rating
 
 ### Public-only delivery supersedes the local-host plan

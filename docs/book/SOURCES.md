@@ -1,5 +1,26 @@
 # Source and claim register
 
+S274 records the Collection quality correction requested on 26 December.
+The shirt-shaped white contour is distinct from a pressed cloth appearance.
+`public/editorial/garments/sources/olive-ribbed-shacket-pressed-20261226.json`
+identifies the new studio approximation and the published prior inputs. The
+three current product manifests and `src/garment-product-revisions.json`
+preserve the historical sources and share the exact active routes. The
+replacement's actual cutout was reviewed; physical fit and cuff construction
+remain unverified. Other affected routes have their own workstream evidence.
+`src/collection-added.json` and `tests/collection-date-refresh.test.mjs` bind
+all 134 owned IDs to first successful Pages publications. The Spending CSS and
+its browser spec verify fixed media slots with tall and wide actual/fixture
+images. The two construction registries describe 120 Polo/full-button
+variants and seven exact Traditional model bases. Full Size Sherwani remains
+product-only. `scripts/check-collection-products.mjs` binds the active
+thumbnail route, visual receipt, source and built bytes; the visual review
+and numeric alpha/white-rim tests certify different conditions.
+The exact runnable source `2996763` qualified locally with 270 curated domain
+cases, 38 final Node guards, four raster regressions and the recorded scoped
+Edge runs. The 41 reviewed and 93 unchanged sources matched compiled bytes.
+The source was read back after the push. Snapshot status was not monitored.
+
 S263 records the 26 December Actions recovery: `.github/workflows/pages.yml`
 and `tests/onboard-workflow.test.mjs` distinguish matrix fail-fast from
 Playwright's per-shard stop rule; hosted 51906780113 shard 7 reports one real

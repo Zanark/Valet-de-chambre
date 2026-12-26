@@ -1,0 +1,37 @@
+# Correct Collection dates, product thumbnails and missing worn previews
+
+Status: IN_PROGRESS
+Milestone: Recent garments sort to the top, newly reviewed product thumbnails obey the presentation standard, and each supported requested style has an honest worn-preview route.
+Dependencies: Exact inventory and successful Pages history, immutable product references, native photographic bases and masks, and the Collection/Spending/release test lanes.
+Purpose: Correct the owner's reported regressions without changing wardrobe ownership, outfit identities, private data or permitted pairings.
+Tasks:
+- [x] Recover actual first-live dates for the complete owned inventory and verify the newest-first Collection sequence.
+- [x] Audit the 43 recent current thumbnails, including all Traditional Wear items and the olive shacket.
+- [x] Fix the 25 affected products that qualified, including all 12 Traditional Wear thumbnails and the pressed olive shacket. Validate the 16 recent products that needed no pixel changes.
+- [ ] Replace Gojo when a faithful pressed front/back product is possible. Grey Floral remains the exact owner-file exception.
+- [x] Verify all 120 Polo and full-button shirt variants have applicable photographic previews without replacing outfit boards.
+- [ ] Complete model preview coverage for all eight Traditional Wear pairs; seven are verified, Full Size Sherwani remains unpictured.
+- [x] Keep Spending thumbnails inside uniform frames for tall and wide products, including private overrides.
+- [x] Make thumbnail qualification fail closed for new and revised products before Pages can deploy.
+- [x] Qualify the combined source, preserve historical assets and update the living delivery book and journal.
+Acceptance criteria:
+- Use evidence of when a garment first went live, not when its thumbnail was replaced. Never fabricate a missing date.
+- A current new thumbnail has clean alpha transparency, a smooth white sticker edge, a realistic well-pressed garment without a person, and both exports resolve its exact revision. Natural seams, pleats and texture are not defects.
+- Use professional, distinct art direction for the eight requested Traditional Wear previews. Keep the Diwali style thumbnail separate; preserve the silver dupatta, exact bottoms and both Polo/collared hems. Reusable model templates do not imply exact physical fit or authorize new dedicated editorials.
+- Keep failed media visible, respect private image overrides, and do not claim publication or human acceptance without evidence.
+Completion evidence: Build, 270 curated domain cases, 38 final joined Node guards and four raster regressions passed. Scoped Edge runs passed 53 combined flows, a 25-case follow-up against the revised asset routes, and four Gold/Collection checks against the final outputs. The complete unchanged-plus-new Collection meets its integrity gate: 41 exact reviewed thumbnails and 93 verified unchanged routes. The two unresolved items stay open; no new frozen PDF or owner acceptance is implied.
+Completion log:
+- 2026-12-26 - Qualified source `2996763b2cc78df05aade58d285bdff0bd76c2d6` was normally pushed and read back. The eligible push triggered the Snapshot lane. Its run and live status were not checked under the trigger-only contract.
+- 2026-12-26 - All 12 Traditional Wear products now have qualified transparent and white-contour active editions. The Gold Accents upper is a reviewed pressed product approximation, not exact floral placement; the original crop remains intact. The release gate checks 41 recent reviewed paths and still verifies byte identity for 93 unchanged editions.
+- 2026-12-26 - The combined 25-case follow-up passed with the revised product routes and immutable photo/mask pins, including the actual tall Spending assets, the pressed shacket, latest sticker routes and both preview failure paths. Sixteen unchanged recent thumbnails also passed native appearance and the raster gate; their exact bytes are now reviewed rather than grandfathered.
+- 2026-12-26 - The combined production-browser run passes all 53 Collection, Spending, Traditional, Polo and full-button shirt cases. Twenty-four corrected default thumbnails pass the exact asset gate; original sources and all reviewed model photographs and masks hash-match.
+- 2026-12-26 - The combined native registry supplies twelve separate Polo and full-button shirt bases and twelve trouser masks for all 120 supported variants. Existing editorial art and the unchanged four-piece Business Casual portrait keep priority. The garment products remain separate from those worn previews.
+- 2026-12-26 - The recent thumbnail audit found 16 passes, 13 presentation defects and the unchanged owner-file exception for Grey Floral among 30 non-traditional items. Five graphic contour refinements preserve their exact prints. Three polos and four Business Casual products now have qualified cutouts; Mint was separately re-rendered to look pressed. Gojo remains unchanged because the existing angled source photographs do not establish both flat artwork layers for an accurate new pressed rendition.
+- 2026-12-26 - Spending's independent 3:4 media slot contains the actual tall tie and trouser images without stretching or crossing into the next row. Fourteen focused Edge cases passed, including mixed ratios, private data, visible failures and keyboard navigation.
+- 2026-12-26 - Seven Traditional Wear native model photographs and fourteen paired masks have exact reviewed hashes and separate garment-board routes. Full Size Sherwani has no qualified model base because the image tool did not return one; its garment board, rating and export remain available.
+- 2026-12-26 - Audited 158 Pages records: all 134 owned IDs have verified first-live dates, 37 added, and 11 earlier source bindings corrected without changing their dates. Four independent Edge ordering cases passed. Existing garment dates are not reset when artwork changes.
+- 2026-12-26 - Integrated the draft pixel and exact visual receipt gate for both release lanes, Clothing and reviewed qualification. Eleven Node checks and three raster cases pass. Unchanged historic editions are explicitly distinguished from newly reviewed current images.
+- 2026-12-26 - The pressed olive shacket's native artwork and 600x800 cutout were reviewed. The three active editions have new revisioned paths; their previous routes and bytes are retained. The current white contour and alpha pass the draft raster gate. Exact cuff and button geometry are still approximate.
+- 2026-12-26T19:29:42.234+05:30 - The owner reports incorrect ordering, missing transparency and sticker edges, and an unpressed shacket, then requests a permanent per-thumbnail guard. Follow-up requests add missing worn previews for Traditional Wear, Polo and Colored Shirts and the Spending card alignment.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/167

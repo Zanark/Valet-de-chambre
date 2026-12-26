@@ -2,6 +2,12 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living **S274** distinguishes the original garment photograph, the active
+white-contour thumbnail and the worn preview. A new product edition can
+change the picture without changing the original addition date or ratings.
+The source at `2996763` was pushed after local qualification; this workstream
+records the deployment trigger, not an observed live release.
+
 Living **S263** adds the Actions recovery to chapter 5: finishing a failed
 browser shard gives better evidence without weakening deployment. Dry runs
 do not compete for the publication queue. Website 51919557803 deployed

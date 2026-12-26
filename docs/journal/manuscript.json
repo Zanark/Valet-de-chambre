@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v255-actions-green-recovery",
+  "edition": "v256-collection-quality-recovery",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T14:02:26.7677423+05:30",
-  "scopeNote": "Living source records the Actions recovery, independently verified full Website deployment, exact browser exclusions and the unresolved Copilot inference limit. Older entries retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-26T21:23:11.9022049+05:30",
+  "scopeNote": "Living source records the Collection chronology, thumbnail and worn-preview repair through integrated production browser checks. Older entries retain their evidence cutoffs. No new frozen PDF, owner appearance acceptance or public deployment is implied.",
   "sources": [
+    {
+      "id": "collection-quality-recovery",
+      "path": "TODO/168_COLLECTION_QUALITY_RECOVERY.todo",
+      "description": "Original reported Collection, Spending and missing worn-preview defects, and the actual review, routing and publication evidence."
+    },
     {
       "id": "actions-green-recovery",
       "path": "TODO/167_ACTIONS_GREEN_RECOVERY.todo",
@@ -3243,6 +3248,27 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-collection-quality-recovery",
+      "when": "2026-12-26T19:29:42.234+05:30",
+      "heading": "The picture was there, but it was the wrong picture",
+      "paragraphs": [
+        "The owner sorted the wardrobe newest first and the new clothes were not at the top. Several traditional pieces arrived in the Collection as pale rectangles instead of transparent stickers. The olive shacket had an outline, but the fabric still looked wrinkled. In Spending the tall product photos stuck out into the next row. The images were loading; loading was not enough.",
+        "The distinction mattered again in The Look. The two black garments on the board were the right pieces, but the board was not a professional worn preview. Traditional Wear, Polo and the full-button shirts needed their own applicable photographs. The Diwali picture could still introduce Traditional Wear without standing in for the black or cyan set.",
+        "The first product correction made the olive shacket look pressed without erasing its ribs or swapping its identity. The new sticker has its own path and hash. The older product remains as source evidence, and the new cuffs are still a reconstruction rather than a measurement of the owner's garment.",
+        "The dates came from the successful Pages deployments, not the file timestamps. Thirty-seven garments had no recorded date. Bringing them back into their first-live cohorts put the latest plain tees first without making a new sticker look like a new purchase. The same discipline applied to the images: the release checks can verify transparency and a white exterior, but someone still has to inspect whether the fabric actually looks pressed.",
+        "In Spending, the remedy was a fixed photo slot rather than a shorter version of the tie. In the outfit viewer, it was the opposite: use a real full-length model and give it enough room. Twelve separate shirt-and-hem photos cover the existing Polo and full-button choices. Seven Traditional pairs have new photographic bases. Full Size Sherwani still has no qualified model photo, and the front and back Gojo artwork could not safely be reconstructed on a pressed flat shirt.",
+        "Gold Accents showed why a clean outline and a pressed garment had to be separate checks. Two faithful sleeve repairs left creases visible. A new pressed approximation kept the warm floral character without claiming every motif sat in its original place. The original crop remained intact. That gave all 12 Traditional product cards real transparent sticker editions without turning any of those images into a worn preview."
+      ],
+      "evidence": [{"sourceId": "collection-quality-recovery", "locator": "Owner's screenshots and the shacket product registration evidence"}],
+      "capabilities": [
+        {"state": "verified", "text": "The active pressed olive-shacket candidate has a native visual review and separate transparent and outlined lossless WebP editions. Historical source bytes remain available."},
+        {"state": "verified", "text": "All 134 first-live dates were verified. The combined production browser run passed 53 Collection, Spending and model-preview journeys."},
+        {"state": "verified", "text": "The new release gate checks source/build integrity, transparency and the exterior sticker for reviewed new or revised thumbnails. Visual pressing is a separate hash-bound attestation."},
+        {"state": "verified", "text": "Exact locally qualified source 2996763 was pushed and read back. The eligible push triggered Snapshot; its run and the live site were not checked."},
+        {"state": "limited", "text": "Full Size Sherwani still lacks a qualified worn preview. The Gojo pressing correction lacks a faithful flat-print source. No final public deployment or owner approval is implied."}
+      ]
+    },
     {
       "id": "vdc-actions-green-recovery",
       "when": "2026-12-26T11:35:49.110+05:30",

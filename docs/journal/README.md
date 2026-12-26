@@ -1,5 +1,12 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The picture was there, but it was the wrong picture
+
+The owner's screenshots exposed dates the gallery could not sort, rectangles
+where the stickers should have been, an olive shacket that looked crumpled
+and outfit boards standing in for requested worn previews. See
+`vdc-collection-quality-recovery`.
+
 ## 26 December 2026 - The next 54 checks never ran
 
 A green Snapshot and a red Website run looked contradictory until the
