@@ -56,4 +56,16 @@ export function fashionEvidence(outfit: Outfit) {
 
 export type FashionEvidence = ReturnType<typeof fashionEvidence>;
 
-export function fashionEvidenceRevision(evidence: FashionEvidence): string { return evidenceRevision(JSON.stringify(evidence)); }
+// Preserve the pre-rename fingerprints for these two display-only title changes.
+const evidenceNameAliases = new Map([
+  ['chainsaw-white-graphic-tee', { current: 'White Chainsaw Man graphic tee', baseline: 'White Chainsaw graphic tee' }],
+  ['green-red-lineart-graphic-tee', { current: 'Berserk White outline and red text', baseline: 'Black green / red line-art graphic tee' }],
+]);
+
+export function fashionEvidenceRevision(evidence: FashionEvidence): string {
+  const garments = evidence.garments.map(garment => {
+    const alias = evidenceNameAliases.get(garment.id);
+    return alias && garment.name === alias.current ? { ...garment, name: alias.baseline } : garment;
+  });
+  return evidenceRevision(JSON.stringify({ ...evidence, garments }));
+}

@@ -83,6 +83,27 @@ test('scoring scope derives active exact keys and binds palette, hem and ordered
   assert.throws(() => selectReviews(context, { garmentIds: 'not-actually-owned' }), /active scoring catalogue/);
 });
 
+test('only the two exact graphic tee renames preserve assessment revisions', () => {
+  const { load } = sourceLoader(root);
+  const { fashionEvidence, fashionEvidenceRevision } = load('fashion-evidence.ts');
+  const revisionFor = (evidence, topChange) => fashionEvidenceRevision({
+    ...evidence, garments: [{ ...evidence.garments[0], ...topChange }, ...evidence.garments.slice(1)],
+  });
+  const other = fashionEvidence(outfit);
+  for (const [topId, oldName, newName] of [
+    ['chainsaw-white-graphic-tee', 'White Chainsaw graphic tee', 'White Chainsaw Man graphic tee'],
+    ['green-red-lineart-graphic-tee', 'Black green / red line-art graphic tee', 'Berserk White outline and red text'],
+  ]) {
+    const evidence = fashionEvidence({ ...outfit, topId });
+    const revision = fashionEvidenceRevision(evidence);
+    assert.equal(revision, revisionFor(evidence, { name: oldName }), topId);
+    assert.equal(evidence.garments[0].name, newName);
+    assert.notEqual(revision, revisionFor(evidence, { color: '#000000' }));
+    assert.notEqual(revision, revisionFor(evidence, { name: `${newName} (edited)` }));
+    assert.notEqual(revisionFor(other, { name: oldName }), revisionFor(other, { name: newName }));
+  }
+});
+
 test('partial, fabricated, malformed or stale scoring results cannot replace the ledger', () => {
   const { maxima } = context;
   const response = (rows) => JSON.stringify({ reviews: rows });

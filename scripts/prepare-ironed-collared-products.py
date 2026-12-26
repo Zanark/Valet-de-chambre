@@ -1,4 +1,4 @@
-"""Package the two reviewed ironed shirt masters without outlines or fabric edits."""
+"""Reproduce historical editions of the two ironed shirts without changing active products."""
 
 import argparse
 from hashlib import sha256
@@ -52,16 +52,27 @@ def transparent_product(photo, identifier):
     return product.resize((600, 800), Image.Resampling.LANCZOS)
 
 
-def immutable_webp(image, path):
+def immutable_webp(image, path, assets):
     encoded = BytesIO()
     image.save(encoded, "WEBP", lossless=True, quality=100, method=6, exact=True)
     payload = encoded.getvalue()
-    if path.exists() and path.read_bytes() != payload:
-        raise ValueError(f"Immutable edition already contains different bytes: {path.name}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(payload)
-    return {"path": path.relative_to(ROOT / "public").as_posix(),
-            "sha256": sha256(payload).hexdigest(), "width": image.width, "height": image.height}
+    asset = {"path": path.relative_to(ROOT / "public").as_posix(), "sha256": sha256(payload).hexdigest()}
+    key = asset["path"].removeprefix("editorial/").removesuffix(".webp")
+    if key in assets and assets[key]["path"] != asset["path"]:
+        raise ValueError(f"Immutable revision already points to a different path: {key}")
+    # A published raster may be absent locally, but its registered hash still binds the URL.
+    if any(existing["path"] == asset["path"] and existing["sha256"] != asset["sha256"]
+           for existing in assets.values()):
+        raise ValueError(f"Immutable revision already records different bytes: {key}")
+    if path.exists():
+        if path.read_bytes() != payload:
+            raise ValueError(f"Immutable edition already contains different bytes: {path.name}")
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("xb") as output:
+            output.write(payload)
+    assets.setdefault(key, asset)
+    return {**asset, "width": image.width, "height": image.height}
 
 
 def main():
@@ -69,6 +80,10 @@ def main():
     parser.add_argument("--source", type=Path,
                         default=ROOT / ".local" / "garment-onboarding" / "ironed-shirts-20261225")
     args = parser.parse_args()
+    revisions_path = ROOT / "src" / "garment-product-revisions.json"
+    revisions = json.loads(revisions_path.read_text(encoding="utf-8"))
+    assets = revisions["assets"]
+    asset_count = len(assets)
     entries = []
     for identifier, filename in SOURCES.items():
         source = args.source / filename
@@ -84,24 +99,13 @@ def main():
             if name != "opaque":
                 directory /= name
             suffix = f"{REVISION}-clean-v3" if name == "transparent" else REVISION
-            editions[name] = immutable_webp(image, directory / f"{identifier}-{suffix}.webp")
+            editions[name] = immutable_webp(image, directory / f"{identifier}-{suffix}.webp", assets)
         entries.append({"id": identifier, "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
                         "revision": REVISION, "width": 600, "height": 800,
                         "limits": LIMITS, "editions": editions})
-    manifest_path = ROOT / "src" / "collared-shirts-products.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    by_id = {entry["id"]: entry for entry in entries}
-    manifest["garments"] = [by_id.pop(entry["id"], entry) for entry in manifest["garments"]]
-    manifest["garments"].extend(by_id.values())
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    revisions_path = ROOT / "src" / "garment-product-revisions.json"
-    revisions = json.loads(revisions_path.read_text(encoding="utf-8"))
-    for entry in entries:
-        for edition in entry["editions"].values():
-            key = edition["path"].removeprefix("editorial/").removesuffix(".webp")
-            revisions["assets"][key] = {"path": edition["path"], "sha256": edition["sha256"]}
-    revisions_path.write_text(json.dumps(revisions, indent=2) + "\n", encoding="utf-8")
-    receipt = {**manifest, "garments": entries, "sources": [
+    if len(assets) != asset_count:
+        revisions_path.write_text(json.dumps(revisions, indent=2) + "\n", encoding="utf-8")
+    receipt = {"schemaVersion": 1, "garments": entries, "limits": LIMITS, "sources": [
         {"file": filename, "sha256": sha256((args.source / filename).read_bytes()).hexdigest()}
         for filename in SOURCES.values()
     ]}
