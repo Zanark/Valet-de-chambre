@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { fashionDirections } from '../../src/fashion';
 import { initialLife } from '../../src/life';
 import { outfitKey, wardrobe } from '../../src/wardrobe';
@@ -101,6 +101,7 @@ test('legacy olive-layer records retain their exact pieces and style identity in
 });
 
 test('personal ratings edit, cancel, remove and persist across random and reopened saved outfits independently of AI', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   await expect(current(page)).toBeEnabled();
   await page.locator('[data-nav=random]').click();
@@ -109,13 +110,21 @@ test('personal ratings edit, cancel, remove and persist across random and reopen
   const random = page.locator('#random-result button.personal-rating');
   const score = await page.locator('#random-result .fashion-score').getAttribute('data-score');
   const key = await random.getAttribute('data-personal-rating');
+  const expectUnchangedAssessment = async (badge: Locator) => {
+    if (score !== null) {
+      await expect(badge).toHaveAttribute('data-score', score);
+    } else {
+      await expect(badge).not.toHaveAttribute('data-score');
+      await expect(badge).toContainText('Editorial assessment pending');
+    }
+  };
   await random.click();
   await expect(dialog(page).locator('input:checked')).toHaveCount(0);
   await expect(dialog(page).getByRole('button', { name: 'Save my rating' })).toBeDisabled();
   await rate(page, 1);
   await expect(dialog(page)).toBeHidden();
   await expect(random).toContainText('1/5'); await expect(random).toBeFocused();
-  await expect(page.locator('#random-result .fashion-score')).toHaveAttribute('data-score', score!);
+  await expectUnchangedAssessment(page.locator('#random-result .fashion-score'));
   await page.locator('#random-open').click();
   await expect(current(page)).toHaveAttribute('data-personal-rating', key!);
   await expect(current(page)).toContainText('1/5');
@@ -137,7 +146,7 @@ test('personal ratings edit, cancel, remove and persist across random and reopen
   await expect(dialog(page)).toBeHidden(); await expect(current(page)).toContainText('Rate outfit');
   await page.reload(); await enter(page);
   await expect(current(page)).toBeEnabled(); await expect(current(page)).toContainText('Rate outfit');
-  await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score', score!);
+  await expectUnchangedAssessment(page.locator('#look-rating .fashion-score'));
 });
 
 test('one layered style keeps cargo and denim ratings, saves and AI scores independent', async ({ page }) => {
