@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { coloredShirtBottoms, coloredShirtTops, getGarment, outfitKey, outfitMode, validOutfit, wardrobe } from '../src/wardrobe';
-import { collaredShirtIds, collaredShirtsEdition } from '../src/collared-shirts-data';
+import { collaredShirtIds, collaredShirtsEdition, floralCollaredShirtId } from '../src/collared-shirts-data';
 import contract from '../src/collared-shirts-contract.json';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { photographicPreviewPending, photoTemplateFor } from '../src/outfit-template';
 import { combinationRequest } from '../src/collection-builder';
-import { fashionReview } from '../src/fashion-score';
+import { fashionReview, fashionReviewIfAvailable } from '../src/fashion-score';
 import { garmentCollectionType } from '../src/collection-filters';
 import { assessPurchase } from '../src/life';
 import { garmentImageName } from '../src/garment-art';
@@ -29,7 +29,8 @@ describe('full-button Business Casual integration', () => {
       expect(outfitKey({ ...look, tuck: 'untucked' })).toBe(`${topId}--${bottomId}--untucked`);
       expect(validOutfit({ ...look, layered: true })).toBe(false);
       expect(validOutfit({ ...look, outerId: 'charcoal-half-sleeve' })).toBe(false);
-      expect(fashionReview(look)?.edition).toBe(collaredShirtsEdition);
+      if (topId === floralCollaredShirtId) expect(fashionReviewIfAvailable(look, false)).toBeNull();
+      else expect(fashionReview(look).edition).toBe(collaredShirtsEdition);
     }
     for (const topId of collaredShirtIds) for (const bottom of wardrobe.filter(item =>
       item.model === 'cargo-jogger' || item.model === 'pleated-jogger')) {
@@ -85,9 +86,14 @@ describe('full-button Business Casual integration', () => {
         'https://zanark.github.io/Valet-de-chambre/', undefined, look);
       expect(request.selection.garmentIds).toEqual([look.topId, look.bottomId]);
       expect(request.selection.requestedHem).toBe(tuck);
-      expect(request.assessment?.edition).toBe(collaredShirtsEdition);
       expect(request.template).toBeNull();
-      expect(request.selection.pieces[0].reference.kind).toContain('AI-generated ironed');
+      if (topId === floralCollaredShirtId) {
+        expect(request.assessment).toEqual(fashionReviewIfAvailable(look));
+        expect(request.selection.pieces[0].reference.kind).toContain('Exact owner-supplied');
+      } else {
+        expect(request.assessment?.edition).toBe(collaredShirtsEdition);
+        expect(request.selection.pieces[0].reference.kind).toContain('AI-generated ironed');
+      }
       expect(request.selection.pieces[0].reference).toMatchObject({
         repositoryPath: `public/${editions.outlined.path}`,
         url: `https://zanark.github.io/Valet-de-chambre/${editions.outlined.path}?v=${editions.outlined.sha256.slice(0, 12)}`,

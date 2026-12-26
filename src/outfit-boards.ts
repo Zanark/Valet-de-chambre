@@ -1,5 +1,5 @@
 import { editorialAsset } from './editorial-assets';
-import { garmentImageName } from './garment-art';
+import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
 import { outfitCatalogue, outfitComposition } from './outfit-catalogue';
@@ -23,7 +23,7 @@ export function outfitBoard(recipe: OutfitBoardRecipe, photoFor: (id: string) =>
       const local = photoFor(id);
       const garment = getGarment(id);
       const role = index === recipe.garmentIds.length - 1 ? 'Trousers' : recipe.garmentIds.length === 3 ? index === 0 ? 'Inner' : 'Outer' : 'Top';
-      return `<span class="board-piece" data-board-piece="${id}"><span class="board-piece-photo image-frame"><img src="${local ?? editorialAsset(garmentImageName(id))}" alt="${local ? 'Your local garment photograph' : 'Generated product approximation'}: ${garment.name}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${garment.name}. No substitute used.</span></span><span class="board-piece-role">${role}</span>${compact ? '' : `<strong>${garment.name}</strong>`}</span>`;
+      return `<span class="board-piece" data-board-piece="${id}"><span class="board-piece-photo image-frame"><img src="${local ?? editorialAsset(garmentImageName(id))}" alt="${local ? 'Your local garment photograph' : garmentPhotoDescription(id)}: ${garment.name}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${garment.name}. No substitute used.</span></span><span class="board-piece-role">${role}</span>${compact ? '' : `<strong>${garment.name}</strong>`}</span>`;
     }).join('')}
     <span class="board-hem">${recipe.styling ?? (recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling')}</span>
   </span>`;

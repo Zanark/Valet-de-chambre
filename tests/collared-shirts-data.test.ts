@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { Garment } from '../src/wardrobe';
-import { collaredShirtBottomAllowed, collaredShirtEntries, collaredShirtProducts, isFullButtonCollaredShirt } from '../src/collared-shirts-data';
+import { collaredShirtBottomAllowed, collaredShirtEntries, collaredShirtProducts, floralCollaredShirtId, isFullButtonCollaredShirt } from '../src/collared-shirts-data';
 import contract from '../src/collared-shirts-contract.json';
 import { fullButtonCollaredPreviewMetadata, fullButtonCollaredPreviewPending } from '../src/collared-shirts-preview';
 
 describe('full-button collared shirt scope', () => {
-  it('admits exactly the two owned full-button constructions without admitting popovers or shackets', () => {
+  it('admits the owned full-button shirts without admitting popovers or shackets', () => {
     for (const product of collaredShirtProducts) {
       expect(isFullButtonCollaredShirt(product)).toBe(true);
       expect(isFullButtonCollaredShirt({ ...product, id: 'deep-black-collared-popover-shirt', model: 'collared-popover-shirt' })).toBe(false);
@@ -34,6 +34,11 @@ describe('full-button collared shirt scope', () => {
     for (const entry of collaredShirtEntries) {
       const expected = contract.bottomIdsAtReview.flatMap(bottom =>
         [`${entry.garment.id}--${bottom}`, `${entry.garment.id}--${bottom}--untucked`]);
+      if (entry.garment.id === floralCollaredShirtId) {
+        expect(entry.compositions).toEqual({});
+        expect(Object.keys(entry.pendingRecommendations!).sort()).toEqual(expected.sort());
+        continue;
+      }
       expect(Object.keys(entry.compositions).sort()).toEqual(expected.sort());
       for (const [key, row] of Object.entries(entry.compositions)) {
         expect(row.assessment.points).toHaveLength(5);

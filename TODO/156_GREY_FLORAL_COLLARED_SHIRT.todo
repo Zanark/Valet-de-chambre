@@ -1,0 +1,20 @@
+# Add the Grey floral collared shirt
+
+Status: IN_PROGRESS
+Milestone: One owned Business Casual shirt with the approved product photo and 22 exact denim-and-hem choices.
+Dependencies: 152 Full-button collared shirts; simplified Styles selectors; independent Fashion Scoring Action.
+Purpose: Add the full-button Grey floral collared shirt without replacing the owner's image or implying a worn preview exists.
+Tasks:
+- [x] Register the shirt with upright florals, a pointed spread collar, a full button placket, unrolled full sleeves and unknown size and fibre.
+- [x] Use the approved, fully opaque 864 × 1152 PNG unchanged on product surfaces and in both exports; retain local photo overrides.
+- [x] Offer eleven exact owned denim partners in both hems through Styles, All outfits and Compare; retain exact rating keys.
+- [x] Admit all 22 keys to the separate Fashion Scoring Action without authoring or inheriting points.
+- [x] Verify the build and exact desktop, phone and missing-image behavior.
+- [ ] Retain independent full qualification and public verification as follow-up, not part of the trigger-only handoff.
+Acceptance criteria: One unchanged product asset, eleven ordered pairs and 22 exact standalone hems. No joggers, layering, rolled variants, substitute worn photographs or new dedicated editorials. In a model slot, state the limitation rather than hiding a failure.
+Completion evidence: Production build and three exact Edge cases passed. The desktop and phone cases checked both hems for every denim partner, exact Styles selection, rating persistence, boards, Compare and both exports; the failure case checked the visible missing-image message. The approved PNG SHA-256 is `dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10`.
+Completion log:
+- 2026-12-26T05:38:43.450+05:30 - The owner requests this shirt. They reject the generated product and both model candidates and supply the only approved product image.
+- 2026-12-26 - Styles goes first. The local floral build and scoped cases pass. The authorized floral handoff is a source push to trigger Snapshot, without checking deployment.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/155

@@ -1,7 +1,7 @@
 import { wardrobe } from './wardrobe';
 import { collectionTypes, garmentCollectionType } from './collection-filters';
 import { editorialAsset } from './editorial-assets';
-import { garmentImageName } from './garment-art';
+import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { formatInr, spendingSummary, type Spending } from './spending';
 import './spending.css';
 
@@ -47,7 +47,7 @@ export function spendingView(spending: Spending, selected: string, category: str
       const tag = spending[item.id], local = photoFor(item.id);
       return `<article class="spending-piece" data-spending-piece="${item.id}">
         <button type="button" data-action="tag-spending" data-id="${item.id}" aria-pressed="${item.id === garment.id}">
-          <span class="spending-photo image-frame"><img src="${escape(local ?? editorialAsset(garmentImageName(item.id)))}" alt="${local ? 'Your local garment photograph' : 'Generated product approximation'}: ${escape(item.name)}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${escape(item.name)}. No substitute used.</span></span>
+          <span class="spending-photo image-frame"><img src="${escape(local ?? editorialAsset(garmentImageName(item.id)))}" alt="${local ? 'Your local garment photograph' : garmentPhotoDescription(item.id)}: ${escape(item.name)}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${escape(item.name)}. No substitute used.</span></span>
           <strong>${escape(item.name)}</strong><span>${!readable ? 'Cost unavailable' : tag?.amountInr === undefined ? 'Cost unknown' : formatInr(Math.round(tag.amountInr * 100))}</span><span>${item.id === garment.id ? 'Selected · edit above' : 'Tag this piece'}</span>
         </button>${readable && tag?.shoppingUrl ? `<a href="${escape(tag.shoppingUrl)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Shopping link for ${escape(item.name)} (new tab)</a>` : ''}
       </article>`;

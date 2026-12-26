@@ -503,6 +503,22 @@
     "garments/back/garuda-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-back.webp",
       "sha256": "d5db159612cf1f070acc0cb56965fd5e19023593a1758560c79bd66ee77c4e1a"
+    },
+    "garments/grey-floral-collared-shirt-owner-v1": {
+      "path": "editorial/garments/grey-floral-collared-shirt-owner-v1.png",
+      "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10"
+    },
+    "garments/grey-floral-collared-shirt": {
+      "path": "editorial/garments/grey-floral-collared-shirt-owner-v1.png",
+      "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10"
+    },
+    "garments/outlined/grey-floral-collared-shirt": {
+      "path": "editorial/garments/grey-floral-collared-shirt-owner-v1.png",
+      "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10"
+    },
+    "garments/transparent/grey-floral-collared-shirt": {
+      "path": "editorial/garments/grey-floral-collared-shirt-owner-v1.png",
+      "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10"
     }
   },
   "receipts": [

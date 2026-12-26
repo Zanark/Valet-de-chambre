@@ -1,6 +1,7 @@
 import './style.css';
 import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { blueIvoryCheckId } from './blue-ivory-check';
+import { floralCollaredShirtId } from './collared-shirts-data';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, trouserKind, type FashionDirection, type TrouserKind } from './fashion';
@@ -23,7 +24,7 @@ import navigation from './navigation.json' with { type: 'json' };
 import { setupTutorial } from './tutorial';
 import { setupThemeToggle } from './theme-toggle';
 import { editorialAsset as asset } from './editorial-assets';
-import { garmentImageName } from './garment-art';
+import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
@@ -62,7 +63,7 @@ const studioLayers = '<div class="studio-backdrop" aria-hidden="true"></div><div
 const garmentPhoto = (id: string): string => tools?.photoFor(id)
   ? `<span class="image-frame"><img src="${tools.photoFor(id)}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`
   : photograph(garmentImageName(id), wardrobe.some(garment => garment.id === id)
-    ? graphicTeeIds.has(id) ? graphicTeeImageAlt(id) : `Generated realistic garment-only product image: ${getGarment(id).name}`
+    ? graphicTeeIds.has(id) ? graphicTeeImageAlt(id) : `${garmentPhotoDescription(id)}: ${getGarment(id).name}`
     : `Historical styling reference: ${getGarment(id).name}`, 'loading="lazy" width="600" height="800"', '',
     wardrobe.some(item => item.id === id) ? 'garment-product' : '');
 let preferences: Preferences;
@@ -607,7 +608,9 @@ function renderOutfit(): void {
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
     : mode === 'mandarin' ? 'Mandarin collar full sleeve shirt, standalone untucked only. Selected denim or Pleated Joggers; no cargo joggers or layers. Reused photographic construction and fit remain approximate.'
     : mode === 'colored-shirts' ? getGarment(look.topId).model === 'collared-shirt'
-      ? 'Business Casual: standalone full-button spread-collar shirt, both hems. Checked shirt uses ordinary buttons; washed-blue cotton uses press-stud snaps, two flap pockets and orange stitching. Owned plain jeans, cargo denim or carpenter jeans only; no joggers or layers. Model preview unavailable: no qualified full-button spread-collar base; garment boards remain arrangements.'
+      ? look.topId === floralCollaredShirtId
+        ? 'Business Casual: upright grey florals, full-length button placket and unrolled long sleeves. Tucked or untucked with plain, cargo or carpenter jeans. Your supplied shirt image is unchanged; no model photograph is shown.'
+        : 'Business Casual: standalone full-button spread-collar shirt, both hems. Checked shirt uses ordinary buttons; washed-blue cotton uses press-stud snaps, two flap pockets and orange stitching. Owned plain jeans, cargo denim or carpenter jeans only; no joggers or layers. Model preview unavailable: no qualified full-button spread-collar base; garment boards remain arrangements.'
       : 'Business Casual: standalone spread-collar three-button short-placket popover, both hems. Jeans/trousers only; no joggers or layers. Unchanged deep-black shirt; selected cargo/carpenter geometry remains approximate in the straight-denim preview.'
     : mode === 'sweatshirt' ? `Crew sweatshirt, untucked. ${getGarment(look.bottomId).model === 'carpenter-jeans' ? 'Carpenter jeans; preview retains cargo-denim pockets and geometry' : getGarment(look.bottomId).model === 'pleated-jogger' ? 'Open-hem Pleated Joggers' : 'Cargo joggers or cargo jeans'}. No layers.`
     : mode === 'layered' ? 'Half sleeve over full sleeve.'

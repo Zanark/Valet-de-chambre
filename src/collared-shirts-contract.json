@@ -24,7 +24,7 @@
   "bottomModels": ["jeans", "carpenter-jeans"],
   "denimCargo": { "model": "cargo", "texture": "denim" },
   "layers": false,
-  "limits": "Two explicitly owned standalone spread-collar full-button-through shirts within existing Business Casual, not shackets, new style families or the legacy three-button short-placket popover. Black/white checks use ordinary buttons; washed-blue denim-looking cotton uses press-stud snaps, two flap chest pockets and orange contrast stitching. Both normal hems; owned plain jeans, cargo denim and carpenter jeans only. No joggers, layers, open-outer recipes or inferred ownership. Size, fibre except owner-confirmed blue cotton, fabric weight, dimensions and personal fit unknown.",
+  "limits": "Owned standalone spread-collar full-button-through shirts within Business Casual, not shackets or the legacy three-button short-placket popover. Black/white checks use ordinary buttons; washed-blue cotton uses snaps, flap pockets and orange contrast stitching; grey floral uses dark buttons with upright flowers and full, unrolled sleeves. Both hems with plain jeans, cargo denim or carpenter jeans only. No joggers or layers. Size, fibre except owner-confirmed blue cotton, fabric weight, dimensions and personal fit unknown.",
   "preview": {
     "status": "blocked-no-qualified-full-button-base",
     "family": null,

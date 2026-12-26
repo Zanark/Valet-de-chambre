@@ -88,9 +88,12 @@ def main():
         entries.append({"id": identifier, "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
                         "revision": REVISION, "width": 600, "height": 800,
                         "limits": LIMITS, "editions": editions})
-    manifest = {"schemaVersion": 1, "garments": entries, "limits": LIMITS}
-    (ROOT / "src" / "collared-shirts-products.json").write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    manifest_path = ROOT / "src" / "collared-shirts-products.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    by_id = {entry["id"]: entry for entry in entries}
+    manifest["garments"] = [by_id.pop(entry["id"], entry) for entry in manifest["garments"]]
+    manifest["garments"].extend(by_id.values())
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     revisions_path = ROOT / "src" / "garment-product-revisions.json"
     revisions = json.loads(revisions_path.read_text(encoding="utf-8"))
     for entry in entries:
@@ -98,7 +101,7 @@ def main():
             key = edition["path"].removeprefix("editorial/").removesuffix(".webp")
             revisions["assets"][key] = {"path": edition["path"], "sha256": edition["sha256"]}
     revisions_path.write_text(json.dumps(revisions, indent=2) + "\n", encoding="utf-8")
-    receipt = {**manifest, "sources": [
+    receipt = {**manifest, "garments": entries, "sources": [
         {"file": filename, "sha256": sha256((args.source / filename).read_bytes()).hexdigest()}
         for filename in SOURCES.values()
     ]}

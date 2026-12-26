@@ -16,7 +16,7 @@ import blueIvoryStyle from './blue-ivory-check-style.json' with { type: 'json' }
 import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
-import { fullButtonCollaredPreviewPending, fullButtonCollaredPreviewLimits } from './collared-shirts-preview';
+import { collaredPreviewLimit, fullButtonCollaredPreviewPending } from './collared-shirts-preview';
 import { graphicTeeArtwork, graphicTeePreviewIssue, graphicTeePreviewPending, graphicTeePreviewLimits, graphicTeeTemplateRoute } from './graphic-tees-preview';
 import { compositeGraphicPrint } from './graphic-print-composite';
 
@@ -233,7 +233,7 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
     return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${graphicTeePreviewIssue(recipe)}</small></span>`;
   }
   if (fullButtonCollaredPreviewPending(recipe)) {
-    return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${fullButtonCollaredPreviewLimits}</small></span>`;
+    return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${collaredPreviewLimit(recipe.garmentIds[0])}</small></span>`;
   }
   if (photographicPreviewPending(recipe)) {
     return '<span class="style-preview-pending" role="status"><strong>Tucked model preview not available.</strong><small>The selected garment board, tucked styling, assessment and private rating remain available. The untucked photograph is not substituted.</small></span>';
@@ -252,7 +252,7 @@ export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (recipe.images) return '';
   if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewIssue(recipe)}</span>`;
   if (graphicTeeTemplateRoute(recipe)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
-  if (fullButtonCollaredPreviewPending(recipe)) return `<span class="template-construction-note">${fullButtonCollaredPreviewLimits}</span>`;
+  if (fullButtonCollaredPreviewPending(recipe)) return `<span class="template-construction-note">${collaredPreviewLimit(recipe.garmentIds[0])}</span>`;
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
   if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) return `<span class="template-construction-note">${oliveCheckStyle.limits}</span>`;
   if (recipe.garmentIds.includes(blueIvoryCheckId)) return `<span class="template-construction-note">${blueIvoryStyle.limits}</span>`;

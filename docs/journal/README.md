@@ -1,5 +1,15 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The flowers stayed upright
+
+The owner rejected the generated shirt and both worn previews. Their
+replacement already showed the flowers, full placket and unrolled sleeves
+the way they wanted. The wardrobe keeps that precise file and its background
+instead of cutting it out, and leaves the worn preview visibly unavailable.
+
+There are still 22 distinct outfits to pick, rate and export. See
+`vdc-grey-floral` in the living manuscript; no new PDF was rendered.
+
 ## 26 December 2026 - Garuda's wings made it into the wardrobe
 
 The two-sided reference already showed the garment clearly. Instead of making

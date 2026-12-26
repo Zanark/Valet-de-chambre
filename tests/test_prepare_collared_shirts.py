@@ -17,6 +17,9 @@ class CollaredShirtProducts(unittest.TestCase):
     def test_public_editions_are_bound_to_reviewed_ironed_rasters_not_private_sources(self):
         manifest = json.loads((ROOT / "src" / "collared-shirts-products.json").read_text(encoding="utf-8"))
         for garment in manifest["garments"]:
+            if garment.get("fixedPhotograph"):
+                self.assertEqual(len({edition["path"] for edition in garment["editions"].values()}), 1)
+                self.assertEqual(len({edition["sha256"] for edition in garment["editions"].values()}), 1)
             self.assertEqual(garment["editions"]["outlined"], garment["editions"]["transparent"])
             for name, edition in garment["editions"].items():
                 path = ROOT / "public" / edition["path"]
@@ -24,13 +27,16 @@ class CollaredShirtProducts(unittest.TestCase):
                 with Image.open(path) as image:
                     self.assertEqual(image.size, (edition["width"], edition["height"]))
                     self.assertEqual(len(image.getexif()), 0)
-                    if name == "outlined":
+                    if garment.get("fixedPhotograph"):
+                        self.assertEqual(image.format, "PNG")
+                        self.assertEqual(image.getchannel("A").getextrema(), (255, 255))
+                    elif name == "outlined":
                         self.assertIn("A", image.getbands())
                         alpha = image.getchannel("A")
                         self.assertEqual(alpha.getpixel((image.width // 2, image.height // 2)), 255)
                         left, top, right, bottom = alpha.getbbox()
                         self.assertTrue(0 < left < right < image.width and 0 < top < bottom < image.height)
-            self.assertIn("AI-generated ironed", garment["method"])
+            self.assertIn("Exact owner-supplied" if garment.get("fixedPhotograph") else "AI-generated ironed", garment["method"])
         self.assertNotIn("copilot-image-", json.dumps(manifest))
 
     def test_wrong_overview_dimensions_are_rejected_instead_of_publishing_a_rectangle(self):

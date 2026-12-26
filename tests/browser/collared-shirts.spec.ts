@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { collaredShirtIds, collaredShirtsEdition } from '../../src/collared-shirts-data';
+import { collaredShirtIds, collaredShirtsEdition, floralCollaredShirtId } from '../../src/collared-shirts-data';
 import contract from '../../src/collared-shirts-contract.json' with { type: 'json' };
 import products from '../../src/collared-shirts-products.json' with { type: 'json' };
+import { fashionAutomationRubric } from '../../src/fashion-evidence';
+import { getGarment } from '../../src/wardrobe';
 import { choosePieces, click, enter, openOptions, openStyle, openTools, tool } from './viewport-helpers';
 
 function cutoutUrl(id: string): string {
@@ -21,7 +23,13 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     const bottomIds = await style.locator('[data-gallery-bottom=colored-shirts] option').evaluateAll(options =>
       options.map(option => (option as HTMLOptionElement).value));
     expect(bottomIds.sort()).toEqual([...contract.bottomIdsAtReview].sort());
-    await choosePieces(page, topId, 'deep-black-straight-jeans');
+    if (topId === floralCollaredShirtId) {
+      await style.getByRole('combobox', { name: 'Top', exact: true }).selectOption(topId);
+      await style.getByRole('combobox', { name: 'Bottom', exact: true }).selectOption('deep-black-straight-jeans');
+      const card = style.locator('[data-use-style=colored-shirts]');
+      await expect(card).toHaveAttribute('data-outfit-key', `${topId}--deep-black-straight-jeans`);
+      await click(page, card);
+    } else await choosePieces(page, topId, 'deep-black-straight-jeans');
     await expect(page.locator(`#garments [data-garment="${topId}"] img`))
       .toHaveAttribute('src', cutoutUrl(topId));
     await page.locator('.panel-tabs [data-panel=preview]').click();
@@ -29,6 +37,12 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
       .toHaveAttribute('src', cutoutUrl(topId));
     await expect(page.locator('#look-photo')).toContainText(/model preview (unavailable|not available)/i);
     await expect(page.locator('#look-photo canvas')).toHaveCount(0);
+    if (topId === floralCollaredShirtId) {
+      await expect(page.locator('#current-description')).toContainText('unrolled long sleeves');
+      const raster = page.locator(`#selected-look [data-selected-piece="${topId}"] img`);
+      await expect(raster).toHaveAttribute('alt', /Owner-supplied garment image/);
+      await expect.poll(() => raster.evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([864, 1152]);
+    }
     await click(page, page.locator('#look-rating button.personal-rating'));
     await page.locator('#personal-rating-dialog input[value="4"]').check();
     await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
@@ -66,10 +80,13 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     const request = JSON.parse(await readFile((await (await pendingRequest).path())!, 'utf8'));
     expect(request.selection.garmentIds).toEqual([topId, 'deep-black-carpenter-jeans']);
     expect(request.selection.requestedHem).toBe('tucked');
-    expect(request.assessment.edition).toBe(collaredShirtsEdition);
+    if (topId === floralCollaredShirtId) {
+      expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
+    } else expect(request.assessment.edition).toBe(collaredShirtsEdition);
     expect(request.template).toBeNull();
     expect(request.modelPreview.status).toBe('blocked-no-qualified-full-button-base');
-    expect(request.selection.pieces[0].reference.kind).toContain('AI-generated ironed');
+    expect(request.selection.pieces[0].reference.kind)
+      .toContain(topId === floralCollaredShirtId ? 'Exact owner-supplied' : 'AI-generated ironed');
     const reference = new URL(request.selection.pieces[0].reference.url);
     expect(reference.pathname + reference.search).toBe(cutoutUrl(topId));
     await click(page, page.locator('#board-close'));
@@ -80,14 +97,15 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     expect(handoff.inventory.find((garment: { id: string }) => garment.id === topId).model).toBe('collared-shirt');
     const choices = handoff.outfitChoices.filter((choice: { outfit: { topId: string } }) => choice.outfit.topId === topId);
     expect(choices).toHaveLength(expected.length);
-    expect(choices.every((choice: { fashionAssessment: { edition: string } }) =>
-      choice.fashionAssessment.edition === collaredShirtsEdition)).toBe(true);
+    expect(choices.every((choice: { fashionAssessment: { edition: string } | null }) => topId === floralCollaredShirtId
+      ? choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric
+      : choice.fashionAssessment?.edition === collaredShirtsEdition)).toBe(true);
     expect(handoff.imageCoverage.combinations.filter((entry: { garmentIds: string[] }) => entry.garmentIds[0] === topId))
       .toHaveLength(expected.length);
   });
 }
 
-test('full-button shirt cards in Tools Spending use cutouts with transparent margins', async ({ page }) => {
+test('full-button shirt cards in Tools Spending preserve each supplied image or cutout', async ({ page }) => {
   await page.goto('./'); await enter(page);
   await openTools(page); await tool(page, 'spending');
   await page.locator('#spending-category').selectOption('colored-shirts');
@@ -108,7 +126,7 @@ test('full-button shirt cards in Tools Spending use cutouts with transparent mar
         context.getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data[3],
       ];
     });
-    expect(alpha).toEqual([0, 255]);
+    expect(alpha).toEqual(topId === floralCollaredShirtId ? [255, 255] : [0, 255]);
   }
 });
 
@@ -116,7 +134,7 @@ for (const topId of collaredShirtIds) test(`${topId} onboarding missing photogra
   await page.route(url => url.pathname + url.search === cutoutUrl(topId), route => route.abort());
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();
-  await page.locator('#search').fill(topId === collaredShirtIds[0] ? 'checked collared' : 'cotton snap');
+  await page.locator('#search').fill(getGarment(topId).name);
   const card = page.locator(`[data-garment="${topId}"]`);
   await expect(card.locator('.image-failure')).toBeVisible();
   await expect(card.locator('.image-failure')).toContainText('Image unavailable');

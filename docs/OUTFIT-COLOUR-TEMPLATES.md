@@ -106,6 +106,13 @@ is in the garment product reference only. The same 24 bottoms and six
 eligible crew inners give 168 exact looks. They enter the Scoring Action
 without copying another tee's assessment or producing dedicated editorials.
 
+The Grey floral collared shirt is a product-only exception in Business Casual.
+Collection, selected pieces, garment boards and export references resolve to
+the same owner-approved 864 × 1152 PNG, including its opaque studio background.
+It is not a worn preview or a cutout. The eleven denim partners each have
+distinct tucked and untucked choices for personal ratings. No model template
+is substituted, and the 22 exact choices enter the independent Scoring Action.
+
 The browser decodes a photograph and its masks, measures masked luminance,
 and applies the selected garment colour while retaining photographic shading.
 Pixels outside all masks stay exactly unchanged. Smooth-layer masks separate

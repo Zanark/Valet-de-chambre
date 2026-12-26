@@ -962,6 +962,16 @@ run49920906755,21 units,31 Chromium cases and Pages. Two focused independent
 public Edge cases and12 exact resource comparisons pass. No new visual/PDF
 review or owner acceptance is inferred from those checks.
 
+**S263 — One approved PNG, 22 independent floral keys (26 December 2026).**
+`src/collared-shirts-data.ts`, `src/collared-shirts-products.json`,
+`src/collared-shirts-preview.ts`, and `tests/browser/collared-shirts.spec.ts`
+bind one unchanged owner-supplied product to eleven standalone denim partners
+and two distinct hems per partner. The production build and three exact Edge
+checks covered both desktop and phone, ratings, boards, both export routes and
+the missing-image notice. There is no worn model substitution, no authored
+fashion score in this change, and no public delivery or new book edition
+qualification from these checks. See `TODO/156_GREY_FLORAL_COLLARED_SHIRT.todo`.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

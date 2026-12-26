@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v243-garuda",
+  "edition": "v244-grey-floral",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T05:28:53.6841161+05:30",
-  "scopeNote": "Living source through the Garuda source push on 26 December 2026. Older entries retain their evidence cutoffs. No new dedicated editorial, complete qualification, public verification, owner appearance approval or frozen PDF is implied.",
+  "cutoff": "2026-12-26T06:13:55.7069210+05:30",
+  "scopeNote": "Living source through scoped Grey floral collared shirt verification on 26 December 2026. Older entries retain their evidence cutoffs. No new dedicated editorial, complete qualification, public verification or frozen PDF is implied.",
   "sources": [
+    {
+      "id": "grey-floral",
+      "path": "TODO/156_GREY_FLORAL_COLLARED_SHIRT.todo",
+      "description": "Owner-approved unchanged PNG, separate denim-and-hem identities and local qualification after Styles."
+    },
     {
       "id": "garuda",
       "path": "docs/OUTFIT-COLOUR-TEMPLATES.md",
@@ -1151,6 +1156,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-grey-floral"],
+      "locator": "The owner-supplied product and its 22 separate keys",
+      "note": "The rejected art was not published. Product acceptance does not establish a worn model or a public release.",
+      "sourceId": "grey-floral"
+    },
     {
       "entryIds": ["vdc-garuda"],
       "locator": "Garuda is the seventh Graphic Tee",
@@ -3117,6 +3128,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-grey-floral",
+      "when": "2026-12-26T05:38:43.450+05:30",
+      "heading": "The flowers stayed upright",
+      "paragraphs": [
+        "The grey shirt was recognisable by its upright flowers, pointed collar, full column of dark buttons and sleeves that stayed unrolled. The generated product and both worn candidates did not make the cut. The owner supplied one approved front image, and the wardrobe kept the file exactly as supplied, background and all.",
+        "That left a useful gap rather than a substitute: no model appears for this shirt. The garment board still shows the two selected pieces for every choice. Switching the hem changes what can be rated and exported, not what the shirt photograph claims to show.",
+        "Styles went first. Then the floral shirt's desktop and phone journeys exercised all eleven denim choices in both hems, with a separate test for a broken product image. The exact choices await the independent Scoring Action; neither an outfit rating nor a model photograph was manufactured to fill the gap."
+      ],
+      "evidence": [{"sourceId": "grey-floral", "locator": "Acceptance criteria and completion evidence"}],
+      "capabilities": [
+        {"state": "verified", "text": "The build and three exact Edge cases passed. One owner-supplied PNG serves 22 independent outfit choices."},
+        {"state": "limited", "text": "No worn preview, locally authored fashion assessment, full qualification, public verification or new reviewed PDF."}
+      ]
+    },
     {
       "id": "vdc-garuda",
       "when": "2026-12-26T05:14:27.233+05:30",

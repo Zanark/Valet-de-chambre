@@ -69,7 +69,13 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const root = process.cwd();
   const read = filename => JSON.parse(readFileSync(resolve(root, filename), 'utf8'));
   const graphic = read(resolve('src', 'graphic-tees-sticker-products.json'));
-  const garments = [...graphic.garments, ...read(resolve('src', 'collared-shirts-products.json')).garments];
-  const files = registerCurrentProducts(root, garments, read(resolve('src', 'garment-product-revisions.json')).assets, new Set(graphic.additions));
+  const collared = read(resolve('src', 'collared-shirts-products.json'));
+  const only = process.argv[2];
+  if (process.argv.length > 3 || only && !only.startsWith('--only=')) throw new Error('Expected --only=<garment-id>.');
+  const all = [...graphic.garments, ...collared.garments];
+  const garments = only ? all.filter(garment => garment.id === only.slice('--only='.length)) : all;
+  if (!garments.length) throw new Error(`Unknown current garment: ${only}`);
+  const files = registerCurrentProducts(root, garments, read(resolve('src', 'garment-product-revisions.json')).assets,
+    new Set([...graphic.additions, ...(collared.additions ?? [])]));
   console.log(`Registered ${garments.length} current product identities in ${files.length} manifests; historical rows and image bytes retained.`);
 }

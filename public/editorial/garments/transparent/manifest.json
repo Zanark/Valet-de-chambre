@@ -521,6 +521,13 @@
       "width": 960,
       "height": 1280,
       "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../grey-floral-collared-shirt-owner-v1.png",
+      "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10",
+      "width": 864,
+      "height": 1152,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
     }
   ],
   "garments": [
@@ -2012,6 +2019,19 @@
       "width": 960,
       "height": 1280,
       "source": "../graphic-stickers-v1/garuda-graphic-tee-studio.webp"
+    },
+    {
+      "id": "grey-floral-collared-shirt",
+      "method": "Exact owner-supplied garment-only product reference",
+      "revision": "owner-v1",
+      "fixedPhotograph": true,
+      "limits": "Owner-supplied image kept byte-for-byte, including the studio background. The shirt has upright flowers, full unrolled sleeves and a full-length button placket. Product reference only; not fabric, sizing or worn-fit evidence.",
+      "path": "../grey-floral-collared-shirt-owner-v1.png",
+      "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10",
+      "width": 864,
+      "height": 1152,
+      "source": "../grey-floral-collared-shirt-owner-v1.png",
+      "sourceSHA256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10"
     }
   ],
   "visualReview": {

@@ -24,8 +24,10 @@ describe('deep-black plain relaxed straight jeans', () => {
     expect(looks).toHaveLength(219);
     expect(new Set(looks.map(outfitKey)).size).toBe(219);
     expect(Object.keys(deepBlackJeansEntries[0].compositions).sort()).toEqual(looks.map(outfitKey).sort());
-    const newShirtKeys = collaredShirtEntries.flatMap(entry => Object.keys(entry.compositions).filter(key => key.includes(`--${deepBlackJeansId}`)));
-    expect(newShirtKeys).toHaveLength(4);
+    const newShirtKeys = collaredShirtEntries.flatMap(entry => [
+      ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+    ]).filter(key => key.split('--')[1] === deepBlackJeansId);
+    expect(newShirtKeys).toHaveLength(collaredShirtIds.length * 2);
     expect(new Set([...Object.keys(deepBlackJeansEntries[0].compositions), ...newShirtKeys])).toEqual(new Set(allLooks.filter(look =>
       ![look.topId, look.shortSleeveColor?.replace(/^owned-/, '')].some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee'))).map(outfitKey)));
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId) && !collaredShirtIds.includes(group.variants[0].garmentIds[0])

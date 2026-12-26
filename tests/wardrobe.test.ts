@@ -49,7 +49,7 @@ import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
 import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-straight-jeans-data';
 import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
-import collaredShirtsContract from '../src/collared-shirts-contract.json' with { type: 'json' };
+import { collaredShirtEntries, collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
 
 function expectGraphicPreview(recipe: ReturnType<typeof outfitBoardRecipes>[number]) {
   const layered = recipe.garmentIds.length === 3;
@@ -995,7 +995,7 @@ describe('one garment combination with hem variants', () => {
     const unavailable: string[] = [];
     for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
       if (photographicPreviewPending(recipe)) {
-        if (recipe.garmentIds.some(id => collaredShirtsContract.garmentIds.includes(id))) {
+        if (collaredShirtIds.includes(recipe.garmentIds[0])) {
           expect(recipe.supportedByApp).toBe(true);
           expect(recipe.images).toBeNull();
           expect(recipe.modelPreview).toMatchObject({ status: 'blocked-no-qualified-full-button-base',
@@ -1028,8 +1028,9 @@ describe('one garment combination with hem variants', () => {
       } else if (recipe.mode !== 'layered') expect(base.family).toContain(recipe.hem ?? 'tucked');
     }
     expect(pending).toEqual([]);
-    const unavailableKeys = onboardedEntries.filter(entry =>
-      collaredShirtsContract.garmentIds.includes(entry.garment.id)).flatMap(entry => Object.keys(entry.compositions));
+    const unavailableKeys = collaredShirtEntries.flatMap(entry => [
+      ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+    ]);
     expect(unavailable.sort()).toEqual(unavailableKeys.sort());
     expect(new Set([...bases.values()].map(base => base.family))).toEqual(new Set([
       'full-tucked', 'full-untucked', 'henley-tucked', 'henley-untucked',
@@ -1126,7 +1127,10 @@ describe('complete reusable photographic outfit boards', () => {
       for (const piece of recipe.board.pieces) {
         if (!paths.has(piece.image.repositoryPath)) {
           const bytes = readFileSync(new URL(`../${piece.image.repositoryPath}`, import.meta.url));
-          expect(bytes.subarray(8, 12).toString()).toBe('WEBP');
+          if (piece.garmentId === floralCollaredShirtId) {
+            expect(piece.image.repositoryPath).toBe('public/editorial/garments/grey-floral-collared-shirt-owner-v1.png');
+            expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+          } else expect(bytes.subarray(8, 12).toString()).toBe('WEBP');
           paths.add(piece.image.repositoryPath);
         }
         expect(html).toContain(`data-board-piece="${piece.garmentId}"`);
@@ -1337,6 +1341,26 @@ describe('realistic garment-only product assets', () => {
     const request = combinationRequest(wardrobe.map(garment => garment.id), 'https://example.com/Valet-de-chambre/');
     for (const piece of request.selection.pieces) {
       const entry = manifest.garments.find((image: { id: string }) => image.id === piece.id);
+      if (piece.id === floralCollaredShirtId) {
+        const path = 'grey-floral-collared-shirt-owner-v1.png';
+        const bytes = readFileSync(new URL(path, root));
+        expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+        const hash = createHash('sha256').update(bytes).digest('hex');
+        expect(hash).toBe('dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10');
+        for (const [index, prefix] of [[manifest, ''], [cutouts, '../'], [outlined, '../']] as const) {
+          expect(index.garments.find((image: { id: string }) => image.id === piece.id)).toMatchObject({
+            path: prefix + path, source: prefix + path, sha256: hash, sourceSHA256: hash,
+            width: 864, height: 1152, fixedPhotograph: true,
+          });
+        }
+        expect(piece.reference).toMatchObject({
+          repositoryPath: `public/editorial/garments/${path}`,
+          revision: hash.slice(0, 12),
+          url: `https://example.com/Valet-de-chambre/editorial/garments/${path}?v=${hash.slice(0, 12)}`,
+          kind: expect.stringContaining('Exact owner-supplied'),
+        });
+        continue;
+      }
       expect(entry.path).toBe(piece.id === 'reddish-brown-carpenter-jeans' ? `revisions/${piece.id}-relaxed-v2.webp`
         : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(piece.id) ? `revisions/${piece.id}-oversized-open-v3.webp`
         : piece.id === 'olive-green-mandarin-collar-shirt' ? `revisions/${piece.id}-full-button-v3.webp`
@@ -2149,7 +2173,7 @@ describe('Copilot-authored fashion reviews', () => {
   });
   it('covers every supported identity with a bounded assessment or an explicit independent-scoring deferral', () => {
     const looks = outfitCombinations();
-    const actionPending = new Set(graphicTeeEntries.flatMap(entry => Object.keys(entry.pendingRecommendations ?? {})));
+    const actionPending = new Set(onboardedEntries.flatMap(entry => Object.keys(entry.pendingRecommendations ?? {})));
     expect(looks).toHaveLength(wardrobeCounts.privateKeys);
     expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
     expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);

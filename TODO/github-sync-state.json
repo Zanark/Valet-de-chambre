@@ -1029,6 +1029,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVJJJw",
       "bodyHash": "0328a72dd9d7b77baa0636dcf2040b21fd9366d8993cac6796b23e44146c8f7b",
       "status": "In Progress"
+    },
+    "156_GREY_FLORAL_COLLARED_SHIRT.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/155",
+      "number": 155,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVJtRQ",
+      "bodyHash": "2a46354194a3371d346630e831d95405eb209c40660bf4803574e071cc4d6a3b",
+      "status": "In Progress"
     }
   },
   "project": {

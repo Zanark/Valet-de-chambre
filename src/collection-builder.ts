@@ -119,7 +119,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
             revision: revision ?? null,
             kind: graphicTeeIds.has(garment.id)
               ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
-              : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
+              : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind(garment.id) : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
           },
         };
       }),
