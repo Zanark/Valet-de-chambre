@@ -168,7 +168,9 @@ test('blue-grey carpenter admission closes the exact half-sleeve, crew-layer and
 });
 
 test('owned inventory follows authored spreads and refreshes changed dependencies without exposing mutable cached records', () => {
-  const temporary = mkdtempSync(new URL('../.local/inventory-regression-', import.meta.url));
+  const scratch = new URL('../.local/', import.meta.url);
+  mkdirSync(scratch, { recursive: true });
+  const temporary = mkdtempSync(new URL('inventory-regression-', scratch));
   try {
     mkdirSync(join(temporary, 'src'));
     const source = join(temporary, 'src', 'wardrobe.ts');

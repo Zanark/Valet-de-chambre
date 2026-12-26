@@ -11,7 +11,9 @@ test('a fast snapshot records its exact source without claiming full qualificati
   assert.equal(snapshot.verification, 'minimal-tests');
   assert.match(snapshot.qualification, /not a publication gate/);
   assert.equal(snapshot.workflowUrl, 'https://github.com/Zanark/Valet-de-chambre/actions/runs/123');
-  assert.equal(releaseStatus({ ...source, RELEASE_VERIFICATION: 'full' }).verification, 'full-suite');
+  const full = releaseStatus({ ...source, RELEASE_VERIFICATION: 'full' });
+  assert.equal(full.verification, 'full-suite');
+  assert.match(full.qualification, /five documented sweatshirt cases are excluded/);
 });
 
 test('release metadata rejects other repositories, branches, mutable refs and ambiguous qualification', () => {

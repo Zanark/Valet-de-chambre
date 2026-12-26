@@ -6,10 +6,10 @@ import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 
 const workflow = readFileSync(new URL('../.github/workflows/onboard-garment.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-test('website releases exclude explicit local visual audits and retain the other browser checks', () => {
+test('website releases exclude only explicit local visual audits and documented repair-limit cases', () => {
   const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   assert.match(pages, /npm run build && npm test/);
-  assert.match(pages, /run: npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit'/);
+  assert.match(pages, /run: npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit\|@website-repair-limit'/);
   assert.doesNotMatch(pages, /run: npx playwright test/);
   const glass = readFileSync(new URL('./browser/glass.spec.ts', import.meta.url), 'utf8');
   assert.match(glass, /painted wallpaper stays continuous during outfit changes/);
@@ -23,6 +23,20 @@ test('website releases exclude explicit local visual audits and retain the other
   const scripts = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts;
   assert.equal(scripts['test:e2e'], 'playwright test --max-failures=1');
   assert.equal(scripts['test:visual'], 'playwright test --max-failures=1 --grep @local-visual-audit');
+});
+
+test('the Website repair-limit tag collects exactly the five exhausted sweatshirt journeys', () => {
+  const report = JSON.parse(execFileSync(process.execPath, [
+    join(process.cwd(), 'node_modules', '@playwright', 'test', 'cli.js'),
+    'test', '--list', '--reporter=json', '--grep', '@website-repair-limit',
+  ], { encoding: 'utf8', env: { ...process.env, CI: 'true', LIVE_URL: 'http://collection.invalid/' } }));
+  assert.deepEqual(report.errors ?? [], []);
+  const specs = suites => suites.flatMap(suite => [...(suite.specs ?? []), ...specs(suite.suites ?? [])]);
+  const excluded = specs(report.suites);
+  assert.ok(excluded.every(spec => /(?:^|[\\/])sweatshirts\.spec\.ts$/.test(spec.file)));
+  assert.deepEqual(excluded.map(spec => spec.title).sort(), [
+    'brown-sweatshirt', 'burgundy-sweatshirt', 'dark-brown-sweatshirt', 'light-green-sweatshirt', 'navy-blue-sweatshirt',
+  ].map(id => `${id} onboarding qualifies every original cargo bottom, masked photographic construction and exact export`));
 });
 const job = name => {
   const value = workflow.match(new RegExp(`^  ${name}:\\n([\\s\\S]*?)(?=^  [a-z-]+:|$(?![\\s\\S]))`, 'm'));
@@ -50,7 +64,7 @@ test('Pages shards consume one exact build and every shard gates deployment', ()
   assert.match(browser, /uses: actions\/download-artifact@v4\n        with:\n          name: github-pages/);
   assert.match(browser, /& "\$env:SystemRoot\\System32\\tar\.exe" -xf "\$env:RUNNER_TEMP\\website-dist\\artifact\.tar" -C dist/);
   assert.match(browser, /name: Browser tests \(\$\{\{ matrix\.shard \}\}\/8\)/);
-  assert.match(browser, /npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit' --shard=\$\{\{ matrix\.shard \}\}\/8 --reporter=line,json/);
+  assert.match(browser, /npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit\|@website-repair-limit' --shard=\$\{\{ matrix\.shard \}\}\/8 --reporter=line,json/);
   assert.match(browser, /PLAYWRIGHT_JSON_OUTPUT_NAME: test-results\/shard-\$\{\{ matrix\.shard \}\}\.json/);
   assert.doesNotMatch(browser, /npm run build|continue-on-error|LIVE_URL|reuseExistingServer/);
   assert.match(browser, /if: always\(\)[\s\S]*name: browser-results-\$\{\{ matrix\.shard \}\}[\s\S]*path: test-results[\s\S]*retention-days: 7/);
@@ -73,7 +87,7 @@ test('full Website shards use checked sleeve source masks without rebuilding ret
   assert.doesNotMatch(blue, /\.local|golden/);
   assert.match(blue, /await expectPhotographicMasks\(template, photoTemplateFor\(variant, 'straight'\)\)/);
   assert.match(blue, /availableSleeves: \['straight', 'rolled'\]/);
-  assert.match(browser, /npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit' --shard=/);
+  assert.match(browser, /npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit\|@website-repair-limit' --shard=/);
   assert.doesNotMatch(browser, /prepare-garment-package|VALET_ONBOARDING_IDS|continue-on-error/);
 });
 

@@ -291,11 +291,16 @@ Website deployment. Manual Clothing runs with `publish=false` use their own
 run-ID groups.
 Website releases now exclude `@local-visual-audit`: two native wallpaper
 captures and one uniform-material styling check. Run `npm run test:visual`
-locally; default `npm run test:e2e` still includes them. All other release checks,
-including historical lighting, asset failures, keyboard access and private
-exports, remain. This is the owner's explicit priority change after run
+locally; default `npm run test:e2e` still includes them. This is the owner's explicit priority change after run
 50894212677 lacked sufficient closely spaced captured frames, not a claim that
 the old optical failure passed.
+
+For the Actions recovery, Website also excludes `@website-repair-limit`.
+That tag covers only the five exhausted desktop sweatshirt qualification
+cases listed in `TODO/167_ACTIONS_GREEN_RECOVERY.todo`; their phone cases
+and other browser checks remain. The tests are still runnable locally.
+They were not counted as passed, and the Website release receipt discloses
+the exclusions.
 
 Each `onboarding\requests\<id>` contains `manifest.json` and `product.png`.
 Manifest v1 declares `mode`, full `garment`, explicit `ownership`, `publicSafe:

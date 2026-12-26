@@ -6,7 +6,9 @@ import test from 'node:test';
 import { digest, root } from '../scripts/onboard-garment.mjs';
 
 function fixture() {
-  const temporary = mkdtempSync(join(root, '.local', 'publish-regression-'));
+  const scratch = join(root, '.local');
+  mkdirSync(scratch, { recursive: true });
+  const temporary = mkdtempSync(join(scratch, 'publish-regression-'));
   const work = join(temporary, 'work');
   const remote = join(temporary, 'remote.git');
   const git = (...args) => execFileSync('git', args, { cwd: work, encoding: 'utf8' }).trimEnd();

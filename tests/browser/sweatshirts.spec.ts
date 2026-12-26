@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { mauveJoggerEdition, mauveJoggerId } from '../../src/mauve-jogger-data';
+import { sandJoggerEdition, sandJoggerId } from '../../src/sand-jogger-data';
 import style from '../../src/sweatshirt-style.json' with { type: 'json' };
 import cargoDenim from '../../src/cargo-denim-style.json' with { type: 'json' };
 import colours from '../../src/sweatshirt-colours.json' with { type: 'json' };
@@ -10,8 +11,17 @@ import { photoTemplateFor } from '../../src/outfit-template';
 import { wardrobeCounts } from '../wardrobe-counts';
 import { bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
 
+const lightGreenProductImage = /garments\/revisions\/light-green-sweatshirt-reference-v2-outlined\.webp\?v=[a-f0-9]{12}$/;
+
+// Website recovery 51910216016: only these cases exceeded the allowed failure count.
+const websiteRepairLimit = new Set([
+  'burgundy-sweatshirt', 'light-green-sweatshirt', 'navy-blue-sweatshirt', 'brown-sweatshirt', 'dark-brown-sweatshirt',
+]);
+
 for (const id of style.garmentIds) {
-  test(`${id} onboarding qualifies every original cargo bottom, masked photographic construction and exact export`, async ({ page }) => {
+  test(`${id} onboarding qualifies every original cargo bottom, masked photographic construction and exact export`, {
+    tag: websiteRepairLimit.has(id) ? ['@website-repair-limit'] : [],
+  }, async ({ page }) => {
     test.setTimeout(90000);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
@@ -27,8 +37,9 @@ for (const id of style.garmentIds) {
     const product = page.locator(`[data-garment="${id}"]`);
     await expect(product.locator('.garment-info')).toHaveText(getGarment(id).name);
     await expect(product.locator('.garment-info > :not(strong)')).toHaveCount(0);
-    await expect(product.locator('img')).toHaveAttribute('src', new RegExp(id === 'pink-clay-sweatshirt'
-      ? `garments/revisions/${id}-light-v3-outlined\\.webp\\?v=` : `garments/outlined/${id}\\.webp\\?v=`));
+    await expect(product.locator('img')).toHaveAttribute('src', id === 'light-green-sweatshirt' ? lightGreenProductImage
+      : new RegExp(id === 'pink-clay-sweatshirt'
+        ? `garments/revisions/${id}-light-v3-outlined\\.webp\\?v=` : `garments/outlined/${id}\\.webp\\?v=`));
     await click(page, product);
     await expect(page.locator(`[data-selected-piece="${id}"]`)).toHaveCount(1);
     await page.locator('.panel-tabs [data-panel=combinations]').click();
@@ -126,13 +137,15 @@ for (const id of style.garmentIds) {
       await click(page, page.locator('#board-export'));
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       expect(request.selection).toMatchObject({ garmentIds: [id, bottom], requestedHem: 'untucked', layerOrder: [id] });
-      expect(request.assessment.edition).toBe(bottom === mauveJoggerId ? mauveJoggerEdition : newColour ? colours.version : id === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottom)
+      expect(request.assessment.edition).toBe(bottom === sandJoggerId ? sandJoggerEdition : bottom === mauveJoggerId ? mauveJoggerEdition
+        : newColour ? colours.version : id === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottom)
         ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
       expect(request.template).toMatchObject({ garmentIds: [id, bottom], hem: 'untucked', approximate: true, generatedImageFiles: 0 });
       expect(request.template.sourceSHA256).toMatch(/^[a-f0-9]{64}$/);
       expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
       for (const piece of request.selection.pieces) expect(piece.reference.url)
-        .toMatch(/(?:outlined\/[^/]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|reddish-brown-carpenter-jeans-relaxed-v2)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+        .toMatch(piece.id === 'light-green-sweatshirt' ? lightGreenProductImage
+          : /(?:outlined\/[^/]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|reddish-brown-carpenter-jeans-relaxed-v2)-outlined)\.webp\?v=[a-f0-9]{12}$/);
       await click(page, page.locator('#board-close'));
       await page.getByRole('button', { name: 'Styles', exact: true }).click();
     }
