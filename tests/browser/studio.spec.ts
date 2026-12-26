@@ -664,7 +664,7 @@ test('the full subject stays above readable caption and save controls at every p
   }
 });
 
-test('magazine entrance opens a centered photographic outfit with matching title and persistent saves', async ({ page }) => {
+test('magazine entrance keeps the cover and selected photographic outfits centered', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('VALET de CHAMBRE');
@@ -684,7 +684,7 @@ test('magazine entrance opens a centered photographic outfit with matching title
   const icon = await page.request.get(new URL(iconPath!, page.url()).href);
   expect(icon.ok()).toBe(true);
   expect((await icon.body()).subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
-  await bounds(page); await enter(page); await page.evaluate(() => document.fonts.ready);
+  await bounds(page); await enter(page);
   expect(await page.locator('#current-title').evaluate(node => getComputedStyle(node).fontFamily)).toContain('Bodoni Moda');
   await expect(page.locator('#look-photo canvas,#look-photo svg')).toHaveCount(0);
   await expect(page.locator('canvas:not(.outfit-template canvas)')).toHaveCount(0);
@@ -708,6 +708,14 @@ test('magazine entrance opens a centered photographic outfit with matching title
     const box = await (await screen(page, page.locator(action))).boundingBox();
     expect(box!.height).toBeLessThanOrEqual(60);
   }
+  expect(errors).toEqual([]); await bounds(page);
+});
+
+test('a tried photographic outfit keeps its matching title and save after reloading', async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
+  await page.goto('./'); await enter(page);
+  await choosePieces(page, 'red-tee', 'black-cargos');
+  await openPanel(page, 'preview');
   await click(page, page.locator('#try-look'));
   await click(page, page.locator('#save-look'));
   await page.reload(); await enter(page);
