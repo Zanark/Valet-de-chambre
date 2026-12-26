@@ -2,15 +2,25 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import hoodie from '../../src/hoodie-style.json' with { type: 'json' };
 import sweatshirt from '../../src/sweatshirt-style.json' with { type: 'json' };
+import { eepyGraphicTeeId, graphicTeeEntries } from '../../src/graphic-tees-data';
 import { mauveJoggerEdition, mauveJoggerId } from '../../src/mauve-jogger-data';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
+import type { preferenceExport } from '../../src/preferences-export';
 import { boardCard, bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
 
 const topIds = [...hoodie.garmentIds, ...sweatshirt.garmentIds, 'raimon-jersey'];
 const keys = topIds.map(id => `${id}--${mauveJoggerId}`);
+const graphicChoices = graphicTeeEntries.flatMap(({ garment, compositions, pendingRecommendations }) =>
+  [...Object.keys(compositions), ...Object.keys(pendingRecommendations ?? {})].filter(key => key.split('--')[1] === mauveJoggerId)
+    .map(key => {
+      const [top, bottom, outer] = key.split('--');
+      return { key, garmentId: garment.id, boardKey: outer ? `${top}--${garment.id}--${bottom}--tucked` : `${key}--untucked`,
+        family: outer ? 'graphic-tees-skater' : 'graphic-tees-standalone' };
+    }));
+const boardKeys = [...keys.map(key => `${key}--untucked`), ...graphicChoices.map(choice => choice.boardKey)].sort();
 
-test('mauve-cargo-joggers onboarding reviews every exact photographic preview, garment boards, saved ratings and both exports', async ({ page }) => {
+test('mauve-cargo-joggers onboarding preserves original previews, current exact boards, saved ratings and both exports', async ({ page }) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -35,7 +45,7 @@ test('mauve-cargo-joggers onboarding reviews every exact photographic preview, g
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   const options = await page.locator('#compare-left option').evaluateAll(options =>
     options.map(option => (option as HTMLOptionElement).value).filter(value => value.includes('--mauve-cargo-joggers')));
-  expect(options.sort()).toEqual(keys.map(key => `${key}--untucked`).sort());
+  expect(options.sort()).toEqual(boardKeys);
   for (const topId of topIds) {
     const key = `${topId}--${mauveJoggerId}`;
     await page.locator('#compare-left').selectOption(`${key}--untucked`);
@@ -83,7 +93,7 @@ test('mauve-cargo-joggers onboarding reviews every exact photographic preview, g
       cards.map(card => card.getAttribute('data-open-board')!)));
     await expect(page.locator('#board-grid canvas,#board-grid [data-template-key],#board-grid .outfit-editorial-frame')).toHaveCount(0);
   }
-  expect(found.sort()).toEqual(keys.map(key => `${key}--untucked`).sort());
+  expect(found.sort()).toEqual(boardKeys);
   await click(page, await boardCard(page, `${keys[0]}--untucked`));
   await expect(page.locator('#board-detail [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   const pendingRequest = page.waitForEvent('download');
@@ -97,12 +107,23 @@ test('mauve-cargo-joggers onboarding reviews every exact photographic preview, g
   await openOptions(page); await page.locator('#export-data').click();
   const pendingPreferences = page.waitForEvent('download');
   await page.locator('#download-preferences').click();
-  const handoff = JSON.parse(await readFile((await (await pendingPreferences).path())!, 'utf8'));
-  const choices = handoff.outfitChoices.filter((choice: { outfit: { bottomId: string } }) => choice.outfit.bottomId === mauveJoggerId);
-  expect(choices.map((choice: { key: string }) => choice.key)).toEqual(keys);
-  expect(choices.every((choice: { artworkAvailable: boolean; fashionAssessment: { edition: string }; template: { hem: string } }) =>
-    !choice.artworkAvailable && choice.fashionAssessment.edition === mauveJoggerEdition && choice.template.hem === 'untucked')).toBe(true);
-  expect(choices.find((choice: { key: string }) => choice.key === `pink-clay-sweatshirt--${mauveJoggerId}`).personalRating).toBe(4);
+  const handoff = JSON.parse(await readFile((await (await pendingPreferences).path())!, 'utf8')) as ReturnType<typeof preferenceExport>;
+  const choices = handoff.outfitChoices.filter(choice => choice.outfit.bottomId === mauveJoggerId);
+  const byKey = new Map(choices.map(choice => [choice.key, choice]));
+  expect(choices.map(choice => choice.key).sort())
+    .toEqual([...keys, ...graphicChoices.map(choice => choice.key)].sort());
+  for (const key of keys) {
+    expect(byKey.get(key)).toMatchObject({ artworkAvailable: false,
+      fashionAssessment: { edition: mauveJoggerEdition }, template: { hem: 'untucked' } });
+  }
+  for (const { key, garmentId, family } of graphicChoices) {
+    expect(byKey.get(key)).toMatchObject(garmentId === eepyGraphicTeeId ? {
+      artworkAvailable: false, template: null, modelPreview: { status: 'graphic-product-only' },
+    } : {
+      artworkAvailable: false, template: { style: family }, modelPreview: { status: 'ready-masked-photographic-template', family },
+    });
+  }
+  expect(byKey.get(`pink-clay-sweatshirt--${mauveJoggerId}`)?.personalRating).toBe(4);
   expect(handoff.preferences.saved).toContainEqual({ topId: 'pink-clay-sweatshirt', bottomId: mauveJoggerId,
     id: `pink-clay-sweatshirt--${mauveJoggerId}` });
   await page.keyboard.press('Escape');

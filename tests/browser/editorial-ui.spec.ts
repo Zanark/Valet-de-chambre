@@ -415,9 +415,10 @@ test('the 1.5x logo preserves navbar dimensions and clear controls at responsive
   await expect(page.locator('.topbar .theme-toggle-label')).toBeVisible();
 });
 
-test('0%, default 100% and 200% change only glass strength and survive reloads in both themes', async ({ page }) => {
-  await page.goto('./'); await enter(page);
-  for (const theme of ['light', 'dark'] as const) {
+for (const theme of ['light', 'dark'] as const) {
+  test(`0%, default 100% and 200% change only glass strength and survive ${theme}-theme reloads`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
     await setTheme(page, theme);
     const baseline = await surface(page);
     for (const value of [100, 0, 200]) {
@@ -450,8 +451,8 @@ test('0%, default 100% and 200% change only glass strength and survive reloads i
       await expect(page.getByRole('slider', { name: 'Glass opacity strength' })).toHaveValue(String(value));
       await page.keyboard.press('Escape');
     }
-  }
-});
+  });
+}
 
 test('garment transparency fades only the grainy backing, keeps white cloth opaque and persists independently', async ({ page }) => {
   await page.goto('./'); await enter(page);
