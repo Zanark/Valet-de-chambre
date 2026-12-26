@@ -302,6 +302,12 @@ and other browser checks remain. The tests are still runnable locally.
 They were not counted as passed, and the Website release receipt discloses
 the exclusions.
 
+Website's single-worker domain job runs independently of the release build.
+The eight browser shards still test one exact build artifact, and deployment
+requires the build, domain, browser and validation jobs. This separates heavy
+domain tests from one another without adding retries or extending deadlines,
+and still collects browser evidence if the domain runner fails.
+
 Each `onboarding\requests\<id>` contains `manifest.json` and `product.png`.
 Manifest v1 declares `mode`, full `garment`, explicit `ownership`, `publicSafe:
 true`, actual preparing-session UUID, source `product` path/hash/provenance,

@@ -22,7 +22,7 @@ test('config sync binds only the published garment spending file to a site build
   assert.match(full, /VALET_SPENDING_SHA256: \$\{\{ needs\.config_sync\.outputs\.sha256 \}\}/);
   assert.match(fast, /VALET_SPENDING_SHA256: \$\{\{ steps\.config\.outputs\.sha256 \}\}/);
   for (const site of [fast, full]) assert.match(site, /paths-ignore:\n\s*- 'config\/garment-spending\.json'/);
-  assert.match(full, /needs: \[build, browser, validation\]/);
+  assert.match(full, /needs: \[build, browser, domain, validation\]/);
   const changes = paths => paths.map(filename => ({ filename }));
   assert.equal(needsConfigDeploy(changes(['config/garment-spending.json', 'docs/WEBSITE-AUTOMATION.md'])), true);
   assert.equal(needsConfigDeploy(changes(['config/garment-spending.json', 'src/fashion.ts'])), false);

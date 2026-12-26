@@ -42,6 +42,20 @@ jobs:
       - name: Disclose browser exclusions
         run: |
           'Website excludes the local visual audits and five sweatshirt cases that exceeded the failure limit. See TODO/167_ACTIONS_GREEN_RECOVERY.todo for the exact cases. All enabled cases still gate deployment.' >> $env:GITHUB_STEP_SUMMARY
+  domain:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-fund --no-audit
+      - run: npm test
+        env:
+          VALET_DOMAIN_WORKERS: '1'
   build:
     needs: config_sync
     if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
@@ -58,7 +72,7 @@ jobs:
         run: node scripts/write-release-status.mjs
         env:
           RELEASE_VERIFICATION: full
-      - run: npm run build && npm test
+      - run: npm run build
         env:
           VALET_SPENDING_SHA256: ${{ needs.config_sync.outputs.sha256 }}
       - uses: actions/upload-pages-artifact@v3
@@ -100,7 +114,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   deploy:
-    needs: [build, browser, validation]
+    needs: [build, browser, domain, validation]
     runs-on: ubuntu-24.04
     concurrency:
       group: wardrobe-pages

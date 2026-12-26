@@ -8,7 +8,7 @@ import { test } from 'node:test';
 const workflow = readFileSync(new URL('../.github/workflows/onboard-garment.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 test('website releases exclude only explicit local visual audits and documented repair-limit cases', () => {
   const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-  assert.match(pages, /npm run build && npm test/);
+  assert.match(pages, /run: npm run build\n/);
   assert.match(pages, /run: npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit\|@website-repair-limit'/);
   assert.doesNotMatch(pages, /run: npx playwright test/);
   const glass = readFileSync(new URL('./browser/glass.spec.ts', import.meta.url), 'utf8');
@@ -50,15 +50,19 @@ const step = (body, name) => {
   return body.slice(start, end === -1 ? undefined : end);
 };
 
-test('Pages shards consume one exact build and every shard gates deployment', () => {
+test('Pages builds once, qualifies the domain independently and gates deployment on all enabled jobs', () => {
   const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const domain = pages.match(/^  domain:\n([\s\S]*?)(?=^  build:)/m)?.[1];
   const build = pages.match(/^  build:\n([\s\S]*?)(?=^  browser:)/m)?.[1];
   const browser = pages.match(/^  browser:\n([\s\S]*?)(?=^  deploy:)/m)?.[1];
   const deploy = pages.match(/^  deploy:\n([\s\S]*)/m)?.[1];
-  assert.ok(build && browser && deploy);
-  assert.match(build, /npm run build && npm test/);
+  assert.ok(domain && build && browser && deploy);
+  assert.match(domain, /if: github\.repository == 'Zanark\/Valet-de-chambre' && github\.ref == 'refs\/heads\/main'/);
+  assert.match(domain, /run: npm test\n        env:\n          VALET_DOMAIN_WORKERS: '1'/);
+  assert.doesNotMatch(domain, /needs:|continue-on-error|timeout|npm run build|test:e2e/);
+  assert.match(build, /run: npm run build\n/);
   assert.match(build, /uses: actions\/upload-pages-artifact@v3\n        with:\n          path: dist/);
-  assert.doesNotMatch(build, /test:e2e|playwright install/);
+  assert.doesNotMatch(build, /npm test|test:e2e|playwright install/);
   assert.match(browser, /needs: build/);
   assert.match(browser, /fail-fast: false\n      max-parallel: 8\n      matrix:\n        shard: \[1, 2, 3, 4, 5, 6, 7, 8\]/);
   assert.match(browser, /uses: actions\/download-artifact@v4\n        with:\n          name: github-pages/);
@@ -68,7 +72,7 @@ test('Pages shards consume one exact build and every shard gates deployment', ()
   assert.match(browser, /PLAYWRIGHT_JSON_OUTPUT_NAME: test-results\/shard-\$\{\{ matrix\.shard \}\}\.json/);
   assert.doesNotMatch(browser, /npm run build|continue-on-error|LIVE_URL|reuseExistingServer/);
   assert.match(browser, /if: always\(\)[\s\S]*name: browser-results-\$\{\{ matrix\.shard \}\}[\s\S]*path: test-results[\s\S]*retention-days: 7/);
-  assert.match(deploy, /needs: \[build, browser, validation\]/);
+  assert.match(deploy, /needs: \[build, browser, domain, validation\]/);
   assert.doesNotMatch(deploy, /if: always\(\)|continue-on-error/);
   const config = readFileSync(new URL('../playwright.config.ts', import.meta.url), 'utf8');
   assert.match(config, /fullyParallel: Boolean\(process\.env\.CI\)/);

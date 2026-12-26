@@ -26,6 +26,6 @@ test('long qualification cannot own the shared Pages lock until it is ready to d
     const deploy = value.match(/^  deploy:\n([\s\S]*)/m)[1];
     assert.match(deploy, /    concurrency:\n      group: wardrobe-pages\n      cancel-in-progress: false/);
   }
-  assert.match(full, /needs: \[build, browser, validation\]/);
+  assert.match(full, /needs: \[build, browser, domain, validation\]/);
   assert.match(full, /RELEASE_VERIFICATION: full/);
 });
