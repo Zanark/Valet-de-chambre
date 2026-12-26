@@ -8,19 +8,21 @@ Tasks:
 - [x] Recover actual first-live dates for the complete owned inventory and verify the newest-first Collection sequence.
 - [x] Audit the 43 recent current thumbnails, including all Traditional Wear items and the olive shacket.
 - [x] Fix the 25 affected products that qualified, including all 12 Traditional Wear thumbnails and the pressed olive shacket. Validate the 16 recent products that needed no pixel changes.
-- [ ] Replace Gojo when a faithful pressed front/back product is possible. Grey Floral remains the exact owner-file exception.
+- [ ] Replace Gojo when a faithful pressed front/back product is possible. Grey Floral's later sticker correction is in TODO170.
 - [x] Verify all 120 Polo and full-button shirt variants have applicable photographic previews without replacing outfit boards.
-- [ ] Complete model preview coverage for all eight Traditional Wear pairs; seven are verified, Full Size Sherwani remains unpictured.
+- [x] Complete the original eight Traditional Wear worn-preview routes; the Full Size Sherwani now uses its exact supplied photograph.
 - [x] Keep Spending thumbnails inside uniform frames for tall and wide products, including private overrides.
 - [x] Make thumbnail qualification fail closed for new and revised products before Pages can deploy.
 - [x] Qualify the combined source, preserve historical assets and update the living delivery book and journal.
 Acceptance criteria:
 - Use evidence of when a garment first went live, not when its thumbnail was replaced. Never fabricate a missing date.
-- A current new thumbnail has clean alpha transparency, a smooth white sticker edge, a realistic well-pressed garment without a person, and both exports resolve its exact revision. Natural seams, pleats and texture are not defects.
+- A current new thumbnail has clean alpha transparency, a smooth white sticker edge, a realistic well-pressed garment without a person, and both exports resolve its exact revision. Natural seams, pleats and texture are not defects. Only Aqua-Mint's exact original sticker is exempt from pressing under TODO179.
 - Use professional, distinct art direction for the eight requested Traditional Wear previews. Keep the Diwali style thumbnail separate; preserve the silver dupatta, exact bottoms and both Polo/collared hems. Reusable model templates do not imply exact physical fit or authorize new dedicated editorials.
 - Keep failed media visible, respect private image overrides, and do not claim publication or human acceptance without evidence.
-Completion evidence: Build, 270 curated domain cases, 38 final joined Node guards and four raster regressions passed. Scoped Edge runs passed 53 combined flows, a 25-case follow-up against the revised asset routes, and four Gold/Collection checks against the final outputs. The complete unchanged-plus-new Collection meets its integrity gate: 41 exact reviewed thumbnails and 93 verified unchanged routes. The two unresolved items stay open; no new frozen PDF or owner acceptance is implied.
+Completion evidence: Build, 270 curated domain cases, 38 final joined Node guards and four raster regressions passed for the original repair. Follow-up TODO171/172/176 resolved the worn-preview gap; the [hosted audit](https://github.com/Zanark/Valet-de-chambre/actions/runs/52001524806) verified all 9,891 variants. Gojo's pressed front/back product is the remaining work. No new frozen PDF or owner acceptance is implied.
 Completion log:
+- 2026-12-27 - Full Size Sherwani now has the exact owner-supplied preview; verified on the live site. The Gojo product was not changed.
+- 2026-12-26 - The all-owned preview repair in TODO171 supplies the final Full Size Sherwani construction template without changing the product, ownership or exact pairing.
 - 2026-12-26 - Qualified source `2996763b2cc78df05aade58d285bdff0bd76c2d6` was normally pushed and read back. The eligible push triggered the Snapshot lane. Its run and live status were not checked under the trigger-only contract.
 - 2026-12-26 - All 12 Traditional Wear products now have qualified transparent and white-contour active editions. The Gold Accents upper is a reviewed pressed product approximation, not exact floral placement; the original crop remains intact. The release gate checks 41 recent reviewed paths and still verifies byte identity for 93 unchanged editions.
 - 2026-12-26 - The combined 25-case follow-up passed with the revised product routes and immutable photo/mask pins, including the actual tall Spending assets, the pressed shacket, latest sticker routes and both preview failure paths. Sixteen unchanged recent thumbnails also passed native appearance and the raster gate; their exact bytes are now reviewed rather than grandfathered.

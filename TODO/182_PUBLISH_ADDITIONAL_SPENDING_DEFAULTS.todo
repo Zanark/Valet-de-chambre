@@ -1,0 +1,15 @@
+# Publish the additional garment Spending defaults
+
+Status: DONE
+Milestone: The public site includes the approved additional prices and product links.
+Dependencies: TODO96 and the existing Config Sync release lane.
+Purpose: Publish only matching garment prices and clean public product URLs, without changing the rest of the wardrobe.
+Tasks:
+- [x] Merge the approved fields and preserve earlier defaults.
+- [x] Publish the Spending-only configuration and verify the live source.
+Acceptance criteria: Existing defaults stay intact. The public commit contains only the approved Spending projection, not any browser export or other private data.
+Completion evidence: The verified projection adds 25 prices and 12 cleaned links and retains the 110 prior default records. The config-only commit `26ab582` is live. [Config Sync 52007433641](https://github.com/Zanark/Valet-de-chambre/actions/runs/52007433641) requested the exact-source Snapshot.
+Completion log:
+- 2026-12-27 - Verified the live `26ab582` release independently of the Snapshot trigger.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/181

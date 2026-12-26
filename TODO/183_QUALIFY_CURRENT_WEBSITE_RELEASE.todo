@@ -1,0 +1,16 @@
+# Complete full qualification of the current website release
+
+Status: IN_PROGRESS
+Milestone: Full Website validation and the Pages receipt agree on the source that is live.
+Dependencies: TODO180, the exact production build, and the trusted-main deployment guard.
+Purpose: Distinguish a live fast Snapshot from a full browser, domain and validation pass.
+Tasks:
+- [x] Verify the minimally tested release is live at `26ab582`.
+- [ ] Read the exact full Website run's domain, browser, validation and deployment results.
+- [ ] Verify the public release receipt after any successful full deployment.
+Acceptance criteria: Do not treat the minimal-tests receipt, queued jobs or old source as full qualification. Record actual failures without weakening any test or source guard.
+Completion evidence: [Website run 52008005964](https://github.com/Zanark/Valet-de-chambre/actions/runs/52008005964) was dispatched on `26ab582d60013dea265d0b44a483a6faeb11f7d2`. Build and validation finished successfully; domain and browser results were not complete at the restart checkpoint.
+Completion log:
+- 2026-12-27 - Public Pages identified the minimal release. Local repairs for both previously failing Styles cases passed without deleting tests.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/182

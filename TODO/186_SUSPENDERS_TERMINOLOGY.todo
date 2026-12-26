@@ -1,0 +1,15 @@
+# Publish the Suspenders terminology correction
+
+Status: IN_PROGRESS
+Milestone: Business Casual consistently calls the accessory Black Clip-on Suspenders.
+Dependencies: TODO164 and the current Business Casual catalogue, product and supplied-photo routes.
+Purpose: Use the owner's preferred name without changing stable garment and outfit identities.
+Tasks:
+- [x] Prepare and locally verify the terminology change.
+- [ ] Reconcile it onto current main and verify the exact public release.
+Acceptance criteria: The name and board role use Suspenders while the stable garment ID, photo paths, ratings and assessment identity stay unchanged.
+Completion evidence: An earlier local change exists. The current published source still displays the previous term.
+Completion log:
+- 2026-12-27 - Verified the display correction remains local and needs separate publication.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/185

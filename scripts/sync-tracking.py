@@ -157,6 +157,17 @@ FILES.extend([
     "175_SUPPLIED_KURTA_PREVIEWS.todo",
     "176_SUPPLIED_ACCESSORY_AND_KURTA_PREVIEWS.todo",
     "171_MODEL_PREVIEW_COVERAGE.todo",
+    "177_EQUAL_HEIGHT_SAVED_OUTFIT_CARDS.todo",
+    "178_MATCH_OLIVE_RIBBED_SHACKET_THUMBNAIL.todo",
+    "179_RESTORE_AQUA_MINT_ORIGINAL_CUTOUT.todo",
+    "180_WEBSITE_SHARD_REPAIR.todo",
+    "181_BROWN_STRAIGHT_FIT_JEANS.todo",
+    "182_PUBLISH_ADDITIONAL_SPENDING_DEFAULTS.todo",
+    "183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo",
+    "184_GARUDA_NAVY_STRAIGHT_JEANS_COMBINATION.todo",
+    "185_PRIVATE_OUTFIT_RECOVERY_VALIDATION.todo",
+    "186_SUSPENDERS_TERMINOLOGY.todo",
+    "187_OWNER_RUN_FASHION_SCORING.todo",
 ])
 
 
@@ -224,7 +235,7 @@ def main():
         page_info = page["pageInfo"]
     status_field = next(f for f in details["fields"]["nodes"] if f.get("name") == "Status")
     options = {o["name"]: o["id"] for o in status_field["options"]}
-    required = {"DONE": "Done", "IN_PROGRESS": "In Progress"}
+    required = {"DONE": "Done", "IN_PROGRESS": "In Progress", "NOT_STARTED": "Todo"}
     if not set(required.values()) <= options.keys():
         raise RuntimeError("Actual Project Status options do not match the adopted mapping.")
     issues = gh("api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100", "--slurp")

@@ -1,0 +1,15 @@
+# Run Fashion Scoring when the owner is ready
+
+Status: NOT_STARTED
+Milestone: The owner runs the independent Scoring workflow on the chosen current source.
+Dependencies: The exact supported outfit catalogue and the independent Fashion Scoring workflow.
+Purpose: Keep this scoring pass separate from site delivery, personal ratings and model-preview coverage.
+Tasks:
+- [x] Keep automatic inference off for the current source.
+- [ ] Await the owner-initiated Scoring run and, if requested, verify its actual result.
+Acceptance criteria: Pending assessments never inherit unrelated points. An automatic workflow that skips inference is not a scoring run or a published ledger.
+Completion evidence: On the current release no agent inference or scoring publication was requested.
+Completion log:
+- 2026-12-27 - The owner reserved scoring for a manual run. The current release does not require it to deploy.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/186

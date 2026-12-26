@@ -1,0 +1,21 @@
+# Restore the original Aqua-Mint garment appearance
+
+Status: DONE
+Milestone: Aqua-Mint uses the owner-selected original unretouched garment cutout.
+Dependencies: TODO173's separate kurta and dupatta product editions and the Collection publication gate.
+Purpose: Preserve the real wrinkles in this one chosen product image without needing the two-item background or changing the default pressing requirement.
+Tasks:
+- [x] Verify the new reference matches the earlier original exactly.
+- [x] Restore the original garment cutout and pin its unique pressing exception to the reviewed bytes.
+- [x] Validate the scoped product change; publication is recorded separately.
+Acceptance criteria:
+- The Collection, boards, Spending and exports show the same revisioned, transparent Aqua-Mint garment-only cutout with original wrinkles.
+- The pressed derivative stays in history. The separate Dupatta, model previews, dates and ratings do not change.
+- The gate accepts this exact unpressed exception only, while still requiring the usual alpha, white contour, dimensions, provenance and built bytes.
+Completion evidence: The two owner attachments match exactly. The unretouched garment-only sticker hash starts `529eb3890fc3`; the former pressed derivative remains. The isolated production build, source and built checks, and 32 scoped Edge cases passed. The exact-byte exception rejects a different garment, path or hash without bypassing transparency, contour or built-byte checks.
+Completion log:
+- 2026-12-27 - Exact change `f8315ae` is included in verified live `26ab582`.
+- 2026-12-27 - Restored the already published original-wrinkle cutout, with a truthful pressing exception for this one image.
+- 2026-12-27 - The owner asked to preserve the original wrinkles just for this item; all other product thumbnails retain the pressing rule.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/178

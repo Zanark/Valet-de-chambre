@@ -1,0 +1,20 @@
+# Match the two olive shackets at thumbnail scale
+
+Status: DONE
+Milestone: The Olive ribbed shacket fills its thumbnail about as much as the Dark olive and black checked shacket.
+Dependencies: The exact outlined product routes and the Spending and Collection thumbnail frames.
+Purpose: Correct the disproportionate presentation without changing either garment's actual identity or inferring sizing.
+Tasks:
+- [x] Measure the source silhouettes and actual visible footprint of both products.
+- [x] Update and review the olive ribbed product, preserving the checked image and prior editions.
+- [x] Verify the equalized visual scale in Spending and the revisioned product route in Collection and both exports.
+Acceptance criteria:
+- The olive garment looks comparably sized without changing the checked reference or cropping cuffs or hems.
+- The new active raster is well pressed, transparent and white edged, with a hash-bound native and card-scale visual review.
+- The revised silhouette remains an approximation; owned sizing, worn templates, scores and stored records are unchanged.
+Completion evidence: Both image slots were 3:4; excess transparent margins and splayed sleeves made the old ribbed silhouette 423px tall versus 663px for checks. The revised ribbed image is 661px tall in the same 600x800 frame. Native and both-theme card review, source/build rules and seven scoped browser cases passed. Its exact source `12fbb12` is verified live as `minimal-tests`.
+Completion log:
+- 2026-12-27 - The checked product and former ribbed edition were retained unchanged. The new raster changes the displayed footprint only, not garment measurements or worn-model templates.
+- 2026-12-27 - The owner reported the scale difference in Spending and authorized recreation of the olive ribbed product if needed.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/177

@@ -1,0 +1,20 @@
+# Repair the reported Website browser failures
+
+Status: DONE
+Milestone: One targeted repair attempt for the browser cases reported by Website shard 7.
+Dependencies: Exact published source `434018b` and the failed shard's browser diagnostics.
+Purpose: Restore meaningful browser qualification without turning unrelated missing results into passes.
+Tasks:
+- [x] Identify the exact failed cases in the reported job, separately from skipped or never-run cases.
+- [x] Make one focused repair attempt and run those cases with the existing limits. If any still fail, follow the owner's case-specific removal instruction and record the coverage loss.
+Acceptance criteria:
+- Retain the evidence of the [reported failure](https://github.com/Zanark/Valet-de-chambre/actions/runs/52001524848/job/160783642957), the attempted repair and the actual rerun outcome.
+- Do not change overall timeouts, retries, the Website gate or unrelated test coverage.
+- Keep the independent domain-selector fixture correction separate from the shard's result.
+Completion evidence: The two failed `every expanded style shows only its clothing roles` cases at 1440px and 390px both passed their one repair run. The assertions keep the distinct kurta Accessory control visible and verify it is hidden on Sherwanis. No tests were deleted and no limits changed.
+Completion log:
+- 2026-12-27 - Pushed the scoped repairs in `a69c996`. The full Website rerun is tracked separately under TODO183.
+- 2026-12-27 - Both exact failed cases repaired in one attempt. Independently corrected an omitted domain-list expectation; its guard passed separately.
+- 2026-12-27 - The owner requested a separate parallel task and one repair attempt for the named Website shard.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/179

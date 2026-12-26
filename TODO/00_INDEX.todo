@@ -5,15 +5,27 @@ Milestone:147 completes exact6fa136c/Website51679500674/actual Pages8831842191 w
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 187_OWNER_RUN_FASHION_SCORING.todo - NOT_STARTED: scoring is reserved for an owner-initiated run.
+- 186_SUSPENDERS_TERMINOLOGY.todo - IN_PROGRESS: locally prepared; reconcile and publish without changing saved IDs.
+- 185_PRIVATE_OUTFIT_RECOVERY_VALIDATION.todo - NOT_STARTED: local recovery prepared; verify the non-overwriting browser merge.
+- 184_GARUDA_NAVY_STRAIGHT_JEANS_COMBINATION.todo - NOT_STARTED: intake checked; exact crew layer is not supported yet.
+- 183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo - IN_PROGRESS: live minimal source; full Website run pending its final gates.
+- 182_PUBLISH_ADDITIONAL_SPENDING_DEFAULTS.todo - DONE: 25 prices and 12 links added; `26ab582` verified live.
+- 181_BROWN_STRAIGHT_FIT_JEANS.todo - IN_PROGRESS: build and preview census pass; exact browser, domain and visual checks remain.
+- 180_WEBSITE_SHARD_REPAIR.todo - DONE: both reported Styles checks passed one repair; none deleted.
+- 179_RESTORE_AQUA_MINT_ORIGINAL_CUTOUT.todo - DONE: original wrinkles restored under the exact Aqua-only exception.
+- 178_MATCH_OLIVE_RIBBED_SHACKET_THUMBNAIL.todo - DONE: resized product verified live.
+- 177_EQUAL_HEIGHT_SAVED_OUTFIT_CARDS.todo - DONE: equal heights with contained media and accessible names.
 - 176_SUPPLIED_ACCESSORY_AND_KURTA_PREVIEWS.todo - DONE: exact photos for Aqua with linen and dupatta, Gold with ivory, and separate Black previews with and without the dupatta.
 - 175_SUPPLIED_KURTA_PREVIEWS.todo - DONE: three exact photos for Yellow/Beige, Mehendi/Beige and Mehendi/Black.
 - 174_SILVER_GREY_LINEN_TROUSERS.todo - DONE: standalone relaxed-fit linen product and explicit kurta routes, including Gold Accents.
 - 173_AQUA_MINT_KURTA_AND_DUPATTA.todo - DONE: separate pieces and accessory states; Aqua-Mint keeps the original wrinkles under an exact-asset exception, with its private identity preserved.
 - 172_SUPPLIED_SHERWANI_PREVIEWS.todo - DONE: each fixed Sherwani set uses its own supplied worn photo.
+- 171_MODEL_PREVIEW_COVERAGE.todo - DONE: exact hosted coverage passed; the expanded Traditional release passed all 9,891 variants.
 - 170_GREY_FLORAL_STICKER.todo - DONE: native transparent sticker, open sleeve gaps, unchanged original and exact export routes passed.
 - 169_FASHION_SCORE_PREVIEW_DETAILS.todo - DONE: outfit explanations are behind Fashion Score; exact variants, pending states and keyboard actions passed.
-- 168_COLLECTION_QUALITY_RECOVERY.todo - IN_PROGRESS: 134 verified dates, 25 product repairs, Spending aligned and 127 model-preview choices; Full Size Sherwani and Gojo remain open.
-- 167_ACTIONS_GREEN_RECOVERY.todo - IN_PROGRESS: exact full Website release delivered and verified; live Copilot Scoring remains quota/rate-limit blocked.
+- 168_COLLECTION_QUALITY_RECOVERY.todo - IN_PROGRESS: corrected dates, product thumbnails and worn previews delivered; faithful pressed Gojo front/back product remains open.
+- 167_ACTIONS_GREEN_RECOVERY.todo - IN_PROGRESS: historical Website recovery passed; the last live inference attempt was quota/rate-limited. Current manual Scoring is tracked in TODO187.
 - 166_COMBINE_SCORE_ROW.todo - DONE: one padded row for Fashion score and Your rating in Combine. Build, 265 domain and six focused Edge checks pass.
 - 165_PLAIN_BROWN_AND_BLACK_TEES.todo - DONE: two smooth oversized tees, 762 exact variants and INR 999 each. Build, 265 domain and 30 scoped Edge checks pass.
 - 164_BUSINESS_CASUAL_TIE_AND_BRACES.todo - DONE: four separate pieces and one supplied photo; build, 264 domain and 32 scoped Edge cases pass. Snapshot is trigger-only.

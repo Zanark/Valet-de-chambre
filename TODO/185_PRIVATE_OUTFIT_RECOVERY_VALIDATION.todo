@@ -1,0 +1,16 @@
+# Verify a non-overwriting private outfit recovery
+
+Status: NOT_STARTED
+Milestone: A disposable browser verifies that Saved outfits and personal ratings can be recovered locally without replacing unrelated data.
+Dependencies: TODO17, local recovery files and the private storage validators.
+Purpose: Keep outfit recovery separate from the public Spending configuration and avoid replacing unrelated private records.
+Tasks:
+- [x] Verify that a local-only recovery payload can be read and validated.
+- [ ] Verify merging into a disposable browser with existing unrelated data.
+- [ ] Document the exact user-controlled recovery step and keep the data out of Git.
+Acceptance criteria: Nothing reads or changes the owner's active browser during testing. No private records, exports or local data paths are committed or uploaded.
+Completion evidence: The local payload and localhost-only check are available. No browser merge has been exercised.
+Completion log:
+- 2026-12-27 - Kept the recovery handoff local. The site's full private-tools restore is not a non-overwriting Saved outfit merge.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/184

@@ -1,0 +1,20 @@
+# Keep Saved outfit cards at equal height
+
+Status: DONE
+Milestone: Saved cards stay level even when they have different title lengths, preview types or controls.
+Dependencies: The Saved archive grid, its measured pagination, and existing image and outfit actions.
+Purpose: Make the rows read as a consistent gallery without cropping the clothes or losing the full titles.
+Tasks:
+- [x] Align the card and action heights across saved outfits.
+- [x] Verify wrapped names, mixed preview types, responsive layout and pagination.
+Acceptance criteria:
+- Cards have the same height at the same viewport width, including the screenshot's five-column case.
+- Titles remain accessible; the complete model frame, controls and failure states remain usable.
+- Layout changes do not alter saved outfits, ratings or asset selection.
+Completion evidence: The new regression reproduced 157px of card-height drift. The five-across desktop and narrow/paged Edge checks now align media, actions and card bottoms. Full names remain accessible, including when a long title is visually clamped. The narrow layout preserves keyboard scrolling and the same picture fit.
+Completion log:
+- 2026-12-27 - Source `a69c996` was pushed and is included in verified live `26ab582`.
+- 2026-12-27 - All four focused Saved cases pass in the isolated implementation checkout. The joined build and the three layout/variant cases also pass. Its final older reload journey timed out on the first entrance click and passed by itself with the same deadline.
+- 2026-12-27 - Two owner screenshots showed short and long outfit names producing uneven card bottoms.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/176

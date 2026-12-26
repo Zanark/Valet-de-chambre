@@ -1118,7 +1118,7 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/167",
       "number": 167,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVSmnU",
-      "bodyHash": "43b92a351528aeea6e66db1e79c828f0e76faddcede56f2d9d55b32bfb14d91f",
+      "bodyHash": "114c52e6c42fe6ed56a7a2e39de31d4da9b118236d9ca556c53e8bd5cd989e4d",
       "status": "In Progress"
     },
     "169_FASHION_SCORE_PREVIEW_DETAILS.todo": {
@@ -1176,6 +1176,83 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVWsFM",
       "bodyHash": "fc7c8cc19c891b3babed6088f94130aca21772b072b84f9fdc30871f3af3b3fe",
       "status": "Done"
+    },
+    "177_EQUAL_HEIGHT_SAVED_OUTFIT_CARDS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/176",
+      "number": 176,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXAA4",
+      "bodyHash": "145d9ab4126966330158f5d23a880fc03b10459b07cfb2b6c5c1f37af8597355",
+      "status": "Done"
+    },
+    "178_MATCH_OLIVE_RIBBED_SHACKET_THUMBNAIL.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/177",
+      "number": 177,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXAFA",
+      "bodyHash": "4487a6774445febe286bdeca077a0dbad6cce3d20ebd9a4c3a8a66aceed41d3d",
+      "status": "Done"
+    },
+    "179_RESTORE_AQUA_MINT_ORIGINAL_CUTOUT.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/178",
+      "number": 178,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXLdY",
+      "bodyHash": "91f9b083f86684bce23c5e468f6d3ddf91cf0065f571e5f9474fa1e1a3f6de97",
+      "status": "Done"
+    },
+    "180_WEBSITE_SHARD_REPAIR.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/179",
+      "number": 179,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXOxo",
+      "bodyHash": "7fdbe4f876c399e8c004e3344623baffa6c305ad79fbb8a6daf8c5167ae02d03",
+      "status": "Done"
+    },
+    "181_BROWN_STRAIGHT_FIT_JEANS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/180",
+      "number": 180,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXUWE",
+      "bodyHash": "39149e4758e3d9f0f29cfd51b7af779ddacf33f7ba2c5f7844472c8c7712f09c",
+      "status": "In Progress"
+    },
+    "182_PUBLISH_ADDITIONAL_SPENDING_DEFAULTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/181",
+      "number": 181,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXzN0",
+      "bodyHash": "a4870e822197256cbfb97778d7daeca9634e23e4a925c861dea5c3e969e0bd93",
+      "status": "Done"
+    },
+    "183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/182",
+      "number": 182,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXzTI",
+      "bodyHash": "e15b07ef0141276e0849ee467cc69b03a4929b3fc206ecf0f8e6aa58b265943a",
+      "status": "In Progress"
+    },
+    "184_GARUDA_NAVY_STRAIGHT_JEANS_COMBINATION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/183",
+      "number": 183,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXzWs",
+      "bodyHash": "73960b5b0e5e972890f9f230c240263bde41b8dabe36e6f13492d9c5e881428a",
+      "status": "Todo"
+    },
+    "185_PRIVATE_OUTFIT_RECOVERY_VALIDATION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/184",
+      "number": 184,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXzcM",
+      "bodyHash": "8c8e442c46554a371ad0e46e56fb62864221ecc9d8e1e570823ce9a0e924abdc",
+      "status": "Todo"
+    },
+    "186_SUSPENDERS_TERMINOLOGY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/185",
+      "number": 185,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXzh8",
+      "bodyHash": "650c17d9522c5079d34cd11b2bab1deeae82c3efeafa6ea8bac7b2510c45d69d",
+      "status": "In Progress"
+    },
+    "187_OWNER_RUN_FASHION_SCORING.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/186",
+      "number": 186,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXzlY",
+      "bodyHash": "0df613f8074c4f622115f54d95d26cf68994e2a77c4e0dd89a1c0ae0fd585a54",
+      "status": "Todo"
     }
   },
   "project": {
