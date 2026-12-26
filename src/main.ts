@@ -784,7 +784,20 @@ function renderSaved(): void {
     const recipe = boardForOutfit(look);
     const picture = hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')
       : recipe ? outfitQuickLook(recipe) : '<span class="style-preview-pending">Editorial preview not created</span>';
-    return `<article class="saved-card" data-outfit-key="${look.id}" data-saved-combination="${key}"><div class="saved-art">${picture}</div>${variants.length > 1 ? `<label class="saved-variant">Saved styling variant<select data-saved-variant="${key}" aria-label="Saved styling variant">${variants.map(variant => `<option value="${variant.id}"${variant.id === look.id ? ' selected' : ''}>${outfitTuck(variant) ?? 'Layered'} styling</option>`).join('')}</select></label>` : ''}<div class="saved-actions"><h3>${describeOutfit(look).title}</h3><button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} and its saved variants from saved outfits">&times;</button></div>${scoreDetailsButton(look)}</article>`;
+    const title = describeOutfit(look).title.replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]!);
+    const variant = variants.length > 1 ? `<select class="saved-variant" data-saved-variant="${key}" aria-label="Saved styling variant">${variants.map(option => {
+      const hem = outfitTuck(option);
+      return `<option value="${option.id}"${option.id === look.id ? ' selected' : ''}>${hem === 'tucked' ? 'Tucked' : hem === 'untucked' ? 'Untucked' : 'Layered'}</option>`;
+    }).join('')}</select>` : '';
+    return `<article class="saved-card" data-outfit-key="${look.id}" data-saved-combination="${key}">
+      <div class="saved-art">${picture}</div>
+      <div class="saved-actions">
+        <h3 title="${title}">${title}</h3>
+        <button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button>
+        <button class="remove-button" data-remove="${look.id}" aria-label="Remove ${title} and its saved variants from saved outfits">&times;</button>
+      </div>
+      <div class="saved-footer">${scoreDetailsButton(look)}${variant}</div>
+    </article>`;
   }).join('')
     : '<div class="saved-empty"><p class="eyebrow">AN ARCHIVE OF YOUR OWN</p><h3>A good outfit is<br><em>worth remembering.</em></h3><p>Build a pairing, then save it for another day.</p><button class="primary-button" data-nav="studio">Explore your wardrobe &rarr;</button></div>';
   renderOutfitTemplates(document.querySelector('#saved-grid')!);

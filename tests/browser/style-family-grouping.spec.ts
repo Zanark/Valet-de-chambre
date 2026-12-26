@@ -17,10 +17,20 @@ for (const width of [1440, 390]) {
       const family = await openStyle(page, id);
       const panel = family.locator('.style-variant-panel');
       const layered = await panel.locator('legend').isVisible();
-      for (const name of layered ? ['Inner', 'Outer', 'Bottom'] : ['Top', 'Bottom']) {
+      const traditional = id === 'indian-traditional-wear';
+      const top = panel.getByRole('combobox', { name: 'Top', exact: true });
+      if (traditional) await top.selectOption('yellow-kurta');
+      const roles = traditional ? ['Top', 'Bottom', 'Accessory']
+        : layered ? ['Inner', 'Outer', 'Bottom'] : ['Top', 'Bottom'];
+      for (const name of roles) {
         await expect(panel.getByRole('combobox', { name, exact: true })).toBeVisible();
       }
-      await expect(panel.getByRole('combobox')).toHaveCount(layered ? 3 : 2);
+      await expect(panel.getByRole('combobox')).toHaveCount(roles.length);
+      if (traditional) {
+        await top.selectOption('full-size-sherwani');
+        await expect(panel.getByRole('combobox', { name: 'Accessory', exact: true })).toBeHidden();
+        await expect(panel.getByRole('combobox')).toHaveCount(2);
+      }
       await expect(panel.locator('[data-use-style]')).toHaveCount(1);
       await expect(page.locator('#current-title')).toHaveText(current!);
       await click(page, family.locator(':scope > summary'));

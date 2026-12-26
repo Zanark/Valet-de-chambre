@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { describeOutfit, outfitKey, type Outfit } from '../../src/wardrobe';
 import { bounds, enter, setTheme } from './viewport-helpers';
 
 test('Saved combines two legacy hem records into one card with an exact keyboard variant switch', async ({ page }) => {
@@ -72,6 +73,78 @@ test('Saved outfits use portrait-width cards and one spacious title/action row',
       }
       await bounds(page);
     }
+  }
+});
+
+test('Saved aligns five-across and keyboard-paged cards with mixed titles, previews and controls', async ({ page }) => {
+  const short = { topId: 'white-tee', bottomId: 'black-cargos', layered: true, shortSleeveColor: 'light-olive' } as const;
+  const long = { topId: 'white-tee', bottomId: 'olive-green-pleated-joggers', outerId: 'black-corduroy-shacket' };
+  const fallback = { topId: 'grey-ribbed', bottomId: 'deep-charcoal-cargos', shortSleeveColor: 'brown' } as const;
+  const variant = { topId: 'red-tee', bottomId: 'black-cargos' };
+  const failed = { topId: 'grey-ribbed', bottomId: 'blue-jeans' };
+  const last = { topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' } as const;
+  const looks: Outfit[] = [short, long, fallback, variant, { ...variant, tuck: 'untucked' }, failed, last];
+  await page.setViewportSize({ width: 2457, height: 1167 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route('**/combinations/editorial/grey-ribbed--blue-jeans--tucked.webp*', route => route.abort());
+  await page.addInitScript(saved => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
+    outfit: saved[0], saved, theme: 'light',
+  })), looks.map(look => ({ ...look, id: outfitKey(look) })));
+  await page.goto('./'); await enter(page); await page.locator('[data-nav=saved]').click();
+
+  const gallery = page.getByRole('region', { name: 'Saved outfits' });
+  const cards = gallery.locator('.saved-card');
+  const card = (look: Outfit) => cards.filter({ has: page.getByRole('heading', { name: describeOutfit(look).title, exact: true }) });
+  await expect(cards).toHaveCount(6);
+  await expect.poll(() => card(short).locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(card(long).locator('[data-template-ready="true"] canvas')).toBeVisible();
+  await expect(card(fallback)).toContainText('Editorial preview not created');
+  await expect(card(failed).locator('.image-failure')).toBeVisible();
+  await expect(gallery.getByRole('combobox', { name: 'Saved styling variant' })).toHaveCount(1);
+
+  for (const viewport of [{ width: 2457, height: 1167 }, { width: 390, height: 844 }, { width: 320, height: 568 }]) {
+    await page.setViewportSize(viewport);
+    const layout = await cards.evaluateAll(items => items.map(item => {
+      const box = item.getBoundingClientRect();
+      const art = item.querySelector('.saved-art')!.getBoundingClientRect();
+      const controlTop = (selector: string) => item.querySelector(selector)!.getBoundingClientRect().top - box.top;
+      const media = item.querySelector('canvas, img');
+      const variant = item.querySelector('select')?.getBoundingClientRect();
+      const score = item.querySelector('[data-fashion-score]')!.getBoundingClientRect();
+      return { x: box.x, top: box.top, bottom: box.bottom, height: box.height, ratio: art.width / art.height,
+        use: controlTop('[data-wear-saved]'), remove: controlTop('[data-remove]'), score: score.top - box.top,
+        variantAligned: !variant || (Math.abs(variant.top - score.top) < 1 && variant.left >= score.right),
+        fit: media && getComputedStyle(media).objectFit };
+    }));
+    const [first] = layout;
+    for (const item of layout) {
+      expect(item.height).toBeCloseTo(first.height, 0);
+      expect(item.use).toBeCloseTo(first.use, 0);
+      expect(item.remove).toBeCloseTo(first.remove, 0);
+      expect(item.score).toBeCloseTo(first.score, 0);
+      expect(item.variantAligned).toBe(true);
+      expect(item.ratio).toBeCloseTo(3 / 4, 2);
+      if (item.fit) expect(item.fit).toBe('contain');
+    }
+    if (viewport.width > 2000) {
+      expect(new Set(layout.slice(0, 5).map(item => item.x)).size).toBe(5);
+      expect(layout.slice(0, 5).every(item => item.bottom === first.bottom)).toBe(true);
+      expect(layout[5].top).toBeGreaterThan(first.bottom);
+    } else {
+      expect(new Set(layout.map(item => item.x)).size).toBe(1);
+      const fullTitle = describeOutfit(long).title;
+      await expect(card(long).getByRole('heading', { name: fullTitle, exact: true })).toHaveAttribute('title', fullTitle);
+    }
+    if (viewport.width === 390) {
+      await gallery.focus();
+      await page.keyboard.press('Home');
+      await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBe(0);
+      await page.keyboard.press('PageDown');
+      await expect.poll(() => gallery.evaluate(node => node.scrollTop)).toBeGreaterThan(0);
+      await page.keyboard.press('End');
+      await expect(card(last).getByRole('button', { name: 'Fashion score' })).toBeInViewport();
+    }
+    await bounds(page);
   }
 });
 
