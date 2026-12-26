@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { wardrobe } from '../../src/wardrobe';
 import { initialLife } from '../../src/life';
@@ -11,15 +11,20 @@ const toPaise = (amount: number) => Math.round(amount * 100);
 const formatCurrency = (paise: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(paise / 100);
 
 test('spending tags persist, distinguish zero and unknown, and disclose existing subcategory totals without shopping requests', async ({ page }) => {
-  const [first, second] = wardrobe.map(garment => garment.id);
-  const unknown = wardrobe.find(({ id }) => id !== first && id !== second && publishedSpending[id]?.amountInr === undefined)!;
-  const defaults = Object.values(publishedSpending).flatMap(tag => tag.amountInr === undefined ? [] : [tag.amountInr]);
+  const [first, second, unknown] = wardrobe.map(garment => garment.id);
+  const fixture = await spendingDefaultsWithUnknownCosts(page, [second, unknown]);
+  const defaults = wardrobe.flatMap(({ id }) => {
+    const amount = fixture[id]?.amountInr;
+    return amount === undefined ? [] : [amount];
+  });
   const initialTotal = defaults.reduce((paise, amount) => paise + toPaise(amount), 0);
   const initialCount = defaults.length;
-  const firstDefault = publishedSpending[first]?.amountInr;
-  const secondDefault = publishedSpending[second]?.amountInr;
-  const updatedTotal = initialTotal + 189050 - toPaise(firstDefault ?? 0) - toPaise(secondDefault ?? 0);
-  const updatedCount = initialCount + Number(firstDefault === undefined) + Number(secondDefault === undefined);
+  const firstDefault = fixture[first]?.amountInr;
+  if (firstDefault === undefined || toPaise(firstDefault) === 189050) {
+    throw new Error('The initially selected garment needs a published cost distinct from the override.');
+  }
+  const updatedTotal = initialTotal + 189050 - toPaise(firstDefault);
+  const updatedCount = initialCount + 1;
   const shoppingRequests: string[] = [];
   page.on('request', request => { if (request.url().includes('independent-shop.example')) shoppingRequests.push(request.url()); });
   await openTools(page);
@@ -31,6 +36,7 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   await expect(page.locator('#spending-breakdown')).toContainText(`${wardrobe.length - initialCount} unknown`);
   await page.getByRole('button', { name: 'Tag garment spending', exact: true }).click();
   await expect(page.locator('#spending-amount')).toBeFocused();
+  await expect(page.locator('#spending-amount')).toHaveValue(String(firstDefault));
   await page.locator('#spending-amount').fill('1890.50');
   await page.locator('#spending-url').fill('https://independent-shop.example/p?size=L&colour=black#info');
   await page.locator('#spending-save').click();
@@ -40,12 +46,14 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   });
   await expect(page.locator('#spending-save')).toBeFocused();
   await click(page, page.locator(`[data-action=tag-spending][data-id="${second}"]`));
-  await expect(page.locator('#spending-amount')).toHaveValue(String(secondDefault ?? ''));
+  await expect(page.locator('#spending-amount')).toHaveValue('');
   await page.locator('#spending-amount').fill('0'); await page.locator('#spending-save').click();
   await expect(page.locator('.spending-progress')).toContainText(`${updatedCount} of`);
   await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText(formatCurrency(updatedTotal));
   await click(page, page.locator('#spending-overview'));
-  await expect(page.locator('#spending-breakdown')).toContainText(`${updatedCount} costs recorded`);
+  await expect(page.locator('#spending-breakdown')).toContainText(
+    `${updatedCount} costs recorded · ${wardrobe.length - updatedCount} unknown. A known zero counts as recorded.`,
+  );
   await expect(page.locator('#spending-breakdown [data-spending-category]')).toHaveCount(new Set(wardrobe.map(garmentCollectionType)).size);
   await page.keyboard.press('Escape');
   await expect(page.locator('#spending-overview')).toBeFocused();
@@ -57,12 +65,12 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   await page.getByRole('button', { name: 'Tag garment spending', exact: true }).click();
   await expect(page.locator('#spending-amount')).toHaveValue('1890.5');
   await expect(page.locator(`[data-spending-piece="${second}"]`)).toContainText(formatCurrency(0));
-  await expect(page.locator(`[data-spending-piece="${unknown.id}"]`)).toContainText('Cost unknown');
+  await expect(page.locator(`[data-spending-piece="${unknown}"]`)).toContainText('Cost unknown');
   await expect(page.locator(`[data-spending-piece="${first}"] a`)).toHaveAttribute('rel', 'noopener noreferrer');
   await page.locator('#spending-amount').fill(''); await page.locator('#spending-save').click();
-  await expect(page.locator('.spending-progress')).toContainText(`${updatedCount - Number(firstDefault === undefined)} of`);
+  await expect(page.locator('.spending-progress')).toContainText(`${updatedCount} of`);
   await expect(page.locator(`[data-spending-piece="${first}"]`))
-    .toContainText(firstDefault === undefined ? 'Cost unknown' : formatCurrency(toPaise(firstDefault)));
+    .toContainText(formatCurrency(toPaise(firstDefault)));
   expect((await privateState(page)).garmentSpending[first]).not.toHaveProperty('amountInr');
   await page.locator('#spending-url').fill(''); await page.locator('#spending-save').click();
   await expect.poll(async () => (await privateState(page)).garmentSpending[first]).toBeUndefined();
@@ -72,6 +80,44 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   await page.locator('.topbar [data-nav=studio]').click();
   await expect(page.locator('.topbar [id^=spending]')).toHaveCount(0);
 });
+
+async function spendingDefaultsWithUnknownCosts(page: Page, ids: string[]) {
+  const fixture = { ...publishedSpending };
+  const edits = ids.flatMap(id => {
+    const original = fixture[id];
+    if (original?.amountInr === undefined) return [];
+    const { amountInr: _, ...tag } = original;
+    fixture[id] = tag;
+    const row = (value: object) => JSON.stringify({ [id]: value }).slice(1, -1);
+    return [{ id, before: row(original), after: row(tag) }];
+  });
+  if (!edits.length) return fixture;
+
+  await page.route(url => url.pathname.endsWith('/config/garment-spending.json'), route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `export default ${JSON.stringify({ garmentSpending: fixture })};`,
+  }));
+  // Production inlines the config. Replace only the exact published rows in this page's response.
+  await page.route(url => /\/assets\/index-[\w-]+\.js$/.test(url.pathname), async route => {
+    const response = await route.fetch();
+    let body = await response.text();
+    const encodings = [
+      (row: string) => row,
+      (row: string) => row.replace(/"(amountInr|shoppingUrl)":/g, '$1:'),
+      (row: string) => JSON.stringify(row).slice(1, -1),
+    ];
+    for (const { id, before, after } of edits) {
+      const matches = encodings.map(encode => [encode(before), encode(after)] as const).filter(([row]) => body.includes(row));
+      if (matches.length !== 1 || body.indexOf(matches[0][0]) !== body.lastIndexOf(matches[0][0])) {
+        throw new Error(`Spending fixture expected exactly one embedded published row for ${id}.`);
+      }
+      const [original, replacement] = matches[0];
+      body = body.replace(original, () => replacement);
+    }
+    await route.fulfill({ status: response.status(), contentType: 'application/javascript', body });
+  });
+  return fixture;
+}
 
 test('finance forms, products, keyboard filters and overview remain usable on a reduced-motion phone in both themes', async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 320, height: 740 });

@@ -1,5 +1,13 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The snapshot was live, but Website was red
+
+The new price list filled the last blanks in Spending, so a test that
+needed an unknown price had nothing left to select. A phone also exposed
+a Saved title that did not fit. The restart taught the same lesson in
+the issue tracker and the browser: check what actually happened instead
+of trusting a stale status or fixture. See `vdc-restart-website-audit`.
+
 ## 27 December 2026 - Keep the wrinkles this time
 
 The owner chose the original Aqua-Mint drape. The Collection uses the

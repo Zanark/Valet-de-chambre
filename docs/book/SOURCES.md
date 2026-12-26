@@ -1,5 +1,15 @@
 # Source and claim register
 
+S282 records [Website run 52008005964](https://github.com/Zanark/Valet-de-chambre/actions/runs/52008005964)
+and the targeted corrections in `tests/browser/spending.spec.ts`,
+`src/saved-outfits.css`, `tests/browser/saved-outfits.spec.ts` and
+`tests/browser/ui-formatting.spec.ts`. The run failed in shards 5 and 8:
+missing unknown-price fixture, an unconfirmed phone startup timeout in
+the blue denim shacket test, and Saved title overflow at 320px. The
+Spending response fixture is page-local; the published defaults remain
+intact. The denim test gains startup diagnostics, not a bypass or a claimed
+root cause. See TODO183 for the replacement run and exact Pages readback.
+
 S281 records the owner-directed original Aqua-Mint cutout. The exact
 `wellPressed: false` receipt in `config/collection-product-reviews.json`
 and `scripts/check-collection-products.mjs` admit one ID/path/hash tuple.

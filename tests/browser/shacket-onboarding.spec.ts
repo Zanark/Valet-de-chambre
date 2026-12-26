@@ -20,12 +20,29 @@ const ordered = ['white-tee', outer, 'black-cargos'];
 const combination = ordered.join('--');
 
 for (const width of [1440, 390]) {
-  test(`${outer} onboarding preserves genuine outer identity, ratings and exports at ${width}px`, async ({ page }) => {
+  test(`${outer} onboarding preserves genuine outer identity, ratings and exports at ${width}px`, async ({ page }, testInfo) => {
     test.skip(!wardrobe.some(garment => garment.id === outer), 'The reviewed shacket Actions package has not been installed.');
     test.setTimeout(90000);
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('./'); await enter(page);
+    const startupFailures: string[] = [];
+    page.on('pageerror', error => startupFailures.push(error.message));
+    page.on('requestfailed', request => {
+      if (request.resourceType() === 'script') startupFailures.push(`${request.url()} ${request.failure()?.errorText}`);
+    });
+    page.on('response', response => {
+      if (response.status() >= 400 && response.request().resourceType() === 'script') {
+        startupFailures.push(`${response.status()} ${response.url()}`);
+      }
+    });
+    try {
+      await page.goto('./');
+      await enter(page);
+    } finally {
+      if (startupFailures.length) await testInfo.attach('startup failures', {
+        body: startupFailures.join('\n'), contentType: 'text/plain',
+      });
+    }
     if (width === 390) await expect(page.locator('.wardrobe')).toBeHidden();
     await click(page, page.locator('[data-category=top]'));
     await click(page, page.locator('[data-collection-type=shackets]'));

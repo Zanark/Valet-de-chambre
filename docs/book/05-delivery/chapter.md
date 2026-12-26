@@ -70,6 +70,26 @@ inference for that automatic event. An explicit manual dispatch remains
 available. The trailer is not a release waiver, a repository-wide pause, or
 an instruction to treat pending scores as zero. [S277]
 
+### Keep the test scenario independent of a changing inventory
+
+The next full run found three failures even though the same revision was
+already public as a minimal snapshot. Spending had moved from some prices to
+a price for every garment. The test that searched the published inventory for
+an unknown price could no longer start. Its browser fixture now leaves two
+costs unknown in that test page only, so it can still distinguish a published
+default, a private zero and a genuinely unknown cost. The public catalogue
+does not lose any prices. [S282]
+
+In the Saved census, a Bodoni title exceeded the fixed action band at 320px.
+The title now fits the existing band without changing the controls or the
+accessible name. That same journey clears Saved by selecting the first
+remaining removal control after each re-render and requiring exactly one
+card to disappear. A list of positions captured before the first removal is
+not a list of stable card identities. The census still visits both populated
+and empty states in both themes. Each theme uses its own browser case and the
+same deadline, so neither starts with a partly used clock or state left by
+the other theme. [S282]
+
 ## A loaded garment photograph can still fail its job
 
 A PNG that decodes is not necessarily a usable sticker. A cream rectangle can

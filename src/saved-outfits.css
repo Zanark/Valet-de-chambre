@@ -24,8 +24,8 @@
 }
 .saved-card .saved-actions h3 {
   margin: 0;
-  font-size: inherit;
-  line-height: inherit;
+  font-size: 1.125rem;
+  line-height: 1lh; /* Fit Bodoni's font metrics within the existing row line height. */
   letter-spacing: -.025em;
   overflow-wrap: anywhere;
   display: -webkit-box;

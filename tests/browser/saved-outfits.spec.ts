@@ -82,8 +82,9 @@ test('Saved aligns five-across and keyboard-paged cards with mixed titles, previ
   const fallback = { topId: 'grey-ribbed', bottomId: 'deep-charcoal-cargos', shortSleeveColor: 'brown' } as const;
   const variant = { topId: 'red-tee', bottomId: 'black-cargos' };
   const failed = { topId: 'grey-ribbed', bottomId: 'blue-jeans' };
+  const layered = { topId: 'sand-tee', bottomId: 'black-cargos', layered: true } as const;
   const last = { topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' } as const;
-  const looks: Outfit[] = [short, long, fallback, variant, { ...variant, tuck: 'untucked' }, failed, last];
+  const looks: Outfit[] = [short, long, fallback, variant, { ...variant, tuck: 'untucked' }, failed, layered, last];
   await page.setViewportSize({ width: 2457, height: 1167 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.route('**/combinations/editorial/grey-ribbed--blue-jeans--tucked.webp*', route => route.abort());
@@ -95,7 +96,7 @@ test('Saved aligns five-across and keyboard-paged cards with mixed titles, previ
   const gallery = page.getByRole('region', { name: 'Saved outfits' });
   const cards = gallery.locator('.saved-card');
   const card = (look: Outfit) => cards.filter({ has: page.getByRole('heading', { name: describeOutfit(look).title, exact: true }) });
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   await expect.poll(() => card(short).locator('img').evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(card(long).locator('[data-template-ready="true"] canvas')).toBeVisible();
   await expect(card(fallback)).toContainText('Editorial preview not created');
@@ -134,6 +135,18 @@ test('Saved aligns five-across and keyboard-paged cards with mixed titles, previ
       expect(new Set(layout.map(item => item.x)).size).toBe(1);
       const fullTitle = describeOutfit(long).title;
       await expect(card(long).getByRole('heading', { name: fullTitle, exact: true })).toHaveAttribute('title', fullTitle);
+    }
+    if (viewport.width === 320) {
+      const title = card(layered).getByRole('heading', { name: 'The layered edit.', exact: true });
+      await expect(title).toHaveAttribute('title', 'The layered edit.');
+      for (const theme of ['light', 'dark'] as const) {
+        await setTheme(page, theme);
+        const overflow = await title.evaluate(async node => {
+          await document.fonts.ready;
+          return node.scrollHeight - node.clientHeight;
+        });
+        expect(overflow, `${theme} Saved title overflow`).toBeLessThanOrEqual(2);
+      }
     }
     if (viewport.width === 390) {
       await gallery.focus();

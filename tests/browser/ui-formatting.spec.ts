@@ -110,7 +110,7 @@ for (const size of [
   { width: 2457, height: 1100 }, { width: 1440, height: 1100 },
   { width: 1024, height: 768 }, { width: 768, height: 1024 },
   { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 },
-]) test(`complete interface formatting at ${size.width}x${size.height}`, async ({ page }, info) => {
+]) for (const theme of ['light', 'dark'] as const) test(`complete interface formatting at ${size.width}x${size.height} (${theme})`, async ({ page }, info) => {
   test.setTimeout(180_000);
   await page.setViewportSize(size);
   const census: Census[] = [];
@@ -128,7 +128,7 @@ for (const size of [
     await capture('entrance');
     await enter(page);
     await expect(page.locator('#look-rating .personal-rating')).toBeEnabled();
-    for (const theme of ['light', 'dark'] as const) {
+    await test.step(`Inspect all ${theme} surfaces`, async () => {
       await setTheme(page, theme);
       await page.locator('[data-nav=studio]').first().click();
       for (const panel of ['wardrobe', 'preview', 'compare', 'combinations', 'boards', 'stylist']) {
@@ -224,7 +224,13 @@ for (const size of [
       await capture(`${theme}/today-result`);
       await page.locator('[data-nav=saved]').first().click();
       await capture(`${theme}/saved-populated`);
-      for (const remove of await page.locator('[data-remove]').all()) await click(page, remove);
+      const savedRemovals = page.locator('#saved-grid [data-remove]');
+      const savedCount = await savedRemovals.count();
+      expect(savedCount).toBeGreaterThan(0);
+      for (let count = savedCount; count > 0; count--) {
+        await click(page, savedRemovals.first());
+        await expect(savedRemovals).toHaveCount(count - 1);
+      }
       await capture(`${theme}/saved-empty`);
       await page.locator('[data-nav=tools]').first().click();
       for (const id of ['daily', 'diary', 'board', 'inspiration', 'capsule', 'purchase', 'colour']) {
@@ -264,7 +270,7 @@ for (const size of [
       await page.locator('#export-data').click();
       await capture(`${theme}/private-export`);
       await page.getByRole('button', { name: 'Close export', exact: true }).click();
-    }
+    });
   } finally {
     await info.attach('interface-census', { body: JSON.stringify(census, null, 2), contentType: 'application/json' });
     await info.attach('interface-timings', { body: JSON.stringify(timings, null, 2), contentType: 'application/json' });

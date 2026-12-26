@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v263-aqua-mint-original-wrinkles",
+  "edition": "v264-restart-website-audit",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T02:11:36.766+05:30",
-  "scopeNote": "Living source records Traditional Wear corrections and the existing Collection and Fashion Score history. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-27T03:50:50.597+05:30",
+  "scopeNote": "Living source records the restart audit, Website failure and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "restart-website-audit",
+      "path": "TODO/183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo",
+      "description": "Failed full run, separate already-live snapshot, exact repair and hosted/public evidence when available."
+    },
+    {
+      "id": "restart-tracker-reconciliation",
+      "path": "TODO/04_DEVELOPMENT_LEDGER.todo",
+      "description": "Verified historical issues, explicit parking and separate disposable-browser recovery."
+    },
     {
       "id": "traditional-accessory-photos",
       "path": "TODO/176_SUPPLIED_ACCESSORY_AND_KURTA_PREVIEWS.todo",
@@ -3302,6 +3312,24 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-restart-website-audit",
+      "when": "2026-12-27T03:50:50.597+05:30",
+      "heading": "The snapshot was live, but Website was red",
+      "paragraphs": [
+        "After the restart, the owner wanted an honest queue before another release. A completed garment could stay open for weeks if nobody brought the test and public receipts back to its issue. Gojo moved out of the finished Collection repair rather than being called done with it. The Garuda layer also went back on the shelf.",
+        "The site already had the new prices. That success broke an assumption in the full browser suite: there was no longer an unpriced garment for the Spending test to find. The test needed its own two blanks, not blanks put back into the real wardrobe. At 320 pixels the Saved title also took a little more room than its fixed band allowed.",
+        "On the first local follow-up the tighter title passed its focused check, and the blue denim journey started normally. The complete phone journey still got stuck clearing Saved cards. Even after it removed them one by one, the second theme could exhaust a shared clock late in Tools. The repair kept both themes and every surface in scope. At this checkpoint, a new full deployment had not yet qualified."
+      ],
+      "evidence": [
+        {"sourceId": "restart-website-audit", "locator": "Run 52008005964 and the failed local census attempts"},
+        {"sourceId": "restart-tracker-reconciliation", "locator": "27 December restart audit"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The prior snapshot was live; its full Website run failed and skipped deployment."},
+        {"state": "implemented", "text": "The Spending fixture no longer assumes the published inventory lacks a price, and the fixed Saved title band contains the measured narrow title."}
+      ]
+    },
     {
       "id": "vdc-aqua-mint-original-wrinkles",
       "when": "2026-12-27T02:11:36.766+05:30",
