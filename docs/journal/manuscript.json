@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v252-business-casual-braces",
+  "edition": "v253-plain-brown-and-black",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T10:56:15.033+05:30",
-  "scopeNote": "Living source records the four-part Business Casual set, its unchanged supplied styling photo and local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T11:21:28.936+05:30",
+  "scopeNote": "Living source records the two smooth oversized tees, their separate spending entries and local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "plain-brown-and-black-tees",
+      "path": "TODO/165_PLAIN_BROWN_AND_BLACK_TEES.todo",
+      "description": "Two plain oversized crew tees, crop-derived brown colour, distinct existing references and two INR 999 entries."
+    },
     {
       "id": "business-casual-tie-and-braces",
       "path": "TODO/164_BUSINESS_CASUAL_TIE_AND_BRACES.todo",
@@ -1196,6 +1201,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-plain-brown-and-black-tees"],
+      "locator": "Plain construction, separate prices, and prior identity preservation",
+      "note": "The owner's brown photo supplies colour, not a public image. The smooth products are distinct from the ringer and waffle references.",
+      "sourceId": "plain-brown-and-black-tees"
+    },
     {
       "entryIds": ["vdc-business-casual-braces"],
       "locator": "Owner's four supplied parts and the exact worn styling",
@@ -3216,6 +3227,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-plain-brown-and-black-tees",
+      "when": "2026-12-26T10:59:21.624+05:30",
+      "heading": "Plain black was not another waffle shirt",
+      "paragraphs": [
+        "The owner sent a close brown reference and asked for brown and black oversized tees without texture. The wardrobe already knew similar colours, but not these plain pieces: the other brown had ivory ringer trim and the deep-black tee was waffle. Sampling the visible shirt supplied a warm brown approximation without needing the person in the product images.",
+        "Keeping their identities straight mattered in Spending as well. Each new tee got INR 999, while the older black waffle tee kept its existing cost. The new products show plain fabric; a recoloured tucked preview still has the charcoal photograph's surface, so it is labelled as an approximation rather than a new shirt photograph."
+      ],
+      "evidence": [{"sourceId": "plain-brown-and-black-tees", "locator": "Plain construction, separate prices, and prior identity preservation"}],
+      "capabilities": [
+        {"state": "verified", "text": "The two separate identities add 762 exact choices and the two INR 999 defaults, without altering older keys or prices."},
+        {"state": "verified", "text": "The production build, 265 domain checks and 30 scoped Edge checks passed, including both rendered colours and price rows."},
+        {"state": "limited", "text": "Reused model photographs retain their base material and geometry; no new dedicated editorial was produced."}
+      ]
+    },
     {
       "id": "vdc-business-casual-braces",
       "when": "2026-12-26T10:17:57.414+05:30",

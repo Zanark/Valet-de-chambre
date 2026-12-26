@@ -10,6 +10,9 @@ import { initialLife, rateOutfit, validateLife } from '../src/life';
 import { boardForOutfit } from '../src/outfit-boards';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { photographicPreviewPending, photoTemplateFor } from '../src/outfit-template';
+import { preferenceExport } from '../src/preferences-export';
+import { publishedSpending, spendingWithPublishedDefaults } from '../src/published-spending';
+import { initialPreferences } from '../src/storage';
 import { getGarment, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
 
 const midBlue = 'mid-blue-solid-oversized-tee';
@@ -18,6 +21,7 @@ const teeIds = [
   'blush-beige-solid-oversized-tee', skyBlue, 'light-grey-solid-oversized-tee', 'olive-solid-oversized-tee',
   'brown-ringer-oversized-tee', 'navy-ringer-oversized-tee', 'anthracite-grey-solid-oversized-tee',
   'sand-solid-oversized-tee', midBlue, 'algae-green-solid-oversized-tee',
+  'warm-brown-solid-oversized-tee', 'black-solid-oversized-tee',
 ];
 const isBatchTee = (id: string | undefined) => id !== undefined && teeIds.includes(id);
 const teeTokens = new Set(teeIds.map(id => `owned-${id}`));
@@ -70,11 +74,11 @@ function expectExactIdentities(actual: string[], label: string) {
   }, label).toEqual({ missing: [], unexpected: [], duplicates: 0 });
 }
 
-describe('ten solid oversized tees', () => {
+describe('solid oversized tees', () => {
   it('enumerates the exact 34 standalone, 269 Skater and 78 open-shacket looks per tee', () => {
-    expect(expected).toHaveLength(3810);
+    expect(expected).toHaveLength(381 * 12);
     expectExactIdentities(looks.map(look => identity(outfitGarmentIds(look), outfitTuck(look), outfitKey(look))), 'selectable looks');
-    expect(recipes).toHaveLength(3810);
+    expect(recipes).toHaveLength(expected.length);
     expectExactIdentities(recipes.flatMap(recipe => recipe.privateOutfitKeys.map(key =>
       `${recipe.key}: ${key}`)), 'ordered board variants and private keys');
 
@@ -171,5 +175,36 @@ describe('ten solid oversized tees', () => {
       garmentIds, approximate: true, generatedImageFiles: 0,
       masks: { top: expect.any(String), bottom: expect.any(String) },
     });
+  });
+
+  it('records each new plain tee at INR 999 while keeping the waffle tee, private ratings and product exports distinct', () => {
+    const brown = 'warm-brown-solid-oversized-tee', black = 'black-solid-oversized-tee', waffle = 'deep-black-oversized-tee';
+    const state = initialLife();
+    const worn = (topId: string): Outfit => ({ topId, bottomId: 'black-cargos', tuck: 'tucked' });
+    for (const [id, rating] of [[brown, 2], [black, 4], [waffle, 1]] as const) rateOutfit(state, worn(id), rating);
+    const restored = validateLife(JSON.parse(JSON.stringify(state)));
+    expect(restored.ratings).toEqual({ [outfitKey(worn(brown))]: 2, [outfitKey(worn(black))]: 4, [outfitKey(worn(waffle))]: 1 });
+    expect(restored.garmentSpending).toEqual({});
+    expect(publishedSpending[brown]).toEqual({ amountInr: 999 });
+    expect(publishedSpending[black]).toEqual({ amountInr: 999 });
+    expect(publishedSpending[waffle].amountInr).toBe(499);
+    expect(spendingWithPublishedDefaults({ [brown]: { amountInr: 900 } })[brown].amountInr).toBe(900);
+    expect(getGarment(waffle).texture).toBe('waffle');
+
+    const handoff = preferenceExport({ preferences: initialPreferences(), privateData: restored, session: {}, storageWarnings: [] });
+    for (const [id, rating] of [[brown, 2], [black, 4]] as const) {
+      const outfit = worn(id), board = boardForOutfit(outfit)!;
+      const product = products.garments.find(item => item.id === id)!.editions.outlined;
+      const request = combinationRequest([id, 'black-cargos'], 'https://example.com/Valet-de-chambre/', undefined, outfit);
+      expect(request.selection.pieces[0].reference).toMatchObject({
+        repositoryPath: `public/${productBase}/${product.path}`, revision: product.sha256.slice(0, 12),
+      });
+      expect(request.template?.limits).toContain('plain smooth tee');
+      expect(photoTemplateFor(board).limits).toContain('retains the charcoal base');
+      expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(outfit))).toMatchObject({
+        personalRating: rating, artworkAvailable: false,
+        garmentIds: [id, 'black-cargos'], template: { limits: request.template!.limits },
+      });
+    }
   });
 });

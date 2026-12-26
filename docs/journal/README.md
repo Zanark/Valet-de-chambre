@@ -1,5 +1,12 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - Plain black was not another waffle shirt
+
+The warm brown and black tees came with one explicit construction rule:
+plain, without texture. The wardrobe already contained a brown ringer
+and a black waffle tee, so neither got overwritten. The two new pieces
+also got their own INR 999 rows. See `vdc-plain-brown-and-black-tees`.
+
 ## 26 December 2026 - The tie and braces were part of the outfit
 
 Business Casual gained a mint shirt, teal checked tie, black braces and

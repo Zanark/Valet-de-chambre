@@ -19,7 +19,7 @@ import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { collaredPreviewLimit, fullButtonCollaredPreviewPending } from './collared-shirts-preview';
 import { graphicTeeArtwork, graphicTeePreviewIssue, graphicTeePreviewPending, graphicTeePreviewLimits, graphicTeeTemplateRoute } from './graphic-tees-preview';
 import { compositeGraphicPrint } from './graphic-print-composite';
-import { solidOversizedTee } from './solid-oversized-tees';
+import { plainBrownOrBlackTee, solidOversizedTee } from './solid-oversized-tees';
 import ringerMasks from './solid-ringer-masks.json' with { type: 'json' };
 import { oliveRibbedPreviewLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import ribbedShacketMasks from './olive-ribbed-shacket-masks.json' with { type: 'json' };
@@ -77,7 +77,14 @@ export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | '
 
 function resolvedPhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
   const tee = solidOversizedTee(recipe.garmentIds[0]) ?? solidOversizedTee(recipe.garmentIds[1]);
-  if (!tee?.trim) return stylePhotoTemplateFor(recipe, sleeves);
+  if (!tee?.trim) {
+    const base = stylePhotoTemplateFor(recipe, sleeves);
+    if (!tee || !plainBrownOrBlackTee(tee.garment.id)) return base;
+    const retained = base.photo.includes('short-tucked--charcoal-half-sleeve--')
+      ? 'This tucked preview retains the charcoal base’s waffle texture and seam details.'
+      : 'The model preview changes colour only and retains the base’s fabric and seams.';
+    return { ...base, limits: `The product reference shows a plain smooth tee without contrast trim. ${retained} ${base.limits}` };
+  }
   if (!recipe.outfit || !recipe.supportedByApp) throw new Error('Ringer previews require a supported owned outfit.');
   const underShacket = Boolean(recipe.outfit.outerId);
   const skater = !underShacket && recipe.garmentIds.length === 3;
@@ -319,7 +326,7 @@ export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
   if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) return `<span class="template-construction-note">${oliveCheckStyle.limits}</span>`;
   if (recipe.garmentIds.includes(blueIvoryCheckId)) return `<span class="template-construction-note">${blueIvoryStyle.limits}</span>`;
-  if (recipe.outfit?.outerId === oliveRibbedShacketId || recipe.garmentIds.some(id => solidOversizedTee(id)?.trim)) {
+  if (recipe.outfit?.outerId === oliveRibbedShacketId || recipe.garmentIds.some(id => plainBrownOrBlackTee(id) || solidOversizedTee(id)?.trim)) {
     return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
   }
   const notes = `${getGarment(recipe.garmentIds[0]).model === 'collared-popover-shirt'

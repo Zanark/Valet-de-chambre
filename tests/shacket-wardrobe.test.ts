@@ -100,8 +100,8 @@ describe('owned full-sleeve outerwear domain', () => {
     });
     const openOutfits = shacketCombinations();
     expect(openOutfits).toEqual(expected);
-    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId !== oliveRibbedShacketId)).toHaveLength(650);
-    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId === oliveRibbedShacketId)).toHaveLength(130);
+    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId !== oliveRibbedShacketId)).toHaveLength(780);
+    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId === oliveRibbedShacketId)).toHaveLength(156);
     expect(openOutfits.every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(openOutfits);
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
@@ -115,7 +115,7 @@ describe('owned full-sleeve outerwear domain', () => {
     expect(validOutfit({ ...look, outerId: null })).toBe(false);
   });
 
-  it('joins 247 exact olive ribbed open outfits to the shared product, masks and separate private ratings', () => {
+  it('joins 273 exact olive ribbed open outfits to the shared product, masks and separate private ratings', () => {
     const id = oliveRibbedShacketId;
     expect(getGarment(id)).toMatchObject({ name: 'Olive ribbed shacket', model: 'shacket',
       category: 'outerwear', neckline: 'spread', texture: 'vertical-rib', size: null });
@@ -125,7 +125,7 @@ describe('owned full-sleeve outerwear domain', () => {
     const expected = innerIds.flatMap(topId => bottomIds.map(bottomId => `${topId}--${bottomId}--outer-${id}`)).sort();
     const looks = outfitCombinations().filter(outfit => outfit.outerId === id);
     const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.outerId === id);
-    expect(expected).toHaveLength(247);
+    expect(expected).toHaveLength(273);
     expect(looks.map(outfitKey).sort()).toEqual(expected);
     expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expected);
     expect(recipes.every(recipe => recipe.supportedByApp && !recipe.images

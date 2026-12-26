@@ -2977,6 +2977,30 @@
       "width": 301,
       "height": 497,
       "source": "business-casual-braces-v1/black-clip-on-braces.png"
+    },
+    {
+      "id": "warm-brown-solid-oversized-tee",
+      "revision": "solid-oversized-v1",
+      "method": "Locally recoloured a smooth garment-only photographic raster using approximate colours from the supplied references; shaded ivory neckline and cuff masks on the two ringer versions only. Original reference photographs are not included. These are product approximations, not photographs of the actual garments.",
+      "limits": "Approximate garment-only reference. Colours, fabric, geometry and fit are not exact.",
+      "path": "solid-oversized-v1/warm-brown-solid-oversized-tee.webp",
+      "sha256": "991ad291eb3262c163c9acb61c1c2a5bade743f22cb18bc904cbe7cc6e9351e4",
+      "width": 600,
+      "height": 800,
+      "source": "transparent/navy-half-sleeve.webp",
+      "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+    },
+    {
+      "id": "black-solid-oversized-tee",
+      "revision": "solid-oversized-v1",
+      "method": "Locally recoloured a smooth garment-only photographic raster using approximate colours from the supplied references; shaded ivory neckline and cuff masks on the two ringer versions only. Original reference photographs are not included. These are product approximations, not photographs of the actual garments.",
+      "limits": "Approximate garment-only reference. Colours, fabric, geometry and fit are not exact.",
+      "path": "solid-oversized-v1/black-solid-oversized-tee.webp",
+      "sha256": "4f2c15d9fb63c7e0a32871dc83157e8f65bd6b47e2b27b50f80d1081f45346b1",
+      "width": 600,
+      "height": 800,
+      "source": "transparent/navy-half-sleeve.webp",
+      "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
     }
   ],
   "visualReview": {

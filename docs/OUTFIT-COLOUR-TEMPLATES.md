@@ -140,10 +140,16 @@ pockets of the base photograph. Both exports retain the actual selected
 garments and the trim mask's colour, path, role and hash. These are reused
 quick looks, not new dedicated editorials.
 
+Warm brown and plain black join the same oversized half-sleeve routes with
+no waffle, print or trim in their product images. They are separate from
+the brown ringer and the deep-black waffle tee. Model previews change colour
+only; the tucked charcoal source photographs retain their waffle texture.
+The product references, not the recoloured bases, show the smooth finish.
+
 The muted olive shacket has full sleeves and vertical ribbing. Its reference
 photos crop both sleeve ends, so the complete product reference discloses
 the reconstruction. It joins Autumn Shacket as an ordinary open outer:
-19 compatible inners and 13 bottoms give 247 exact choices. The original navy
+21 compatible inners and 13 bottoms give 273 exact choices. The original navy
 quick look leaves its outer unmasked. The olive route uses the existing
 source-matched straight-sleeve masks instead of the earlier porous
 corduroy mask. The olive pleated route separates the adjacent trouser,

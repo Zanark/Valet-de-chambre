@@ -279,6 +279,16 @@ photo. That photo does not become an AI editorial or a recolouring base. [S271]
 stay selected, but no longer match the four-piece look or its worn photo.
 Re-add the braces to recover the same rating identity, not a second outfit.
 
+### Colour similarity does not make two garments interchangeable
+
+The plain black oversized tee is not the earlier black waffle tee. A new
+inventory ID preserves the distinction in garment boards, ratings, shopping
+configuration and exports. The warm brown follows the same rule: the nearby
+brown ringer still has its ivory neckline and cuffs. Each new tee adds
+381 existing-style choices without rewriting another item's identity. A
+painted-over preview would not turn waffle into smooth fabric, so the reused
+tucked model base discloses the texture it retains. [S272]
+
 ### Two-sided products do not double the outfit identity
 
 The real reviewed packet later exposed a second identity boundary. Each tee

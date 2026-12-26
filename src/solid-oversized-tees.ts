@@ -1,6 +1,9 @@
 import type { Garment, Recommendation, Outfit } from './wardrobe';
 import type { OnboardedEntry } from './garment-onboarding';
 
+export const plainBrownTeeId = 'warm-brown-solid-oversized-tee';
+export const plainBlackTeeId = 'black-solid-oversized-tee';
+
 const facts = [
   ['blush-beige-solid-oversized-tee', 'Blush beige', '#c7aea8', 'pink'],
   ['sky-blue-solid-oversized-tee', 'Sky blue', '#86aecb', 'blue'],
@@ -12,6 +15,8 @@ const facts = [
   ['sand-solid-oversized-tee', 'Sand', '#e4d8bf', 'sand'],
   ['mid-blue-solid-oversized-tee', 'Mid blue', '#547598', 'blue'],
   ['algae-green-solid-oversized-tee', 'Algae green', '#858273', 'green'],
+  [plainBrownTeeId, 'Warm brown', '#7c503f', 'brown'],
+  [plainBlackTeeId, 'Black', '#1a1b1b', 'black'],
 ] as const satisfies readonly (readonly [string, string, string, Garment['family'], string?])[];
 
 const records = facts.map(([id, label, color, family, trim]) => ({
@@ -29,6 +34,7 @@ const byId = new Map<string, typeof records[number]>(records.map(record => [reco
 export const solidOversizedEntries: OnboardedEntry[] = records.map(({ garment }) => ({ garment, compositions: {} }));
 export const solidOversizedTees: Garment[] = records.map(({ garment }) => garment);
 export const solidOversizedTee = (id: unknown) => typeof id === 'string' ? byId.get(id) : undefined;
+export const plainBrownOrBlackTee = (id: string) => id === plainBrownTeeId || id === plainBlackTeeId;
 export const solidOversizedTeeIn = (outfit: Outfit) => solidOversizedTee(outfit.topId)
   ?? (outfit.shortSleeveColor?.startsWith('owned-') ? solidOversizedTee(outfit.shortSleeveColor.slice('owned-'.length)) : undefined);
 

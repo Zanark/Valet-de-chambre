@@ -1047,6 +1047,14 @@ without a mask or generated cover. The product crops and private outfit
 identity stay separate. See `TODO/164_BUSINESS_CASUAL_TIE_AND_BRACES.todo`
 and the unit/browser regressions for the verified scope.
 
+**S272 - Plain fabric, separate identities and per-piece costs (26 December 2026).**
+`src/solid-oversized-tees.ts` distinguishes warm brown and plain black from
+related ringers and waffle tops. `src/outfit-template.ts` discloses the
+texture retained by a reused model base. `config/garment-spending.json`
+records INR 999 for each exact new ID; no price is transferred to a similar
+item. The exact product, recipe and price checks follow
+`TODO/165_PLAIN_BROWN_AND_BLACK_TEES.todo`.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

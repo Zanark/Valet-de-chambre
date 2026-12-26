@@ -276,6 +276,60 @@
           "height": 800
         }
       }
+    },
+    {
+      "item": 11,
+      "id": "warm-brown-solid-oversized-tee",
+      "name": "Warm brown oversized half sleeve",
+      "bodyColor": "#7c503f",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "warm-brown-solid-oversized-tee.webp",
+          "sha256": "991ad291eb3262c163c9acb61c1c2a5bade743f22cb18bc904cbe7cc6e9351e4",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/warm-brown-solid-oversized-tee.webp",
+          "sha256": "e2b27df4253385d97f365e17401a630f7d3741e64006fdd8bc0f213712879e91",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/warm-brown-solid-oversized-tee.webp",
+          "sha256": "04c119038114f8d706eabca1c1080f07f47edd13dc0d3923067424bc790a9dc5",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 12,
+      "id": "black-solid-oversized-tee",
+      "name": "Black oversized half sleeve",
+      "bodyColor": "#1a1b1b",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "black-solid-oversized-tee.webp",
+          "sha256": "4f2c15d9fb63c7e0a32871dc83157e8f65bd6b47e2b27b50f80d1081f45346b1",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/black-solid-oversized-tee.webp",
+          "sha256": "2ba9b800f0a2706dcc0b930426d364f842fcc6b904c550b0bc2401c1bc1baded",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/black-solid-oversized-tee.webp",
+          "sha256": "0d3f8a677710b5abb363a84c4754092df581a0c8b94433433f2cabff2b1ad8e8",
+          "width": 600,
+          "height": 800
+        }
+      }
     }
   ]
 }

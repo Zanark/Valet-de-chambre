@@ -1,0 +1,21 @@
+# Add the plain warm brown and black oversized tees
+
+Status: DONE
+Milestone: Two smooth oversized crew tees in the existing style, with INR 999 recorded for each.
+Dependencies: The supplied brown colour reference, the smooth garment-only product base, current photographic masks and the public spending defaults.
+Purpose: Add the two plain colours without replacing the brown ringer, the deep-black waffle tee or their existing data.
+Tasks:
+- [x] Qualify the two garment-only images and their transparent and white-outline editions.
+- [x] Add both colours to all existing compatible solid-tee recipes and record the two prices separately.
+- [x] Qualify the exact candidate for the main-branch Snapshot trigger. Snapshot status and public verification are outside this workstream.
+Acceptance criteria:
+- Both are plain smooth oversized crew-neck half sleeves with no print, waffle texture or contrasting trim. The warm brown swatch approximates the supplied photo; size, fibre and fit are unknown.
+- Each has 34 standalone, 269 Skater and 78 ordinary open-shacket choices. No cargo-jogger or specially restricted checked-shacket variants are introduced.
+- Product imagery keeps the texture plain. Model templates retain their photographed base fabric and disclose the waffle texture in the applicable tucked previews; no new editorial is created.
+- Record INR 999 per new tee with no shopping links. Keep existing product prices, private browser overrides, outfit keys and editorial images.
+Completion evidence: Both smooth product images plus their transparent and outlined editions passed visual and decoded-raster review. The exact delta is two owned garments, 762 selectable variants and two INR 999 price records. The production build, all 265 domain checks and all 30 scoped Edge checks passed. The independent Scoring planner identifies those 762 variants as pending; no ratings are inferred.
+Completion log:
+- 2026-12-26T10:59:21.624+05:30 - The owner requests plain brown and black oversized tees, supplies the brown colour reference and specifies INR 999 for the two items.
+- 2026-12-26T11:21:28.936+05:30 - The exact staged-source lane passes one raster/storage check, 26 wardrobe checks and three fresh Tools checks. Both new journeys check the rendered shades and see INR 999 for the corresponding garment.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/164

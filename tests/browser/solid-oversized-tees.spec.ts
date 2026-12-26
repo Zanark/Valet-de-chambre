@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator } from '@playwright/test';
 import prepared from '../../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
-import { boardCard, chooseShacket, click, enter, openStyle, select } from './viewport-helpers';
+import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
+import { boardCard, chooseShacket, click, enter, openStyle, select, tool } from './viewport-helpers';
 
 const standaloneStyle = 'oversized-half-sleeve';
 const standaloneBottom = 'blue-jeans';
@@ -10,8 +11,53 @@ const shacket = 'navy-corduroy-shacket';
 const shacketBottom = 'black-cargos';
 const productPath = (path: string) => `editorial/garments/solid-oversized-v1/${path}`;
 
+async function expectPlainRenderedColour(preview: Locator, photo: string, masks: { top?: string; outer?: string; bottom?: string }, role: 'top' | 'outer', brown: boolean) {
+  await expect(preview).toHaveAttribute('data-template-photo', photo);
+  const result = await preview.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, { photo, masks, role }) => {
+    async function pixels(path: string) {
+      const img = new Image(); img.crossOrigin = 'anonymous';
+      img.src = new URL(path, document.baseURI).href; await img.decode();
+      const copy = document.createElement('canvas');
+      copy.width = img.naturalWidth; copy.height = img.naturalHeight;
+      const context = copy.getContext('2d')!; context.drawImage(img, 0, 0);
+      return context.getImageData(0, 0, copy.width, copy.height).data;
+    }
+    const [original, target, ...protectedMasks] = await Promise.all([
+      pixels(photo), pixels(masks[role]!), ...Object.values(masks).map(path => pixels(path!)),
+    ]);
+    const actual = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
+    let unchangedRegion = 0, outsideChanges = 0, samples = 0;
+    const sums = [0, 0, 0], shades = new Set<number>();
+    for (let offset = 0; offset < actual.length; offset += 4) {
+      if (protectedMasks.every(mask => mask[offset] === 0)) {
+        unchangedRegion++;
+        if ([0, 1, 2, 3].some(channel => actual[offset + channel] !== original[offset + channel])) outsideChanges++;
+      }
+      if (target[offset] < 250) continue;
+      samples++;
+      for (let channel = 0; channel < 3; channel++) sums[channel] += actual[offset + channel];
+      shades.add(actual[offset]);
+    }
+    return { unchangedRegion, outsideChanges, samples, rgb: sums.map(sum => sum / samples), shades: shades.size };
+  }, { photo, masks, role });
+  expect(result.unchangedRegion).toBeGreaterThan(10000);
+  expect(result.outsideChanges).toBe(0);
+  expect(result.samples).toBeGreaterThan(1000);
+  expect(result.shades).toBeGreaterThan(10);
+  const [red, green, blue] = result.rgb;
+  if (brown) {
+    expect(red - green).toBeGreaterThan(15);
+    expect(green - blue).toBeGreaterThan(4);
+  } else {
+    expect(Math.max(red, green, blue) - Math.min(red, green, blue)).toBeLessThan(8);
+    expect(Math.max(red, green, blue)).toBeLessThan(75);
+  }
+}
+
 for (const [index, product] of prepared.garments.entries()) {
   const phone = index % 2 === 1;
+  const brown = product.id === 'warm-brown-solid-oversized-tee';
+  const newPlain = brown || product.id === 'black-solid-oversized-tee';
   test(`${product.id} onboarding shows the prepared product, both standalone hems and a navy shacket on ${phone ? 'phone' : 'desktop'}`, async ({ page }) => {
     await page.setViewportSize(phone ? { width: 390, height: 844 } : { width: 1440, height: 1100 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -60,6 +106,11 @@ for (const [index, product] of prepared.garments.entries()) {
       await card.scrollIntoViewIfNeeded();
       const preview = card.locator(`[data-template-key="${composition}--${hem}"]`);
       await expect(preview).toHaveAttribute('data-template-ready', 'true');
+      if (newPlain) {
+        const base = templates[`half-${hem}-jeans`];
+        await expectPlainRenderedColour(preview, base.photo, base.masks, 'top', brown);
+        if (hem === 'tucked') await expect(preview.locator('canvas')).toHaveAttribute('aria-description', /retains the charcoal base/);
+      }
       photos.push(await preview.getAttribute('data-template-photo'));
       expect(await selectedIds()).toEqual(beforeBrowse);
       await expect(description).toHaveText(originalDescription!);
@@ -87,6 +138,14 @@ for (const [index, product] of prepared.garments.entries()) {
     await expect(preview).toHaveAttribute('data-template-ready', 'true');
     await expect(page.locator(`#selected-look [data-selected-piece="${product.id}"] img`))
       .toHaveAttribute('src', `${url.pathname}${url.search}`);
+
+    if (newPlain) {
+      await page.locator('.topbar [data-nav=tools]').click();
+      await tool(page, 'spending');
+      const spendingPiece = page.locator(`[data-spending-piece="${product.id}"]`);
+      await expect(spendingPiece).toContainText('₹999.00');
+      await expect(spendingPiece.locator('a')).toHaveCount(0);
+    }
   });
 }
 

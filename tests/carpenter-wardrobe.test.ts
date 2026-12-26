@@ -83,7 +83,9 @@ describe('owned carpenter jeans bounded construction integration', () => {
   });
 
   it('adds two standalone hems and only eligible crew-inner Skater recipes for each new solid tee', () => {
-    expect(solidTeeIds.size).toBe(10);
+    expect(solidTeeIds.size).toBe(12);
+    expect(solidTeeIds).toContain('warm-brown-solid-oversized-tee');
+    expect(solidTeeIds).toContain('black-solid-oversized-tee');
     for (const bottom of wardrobe.filter(garment => garment.model === 'carpenter-jeans')) {
       const expected = solidRecipesFor(bottom.id);
       const privateKeys = expected.map(({ privateKey }) => privateKey).sort();
