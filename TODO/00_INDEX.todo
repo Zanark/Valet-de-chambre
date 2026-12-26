@@ -5,6 +5,7 @@ Milestone:147 completes exact6fa136c/Website51679500674/actual Pages8831842191 w
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 188_REPLACE_YELLOW_AND_BLACK_KURTA_THUMBNAILS.todo - NOT_STARTED: replace the two garment-only thumbnails from the supplied reference; leave worn previews unchanged.
 - 187_OWNER_RUN_FASHION_SCORING.todo - NOT_STARTED: scoring is reserved for an owner-initiated run.
 - 186_SUSPENDERS_TERMINOLOGY.todo - IN_PROGRESS: locally prepared; reconcile and publish without changing saved IDs.
 - 185_PRIVATE_OUTFIT_RECOVERY_VALIDATION.todo - NOT_STARTED: local recovery prepared; verify the non-overwriting browser merge.

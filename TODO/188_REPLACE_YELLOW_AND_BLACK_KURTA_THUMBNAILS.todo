@@ -1,0 +1,16 @@
+# Replace the Yellow and Black Kurta product thumbnails
+
+Status: NOT_STARTED
+Milestone: Yellow Kurta and Black Kurta each show their matching garment from the supplied two-panel reference.
+Dependencies: The supplied product reference, the existing `yellow-kurta` and `black-kurta` inventory IDs, and the Collection product quality gate.
+Purpose: Update two garment-only images without changing either garment or its worn outfit previews.
+Tasks:
+- [ ] Use the left yellow panel and right black panel as separate references; omit the backgrounds and printed captions.
+- [ ] Register one revisioned transparent sticker per kurta and retain the prior editions.
+- [ ] Review both exact stickers at native and card scale on light and dark. Verify the product gate and the active routes in Collection, Spending, outfit boards and both exports.
+Acceptance criteria: The separate images preserve the reference colours, visible diamond detailing, collars, plackets and complete sleeves and hems. Each follows the existing garment-only, pressed presentation, true alpha and smooth white edge standard. The inventory IDs, addition dates, garment pairings, worn previews, Diwali style thumbnail and ratings remain unchanged.
+Completion evidence: The owner supplied and identified the two-panel source. No thumbnail replacement or deployment has been performed.
+Completion log:
+- 2026-12-27T03:02:07.883+05:30 - The owner requested replacement images for the Yellow and Black Kurta garment thumbnails and asked to queue the work before restart.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/187

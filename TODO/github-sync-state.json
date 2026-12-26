@@ -1253,6 +1253,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXzlY",
       "bodyHash": "0df613f8074c4f622115f54d95d26cf68994e2a77c4e0dd89a1c0ae0fd585a54",
       "status": "Todo"
+    },
+    "188_REPLACE_YELLOW_AND_BLACK_KURTA_THUMBNAILS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/187",
+      "number": 187,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVYClQ",
+      "bodyHash": "ff2604032be844cc3742d3845f0a1d663f538ee9544251c9b80791651ed49194",
+      "status": "Todo"
     }
   },
   "project": {
