@@ -16,6 +16,7 @@ import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 import { solidOversizedTee } from './solid-oversized-tees';
 import { poloPreviewMetadata, poloProductFor } from './polo-data';
 import { isTraditionalTop, traditionalPreviewMetadata } from './traditional-wear-data';
+import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
@@ -45,6 +46,7 @@ export function outfitImageCoverage(includeRetired = false) {
     const standalone = standaloneCosplayFor(garmentIds[0]);
     const cosplay = garmentIds.length === 3 ? cosplayLookFor(garmentIds[1]) : standalone;
     const available = !!match && hasOutfitArtwork(match.outfit);
+    const supplied = !!match && isBusinessCasualBracesOutfit(match.outfit);
     const polo = garmentIds.length === 2 && poloProductFor(garmentIds[0]);
     const traditional = garmentIds.length === 2 && isTraditionalTop(garmentIds[0]);
     const construction: { outerId?: string; styling?: string } = standalone
@@ -57,6 +59,7 @@ export function outfitImageCoverage(includeRetired = false) {
       ? { outerId: garmentIds[1]!, styling: `Full-sleeve inner beneath the named half-sleeve cosplay outer; ${hem}` }
       : garmentIds.length === 2 && garmentIds[0] === oliveCheckStyle.garment.id
       ? { styling: `Historical closed checked shirt / ${hem}; retired from current choices. Rejected model preview withdrawn; private records preserved.` }
+      : supplied ? { styling: businessCasualBraces.styling }
       : polo ? { styling: `Standalone oversized polo / ${hem}` }
       : traditional ? { styling: 'Untucked traditional top with its specified bottom' }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
@@ -66,7 +69,7 @@ export function outfitImageCoverage(includeRetired = false) {
     return {
       key,
       cosplayId: cosplay?.id ?? null,
-      name: cosplay?.id === 'spider-man' && match ? outfitEditorialTitle(match.outfit) : cosplay?.name ?? null,
+      name: supplied ? businessCasualBraces.name : cosplay?.id === 'spider-man' && match ? outfitEditorialTitle(match.outfit) : cosplay?.name ?? null,
       garmentIds,
       garments: garmentIds.map(id => ({ id, name: getGarment(id).name })),
       mode: garmentIds.length === 3 ? 'layered' : traditional ? 'traditional' : polo ? 'polo' : garmentIds[0] === blueIvoryCheckId ? 'shacket-shirt' : ['collared-popover-shirt', 'collared-shirt'].includes(getGarment(garmentIds[0]!).model) ? 'colored-shirts' : getGarment(garmentIds[0]!).model === 'mandarin-shirt' ? 'mandarin' : getGarment(garmentIds[0]!).model === 'stitched-top' ? 'stitched-top' : getGarment(garmentIds[0]!).model === 'jacket' ? 'jacket' : getGarment(garmentIds[0]!).model === 'sweatshirt' ? 'sweatshirt' : getGarment(garmentIds[0]!).model === 'hoodie' ? 'hoodie'
@@ -78,7 +81,12 @@ export function outfitImageCoverage(includeRetired = false) {
       outfit: match?.outfit ?? null,
       privateOutfitKeys: match ? [...match.privateKeys] : [],
       imageStatus: available ? 'available' : 'missing',
-      modelPreview: graphicTeePreviewMetadata({ garmentIds, hem, images: available ? true : null })
+      modelPreview: supplied ? {
+        status: 'owner-supplied-worn-reference' as const, family: businessCasualBraces.id,
+        sourcePhoto: businessCasualBraces.photo.path, sourceSHA256: businessCasualBraces.photo.sha256,
+        image: imageReference(businessCasualBraces.photo.name), garmentIds, hem,
+        generatedImageFiles: 0, limits: businessCasualBraces.limits,
+      } : graphicTeePreviewMetadata({ garmentIds, hem, images: available ? true : null })
         ?? fullButtonCollaredPreviewMetadata({ garmentIds, hem, images: available ? true : null })
         ?? poloPreviewMetadata({ garmentIds, hem, images: available ? true : null })
         ?? traditionalPreviewMetadata({ garmentIds, hem, images: available ? true : null }),
@@ -96,7 +104,7 @@ export function outfitImageCoverage(includeRetired = false) {
   };
   const tops = wardrobe.filter(g => g.category === 'top');
   const allBottoms = wardrobe.filter(g => g.category === 'bottom');
-  const bottoms = allBottoms.filter(g => !['cargo-jogger', 'carpenter-jeans', 'traditional-bottom'].includes(g.model));
+  const bottoms = allBottoms.filter(g => !['cargo-jogger', 'carpenter-jeans', 'traditional-bottom', 'tailored-trousers'].includes(g.model));
   const longSleeves = tops.filter(g => g.model === 'long-sleeve');
   const halfSleeves = tops.filter(g => g.model === 'short-sleeve' && !cosplayGarmentIds.has(g.id));
   const combinations = [
@@ -112,6 +120,7 @@ export function outfitImageCoverage(includeRetired = false) {
     ...sweatshirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...mandarinCombinations().map(outfit => entry(outfitGarmentIds(outfit), 'untucked')),
     ...coloredShirtCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
+    entry([...businessCasualBraces.garmentIds], 'tucked'),
     ...graphicTeeCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...cosplayCombinations(includeRetired).map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...[...new Map(carpenterCombinations().map(outfit =>
@@ -137,7 +146,7 @@ export function outfitImageCoverage(includeRetired = false) {
       'Both checked shackets are owner-confirmed oversized open-only outers over qualified tucked full-sleeve inners. Straight and rolled outer sleeves are photographic presentation variants, not new combinations or personal-rating keys. Blue/ivory retains its six-denim scope; olive/black retains Black cargo jeans only. Historical closed identities appear only in explicit retired-record recovery, without rejected model previews.',
       'A combination is one ordered garment set. Tucked and untucked are variants of that combination, not additional outfits. Styled photo/file targets below count variant artwork, not combinations.',
       'Owned garments only: one crew, Henley or half-sleeve top with legacy trousers, tucked and untucked; one long-sleeve inner plus one owned half-sleeve outer with legacy trousers; the scoped smooth-crew-led open shacket style; one oversized hoodie untucked with scoped baggy cargo joggers; or one crew sweatshirt untucked with scoped cargo joggers or cargo jeans, without layers, plain straight-fit jeans or straight cargo trousers. Other tops with the cargo joggers remain unsupported.',
-      'Layered styling uses the existing tucked-inner/untucked-outer convention; other layer orders, multiple bottoms, accessories and arbitrary garment subsets are not counted.',
+      'Layered styling uses the existing tucked-inner/untucked-outer convention. The fixed four-piece Business Casual reference is the only composition with a tie and braces; no arbitrary accessory pairings are counted.',
       'The ten smooth oversized tees may also be the tucked inner of an ordinary open shacket. The blue/ivory and olive/black checked shackets keep their separate full-sleeve inner rules, and no existing bottom scope changes.',
       'Installed mandarin-collar shirts have one standalone untucked variant per owned plain-denim, true cargo-denim, carpenter-jeans or pleated-jogger bottom; no cargo joggers, tucked versions or layers. Brown, black and dark-maroon button-through shirts and the olive popover use distinct honest construction bases. Registry descriptors alone do not install garments.',
       'Oversized Polo Shirts have tucked and untucked standalone variants with straight-fit jeans or pleated joggers only. The supplied product photographs remain separate from the golf style thumbnail; no worn polo photo is substituted.',
@@ -148,6 +157,7 @@ export function outfitImageCoverage(includeRetired = false) {
       'Available means mapped current catalogue art, not exact garment reproduction, physical fit, human acceptance, corrected masthead spelling or globally unique poses.',
       'Paths and revision identifiers are included, not image bytes. Counts are photographs and deliverable files, not billable AI generation calls or credit prices.',
       'Supplementary style-overview images are recorded separately and do not increase combination coverage or canonical clean/cover pair totals.',
+      'The supplied Business Casual styling photograph belongs only to its exact four-piece tucked outfit; it is not an AI editorial, recolourable template or an extra clean/cover pair.',
       'Cosplay includes four owner-defined layered recipes, the standalone Raimon jersey with its declared ordinary bottoms, and the closed Naruto jacket with two black cargo choices, all untucked. Naruto uses one unchanged photograph for both choices, not separate image variants. Restricted garments never enter generic cross-products. Albedo retains charcoal cargo jeans; green joggers stay Classic-only. Props and effects are not inventory.',
       'Pleated Joggers are a separate owned open-hem drawstring construction, not cargo joggers or denim. Ordinary long/half tops retain both legal hems; sweatshirts stay untucked; existing smooth-crew open-shacket and restricted half-over-full rules remain. Hoodie Fever and named cosplay recipes do not gain these bottoms. Grey has no supplied reference photograph.',
       'Carpenter jeans retain distinct constructions: reddish brown has owner-corrected relaxed / baggy straight legs and large front patch pockets; olive is wider with long panels and horizontal seams. When installed by Add clothing, muted blue-grey joins the relaxed straight family, not wide olive. Oversized half sleeves (both hems), crew-inner skater layers and every owned standalone untucked sweatshirt are scoped. No full sleeves alone, Henleys, shackets, hoodies, tucked sweatshirts or cosplay. Carpenter sweatshirt previews retain cargo-denim pockets, seams and leg geometry, not exact carpenter details. A black tank and tools in the style overview remain props.',

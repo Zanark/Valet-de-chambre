@@ -22,12 +22,14 @@ import { solidOversizedEntries } from './solid-oversized-tees';
 import { oliveRibbedShacketEntry } from './olive-ribbed-shacket-data';
 import { poloEntries } from './polo-data';
 import { traditionalEntries } from './traditional-wear-data';
+import { businessCasualBracesEntries } from './business-casual-braces-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
   ...graphicTeeEntries,
   ...solidOversizedEntries,
   ...poloEntries,
   ...traditionalEntries,
+  ...businessCasualBracesEntries,
   ...deepBlackJeansEntries,
   ...sandJoggerEntries,
   ...deepBlackCarpenterEntries,

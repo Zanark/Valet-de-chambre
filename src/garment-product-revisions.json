@@ -863,6 +863,54 @@
     "garments/outlined/cyan-silver-dupatta-trousers": {
       "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
       "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da"
+    },
+    "garments/mint-dress-shirt": {
+      "path": "editorial/garments/business-casual-braces-v1/mint-dress-shirt.png",
+      "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5"
+    },
+    "garments/transparent/mint-dress-shirt": {
+      "path": "editorial/garments/business-casual-braces-v1/mint-dress-shirt.png",
+      "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5"
+    },
+    "garments/outlined/mint-dress-shirt": {
+      "path": "editorial/garments/business-casual-braces-v1/mint-dress-shirt.png",
+      "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5"
+    },
+    "garments/charcoal-tailored-trousers": {
+      "path": "editorial/garments/business-casual-braces-v1/charcoal-tailored-trousers.png",
+      "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26"
+    },
+    "garments/transparent/charcoal-tailored-trousers": {
+      "path": "editorial/garments/business-casual-braces-v1/charcoal-tailored-trousers.png",
+      "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26"
+    },
+    "garments/outlined/charcoal-tailored-trousers": {
+      "path": "editorial/garments/business-casual-braces-v1/charcoal-tailored-trousers.png",
+      "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26"
+    },
+    "garments/teal-checked-necktie": {
+      "path": "editorial/garments/business-casual-braces-v1/teal-checked-necktie.png",
+      "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d"
+    },
+    "garments/transparent/teal-checked-necktie": {
+      "path": "editorial/garments/business-casual-braces-v1/teal-checked-necktie.png",
+      "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d"
+    },
+    "garments/outlined/teal-checked-necktie": {
+      "path": "editorial/garments/business-casual-braces-v1/teal-checked-necktie.png",
+      "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d"
+    },
+    "garments/black-clip-on-braces": {
+      "path": "editorial/garments/business-casual-braces-v1/black-clip-on-braces.png",
+      "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d"
+    },
+    "garments/transparent/black-clip-on-braces": {
+      "path": "editorial/garments/business-casual-braces-v1/black-clip-on-braces.png",
+      "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d"
+    },
+    "garments/outlined/black-clip-on-braces": {
+      "path": "editorial/garments/business-casual-braces-v1/black-clip-on-braces.png",
+      "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d"
     }
   },
   "receipts": [

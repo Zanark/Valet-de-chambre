@@ -36,6 +36,12 @@ describe('main photographic preview selection', () => {
     const families = new Set<string>();
     for (const recipe of recipes) {
       const preview = outfitPreviewFor(recipe.outfit!);
+      if (recipe.modelPreview?.status === 'owner-supplied-worn-reference') {
+        expect(preview.kind).toBe('supplied-reference');
+        expect(outfitQuickLook(recipe)).toContain('data-supplied-worn-key');
+        expect(outfitQuickLook(recipe)).not.toContain('<canvas');
+        continue;
+      }
       expect(preview.kind, recipe.key).toBe('template');
       if (preview.kind !== 'template') throw new Error(recipe.key);
       expect(preview.recipe.key).toBe(recipe.key);

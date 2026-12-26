@@ -35,7 +35,8 @@ import { checkedShacketSleeves, setCheckedShacketSleeves, missingOliveCheckTempl
 import { outfitPreviewFor } from './outfit-preview';
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
-import { garmentCombinationKey, garmentOnlyPreview } from './outfit-catalogue';
+import { garmentCombinationKey, garmentOnlyPreview, suppliedWornPreview } from './outfit-catalogue';
+import { businessCasualBraces, businessCasualBracesRole, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 import './outfit-compare.css';
 import './todays-pick.css';
 import './saved-outfits.css';
@@ -58,6 +59,7 @@ const scores = (look: Outfit, interactive = false): string =>
   `<div class="score-pair">${scoreBadge(look, interactive)}${personalBadge(look)}</div>`;
 const topCount = wardrobe.filter(item => item.category === 'top').length;
 const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
+const accessoryCount = wardrobe.filter(item => item.category === 'accessory').length;
 const outerwear = wardrobe.filter(item => item.model === 'shacket' || cosplayStyle.looks.some(recipe => recipe.outerId === item.id));
 const pairingCount = recommendations().length;
 const photograph = (name: string, alt: string, options = '', sources = '', className = ''): string =>
@@ -163,6 +165,7 @@ function fashionFamily(style: FashionDirection): string {
         </details>
       </div>
       <button type="button" class="style-card" data-use-style="${style.id}" aria-pressed="false"></button>
+      ${style.id === 'colored-shirts' ? '<div class="style-fixed-pieces" data-style-fixed-pieces role="group" aria-label="Business Casual outfit pieces" hidden></div>' : ''}
     </div>
   </details>`;
 }
@@ -196,7 +199,7 @@ app.innerHTML = `
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
             <div class="section-heading"><div><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
             <label class="search"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
-            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${wardrobe.length - bottomCount}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button></div>
+            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${wardrobe.length - bottomCount - accessoryCount}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button><button data-category="accessory" aria-pressed="false">Accessories <span>${accessoryCount}</span></button></div>
             <div class="collection-browse-controls">
               <details id="collection-type-picker" class="collection-type-picker">
                 <summary>Garment types <span id="collection-type-label" hidden>All types</span></summary>
@@ -503,7 +506,7 @@ function selectCollection(ids: string[], styling?: Outfit): void {
   if (top && bottom && ((outer && pieces.length === 3) || (!outer && pieces.length === 2 && preferences.outfit.outerId))) {
     const look: Outfit = outer ? { topId: top.id, bottomId: bottom.id, outerId: outer.id }
       : { topId: top.id, bottomId: bottom.id };
-    if (validOutfit(look)) {
+    if (validOutfit(look) && !isBusinessCasualBracesOutfit(look)) {
       requestedLook = look;
       wear(look, true);
       return;
@@ -522,6 +525,7 @@ function renderUncataloguedSelection(): void {
   const unsupportedJoggers = !recipe && collectionSelection!.some(id => getGarment(id).model === 'cargo-jogger');
   const unsupportedPolo = !recipe && collectionSelection!.some(id => getGarment(id).model === 'polo-shirt');
   const unsupportedTraditional = !recipe && collectionSelection!.some(id => isTraditionalTop(id) || getGarment(id).model === 'traditional-bottom');
+  const incompleteBracesSet = !recipe && collectionSelection!.some(id => businessCasualBracesRole(id));
   document.querySelector('#selection-board')!.innerHTML = recipe
     ? `<div class="combination-visuals">${outfitQuickLook(recipe)}<div>${outfitBoard(recipe, id => tools?.photoFor(id))}</div></div>${outfitTemplateNote(recipe)}<p class="selection-board-note">Not a worn-fit image. ${recipe.images ? 'The existing AI model editorial takes priority over a template; it is a generated garment approximation, not exact fit or your likeness.' : 'A reused fictional model photograph, recoloured inside garment masks. Base fabric, geometry and pose remain approximate, not your likeness or exact fit.'} Garment references stay beside it.</p>` : '';
   const review = document.querySelector<HTMLButtonElement>('#review-combination')!;
@@ -554,6 +558,7 @@ function renderUncataloguedSelection(): void {
   document.querySelector('#combination-empty-message')!.textContent = complete
     ? unsupportedPolo ? 'Choose one oversized polo with straight-fit jeans or pleated joggers, tucked or untucked. Cargo, carpenter jeans and layers are outside this style.'
     : unsupportedTraditional ? 'Choose one traditional top and its specified bottom. These are untucked looks without additional layers.'
+    : incompleteBracesSet ? 'For this Business Casual look, choose all four pieces: the mint shirt, checked tie, black braces and charcoal tailored trousers.'
     : unsupportedJoggers ? 'These cargo joggers support Hoodie Fever or Sweatshirts, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
     : `This exact selection has no editorial preview. ${recipe ? 'Review the colour template and garment references, then rate the combination.' : 'No compatible colour template exists for these pieces.'} A compatible outfit can have an authored metadata-led score without a photograph. Export the selected pieces to request catalogue work. New AI images require a saved rating of 3/5 or higher; nothing is generated or uploaded here.`
     : 'Open Collection and choose the pieces you want together. Existing combinations will show their model image here.';
@@ -622,6 +627,7 @@ function renderOutfit(): void {
     : mode === 'mandarin' ? 'Mandarin collar full sleeve shirt, standalone untucked only. Selected denim or Pleated Joggers; no cargo joggers or layers. Reused photographic construction and fit remain approximate.'
     : mode === 'polo' ? `${outfitTuck(look) === 'untucked' ? 'Untucked' : 'Tucked'} standalone polo with ${getGarment(look.bottomId).name}.`
     : mode === 'traditional' ? `Untucked ${getGarment(look.topId).name} with ${getGarment(look.bottomId).name}.`
+    : isBusinessCasualBracesOutfit(look) ? businessCasualBraces.styling
     : mode === 'colored-shirts' ? getGarment(look.topId).model === 'collared-shirt'
       ? look.topId === floralCollaredShirtId
         ? 'Business Casual: upright grey florals, full-length button placket and unrolled long sleeves. Tucked or untucked with plain, cargo or carpenter jeans. Your supplied shirt image is unchanged; no model photograph is shown.'
@@ -634,7 +640,7 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
   const preview = outfitPreviewFor(look);
-  const recipe = preview.kind === 'template' ? preview.recipe : undefined;
+  const recipe = 'recipe' in preview ? preview.recipe : undefined;
   const product = garmentOnlyPreview(recipe);
   document.querySelector('#look-photo')!.innerHTML = product && recipe ? outfitBoard(recipe, id => tools?.photoFor(id), true)
     : recipe ? outfitQuickLook(recipe)
@@ -663,6 +669,7 @@ function renderOutfit(): void {
 const bottomGroupNames: Record<TrouserKind, string> = {
   cargo: 'Cargo jeans', jeans: 'Plain denim', 'cargo-jogger': 'Cargo joggers',
   'pleated-jogger': 'Pleated joggers', 'carpenter-jeans': 'Carpenter jeans', 'traditional-bottom': 'Traditional bottoms',
+  'tailored-trousers': 'Tailored trousers',
 };
 
 function renderStyle(style: FashionDirection, active: Outfit | undefined): void {
@@ -744,6 +751,12 @@ function renderStyle(style: FashionDirection, active: Outfit | undefined): void 
   } else {
     card.querySelector('.personal-rating')!.outerHTML = personalBadge(outfit, false);
   }
+  const fixedPieces = family.querySelector<HTMLElement>('[data-style-fixed-pieces]');
+  if (fixedPieces) {
+    const recipe = isBusinessCasualBracesOutfit(outfit) ? boardForOutfit(outfit) : undefined;
+    fixedPieces.hidden = !recipe;
+    fixedPieces.innerHTML = recipe ? outfitBoard(recipe, id => tools?.photoFor(id)) : '';
+  }
   card.setAttribute('aria-pressed', String(!!active && outfitKey(active) === key
     && (!sleeves || sleeves === checkedShacketSleeves(outfit.outerId!))));
 }
@@ -757,7 +770,7 @@ function renderCombinations(styleId?: string): void {
   document.querySelector('#combination-summary')!.textContent = pending
     ? 'Browsing only changes the preview. Choose Use this outfit to apply your selection.'
     : outfitUsesReference(look) ? 'Historical reference; select a current owned look below.'
-    : `${outfitEditorialTitle(look)} ${outfitMode(look) === 'layered' ? 'Three owned pieces.' : 'Two owned pieces.'}`;
+    : `${outfitEditorialTitle(look)} ${isBusinessCasualBracesOutfit(look) ? 'Four' : outfitMode(look) === 'layered' ? 'Three' : 'Two'} owned pieces.`;
   renderOutfitTemplates(document.querySelector('#studio-view')!);
 }
 
@@ -1050,7 +1063,7 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
       ${scores(look, true)}
       <section class="random-section" aria-labelledby="random-pieces-title"><h4 id="random-pieces-title">The pieces</h4><dl class="random-pieces">${outfitGarmentIds(look).map((id, index) => {
         const garment = getGarment(id);
-        return `<div><dt>${garment.category === 'bottom' ? 'Trousers' : layered ? index === 0 ? 'Inner layer' : 'Outer layer' : 'Top'}</dt><dd>${garment.name}</dd></div>`;
+        return `<div><dt>${businessCasualBracesRole(id) ?? (garment.category === 'bottom' ? 'Trousers' : layered ? index === 0 ? 'Inner layer' : 'Outer layer' : 'Top')}</dt><dd>${garment.name}</dd></div>`;
       }).join('')}${hem ? `<div><dt>Shirt hem</dt><dd>${hem === 'tucked' ? 'Tucked in' : 'Untucked'}</dd></div>` : ''}</dl></section>
       <section class="random-section" aria-labelledby="random-why-title"><h4 id="random-why-title">Why this works</h4><p class="random-principle">${look.principle}.</p><p>${look.reason}</p></section>
       ${layered ? '<p class="random-condition">Three owned pieces. The complete layered styling remains an editorial suggestion, not verified fabric or fit.</p>' : ''}`;
@@ -1117,7 +1130,8 @@ document.querySelector('#selection-restore')!.addEventListener('click', () => {
 });
 function imageGenerationPolicy(recipe?: OutfitBoardRecipe) {
   const rating = recipe ? tools?.ratingForCombination(recipe.garmentIds.join('--')) : undefined;
-  const status = !recipe ? 'choose-compatible-pieces' : recipe.outfit && retiredCheckedOutfit(recipe.outfit) ? 'retired-styling' : !rating?.ready ? 'rating-unavailable'
+  const status = !recipe ? 'choose-compatible-pieces' : suppliedWornPreview(recipe) ? 'use-supplied-reference'
+    : recipe.outfit && retiredCheckedOutfit(recipe.outfit) ? 'retired-styling' : !rating?.ready ? 'rating-unavailable'
     : rating.temporary ? 'visit-only-rating' : rating.value === undefined ? 'rate-first'
       : rating.value < 3 ? 'below-threshold' : 'eligible';
   return { minimumPersonalRating: 3, personalRating: rating?.ready ? rating.value ?? null : null,
@@ -1132,6 +1146,7 @@ function productOnlyMessage(recipe?: OutfitBoardRecipe): string | undefined {
 
 function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>, productOnly?: string): string {
   if (productOnly) return `${productOnly} You can still rate and export the outfit.`;
+  if (policy.status === 'use-supplied-reference') return 'Use the supplied styling photo unchanged. You can still rate and export the outfit.';
   if (policy.status === 'retired-styling') return 'Historical closed styling is retained for private recovery only, not eligible for new images. Current checked shackets are worn open over full sleeves.';
   if (policy.eligible) return `Your rating ${policy.personalRating}/5 meets the new AI-image threshold. Export remains a manual request; nothing is generated automatically.`;
   if (policy.status === 'below-threshold') return `Your rating ${policy.personalRating}/5 is below 3/5. Keep this colour template; new AI-image production is not eligible.`;
@@ -1146,7 +1161,8 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
     const policy = imageGenerationPolicy(recipe);
     const productOnly = productOnlyMessage(recipe);
     const unavailable = recipe ? missingOliveCheckTemplate(recipe) : undefined;
-    const photo = recipe && !recipe.images && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
+    const supplied = suppliedWornPreview(recipe);
+    const photo = recipe && !recipe.images && !supplied && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
     const request = { ...base, imageGeneration: policy,
       template: photo && recipe ? { kind: photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         fixedPhotograph: photo.fixedPhotograph ?? false, sourcePhoto: photo.photo,
@@ -1157,13 +1173,14 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
         ...(photo.contrastTrim ? { contrastTrim: photo.contrastTrim } : {}),
         style: photo.family, garmentIds: recipe.garmentIds,
         hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : unavailable ? { status: 'unavailable', reason: unavailable } : null,
-      preview: recipe ? { kind: unavailable ? 'unavailable' : recipe.images ? 'existing-ai-editorial' : !photo ? 'photographic-preview-unavailable' : photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
+      preview: recipe ? { kind: supplied ? supplied.status : unavailable ? 'unavailable' : recipe.images ? 'existing-ai-editorial' : !photo ? 'photographic-preview-unavailable' : photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
+        ...(supplied ? { image: supplied.image, sourceSHA256: supplied.sourceSHA256 } : {}),
         garmentIds: recipe.garmentIds, hem: recipe.hem } : null,
       privacy: 'Only selected inventory details, illustrative reference paths and this combination’s personal rating when readable. No private photos, other ratings, saved looks, diary or account data.',
       agentBrief: [
         'New AI-image production requires this exact combination’s current durable personal rating of 3/5 or higher and explicit production authority. Recheck stale ratings; ineligible requests are metadata/catalogue work only. Never erase existing editorials because of this prospective policy.',
         ...base.agentBrief.map((brief, index) => index === 1 && recipe
-          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${recipe.images ? 'Use the existing AI editorial instead of a template.' : recipe.cosplayId === 'ben-10-alien-force' ? 'Reuse the one owner-authorized unchanged Ben 10: Alien Force photograph for dark indigo cargo jeans and black cargo jeans, with no recolouring or additional image variants. Pictured black-denim geometry and colour are retained for dark-indigo selection; keep distinct ratings, boards and export keys. This item-specific reuse authority does not change the generic new-editorial production gate.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : productOnly ?? 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
+          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${supplied ? supplied.limits : recipe.images ? 'Use the existing AI editorial instead of a template.' : recipe.cosplayId === 'ben-10-alien-force' ? 'Reuse the one owner-authorized unchanged Ben 10: Alien Force photograph for dark indigo cargo jeans and black cargo jeans, with no recolouring or additional image variants. Pictured black-denim geometry and colour are retained for dark-indigo selection; keep distinct ratings, boards and export keys. This item-specific reuse authority does not change the generic new-editorial production gate.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : productOnly ?? 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
       ] };
     downloadJson(`valet-combination-${request.exportedAt.replace(/[:.]/g, '-')}.json`, request);
     status.setAttribute('role', 'status');
@@ -1256,7 +1273,7 @@ tools = new WardrobeTools(document.querySelector<HTMLElement>('#tools-view')!,
 setupPersonalRatings(app, () => tools, notify);
 boards = new OutfitBoards(document.querySelector<HTMLElement>('#outfit-boards')!,
   id => tools?.photoFor(id), (recipe, editorial) => {
-    if (editorial && (!recipe.outfit || !recipe.images)) throw new Error('No model editorial exists for this board.');
+    if (editorial && (!recipe.outfit || !(recipe.images || suppliedWornPreview(recipe)))) throw new Error('No model photograph exists for this board.');
     if (recipe.outfit && recipe.images) wear(recipe.outfit);
     else selectCollection([...recipe.garmentIds], recipe.outfit ?? undefined);
     navigate('studio');

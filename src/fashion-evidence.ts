@@ -1,3 +1,4 @@
+import { businessCasualBraces, businessCasualBracesRole, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 import {
   getGarment, historicalGarments, isCosplayOutfit, outfitGarmentIds, outfitKey, outfitMode, outfitOuter,
   outfitTuck, outfitUsesReference, shortSleeveColors, shortSleeveReference, type Garment, type Outfit,
@@ -36,8 +37,11 @@ export function fashionEvidence(outfit: Outfit) {
     texture: garment.texture ?? null, neckline: garment.neckline ?? null, approximateValue: depth(garment.color),
   });
   const ids = outfitGarmentIds(outfit);
+  const braces = isBusinessCasualBracesOutfit(outfit);
   const garments = ids.map((id, index) => {
-    const role = index === ids.length - 1 ? 'bottom' : ids.length === 2 ? 'top' : index === 0 ? 'inner' : 'outer';
+    const role = index === ids.length - 1 ? 'bottom' : braces
+      ? index === 0 ? 'top' : businessCasualBracesRole(id)!.toLowerCase()
+      : ids.length === 2 ? 'top' : index === 0 ? 'inner' : 'outer';
     return pieces(id === shortSleeveReference.id ? referenceTee : getGarment(id), role);
   });
   const hem = outfitTuck(outfit);
@@ -47,7 +51,7 @@ export function fashionEvidence(outfit: Outfit) {
       : outfitUsesReference(outfit) ? 'illustrated reference' : 'owned composition',
     mode, hem, garments, reassessment: Object.hasOwn(fashionAutomationReassessments, outfit.topId)
       ? fashionAutomationReassessments[outfit.topId] : null,
-    styling: garments.length < 3 ? hem ?? 'historical illustrative styling'
+    styling: braces ? businessCasualBraces.styling : garments.length < 3 ? hem ?? 'historical illustrative styling'
       : isCosplayOutfit(outfit) ? `Named half-sleeve outer over full-sleeve inner; ${hem ?? 'no separate hem option'}`
       : outfit.outerId ? 'Tucked inner under open, untucked shacket'
       : `Tucked inner under untucked ${outfitOuter(outfit)?.model === 'graphic-tee' ? 'graphic tee' : 'half sleeve'}`,

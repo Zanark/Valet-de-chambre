@@ -1039,6 +1039,14 @@ or changing the Yellow Kurta overview. `tests/traditional-wear.test.ts`
 and `tests/browser/traditional-wear.spec.ts` check the exact pair identities
 and exports. See `TODO/163_GOLD_AND_CYAN_KURTA_SETS.todo` for the evidence.
 
+**S271 - Four Business Casual pieces and a fixed worn reference (26 December 2026).**
+`src/business-casual-braces-data.ts` supplies the exact piece order and
+reference; `validOutfit` admits one tucked fixed set and `matchCollection`
+requires all four selections. `outfitQuickLook` shows the supplied photo
+without a mask or generated cover. The product crops and private outfit
+identity stay separate. See `TODO/164_BUSINESS_CASUAL_TIE_AND_BRACES.todo`
+and the unit/browser regressions for the verified scope.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

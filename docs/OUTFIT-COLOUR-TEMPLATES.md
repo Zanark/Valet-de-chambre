@@ -172,6 +172,14 @@ overview only. The boards and exports keep the actual product references
 and distinct footwear and hairstyle directions, without presenting the
 overview as a worn photo for any pair.
 
+**Business Casual: Mint Shirt, Tie and Braces** has one exact tucked look.
+The mint shirt, teal checked tie, black clip-on braces and charcoal tailored
+trousers each have a separate product crop. The pictured shoes and watch
+are not inventory. This look uses the owner-supplied worn photograph
+unchanged, with no mask, recolouring or replacement when it fails. It is
+not counted as a generated clean/cover editorial and is not reused for
+other combinations. The office-party overview and denim choices stay unchanged.
+
 The Grey floral collared shirt is a product-only exception in Business Casual.
 Collection, selected pieces, garment boards and export references resolve to
 the same owner-approved 864 × 1152 PNG, including its opaque studio background.

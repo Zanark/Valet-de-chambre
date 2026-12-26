@@ -1,5 +1,6 @@
 # Development ledger
 
+- 2026-12-26 - TODO164: the Business Casual mint shirt, checked tie, black braces and tailored trousers are four separate pieces. One tucked look uses the unchanged supplied styling photograph. The photo does not increase AI editorial coverage; the shoes and watch remain styling details. The exact build, 264 domain and 32 scoped Edge checks passed.
 - 2026-12-26 - TODO163: Gold Accents and Cyan with a Silver Dupatta add one exact pair each without expanding the interchangeable bottoms. The silver dupatta stays in the cyan upper reference, not a removable layer. The Diwali thumbnail still introduces Indian Traditional Wear. The exact build, 261 domain checks and 30 scoped Edge checks passed.
 - 2026-12-26 - TODO162: Indian Traditional Wear restricts the five requested tops or upper assemblies to six approved bottom pairings. Retained supplied product crops stay separate from the Yellow Kurta kaju katli and diya style image. Footwear and hairstyles are art direction, not inventory or a completed set of model editorials. The exact build, 261 domain cases and 33 scoped Edge cases pass; Snapshot is trigger-only.
 

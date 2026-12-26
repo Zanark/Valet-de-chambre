@@ -3,9 +3,13 @@ import qualityEdition from './editorial-quality.json' with { type: 'json' };
 import brandEdition from './editorial-brand.json' with { type: 'json' };
 import productEdition from './garment-product-revisions.json' with { type: 'json' };
 import shacketCrop from './shacket-photo-crop.json' with { type: 'json' };
+import { businessCasualBraces } from './business-casual-braces-data';
 
 const revisions: Record<string, string> = publishedRevisions;
-const replacements: Record<string, { path: string; sha256: string }> = { ...brandEdition.assets, ...qualityEdition.assets, ...productEdition.assets, ...shacketCrop.assets };
+const replacements: Record<string, { path: string; sha256: string }> = {
+  ...brandEdition.assets, ...qualityEdition.assets, ...productEdition.assets, ...shacketCrop.assets,
+  [businessCasualBraces.photo.name]: businessCasualBraces.photo,
+};
 
 export function editorialPath(name: string): string {
   return replacements[name]?.path ?? `editorial/${name}.${name === 'olive-cargos' || name === 'light-grey-jeans' || name === 'deep-charcoal-cargos' ? 'svg' : 'webp'}`;

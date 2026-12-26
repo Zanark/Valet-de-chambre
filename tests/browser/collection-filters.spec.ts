@@ -16,6 +16,14 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     const collapsedHeader = await page.locator('.wardrobe').evaluate(panel =>
       panel.querySelector('#garments')!.getBoundingClientRect().top - panel.getBoundingClientRect().top);
     expect(collapsedHeader).toBeLessThanOrEqual(420);
+    if (viewport.width <= 600) {
+      const filters = await page.locator('.wardrobe .filters button').evaluateAll(nodes => nodes.map(node => {
+        const { top, width, height } = node.getBoundingClientRect();
+        return { top, width, height };
+      }));
+      expect(filters).toHaveLength(4);
+      expect(filters.every(filter => filter.width >= 44 && filter.height >= 44 && filter.top === filters[0].top)).toBe(true);
+    }
     expect(await page.locator('.wardrobe .section-number').evaluate(element => getComputedStyle(element).fontSize))
       .toBe(viewport.width <= 360 ? '80px' : '96px');
     expect(await page.locator('#search').evaluate(element => getComputedStyle(element).fontSize)).toBe('14px');

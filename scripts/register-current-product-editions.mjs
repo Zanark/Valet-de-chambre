@@ -121,12 +121,13 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const activeSolid = solid.filter(garment => revisions.assets[`garments/outlined/${garment.id}`]);
   const polo = fixedPoloProducts(root);
   const traditional = read(resolve('src', 'traditional-wear-products.json')).garments;
-  const all = [...graphic.garments, ...collared.garments, ...activeSolid, ...polo, ...traditional];
+  const businessCasual = read(resolve('src', 'business-casual-braces-products.json')).garments;
+  const all = [...graphic.garments, ...collared.garments, ...activeSolid, ...polo, ...traditional, ...businessCasual];
   const garments = activate ? activeSolid : target ? all.filter(garment => garment.id === target.slice('--only='.length)) : all;
   if (!garments.length) throw new Error(`Unknown current garment: ${target}`);
   const files = registerCurrentProducts(root, garments, revisions.assets,
     new Set([...graphic.additions, ...(collared.additions ?? []), ...activeSolid.map(garment => garment.id),
-      ...polo.map(garment => garment.id), ...traditional.map(garment => garment.id)]));
+      ...polo.map(garment => garment.id), ...traditional.map(garment => garment.id), ...businessCasual.map(garment => garment.id)]));
   if (activate) {
     const ending = revisionText.includes('\r\n') ? '\r\n' : '\n';
     writeFileSync(revisionPath, (JSON.stringify(revisions, null, 2) + '\n').replace(/\n/g, ending));

@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v251-gold-and-cyan-sets",
+  "edition": "v252-business-casual-braces",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T10:13:50.088+05:30",
-  "scopeNote": "Living source records the two supplied kurta sets and their local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T10:56:15.033+05:30",
+  "scopeNote": "Living source records the four-part Business Casual set, its unchanged supplied styling photo and local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "business-casual-tie-and-braces",
+      "path": "TODO/164_BUSINESS_CASUAL_TIE_AND_BRACES.todo",
+      "description": "Four separate outfit parts, one tucked pairing, the unchanged supplied photo and its qualification."
+    },
     {
       "id": "gold-and-cyan-kurta-sets",
       "path": "TODO/163_GOLD_AND_CYAN_KURTA_SETS.todo",
@@ -1191,6 +1196,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-business-casual-braces"],
+      "locator": "Owner's four supplied parts and the exact worn styling",
+      "note": "The tie and braces belong to the requested set. The shoes and watch remain photographed styling details, not inventory.",
+      "sourceId": "business-casual-tie-and-braces"
+    },
     {
       "entryIds": ["vdc-gold-and-cyan-kurta-sets"],
       "locator": "Matched trouser and fixed upper acceptance criteria",
@@ -3205,6 +3216,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-business-casual-braces",
+      "when": "2026-12-26T10:17:57.414+05:30",
+      "heading": "The tie and braces were part of the outfit",
+      "paragraphs": [
+        "The owner sent the outfit twice: a labelled table of four pieces and one portrait showing them together. The first became four product crops. The second needed no new rendering; it already showed the mint shirt tucked behind the braces, the teal checked tie in front and the tailored trousers underneath.",
+        "A model photo can show objects outside the wardrobe. This time the tie and braces were named on the product sheet, so they became selectable accessories. The watch and shoes appeared only on the model and stayed out of inventory. The original Business Casual overview and its denim looks did not have to change."
+      ],
+      "evidence": [{"sourceId": "business-casual-tie-and-braces", "locator": "Owner's four supplied parts and the exact worn styling"}],
+      "capabilities": [
+        {"state": "verified", "text": "Four new pieces make one tucked outfit; previous private keys and generated editorials are preserved."},
+        {"state": "verified", "text": "The staged production build, 264 domain checks and 32 scoped Edge checks passed after the mobile filters were fitted without reducing their tap targets."},
+        {"state": "limited", "text": "The supplied photograph is unchanged styling evidence, not proof of fit or new AI editorial coverage."}
+      ]
+    },
     {
       "id": "vdc-gold-and-cyan-kurta-sets",
       "when": "2026-12-26T09:58:09.084+05:30",

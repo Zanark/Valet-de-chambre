@@ -2,7 +2,7 @@ import { fashionReviewIfAvailable, scoreEdition, scoreRubric } from './fashion-s
 import { validateLife, type LifeState } from './life';
 import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
-import { catalogueImageCoverage, combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
+import { catalogueImageCoverage, combinationRating, garmentCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 import { missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
@@ -32,7 +32,7 @@ type CatalogueRecipe = ReturnType<typeof outfitCatalogue>[number]['variants'][nu
 
 function exportPreviewFields(recipe?: CatalogueRecipe) {
   const unavailable = recipe ? missingOliveCheckTemplate(recipe) : undefined;
-  const template = recipe && !recipe.images && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
+  const template = recipe && !recipe.images && !suppliedWornPreview(recipe) && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
   return {
     modelPreview: recipe?.modelPreview ?? null,
     template: template ? {

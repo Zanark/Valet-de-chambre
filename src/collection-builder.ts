@@ -4,7 +4,7 @@ import { garmentImageName } from './garment-art';
 import { fashionReviewIfAvailable } from './fashion-score';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { konohaLeafId } from './konoha-leaf-data';
-import { outfitCatalogue } from './outfit-catalogue';
+import { outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
 import { photoTemplateFor, photographicPreviewPending } from './outfit-template';
 import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
@@ -17,6 +17,7 @@ import { solidOversizedTee, solidOversizedTeeIn } from './solid-oversized-tees';
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import { poloProductFor } from './polo-data';
 import { isSuppliedTraditionalReference, isTraditionalTop } from './traditional-wear-data';
+import { businessCasualBracesRole } from './business-casual-braces-data';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
@@ -42,8 +43,8 @@ export function selectedGarments(ids: readonly string[]): Garment[] {
     if (!garment) throw new Error(`Not an owned collection piece: ${id}`);
     return garment;
   }).sort((a, b) => {
-    const order = { top: 0, outerwear: 1, bottom: 2 };
-    return order[a.category] - order[b.category];
+    const order = { top: 0, outerwear: 1, accessory: 2, bottom: 3 };
+    return order[a.category] - order[b.category] || Number(a.model === 'suspenders') - Number(b.model === 'suspenders');
   });
 }
 
@@ -92,7 +93,8 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
   const match = matchCollection(ids, styling);
   const exact = styling ?? match;
   const recipe = exact ? recipesByPrivateKey.get(outfitKey(exact)) : undefined;
-  const template = recipe && !recipe.images && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
+  const supplied = suppliedWornPreview(recipe);
+  const template = recipe && !recipe.images && !supplied && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
   return {
     format: 'valet-combination-request',
     version: 1,
@@ -123,6 +125,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
             kind: graphicTeeIds.has(garment.id)
               ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
               : garment.id === oliveRibbedShacketId ? oliveRibbedProductLimits
+              : businessCasualBracesRole(garment.id) ? 'Supplied garment-only crop from the four-piece Business Casual sheet. Not a worn image or proof of fit.'
               : poloProductFor(garment.id) ? 'Unchanged owner-supplied standalone product image. No pattern transfer, layered or worn preview; size and fit are unknown.'
               : isSuppliedTraditionalReference(garment.id) ? 'Supplied standalone traditional product reference, not a photograph of the actual owned garment or worn fit.'
               : solidOversizedTee(garment.id) ? 'Recoloured, realistic garment-only product approximation from the prepared photo, not an actual garment photograph.'
@@ -145,7 +148,8 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
     privacy: 'Only these selected inventory details and illustrative reference paths are included. No personal photos, ratings, saved looks, diary or account data.',
     agentBrief: [
       'Use every selected garment ID; do not silently drop, replace or add owned pieces. If the selection cannot be worn together, explain that before proposing alternatives.',
-      styling ? 'Preserve the explicitly requested hem and inner-to-outer layer order. The selected style has no completed editorial preview yet.'
+      supplied ? 'Preserve the four ordered pieces, tucked shirt and unchanged supplied styling photo. Do not generate a substitute or add the photographed shoes or watch to inventory.'
+        : styling ? 'Preserve the explicitly requested hem and inner-to-outer layer order. The selected style has no completed editorial preview yet.'
         : 'Propose layering and tucked/untucked styling explicitly; neither layer order nor hem has been chosen in this request.',
       'Assess the exact combination using the existing fashion rubric. Keep an authored assessment separate from personal ratings and recommendation eligibility.',
       'Create fictional adult model illustrations only when image generation is explicitly authorized. Preserve garment colour, texture and neckline details; do not claim exact fabric, fit or personal likeness.',

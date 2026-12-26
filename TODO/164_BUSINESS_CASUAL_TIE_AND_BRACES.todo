@@ -1,0 +1,20 @@
+# Add the Business Casual tie-and-braces set
+
+Status: DONE
+Milestone: Four separately inventoried pieces and one exact tucked Business Casual look with the supplied worn photograph.
+Dependencies: The two supplied PNGs, Business Casual selection and the owned garment board and export routes.
+Purpose: Preserve the mint shirt, checked tie, black braces and tailored trousers as distinct picks while showing exactly how the owner asked to wear them.
+Tasks:
+- [x] Review four lossless product crops and preserve the separate worn photo unchanged.
+- [x] Route the four-part set through Business Casual, Collection, boards, Compare, ratings and exports.
+- [x] Qualify the exact candidate for the main-branch Snapshot trigger. Snapshot status and public verification are outside this workstream.
+Acceptance criteria:
+- Four separate garment-only crops, with no labels or other pieces in each panel. Tie and braces appear as accessories, not substitute tops or outerwear.
+- Only the pictured four-part tucked look uses the supplied portrait. Its image bytes remain unchanged; shoes and watch are not inventory. Garment boards remain separate.
+- Keep the Business Casual overview and all previous denim variants, exact keys, ratings and editorials.
+Completion evidence: The verified scope adds four owned pieces and one private outfit key. All 9,198 previous keys and 57 clean/cover editorials remain. The unchanged owner-supplied styling image is not new AI editorial coverage. The production build, all 264 domain checks and all 32 scoped Edge checks passed.
+Completion log:
+- 2026-12-26T10:17:57.414+05:30 - The owner supplies a labelled four-part product sheet, asks for separate parts in Business Casual, and authorizes the second image as supplied.
+- 2026-12-26T10:56:15.033+05:30 - The exact staged-source lane passes one raster/storage check, 28 wardrobe checks and three fresh Tools checks. It confirms the photograph's byte identity, the four product views and the compact mobile filters.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/163

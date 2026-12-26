@@ -12,7 +12,7 @@ for (const width of [1440, 390]) test(`Compare includes every Graphic Tee group 
     const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
     const expected = wardrobe.filter(garment => garment.model === 'graphic-tee').flatMap(top =>
-      wardrobe.filter(garment => garment.category === 'bottom' && garment.model !== 'traditional-bottom')
+      wardrobe.filter(garment => garment.category === 'bottom' && !['traditional-bottom', 'tailored-trousers'].includes(garment.model))
         .map(bottom => `${top.id}--${bottom.id}--untucked`));
     expect(await page.locator('#compare-left optgroup[label="Graphic Tees"] option').evaluateAll(options =>
       options.map(option => (option as HTMLOptionElement).value).sort())).toEqual(expected.sort());

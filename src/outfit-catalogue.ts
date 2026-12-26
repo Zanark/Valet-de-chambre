@@ -12,6 +12,11 @@ export function garmentOnlyPreview(recipe?: OutfitVariant) {
   const preview = recipe?.modelPreview;
   return preview?.status === 'polo-product-only' || preview?.status === 'traditional-product-only' ? preview : undefined;
 }
+export function suppliedWornPreview(recipe?: OutfitVariant) {
+  const preview = recipe?.modelPreview;
+  return !recipe?.images && preview && 'image' in preview && preview.status === 'owner-supplied-worn-reference'
+    ? preview : undefined;
+}
 const groups = new Map<string, OutfitCombination>();
 for (const variant of variants) {
   const key = variant.garmentIds.join('--');

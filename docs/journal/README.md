@@ -1,5 +1,12 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The tie and braces were part of the outfit
+
+Business Casual gained a mint shirt, teal checked tie, black braces and
+charcoal trousers. The owner supplied a picture of the whole ensemble;
+the original image shows how it is worn tucked, while four separate
+product images let the owner select the pieces. See `vdc-business-casual-braces`.
+
 ## 26 December 2026 - The dupatta stays with the kurta
 
 The two finished product sheets gave the new kurtas their matching trousers.

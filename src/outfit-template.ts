@@ -1,5 +1,5 @@
 import { getGarment, isSmoothHenley, outfitGarmentIds, outfitImage, validOutfit } from './wardrobe';
-import { garmentOnlyPreview, outfitCatalogue, type OutfitVariant } from './outfit-catalogue';
+import { garmentOnlyPreview, outfitCatalogue, suppliedWornPreview, type OutfitVariant } from './outfit-catalogue';
 import { editorialAsset } from './editorial-assets';
 import registeredTemplates from './outfit-photo-templates.json' with { type: 'json' };
 import { checkedColour, checkedPattern } from './checked-pattern';
@@ -23,6 +23,7 @@ import { solidOversizedTee } from './solid-oversized-tees';
 import ringerMasks from './solid-ringer-masks.json' with { type: 'json' };
 import { oliveRibbedPreviewLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import ribbedShacketMasks from './olive-ribbed-shacket-masks.json' with { type: 'json' };
+import { businessCasualBraces } from './business-casual-braces-data';
 
 type ContrastTrim = { role: 'top' | 'outer'; path: string; sha256: string; color: string };
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
@@ -55,6 +56,7 @@ export function photographicPreviewPending(recipe: OutfitVariant): boolean {
 }
 
 export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
+  if (suppliedWornPreview(recipe)) throw new Error('The supplied worn reference does not use a recoloured template.');
   const base = resolvedPhotoTemplateFor(recipe, sleeves);
   if (recipe.outfit?.outerId !== oliveRibbedShacketId) return base;
   if (!base.masks.outer) throw new Error('The olive ribbed shacket needs an outer recolouring mask.');
@@ -266,6 +268,12 @@ function stylePhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
 }
 
 export function outfitQuickLook(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
+  if (suppliedWornPreview(recipe)) {
+    const { name, alt, width, height } = businessCasualBraces.photo;
+    return `<span class="outfit-quick-look supplied-worn-preview" data-supplied-worn-key="${recipe.key}">
+      <span class="outfit-editorial-frame image-frame"><img src="${editorialAsset(name)}" alt="${alt}" loading="lazy" decoding="async" width="${width}" height="${height}"><span class="image-failure" hidden>Supplied styling photo unavailable. No substitute used; the garment references remain available.</span></span>
+    </span>`;
+  }
   if (!recipe.images || missingOliveCheckTemplate(recipe)) return outfitTemplate(recipe, sleeves);
   if (!recipe.outfit) throw new Error('An existing model editorial needs its exact outfit identity.');
   return `<span class="outfit-quick-look" data-editorial-key="${recipe.key}">
@@ -302,6 +310,8 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
 }
 
 export function outfitTemplateNote(recipe: OutfitVariant): string {
+  const supplied = suppliedWornPreview(recipe);
+  if (supplied) return `<span class="template-construction-note">${supplied.limits}</span>`;
   if (recipe.images || garmentOnlyPreview(recipe)) return '';
   if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewIssue(recipe)}</span>`;
   if (graphicTeeTemplateRoute(recipe)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;

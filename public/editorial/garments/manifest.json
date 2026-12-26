@@ -937,6 +937,34 @@
       "width": 322,
       "height": 800,
       "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "business-casual-braces-v1/mint-dress-shirt.png",
+      "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5",
+      "width": 424,
+      "height": 550,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "business-casual-braces-v1/charcoal-tailored-trousers.png",
+      "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26",
+      "width": 261,
+      "height": 550,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "business-casual-braces-v1/teal-checked-necktie.png",
+      "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d",
+      "width": 204,
+      "height": 552,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "business-casual-braces-v1/black-clip-on-braces.png",
+      "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d",
+      "width": 301,
+      "height": 497,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
     }
   ],
   "garments": [
@@ -2869,6 +2897,86 @@
       "width": 322,
       "height": 800,
       "source": "traditional-v1/cyan-silver-dupatta-trousers.png"
+    },
+    {
+      "id": "mint-dress-shirt",
+      "revision": "business-casual-braces-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5",
+      "crop": {
+        "left": 20,
+        "top": 105,
+        "right": 444,
+        "bottom": 655
+      },
+      "method": "Lossless native-resolution crop of the supplied Business Casual product sheet. Visible product pixels and colours were not changed.",
+      "limits": "Full visible button front, spread collar, down cuffs and curved hem. Pale mint is approximate; size, material and fit are unknown.",
+      "path": "business-casual-braces-v1/mint-dress-shirt.png",
+      "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5",
+      "width": 424,
+      "height": 550,
+      "source": "business-casual-braces-v1/mint-dress-shirt.png"
+    },
+    {
+      "id": "charcoal-tailored-trousers",
+      "revision": "business-casual-braces-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26",
+      "crop": {
+        "left": 1044,
+        "top": 105,
+        "right": 1305,
+        "bottom": 655
+      },
+      "method": "Lossless native-resolution crop of the supplied Business Casual product sheet. Visible product pixels and colours were not changed.",
+      "limits": "Front view of the matching tailored trousers with belt loops, creases and complete hems. The pale mark near a hem is part of the unretouched source. Size, material and fit are unknown.",
+      "path": "business-casual-braces-v1/charcoal-tailored-trousers.png",
+      "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26",
+      "width": 261,
+      "height": 550,
+      "source": "business-casual-braces-v1/charcoal-tailored-trousers.png"
+    },
+    {
+      "id": "teal-checked-necktie",
+      "revision": "business-casual-braces-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d",
+      "crop": {
+        "left": 457,
+        "top": 102,
+        "right": 661,
+        "bottom": 654
+      },
+      "method": "Lossless native-resolution crop of the supplied Business Casual product sheet. Visible product pixels and colours were not changed.",
+      "limits": "Complete dark teal check pattern, loop, knot and pointed tip. No new pattern or retouch. Material and dimensions are unknown.",
+      "path": "business-casual-braces-v1/teal-checked-necktie.png",
+      "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d",
+      "width": 204,
+      "height": 552,
+      "source": "business-casual-braces-v1/teal-checked-necktie.png"
+    },
+    {
+      "id": "black-clip-on-braces",
+      "revision": "business-casual-braces-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d",
+      "crop": {
+        "left": 691,
+        "top": 130,
+        "right": 992,
+        "bottom": 627
+      },
+      "method": "Lossless native-resolution crop of the supplied Business Casual product sheet. Visible product pixels and colours were not changed.",
+      "limits": "Separate black braces reference with visible Y-back, length adjusters and three clips. Material and dimensions are unknown.",
+      "path": "business-casual-braces-v1/black-clip-on-braces.png",
+      "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d",
+      "width": 301,
+      "height": 497,
+      "source": "business-casual-braces-v1/black-clip-on-braces.png"
     }
   ],
   "visualReview": {

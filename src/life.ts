@@ -1,4 +1,5 @@
 import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
+import { businessCasualBracesRole } from './business-casual-braces-data';
 export { outfitKey } from './wardrobe';
 import { wardrobeInsights } from './wardrobe-insights';
 import { combinationKeys, effectiveRatings } from './outfit-catalogue';
@@ -276,12 +277,12 @@ export function assessPurchase(category: 'top' | 'bottom', color: string, model:
   if (category !== 'top' && category !== 'bottom') throw new Error('Purchase comparison supports only tops and bottoms.');
   rgb(color);
   const duplicates = wardrobe.filter(g => g.category === category && g.model === model && distance(g.color, color) < 40);
-  const fixedPairModels = ['kurta', 'sherwani', 'traditional-bottom'];
+  const fixedPairModels = ['kurta', 'sherwani', 'traditional-bottom', 'tailored-trousers'];
   return {
     duplicates,
     partners: wardrobe.filter(g => {
       if (!((category === 'top' && g.category === 'bottom') || (category === 'bottom' && g.category === 'top'))) return false;
-      if (fixedPairModels.includes(g.model) || fixedPairModels.includes(model)) return false;
+      if (businessCasualBracesRole(g.id) || fixedPairModels.includes(g.model) || fixedPairModels.includes(model)) return false;
       if (category === 'top' && ['collared-popover-shirt', 'collared-shirt'].includes(model)) return ['jeans', 'carpenter-jeans'].includes(g.model)
         || g.model === 'cargo' && g.texture === 'denim';
       if (category === 'bottom' && ['collared-popover-shirt', 'collared-shirt'].includes(g.model)) return ['jeans', 'carpenter-jeans'].includes(model)

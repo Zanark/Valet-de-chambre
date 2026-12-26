@@ -600,7 +600,15 @@
   #app.editorial-ui .wardrobe .section-heading { gap: 12px; }
   #app.editorial-ui .wardrobe .section-heading h2 { font-size: 26px; }
   #app.editorial-ui .wardrobe .section-number { font-size: 80px; }
-  #app.editorial-ui .wardrobe .filters { column-gap: 10px; }
+}
+@media (max-width: 600px) {
+  #app.editorial-ui .wardrobe .filters {
+    display: grid;
+    grid-template-columns: minmax(44px, 1fr) minmax(44px, .75fr) minmax(44px, .9fr) minmax(44px, 1.25fr);
+    gap: 4px;
+  }
+  #app.editorial-ui .wardrobe .filters button { min-height: 44px; padding: 5px 0; font-size: 11px; }
+  #app.editorial-ui .wardrobe .filters button span { display: block; margin-inline: 0; }
 }
 #app.editorial-ui .collection-type-picker { flex: 0 0 auto; min-width: 0; }
 #app.editorial-ui .wardrobe .collection-type-picker > summary {

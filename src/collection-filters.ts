@@ -1,7 +1,7 @@
 import type { Garment } from './wardrobe';
 import { cosplayGarmentIds } from './cosplay-data';
 
-export type CollectionCategory = 'all' | 'top' | 'bottom';
+export type CollectionCategory = 'all' | 'top' | 'bottom' | 'accessory';
 export const collectionTypes = [
   { id: 'oversized-full-sleeves', label: 'Oversized full sleeves', category: 'top' },
   { id: 'ribbed-full-sleeves', label: 'Ribbed full sleeves', category: 'top' },
@@ -28,6 +28,8 @@ export const collectionTypes = [
   { id: 'other-jeans', label: 'Jeans / cut unspecified', category: 'bottom' },
   { id: 'shorts', label: 'Shorts', category: 'bottom' },
   { id: 'traditional-bottoms', label: 'Traditional bottoms', category: 'bottom' },
+  { id: 'tailored-trousers', label: 'Tailored trousers', category: 'bottom' },
+  { id: 'business-casual-accessories', label: 'Business Casual accessories', category: 'accessory' },
 ] as const;
 export type CollectionType = typeof collectionTypes[number]['id'];
 
@@ -44,6 +46,9 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'kurta':
     case 'sherwani': return 'indian-traditional-wear';
     case 'traditional-bottom': return 'traditional-bottoms';
+    case 'tailored-trousers': return 'tailored-trousers';
+    case 'necktie':
+    case 'suspenders': return 'business-casual-accessories';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';
@@ -59,6 +64,6 @@ export function garmentCollectionType(garment: Garment): CollectionType {
 }
 
 export function matchesCollection(garment: Garment, category: CollectionCategory, type: CollectionType | 'all'): boolean {
-  const section = garment.category === 'bottom' ? 'bottom' : 'top';
+  const section = garment.category === 'outerwear' ? 'top' : garment.category;
   return (category === 'all' || section === category) && (type === 'all' || garmentCollectionType(garment) === type);
 }

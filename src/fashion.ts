@@ -16,9 +16,10 @@ import { blueIvoryCheckId, blueIvoryBottom, blueIvoryInner } from './blue-ivory-
 import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, isGraphicTeeSelection, graphicTeesOverviewArt } from './graphic-tees-data';
 import { golfGreenPoloId, poloOverview, poloStyleId, poloStyleName } from './polo-data';
 import { isTraditionalTop, traditionalOverview, traditionalRecipes, traditionalStyleId, traditionalStyleName } from './traditional-wear-data';
+import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
-export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom';
+export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers';
 
 export function isGalleryOuter(value: unknown): value is GalleryOuter {
   return typeof value === 'string' && (['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(value)
@@ -27,8 +28,8 @@ export function isGalleryOuter(value: unknown): value is GalleryOuter {
 
 export function trouserKind(bottomId: string): TrouserKind {
   const garment = getGarment(bottomId);
-  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger', 'pleated-jogger', 'carpenter-jeans', 'traditional-bottom'].includes(garment.model)) {
-    throw new Error('Choose known cargo jeans, cargo joggers, pleated joggers or plain denim.');
+  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger', 'pleated-jogger', 'carpenter-jeans', 'traditional-bottom', 'tailored-trousers'].includes(garment.model)) {
+    throw new Error('Choose a known trouser type.');
   }
   return garment.model as TrouserKind;
 }
@@ -67,6 +68,7 @@ function shirtsFor(outfit: Outfit) {
 
 export function fashionShirts(style: FashionDirection) {
   if (style.id === 'graphic-tees') return wardrobe.filter(g => graphicTeeIds.has(g.id));
+  if (style.id === coloredShirtsStyle.styleId) return [...coloredShirtTops(), getGarment(businessCasualBraces.outfit.topId)];
   if (style.id === 'psuedo-pleats') return wardrobe.filter(garment => garment.category === 'top'
     && ['long-sleeve', 'short-sleeve', 'sweatshirt'].includes(garment.model) && !cosplayGarmentIds.has(garment.id));
   const shirts = shirtsFor(style.variants[0].outfit);
@@ -83,10 +85,11 @@ export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind
     && oliveCheckStyle.bottomIds.includes(bottom.id));
   return style.id === hoodieStyle.styleId ? hoodieBottoms().filter(bottom => bottom.model === kind)
     : style.id === mandarinStyle.styleId ? mandarinBottoms().filter(bottom => bottom.model === kind)
-    : style.id === coloredShirtsStyle.styleId ? coloredShirtBottoms().filter(bottom => bottom.model === kind)
+    : style.id === coloredShirtsStyle.styleId ? kind === 'tailored-trousers' ? [getGarment(businessCasualBraces.outfit.bottomId)]
+      : coloredShirtBottoms().filter(bottom => bottom.model === kind)
     : style.id === 'sweatshirts' ? sweatshirtBottoms().filter(bottom => bottom.model === kind)
     : kind === 'carpenter-jeans' && !['grunge', 'oversized-half-sleeve', 'carpenter-jeans'].includes(style.id) ? []
-    : kind === 'cargo-jogger' || kind === 'traditional-bottom' ? [] : trouserColours(kind);
+    : kind === 'cargo-jogger' || kind === 'traditional-bottom' || kind === 'tailored-trousers' ? [] : trouserColours(kind);
 }
 
 export function fashionOuterwear(style: FashionDirection) {
@@ -200,11 +203,11 @@ export const fashionDirections: FashionDirection[] = [
     note: `${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits} ${fullButtonCollaredStyle.limits} ${fullButtonCollaredStyle.preview.limits}`,
     overviewOutfit: { topId: top.id, bottomId: coloredShirtBottoms().find(bottom => bottom.id === 'black-cargos')?.id ?? coloredShirtBottoms()[0].id },
     overviewArt: { name: 'styles/business-casual-office-party-v1', alt: 'Business Casual Styles thumbnail only: a fictional adult Indian male at a casual office party, laughing with a soft drink, wearing a deep-black spread-collar three-button short-placket popover tucked into light-grey jeans. Complete face and shoes visible. Colleagues, refreshments and decorations are scenery, not owned inventory. Not an exact-combination editorial, personal likeness or fit evidence.' },
-    variants: (['jeans', 'cargo', 'carpenter-jeans'] as const).flatMap(kind => {
+    variants: [...(['jeans', 'cargo', 'carpenter-jeans'] as const).flatMap(kind => {
       const bottom = coloredShirtBottoms().find(bottom => bottom.model === kind);
       return bottom ? [{ id: `colored-shirts-${kind}`, name: kind === 'carpenter-jeans' ? 'Carpenter jeans'
         : kind === 'cargo' ? 'Cargo denim' : 'Plain denim', outfit: { topId: top.id, bottomId: bottom.id } }] : [];
-    }),
+    }), { id: businessCasualBraces.id, name: businessCasualBraces.name, outfit: businessCasualBraces.outfit }],
   })),
   ...mandarinTops().filter(() => mandarinBottoms().length > 0).slice(0, 1).map(top => ({
     id: mandarinStyle.styleId, name: mandarinStyle.name,
@@ -271,6 +274,13 @@ export const fashionDirections: FashionDirection[] = [
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
+  if (variant.id === businessCasualBraces.id) {
+    const outfit = { topId: shirtId ?? variant.outfit.topId, bottomId };
+    if (!isBusinessCasualBracesOutfit(outfit) || !validOutfit(outfit)) {
+      throw new Error('Keep the mint shirt, checked tie, braces and tailored trousers together.');
+    }
+    return outfit;
+  }
   if (isTraditionalTop(variant.outfit.topId)) {
     const outfit = { topId: shirtId ?? variant.outfit.topId, bottomId };
     if (!isTraditionalTop(outfit.topId) || !validOutfit(outfit)) {

@@ -1,0 +1,11 @@
+{
+  "kind": "owner-supplied-worn-reference",
+  "asset": "business-casual-braces-v1.png",
+  "sha256": "d0c5061177681106a5d9fd1c138b4b7c0832dad2b92843cdf1596e5071c3cc51",
+  "width": 756,
+  "height": 1344,
+  "garmentIds": ["mint-dress-shirt", "teal-checked-necktie", "black-clip-on-braces", "charcoal-tailored-trousers"],
+  "hem": "tucked",
+  "method": "Owner-supplied PNG retained byte for byte, without a crop, edit, recolouring or additional artwork.",
+  "limits": "Style reference for this exact set only. No fit or likeness claim; photographed shoes and watch are not inventory."
+}

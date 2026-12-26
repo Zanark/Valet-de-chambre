@@ -265,6 +265,20 @@ to Yellow Kurta. Black is not a valid bottom for Yellow, so the picker falls
 back to beige. The thumbnail can still illustrate a Diwali scene, but it
 does not supply a worn photograph for either exact recipe.
 
+### One outfit key can identify four separate pieces
+
+The fixed Business Casual look saves one shirt-and-trouser key, as older
+outfits do. For this reserved pair, the lookup always returns four ordered
+pieces: shirt, tie, braces and tailored trousers. Collection must match all
+four IDs, not just the two stored in the key. Neither an unselected accessory
+nor the watch and shoes in the owner's illustration is silently added. The
+board uses four product crops and the opened look uses the original supplied
+photo. That photo does not become an AI editorial or a recolouring base. [S271]
+
+**Changed-condition retry:** remove the braces. The three remaining pieces
+stay selected, but no longer match the four-piece look or its worn photo.
+Re-add the braces to recover the same rating identity, not a second outfit.
+
 ### Two-sided products do not double the outfit identity
 
 The real reviewed packet later exposed a second identity boundary. Each tee

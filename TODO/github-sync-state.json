@@ -1085,6 +1085,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVMM_k",
       "bodyHash": "f7729a57412cab246b4437a6dba4f9326fc69c0f713b83f2770ebe7151376c29",
       "status": "Done"
+    },
+    "164_BUSINESS_CASUAL_TIE_AND_BRACES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/163",
+      "number": 163,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVMlWs",
+      "bodyHash": "96ea4199a5096d53107627e74b9a52b9c261a6d303dbb68602a9dd88c9835089",
+      "status": "Done"
     }
   },
   "project": {
