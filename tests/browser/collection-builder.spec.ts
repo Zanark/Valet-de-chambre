@@ -8,7 +8,7 @@ import stickerProducts from '../../src/graphic-tees-sticker-products.json' with 
 import { fashionDirections } from '../../src/fashion';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { bounds, choosePieces, click, enter, explorePiece, openStyle, screen, select, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, expectedOutlinedProduct, explorePiece, openStyle, screen, select, setTheme } from './viewport-helpers';
 
 test('selection preserves existing garment images and wallpaper windows while filters still replace the inventory', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
@@ -341,19 +341,19 @@ test('Collection shows garments without models while outfit editorials keep thei
     const image = page.locator(`#garments [data-garment="${id}"] img`);
     const collared = collaredProducts.garments.find(product => product.id === id);
     const graphic = stickerProducts.garments.find(product => product.id === id);
-    const edition = (collared ?? graphic)?.editions.outlined;
-    await expect(image).toHaveAttribute('src', edition
-      ? `/Valet-de-chambre/${edition.path}?v=${edition.sha256.slice(0, 12)}`
-      : /\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|light-green-sweatshirt-reference-v2|reddish-brown-carpenter-jeans-relaxed-v2|olive-green-mandarin-collar-shirt-full-button-v3|(?:blue-ivory|olive-black)-checked-shacket-oversized-open-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+    const { image: edition, url } = expectedOutlinedProduct(id, page.url());
+    const reference = new URL(url);
+    await expect(image).toHaveAttribute('src', `${reference.pathname}${reference.search}`);
     await expect(image).toHaveAttribute('alt', graphic
-      ? /realistic garment-only (?:front left and back right|front above back), showing both distinct prints on one tee/
+      ? graphic.layout === 'front-only' ? /front-only garment reference.*No back print/
+        : /realistic garment-only (?:front left and back right|front above back), showing both distinct prints on one tee/
       : collared && 'fixedPhotograph' in collared && collared.fixedPhotograph
         ? `Owner-supplied garment image: ${name}`
         : /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;
       return [photo.naturalWidth, photo.naturalHeight];
-    })).toEqual(edition ? [edition.width, edition.height] : [600, 800]);
+    })).toEqual([edition.width, edition.height]);
   }
   await choosePieces(page, 'grey-ribbed', 'black-cargos');
   await expect(page.locator('#selected-look img')).toHaveCount(2);

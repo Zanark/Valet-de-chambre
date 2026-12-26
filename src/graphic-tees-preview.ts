@@ -1,10 +1,12 @@
 import contract from './graphic-tees-contract.json' with { type: 'json' };
 import artwork from './graphic-tees-templates.json' with { type: 'json' };
 import photoTemplates from './outfit-photo-templates.json' with { type: 'json' };
-import { graphicTeeIds } from './graphic-tees-data';
+import { eepyGraphicTeeId, graphicTeeIds } from './graphic-tees-data';
 
 type GraphicRecipe = { garmentIds: string[]; images?: unknown; hem?: string | null };
 const printArtwork: Readonly<Partial<Record<string, (typeof artwork.garments)[keyof typeof artwork.garments]>>> = artwork.garments;
+const graphicTeeIn = ({ garmentIds }: GraphicRecipe) => garmentIds[garmentIds.length === 3 ? 1 : 0];
+const productOnly = (recipe: GraphicRecipe) => graphicTeeIn(recipe) === eepyGraphicTeeId && !graphicTeeArtwork(recipe).length;
 
 export function graphicTeeTemplateRoute(recipe: GraphicRecipe): 'graphic-tees-standalone' | 'graphic-tees-skater' | null {
   const ids = recipe.garmentIds;
@@ -19,11 +21,11 @@ export function graphicTeeTemplateRoute(recipe: GraphicRecipe): 'graphic-tees-st
   return null;
 }
 export function graphicTeeArtwork(recipe: GraphicRecipe) {
-  const id = recipe.garmentIds[recipe.garmentIds.length === 3 ? 1 : 0];
-  return printArtwork[id] ?? [];
+  return printArtwork[graphicTeeIn(recipe)] ?? [];
 }
 export function graphicTeePreviewIssue(recipe: GraphicRecipe) {
   if (!graphicTeeTemplateRoute(recipe)) return 'No qualified Graphic Tees route for this hem or ordered selection.';
+  if (productOnly(recipe)) return 'Eepy has a front thumbnail only. No worn preview was requested.';
   if (!graphicTeeArtwork(recipe).length) return 'Exact front print artwork is unavailable. A plain tee is not substituted.';
   return null;
 }
@@ -37,7 +39,8 @@ export function graphicTeePreviewMetadata(recipe: GraphicRecipe) {
   const issue = graphicTeePreviewIssue(recipe);
   const base = route && !issue ? photoTemplates[route] : null;
   return {
-    status: base ? 'ready-masked-photographic-template' : route ? 'graphic-template-artwork-unavailable' : 'unsupported-graphic-template-route',
+    status: base ? 'ready-masked-photographic-template' : !route ? 'unsupported-graphic-template-route'
+      : productOnly(recipe) ? 'graphic-product-only' : 'graphic-template-artwork-unavailable',
     garmentIds: [...recipe.garmentIds],
     hem: recipe.hem ?? null, graphicTeeHem: 'untucked', innerHem: recipe.garmentIds.length === 3 ? 'tucked' : null,
     sourcePhoto: base?.photo ?? null, sourceSHA256: base?.sha256 ?? null, family: base?.family ?? null,

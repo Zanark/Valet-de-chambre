@@ -1,0 +1,23 @@
+# Add the front-only Eepy graphic tee
+
+Status: IN_PROGRESS
+Milestone: The owner's supplied front picture is the sole display thumbnail. The exact build, 258 domain tests and seven scoped Edge checks passed. Independent Scoring and live deployment remain separate.
+Dependencies: Existing Graphic Tees untucked/crew-layer rules and current product-image registration.
+Purpose: Add the black sleeping-cat tee without implying or creating a rear view or worn model preview.
+Tasks:
+- [x] Prepare and visually review the single white-contour cutout from the supplied image. Do not redraw the cat or its lettering.
+- [x] Register that same front thumbnail for Collection, selected pieces, boards and exports. Keep the opaque and transparent infrastructure editions front-only.
+- [x] Install the stable `eepy-graphic-tee` identity under Graphic Tees and retain standalone and crew-inner private keys.
+- [x] Qualify the exact candidate, including desktop and phone, both downloads, the missing-image notice and the active gallery.
+- [ ] Record the source push and Snapshot trigger in the private receipt; do not monitor deployment.
+Acceptance criteria:
+- The full black tee, sleeves and hem remain visible; the square chest graphic keeps the supplied cat and lettering. No other side or image is invented.
+- The new item uses the existing 24 untucked standalone and 144 tucked-crew-inner choices. It is not a plain tee, a tucked graphic outer, a second garment, or a new style family.
+- Garment references, exact ratings and both exports remain usable. Model preview metadata explicitly identifies the front-thumbnail-only scope; no substitute model, new editorial or borrowed score is produced.
+Completion evidence: The authorised front image produced three hash-bound 600 × 800 WebPs. The chest artwork matches the supplied RGB after the common proportional resize. The compiled site displays only the outlined derivative. The catalogue adds 168 exact keys and preserves all 8,721 prior private keys and 57 dedicated previews. Both downloads retain independent styling identities and identify the front-only product scope. The independent Scoring planner identifies all 168 as pending.
+Completion log:
+- 2026-12-26T07:55:07.733+05:30 - The owner supplied a black sleeping-cat graphic tee, confirmed no back print and requested a front-only thumbnail.
+- 2026-12-26T07:59:26.249+05:30 - The separate image task confirmed the print, both sleeves, the hem and white contour from the exact supplied source. The raw reference remains private.
+- 2026-12-26 - The initial combined run found eleven fixture assumptions that every Graphic Tee had a worn template. The corrected fixtures require the explicit Eepy absence while retaining the stricter checks for existing previews. The exact build, 258 domain tests and seven scoped Edge checks passed without changing test deadlines.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/158

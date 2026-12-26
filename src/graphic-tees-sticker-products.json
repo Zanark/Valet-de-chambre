@@ -2,7 +2,8 @@
   "schemaVersion": 1,
   "additions": [
     "lavender-gojo-graphic-tee",
-    "garuda-graphic-tee"
+    "garuda-graphic-tee",
+    "eepy-graphic-tee"
   ],
   "garments": [
     {
@@ -440,6 +441,45 @@
           "sha256": "d5db159612cf1f070acc0cb56965fd5e19023593a1758560c79bd66ee77c4e1a",
           "width": 442,
           "height": 630
+        }
+      }
+    },
+    {
+      "id": "eepy-graphic-tee",
+      "revision": "eepy-front-v1",
+      "layout": "front-only",
+      "sourceSHA256": "16fa3f33054bd5c93ef784fdef79e6797260f7071a6a21da667cbf730fb3d497",
+      "sourceGeometry": [864, 1152],
+      "sideCrops": {
+        "front": [6, 8, 858, 1144]
+      },
+      "method": "Owner-supplied front image, cropped and resampled without stretching, with a transparent matte and the established smoothed white sticker contour. Lossless WebP at thumbnail scale; no artwork redraw, colour correction or new views.",
+      "limits": "Front-only garment reference with the supplied sleeping-cat chest print. The owner confirms there is no back print. Fabric, sizing and worn fit are not established by this thumbnail.",
+      "sourceEdition": {
+        "path": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-studio.webp",
+        "sha256": "3f7c66936be58787617912346c1c5cb0a09739f5f3264d422a6dc2ffdee0e089",
+        "width": 600,
+        "height": 800,
+        "method": "Owner-supplied front image reformatted as a garment-only product reference; no generated blank."
+      },
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-studio.webp",
+          "sha256": "3f7c66936be58787617912346c1c5cb0a09739f5f3264d422a6dc2ffdee0e089",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-transparent.webp",
+          "sha256": "6ab2d4b6085aa7b40013bcf5d4dd60e63fd4e4051239a5ebc2f9519f13c65b44",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-sticker.webp",
+          "sha256": "487841bf154bf921d8a93eb67b35a4d8141d132fbeecb54e8752b434890f3598",
+          "width": 600,
+          "height": 800
         }
       }
     }

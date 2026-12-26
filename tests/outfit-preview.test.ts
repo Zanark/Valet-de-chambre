@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { expectEepyProductOnly } from './eepy-product-only';
 import { outfitPreviewFor } from '../src/outfit-preview';
 import { outfitQuickLook, outfitTemplateNote, photoTemplateFor, photographicPreviewPending } from '../src/outfit-template';
 import { boardForOutfit } from '../src/outfit-boards';
@@ -38,6 +39,7 @@ describe('main photographic preview selection', () => {
       expect(preview.kind, recipe.key).toBe('template');
       if (preview.kind !== 'template') throw new Error(recipe.key);
       expect(preview.recipe.key).toBe(recipe.key);
+      if (expectEepyProductOnly(recipe)) continue;
       if (photographicPreviewPending(recipe)) {
         if (recipe.garmentIds[0] === 'spider-man-stitched-top') {
           expect(recipe.hem).toBe('tucked');

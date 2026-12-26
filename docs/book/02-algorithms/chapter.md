@@ -255,6 +255,20 @@ test-only distinctions, not permission to change runtime identity. The first
 17-case result was15pass/twofail. Corrections and the shirt worker's seven
 unit passes do not establish the still-running root unit gate. [S246]
 
+### One front image does not imply a worn preview
+
+Eepy has one product view, not two. Its artwork is the supplied sleeping-cat
+print, and the tee has no back print. The approved front cutout still serves
+each of the 168 ordered Graphic Tees selections: the valid pieces and hem
+come from the style rules, not from how many views exist. The board and both
+exports keep those exact pieces and disclose that no worn preview was
+requested. The front photograph is not shown as a substitute model. [S266]
+
+**Changed-condition retry:** add a permitted crew inner. The graphic tee
+stays untucked and the product URL does not change; the outfit key and
+inner-first ordering do. That is why the two choices can be rated separately
+even though they share a thumbnail.
+
 ### Join new judgments; do not expand old evidence
 
 The25December bottom additions extend the same invariant as the mauve case

@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v246-ten-smooth-tees",
+  "edition": "v247-eepy-front-only",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T07:42:53.0506228+05:30",
-  "scopeNote": "Living source through the local integration checks for the ten smooth tees on 26 December 2026. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T07:59:26.249+05:30",
+  "scopeNote": "Living source through Eepy's front-thumbnail review on 26 December 2026. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "eepy-front-only",
+      "path": "TODO/159_EEPY_GRAPHIC_TEE.todo",
+      "description": "Owner's front-only request, exact product and outfit boundaries, and qualified source evidence."
+    },
     {
       "id": "ten-smooth-tees",
       "path": "TODO/158_SMOOTH_OVERSIZED_TEES.todo",
@@ -1166,6 +1171,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-eepy-front-only"],
+      "locator": "Owner instruction, visual qualification, exact outfit and export boundaries",
+      "note": "The original sleeping-cat print was retained at thumbnail scale. Do not infer a rear image, model rendering, assessment, live deployment or acceptance.",
+      "sourceId": "eepy-front-only"
+    },
     {
       "entryIds": ["vdc-ten-smooth-tees"],
       "locator": "Owner's renewed request, acceptance criteria and completion evidence",
@@ -3150,6 +3161,20 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-eepy-front-only",
+      "when": "2026-12-26T07:55:07.733+05:30",
+      "heading": "Eepy only needed one view",
+      "paragraphs": [
+        "The last graphic tees had different pictures across the front and back. Eepy had only the sleeping cat on its chest, and the owner confirmed there was nothing on the back. The right thumbnail was one front view with the usual white edge. The original cat and lettering stayed in place; there was no reason to invent a second view.",
+        "Adding an inner or changing trousers still gives a distinct choice to save, rate and export. The site can show how the pieces are arranged on a board without claiming to show them on a body. For this tee, it stops at the requested product view rather than offering an unprinted substitute model."
+      ],
+      "evidence": [{"sourceId": "eepy-front-only", "locator": "Owner instruction, visual qualification, exact outfit and export boundaries"}],
+      "capabilities": [
+        {"state": "verified", "text": "Visual review confirmed the front-only sticker keeps both sleeves, the hem and the supplied chest print."},
+        {"state": "limited", "text": "No rear image, worn model preview, new fashion scores, public verification or new frozen PDF."}
+      ]
+    },
     {
       "id": "vdc-ten-smooth-tees",
       "when": "2026-12-26T07:05:28.214+05:30",

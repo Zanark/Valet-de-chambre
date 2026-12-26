@@ -1,5 +1,13 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - Eepy only needed one view
+
+The black tee already showed its whole graphic: a sleeping cat and the word
+eepy. There was no back print to reveal, so the white sticker edge goes
+around one complete shirt. The outfit board can still put it over a tucked
+inner without inventing a rear view or showing a model in the thumbnail's
+place. See `vdc-eepy-front-only` in the living manuscript.
+
 ## 26 December 2026 - The ten tees stopped being pictures on disk
 
 The first request stopped at preparing product pictures. This time the

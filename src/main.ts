@@ -521,7 +521,7 @@ function renderUncataloguedSelection(): void {
   if (recipe) review.dataset.reviewCombination = recipe.garmentIds.join('--');
   const ratingStatus = document.querySelector<HTMLElement>('#combination-rating-status')!;
   ratingStatus.hidden = !recipe;
-  ratingStatus.textContent = imageGenerationMessage(imageGenerationPolicy(recipe));
+  ratingStatus.textContent = imageGenerationMessage(imageGenerationPolicy(recipe), recipe?.modelPreview?.status === 'graphic-product-only');
   const desk = document.querySelector<HTMLElement>('.outfit-desk')!;
   desk.dataset.mode = 'selection';
   desk.dataset.stylingStatus = 'uncatalogued';
@@ -1106,7 +1106,8 @@ function imageGenerationPolicy(recipe?: OutfitBoardRecipe) {
     status, eligible: status === 'eligible', automaticGeneration: false };
 }
 
-function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>): string {
+function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>, productOnly = false): string {
+  if (productOnly) return 'Eepy uses a front-only garment thumbnail. No worn preview was requested; you can still rate and export the outfit.';
   if (policy.status === 'retired-styling') return 'Historical closed styling is retained for private recovery only, not eligible for new images. Current checked shackets are worn open over full sleeves.';
   if (policy.eligible) return `Your rating ${policy.personalRating}/5 meets the new AI-image threshold. Export remains a manual request; nothing is generated automatically.`;
   if (policy.status === 'below-threshold') return `Your rating ${policy.personalRating}/5 is below 3/5. Keep this colour template; new AI-image production is not eligible.`;
@@ -1119,6 +1120,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
     const base = combinationRequest(recipe?.garmentIds ?? collectionSelection ?? [],
       new URL(import.meta.env.BASE_URL, location.href).href, undefined, recipe?.outfit ?? requestedLook);
     const policy = imageGenerationPolicy(recipe);
+    const productOnly = recipe?.modelPreview?.status === 'graphic-product-only';
     const unavailable = recipe ? missingOliveCheckTemplate(recipe) : undefined;
     const photo = recipe && !recipe.images && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
     const request = { ...base, imageGeneration: policy,
@@ -1137,11 +1139,11 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
       agentBrief: [
         'New AI-image production requires this exact combination’s current durable personal rating of 3/5 or higher and explicit production authority. Recheck stale ratings; ineligible requests are metadata/catalogue work only. Never erase existing editorials because of this prospective policy.',
         ...base.agentBrief.map((brief, index) => index === 1 && recipe
-          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${recipe.images ? 'Use the existing AI editorial instead of a template.' : recipe.cosplayId === 'ben-10-alien-force' ? 'Reuse the one owner-authorized unchanged Ben 10: Alien Force photograph for dark indigo cargo jeans and black cargo jeans, with no recolouring or additional image variants. Pictured black-denim geometry and colour are retained for dark-indigo selection; keep distinct ratings, boards and export keys. This item-specific reuse authority does not change the generic new-editorial production gate.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
+          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${recipe.images ? 'Use the existing AI editorial instead of a template.' : recipe.cosplayId === 'ben-10-alien-force' ? 'Reuse the one owner-authorized unchanged Ben 10: Alien Force photograph for dark indigo cargo jeans and black cargo jeans, with no recolouring or additional image variants. Pictured black-denim geometry and colour are retained for dark-indigo selection; keep distinct ratings, boards and export keys. This item-specific reuse authority does not change the generic new-editorial production gate.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : productOnly ? 'Keep the front-only garment thumbnail; no worn preview was requested.' : 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
       ] };
     downloadJson(`valet-combination-${request.exportedAt.replace(/[:.]/g, '-')}.json`, request);
     status.setAttribute('role', 'status');
-    status.textContent = `Download requested. Give the JSON to an agent with any actual product photos you want it to use. Nothing was added to the catalogue. ${unavailable ?? ''} ${imageGenerationMessage(policy)}`;
+    status.textContent = `Download requested. Give the JSON to an agent with any actual product photos you want it to use. Nothing was added to the catalogue. ${unavailable ?? ''} ${imageGenerationMessage(policy, productOnly)}`;
   } catch (error) {
     console.warn('Combination request export failed.', error);
     status.setAttribute('role', 'alert');

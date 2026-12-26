@@ -4,7 +4,7 @@ import hoodie from '../../src/hoodie-style.json' with { type: 'json' };
 import sweatshirt from '../../src/sweatshirt-style.json' with { type: 'json' };
 import graphicContract from '../../src/graphic-tees-contract.json' with { type: 'json' };
 import graphicArtwork from '../../src/graphic-tees-templates.json' with { type: 'json' };
-import { graphicTeeCombinations, graphicTeeGarmentIds, graphicTeeKey, graphicTeeProducts, graphicTeesEdition } from '../../src/graphic-tees-data';
+import { eepyGraphicTeeId, graphicTeeCombinations, graphicTeeGarmentIds, graphicTeeKey, graphicTeeProducts, graphicTeesEdition } from '../../src/graphic-tees-data';
 import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import { sandJoggerColour, sandJoggerEdition, sandJoggerEntries, sandJoggerId } from '../../src/sand-jogger-data';
 import { boardForOutfit } from '../../src/outfit-boards';
@@ -22,6 +22,7 @@ const originalTopIds = [...hoodie.garmentIds, ...sweatshirt.garmentIds, 'raimon-
 const graphicIds = graphicTeeProducts.map(garment => garment.id);
 const graphicLooks = graphicTeeCombinations().filter(outfit => outfit.bottomId === sandJoggerId);
 const graphicKeys = graphicLooks.map(graphicTeeKey);
+const usesFrontThumbnailOnly = (outfit: typeof graphicLooks[number]) => graphicTeeGarmentIds(outfit).includes(eepyGraphicTeeId);
 const productRoute = /outlined\/sand-cargo-joggers\.webp\?v=ee29a5a01505$/;
 const graphicRecipes = graphicLooks.map(outfit => {
   const recipe = boardForOutfit(outfit);
@@ -30,6 +31,11 @@ const graphicRecipes = graphicLooks.map(outfit => {
 });
 
 async function expectGraphicPreview(preview: Locator, outfit: typeof graphicLooks[number]): Promise<void> {
+  if (usesFrontThumbnailOnly(outfit)) {
+    await expect(preview.locator('.style-preview-pending')).toContainText('No worn preview was requested');
+    await expect(preview.locator('canvas')).toHaveCount(0);
+    return;
+  }
   const recipe = boardForOutfit(outfit)!;
   const base = photoTemplateFor(recipe);
   await expect(preview.locator('[data-template-key]')).toHaveAttribute('data-template-key', recipe.key);
@@ -41,6 +47,11 @@ async function expectGraphicPreview(preview: Locator, outfit: typeof graphicLook
 }
 
 function expectGraphicMetadata(value: { template: unknown; modelPreview: unknown }, outfit: typeof graphicLooks[number]): void {
+  if (usesFrontThumbnailOnly(outfit)) {
+    expect(value.template).toBeNull();
+    expect(value.modelPreview).toMatchObject({ status: 'graphic-product-only', artwork: [], sourcePhoto: null });
+    return;
+  }
   const recipe = boardForOutfit(outfit)!;
   const base = photoTemplateFor(recipe);
   const garmentIds = graphicTeeGarmentIds(outfit);
@@ -295,7 +306,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
       } else expect(request.assessment.edition).toBe(graphicTeesEdition);
       expectGraphicMetadata(request, outfit);
-      expect(request.preview).toMatchObject({ kind: 'masked-photographic-colour-preview', garmentIds, hem });
+      expect(request.preview).toMatchObject({ kind: usesFrontThumbnailOnly(outfit)
+        ? 'photographic-preview-unavailable' : 'masked-photographic-colour-preview', garmentIds, hem });
       expect(request.imageGeneration).toMatchObject({ automaticGeneration: false, eligible: false, personalRating: null, status: 'rate-first' });
       await click(page, page.locator('#board-close'));
     }

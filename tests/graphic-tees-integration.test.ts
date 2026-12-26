@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { expectEepyProductOnlyExport, isEepyProductOnly } from './eepy-product-only';
 import contract from '../src/graphic-tees-contract.json' with { type: 'json' };
-import { garudaGraphicTeeId, gojoGraphicTeeId, graphicTeeEntries, graphicTeeIds, graphicTeeImageAlt, isGraphicTeeSelection } from '../src/graphic-tees-data';
+import stickers from '../src/graphic-tees-sticker-products.json' with { type: 'json' };
+import { eepyGraphicTeeId, garudaGraphicTeeId, gojoGraphicTeeId, graphicTeeEntries, graphicTeeIds, graphicTeeImageAlt, isGraphicTeeSelection } from '../src/graphic-tees-data';
 import { describeOutfit, getGarment, hasOutfitArtwork, wardrobe, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, validOutfit, type Outfit } from '../src/wardrobe';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { fashionDirections, fashionOutfit, fashionShirts, fashionTrouserColours } from '../src/fashion';
@@ -134,6 +136,43 @@ describe('Graphic Tees shared integration', () => {
     expect(new URL(reference.url).searchParams.get('v')).toBe(editorialRevision(`garments/outlined/${id}`));
   });
 
+  it('keeps Eepy front-only across all 168 Graphic Tees choices and both exports', () => {
+    const id = eepyGraphicTeeId, garment = getGarment(id);
+    const product = stickers.garments.find(item => item.id === id)!;
+    expect(garment).toMatchObject({ name: 'Eepy graphic tee', category: 'top', model: 'graphic-tee', size: null });
+    expect(product.layout).toBe('front-only');
+    expect(Object.keys(product.editions).sort()).toEqual(['opaque', 'outlined', 'transparent']);
+    expect(graphicTeeImageAlt(id)).toContain('No back print.');
+    const expected = contract.bottomIdsAtReview.flatMap(bottom => [
+      `${id}--${bottom}`, ...contract.innerIdsAtReview.map(inner => `${inner}--${bottom}--owned-${id}`),
+    ]).sort();
+    const looks = garmentLooks(id);
+    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.includes(id));
+    expect(looks.map(outfitKey).sort()).toEqual(expected);
+    expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expected);
+    expect(recipes.every(recipe => recipe.supportedByApp && !recipe.images && photographicPreviewPending(recipe)
+      && !graphicTeeArtwork(recipe).length)).toBe(true);
+    expect(looks.every(look => fashionReviewIfAvailable(look, false) === null)).toBe(true);
+    const standalone = looks.find(look => !look.layered && look.bottomId === 'black-cargos')!;
+    const layered = looks.find(look => look.layered && look.topId === 'white-tee' && look.bottomId === 'black-cargos')!;
+    const privateData = initialLife();
+    rateOutfit(privateData, standalone, 2);
+    rateOutfit(privateData, layered, 4);
+    const handoff = preferenceExport({ preferences: initialPreferences(), privateData, session: {}, storageWarnings: [] });
+    for (const [look, rating] of [[standalone, 2], [layered, 4]] as const) {
+      const request = combinationRequest(outfitGarmentIds(look), 'https://example.com/Valet-de-chambre/', undefined, look);
+      expect(request.selection.matchedOutfitKey).toBe(outfitKey(look));
+      expect(request.selection.pieces.find(piece => piece.id === id)?.reference).toMatchObject({
+        repositoryPath: `public/${product.editions.outlined.path}`, revision: product.editions.outlined.sha256.slice(0, 12),
+      });
+      expect(request).toMatchObject({ template: null,
+        modelPreview: { status: 'graphic-product-only', sourcePhoto: null, artwork: [] } });
+      expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(look))).toMatchObject({
+        personalRating: rating, artworkAvailable: false, template: null, modelPreview: request.modelPreview,
+      });
+    }
+  });
+
   it('exports distinct standalone and skater templates without changing exact boards and rating keys', () => {
     const variants = outfitCatalogue().flatMap(group => group.variants);
     for (const id of reviewedIds) for (const layered of [false, true]) {
@@ -236,9 +275,12 @@ describe('Graphic Tees shared integration', () => {
       expect(secondChoice.template?.masks.bottom).not.toBe('tampered-download-mask');
       expect(firstChoice.template?.sleeves).toBe('straight');
       expect(second.outfitChoices.filter(choice => isReviewed(choice.outfit))).toHaveLength(840);
-      expect(second.outfitChoices.filter(choice => isGraphicTeeSelection(choice.outfit))
-        .every(choice => choice.template?.generatedImageFiles === 0
-          && choice.modelPreview?.status === 'ready-masked-photographic-template')).toBe(true);
+      for (const choice of second.outfitChoices.filter(choice => isGraphicTeeSelection(choice.outfit))) {
+        if (isEepyProductOnly(choice.garmentIds)) expectEepyProductOnlyExport(choice);
+        else expect(choice).toMatchObject({
+          template: { generatedImageFiles: 0 }, modelPreview: { status: 'ready-masked-photographic-template' },
+        });
+      }
       setCheckedShacketSleeves(id, 'straight');
       expect(checked(preferenceExport(input)).template?.sleeves).toBe('straight');
     } finally {

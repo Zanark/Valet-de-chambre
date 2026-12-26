@@ -48,6 +48,7 @@ import { mauveJoggerEdition, mauveJoggerEntries, mauveJoggerId } from '../src/ma
 import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
 import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-straight-jeans-data';
 import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
+import { expectEepyProductOnly, expectEepyProductOnlyExport, isEepyProductOnly } from './eepy-product-only';
 import { solidOversizedTeeIn } from '../src/solid-oversized-tees';
 import solidTeeProducts from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
 import { collaredShirtEntries, collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
@@ -59,8 +60,9 @@ function expectGraphicPreview(recipe: ReturnType<typeof outfitBoardRecipes>[numb
   const layered = recipe.garmentIds.length === 3;
   const family = layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
   expect(recipe.images).toBeNull();
-  expect(photographicPreviewPending(recipe)).toBe(false);
   expect(recipe.hem).toBe(layered ? 'tucked' : 'untucked');
+  if (expectEepyProductOnly(recipe)) return;
+  expect(photographicPreviewPending(recipe)).toBe(false);
   expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template', family,
     graphicTeeHem: 'untucked', innerHem: layered ? 'tucked' : null, printPreserving: true,
     generatedImageFiles: 0, garmentIds: recipe.garmentIds });
@@ -156,9 +158,13 @@ describe('same-fit mauve cargo joggers', () => {
     expect(choices.filter(choice => keys.includes(choice.key)).map(choice => choice.key)).toEqual(keys);
     expect(choices.map(choice => choice.key).sort()).toEqual([...keys, ...graphicKeys].sort());
     for (const choice of choices.filter(choice => graphicKeys.includes(choice.key))) {
+      expect(choice).toMatchObject({ personalRating: null, artworkAvailable: false });
+      if (isEepyProductOnly(choice.garmentIds)) {
+        expectEepyProductOnlyExport(choice);
+        continue;
+      }
       const family = choice.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
-      expect(choice).toMatchObject({ personalRating: null, artworkAvailable: false,
-        template: { style: family, garmentIds: choice.garmentIds, generatedImageFiles: 0 } });
+      expect(choice.template).toMatchObject({ style: family, garmentIds: choice.garmentIds, generatedImageFiles: 0 });
       expect(choice.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
         family, graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
     }
@@ -1001,6 +1007,7 @@ describe('one garment combination with hem variants', () => {
     const pending: string[] = [];
     const unavailable: string[] = [];
     for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
+      if (expectEepyProductOnly(recipe)) continue;
       if (photographicPreviewPending(recipe)) {
         if (collaredShirtIds.includes(recipe.garmentIds[0])) {
           expect(recipe.supportedByApp).toBe(true);

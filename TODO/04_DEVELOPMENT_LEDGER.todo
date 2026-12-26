@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-26 - TODO159: Eepy joins Graphic Tees with one front-only sticker, derived from the exact supplied sleeping-cat image. Its 168 exact choices retain ratings and export references but have no worn preview or rear image at the owner's request. Scoring remains independent.
+
 - 2026-12-26 - TODO158: ten separate tee tasks verified the prepared product editions. The ten tees reuse existing Styles, with 340 standalone, 2,690 Skater and 650 ordinary open-shacket keys. The two restricted checked shackets keep their full-sleeve rules. Indexed wardrobe lookups and shared catalogue metadata keep the tested exports and deterministic picks unchanged while avoiding repeated work. Exact build, 253 domain cases and 18 focused Edge checks pass; the separate inventory run stops on an existing trouser count. Independent Scoring plans all 3,680 keys; no dedicated editorial or fashion score is added.
 
 - 2026-12-26 - Follow-up `0beff83` preserves active collared stickers when the historical renderer is run and keeps all 336 renamed-tee review fingerprints stable; actual evidence changes still invalidate reviews. Seven Node checks, five Python checks and the exact-source build passed. Pushed without monitoring Snapshot.

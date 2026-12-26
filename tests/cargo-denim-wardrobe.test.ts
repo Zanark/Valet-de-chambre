@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { expectEepyProductOnly, expectEepyProductOnlyExport } from './eepy-product-only';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { garmentCollectionType } from '../src/collection-filters';
 import { describeOutfit, getGarment, hasOutfitArtwork, outfitCombinations, outfitEditorialTitle, outfitGarmentIds, outfitKey, outfitUsesReference, shacketOuters, sweatshirtCombinations, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
@@ -122,6 +123,10 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
       const request = combinationRequest(variant.garmentIds, 'https://example.com/Valet-de-chambre/', undefined, variant.outfit!);
       expect(request.selection).toMatchObject({ garmentIds: variant.garmentIds, requestedHem: variant.hem,
         matchedOutfitKey: outfitKey(variant.outfit!), layerOrder: variant.garmentIds.slice(0, -1), status: 'catalogued' });
+      if (expectEepyProductOnly(variant)) {
+        expectEepyProductOnlyExport(request);
+        continue;
+      }
       if (variant.garmentIds.some(id => graphicTeeIds.has(id))) {
         const family = variant.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
         const base = photoTemplateFor(variant);

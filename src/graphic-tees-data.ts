@@ -9,6 +9,7 @@ const reviewedCompositions = assessments as OnboardedEntry['compositions'];
 export type GraphicTeeGarment = Omit<Garment, 'model'> & { model: 'graphic-tee' };
 export const gojoGraphicTeeId = 'lavender-gojo-graphic-tee';
 export const garudaGraphicTeeId = 'garuda-graphic-tee';
+export const eepyGraphicTeeId = 'eepy-graphic-tee';
 export const graphicTeesEdition = 'valet-fashion-v56-graphic-tees';
 export const graphicTeesOverviewArt = {
   name: 'styles/graphic-tees-meteor-brown-v1',
@@ -35,7 +36,12 @@ const garuda: GraphicTeeGarment = {
   category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
   detail: 'Owned black oversized graphic tee · Smooth-looking body · Short sleeves · Crew neck · Blue chest lettering framed by pale wing tips · Pale blue feather prints across both sleeves · Large blue, ivory and rust-red winged Garuda back print · Always untucked, alone or over a tucked qualified crew full sleeve · Size and fibre unknown',
 };
-export const graphicTeeProducts = [...reviewedProducts, gojo, garuda];
+const eepy: GraphicTeeGarment = {
+  id: eepyGraphicTeeId, name: 'Eepy graphic tee', color: '#222222', family: 'black',
+  category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
+  detail: 'Owned black graphic tee · Short sleeves and crew neck · Square sleeping-cat chest print with eepy lettering · No back print, confirmed by the owner · Always untucked, alone or over a tucked qualified crew full sleeve · Size and fibre unknown',
+};
+export const graphicTeeProducts = [...reviewedProducts, gojo, garuda, eepy];
 export const graphicTeeIds: ReadonlySet<string> = new Set(graphicTeeProducts.map(garment => garment.id));
 
 export function graphicTeeImageAlt(id: string): string {
@@ -43,6 +49,7 @@ export function graphicTeeImageAlt(id: string): string {
   if (!product) throw new Error('Unknown Graphic Tees product.');
   const edition = stickerProducts.garments.find(garment => garment.id === id);
   if (!edition) throw new Error(`Missing current Graphic Tees product: ${id}`);
+  if (edition.layout === 'front-only') return `${product.name}: front-only garment reference showing the sleeping-cat chest print. No back print.`;
   const arrangement = edition.layout === 'front-left-back-right' ? 'front left and back right' : 'front above back';
   return `${product.name}: realistic garment-only ${arrangement}, showing both distinct prints on one tee. ${edition.limits}`;
 }
@@ -122,4 +129,8 @@ export const graphicTeeEntries: OnboardedEntry[] = [
     layered: 'Garuda stays untucked over the tucked crew inner. The pale wings on the black short sleeves remain visible above the inner sleeves.',
     standalone: 'Garuda stays untucked. The blue chest lettering and pale sleeve wings lead in front; the larger blue and rust-red print leads on the back.',
   }, 'Blue chest lettering and pale sleeve wings in front; larger winged Garuda print on the back'),
+  pendingGraphicTee(eepy, {
+    layered: 'The black tee stays untucked over the tucked crew inner. The square sleeping-cat chest print is the only graphic.',
+    standalone: 'The black tee stays untucked. The square sleeping-cat photo makes a single clear focal point on the front.',
+  }, 'Sleeping-cat chest print with eepy lettering'),
 ];

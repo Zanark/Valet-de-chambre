@@ -118,8 +118,9 @@ const manifest = { ...current, additions: [id, ...additions.map(garment => garme
 const revisionsPath = join('src', 'garment-product-revisions.json');
 const revisions = read(revisionsPath);
 for (const garment of garments) {
-  for (const [kind, alias] of Object.entries(editionFolders)) {
-    const { path, sha256 } = garment.editions[kind];
+  for (const [kind, { path, sha256 }] of Object.entries(garment.editions)) {
+    assert.ok(Object.hasOwn(editionFolders, kind), `Unknown Graphic Tee edition: ${kind}`);
+    const alias = editionFolders[kind];
     revisions.assets[`garments/${alias}${garment.id}`] = { path, sha256 };
   }
 }

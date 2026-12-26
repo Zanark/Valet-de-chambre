@@ -996,6 +996,15 @@ remain unchanged. The Scoring plan recognises all new keys but contributes
 no score values. See `TODO/158_SMOOTH_OVERSIZED_TEES.todo` for qualification
 and delivery scope.
 
+**S266 - Eepy's front-only sticker (26 December 2026).**
+`src/graphic-tees-data.ts`, `src/graphic-tees-sticker-products.json` and
+`graphicTeePreviewMetadata` in `src/graphic-tees-preview.ts` separate the
+product reference from the valid outfit and the worn preview. One front
+crop preserves the original print at thumbnail scale. The 24 standalone
+and 144 layered keys retain ratings and exports with no rear asset or
+model substitution. `TODO/159_EEPY_GRAPHIC_TEE.todo` records the scope and
+actual checks. New fashion scores and live delivery are separate.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

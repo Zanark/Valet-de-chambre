@@ -818,6 +818,13 @@
       "width": 600,
       "height": 800,
       "method": "Retained smooth garment-only photographic source"
+    },
+    {
+      "path": "graphic-stickers-v1/eepy-graphic-tee-studio.webp",
+      "sha256": "3f7c66936be58787617912346c1c5cb0a09739f5f3264d422a6dc2ffdee0e089",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-supplied front image reformatted as a garment-only product reference; no generated blank."
     }
   ],
   "garments": [
@@ -2460,6 +2467,31 @@
       "height": 800,
       "source": "transparent/navy-half-sleeve.webp",
       "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+    },
+    {
+      "id": "eepy-graphic-tee",
+      "revision": "eepy-front-v1",
+      "layout": "front-only",
+      "sourceSHA256": "3f7c66936be58787617912346c1c5cb0a09739f5f3264d422a6dc2ffdee0e089",
+      "sourceGeometry": [
+        864,
+        1152
+      ],
+      "sideCrops": {
+        "front": [
+          6,
+          8,
+          858,
+          1144
+        ]
+      },
+      "method": "Owner-supplied front image, cropped and resampled without stretching, with a transparent matte and the established smoothed white sticker contour. Lossless WebP at thumbnail scale; no artwork redraw, colour correction or new views.",
+      "limits": "Front-only garment reference with the supplied sleeping-cat chest print. The owner confirms there is no back print. Fabric, sizing and worn fit are not established by this thumbnail.",
+      "path": "graphic-stickers-v1/eepy-graphic-tee-studio.webp",
+      "sha256": "3f7c66936be58787617912346c1c5cb0a09739f5f3264d422a6dc2ffdee0e089",
+      "width": 600,
+      "height": 800,
+      "source": "graphic-stickers-v1/eepy-graphic-tee-studio.webp"
     }
   ],
   "visualReview": {

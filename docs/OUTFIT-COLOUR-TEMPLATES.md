@@ -122,6 +122,13 @@ is in the garment product reference only. The same 24 bottoms and six
 eligible crew inners give 168 exact looks. They enter the Scoring Action
 without copying another tee's assessment or producing dedicated editorials.
 
+Eepy uses a front-only sticker of the supplied black tee with the square
+sleeping-cat chest print. The owner confirmed it has no back print and asked
+for a thumbnail only. Its 24 standalone and 144 crew-layer choices have
+exact boards, ratings and exports, but explicitly no worn model preview.
+The product image is never presented as a worn photo. Fashion assessments
+remain pending in the independent Scoring Action.
+
 The ten smooth oversized half sleeves share the existing standalone and
 Skater routes and can sit under five ordinary open shackets. That adds
 340 standalone, 2,690 Skater and 650 shacket variants. The special

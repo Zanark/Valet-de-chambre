@@ -659,6 +659,18 @@
     "garments/outlined/algae-green-solid-oversized-tee": {
       "path": "editorial/garments/solid-oversized-v1/outlined/algae-green-solid-oversized-tee.webp",
       "sha256": "69a467bcfa7387a842f546c1227a70cc6ab490b03bc71c52d05e30ae3e7c797b"
+    },
+    "garments/eepy-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-studio.webp",
+      "sha256": "3f7c66936be58787617912346c1c5cb0a09739f5f3264d422a6dc2ffdee0e089"
+    },
+    "garments/transparent/eepy-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-transparent.webp",
+      "sha256": "6ab2d4b6085aa7b40013bcf5d4dd60e63fd4e4051239a5ebc2f9519f13c65b44"
+    },
+    "garments/outlined/eepy-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-sticker.webp",
+      "sha256": "487841bf154bf921d8a93eb67b35a4d8141d132fbeecb54e8752b434890f3598"
     }
   },
   "receipts": [

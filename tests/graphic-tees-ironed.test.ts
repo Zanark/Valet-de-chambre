@@ -20,17 +20,22 @@ describe('Ironed Graphic Tees immutable product and Styles routing', () => {
     }
     expect(new Set(stickerProducts.garments.map(garment => garment.id))).toEqual(graphicTeeIds);
     for (const garment of stickerProducts.garments) {
+      const frontOnly = garment.layout === 'front-only';
+      expect(Object.keys(garment.editions).sort()).toEqual(frontOnly ? ['opaque', 'outlined', 'transparent']
+        : ['back', 'front', 'opaque', 'outlined', 'transparent']);
       for (const [directory, edition] of [
         ['', 'opaque'], ['outlined/', 'outlined'], ['transparent/', 'transparent'],
         ['front/', 'front'], ['back/', 'back'],
       ] as const) {
+        if (frontOnly && (edition === 'front' || edition === 'back')) continue;
         const current = garment.editions[edition];
+        if (!current) throw new Error(`Missing ${edition} edition for ${garment.id}`);
         const logical = `garments/${directory}${garment.id}`;
         expect(digest(current.path)).toBe(current.sha256);
         expect(editorialPath(logical)).toBe(current.path);
         expect(editorialRevision(logical)).toBe(current.sha256.slice(0, 12));
       }
-      expect(graphicTeeImageAlt(garment.id)).toContain('front left and back right');
+      expect(graphicTeeImageAlt(garment.id)).toContain(frontOnly ? 'front-only garment reference' : 'front left and back right');
     }
   });
   it('serves the current Chainsaw outline separately from the retained v1 sticker and photo', () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { expectEepyProductOnly, expectEepyProductOnlyExport } from './eepy-product-only';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { wardrobe, getGarment, outfitCombinations, outfitEditorialTitle, outfitKey, validOutfit, outfitUsesReference, shacketOuters, type Outfit } from '../src/wardrobe';
@@ -89,6 +90,10 @@ describe('deep-black plain relaxed straight jeans', () => {
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId));
     for (const recipe of groups.flatMap(group => group.variants).filter(recipe => recipe.supportedByApp)) {
       expect(recipe.images).toBeNull();
+      if (expectEepyProductOnly(recipe)) {
+        expectEepyProductOnlyExport(combinationRequest(recipe.garmentIds, 'https://example.com/Valet-de-chambre/', undefined, recipe.outfit!));
+        continue;
+      }
       if (collaredShirtIds.includes(recipe.garmentIds[0])) {
         expect(photographicPreviewPending(recipe)).toBe(true);
         expect(recipe.modelPreview).toMatchObject({ status: 'blocked-no-qualified-full-button-base',
