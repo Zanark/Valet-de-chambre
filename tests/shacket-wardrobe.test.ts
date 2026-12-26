@@ -61,7 +61,7 @@ import { photoTemplateFor } from '../src/outfit-template';
 import { editorialPath } from '../src/editorial-assets';
 import { garmentImageName } from '../src/garment-art';
 import ribbedMasks from '../src/olive-ribbed-shacket-masks.json' with { type: 'json' };
-import ribbedShacketProduct from '../public/editorial/garments/sources/olive-ribbed-shacket-footprint-20261227-v1.json' with { type: 'json' };
+import ribbedShacketProduct from '../public/editorial/garments/sources/olive-ribbed-shacket-supplied-20261227-v1.json' with { type: 'json' };
 
 const look: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' };
 

@@ -7,14 +7,17 @@ Purpose: Replace one product image without substituting a new inventory item or 
 Tasks:
 - [x] Extract the supplied garment, retain both cuffs, remove its backdrop and cast shadows, and review the exact white-edged sticker.
 - [x] Register new immutable product editions and preserve the previous routes.
-- [ ] Verify the production build, Collection gate, relevant browser journeys and exports.
-- [ ] Push the verified source to trigger deployment and defer public readback as requested.
+- [x] Verify the production build, Collection gate, six relevant browser journeys and exports.
+- [x] Push the reviewed image to trigger Snapshot without monitoring it.
+- [ ] Complete full Website qualification and independently read back its deployment.
 Acceptance criteria:
 - The supplied collar, vertical ribs, buttons, yoke, pocket flaps, cuffs and curved hem remain visible.
 - Both sleeve gaps and the surrounding background are transparent; the white outline is smooth, unclipped and reviewed on light and dark.
 - The prior thumbnail height and the checked shacket remain comparable without stretching. The owner-supplied product depiction does not change size, inventory facts, worn previews, outfit keys, stored ratings or Fashion Scores.
 Completion evidence: The candidate outline is `public/editorial/garments/revisions/olive-ribbed-shacket-supplied-20261227-v1-outlined.webp`, SHA-256 `8fa9e0b1b9c4ee7abce76b28cd496268d1d6d50d761846b0716e46893a5be71e`. Viewed the exact 600 x 800 outline natively and at card scale on light and dark. Its opaque silhouette is 664 pixels tall at the common raster scale; the unchanged checked shacket is 663. The source and provenance are recorded separately from visual sign-off and do not imply owner acceptance.
 Completion log:
+- 2026-12-27 - The corrected exact shacket domain case passed with the same 294-outfit, mask, rating and export checks. Four unrelated domain cases hit their unchanged five-second deadline on the first local run; no tests or limits were removed. The product bytes are unchanged in the Website qualification follow-up.
+- 2026-12-27 - `5ee14e3` triggered Snapshot, and the immutable GitHub source returned the exact reviewed outline hash. All six scoped Edge cases passed. The full local domain pass exposed a test still reading the previous footprint receipt; point that case at the current receipt without removing its identity, mask or export assertions. The owner then explicitly requested full Website qualification in addition to the Snapshot trigger.
 - 2026-12-27T04:42:39.719+05:30 - Reviewed the corrected sticker after rejecting the first cutout's retained cuff-gap shadows. Mask refinement and alpha clipping removed the stray backdrop and prevented the contour render from restoring dark pixels outside the garment.
 - 2026-12-27 - The owner supplied a new full front image and explicitly requested a white sticker outline and transparent background.
 
