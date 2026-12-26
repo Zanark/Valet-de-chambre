@@ -98,6 +98,40 @@ test('a new owned route needs the hash-bound visual criteria and must independen
   assert.throws(() => validateCollectionProducts(base), /expected real zero-alpha background/);
 });
 
+test('only the exact original Aqua-Mint sticker can truthfully fail pressing', t => {
+  const { base, dist, retain, save, receipt, image } = fixture(t);
+  const id = 'cyan-silver-dupatta-kurta';
+  const path = 'public/editorial/garments/traditional-sticker-v3/cyan-silver-dupatta-kurta-outlined.webp';
+  const bytes = read(path);
+  const unpressed = review => ({ ...review, criteria: { ...review.criteria, wellPressed: false } });
+  const approved = unpressed(image(id, path, bytes));
+  retain();
+  receipt(approved);
+  assert.deepEqual(validateCollectionProducts(base, dist), { reviewed: 1, retained: 0 });
+
+  for (const [criterion, invalidValue] of [['garmentOnly', false], ['smoothWhiteStickerEdge', false], ['wellPressed', true]]) {
+    receipt({ ...approved, criteria: { ...approved.criteria, [criterion]: invalidValue } });
+    assert.throws(() => validateCollectionProducts(base, dist), /owner-authorized cutout requires/);
+  }
+  receipt(approved);
+  image(id, path, bytes, { height: 799 });
+  assert.throws(() => validateCollectionProducts(base, dist), /decoded dimensions.*disagree/);
+  image(id, path, bytes);
+  save(`dist/${path.slice('public/'.length)}`, read(legacyPath));
+  assert.throws(() => validateCollectionProducts(base, dist), /built thumbnail differs/);
+
+  for (const [candidateId, candidatePath, candidateBytes] of [
+    ['new-tee', path, bytes],
+    [id, replacementPath, bytes],
+    [id, path, read(legacyPath)],
+  ]) {
+    receipt(unpressed(image(candidateId, candidatePath, candidateBytes)));
+    assert.throws(() => validateCollectionProducts(base, dist), /all visual criteria must be explicitly attested/);
+  }
+  receipt(approved);
+  assert.throws(() => validateCollectionProducts(base, dist), /missing or stale visual receipt/);
+});
+
 test('the actual cache-busted Collection route, manifest and built asset must agree', t => {
   const { base, dist, retain, save, receipt, image } = fixture(t);
   const bytes = read(legacyPath);

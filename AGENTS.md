@@ -27,7 +27,9 @@ are approximations, not photographs of the actual owned garments. Preserve local
 photo overrides and report failed images visibly. Outfit editorials retain their
 fictional adult Indian male models; garment-only does not mean vector art.
 New and replacement Collection product thumbnails must show the well-pressed
-garment only, on true transparency with a smooth white sticker edge. Preserve
+garment only, on true transparency with a smooth white sticker edge. The
+owner's original-wrinkles exception is limited to the exact Aqua-Mint sticker
+identified in `docs/COLLECTION-PRODUCT-QUALITY.md`; all other checks apply. Preserve
 weave, purposeful drape, pleats and seams. Review the actual final raster at
 native and card scale on both light and dark, then bind sign-off to its exact
 path and hash. Pixel checks cannot establish pressing or an owner approval.

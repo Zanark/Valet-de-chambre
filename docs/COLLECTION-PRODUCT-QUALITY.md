@@ -1,7 +1,8 @@
 # Collection product publication gate
 
 Every new or changed owned Collection product must show only the garment,
-well pressed, with transparent surroundings and a smooth white sticker edge.
+with transparent surroundings and a smooth white sticker edge. Garments must
+be well pressed except for the exact owner-authorized Aqua-Mint edition below.
 This is separate from outfit editorials, style art, historical assets, browser
 photo overrides and the decision that a garment is owned.
 
@@ -52,6 +53,15 @@ today's visual rule. It is not a filename pattern, moving Git baseline, or
 absence-of-review shortcut. Replacement or reactivation after retirement
 requires exact review, including on subsequent releases. Deleting a receipt
 does not turn that asset into a legacy exception.
+
+The owner asked to keep the original wrinkles on Aqua-Mint Kurta only. The
+gate requires `wellPressed: false` for `cyan-silver-dupatta-kurta` at
+`public/editorial/garments/traditional-sticker-v3/cyan-silver-dupatta-kurta-outlined.webp`
+with SHA-256 `529eb3890fc3853c9f0c3aece50d9e12fe0b8a17e3bd95cafa88536d66ad40b6`.
+The other two visual criteria and every source, built-byte and pixel check
+still apply. A different path, garment or raster does not inherit this
+exception. The earlier pressed edition remains in history; no transition
+exemption is reopened.
 
 The first migration explicitly reviewed the recent-product audit scope,
 not every historical photograph. Grey Floral initially retained its opaque

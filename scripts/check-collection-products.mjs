@@ -18,6 +18,11 @@ const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hashPattern = /^[a-f0-9]{64}$/;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const knownCriteria = ['garmentOnly', 'wellPressed', 'smoothWhiteStickerEdge'];
+const originalWrinklesException = Object.freeze({
+  garmentId: 'cyan-silver-dupatta-kurta',
+  path: 'public/editorial/garments/traditional-sticker-v3/cyan-silver-dupatta-kurta-outlined.webp',
+  sha256: '529eb3890fc3853c9f0c3aece50d9e12fe0b8a17e3bd95cafa88536d66ad40b6',
+});
 
 function readFrom(base, path) {
   const filename = join(base, path);
@@ -58,7 +63,11 @@ function reviewsFor(base) {
     assert.ok(typeof reviewer === 'string' && reviewer === reviewer.trim() && reviewer.length >= 2 && reviewer.length <= 100 &&
       !/[\x00-\x1f]/.test(reviewer) && timestamp(reviewedAt), `${id}: actual reviewer and ISO review timestamp required.`);
     fields(criteria, knownCriteria, 'visual criteria');
-    assert.ok(knownCriteria.every(key => criteria[key] === true), `${id}: all visual criteria must be explicitly attested.`);
+    const keepsOriginalWrinkles = Object.entries(originalWrinklesException).every(([key, value]) => review[key] === value);
+    assert.ok(knownCriteria.every(key => criteria[key] === (key === 'wellPressed' ? !keepsOriginalWrinkles : true)),
+      keepsOriginalWrinkles
+        ? `${id}: the owner-authorized cutout requires garmentOnly and smoothWhiteStickerEdge to be true and wellPressed to be false.`
+        : `${id}: all visual criteria must be explicitly attested.`);
     reviews.set(id, review);
   }
   return reviews;

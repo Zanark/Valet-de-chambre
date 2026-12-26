@@ -171,13 +171,13 @@
     },
     {
       "garmentId": "cyan-silver-dupatta-kurta",
-      "path": "public/editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-outlined.webp",
-      "sha256": "2d4bae19494f3beac2ef41788d44710db7d41805d085395ac57a4628337bc212",
-      "reviewer": "GitHub Copilot (native pressed Aqua-Mint product review)",
-      "reviewedAt": "2026-12-27T01:09:00+05:30",
+      "path": "public/editorial/garments/traditional-sticker-v3/cyan-silver-dupatta-kurta-outlined.webp",
+      "sha256": "529eb3890fc3853c9f0c3aece50d9e12fe0b8a17e3bd95cafa88536d66ad40b6",
+      "reviewer": "GitHub Copilot (native and card-scale light/dark review)",
+      "reviewedAt": "2026-12-27T01:57:27.433+05:30",
       "criteria": {
         "garmentOnly": true,
-        "wellPressed": true,
+        "wellPressed": false,
         "smoothWhiteStickerEdge": true
       }
     },

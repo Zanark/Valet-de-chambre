@@ -1,5 +1,13 @@
 # Source and claim register
 
+S281 records the owner-directed original Aqua-Mint cutout. The exact
+`wellPressed: false` receipt in `config/collection-product-reviews.json`
+and `scripts/check-collection-products.mjs` admit one ID/path/hash tuple.
+`tests/collection-product-quality.test.mjs` rejects substitutions and still
+enforces the other visual, pixel and built-byte requirements. The earlier
+pressed editions remain historical; outfit and rating identities do not
+change. See `TODO/173_AQUA_MINT_KURTA_AND_DUPATTA.todo`.
+
 S280 adds four exact supplied routes: Black Kurta and Black Pajama with
 and without the dupatta, Gold with ivory, and Aqua-Mint with linen and the
 dupatta. The exact-route test compares both three-piece hashes with the

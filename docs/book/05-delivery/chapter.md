@@ -91,6 +91,13 @@ run on source and against what the static build will actually publish. They
 show which legacy editions are unchanged, rather than retroactively declaring
 their appearance approved. [S274]
 
+When the owner later asked to keep Aqua-Mint's original wrinkles, the
+pressing decision changed for that exact sticker, not for the wardrobe.
+The receipt explicitly says the image is not pressed. The validator still
+checks the garment-only review, the white contour and alpha, and the
+agreement between the source, route and build. Move the same image to a
+different path and the pressing exception no longer applies. [S281]
+
 ## A correction can retire a picture without retiring someone's rating
 
 ### Public-only delivery supersedes the local-host plan

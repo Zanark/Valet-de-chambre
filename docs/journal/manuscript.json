@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v262-traditional-wear-corrections",
+  "edition": "v263-aqua-mint-original-wrinkles",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T01:14:17+05:30",
+  "cutoff": "2026-12-27T02:11:36.766+05:30",
   "scopeNote": "Living source records Traditional Wear corrections and the existing Collection and Fashion Score history. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -1254,9 +1254,9 @@
     },
     {
       "sourceId": "aqua-mint-dupatta-split",
-      "locator": "Owner correction, paired choices, rendering and private identity checks",
-      "entryIds": ["vdc-aqua-mint-dupatta-split"],
-      "note": "Include the separate accessory, preserved Cyan key, bare reconstruction, excluded Sherwanis, and the visible crease problem that numeric tests did not catch."
+      "locator": "Owner corrections, paired choices, rendering and private identity checks",
+      "entryIds": ["vdc-aqua-mint-dupatta-split", "vdc-aqua-mint-original-wrinkles"],
+      "note": "Keep the original pressing decision distinct from the later owner request for the unretouched Aqua-Mint cutout only."
     },
     {
       "sourceId": "silver-grey-linen-trousers",
@@ -3302,6 +3302,19 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-aqua-mint-original-wrinkles",
+      "when": "2026-12-27T02:11:36.766+05:30",
+      "heading": "Keep the wrinkles this time",
+      "paragraphs": [
+        "The pressed Aqua-Mint sticker had fixed what the first inspection called a failure. The owner wanted that one piece the other way: keep the wrinkles from the supplied reference. The earlier cutout already showed just the kurta, without the scarf or printed labels. The wardrobe could use those same bytes again without retouching the fabric.",
+        "The white rim stayed. So did the separate scarf, the linen trousers, the terrace photo and the old stars. The review now says the sticker is not pressed, rather than changing what pressing means for every other garment. The owner asked for the change to go out in a Snapshot."
+      ],
+      "evidence": [{"sourceId": "aqua-mint-dupatta-split", "locator": "Later owner correction and exact original-cutout verification"}],
+      "capabilities": [
+        {"state": "verified", "text": "The exact sticker passes the remaining local review and build checks. No other garment, path or raster can use its pressing exception."}
+      ]
+    },
     {
       "id": "vdc-traditional-accessory-photos",
       "when": "2026-12-27",

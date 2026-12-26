@@ -1634,22 +1634,22 @@
     },
     {
       "id": "cyan-silver-dupatta-kurta",
-      "revision": "traditional-pressed-v4",
+      "revision": "traditional-sticker-v3",
       "layout": "front-only",
-      "sourceSHA256": "b458542114feed5d5647b991b74da97f4bf53afa7adf19f3f8a01bb29a6e572a",
+      "sourceSHA256": "875d1dec4c16945b3e6a4cf1f63dab183972c228b273e0e1f388f1247c2e7f3f",
       "crop": {
         "left": 16,
         "top": 205,
         "right": 506,
         "bottom": 910
       },
-      "method": "Local retouch confined to the front body panel removes crossing storage creases and retains the weave, drape, contour, collar, placket, buttons, rolled cuffs, hem and side vents. The official renderer adds the white contour to the pressed transparent raster.",
-      "limits": "Pressed Aqua-Mint Kurta front reference, not an actual garment photograph or evidence of textile, dimensions or worn fit. Earlier references remain historical.",
-      "path": "../traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-outlined.webp",
-      "sha256": "2d4bae19494f3beac2ef41788d44710db7d41805d085395ac57a4628337bc212",
+      "method": "Owner-directed reuse of the original split cutouts without retouching the wrinkles. The outlined edition retains its true transparency and smooth white contour. The pressed derivative remains historical.",
+      "limits": "Front view of the Aqua-Mint Kurta alone, with rolled cuffs and side vents. Approximate supplied product reference, not proof of material, dimensions or worn fit.",
+      "path": "../traditional-sticker-v3/cyan-silver-dupatta-kurta-outlined.webp",
+      "sha256": "529eb3890fc3853c9f0c3aece50d9e12fe0b8a17e3bd95cafa88536d66ad40b6",
       "width": 600,
       "height": 800,
-      "source": "../traditional-split-v3/cyan-silver-dupatta-kurta-transparent.webp"
+      "source": "../traditional-split-v3/cyan-silver-dupatta-kurta-opaque.webp"
     },
     {
       "id": "cyan-silver-dupatta-trousers",
@@ -3435,6 +3435,25 @@
       "height": 800,
       "source": "../olive-ribbed-shacket.webp",
       "sourceSHA256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a"
+    },
+    {
+      "id": "cyan-silver-dupatta-kurta",
+      "revision": "traditional-pressed-v4",
+      "layout": "front-only",
+      "sourceSHA256": "b458542114feed5d5647b991b74da97f4bf53afa7adf19f3f8a01bb29a6e572a",
+      "crop": {
+        "left": 16,
+        "top": 205,
+        "right": 506,
+        "bottom": 910
+      },
+      "method": "Local retouch confined to the front body panel removes crossing storage creases and retains the weave, drape, contour, collar, placket, buttons, rolled cuffs, hem and side vents. The official renderer adds the white contour to the pressed transparent raster.",
+      "limits": "Pressed Aqua-Mint Kurta front reference, not an actual garment photograph or evidence of textile, dimensions or worn fit. Earlier references remain historical.",
+      "path": "../traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-outlined.webp",
+      "sha256": "2d4bae19494f3beac2ef41788d44710db7d41805d085395ac57a4628337bc212",
+      "width": 600,
+      "height": 800,
+      "source": "../traditional-split-v3/cyan-silver-dupatta-kurta-transparent.webp"
     }
   ]
 }

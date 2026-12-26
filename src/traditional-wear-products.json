@@ -318,40 +318,33 @@
     },
     {
       "id": "cyan-silver-dupatta-kurta",
-      "revision": "traditional-pressed-v4",
+      "revision": "traditional-sticker-v3",
       "layout": "front-only",
       "sourceSHA256": "817d83ff79a0ff0ad6fdb5d0f896f1f77dbd0aa8700123105ff249069fe9842b",
-      "sourceEdition": {
-        "path": "editorial/garments/traditional-split-v3/cyan-silver-dupatta-kurta-transparent.webp",
-        "sha256": "b458542114feed5d5647b991b74da97f4bf53afa7adf19f3f8a01bb29a6e572a",
-        "width": 600,
-        "height": 800,
-        "method": "Transparent Aqua-Mint garment cutout from the owner's split product reference; immediate input of the pressed derivative."
-      },
       "crop": {
         "left": 16,
         "top": 205,
         "right": 506,
         "bottom": 910
       },
-      "method": "Local retouch confined to the front body panel removes crossing storage creases and retains the weave, drape, contour, collar, placket, buttons, rolled cuffs, hem and side vents. The official renderer adds the white contour to the pressed transparent raster.",
-      "limits": "Pressed Aqua-Mint Kurta front reference, not an actual garment photograph or evidence of textile, dimensions or worn fit. Earlier references remain historical.",
+      "method": "Owner-directed reuse of the original split cutouts without retouching the wrinkles. The outlined edition retains its true transparency and smooth white contour. The pressed derivative remains historical.",
+      "limits": "Front view of the Aqua-Mint Kurta alone, with rolled cuffs and side vents. Approximate supplied product reference, not proof of material, dimensions or worn fit.",
       "editions": {
         "opaque": {
-          "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-opaque.webp",
-          "sha256": "2a3cfed64a445330c22ae359e305705fd91492ef07f7b442e2bc31fa27d94906",
+          "path": "editorial/garments/traditional-split-v3/cyan-silver-dupatta-kurta-opaque.webp",
+          "sha256": "875d1dec4c16945b3e6a4cf1f63dab183972c228b273e0e1f388f1247c2e7f3f",
           "width": 600,
           "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-transparent.webp",
-          "sha256": "51c7f6aa5f8455311d5fc27c390855c5a5cc29d9f3c5adec363bd2768d5401a0",
+          "path": "editorial/garments/traditional-split-v3/cyan-silver-dupatta-kurta-transparent.webp",
+          "sha256": "b458542114feed5d5647b991b74da97f4bf53afa7adf19f3f8a01bb29a6e572a",
           "width": 600,
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-pressed-v4/cyan-silver-dupatta-kurta-pressed-outlined.webp",
-          "sha256": "2d4bae19494f3beac2ef41788d44710db7d41805d085395ac57a4628337bc212",
+          "path": "editorial/garments/traditional-sticker-v3/cyan-silver-dupatta-kurta-outlined.webp",
+          "sha256": "529eb3890fc3853c9f0c3aece50d9e12fe0b8a17e3bd95cafa88536d66ad40b6",
           "width": 600,
           "height": 800
         }

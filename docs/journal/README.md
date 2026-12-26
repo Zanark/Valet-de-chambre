@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Keep the wrinkles this time
+
+The owner chose the original Aqua-Mint drape. The Collection uses the
+earlier white-edged cutout again, without putting the scarf back into the
+garment photograph. See `vdc-aqua-mint-original-wrinkles`.
+
 ## 27 December 2026 - The scarf is the switch
 
 The owner supplied two Black Kurta photos for the same pajama, one with
