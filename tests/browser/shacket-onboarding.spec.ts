@@ -40,7 +40,7 @@ for (const width of [1440, 390]) {
     await expect(page.locator(`[data-inventory-garment="${outer}"]`)).toContainText(wardrobe.find(item => item.id === outer)!.detail);
     await page.locator('.topbar [data-nav=studio]').click();
     await expect(garment.locator('img')).toHaveAttribute('src', new RegExp(`${editorialPath(garmentImageName(outer)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=`));
-    if (ribbed) await expect(garment.locator('img')).toHaveAttribute('alt', /Photo-derived garment reference with reconstructed sleeve ends/);
+    if (ribbed) await expect(garment.locator('img')).toHaveAttribute('alt', /Pressed garment approximation with reconstructed sleeve ends/);
     await click(page, garment);
     await expect(page.locator(`[data-selected-piece="${outer}"]`)).toHaveCount(1);
     await page.locator('.panel-tabs [data-panel=combinations]').click();

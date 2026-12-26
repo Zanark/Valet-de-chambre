@@ -10,7 +10,7 @@ export const oliveRibbedShacket = {
 
 export const oliveRibbedShacketEntry: OnboardedEntry = { garment: oliveRibbedShacket, compositions: {} };
 
-export const oliveRibbedProductLimits = 'Garment-only reference derived from the supplied photo. Cropped sleeve ends are reconstructed; exact cuff construction, colour, fibre and fit are not established.';
+export const oliveRibbedProductLimits = 'Pressed garment approximation based on the original product reference. The source cropped the sleeve ends; exact cuff construction, colour, fibre and fit are not established.';
 export const oliveRibbedPreviewLimits = 'Reused open corduroy shacket photograph. The olive colour is approximate; the photographed rib spacing, seams, pockets, buttons, cuffs and fit do not reproduce the selected shacket exactly.';
 
 export function oliveRibbedShacketRecommendation(inner: Garment, bottom: Garment): Omit<Recommendation, keyof Outfit> {

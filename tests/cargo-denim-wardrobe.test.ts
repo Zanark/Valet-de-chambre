@@ -18,6 +18,7 @@ import { blueIvoryCheckId } from '../src/blue-ivory-check';
 import sweatshirtColours from '../src/sweatshirt-colours.json' with { type: 'json' };
 import oliveMandarin from '../src/olive-mandarin-colour.json' with { type: 'json' };
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
+import { registeredShirtBases } from '../src/registered-shirt-construction';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
 import { oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
@@ -155,12 +156,18 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
         expect(request.modelPreview).toEqual(variant.modelPreview);
       } else {
         expect(collaredShirtIds).toContain(variant.garmentIds[0]);
-        expect(photographicPreviewPending(variant)).toBe(true);
-        expect(() => photoTemplateFor(variant)).toThrow(/qualified/);
-        expect(outfitTemplate(variant)).toContain('Model preview unavailable');
-        expect(request.template).toBeNull();
-        expect(request.modelPreview).toMatchObject({ status: 'blocked-no-qualified-full-button-base', family: null,
-          sourcePhoto: null, garmentIds: variant.garmentIds, hem: variant.hem, generatedImageFiles: 0 });
+        const family = `${variant.garmentIds[0]}-${variant.hem}`;
+        if (registeredShirtBases[family]) {
+          expect(request.template).toMatchObject({ style: family, masks: registeredShirtBases[family]!.masks });
+          expect(request.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template', family });
+        } else {
+          expect(photographicPreviewPending(variant)).toBe(true);
+          expect(() => photoTemplateFor(variant)).toThrow(/qualified/);
+          expect(outfitTemplate(variant)).toContain('Model preview unavailable');
+          expect(request.template).toBeNull();
+          expect(request.modelPreview).toMatchObject({ status: 'blocked-no-qualified-full-button-base', family: null,
+            sourcePhoto: null, garmentIds: variant.garmentIds, hem: variant.hem, generatedImageFiles: 0 });
+        }
       }
       expect(variant.garmentIds.some(id => graphicTeeIds.has(id) || collaredShirtIds.includes(id))).toBe(true);
     }

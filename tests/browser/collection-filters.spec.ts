@@ -162,9 +162,14 @@ for (const width of [2457, 1440, 390, 320]) {
     await expect(label).toHaveText('Sort: Date added online');
     await expect(direction).toHaveAttribute('data-direction', 'desc');
     expect(await ids()).toEqual(sortCollection(wardrobe, 'added', 'desc').map(item => item.id));
-    const dateValues = (await ids()).map(id => collectionAddedDates[id!]?.addedAt).filter(Boolean);
-    expect(dateValues.length).toBeGreaterThan(0);
-    expect(dateValues.map(value => Date.parse(value))).toEqual(dateValues.map(value => Date.parse(value)).sort((a, b) => b - a));
+    const recentlyVerified = [
+      'warm-brown-solid-oversized-tee', 'black-solid-oversized-tee', 'mint-dress-shirt',
+      'teal-checked-necktie', 'black-clip-on-braces', 'charcoal-tailored-trousers',
+    ];
+    expect((await ids()).filter(id => id && recentlyVerified.includes(id))).toEqual(recentlyVerified);
+    const dates = (await ids()).flatMap(id => id && collectionAddedDates[id] ? [Date.parse(collectionAddedDates[id].addedAt)] : []);
+    expect(dates.length).toBeGreaterThan(0);
+    expect(dates).toEqual([...dates].sort((a, b) => b - a));
     await direction.focus(); await page.keyboard.press('Enter');
     await expect(picker).not.toHaveAttribute('open');
     await expect(direction).toHaveAttribute('aria-label', 'Sort descending');

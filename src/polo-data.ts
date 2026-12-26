@@ -38,7 +38,7 @@ export function poloPreviewMetadata(recipe: { garmentIds: string[]; hem?: string
     status: 'polo-product-only', sourcePhoto: null, family: null, generatedImageFiles: 0,
     garmentIds: [...recipe.garmentIds], hem: recipe.hem ?? null,
     limits: recipe.garmentIds[0] === 'forest-polo'
-      ? 'Forest Polo stays as the supplied standalone product image. Its foliage is not transferred onto a model or another garment.'
-      : 'The supplied polo and bottom photos are the outfit references. The golf photograph is only a style thumbnail, not a worn preview.',
+      ? 'No qualified model photo for this Forest Polo hem. The supplied standalone product preserves the original foliage.'
+      : 'No qualified model photo for this polo hem. The supplied products are the outfit references; the golf photo is only a style thumbnail.',
   };
 }

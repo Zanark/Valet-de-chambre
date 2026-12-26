@@ -12,6 +12,7 @@ import { initialPreferences, loadPreferences } from '../src/storage';
 import { preferenceExport } from '../src/preferences-export';
 import { garmentCollectionType } from '../src/collection-filters';
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
+import { registeredShirtBases } from '../src/registered-shirt-construction';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
 import { solidOversizedTee, solidOversizedTees } from '../src/solid-oversized-tees';
 import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
@@ -124,7 +125,9 @@ describe('owned carpenter jeans bounded construction integration', () => {
       expect(recipe).toMatchObject({ supportedByApp: true, images: null });
       if (expectEepyProductOnly(recipe)) continue;
       if (collaredShirtIds.includes(recipe.garmentIds[0])) {
-        expect(photographicPreviewPending(recipe)).toBe(true);
+        const family = `${recipe.garmentIds[0]}-${recipe.hem}`;
+        expect(photographicPreviewPending(recipe)).toBe(!registeredShirtBases[family]);
+        if (registeredShirtBases[family]) expect(photoTemplateFor(recipe).family).toBe(family);
       } else if (recipe.garmentIds.some(id => graphicTeeIds.has(id))) {
         expect(photoTemplateFor(recipe).family).toBe(recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone');
       } else if (['short', 'layered'].includes(recipe.mode)) {
@@ -213,9 +216,13 @@ describe('owned carpenter jeans bounded construction integration', () => {
         expect(choice.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
           family, graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
       } else {
-        expect(choice.template).toBeNull();
-        expect(choice.modelPreview).toMatchObject({ status: 'blocked-no-qualified-full-button-base',
-          family: null, sourcePhoto: null, generatedImageFiles: 0 });
+        const family = `${choice.garmentIds[0]}-${outfitTuck(choice.outfit)}`;
+        const row = registeredShirtBases[family];
+        expect(choice.template).toEqual(row ? expect.objectContaining({ style: family,
+          sourceSHA256: row.sha256, masks: row.masks, generatedImageFiles: 0 }) : null);
+        expect(choice.modelPreview).toMatchObject(row
+          ? { status: 'ready-masked-photographic-template', family, sourcePhoto: row.photo, generatedImageFiles: 0 }
+          : { status: 'blocked-no-qualified-full-button-base', family: null, sourcePhoto: null, generatedImageFiles: 0 });
       }
       expect(choice).toMatchObject({ personalRating: null, effectivePersonalRating: null, saved: false });
     }

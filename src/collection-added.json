@@ -1,66 +1,22 @@
 {
   "schemaVersion": 1,
   "evidence": "First successful GitHub Pages deployment containing the owned inventory record; never file timestamps, purchases, requests or review dates.",
+  "unknownGarmentIds": [],
   "garments": {
-    "lavender-gojo-graphic-tee": {
-      "addedAt": "2026-12-25T22:38:15Z",
-      "sourceCommit": "b9233c4604ab8e5b14b692c5e1206983188b9d33",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8851601203"
-    },
-    "deep-black-straight-jeans": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "sand-cargo-joggers": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "deep-black-carpenter-jeans": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "black-white-checked-collared-shirt": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "washed-blue-snap-collared-shirt": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "berserk-red-graphic-tee": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "chainsaw-white-graphic-tee": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "berserk-monochrome-graphic-tee": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "green-red-lineart-graphic-tee": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
-    "van-gogh-skull-graphic-tee": {
-      "addedAt": "2026-12-25T17:57:08Z",
-      "sourceCommit": "29c6ae9438d637f33bbe2b5f52f509b6af0a8b71",
-      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
-    },
     "albedo-omniverse-half-sleeve": {
       "addedAt": "2026-12-22T17:39:56Z",
       "sourceCommit": "314cc6343c7d7de05f67593a4a3446b985f14d10",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8766539759"
+    },
+    "algae-green-solid-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
+    },
+    "anthracite-grey-solid-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
     },
     "baby-pink-long-sleeve": {
       "addedAt": "2026-12-21T19:06:34Z",
@@ -97,6 +53,16 @@
       "sourceCommit": "314cc6343c7d7de05f67593a4a3446b985f14d10",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8766539759"
     },
+    "berserk-monochrome-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "berserk-red-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
     "black-cargo-joggers": {
       "addedAt": "2026-12-21T21:57:07Z",
       "sourceCommit": "6d021d6a66a47e913caacd4452f2f18589ce65c1",
@@ -107,6 +73,11 @@
       "sourceCommit": "fc7c00972a1a0c1f9dec80e5d92e3f2d48a7c3d1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8576145175"
     },
+    "black-clip-on-braces": {
+      "addedAt": "2026-12-26T05:29:38Z",
+      "sourceCommit": "10f3a657cb2030a6bc54610629dd425b9ee4fa6e",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856630697"
+    },
     "black-corduroy-shacket": {
       "addedAt": "2026-12-22T07:01:53Z",
       "sourceCommit": "1890a92bbee047e2d17c926267a94e432c726ef2",
@@ -116,6 +87,16 @@
       "addedAt": "2026-12-21T16:01:23Z",
       "sourceCommit": "816331db064e3f7f473907931a98eebddfe6ee16",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8731799513"
+    },
+    "black-kurta": {
+      "addedAt": "2026-12-26T04:24:28Z",
+      "sourceCommit": "a738c209bbb8d58b014ebe50301063253a44aea5",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855875795"
+    },
+    "black-kurta-pajama": {
+      "addedAt": "2026-12-26T04:24:28Z",
+      "sourceCommit": "a738c209bbb8d58b014ebe50301063253a44aea5",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855875795"
     },
     "black-mandarin-collar-shirt": {
       "addedAt": "2026-12-24T00:49:16Z",
@@ -137,6 +118,16 @@
       "sourceCommit": "824cca955655ab5913ec6183394119b31278d15f",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8778538849"
     },
+    "black-solid-oversized-tee": {
+      "addedAt": "2026-12-26T05:54:55Z",
+      "sourceCommit": "9ca62c678856cba241bd3f740b0d1c63cb61e95d",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856921894"
+    },
+    "black-white-checked-collared-shirt": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
     "blue-denim-shacket": {
       "addedAt": "2026-12-21T23:31:36Z",
       "sourceCommit": "26a249d23e29ca67f639f67290ba81b87988197d",
@@ -157,6 +148,11 @@
       "sourceCommit": "fc7c00972a1a0c1f9dec80e5d92e3f2d48a7c3d1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8576145175"
     },
+    "blush-beige-solid-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
+    },
     "brown-cargo-joggers": {
       "addedAt": "2026-12-21T21:57:07Z",
       "sourceCommit": "6d021d6a66a47e913caacd4452f2f18589ce65c1",
@@ -172,6 +168,11 @@
       "sourceCommit": "824cca955655ab5913ec6183394119b31278d15f",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8778538849"
     },
+    "brown-ringer-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
+    },
     "brown-sweatshirt": {
       "addedAt": "2026-12-24T05:30:28Z",
       "sourceCommit": "130559eb1e16800a90a5e69342d241f6a5a6f075",
@@ -181,6 +182,11 @@
       "addedAt": "2026-12-16T18:34:52Z",
       "sourceCommit": "2a39cf61717d149c5a948423edb6e33431e7b425",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8609567611"
+    },
+    "burgundy-sherwani-trousers": {
+      "addedAt": "2026-12-26T04:24:28Z",
+      "sourceCommit": "a738c209bbb8d58b014ebe50301063253a44aea5",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855875795"
     },
     "burgundy-sweatshirt": {
       "addedAt": "2026-12-24T05:30:28Z",
@@ -192,6 +198,11 @@
       "sourceCommit": "7fdcd8f49eca5c075175f78d6904620ef2d115fd",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8735878307"
     },
+    "chainsaw-white-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
     "charcoal-half-sleeve": {
       "addedAt": "2026-12-17T16:40:19Z",
       "sourceCommit": "4b62c38480e3c2514dfb8f45e0cd6ee47af410ac",
@@ -202,10 +213,30 @@
       "sourceCommit": "7fdcd8f49eca5c075175f78d6904620ef2d115fd",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8735878307"
     },
+    "charcoal-tailored-trousers": {
+      "addedAt": "2026-12-26T05:29:38Z",
+      "sourceCommit": "10f3a657cb2030a6bc54610629dd425b9ee4fa6e",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856630697"
+    },
     "charcoal-tee": {
       "addedAt": "2026-12-15T17:55:48Z",
       "sourceCommit": "fc7c00972a1a0c1f9dec80e5d92e3f2d48a7c3d1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8576145175"
+    },
+    "cyan-silver-dupatta-kurta": {
+      "addedAt": "2026-12-26T04:48:17Z",
+      "sourceCommit": "3998011005d03ef08fd228c3df64c5023af012e8",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856147519"
+    },
+    "cyan-silver-dupatta-trousers": {
+      "addedAt": "2026-12-26T04:48:17Z",
+      "sourceCommit": "3998011005d03ef08fd228c3df64c5023af012e8",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856147519"
+    },
+    "dark-brown-oversized-hoodie": {
+      "addedAt": "2026-12-24T17:40:26Z",
+      "sourceCommit": "27c577c1bfca25f98cee86fd34cd1833ae53a396",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8826585096"
     },
     "dark-brown-sweatshirt": {
       "addedAt": "2026-12-24T05:30:28Z",
@@ -217,6 +248,11 @@
       "sourceCommit": "fa9e729d6f35a9287b0e706abe06adc4e4ec3f5b",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8808424589"
     },
+    "deep-black-carpenter-jeans": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
     "deep-black-collared-popover-shirt": {
       "addedAt": "2026-12-24T10:17:41Z",
       "sourceCommit": "f57c7f733deef63ef589eac3fc1fb73a2e229720",
@@ -224,18 +260,58 @@
     },
     "deep-black-oversized-tee": {
       "addedAt": "2026-12-21T17:10:49Z",
-      "sourceCommit": "2237820545c8511906873cdcbf1142cb02d7d6c6",
+      "sourceCommit": "2643dcbec16d723cba9b82e847e75bac8eede6db",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8733588685"
+    },
+    "deep-black-straight-jeans": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
     },
     "deep-charcoal-cargos": {
       "addedAt": "2026-12-18T00:42:34Z",
       "sourceCommit": "2139b6cf26728e25b313ec91d58520e4995fcbcb",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8650075916"
     },
+    "eepy-graphic-tee": {
+      "addedAt": "2026-12-26T02:42:07Z",
+      "sourceCommit": "a1f2b59e2c4c53dcf0d1e5a0ab3714676129fb07",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854650848"
+    },
     "fantastic-four-half-sleeve": {
       "addedAt": "2026-12-22T17:39:56Z",
       "sourceCommit": "314cc6343c7d7de05f67593a4a3446b985f14d10",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8766539759"
+    },
+    "forest-polo": {
+      "addedAt": "2026-12-26T03:39:20Z",
+      "sourceCommit": "48166a4a8bdc13f5e8fe2f7539c68ab80ed35b68",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855345722"
+    },
+    "full-size-sherwani": {
+      "addedAt": "2026-12-26T04:24:28Z",
+      "sourceCommit": "a738c209bbb8d58b014ebe50301063253a44aea5",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855875795"
+    },
+    "garuda-graphic-tee": {
+      "addedAt": "2026-12-26T00:00:03Z",
+      "sourceCommit": "1b5371638e01bd431e730b5acc9ab2554fe3013d",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8852643520"
+    },
+    "gold-accents-kurta": {
+      "addedAt": "2026-12-26T04:48:17Z",
+      "sourceCommit": "3998011005d03ef08fd228c3df64c5023af012e8",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856147519"
+    },
+    "gold-accents-trousers": {
+      "addedAt": "2026-12-26T04:48:17Z",
+      "sourceCommit": "3998011005d03ef08fd228c3df64c5023af012e8",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856147519"
+    },
+    "golf-green-polo": {
+      "addedAt": "2026-12-26T03:39:20Z",
+      "sourceCommit": "48166a4a8bdc13f5e8fe2f7539c68ab80ed35b68",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855345722"
     },
     "green-cargo-joggers": {
       "addedAt": "2026-12-22T17:39:56Z",
@@ -252,10 +328,20 @@
       "sourceCommit": "6d021d6a66a47e913caacd4452f2f18589ce65c1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8740248047"
     },
+    "green-red-lineart-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
     "grey-cargo-joggers": {
       "addedAt": "2026-12-21T21:57:07Z",
       "sourceCommit": "6d021d6a66a47e913caacd4452f2f18589ce65c1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8740248047"
+    },
+    "grey-floral-collared-shirt": {
+      "addedAt": "2026-12-26T00:55:10Z",
+      "sourceCommit": "7f8818ce5e15bb0d5019b16acc985bdce8507802",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8853338710"
     },
     "grey-oversized-sweatshirt": {
       "addedAt": "2026-12-22T13:42:56Z",
@@ -282,6 +368,11 @@
       "sourceCommit": "17fbc0e64fc10d8ba063889f92b039909dc85a1b",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8743115757"
     },
+    "ivory-cyan-polo": {
+      "addedAt": "2026-12-26T03:39:20Z",
+      "sourceCommit": "48166a4a8bdc13f5e8fe2f7539c68ab80ed35b68",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855345722"
+    },
     "kakashi-jacket": {
       "addedAt": "2026-12-22T21:56:49Z",
       "sourceCommit": "98fd825b10565e9fdc5b9e769152b299ddc83d9e",
@@ -291,6 +382,11 @@
       "addedAt": "2026-12-23T16:21:04Z",
       "sourceCommit": "e960a4ed16b301604047d41a09c4093606c36621",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8796688720"
+    },
+    "lavender-gojo-graphic-tee": {
+      "addedAt": "2026-12-25T22:38:15Z",
+      "sourceCommit": "b9233c4604ab8e5b14b692c5e1206983188b9d33",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8851601203"
     },
     "light-blue-long-sleeve": {
       "addedAt": "2026-12-21T18:13:31Z",
@@ -317,6 +413,11 @@
       "sourceCommit": "2139b6cf26728e25b313ec91d58520e4995fcbcb",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8650075916"
     },
+    "light-grey-solid-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
+    },
     "lilac-tee": {
       "addedAt": "2026-12-15T17:55:48Z",
       "sourceCommit": "fc7c00972a1a0c1f9dec80e5d92e3f2d48a7c3d1",
@@ -331,6 +432,26 @@
       "addedAt": "2026-12-21T22:29:02Z",
       "sourceCommit": "bd1f3c40c07d29f7fb0814bc72a896e6123c3864",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8740954842"
+    },
+    "mauve-cargo-joggers": {
+      "addedAt": "2026-12-24T20:37:15Z",
+      "sourceCommit": "de4c73dab5cab81a3ca6e9475fbab859e91a8ca7",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8829652298"
+    },
+    "mehendi-kurta": {
+      "addedAt": "2026-12-26T04:24:28Z",
+      "sourceCommit": "a738c209bbb8d58b014ebe50301063253a44aea5",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855875795"
+    },
+    "mid-blue-solid-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
+    },
+    "mint-dress-shirt": {
+      "addedAt": "2026-12-26T05:29:38Z",
+      "sourceCommit": "10f3a657cb2030a6bc54610629dd425b9ee4fa6e",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856630697"
     },
     "mint-mandarin-popover-shirt": {
       "addedAt": "2026-12-24T07:16:35Z",
@@ -372,6 +493,11 @@
       "sourceCommit": "d0a44ff18827bbb36a587943d962c8cb9ea9b16d",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8729135345"
     },
+    "navy-ringer-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
+    },
     "navy-striped-mandarin-shirt": {
       "addedAt": "2026-12-24T07:46:22Z",
       "sourceCommit": "7086b998aa35e1e663548bf51b5f5bd416a3c9dd",
@@ -412,6 +538,16 @@
       "sourceCommit": "2139b6cf26728e25b313ec91d58520e4995fcbcb",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8650075916"
     },
+    "olive-ribbed-shacket": {
+      "addedAt": "2026-12-26T03:11:10Z",
+      "sourceCommit": "663a2e792468c7fee2211335c416d3db408b31d4",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854995512"
+    },
+    "olive-solid-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
+    },
     "olive-sweatshirt": {
       "addedAt": "2026-12-22T13:42:56Z",
       "sourceCommit": "7caf363265aa74c692460d5bfb58229c95248ba7",
@@ -426,6 +562,11 @@
       "addedAt": "2026-12-21T21:57:07Z",
       "sourceCommit": "6d021d6a66a47e913caacd4452f2f18589ce65c1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8740248047"
+    },
+    "pink-sherwani-trousers": {
+      "addedAt": "2026-12-26T04:24:28Z",
+      "sourceCommit": "a738c209bbb8d58b014ebe50301063253a44aea5",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855875795"
     },
     "raimon-jersey": {
       "addedAt": "2026-12-22T18:43:01Z",
@@ -447,15 +588,30 @@
       "sourceCommit": "824cca955655ab5913ec6183394119b31278d15f",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8778538849"
     },
+    "sand-cargo-joggers": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
     "sand-half-sleeve": {
       "addedAt": "2026-12-20T16:14:32Z",
       "sourceCommit": "3de92232fc77d0b3d8e4c6d7e5bfa75722595a9a",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8707472647"
     },
+    "sand-solid-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
+    },
     "sand-tee": {
       "addedAt": "2026-12-15T17:55:48Z",
       "sourceCommit": "fc7c00972a1a0c1f9dec80e5d92e3f2d48a7c3d1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8576145175"
+    },
+    "sky-blue-solid-oversized-tee": {
+      "addedAt": "2026-12-26T02:24:59Z",
+      "sourceCommit": "6ac738a6d91809064c103dc871947cddaf32d5df",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8854437546"
     },
     "spider-man-half-sleeve": {
       "addedAt": "2026-12-22T21:56:49Z",
@@ -466,6 +622,31 @@
       "addedAt": "2026-12-22T21:56:49Z",
       "sourceCommit": "98fd825b10565e9fdc5b9e769152b299ddc83d9e",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8773052349"
+    },
+    "teal-checked-necktie": {
+      "addedAt": "2026-12-26T05:29:38Z",
+      "sourceCommit": "10f3a657cb2030a6bc54610629dd425b9ee4fa6e",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856630697"
+    },
+    "van-gogh-skull-graphic-tee": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
+    },
+    "vest-jacket-sherwani": {
+      "addedAt": "2026-12-26T04:24:28Z",
+      "sourceCommit": "a738c209bbb8d58b014ebe50301063253a44aea5",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855875795"
+    },
+    "warm-brown-solid-oversized-tee": {
+      "addedAt": "2026-12-26T05:54:55Z",
+      "sourceCommit": "9ca62c678856cba241bd3f740b0d1c63cb61e95d",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856921894"
+    },
+    "washed-blue-snap-collared-shirt": {
+      "addedAt": "2026-12-25T17:57:08Z",
+      "sourceCommit": "ba60e9f7b671f4122cc48bf7e0085920137fc8ad",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805"
     },
     "white-half-sleeve": {
       "addedAt": "2026-12-18T00:42:34Z",
@@ -481,6 +662,11 @@
       "addedAt": "2026-12-15T17:55:48Z",
       "sourceCommit": "fc7c00972a1a0c1f9dec80e5d92e3f2d48a7c3d1",
       "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8576145175"
+    },
+    "yellow-kurta": {
+      "addedAt": "2026-12-26T04:24:28Z",
+      "sourceCommit": "a738c209bbb8d58b014ebe50301063253a44aea5",
+      "deploymentUrl": "https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8855875795"
     },
     "yuji-itadori-hoodie": {
       "addedAt": "2026-12-22T21:56:49Z",

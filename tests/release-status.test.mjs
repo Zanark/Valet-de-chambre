@@ -9,6 +9,7 @@ test('a fast snapshot records its exact source without claiming full qualificati
   const snapshot = releaseStatus(source);
   assert.equal(snapshot.sourceSha, source.GITHUB_SHA);
   assert.equal(snapshot.verification, 'minimal-tests');
+  assert.match(snapshot.qualification, /Collection thumbnail gate/);
   assert.match(snapshot.qualification, /not a publication gate/);
   assert.equal(snapshot.workflowUrl, 'https://github.com/Zanark/Valet-de-chambre/actions/runs/123');
   const full = releaseStatus({ ...source, RELEASE_VERIFICATION: 'full' });

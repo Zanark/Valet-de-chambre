@@ -15,8 +15,10 @@ import { graphicTeeCombinations, isGraphicTeeSelection } from './graphic-tees-da
 import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 import { solidOversizedTee } from './solid-oversized-tees';
 import { poloPreviewMetadata, poloProductFor } from './polo-data';
-import { isTraditionalTop, traditionalPreviewMetadata } from './traditional-wear-data';
+import { isTraditionalTop } from './traditional-wear-data';
+import { traditionalPreviewMetadata } from './traditional-wear-templates';
 import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
+import { registeredShirtPreviewMetadata } from './registered-shirt-construction';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
@@ -87,7 +89,8 @@ export function outfitImageCoverage(includeRetired = false) {
         image: imageReference(businessCasualBraces.photo.name), garmentIds, hem,
         generatedImageFiles: 0, limits: businessCasualBraces.limits,
       } : graphicTeePreviewMetadata({ garmentIds, hem, images: available ? true : null })
-        ?? fullButtonCollaredPreviewMetadata({ garmentIds, hem, images: available ? true : null })
+        ?? registeredShirtPreviewMetadata({ garmentIds, hem, outfit: match?.outfit, images: available })
+        ?? fullButtonCollaredPreviewMetadata({ garmentIds, hem, outfit: match?.outfit, images: available })
         ?? poloPreviewMetadata({ garmentIds, hem, images: available ? true : null })
         ?? traditionalPreviewMetadata({ garmentIds, hem, images: available ? true : null }),
       missingReason: available ? null : match ? 'artwork-not-created' : 'composition-not-supported',
@@ -149,8 +152,9 @@ export function outfitImageCoverage(includeRetired = false) {
       'Layered styling uses the existing tucked-inner/untucked-outer convention. The fixed four-piece Business Casual reference is the only composition with a tie and braces; no arbitrary accessory pairings are counted.',
       'The ten smooth oversized tees may also be the tucked inner of an ordinary open shacket. The blue/ivory and olive/black checked shackets keep their separate full-sleeve inner rules, and no existing bottom scope changes.',
       'Installed mandarin-collar shirts have one standalone untucked variant per owned plain-denim, true cargo-denim, carpenter-jeans or pleated-jogger bottom; no cargo joggers, tucked versions or layers. Brown, black and dark-maroon button-through shirts and the olive popover use distinct honest construction bases. Registry descriptors alone do not install garments.',
-      'Oversized Polo Shirts have tucked and untucked standalone variants with straight-fit jeans or pleated joggers only. The supplied product photographs remain separate from the golf style thumbnail; no worn polo photo is substituted.',
-      'Indian Traditional Wear is limited to the specified untucked kurta and sherwani pairings. The pink upper ensemble is one fixed selection, not two swappable layers. The Diwali photograph belongs to the style overview; the garment boards and styling notes do not imply worn outfit photography.',
+      'Oversized Polo Shirts have tucked and untucked standalone variants with straight-fit jeans or pleated joggers only. Registered per-shirt and hem quick looks, supplied products and the golf style thumbnail are distinct references.',
+      'Full-button Colored Shirts use their exact ordered denim and carpenter options and both hems. A registered shirt/hem template changes bottom colour only, and does not count as exact editorial coverage.',
+      'Indian Traditional Wear is limited to the specified untucked kurta and sherwani pairings. Registered garment masks and fictional model bases provide approximate construction previews, not new dedicated editorials. The pink upper ensemble is one fixed selection, not two swappable layers. The Diwali photograph belongs to the style overview only; garment boards are separate arrangements.',
       'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',
       'The Konoha Leaf graphic full sleeve has both standalone hems and compatible owned open shackets only. No ordinary half-over-full or historical outer studies, cargo joggers, carpenter jeans or closed costume jackets are in its scope.',
       'Private-key aliases and retained or held older image versions are not additional covered outfit photographs.',

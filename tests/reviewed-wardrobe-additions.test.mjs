@@ -109,6 +109,13 @@ test('real installed Graphic Tee packets retain all 168 exact keys per tee, all 
   const ledger = JSON.parse(readFileSync(join(process.cwd(), 'src', 'graphic-tees-assessments.json'), 'utf8'));
   const current = JSON.parse(readFileSync(join(process.cwd(), 'src', 'garment-product-revisions.json'), 'utf8')).assets;
   const files = {};
+  const shirtBases = JSON.parse(readFileSync(join(process.cwd(), 'src', 'registered-shirt-construction.json'), 'utf8'));
+  for (const row of Object.values(shirtBases)) {
+    for (const asset of [row.photo, row.masks.bottom]) {
+      const path = `public/${asset}`;
+      files[path] = sha256(readFileSync(join(process.cwd(), path)));
+    }
+  }
   for (const id of ids) {
     files[additions[id]] = sha256(readFileSync(join(process.cwd(), additions[id])));
     for (const edition of ['opaque', 'transparent', 'outlined', ...(graphicIds.includes(id) ? ['front', 'back'] : [])]) {
@@ -188,6 +195,20 @@ test('source adapter reads real imported entries, includes cross-endpoint keys a
     assert.equal(mixed.garments[graphic.id].preview, 'ready-masked-photographic-template');
     assert.equal(Object.keys(mixed.garments[graphic.id].products).length, 5);
     verifyProducts(mixed, join(base, 'public'));
+    const previews = Object.fromEntries(['tucked', 'untucked'].map(hem => {
+      const photo = `editorial/templates/${shirt.id}-${hem}.webp`;
+      const mask = `editorial/templates/${shirt.id}-${hem}-bottom.png`;
+      write(`public/${photo}`, `native-photo-${hem}`);
+      write(`public/${mask}`, `native-mask-${hem}`);
+      return [`${shirt.id}-${hem}`, { photo, sha256: paths[`public/${photo}`],
+        masks: { bottom: mask }, maskSHA256: { bottom: paths[`public/${mask}`] } }];
+    }));
+    write('src/registered-shirt-construction.json', JSON.stringify(previews));
+    assert.equal(snapshot([shirt.id], base, () => ({ ...paths })).garments[shirt.id].preview,
+      'ready-masked-photographic-template');
+    const mask = previews[`${shirt.id}-untucked`].masks.bottom;
+    write(`public/${mask}`, 'changed mask bytes');
+    assert.throws(() => snapshot([shirt.id], base, () => ({ ...paths })), /Reviewed preview differs/);
     write(`public/editorial/garments/back/${graphic.id}.webp`, 'changed built bytes');
     assert.throws(() => verifyProducts(mixed, join(base, 'public')), /Built product bytes differ/);
     graphicProducts.garments[0].editions.front.path = 'editorial/garments/front/another-garment.webp';

@@ -1,11 +1,9 @@
 import contract from './collared-shirts-contract.json' with { type: 'json' };
 import { collaredShirtIds, floralCollaredShirtId } from './collared-shirts-data';
+import { registeredShirtPhotoTemplateFor, type ShirtPreviewRecipe } from './registered-shirt-construction';
 
-export function fullButtonCollaredPreviewPending(recipe: {
-  garmentIds: string[];
-  images?: unknown;
-}): boolean {
-  return !recipe.images && collaredShirtIds.includes(recipe.garmentIds[0]);
+export function fullButtonCollaredPreviewPending(recipe: ShirtPreviewRecipe): boolean {
+  return !recipe.images && collaredShirtIds.includes(recipe.garmentIds[0]) && !registeredShirtPhotoTemplateFor(recipe);
 }
 
 export const fullButtonCollaredPreviewLimits = contract.preview.limits;
@@ -16,14 +14,10 @@ export function collaredPreviewLimit(id: string): string {
     : fullButtonCollaredPreviewLimits;
 }
 
-export function fullButtonCollaredPreviewMetadata(recipe: {
-  garmentIds: string[];
-  images?: unknown;
-  hem?: string | null;
-}) {
+export function fullButtonCollaredPreviewMetadata(recipe: ShirtPreviewRecipe) {
   return fullButtonCollaredPreviewPending(recipe) ? {
     status: contract.preview.status,
-    garmentIds: recipe.garmentIds,
+    garmentIds: [...recipe.garmentIds],
     hem: recipe.hem ?? null,
     sourcePhoto: null,
     family: null,

@@ -7,6 +7,7 @@ import { outfitCatalogue } from '../src/outfit-catalogue';
 import { hasOutfitArtwork, outfitCoverImage, type Outfit } from '../src/wardrobe';
 import { konohaLeafId } from '../src/konoha-leaf-data';
 import registry from '../src/outfit-photo-templates.json' with { type: 'json' };
+import { registeredShirtBases } from '../src/registered-shirt-construction';
 
 describe('main photographic preview selection', () => {
   it('uses the same registered Konoha olive-cargo quick look as Styles for both hems', () => {
@@ -32,7 +33,8 @@ describe('main photographic preview selection', () => {
   it('routes analogous supported unpictured styles by coverage, not an item or trouser allowlist', () => {
     const recipes = outfitCatalogue().flatMap(group => group.variants)
       .filter(recipe => recipe.supportedByApp && recipe.outfit && !recipe.images);
-    const photos = new Set(Object.values(registry).map(base => base.photo));
+    const photos = new Set([...Object.values(registry).map(base => base.photo),
+      ...Object.values(registeredShirtBases).flatMap(base => base ? [base.photo] : [])]);
     const families = new Set<string>();
     for (const recipe of recipes) {
       const preview = outfitPreviewFor(recipe.outfit!);
@@ -66,7 +68,10 @@ describe('main photographic preview selection', () => {
         continue;
       }
       const base = photoTemplateFor(preview.recipe);
-      expect(photos.has(base.photo), recipe.key).toBe(true);
+      if (recipe.mode === 'traditional') {
+        expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template', sourcePhoto: base.photo });
+        expect(base.photo).toMatch(/^editorial\/templates\/traditional-v1\/[^/]+\.webp$/);
+      } else expect(photos.has(base.photo), recipe.key).toBe(true);
       families.add(base.family);
     }
     expect(families.size).toBeGreaterThan(10);

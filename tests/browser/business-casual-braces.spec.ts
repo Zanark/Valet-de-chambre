@@ -24,7 +24,7 @@ async function verifyProduct(page: Page, id: string) {
   expect(await image.evaluate(async (img: HTMLImageElement) => {
     await img.decode(); return [img.currentSrc, img.naturalWidth, img.naturalHeight];
   })).toEqual([edition.url, edition.image.width, edition.image.height]);
-  await expect(image).toHaveAttribute('alt', /^Owner-supplied garment image:/);
+  await expect(image).toHaveAttribute('alt', /^Garment cutout from the supplied product image:/);
   return card;
 }
 

@@ -65,14 +65,3 @@ export function traditionalRecommendation(top: Garment, bottom: Garment): Omit<R
     focalPoint: top.name,
   };
 }
-
-export function traditionalPreviewMetadata(recipe: { garmentIds: string[]; hem?: string | null; images?: unknown }) {
-  const styling = recipe.garmentIds.length === 2 && traditionalRecipeFor(recipe.garmentIds[0], recipe.garmentIds[1]);
-  if (recipe.images || !styling) return null;
-  return {
-    status: 'traditional-product-only', sourcePhoto: null, family: null, generatedImageFiles: 0,
-    garmentIds: [...recipe.garmentIds], hem: recipe.hem ?? null,
-    limits: 'Garment references only. The Yellow Kurta Diwali scene is the style thumbnail, not a worn outfit preview.',
-    stylingDirection: `${styling.direction} Footwear is styling direction, not owned inventory.`,
-  };
-}

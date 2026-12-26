@@ -24,9 +24,12 @@ import ringerMasks from './solid-ringer-masks.json' with { type: 'json' };
 import { oliveRibbedPreviewLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import ribbedShacketMasks from './olive-ribbed-shacket-masks.json' with { type: 'json' };
 import { businessCasualBraces } from './business-casual-braces-data';
+import { traditionalPhotoTemplateFor } from './traditional-wear-templates';
+import { registeredShirtPhotoTemplateFor } from './registered-shirt-construction';
 
 type ContrastTrim = { role: 'top' | 'outer'; path: string; sha256: string; color: string };
-type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
+export type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
+  width?: number; height?: number; maskSHA256?: { top?: string; outer?: string; bottom?: string };
   contrastTrim?: ContrastTrim;
   sleeves?: 'straight' | 'rolled'; availableSleeves?: readonly ('straight' | 'rolled')[];
   constructionRepair?: { historicalPhoto: string; mask: string; maskSHA256: string; hiddenDrawcordMask: string; hiddenDrawcordMaskSHA256: string; generatedMasterPNG_SHA256: string };
@@ -38,6 +41,13 @@ const bases = new Map<string, Promise<PreparedBase>>();
 const linear = (value: number): number => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
 const srgb = (value: number): number => Math.round(255 * (value <= .0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - .055));
 const sleeveSelections = new Map<string, 'straight' | 'rolled'>();
+
+export function nativePhotoTemplateMetadata({ width, height, maskSHA256, colourScale }: PhotoBase) {
+  return {
+    ...(width && height ? { width, height, ...(colourScale !== undefined ? { colourScale } : {}) } : {}),
+    ...(maskSHA256 ? { maskSHA256 } : {}),
+  };
+}
 
 export function checkedShacketSleeves(garmentId: string): 'straight' | 'rolled' {
   return sleeveSelections.get(garmentId) ?? 'straight';
@@ -51,6 +61,7 @@ export function setCheckedShacketSleeves(garmentId: string, sleeves: 'straight' 
 }
 
 export function photographicPreviewPending(recipe: OutfitVariant): boolean {
+  if (recipe.images) return false;
   return Boolean(garmentOnlyPreview(recipe)) || graphicTeePreviewPending(recipe) || fullButtonCollaredPreviewPending(recipe)
     || getGarment(recipe.garmentIds[0]).model === 'stitched-top' && recipe.hem === 'tucked';
 }
@@ -105,8 +116,15 @@ function resolvedPhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 
 }
 
 function stylePhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
+  const shirt = registeredShirtPhotoTemplateFor(recipe);
+  if (shirt) return shirt;
   if (recipe.mode === 'polo') throw new Error('No qualified worn polo preview. Use the approved standalone garment references.');
-  if (recipe.mode === 'traditional') throw new Error('No qualified worn traditional preview. Use the garment references.');
+  if (recipe.mode === 'traditional') {
+    const base = recipe.supportedByApp && recipe.outfit && validOutfit(recipe.outfit)
+      && outfitGarmentIds(recipe.outfit).join('--') === recipe.garmentIds.join('--') && traditionalPhotoTemplateFor(recipe);
+    if (!base) throw new Error('No qualified worn traditional preview. Use the garment references.');
+    return base;
+  }
   if (graphicTeePreviewPending(recipe)) throw new Error(graphicTeePreviewIssue(recipe)!);
   const top = getGarment(recipe.garmentIds[0]);
   const graphicRoute = graphicTeeTemplateRoute(recipe);
@@ -309,7 +327,7 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
   const missing = missingOliveCheckTemplate(recipe);
   if (missing) return `<span class="outfit-template"><span class="template-error" role="status">${missing}</span></span>`;
   const base = photoTemplateFor(recipe, sleeves);
-  const { width, height } = base.crop ?? { width: 600, height: 800 };
+  const { width = 600, height = 800 } = base.crop ?? base;
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}"${base.sleeves ? ` data-template-sleeves="${base.sleeves}"` : ''}>
     <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : graphicTeeTemplateRoute(recipe) ? 'Print-preserving photographic template' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
@@ -319,7 +337,13 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
 export function outfitTemplateNote(recipe: OutfitVariant): string {
   const supplied = suppliedWornPreview(recipe);
   if (supplied) return `<span class="template-construction-note">${supplied.limits}</span>`;
+  const preview = recipe.modelPreview;
+  if (recipe.mode === 'traditional' && !recipe.images && preview && 'stylingDirection' in preview) {
+    return `<span class="template-construction-note">${preview.sourcePhoto ? `${preview.limits} ` : ''}${preview.stylingDirection}</span>`;
+  }
   if (recipe.images || garmentOnlyPreview(recipe)) return '';
+  const shirt = registeredShirtPhotoTemplateFor(recipe);
+  if (shirt) return `<span class="template-construction-note">${shirt.limits}</span>`;
   if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewIssue(recipe)}</span>`;
   if (graphicTeeTemplateRoute(recipe)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
   if (fullButtonCollaredPreviewPending(recipe)) return `<span class="template-construction-note">${collaredPreviewLimit(recipe.garmentIds[0])}</span>`;
@@ -347,10 +371,10 @@ export function outfitTemplateNote(recipe: OutfitVariant): string {
   return notes.trim() + plainDenim || '<span class="template-construction-note">Shared fictional model photograph; colours, base fabric, construction and fit remain approximate. Not a worn-fit photograph or your likeness.</span>';
 }
 
-async function pixels(path: string, width: number, height: number): Promise<ImageData> {
+async function pixels(path: string, width: number, height: number, sha256?: string): Promise<ImageData> {
   const image = new Image();
   image.crossOrigin = 'anonymous';
-  image.src = `${import.meta.env.BASE_URL}${path}`;
+  image.src = `${import.meta.env.BASE_URL}${path}${sha256 ? `?v=${sha256.slice(0, 12)}` : ''}`;
   await image.decode();
   if (image.naturalWidth !== width || image.naturalHeight !== height) throw new Error('Photographic template dimensions do not match its masks.');
   const canvas = document.createElement('canvas');
@@ -368,11 +392,11 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
   if (base.fixedPhotograph ? Object.keys(base.masks).length !== 0 : !base.masks.bottom) {
     throw new Error('Fixed photographs require no recolouring masks; colour templates require a bottom mask.');
   }
-  const { width, height } = base.crop ?? { width: 600, height: 800 };
-  const photo = await pixels(base.photo, width, height);
+  const { width = 600, height = 800 } = base.crop ?? base;
+  const photo = await pixels(base.photo, width, height, base.maskSHA256 ? base.sha256 : undefined);
   const roles = ['top', 'outer', 'bottom'] as const;
   const masks = await Promise.all(roles.filter(role => base.masks[role]).map(async role => {
-    const mask = await pixels(base.masks[role]!, width, height);
+    const mask = await pixels(base.masks[role]!, width, height, base.maskSHA256?.[role]);
     const exposure: number[] = [];
     for (let offset = 0; offset < mask.data.length; offset += 4) if (mask.data[offset] > 128) exposure.push(luminance(photo.data, offset));
     exposure.sort((a, b) => a - b);
@@ -402,7 +426,7 @@ async function graphicPrintPixels(path: string, box: number[], width: number, he
 
 async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): Promise<void> {
   const base = photoTemplateFor(recipe, sleeves);
-  const cacheKey = `${base.photo}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}|${base.contrastTrim?.path ?? ''}`;
+  const cacheKey = `${base.photo}|${base.sha256}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}|${JSON.stringify(base.maskSHA256)}|${base.contrastTrim?.path ?? ''}`;
   let prepared = bases.get(cacheKey);
   if (!prepared) {
     prepared = prepare(base);

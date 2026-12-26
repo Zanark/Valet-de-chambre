@@ -273,8 +273,8 @@ test('the garment rail includes unpictured combinations and keeps the selected e
     await expect(notice).toContainText('Model preview unavailable.');
     await expect(row.locator('canvas,img')).toHaveCount(0);
   }
-  const pendingLook = unavailable.find(({ recipe }) => recipe.hem === 'untucked');
-  if (!pendingLook) throw new Error('Expected an untucked look with an unavailable model preview.');
+  const pendingLook = unavailable.find(({ recipe }) => recipe.modelPreview?.status === 'graphic-product-only');
+  if (!pendingLook) throw new Error('Expected the intentional front-only Graphic Tee selection.');
   const pendingRow = list.locator(`[data-garment-look="${pendingLook.key}"]`);
   await pendingRow.scrollIntoViewIfNeeded();
   await pendingRow.focus(); await page.keyboard.press('Enter');
@@ -351,11 +351,13 @@ test('Collection shows garments without models while outfit editorials keep thei
     await expect(image).toHaveAttribute('alt', graphic
       ? graphic.layout === 'front-only' ? /front-only garment reference.*No back print/
         : /realistic garment-only (?:front left and back right|front above back), showing both distinct prints on one tee/
-      : businessCasualBracesRole(id) || poloProductFor(id) || collared && 'fixedPhotograph' in collared && collared.fixedPhotograph
-        ? `Owner-supplied garment image: ${name}`
-        : isSuppliedTraditionalReference(id) ? /^Supplied traditional garment reference: /
-          : id === oliveRibbedShacketId ? /^Photo-derived garment reference with reconstructed sleeve ends: /
-          : /^Generated (?:realistic garment-only product image|product approximation): /);
+      : id === 'mint-dress-shirt' ? /^Pressed garment approximation based on the supplied product: /
+        : id === 'gold-accents-kurta' ? /^Pressed Gold Accents garment approximation; floral detail may differ: /
+        : businessCasualBracesRole(id) || poloProductFor(id) ? `Garment cutout from the supplied product image: ${name}`
+          : collared && 'fixedPhotograph' in collared && collared.fixedPhotograph ? `Owner-supplied garment image: ${name}`
+            : isSuppliedTraditionalReference(id) ? /^Supplied traditional garment reference: /
+              : id === oliveRibbedShacketId ? /^Pressed garment approximation with reconstructed sleeve ends: /
+                : /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;
       return [photo.naturalWidth, photo.naturalHeight];

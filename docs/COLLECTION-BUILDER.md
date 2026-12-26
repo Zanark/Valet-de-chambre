@@ -13,23 +13,32 @@ sentence was removed at the owner's request.
 Sorting happens after the existing category, type and description-search
 intersection. It never mutates inventory, selected pieces, the current outfit,
 private photos, ratings or exports. Equal dates/types/names keep their existing
-relative order. An unrecorded publication date remains unknown and sorts last
-in either direction; a newly requested or failed garment is not an online
-addition. The method/direction choice is visit-only, not a new storage schema.
+relative order. An installed ID absent from the last audit goes into a pending
+cohort: first on newest-first, after recorded dates on oldest-first. This does
+not assign a date or assert that the item was published. Audited IDs with no
+verified first publication remain unknown and sort last in either direction.
+Request-only IDs never enter Collection. The sort choice is visit-only.
 
 `src/collection-added.json` records the first **successful Pages publication**
-containing each installed identity. The initial backfill reads103 deployment
-records and resolves all70 current garments, with no skipped source snapshots.
-It resolves the actual publisher commit for an onboarding Action and the
-reviewed source pin for the historical qualified deployment route, rather than
-mistaking a workflow's trigger commit for its artifact. File restoration dates,
-request/review dates and purchase information are not inputs.
+containing each stable owned ID. Use the Pages success time, not the deployment
+creation time, source commit time, request/review time, purchase date or any
+local file timestamp. The source is the commit actually built into that
+artifact: the published Clothing commit, the frozen original in a recovery,
+or the reviewed pin for the historical qualified route. New photos, names
+and construction details on an existing ID never reset its date.
 
-After an actual new publication, use the scoped Zanark credential runner with
-`node scripts\refresh-collection-added.mjs --write` to refresh this static
-public ledger for the next qualified source. Without `--write` the helper
-reports evidence only; it does not deploy or generate imagery. The browser
-does not call GitHub or guess missing historical dates.
+The 26 December audit covered 158 deployment records and verified first-live
+dates for all 134 owned IDs. It added 37 missing dates and corrected the source
+commits (not the dates) for the ten-piece batch and the recovered black waffle
+tee. The latest two plain oversized tees first went live together at
+`2026-12-26T05:54:55Z` in [Pages deployment 8856921894](https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856921894).
+
+After a new publication, use the scoped Zanark credential runner with
+`node scripts\refresh-collection-added.mjs` to audit the current inventory,
+then use `--write` to refresh the static ledger for the next release. The helper
+reads public deployment evidence, refuses to erase or advance a recorded date
+when history conflicts, and does not deploy or generate imagery. The browser
+does not call GitHub or guess a future timestamp.
 
 The combined build and180 domain cases pass at unchanged deadlines. Seven
 responsive Edge journeys cover independent targets, keyboard/dismissal,

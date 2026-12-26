@@ -4,7 +4,7 @@ import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
 import { catalogueImageCoverage, combinationRating, garmentCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
-import { missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
+import { missingOliveCheckTemplate, nativePhotoTemplateMetadata, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
 
 export type PreferenceExportInput = {
@@ -39,6 +39,7 @@ function exportPreviewFields(recipe?: CatalogueRecipe) {
       kind: template.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
       fixedPhotograph: template.fixedPhotograph ?? false, sourcePhoto: template.photo, sourceSHA256: template.sha256,
       style: template.family, masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,
+      ...nativePhotoTemplateMetadata(template),
       ...(template.sleeves ? { sleeves: template.sleeves, availableSleeves: template.availableSleeves } : {}),
       ...(template.preserveTopPattern ? { preserveTopPattern: true } : {}),
       ...(template.crop ? { crop: template.crop } : {}),

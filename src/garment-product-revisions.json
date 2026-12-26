@@ -337,24 +337,24 @@
       "sha256": "5a63f2a1feda2c32109d79cafd87899aaf4c5f846cbf494290b301f2215492ef"
     },
     "garments/outlined/berserk-red-graphic-tee": {
-      "path": "editorial/garments/graphic-stickers-v1/berserk-red-graphic-tee-sticker.webp",
-      "sha256": "45891b9f72d7ce1925ec32ed1c92c944626678d67c411b3177f4d1e2f014c5f6"
+      "path": "editorial/garments/graphic-stickers-v1/berserk-red-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "35f01ba03b199e95c580005d4d22e24d455696f1d38275bd97aa3b6f81e42fa0"
     },
     "garments/outlined/chainsaw-white-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/chainsaw-white-graphic-tee-sticker-smooth-v2.webp",
       "sha256": "a5b2fbae3e22cb088f0a30ae9e615bf4b52a4e186f3ce27a7976f042310dc2c1"
     },
     "garments/outlined/berserk-monochrome-graphic-tee": {
-      "path": "editorial/garments/graphic-stickers-v1/berserk-monochrome-graphic-tee-sticker.webp",
-      "sha256": "48d117229e5d9d9971bc79794ff9946a0948c8afdc3e380fbbdd91af9907c879"
+      "path": "editorial/garments/graphic-stickers-v1/berserk-monochrome-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "1efdca74b3f3a8c430b311c6035ab7208e53859ed7889c3f3121e77f52bf43b9"
     },
     "garments/outlined/green-red-lineart-graphic-tee": {
-      "path": "editorial/garments/graphic-stickers-v1/green-red-lineart-graphic-tee-sticker.webp",
-      "sha256": "9984768bb9e74b273c9fae9f9133113aedd5b731a3a86011a18f0cc2decc35c0"
+      "path": "editorial/garments/graphic-stickers-v1/green-red-lineart-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "55d0bdc48197048337ead03237e6dc6e6447112559a7f1c1d588b88803d4ac61"
     },
     "garments/outlined/van-gogh-skull-graphic-tee": {
-      "path": "editorial/garments/graphic-stickers-v1/van-gogh-skull-graphic-tee-sticker.webp",
-      "sha256": "69e5e5998ce8ad39808ddb75317420f9040b7c77416d2ea8de07394481fac48f"
+      "path": "editorial/garments/graphic-stickers-v1/van-gogh-skull-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "b4460525fe3a266611d646fcdb21ce88d531221c05028277eb156d329b36c86e"
     },
     "garments/native/black-white-checked-collared-shirt-ironed-20261225": {
       "path": "editorial/garments/native/black-white-checked-collared-shirt-ironed-20261225.webp",
@@ -513,8 +513,8 @@
       "sha256": "20690ba181ff4497ff83c56e58a8451ebd0929cc03f8da41882dee873e880d29"
     },
     "garments/outlined/garuda-graphic-tee": {
-      "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-sticker.webp",
-      "sha256": "5bd5d16f44d82c49178f73f239a3c62cf9a18d06f3bb870dccefe373f22b1bb0"
+      "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "1f0ff4e559553306bd7e2484b1ed88ef1d5fb7b1fd4c9a1060739cea67edc117"
     },
     "garments/front/garuda-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-front.webp",
@@ -673,52 +673,52 @@
       "sha256": "487841bf154bf921d8a93eb67b35a4d8141d132fbeecb54e8752b434890f3598"
     },
     "garments/olive-ribbed-shacket": {
-      "path": "editorial/garments/olive-ribbed-shacket.webp",
-      "sha256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a"
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226.webp",
+      "sha256": "bdcc80239a72f9d804c418ac7d549ff9f04cfda8677aa368bcfc6aabcbd3201d"
     },
     "garments/transparent/olive-ribbed-shacket": {
-      "path": "editorial/garments/transparent/olive-ribbed-shacket.webp",
-      "sha256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347"
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226-transparent.webp",
+      "sha256": "fcdd0e4b8216c3c64cfc7f3a769aaf265e49f7c0c18eed2ee12356e140572b11"
     },
     "garments/outlined/olive-ribbed-shacket": {
-      "path": "editorial/garments/outlined/olive-ribbed-shacket.webp",
-      "sha256": "402639325293263fe68ffbcced8345471382af89f385530fa3baffb63438b247"
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226-outlined.webp",
+      "sha256": "30dd666760046ebacbcab5302f44f98794f8b50ca459c85b781cceab12afce87"
     },
     "garments/forest-polo": {
       "path": "editorial/garments/polos-v1/forest-polo.png",
       "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700"
     },
     "garments/transparent/forest-polo": {
-      "path": "editorial/garments/polos-v1/forest-polo.png",
-      "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700"
+      "path": "editorial/garments/polos-sticker-v2/transparent/forest-polo.png",
+      "sha256": "e06f5d5daba9ebceb0c680787a8638c72d4e572201af3a25bc278a60c82846e0"
     },
     "garments/outlined/forest-polo": {
-      "path": "editorial/garments/polos-v1/forest-polo.png",
-      "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700"
+      "path": "editorial/garments/polos-sticker-v2/outlined/forest-polo.png",
+      "sha256": "3cf3caca4f5959175b00f7e1cbb6c8a5e58554a2b3b19f41534c83ddf24b0451"
     },
     "garments/golf-green-polo": {
       "path": "editorial/garments/polos-v1/golf-green-polo.png",
       "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1"
     },
     "garments/transparent/golf-green-polo": {
-      "path": "editorial/garments/polos-v1/golf-green-polo.png",
-      "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1"
+      "path": "editorial/garments/polos-sticker-v2/transparent/golf-green-polo.png",
+      "sha256": "5f3062a6560d22fa5bb3a4c060acc881389217efd902516412c0333a24ea1895"
     },
     "garments/outlined/golf-green-polo": {
-      "path": "editorial/garments/polos-v1/golf-green-polo.png",
-      "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1"
+      "path": "editorial/garments/polos-sticker-v2/outlined/golf-green-polo.png",
+      "sha256": "a0c1f60525e9f2a8448d66f97b1a325713bfd6bfdf2f0a2036ef7aabba0b5cb0"
     },
     "garments/ivory-cyan-polo": {
       "path": "editorial/garments/polos-v1/ivory-cyan-polo.png",
       "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
     },
     "garments/transparent/ivory-cyan-polo": {
-      "path": "editorial/garments/polos-v1/ivory-cyan-polo.png",
-      "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
+      "path": "editorial/garments/polos-sticker-v2/transparent/ivory-cyan-polo.png",
+      "sha256": "e6157b7eb34529ff5d3a3ee314b7d39622575d626c56819328b5f1b7b3e8ef90"
     },
     "garments/outlined/ivory-cyan-polo": {
-      "path": "editorial/garments/polos-v1/ivory-cyan-polo.png",
-      "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
+      "path": "editorial/garments/polos-sticker-v2/outlined/ivory-cyan-polo.png",
+      "sha256": "c96cdf8caa0db9d506094bca90163c9210216d984b9f6ccdb5f3844d4791aaf4"
     },
     "garments/black-kurta": {
       "path": "editorial/garments/traditional-v1/black-kurta-opaque.webp",
@@ -729,8 +729,8 @@
       "sha256": "9ce74cf3da80e4fcbcee3d87cb3264f41f00bc2942cf80c994949788b2a10431"
     },
     "garments/outlined/black-kurta": {
-      "path": "editorial/garments/traditional-v1/black-kurta-outlined.webp",
-      "sha256": "d1ab8b93d9296f7b23aa1b0d3f5ef012b614cd0aea6bf18ca45775211aacf2e2"
+      "path": "editorial/garments/traditional-sticker-v2/black-kurta-outlined.webp",
+      "sha256": "200508f6543534431f1b3173e2baf24e2133a5c420f94146af7f95b2e4598014"
     },
     "garments/black-kurta-pajama": {
       "path": "editorial/garments/traditional-v1/black-kurta-pajama-opaque.webp",
@@ -741,8 +741,8 @@
       "sha256": "554ee78d267a5965a6ab59bdc455b5b3d818d89da4e1e15f4fac1a0fe16b0dd6"
     },
     "garments/outlined/black-kurta-pajama": {
-      "path": "editorial/garments/traditional-v1/black-kurta-pajama-outlined.webp",
-      "sha256": "e4ff0d9251b6279e77073e53f6200e277b2096350081e3f51760785bcbd40bfb"
+      "path": "editorial/garments/traditional-sticker-v2/black-kurta-pajama-outlined.webp",
+      "sha256": "56879ec5f41c6c3a9a05a172cecf7e0293e1c1a7aa3374bdc6647318d9b3e88b"
     },
     "garments/yellow-kurta": {
       "path": "editorial/garments/traditional-v1/yellow-kurta-opaque.webp",
@@ -753,164 +753,164 @@
       "sha256": "d481c31a1ead6d50a9ac49d2bb2827d8331941b15611694d3c193d7ef2fa9f6a"
     },
     "garments/outlined/yellow-kurta": {
-      "path": "editorial/garments/traditional-v1/yellow-kurta-outlined.webp",
-      "sha256": "41d9e95db9f54ad3423f6b5da952cf0e1e10dffb7dbf95c1808b3fb19fda9b02"
+      "path": "editorial/garments/traditional-sticker-v2/yellow-kurta-outlined.webp",
+      "sha256": "863afbdd5c885ddb8947d63b024d2687267a07fdcd6932070d6ffb23286f3eb1"
     },
     "garments/mehendi-kurta": {
       "path": "editorial/garments/traditional-v1/mehendi-kurta.png",
       "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7"
     },
     "garments/transparent/mehendi-kurta": {
-      "path": "editorial/garments/traditional-v1/mehendi-kurta.png",
-      "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7"
+      "path": "editorial/garments/traditional-sticker-v2/mehendi-kurta-transparent.webp",
+      "sha256": "9b74136241b708fd3e21970a8ba292f61f31b270d9eb783350e495f1f10780ad"
     },
     "garments/outlined/mehendi-kurta": {
-      "path": "editorial/garments/traditional-v1/mehendi-kurta.png",
-      "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7"
+      "path": "editorial/garments/traditional-sticker-v2/mehendi-kurta-outlined.webp",
+      "sha256": "510cd3c35d8e82966b4bae502540e0b61d71596ff208077dcb283f91fa16f741"
     },
     "garments/full-size-sherwani": {
       "path": "editorial/garments/traditional-v1/full-size-sherwani.png",
       "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f"
     },
     "garments/transparent/full-size-sherwani": {
-      "path": "editorial/garments/traditional-v1/full-size-sherwani.png",
-      "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f"
+      "path": "editorial/garments/traditional-sticker-v2/full-size-sherwani-transparent.webp",
+      "sha256": "3eb66146e4dbbeefac4d801a56c5141fb1aa4e5160218eee9f8fe3bc4e408801"
     },
     "garments/outlined/full-size-sherwani": {
-      "path": "editorial/garments/traditional-v1/full-size-sherwani.png",
-      "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f"
+      "path": "editorial/garments/traditional-sticker-v2/full-size-sherwani-outlined.webp",
+      "sha256": "0aaa197aceff4ea5ff9e9354a32911dc082a8e491a5d2ee19cf87f1a5fc9356e"
     },
     "garments/burgundy-sherwani-trousers": {
       "path": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
       "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7"
     },
     "garments/transparent/burgundy-sherwani-trousers": {
-      "path": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
-      "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7"
+      "path": "editorial/garments/traditional-sticker-v2/burgundy-sherwani-trousers-transparent.webp",
+      "sha256": "29d1d334bec75189e20437f5bf6d870abc2484988b21d18ebe926377d0dab718"
     },
     "garments/outlined/burgundy-sherwani-trousers": {
-      "path": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
-      "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7"
+      "path": "editorial/garments/traditional-sticker-v2/burgundy-sherwani-trousers-outlined.webp",
+      "sha256": "c467e0ab5c8a2e52cda2cd59c7b195aca68fbcdab7d27cfd08a77e8790e6323b"
     },
     "garments/vest-jacket-sherwani": {
       "path": "editorial/garments/traditional-v1/vest-jacket-sherwani.png",
       "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18"
     },
     "garments/transparent/vest-jacket-sherwani": {
-      "path": "editorial/garments/traditional-v1/vest-jacket-sherwani.png",
-      "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18"
+      "path": "editorial/garments/traditional-pressed-v3/vest-jacket-sherwani-transparent.png",
+      "sha256": "b65e8edc29087d0da5cfe1ed68213a579a30bce5982d388719b54908eb50235b"
     },
     "garments/outlined/vest-jacket-sherwani": {
-      "path": "editorial/garments/traditional-v1/vest-jacket-sherwani.png",
-      "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18"
+      "path": "editorial/garments/traditional-pressed-v3/vest-jacket-sherwani-outlined.png",
+      "sha256": "34b47f2840a43383ea668bfc761ef46a8e9090dff0f56340c90298b0a4f8905a"
     },
     "garments/pink-sherwani-trousers": {
       "path": "editorial/garments/traditional-v1/pink-sherwani-trousers.png",
       "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b"
     },
     "garments/transparent/pink-sherwani-trousers": {
-      "path": "editorial/garments/traditional-v1/pink-sherwani-trousers.png",
-      "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b"
+      "path": "editorial/garments/traditional-pressed-v3/pink-sherwani-trousers-transparent.webp",
+      "sha256": "ebc5139aed11949a614b4e0e386ae32b55a25d041d7f295bc01286b5d57d97da"
     },
     "garments/outlined/pink-sherwani-trousers": {
-      "path": "editorial/garments/traditional-v1/pink-sherwani-trousers.png",
-      "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b"
+      "path": "editorial/garments/traditional-pressed-v3/pink-sherwani-trousers-outlined.webp",
+      "sha256": "1169d6fb4586fab40c2bacaedada309accc2096a240c32c18bcce5833e891604"
     },
     "garments/gold-accents-kurta": {
       "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
       "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd"
     },
     "garments/transparent/gold-accents-kurta": {
-      "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
-      "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd"
+      "path": "editorial/garments/traditional-pressed-v3/gold-accents-kurta-pressed-approximation-transparent.png",
+      "sha256": "821b2e57df1bddd161af163f8266948fd61adb644edb282ab007dc52436e8ff1"
     },
     "garments/outlined/gold-accents-kurta": {
-      "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
-      "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd"
+      "path": "editorial/garments/traditional-pressed-v3/gold-accents-kurta-pressed-approximation-outlined.png",
+      "sha256": "75d35a68dda8baa707a585480d7dd1b57ab845328b99b0999dc15ba6eddc4ea1"
     },
     "garments/gold-accents-trousers": {
       "path": "editorial/garments/traditional-v1/gold-accents-trousers.png",
       "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b"
     },
     "garments/transparent/gold-accents-trousers": {
-      "path": "editorial/garments/traditional-v1/gold-accents-trousers.png",
-      "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b"
+      "path": "editorial/garments/traditional-pressed-v3/gold-accents-trousers-transparent.webp",
+      "sha256": "fe16e5ddb87e0528fccf9575a918935827655146c7f7fc77c6d68cb4ddeda581"
     },
     "garments/outlined/gold-accents-trousers": {
-      "path": "editorial/garments/traditional-v1/gold-accents-trousers.png",
-      "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b"
+      "path": "editorial/garments/traditional-pressed-v3/gold-accents-trousers-outlined.webp",
+      "sha256": "391bcb13f965e5784370b9121246d1ab62a1d5d49a804012c106b042a5633cf3"
     },
     "garments/cyan-silver-dupatta-kurta": {
       "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
       "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c"
     },
     "garments/transparent/cyan-silver-dupatta-kurta": {
-      "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
-      "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c"
+      "path": "editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-transparent.webp",
+      "sha256": "bf37c443130a95437237a8407e607b49d98080cc0aaea1b827d9fa03477a29af"
     },
     "garments/outlined/cyan-silver-dupatta-kurta": {
-      "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
-      "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c"
+      "path": "editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-outlined.webp",
+      "sha256": "7ea901c58550fda1e3f7b1a90b0291502578dc01edf5055e0c4d2f84d7b87b0a"
     },
     "garments/cyan-silver-dupatta-trousers": {
       "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
       "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da"
     },
     "garments/transparent/cyan-silver-dupatta-trousers": {
-      "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
-      "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da"
+      "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-transparent.webp",
+      "sha256": "4708f0f67d96a5b09a5666a3e6c2207c756aaabe01b53040b0a9437882363793"
     },
     "garments/outlined/cyan-silver-dupatta-trousers": {
-      "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
-      "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da"
+      "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-outlined.webp",
+      "sha256": "a054ff9091d039625185e431a177ec18553921798e250c8de93e3d8f991fe1c5"
     },
     "garments/mint-dress-shirt": {
       "path": "editorial/garments/business-casual-braces-v1/mint-dress-shirt.png",
       "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5"
     },
     "garments/transparent/mint-dress-shirt": {
-      "path": "editorial/garments/business-casual-braces-v1/mint-dress-shirt.png",
-      "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5"
+      "path": "editorial/garments/business-casual-sticker-v2/transparent/mint-dress-shirt-pressed-20261226-transparent.webp",
+      "sha256": "eab29b0a6018f0370ff0e7369590e4410b39f2585337074a9c871ca0dc148ba8"
     },
     "garments/outlined/mint-dress-shirt": {
-      "path": "editorial/garments/business-casual-braces-v1/mint-dress-shirt.png",
-      "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5"
+      "path": "editorial/garments/business-casual-sticker-v2/outlined/mint-dress-shirt-pressed-20261226-outlined.webp",
+      "sha256": "5722482e001492dbe0df890c88add4532445245bdb27de71bcd89fc6a2ba5d2e"
     },
     "garments/charcoal-tailored-trousers": {
       "path": "editorial/garments/business-casual-braces-v1/charcoal-tailored-trousers.png",
       "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26"
     },
     "garments/transparent/charcoal-tailored-trousers": {
-      "path": "editorial/garments/business-casual-braces-v1/charcoal-tailored-trousers.png",
-      "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26"
+      "path": "editorial/garments/business-casual-sticker-v2/transparent/charcoal-tailored-trousers.webp",
+      "sha256": "5ffe90efe3bafc51af9a327174be4c53104112c87c100761639e5e1edd8caa33"
     },
     "garments/outlined/charcoal-tailored-trousers": {
-      "path": "editorial/garments/business-casual-braces-v1/charcoal-tailored-trousers.png",
-      "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26"
+      "path": "editorial/garments/business-casual-sticker-v2/outlined/charcoal-tailored-trousers.webp",
+      "sha256": "fb09373f0f32251a0ee513898dc3a8a5a4a3997d82bfc48794cdf6bc978d350c"
     },
     "garments/teal-checked-necktie": {
       "path": "editorial/garments/business-casual-braces-v1/teal-checked-necktie.png",
       "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d"
     },
     "garments/transparent/teal-checked-necktie": {
-      "path": "editorial/garments/business-casual-braces-v1/teal-checked-necktie.png",
-      "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d"
+      "path": "editorial/garments/business-casual-sticker-v2/transparent/teal-checked-necktie.webp",
+      "sha256": "5b83068ca30aa576a5c9bb02af17df40e09116a46b3c11bfe5bc23136110d1c2"
     },
     "garments/outlined/teal-checked-necktie": {
-      "path": "editorial/garments/business-casual-braces-v1/teal-checked-necktie.png",
-      "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d"
+      "path": "editorial/garments/business-casual-sticker-v2/outlined/teal-checked-necktie.webp",
+      "sha256": "e3b03e47549458b5cb46c9017068b3f459a2b5825ce21c4404659cd00aff809e"
     },
     "garments/black-clip-on-braces": {
       "path": "editorial/garments/business-casual-braces-v1/black-clip-on-braces.png",
       "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d"
     },
     "garments/transparent/black-clip-on-braces": {
-      "path": "editorial/garments/business-casual-braces-v1/black-clip-on-braces.png",
-      "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d"
+      "path": "editorial/garments/business-casual-sticker-v2/transparent/black-clip-on-braces.webp",
+      "sha256": "44fc194137aa096d50c72dd0029c927ac1fe488c9332eb2a394ff7df860b52e3"
     },
     "garments/outlined/black-clip-on-braces": {
-      "path": "editorial/garments/business-casual-braces-v1/black-clip-on-braces.png",
-      "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d"
+      "path": "editorial/garments/business-casual-sticker-v2/outlined/black-clip-on-braces.webp",
+      "sha256": "7137061c738a6fa7cea9d2838a664127b611b83acd14e5dd221c05dbe86eafb7"
     },
     "garments/warm-brown-solid-oversized-tee": {
       "path": "editorial/garments/solid-oversized-v1/warm-brown-solid-oversized-tee.webp",
@@ -957,9 +957,11 @@
     "src/graphic-tees-sticker-products.json",
     "public/editorial/garments/solid-oversized-v1/manifest.json",
     "public/editorial/garments/sources/olive-ribbed-shacket-v1.json",
+    "public/editorial/garments/sources/olive-ribbed-shacket-pressed-20261226.json",
     "src/polo-items/forest-polo.json",
     "src/polo-items/golf-green-polo.json",
     "src/polo-items/ivory-cyan-polo.json",
-    "src/traditional-wear-products.json"
+    "src/traditional-wear-products.json",
+    "src/polo-sticker-products.json"
   ]
 }

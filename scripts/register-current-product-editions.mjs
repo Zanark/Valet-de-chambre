@@ -4,11 +4,15 @@ import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export function fixedPoloProducts(root) {
+  const read = filename => JSON.parse(readFileSync(resolve(root, filename), 'utf8'));
+  const stickers = new Map(read('src/polo-sticker-products.json').garments.map(row => [row.id, row]));
   return ['forest-polo', 'golf-green-polo', 'ivory-cyan-polo'].map(id => {
-    const { garment, product } = JSON.parse(readFileSync(resolve(root, 'src', 'polo-items', `${id}.json`), 'utf8'));
+    const { garment, product } = read(`src/polo-items/${id}.json`);
     if (garment.id !== id || garment.model !== 'polo-shirt' || product.path !== `editorial/garments/polos-v1/${id}.png`) {
       throw new Error(`Unknown approved polo product: ${id}`);
     }
+    const sticker = stickers.get(id);
+    if (sticker) return { ...sticker, sourceEdition: product, editions: { opaque: product, ...sticker.editions } };
     return {
       id, revision: 'polos-v1', fixedPhotograph: true, layout: 'front-only',
       method: 'Unchanged owner-supplied standalone polo PNG. No recolouring, pattern transfer, overlays or invented garment views.',
@@ -87,7 +91,7 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const collared = read(resolve('src', 'collared-shirts-products.json'));
   const target = process.argv[2];
   if (process.argv.length > 3 || target && target !== '--solid-oversized' && !target.startsWith('--only=')) {
-    throw new Error('Expected --only=<garment-id> or --solid-oversized.');
+    throw new Error('Expected --only=<garment-id>[,<garment-id>...] or --solid-oversized.');
   }
   const revisionPath = resolve('src', 'garment-product-revisions.json');
   const revisionText = readFileSync(revisionPath, 'utf8');
@@ -122,9 +126,11 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const polo = fixedPoloProducts(root);
   const traditional = read(resolve('src', 'traditional-wear-products.json')).garments;
   const businessCasual = read(resolve('src', 'business-casual-braces-products.json')).garments;
-  const all = [...graphic.garments, ...collared.garments, ...activeSolid, ...polo, ...traditional, ...businessCasual];
-  const garments = activate ? activeSolid : target ? all.filter(garment => garment.id === target.slice('--only='.length)) : all;
-  if (!garments.length) throw new Error(`Unknown current garment: ${target}`);
+  const shacket = read(resolve('public', 'editorial', 'garments', 'sources', 'olive-ribbed-shacket-pressed-20261226.json'));
+  const all = [...graphic.garments, ...collared.garments, ...activeSolid, ...polo, ...traditional, ...businessCasual, shacket];
+  const ids = target && !activate ? new Set(target.slice('--only='.length).split(',')) : undefined;
+  const garments = activate ? activeSolid : ids ? all.filter(garment => ids.has(garment.id)) : all;
+  if (!garments.length || ids && garments.length !== ids.size) throw new Error(`Unknown current garment: ${target}`);
   const files = registerCurrentProducts(root, garments, revisions.assets,
     new Set([...graphic.additions, ...(collared.additions ?? []), ...activeSolid.map(garment => garment.id),
       ...polo.map(garment => garment.id), ...traditional.map(garment => garment.id), ...businessCasual.map(garment => garment.id)]));

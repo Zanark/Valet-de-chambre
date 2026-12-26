@@ -1,0 +1,90 @@
+# Collection product publication gate
+
+Every new or changed owned Collection product must show only the garment,
+well pressed, with transparent surroundings and a smooth white sticker edge.
+This is separate from outfit editorials, style art, historical assets, browser
+photo overrides and the decision that a garment is owned.
+
+1. Register the exact active outlined PNG or WebP in the product routing and
+   current outlined manifest. Use a new immutable URL for a replacement; keep
+   historical sources and image URLs intact.
+2. Inspect the exact finished outlined raster at Collection scale and native
+   size over light and dark backgrounds. Confirm garment-only presentation,
+   clean pressed fabric (not erased construction seams, purposeful drape,
+   piping or ribs) and a realistic, continuous, smooth white contour without
+   remnants or cut-off edges. Numerical results cannot certify these findings.
+3. In `config/collection-product-reviews.json`, add or replace the garment's
+   row with the actual displayed edition and an actual review:
+
+   ```json
+   {
+     "schemaVersion": 1,
+     "reviews": [{
+       "garmentId": "example-garment",
+       "path": "public/editorial/garments/revisions/example-garment-v2-outlined.webp",
+       "sha256": "<full lowercase SHA-256 of that outlined file>",
+       "reviewer": "<name of the person or agent who actually reviewed it>",
+       "reviewedAt": "<ISO 8601 timestamp, including Z or UTC offset>",
+       "criteria": {
+         "garmentOnly": true,
+         "wellPressed": true,
+         "smoothWhiteStickerEdge": true
+       }
+     }]
+   }
+   ```
+
+   Do not copy sign-off from another rendition, invent review, or treat owner
+   approval as evidenced by an agent review. Clothing Actions requests may
+   commit the actual reviewed receipt before the already reviewed outline
+   bytes are prepared by Actions; that pending row does not count as an active
+   approved thumbnail. The integrated bytes must match exactly.
+4. If the ID was retained from the transition baseline, append its ID to
+   `retired` in `scripts/collection-product-transition.json` in the same
+   change. Also retire an ID if removing it from the current inventory. Do
+   not rewrite the frozen `originals` tuples or re-enable retired exemptions.
+
+The baseline is the 134 active owned `ID / repository path / SHA-256` tuples
+from `ad2446b7dc632b7c25af002c0858c73dd73bcb0e`, matched to their actual routing
+and Git image bytes. It allows unchanged older images, including explicitly
+retained owner-fixed editions, to stay active without pretending they meet
+today's visual rule. It is not a filename pattern, moving Git baseline, or
+absence-of-review shortcut. Replacement or reactivation after retirement
+requires exact review, including on subsequent releases. Deleting a receipt
+does not turn that asset into a legacy exception.
+
+The first migration explicitly reviewed the recent-product audit scope,
+not every historical photograph. Grey Floral retains its exact opaque
+owner-approved image. The Gojo original stays active until a faithful
+pressed front/back product is possible. Neither is labelled as having
+passed the new thumbnail standard.
+
+The gate resolves the app's actual public Collection URLs and checks the
+current manifest, cache token, local source bytes and (during publication)
+built bytes. Newly reviewed assets must be single PNG/WebP rasters with true
+empty alpha, opaque fabric, an unclipped border, a predominantly near-white
+two-pixel exterior perimeter at a common 800px scale and a translucent
+transition in the original pixels. Interior openings surrounded by the
+garment are excluded from the perimeter calculation so the gate does not
+reward filling them with white. Notches connected to the frame remain part of
+the exterior. These thresholds catch missing or broken stickers; they are not
+a press, realism or subject detector.
+
+To check within a disposable exact-source rehearsal:
+
+```powershell
+npm run images:restore
+python -m pip install -r scripts\requirements-onboarding.txt
+node scripts\check-collection-products.mjs
+npm run build
+node scripts\check-collection-products.mjs --dist dist
+```
+
+For draft pixels only, run `python scripts\check-collection-product-raster.py
+<outline-path>`; this is not source registration or approval. Snapshot and
+Website verify built bytes before Pages upload. Clothing checks the integrated
+source, then the built artifact; recovery requires proof the originating run
+actually passed that gate. Reviewed additions check the exact shared
+qualification artifact before upload. Historic read-only garment checks and
+the explicitly pinned emergency rollback are not new Collection releases.
+Snapshot remains a trigger-only handoff; do not watch it or claim completion.

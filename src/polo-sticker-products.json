@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "garments": [
+    {
+      "id": "forest-polo",
+      "revision": "polos-sticker-v2",
+      "layout": "front-only",
+      "method": "Reviewed transparent cutout and white sticker using the exact supplied studio product. Garment RGB remains unchanged; the original PNG is retained.",
+      "limits": "Photographic garment reference only. The outline is a display treatment; fabric, size and fit are not established.",
+      "editions": {
+        "transparent": {
+          "path": "editorial/garments/polos-sticker-v2/transparent/forest-polo.png",
+          "sha256": "e06f5d5daba9ebceb0c680787a8638c72d4e572201af3a25bc278a60c82846e0",
+          "width": 864,
+          "height": 1152
+        },
+        "outlined": {
+          "path": "editorial/garments/polos-sticker-v2/outlined/forest-polo.png",
+          "sha256": "3cf3caca4f5959175b00f7e1cbb6c8a5e58554a2b3b19f41534c83ddf24b0451",
+          "width": 864,
+          "height": 1152
+        }
+      }
+    },
+    {
+      "id": "golf-green-polo",
+      "revision": "polos-sticker-v2",
+      "layout": "front-only",
+      "method": "Reviewed transparent cutout and white sticker using the exact supplied studio product. Garment RGB remains unchanged; the original PNG is retained.",
+      "limits": "Photographic garment reference only. The outline is a display treatment; fabric, size and fit are not established.",
+      "editions": {
+        "transparent": {
+          "path": "editorial/garments/polos-sticker-v2/transparent/golf-green-polo.png",
+          "sha256": "5f3062a6560d22fa5bb3a4c060acc881389217efd902516412c0333a24ea1895",
+          "width": 864,
+          "height": 1152
+        },
+        "outlined": {
+          "path": "editorial/garments/polos-sticker-v2/outlined/golf-green-polo.png",
+          "sha256": "a0c1f60525e9f2a8448d66f97b1a325713bfd6bfdf2f0a2036ef7aabba0b5cb0",
+          "width": 864,
+          "height": 1152
+        }
+      }
+    },
+    {
+      "id": "ivory-cyan-polo",
+      "revision": "polos-sticker-v2",
+      "layout": "front-only",
+      "method": "Reviewed transparent cutout and white sticker using the exact supplied studio product. Garment RGB remains unchanged; the original PNG is retained.",
+      "limits": "Photographic garment reference only. The outline is a display treatment; fabric, size and fit are not established.",
+      "editions": {
+        "transparent": {
+          "path": "editorial/garments/polos-sticker-v2/transparent/ivory-cyan-polo.png",
+          "sha256": "e6157b7eb34529ff5d3a3ee314b7d39622575d626c56819328b5f1b7b3e8ef90",
+          "width": 864,
+          "height": 1152
+        },
+        "outlined": {
+          "path": "editorial/garments/polos-sticker-v2/outlined/ivory-cyan-polo.png",
+          "sha256": "c96cdf8caa0db9d506094bca90163c9210216d984b9f6ccdb5f3844d4791aaf4",
+          "width": 864,
+          "height": 1152
+        }
+      }
+    }
+  ]
+}

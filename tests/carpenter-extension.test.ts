@@ -172,6 +172,9 @@ describe('carpenter sweatshirt extension', () => {
           expect(base.limits).toMatch(/retain\w* .*(?:cut|geometry|leg width)/i);
         } else if (domain.getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt') {
           expect(base.family).toMatch(/^mandarin-/);
+        } else if (domain.getGarment(recipe.garmentIds[0]).model === 'collared-shirt') {
+          expect(base).toMatchObject({ family: `${recipe.garmentIds[0]}-${recipe.hem}`, retainTopPhotograph: true });
+          expect(base.limits).toMatch(/straight-leg|straight plain-denim/);
         } else expect(base.limits).toMatch(/retains|retained/);
         expect(base.photo).not.toContain('carpenter-wide');
       }

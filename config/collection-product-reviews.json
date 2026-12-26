@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "reviews": [
+    {
+      "garmentId": "algae-green-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/algae-green-solid-oversized-tee.webp",
+      "sha256": "69a467bcfa7387a842f546c1227a70cc6ab490b03bc71c52d05e30ae3e7c797b",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "anthracite-grey-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/anthracite-grey-solid-oversized-tee.webp",
+      "sha256": "ae72112d8155df17e7d41f4207b490bda2380182682a7b6098bfaedd1b6fd8c1",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "berserk-monochrome-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/berserk-monochrome-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "1efdca74b3f3a8c430b311c6035ab7208e53859ed7889c3f3121e77f52bf43b9",
+      "reviewer": "GitHub Copilot (graphic sticker review)",
+      "reviewedAt": "2026-12-26T20:37:58+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "berserk-red-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/berserk-red-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "35f01ba03b199e95c580005d4d22e24d455696f1d38275bd97aa3b6f81e42fa0",
+      "reviewer": "GitHub Copilot (graphic sticker review)",
+      "reviewedAt": "2026-12-26T20:37:58+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-clip-on-braces",
+      "path": "public/editorial/garments/business-casual-sticker-v2/outlined/black-clip-on-braces.webp",
+      "sha256": "7137061c738a6fa7cea9d2838a664127b611b83acd14e5dd221c05dbe86eafb7",
+      "reviewer": "GitHub Copilot (Business Casual product review)",
+      "reviewedAt": "2026-12-26T20:34:14.302+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-kurta",
+      "path": "public/editorial/garments/traditional-sticker-v2/black-kurta-outlined.webp",
+      "sha256": "200508f6543534431f1b3173e2baf24e2133a5c420f94146af7f95b2e4598014",
+      "reviewer": "GitHub Copilot (Traditional Wear product review)",
+      "reviewedAt": "2026-12-26T20:51:26.269+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-kurta-pajama",
+      "path": "public/editorial/garments/traditional-sticker-v2/black-kurta-pajama-outlined.webp",
+      "sha256": "56879ec5f41c6c3a9a05a172cecf7e0293e1c1a7aa3374bdc6647318d9b3e88b",
+      "reviewer": "GitHub Copilot (Traditional Wear product review)",
+      "reviewedAt": "2026-12-26T20:51:26.269+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/black-solid-oversized-tee.webp",
+      "sha256": "0d3f8a677710b5abb363a84c4754092df581a0c8b94433433f2cabff2b1ad8e8",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-white-checked-collared-shirt",
+      "path": "public/editorial/garments/outlined/black-white-checked-collared-shirt-ironed-20261225-sticker-v1.webp",
+      "sha256": "b9cbffd88e83de2315d490f42ff10bdad7554269c11bba20ddbabf5e6fa9e35e",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "blush-beige-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/blush-beige-solid-oversized-tee.webp",
+      "sha256": "d457a9bc20956a8974a4db31e880a71124630e4161abb7b1e31e281e1a524005",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "brown-ringer-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/brown-ringer-oversized-tee.webp",
+      "sha256": "263877b437eef4280ad5257fbb35df08e235fb56779ea740e8ef6af6651aec78",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "burgundy-sherwani-trousers",
+      "path": "public/editorial/garments/traditional-sticker-v2/burgundy-sherwani-trousers-outlined.webp",
+      "sha256": "c467e0ab5c8a2e52cda2cd59c7b195aca68fbcdab7d27cfd08a77e8790e6323b",
+      "reviewer": "GitHub Copilot (Traditional Wear product review)",
+      "reviewedAt": "2026-12-26T20:51:26.269+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "chainsaw-white-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/chainsaw-white-graphic-tee-sticker-smooth-v2.webp",
+      "sha256": "a5b2fbae3e22cb088f0a30ae9e615bf4b52a4e186f3ce27a7976f042310dc2c1",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "charcoal-tailored-trousers",
+      "path": "public/editorial/garments/business-casual-sticker-v2/outlined/charcoal-tailored-trousers.webp",
+      "sha256": "fb09373f0f32251a0ee513898dc3a8a5a4a3997d82bfc48794cdf6bc978d350c",
+      "reviewer": "GitHub Copilot (Business Casual product review)",
+      "reviewedAt": "2026-12-26T20:34:14.302+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "cyan-silver-dupatta-kurta",
+      "path": "public/editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-outlined.webp",
+      "sha256": "7ea901c58550fda1e3f7b1a90b0291502578dc01edf5055e0c4d2f84d7b87b0a",
+      "reviewer": "GitHub Copilot (Traditional Wear upper review)",
+      "reviewedAt": "2026-12-26T21:00:38+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "cyan-silver-dupatta-trousers",
+      "path": "public/editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-outlined.webp",
+      "sha256": "a054ff9091d039625185e431a177ec18553921798e250c8de93e3d8f991fe1c5",
+      "reviewer": "GitHub Copilot (Traditional Wear trouser review)",
+      "reviewedAt": "2026-12-26T20:55:17.524+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "eepy-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/eepy-graphic-tee-sticker.webp",
+      "sha256": "487841bf154bf921d8a93eb67b35a4d8141d132fbeecb54e8752b434890f3598",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "forest-polo",
+      "path": "public/editorial/garments/polos-sticker-v2/outlined/forest-polo.png",
+      "sha256": "3cf3caca4f5959175b00f7e1cbb6c8a5e58554a2b3b19f41534c83ddf24b0451",
+      "reviewer": "GitHub Copilot (polo product review)",
+      "reviewedAt": "2026-12-26T20:45:58+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "full-size-sherwani",
+      "path": "public/editorial/garments/traditional-sticker-v2/full-size-sherwani-outlined.webp",
+      "sha256": "0aaa197aceff4ea5ff9e9354a32911dc082a8e491a5d2ee19cf87f1a5fc9356e",
+      "reviewer": "GitHub Copilot (Traditional Wear product review)",
+      "reviewedAt": "2026-12-26T20:51:26.269+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "garuda-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/garuda-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "1f0ff4e559553306bd7e2484b1ed88ef1d5fb7b1fd4c9a1060739cea67edc117",
+      "reviewer": "GitHub Copilot (graphic sticker review)",
+      "reviewedAt": "2026-12-26T20:37:58+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "gold-accents-kurta",
+      "path": "public/editorial/garments/traditional-pressed-v3/gold-accents-kurta-pressed-approximation-outlined.png",
+      "sha256": "75d35a68dda8baa707a585480d7dd1b57ab845328b99b0999dc15ba6eddc4ea1",
+      "reviewer": "Copilot (visual review, not owner approval)",
+      "reviewedAt": "2026-12-26T21:18:47+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "gold-accents-trousers",
+      "path": "public/editorial/garments/traditional-pressed-v3/gold-accents-trousers-outlined.webp",
+      "sha256": "391bcb13f965e5784370b9121246d1ab62a1d5d49a804012c106b042a5633cf3",
+      "reviewer": "GitHub Copilot (Traditional Wear trouser review)",
+      "reviewedAt": "2026-12-26T20:55:17.524+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "golf-green-polo",
+      "path": "public/editorial/garments/polos-sticker-v2/outlined/golf-green-polo.png",
+      "sha256": "a0c1f60525e9f2a8448d66f97b1a325713bfd6bfdf2f0a2036ef7aabba0b5cb0",
+      "reviewer": "GitHub Copilot (polo product review)",
+      "reviewedAt": "2026-12-26T20:45:58+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "green-red-lineart-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/green-red-lineart-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "55d0bdc48197048337ead03237e6dc6e6447112559a7f1c1d588b88803d4ac61",
+      "reviewer": "GitHub Copilot (graphic sticker review)",
+      "reviewedAt": "2026-12-26T20:37:58+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "ivory-cyan-polo",
+      "path": "public/editorial/garments/polos-sticker-v2/outlined/ivory-cyan-polo.png",
+      "sha256": "c96cdf8caa0db9d506094bca90163c9210216d984b9f6ccdb5f3844d4791aaf4",
+      "reviewer": "GitHub Copilot (polo product review)",
+      "reviewedAt": "2026-12-26T20:45:58+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "light-grey-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/light-grey-solid-oversized-tee.webp",
+      "sha256": "0da88ccc3f3345db32dba407bff70df9bf05cb40e5e279dd158841c298dcc170",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "mehendi-kurta",
+      "path": "public/editorial/garments/traditional-sticker-v2/mehendi-kurta-outlined.webp",
+      "sha256": "510cd3c35d8e82966b4bae502540e0b61d71596ff208077dcb283f91fa16f741",
+      "reviewer": "GitHub Copilot (Traditional Wear product review)",
+      "reviewedAt": "2026-12-26T20:51:26.269+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "mid-blue-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/mid-blue-solid-oversized-tee.webp",
+      "sha256": "13ffa85f336ba22b461a18ddee619ae3dba6989eba6b8aa3925d766ec823c338",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "mint-dress-shirt",
+      "path": "public/editorial/garments/business-casual-sticker-v2/outlined/mint-dress-shirt-pressed-20261226-outlined.webp",
+      "sha256": "5722482e001492dbe0df890c88add4532445245bdb27de71bcd89fc6a2ba5d2e",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-26T20:53:10+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "navy-ringer-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/navy-ringer-oversized-tee.webp",
+      "sha256": "6bd0e66d279cfe7603296f4b8f83decb0f794159d26e0d60bd99ed3b472bb7da",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "olive-ribbed-shacket",
+      "path": "public/editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226-outlined.webp",
+      "sha256": "30dd666760046ebacbcab5302f44f98794f8b50ca459c85b781cceab12afce87",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-26T20:18:08.065+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "olive-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/olive-solid-oversized-tee.webp",
+      "sha256": "0e23605a3a750c0b7c502fecb2fd07c75956b7f9ca0d96df091aa43abfacca2b",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "pink-sherwani-trousers",
+      "path": "public/editorial/garments/traditional-pressed-v3/pink-sherwani-trousers-outlined.webp",
+      "sha256": "1169d6fb4586fab40c2bacaedada309accc2096a240c32c18bcce5833e891604",
+      "reviewer": "GitHub Copilot (Traditional Wear trouser review)",
+      "reviewedAt": "2026-12-26T20:55:17.524+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "sand-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/sand-solid-oversized-tee.webp",
+      "sha256": "c0f3202899b88be140546ca2aa1f9fad38efc080c6ffc7b551d255bad0f36e6f",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "sky-blue-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/sky-blue-solid-oversized-tee.webp",
+      "sha256": "64c7662e00b71ce487340f4ba8b7e4b1582923bf4f10bdd1319d434d5fc09a0f",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "teal-checked-necktie",
+      "path": "public/editorial/garments/business-casual-sticker-v2/outlined/teal-checked-necktie.webp",
+      "sha256": "e3b03e47549458b5cb46c9017068b3f459a2b5825ce21c4404659cd00aff809e",
+      "reviewer": "GitHub Copilot (Business Casual product review)",
+      "reviewedAt": "2026-12-26T20:34:14.302+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "van-gogh-skull-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/van-gogh-skull-graphic-tee-sticker-edge-aa-20261226.webp",
+      "sha256": "b4460525fe3a266611d646fcdb21ce88d531221c05028277eb156d329b36c86e",
+      "reviewer": "GitHub Copilot (graphic sticker review)",
+      "reviewedAt": "2026-12-26T20:37:58+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "vest-jacket-sherwani",
+      "path": "public/editorial/garments/traditional-pressed-v3/vest-jacket-sherwani-outlined.png",
+      "sha256": "34b47f2840a43383ea668bfc761ef46a8e9090dff0f56340c90298b0a4f8905a",
+      "reviewer": "GitHub Copilot (Traditional Wear upper review)",
+      "reviewedAt": "2026-12-26T21:00:38+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "warm-brown-solid-oversized-tee",
+      "path": "public/editorial/garments/solid-oversized-v1/outlined/warm-brown-solid-oversized-tee.webp",
+      "sha256": "04c119038114f8d706eabca1c1080f07f47edd13dc0d3923067424bc790a9dc5",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "washed-blue-snap-collared-shirt",
+      "path": "public/editorial/garments/outlined/washed-blue-snap-collared-shirt-ironed-20261225-sticker-v1.webp",
+      "sha256": "5a63f2a1feda2c32109d79cafd87899aaf4c5f846cbf494290b301f2215492ef",
+      "reviewer": "GitHub Copilot (native recent Collection audit)",
+      "reviewedAt": "2026-12-26T20:23:24.136+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "yellow-kurta",
+      "path": "public/editorial/garments/traditional-sticker-v2/yellow-kurta-outlined.webp",
+      "sha256": "863afbdd5c885ddb8947d63b024d2687267a07fdcd6932070d6ffb23286f3eb1",
+      "reviewer": "GitHub Copilot (Traditional Wear product review)",
+      "reviewedAt": "2026-12-26T20:51:26.269+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    }
+  ]
+}

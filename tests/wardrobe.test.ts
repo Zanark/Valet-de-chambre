@@ -51,12 +51,15 @@ import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/gra
 import { expectEepyProductOnly, expectEepyProductOnlyExport, isEepyProductOnly } from './eepy-product-only';
 import { solidOversizedTeeIn } from '../src/solid-oversized-tees';
 import { poloProductFor, poloStyleName } from '../src/polo-data';
+import poloStickers from '../src/polo-sticker-products.json' with { type: 'json' };
+import { registeredShirtBases } from '../src/registered-shirt-construction';
 import { isTraditionalTop, traditionalStyleName } from '../src/traditional-wear-data';
 import traditionalProducts from '../src/traditional-wear-products.json' with { type: 'json' };
 import businessCasualBracesProducts from '../src/business-casual-braces-products.json' with { type: 'json' };
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
+import pressedShacket from '../public/editorial/garments/sources/olive-ribbed-shacket-pressed-20261226.json' with { type: 'json' };
 import solidTeeProducts from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
-import { collaredShirtEntries, collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
+import { collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import graphicProducts from '../src/graphic-tees-sticker-products.json' with { type: 'json' };
 import collaredProducts from '../src/collared-shirts-products.json' with { type: 'json' };
@@ -742,9 +745,10 @@ describe('owner-confirmed oversized smooth crews', () => {
       expect(review.basis).toBe('Owned pairing / denim reassessment pending');
       expect(fashionReview({ topId, bottomId: 'blue-jeans' }).scope).not.toMatch(/(?:recalibrat|reassess)/i);
     }
+    const looksByKey = new Map(outfitCombinations().map(outfit => [outfitKey(outfit), outfit]));
     for (const entry of onboardedEntries) for (const [key, composition] of Object.entries(entry.compositions)) {
       if (!/v18/.test(composition.assessment.version)) continue;
-      const look = outfitCombinations().find(outfit => outfitKey(outfit) === key)!;
+      const look = looksByKey.get(key)!;
       expect(fashionReview(look).scope).not.toContain('this smooth full-sleeve crew has an oversized cut');
       if (!['black-cargos', 'deep-charcoal-cargos', 'olive-cargos'].includes(look.bottomId)) {
         expect(fashionReview(look).scope).not.toMatch(/(?:recalibrat|reassess)/i);
@@ -1019,12 +1023,17 @@ describe('one garment combination with hem variants', () => {
         continue;
       }
       if (isTraditionalTop(recipe.garmentIds[0])) {
-        expect(recipe).toMatchObject({ supportedByApp: true, images: null, modelPreview: { status: 'traditional-product-only', sourcePhoto: null } });
-        expect(outfitTemplate(recipe)).toContain('Garment references only.');
-        expect(() => photoTemplateFor(recipe)).toThrow('No qualified worn traditional preview');
+        expect(recipe).toMatchObject({ supportedByApp: true, images: null });
+        if (recipe.modelPreview?.status === 'traditional-product-only') {
+          expect(outfitTemplate(recipe)).toContain('Garment references only.');
+          expect(() => photoTemplateFor(recipe)).toThrow('No qualified worn traditional preview');
+        } else {
+          expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template', sourcePhoto: photoTemplateFor(recipe).photo });
+          expect(outfitTemplate(recipe)).toContain('<canvas');
+        }
         continue;
       }
-      if (poloProductFor(recipe.garmentIds[0])) {
+      if (poloProductFor(recipe.garmentIds[0]) && photographicPreviewPending(recipe)) {
         expect(recipe).toMatchObject({ supportedByApp: true, images: null, modelPreview: { status: 'polo-product-only', sourcePhoto: null } });
         expect(outfitTemplate(recipe)).toContain('Garment references only.');
         expect(() => photoTemplateFor(recipe)).toThrow('No qualified worn polo preview');
@@ -1064,10 +1073,7 @@ describe('one garment combination with hem variants', () => {
       } else if (recipe.mode !== 'layered') expect(base.family).toContain(recipe.hem ?? 'tucked');
     }
     expect(pending).toEqual([]);
-    const unavailableKeys = collaredShirtEntries.flatMap(entry => [
-      ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
-    ]);
-    expect(unavailable.sort()).toEqual(unavailableKeys.sort());
+    expect(unavailable).toEqual([]);
     expect(new Set([...bases.values()].map(base => base.family))).toEqual(new Set([
       'full-tucked', 'full-untucked', 'henley-tucked', 'henley-untucked',
       'half-tucked', 'half-untucked', 'skater', 'skater-henley',
@@ -1084,6 +1090,7 @@ describe('one garment combination with hem variants', () => {
       ...(wardrobeCounts.hoodies ? ['hoodie-untucked'] : []),
       ...(wardrobeCounts.sweatshirts ? ['sweatshirt-oversized-untucked', 'sweatshirt-relaxed-untucked'] : []),
       ...(wardrobeCounts.coloredShirts ? ['colored-shirts-popover-tucked-jeans', 'colored-shirts-popover-untucked-jeans'] : []),
+      ...Object.keys(registeredShirtBases),
       ...wardrobe.filter(garment => garment.model === 'mandarin-shirt').flatMap(garment => {
         const descriptor = mandarinStyle.garments.find(descriptor => descriptor.id === garment.id)!;
         return descriptor.fixedTop ? ['jeans', 'pleated'].map(kind => `mandarin-${descriptor.construction}-${kind}`) : [`mandarin-${descriptor.construction}`];
@@ -1100,9 +1107,13 @@ describe('one garment combination with hem variants', () => {
     for (const base of bases.values()) {
       const photograph = readFileSync(new URL(`../public/${base.photo}`, import.meta.url));
       expect(createHash('sha256').update(photograph).digest('hex')).toBe(base.sha256);
-      for (const path of Object.values(base.masks)) {
+      for (const role of ['top', 'outer', 'bottom'] as const) {
+        const path = base.masks[role];
+        if (!path) continue;
         const png = readFileSync(new URL(`../public/${path}`, import.meta.url));
-        expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([base.crop?.width ?? 600, base.crop?.height ?? 800]);
+        expect([png.readUInt32BE(16), png.readUInt32BE(20)])
+          .toEqual([base.crop?.width ?? base.width ?? 600, base.crop?.height ?? base.height ?? 800]);
+        if (base.maskSHA256?.[role]) expect(createHash('sha256').update(png).digest('hex')).toBe(base.maskSHA256[role]);
       }
     }
   });
@@ -1214,7 +1225,9 @@ describe('complete reusable photographic outfit boards', () => {
           const url = new URL(current.path, root);
           expect(new URL(`../${piece.image.repositoryPath}`, import.meta.url).href).toBe(url.href);
           if (piece.garmentId === 'van-gogh-skull-graphic-tee') {
-            expect(piece.image.repositoryPath).toBe('public/editorial/garments/graphic-stickers-v1/van-gogh-skull-graphic-tee-sticker.webp');
+            const sticker = graphicProducts.garments.find(garment => garment.id === piece.garmentId)!.editions.outlined;
+            expect(piece.image.repositoryPath).toBe(`public/${sticker.path}`);
+            expect(current.sha256).toBe(sticker.sha256);
           } else if (piece.garmentId === floralCollaredShirtId) {
             expect(piece.image.repositoryPath).toBe('public/editorial/garments/grey-floral-collared-shirt-owner-v1.png');
           }
@@ -1446,15 +1459,20 @@ describe('realistic garment-only product assets', () => {
     }
     expect(request.selection.pieces.map(piece => piece.id).sort()).toEqual(sortedIds);
     for (const piece of request.selection.pieces) {
+      const polo = poloProductFor(piece.id);
+      const sticker = poloStickers.garments.find(item => item.id === piece.id);
       const scopedProduct = traditionalProducts.garments.find(item => item.id === piece.id)
-        ?? businessCasualBracesProducts.garments.find(item => item.id === piece.id);
+        ?? businessCasualBracesProducts.garments.find(item => item.id === piece.id)
+        ?? (polo && sticker ? { editions: { opaque: polo, ...sticker.editions } } : undefined)
+        ?? (piece.id === oliveRibbedShacketId ? pressedShacket : undefined);
       if (scopedProduct) {
+        const source = piece.id === oliveRibbedShacketId ? pressedShacket.sourceEdition : scopedProduct.editions.opaque;
         for (const [directory, current, edition] of [[root, manifest, scopedProduct.editions.opaque],
           [new URL('transparent/', root), cutouts, scopedProduct.editions.transparent],
           [new URL('outlined/', root), outlined, scopedProduct.editions.outlined]] as const) {
           const record = current.garments.find((row: { id: string }) => row.id === piece.id);
           if (!record) throw new Error(`Missing registered product: ${piece.id}`);
-          expect(record).toMatchObject({ sha256: edition.sha256, sourceSHA256: scopedProduct.editions.opaque.sha256,
+          expect(record).toMatchObject({ sha256: edition.sha256, sourceSHA256: source.sha256,
             width: edition.width, height: edition.height });
           expect(new URL(record.path, directory).href).toBe(new URL(`../public/${edition.path}`, import.meta.url).href);
           expect(createHash('sha256').update(readFileSync(new URL(record.path, directory))).digest('hex')).toBe(edition.sha256);
@@ -1462,18 +1480,7 @@ describe('realistic garment-only product assets', () => {
         const { path, sha256 } = scopedProduct.editions.outlined, revision = sha256.slice(0, 12);
         expect(piece.reference).toMatchObject({ repositoryPath: `public/${path}`, revision,
           url: `https://example.com/Valet-de-chambre/${path}?v=${revision}` });
-        continue;
-      }
-      const polo = poloProductFor(piece.id);
-      if (polo) {
-        for (const [directory, current] of [[root, manifest], [new URL('transparent/', root), cutouts], [new URL('outlined/', root), outlined]] as const) {
-          const record = current.garments.find((row: { id: string }) => row.id === piece.id);
-          if (!record) throw new Error(`Missing registered polo: ${piece.id}`);
-          expect(record).toMatchObject({ sha256: polo.sha256, sourceSHA256: polo.sha256, width: 864, height: 1152, fixedPhotograph: true });
-          expect(new URL(record.path, directory).href).toBe(new URL(`../public/${polo.path}`, import.meta.url).href);
-          expect(createHash('sha256').update(readFileSync(new URL(record.path, directory))).digest('hex')).toBe(polo.sha256);
-        }
-        expect(piece.reference).toMatchObject({ repositoryPath: `public/${polo.path}`, revision: polo.sha256.slice(0, 12) });
+        if (piece.id === oliveRibbedShacketId) expect(piece.reference.kind).toBe(oliveRibbedProductLimits);
         continue;
       }
       const entry = manifest.garments.find(image => image.id === piece.id)!;

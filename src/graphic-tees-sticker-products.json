@@ -49,10 +49,14 @@
           "height": 1280
         },
         "outlined": {
-          "path": "editorial/garments/graphic-stickers-v1/berserk-red-graphic-tee-sticker.webp",
-          "sha256": "45891b9f72d7ce1925ec32ed1c92c944626678d67c411b3177f4d1e2f014c5f6",
+          "path": "editorial/garments/graphic-stickers-v1/berserk-red-graphic-tee-sticker-edge-aa-20261226.webp",
+          "sha256": "35f01ba03b199e95c580005d4d22e24d455696f1d38275bd97aa3b6f81e42fa0",
           "width": 960,
-          "height": 1280
+          "height": 1280,
+          "edgeTreatment": {
+            "method": "Refined native white contour alpha outside all garment and print pixels; unchanged front and back artwork.",
+            "previousEditionSHA256": "45891b9f72d7ce1925ec32ed1c92c944626678d67c411b3177f4d1e2f014c5f6"
+          }
         },
         "front": {
           "path": "editorial/garments/graphic-stickers-v1/berserk-red-graphic-tee-front.webp",
@@ -179,10 +183,14 @@
           "height": 1280
         },
         "outlined": {
-          "path": "editorial/garments/graphic-stickers-v1/green-red-lineart-graphic-tee-sticker.webp",
-          "sha256": "9984768bb9e74b273c9fae9f9133113aedd5b731a3a86011a18f0cc2decc35c0",
+          "path": "editorial/garments/graphic-stickers-v1/green-red-lineart-graphic-tee-sticker-edge-aa-20261226.webp",
+          "sha256": "55d0bdc48197048337ead03237e6dc6e6447112559a7f1c1d588b88803d4ac61",
           "width": 960,
-          "height": 1280
+          "height": 1280,
+          "edgeTreatment": {
+            "method": "Refined native white contour alpha outside all garment and print pixels; unchanged front and back artwork.",
+            "previousEditionSHA256": "9984768bb9e74b273c9fae9f9133113aedd5b731a3a86011a18f0cc2decc35c0"
+          }
         },
         "front": {
           "path": "editorial/garments/graphic-stickers-v1/green-red-lineart-graphic-tee-front.webp",
@@ -241,10 +249,14 @@
           "height": 1280
         },
         "outlined": {
-          "path": "editorial/garments/graphic-stickers-v1/berserk-monochrome-graphic-tee-sticker.webp",
-          "sha256": "48d117229e5d9d9971bc79794ff9946a0948c8afdc3e380fbbdd91af9907c879",
+          "path": "editorial/garments/graphic-stickers-v1/berserk-monochrome-graphic-tee-sticker-edge-aa-20261226.webp",
+          "sha256": "1efdca74b3f3a8c430b311c6035ab7208e53859ed7889c3f3121e77f52bf43b9",
           "width": 960,
-          "height": 1280
+          "height": 1280,
+          "edgeTreatment": {
+            "method": "Refined native white contour alpha outside all garment and print pixels; unchanged front and back artwork.",
+            "previousEditionSHA256": "48d117229e5d9d9971bc79794ff9946a0948c8afdc3e380fbbdd91af9907c879"
+          }
         },
         "front": {
           "path": "editorial/garments/graphic-stickers-v1/berserk-monochrome-graphic-tee-front.webp",
@@ -303,10 +315,14 @@
           "height": 1280
         },
         "outlined": {
-          "path": "editorial/garments/graphic-stickers-v1/van-gogh-skull-graphic-tee-sticker.webp",
-          "sha256": "69e5e5998ce8ad39808ddb75317420f9040b7c77416d2ea8de07394481fac48f",
+          "path": "editorial/garments/graphic-stickers-v1/van-gogh-skull-graphic-tee-sticker-edge-aa-20261226.webp",
+          "sha256": "b4460525fe3a266611d646fcdb21ce88d531221c05028277eb156d329b36c86e",
           "width": 960,
-          "height": 1280
+          "height": 1280,
+          "edgeTreatment": {
+            "method": "Refined native white contour alpha outside all garment and print pixels; unchanged front and back artwork.",
+            "previousEditionSHA256": "69e5e5998ce8ad39808ddb75317420f9040b7c77416d2ea8de07394481fac48f"
+          }
         },
         "front": {
           "path": "editorial/garments/graphic-stickers-v1/van-gogh-skull-graphic-tee-front.webp",
@@ -425,10 +441,14 @@
           "height": 1280
         },
         "outlined": {
-          "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-sticker.webp",
-          "sha256": "5bd5d16f44d82c49178f73f239a3c62cf9a18d06f3bb870dccefe373f22b1bb0",
+          "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-sticker-edge-aa-20261226.webp",
+          "sha256": "1f0ff4e559553306bd7e2484b1ed88ef1d5fb7b1fd4c9a1060739cea67edc117",
           "width": 960,
-          "height": 1280
+          "height": 1280,
+          "edgeTreatment": {
+            "method": "Refined native white contour alpha outside all garment and print pixels; unchanged front and back artwork.",
+            "previousEditionSHA256": "5bd5d16f44d82c49178f73f239a3c62cf9a18d06f3bb870dccefe373f22b1bb0"
+          }
         },
         "front": {
           "path": "editorial/garments/graphic-stickers-v1/garuda-graphic-tee-front.webp",
@@ -449,9 +469,17 @@
       "revision": "eepy-front-v1",
       "layout": "front-only",
       "sourceSHA256": "16fa3f33054bd5c93ef784fdef79e6797260f7071a6a21da667cbf730fb3d497",
-      "sourceGeometry": [864, 1152],
+      "sourceGeometry": [
+        864,
+        1152
+      ],
       "sideCrops": {
-        "front": [6, 8, 858, 1144]
+        "front": [
+          6,
+          8,
+          858,
+          1144
+        ]
       },
       "method": "Owner-supplied front image, cropped and resampled without stretching, with a transparent matte and the established smoothed white sticker contour. Lossless WebP at thumbnail scale; no artwork redraw, colour correction or new views.",
       "limits": "Front-only garment reference with the supplied sleeping-cat chest print. The owner confirms there is no back print. Fabric, sizing and worn fit are not established by this thumbnail.",

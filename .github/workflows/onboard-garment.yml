@@ -139,9 +139,13 @@ jobs:
           PLANNED_IDS: ${{ needs.plan.outputs.ids }}
         run: |
           node --input-type=module -e "import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; const receipt=JSON.parse(readFileSync('.local/onboarding-integration.json','utf8')); assert.deepEqual(receipt.ids, JSON.parse(process.env.PLANNED_IDS)); assert.equal(receipt.baseSha, process.env.GITHUB_SHA);"
+      - name: Verify integrated Collection products before qualification
+        run: node scripts/check-collection-products.mjs
       - run: npx playwright install --with-deps chromium
       - name: Qualify exact garments, domain, environment and private tools
         run: npm run onboarding:action -- check --prepared .local/prepared
+      - name: Verify built Collection products and visual receipts
+        run: node scripts/check-collection-products.mjs --dist dist
       - name: Freeze the validated source without rebuilding in the publisher
         id: freeze
         shell: pwsh
@@ -353,6 +357,9 @@ jobs:
             const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({ owner, repo, run_id, filter: 'latest', per_page: 100 });
             assert.ok(jobs.total_count <= 100, 'Unexpectedly large originating run.');
             assert.ok(jobs.jobs.some(job => job.name === 'validate' && job.status === 'completed' && job.conclusion === 'success'));
+            assert.ok(jobs.jobs.some(job => job.name === 'validate' && job.steps?.some(step =>
+              step.name === 'Verify built Collection products and visual receipts' && step.status === 'completed' && step.conclusion === 'success')),
+              'Originating run has no successful Collection product gate; qualify current source instead.');
             assert.ok(jobs.jobs.some(job => job.name === 'publish' && job.conclusion === 'failure'));
             const { data: comparison } = await github.rest.repos.compareCommitsWithBasehead({
               owner, repo, basehead: `${process.env.PUBLISHED_SHA}...${context.sha}`, per_page: 1,

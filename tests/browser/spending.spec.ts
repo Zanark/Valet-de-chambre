@@ -113,6 +113,92 @@ test('finance forms, products, keyboard filters and overview remain usable on a 
   await page.screenshot({ path: testInfo.outputPath('spending-editor-phone.png') });
 });
 
+for (const { width, height, theme, forcedColors } of [
+  { width: 1440, height: 1100, theme: 'light', forcedColors: 'none' },
+  { width: 1440, height: 1100, theme: 'light', forcedColors: 'active' },
+  { width: 320, height: 740, theme: 'light', forcedColors: 'none' },
+  { width: 320, height: 740, theme: 'dark', forcedColors: 'none' },
+] as const) {
+  test(`Spending thumbnails stay within their cards at ${width}px (${theme}, forced colors ${forcedColors})`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'reduce', forcedColors });
+    await openTools(page);
+    const state = initialLife();
+    state.photos = await page.evaluate(() => {
+      const png = (width: number, height: number) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d')!;
+        ctx.fillRect(0, 0, width, height);
+        return canvas.toDataURL('image/png');
+      };
+      return { 'garment:white-tee': png(60, 960), 'garment:lilac-tee': png(480, 96) };
+    });
+    await restorePrivate(page, state);
+    await tool(page, 'spending');
+    await setTheme(page, theme);
+    const card = (id: string) => page.locator(`[data-spending-piece="${id}"]`);
+    const ids = ['white-tee', 'sand-tee', 'lilac-tee', 'gold-accents-trousers', 'cyan-silver-dupatta-trousers', 'teal-checked-necktie'];
+    for (const id of ids) {
+      const image = card(id).locator('img');
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+      await image.evaluate((img: HTMLImageElement) => img.decode());
+      if (state.photos[`garment:${id}`]) await expect(image).toHaveAttribute('src', state.photos[`garment:${id}`]);
+    }
+    const layout = await page.locator('.spending-piece').evaluateAll((pieces, ids) => pieces.flatMap((piece, index) => {
+      const id = piece.getAttribute('data-spending-piece')!;
+      if (!ids.includes(id)) return [];
+      const bounds = piece.getBoundingClientRect(), slot = piece.querySelector('.spending-photo')!.getBoundingClientRect();
+      const img = piece.querySelector('img')!, image = img.getBoundingClientRect();
+      const label = piece.querySelector('strong')!.getBoundingClientRect();
+      const nextRow = pieces.slice(index + 1).find(next => next.getBoundingClientRect().top > bounds.top + 1);
+      return [{
+        id, width: slot.width, ratioError: Math.abs(slot.height - slot.width * 4 / 3), fit: getComputedStyle(img).objectFit,
+        spill: Math.max(slot.left - image.left, image.right - slot.right, slot.top - image.top, image.bottom - slot.bottom),
+        labelGap: label.top - slot.bottom, labelStart: label.top - bounds.top, cardGap: bounds.bottom - label.bottom,
+        rowGap: nextRow ? nextRow.getBoundingClientRect().top - image.bottom : null,
+      }];
+    }), ids);
+    for (const { id, width, ratioError, fit, spill, labelGap, labelStart, cardGap, rowGap } of layout) {
+      expect(width, id).toBeGreaterThan(0);
+      expect(ratioError, id).toBeLessThanOrEqual(1);
+      expect(fit, id).toBe('contain');
+      expect(spill, id).toBeLessThanOrEqual(1);
+      expect(labelGap, id).toBeGreaterThan(0);
+      expect(labelStart, id).toBeCloseTo(layout[0].labelStart, 0);
+      expect(cardGap, id).toBeGreaterThan(0);
+      if (rowGap !== null) expect(rowGap, id).toBeGreaterThan(0);
+    }
+    await bounds(page);
+
+    const tie = card('teal-checked-necktie');
+    const slot = tie.locator('.spending-photo');
+    const before = await slot.boundingBox();
+    await tie.locator('img').evaluate((img: HTMLImageElement) => { img.src = 'data:image/png;base64,AAAA'; });
+    const failure = slot.getByText('Image unavailable: Dark Teal Checked Necktie. No substitute used.', { exact: true });
+    await expect(failure).toBeVisible();
+    expect(await failure.boundingBox()).toEqual(before);
+    expect(await slot.boundingBox()).toEqual(before);
+    expect(await failure.evaluate(message => message.scrollHeight)).toBeLessThanOrEqual(before!.height + 1);
+
+    await page.locator('#spending-filter').focus();
+    await page.keyboard.press('Tab');
+    const first = page.locator('.spending-piece button').first();
+    await expect(first).toBeFocused();
+    await expect(first).toHaveCSS('outline-style', 'solid');
+    expect(await first.evaluate(button => {
+      const { color, outlineColor } = getComputedStyle(button);
+      return outlineColor !== color;
+    })).toBe(true);
+    const button = tie.getByRole('button', { name: /Dark Teal Checked Necktie/ });
+    await button.focus();
+    await page.keyboard.press('Space');
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#spending-amount')).toBeFocused();
+  });
+}
+
 test('private backup and preference handoff include finance and every legacy field; old backups normalize without erasure', async ({ page }) => {
   await openTools(page);
   const state = initialLife(), outfit = { topId: 'sand-tee', bottomId: 'black-cargos' };

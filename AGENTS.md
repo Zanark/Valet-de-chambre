@@ -26,6 +26,13 @@ icon clothing drawings as their default or fallback. Generated product images
 are approximations, not photographs of the actual owned garments. Preserve local
 photo overrides and report failed images visibly. Outfit editorials retain their
 fictional adult Indian male models; garment-only does not mean vector art.
+New and replacement Collection product thumbnails must show the well-pressed
+garment only, on true transparency with a smooth white sticker edge. Preserve
+weave, purposeful drape, pleats and seams. Review the actual final raster at
+native and card scale on both light and dark, then bind sign-off to its exact
+path and hash. Pixel checks cannot establish pressing or an owner approval.
+See `docs/COLLECTION-PRODUCT-QUALITY.md`; old fixed editions are not a precedent
+for bypassing review on a new thumbnail.
 Normal Collection gallery cards show only the garment image and name.
 Construction, fabric and size descriptions belong in Tools Inventory, not
 gallery paragraphs, numbered labels or text badges. Preserve accessible

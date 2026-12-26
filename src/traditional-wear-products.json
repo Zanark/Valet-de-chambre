@@ -3,10 +3,10 @@
   "garments": [
     {
       "id": "black-kurta",
-      "revision": "traditional-v1",
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "2d34423f0d77a5fbd0397f67018c4db9c716cf8abecb16e72ddd88987c4f5a36",
-      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
       "editions": {
         "opaque": {
@@ -22,8 +22,8 @@
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/black-kurta-outlined.webp",
-          "sha256": "d1ab8b93d9296f7b23aa1b0d3f5ef012b614cd0aea6bf18ca45775211aacf2e2",
+          "path": "editorial/garments/traditional-sticker-v2/black-kurta-outlined.webp",
+          "sha256": "200508f6543534431f1b3173e2baf24e2133a5c420f94146af7f95b2e4598014",
           "width": 600,
           "height": 800
         }
@@ -31,10 +31,10 @@
     },
     {
       "id": "black-kurta-pajama",
-      "revision": "traditional-v1",
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "3f7e8c61cdd9ba14f062905432893a373795314468cb3fb1e8d463d0f7939b38",
-      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
       "editions": {
         "opaque": {
@@ -50,8 +50,8 @@
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/black-kurta-pajama-outlined.webp",
-          "sha256": "e4ff0d9251b6279e77073e53f6200e277b2096350081e3f51760785bcbd40bfb",
+          "path": "editorial/garments/traditional-sticker-v2/black-kurta-pajama-outlined.webp",
+          "sha256": "56879ec5f41c6c3a9a05a172cecf7e0293e1c1a7aa3374bdc6647318d9b3e88b",
           "width": 600,
           "height": 800
         }
@@ -59,9 +59,9 @@
     },
     {
       "id": "yellow-kurta",
-      "revision": "traditional-v1",
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
-      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
       "editions": {
         "opaque": {
@@ -77,8 +77,8 @@
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/yellow-kurta-outlined.webp",
-          "sha256": "41d9e95db9f54ad3423f6b5da952cf0e1e10dffb7dbf95c1808b3fb19fda9b02",
+          "path": "editorial/garments/traditional-sticker-v2/yellow-kurta-outlined.webp",
+          "sha256": "863afbdd5c885ddb8947d63b024d2687267a07fdcd6932070d6ffb23286f3eb1",
           "width": 600,
           "height": 800
         }
@@ -86,11 +86,10 @@
     },
     {
       "id": "mehendi-kurta",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7",
-      "method": "Owner-approved front product image retained byte for byte as a colour and construction approximation.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Color and style approximation only; no photograph of the actual owned garment was supplied. Front only; no rear view. Does not verify exact color, material, sizing, fit or rear construction.",
       "editions": {
         "opaque": {
@@ -100,23 +99,22 @@
           "height": 1152
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/mehendi-kurta.png",
-          "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7",
-          "width": 864,
-          "height": 1152
+          "path": "editorial/garments/traditional-sticker-v2/mehendi-kurta-transparent.webp",
+          "sha256": "9b74136241b708fd3e21970a8ba292f61f31b270d9eb783350e495f1f10780ad",
+          "width": 600,
+          "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/mehendi-kurta.png",
-          "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7",
-          "width": 864,
-          "height": 1152
+          "path": "editorial/garments/traditional-sticker-v2/mehendi-kurta-outlined.webp",
+          "sha256": "510cd3c35d8e82966b4bae502540e0b61d71596ff208077dcb283f91fa16f741",
+          "width": 600,
+          "height": 800
         }
       }
     },
     {
       "id": "full-size-sherwani",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "cdcfdf7067876aaabf6eb4342da10c0eea61c87293548f5ad166608eb68d7b5f",
       "crop": {
@@ -125,7 +123,7 @@
         "right": 548,
         "bottom": 848
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Front garment-only product view shows a burgundy long sherwani, stand collar, long sleeves, button front, repeating tonal geometric pattern and small reflective accents. The existing chest brooch remains visible as pictured detail, not a separately owned inventory item; its material and attachment are not verified. Pattern technique, textile or fibre composition, back and interior construction, real dimensions, size and fit cannot be established from this image. Burgundy is a visual approximation in the supplied studio light.",
       "editions": {
         "opaque": {
@@ -135,23 +133,22 @@
           "height": 828
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/full-size-sherwani.png",
-          "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f",
-          "width": 500,
-          "height": 828
+          "path": "editorial/garments/traditional-sticker-v2/full-size-sherwani-transparent.webp",
+          "sha256": "3eb66146e4dbbeefac4d801a56c5141fb1aa4e5160218eee9f8fe3bc4e408801",
+          "width": 600,
+          "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/full-size-sherwani.png",
-          "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f",
-          "width": 500,
-          "height": 828
+          "path": "editorial/garments/traditional-sticker-v2/full-size-sherwani-outlined.webp",
+          "sha256": "0aaa197aceff4ea5ff9e9354a32911dc082a8e491a5d2ee19cf87f1a5fc9356e",
+          "width": 600,
+          "height": 800
         }
       }
     },
     {
       "id": "burgundy-sherwani-trousers",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "cdcfdf7067876aaabf6eb4342da10c0eea61c87293548f5ad166608eb68d7b5f",
       "crop": {
@@ -160,7 +157,7 @@
         "right": 1076,
         "bottom": 839
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Front garment-only product view shows the matching burgundy trousers with waistband, belt loops, fly, pressed front creases and tapered legs; the waistband and both hems are complete. The original studio background, soft shadows and small pale sparkle in the lower-right margin are retained source pixels, not garment detail. Textile or fibre composition, back and interior construction, real dimensions, size and fit cannot be established from this image. Burgundy is a visual approximation in the supplied studio light.",
       "editions": {
         "opaque": {
@@ -170,23 +167,22 @@
           "height": 761
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
-          "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7",
-          "width": 426,
-          "height": 761
+          "path": "editorial/garments/traditional-sticker-v2/burgundy-sherwani-trousers-transparent.webp",
+          "sha256": "29d1d334bec75189e20437f5bf6d870abc2484988b21d18ebe926377d0dab718",
+          "width": 600,
+          "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
-          "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7",
-          "width": 426,
-          "height": 761
+          "path": "editorial/garments/traditional-sticker-v2/burgundy-sherwani-trousers-outlined.webp",
+          "sha256": "c467e0ab5c8a2e52cda2cd59c7b195aca68fbcdab7d27cfd08a77e8790e6323b",
+          "width": 600,
+          "height": 800
         }
       }
     },
     {
       "id": "vest-jacket-sherwani",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "4cd27cce3c4158339720b35d46655b49a0364e84f77cac50420642446a1b69f0",
       "crop": {
@@ -195,7 +191,7 @@
         "right": 576,
         "bottom": 864
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound display cutout and smooth white contour. Local pressed treatment preserves the pictured construction; the opaque original remains unchanged.",
       "limits": "Keep the sleeveless patterned vest over the long plain-pink kurta together as one styled upper assembly. The image does not establish physical attachment or independently selectable layers. Pair only with pink-sherwani-trousers in the owner-confirmed pictured set.",
       "editions": {
         "opaque": {
@@ -205,23 +201,22 @@
           "height": 864
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/vest-jacket-sherwani.png",
-          "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18",
-          "width": 576,
-          "height": 864
+          "path": "editorial/garments/traditional-pressed-v3/vest-jacket-sherwani-transparent.png",
+          "sha256": "b65e8edc29087d0da5cfe1ed68213a579a30bce5982d388719b54908eb50235b",
+          "width": 600,
+          "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/vest-jacket-sherwani.png",
-          "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18",
-          "width": 576,
-          "height": 864
+          "path": "editorial/garments/traditional-pressed-v3/vest-jacket-sherwani-outlined.png",
+          "sha256": "34b47f2840a43383ea668bfc761ef46a8e9090dff0f56340c90298b0a4f8905a",
+          "width": 600,
+          "height": 800
         }
       }
     },
     {
       "id": "pink-sherwani-trousers",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "4cd27cce3c4158339720b35d46655b49a0364e84f77cac50420642446a1b69f0",
       "crop": {
@@ -230,7 +225,7 @@
         "right": 1152,
         "bottom": 864
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound pressed display derivative with a transparent background and white contour. The waistband, hems, fly seams, garment cut and original opaque product are retained; minor natural folds remain.",
       "limits": "These pink trousers are the only matching bottom for vest-jacket-sherwani in the owner-confirmed pictured set. No other garment or alternate pairing is included.",
       "editions": {
         "opaque": {
@@ -240,23 +235,22 @@
           "height": 864
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/pink-sherwani-trousers.png",
-          "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b",
-          "width": 576,
-          "height": 864
+          "path": "editorial/garments/traditional-pressed-v3/pink-sherwani-trousers-transparent.webp",
+          "sha256": "ebc5139aed11949a614b4e0e386ae32b55a25d041d7f295bc01286b5d57d97da",
+          "width": 600,
+          "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/pink-sherwani-trousers.png",
-          "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b",
-          "width": 576,
-          "height": 864
+          "path": "editorial/garments/traditional-pressed-v3/pink-sherwani-trousers-outlined.webp",
+          "sha256": "1169d6fb4586fab40c2bacaedada309accc2096a240c32c18bcce5833e891604",
+          "width": 600,
+          "height": 800
         }
       }
     },
     {
       "id": "gold-accents-kurta",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "b49799585d83bb8ea21d7cf9077498729cb1923303f3fb615f97c257a562e640",
       "crop": {
@@ -265,8 +259,8 @@
         "right": 606,
         "bottom": 864
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
-      "limits": "Front view of the ivory kurta with warm gold floral motifs, a standing collar, a short placket, full cuffs and side vents. The pattern technique, actual textile, size and fit are not established.",
+      "method": "Pressed garment-only approximation conditioned on the supplied ivory and gold front reference. The original crop is unchanged. This new display retains the floral style but not exact placement, spacing or seam details.",
+      "limits": "AI-generated pressed product approximation based on the public garment reference; floral placement and details differ. Not a photograph or the exact print of the owned garment. Exact material, sizing and fit are unknown.",
       "editions": {
         "opaque": {
           "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
@@ -275,23 +269,22 @@
           "height": 864
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
-          "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
-          "width": 540,
-          "height": 864
+          "path": "editorial/garments/traditional-pressed-v3/gold-accents-kurta-pressed-approximation-transparent.png",
+          "sha256": "821b2e57df1bddd161af163f8266948fd61adb644edb282ab007dc52436e8ff1",
+          "width": 600,
+          "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
-          "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
-          "width": 540,
-          "height": 864
+          "path": "editorial/garments/traditional-pressed-v3/gold-accents-kurta-pressed-approximation-outlined.png",
+          "sha256": "75d35a68dda8baa707a585480d7dd1b57ab845328b99b0999dc15ba6eddc4ea1",
+          "width": 600,
+          "height": 800
         }
       }
     },
     {
       "id": "gold-accents-trousers",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "b49799585d83bb8ea21d7cf9077498729cb1923303f3fb615f97c257a562e640",
       "crop": {
@@ -300,7 +293,7 @@
         "right": 1005,
         "bottom": 864
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound pressed display derivative with a transparent background and white contour. The waistband, hems, fly seams, garment cut and original opaque product are retained; minor natural folds remain.",
       "limits": "Front view of the matching ivory trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
       "editions": {
         "opaque": {
@@ -310,23 +303,22 @@
           "height": 864
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/gold-accents-trousers.png",
-          "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
-          "width": 314,
-          "height": 864
+          "path": "editorial/garments/traditional-pressed-v3/gold-accents-trousers-transparent.webp",
+          "sha256": "fe16e5ddb87e0528fccf9575a918935827655146c7f7fc77c6d68cb4ddeda581",
+          "width": 600,
+          "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/gold-accents-trousers.png",
-          "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
-          "width": 314,
-          "height": 864
+          "path": "editorial/garments/traditional-pressed-v3/gold-accents-trousers-outlined.webp",
+          "sha256": "391bcb13f965e5784370b9121246d1ab62a1d5d49a804012c106b042a5633cf3",
+          "width": 600,
+          "height": 800
         }
       }
     },
     {
       "id": "cyan-silver-dupatta-kurta",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "474f645d5944e368daf6a4fd178a59039abdfd5b9973fb949de19e299a6f4cbf",
       "crop": {
@@ -335,7 +327,7 @@
         "right": 632,
         "bottom": 848
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound transparent and outlined product cutout; the photographed rolled sleeves, silver drape and fringe are preserved.",
       "limits": "Front view of the cyan kurta with turned cuffs and complete silver dupatta fringe. Treat the pictured drape as fixed in the upper reference, not a separately selectable item. Fibre, unrolled sleeve length, size and fit are unknown.",
       "editions": {
         "opaque": {
@@ -345,23 +337,22 @@
           "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
-          "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
-          "width": 560,
+          "path": "editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-transparent.webp",
+          "sha256": "bf37c443130a95437237a8407e607b49d98080cc0aaea1b827d9fa03477a29af",
+          "width": 600,
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
-          "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
-          "width": 560,
+          "path": "editorial/garments/traditional-sticker-v2/cyan-silver-dupatta-kurta-outlined.webp",
+          "sha256": "7ea901c58550fda1e3f7b1a90b0291502578dc01edf5055e0c4d2f84d7b87b0a",
+          "width": 600,
           "height": 800
         }
       }
     },
     {
       "id": "cyan-silver-dupatta-trousers",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "474f645d5944e368daf6a4fd178a59039abdfd5b9973fb949de19e299a6f4cbf",
       "crop": {
@@ -370,7 +361,7 @@
         "right": 1002,
         "bottom": 848
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound pressed display derivative with a transparent background and white contour. The waistband, hems, fly seams, garment cut and original opaque product are retained; minor natural folds remain.",
       "limits": "Front view of the matching pale silver-grey trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
       "editions": {
         "opaque": {
@@ -380,15 +371,15 @@
           "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
-          "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
-          "width": 322,
+          "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-transparent.webp",
+          "sha256": "4708f0f67d96a5b09a5666a3e6c2207c756aaabe01b53040b0a9437882363793",
+          "width": 600,
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
-          "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
-          "width": 322,
+          "path": "editorial/garments/traditional-pressed-v3/cyan-silver-dupatta-trousers-outlined.webp",
+          "sha256": "a054ff9091d039625185e431a177ec18553921798e250c8de93e3d8f991fe1c5",
+          "width": 600,
           "height": 800
         }
       }

@@ -92,6 +92,13 @@ below; garment-only product photographs remain required. Read
   review every output and bind its source/output hashes and revision. Preserve
   original opaque/transparent rasters and local photo overrides; never outline
   an entire private-photo rectangle or blur fabric to conceal poor extraction.
+- Before publishing a new or replacement thumbnail, run the Collection
+  product gate in `docs/COLLECTION-PRODUCT-QUALITY.md`. Inspect the final
+  shipped raster at native and card scales on both themes: well pressed,
+  realistic garment-only, no stray background or clipped edges, clean white
+  sticker contour and actual transparency. Preserve intended pleats, drape,
+  seam geometry and cloth texture. Record the reviewer, actual time and exact
+  image hash; alpha and outline checks alone do not pass visual review.
 - New dedicated model editorials should use extravagant, surprising poses,
   including playful, funny or wildly theatrical options. Keep each outfit's
   pose visibly distinct, anatomy plausible, clothes readable and complete

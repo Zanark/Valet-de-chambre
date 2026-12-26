@@ -1,0 +1,121 @@
+{
+  "black-kurta-set": {
+    "photo": "editorial/templates/traditional-v1/black-kurta-set.webp",
+    "sha256": "83c0f91fee105dc2aef96e71d256af587969818142be12823924c46aeeea1a93",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/black-kurta-set-top.png",
+      "bottom": "editorial/templates/traditional-v1/black-kurta-set-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "b06ea175aced755d608cc5d9280ad9a7206065cb8bc8fb15fa9ac3d89dc20b50",
+      "bottom": "a68573b6f203a0e518e493eff4db8d6802dedafc2791498767d85930979dc566"
+    },
+    "retainTopPhotograph": false,
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. Tonal diamond kurta and pajama with narrowing ankles; the waistband is hidden by the kurta. Colour, fabric, seam details and construction remain approximate."
+  },
+  "cyan-silver-dupatta-set": {
+    "photo": "editorial/templates/traditional-v1/cyan-silver-dupatta-set.webp",
+    "sha256": "a95d8ef7a1f9ae403fa1fad1e227aef9477694d5135c7bf4c0179c04478c8434",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/cyan-silver-dupatta-set-top.png",
+      "bottom": "editorial/templates/traditional-v1/cyan-silver-dupatta-set-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "8ea49a14d3cff75b2662460215adec56996f6fb4afc5bb0a858d14cc90bfd1ae",
+      "bottom": "25f8379ab579801dae81c610437e6c2fe453cd6f4a13efd559f1945684aa78a4"
+    },
+    "retainTopPhotograph": false,
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. The silver dupatta and fringe remain as photographed, outside the cyan recolouring mask. Seams, fabric, colors and trouser fit remain approximate."
+  },
+  "gold-accents-set": {
+    "photo": "editorial/templates/traditional-v1/gold-accents-set.webp",
+    "sha256": "1b9ee4d81bff17d730d4b020a47c316465da3bf4691be12c0fd3fe53fd3c2168",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/gold-accents-set-top.png",
+      "bottom": "editorial/templates/traditional-v1/gold-accents-set-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "01d9f8868309f64a473774bfd4fc21bc3bc3c02bfefe176b5ad869977e8e02c6",
+      "bottom": "b7b30545096fc81759615111fedb3bdc0de7ee6df67a9e82fbe0dd7927e15bb7"
+    },
+    "retainTopPhotograph": true,
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. The photographed ivory top and warm floral motif are preserved, not transferred from the actual garment. Seams, fabric, colors and trouser fit remain approximate."
+  },
+  "mehendi-kurta-beige": {
+    "photo": "editorial/templates/traditional-v1/mehendi-kurta-beige.webp",
+    "sha256": "3ec6677413b1c79fc7c597bf4924008fcc0b5fe277f54ebf2adf6653889ddfd6",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/mehendi-kurta-beige-top.png",
+      "bottom": "editorial/templates/traditional-v1/mehendi-kurta-beige-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "5046e2601ed79f5ddd738769e53e6922af5ceb132f6151a83f2a73b829df0f5d",
+      "bottom": "ab80ca303be1cd04b7a2def99710e15de9dcf9c26400cca262c95603f2736671"
+    },
+    "retainTopPhotograph": false,
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. The stand collar, tonal kurta texture, long sleeves and pleated wide-hem jogger drape are photographed approximations. The waist is hidden."
+  },
+  "mehendi-kurta-black": {
+    "photo": "editorial/templates/traditional-v1/mehendi-kurta-black.webp",
+    "sha256": "700f6dc87c7ab820b0ae3392cee637cd366e9c75df184e199f2734f40bf81fa1",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/mehendi-kurta-black-top.png",
+      "bottom": "editorial/templates/traditional-v1/mehendi-kurta-black-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "6e03c9b980311f8398d3af130ef54585a931332b55aacfb2ecc64b915225bead",
+      "bottom": "a672250055edec3dd751bc052191d093a0b3874cf87249188d7c7d043eb3b3be"
+    },
+    "retainTopPhotograph": false,
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. The stand collar, tonal kurta texture, long sleeves and pleated wide-hem jogger drape are photographed approximations. The waist is hidden."
+  },
+  "vest-jacket-sherwani-set": {
+    "photo": "editorial/templates/traditional-v1/vest-jacket-sherwani-set.webp",
+    "sha256": "0bda8102b5462f9044e9fe8215793b4a16c64f5229ffd1ae4677ed2ae8f4081e",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/vest-jacket-sherwani-set-top.png",
+      "bottom": "editorial/templates/traditional-v1/vest-jacket-sherwani-set-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "4723fd29c2f19fd161e85532c4d81332c57e7632c0d5ee074ad5f863b2c40599",
+      "bottom": "8e5b31bb226f0bb64f824f56f1f98843cd829185ca10ea3d4931e23140551e6e"
+    },
+    "retainTopPhotograph": false,
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. The patterned sleeveless vest and long-sleeved kurta retain their photographed construction together; trouser cut, fabric and garment colours are approximate."
+  },
+  "yellow-kurta-beige": {
+    "photo": "editorial/templates/traditional-v1/yellow-kurta-beige.webp",
+    "sha256": "2dc545d771ad79f46eb45119d24d455af84df34cf46f7d0c4df386562bca32bf",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/yellow-kurta-beige-top.png",
+      "bottom": "editorial/templates/traditional-v1/yellow-kurta-beige-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "3d87db715294e966b345e73383e81f6e3332b00af946902604224d54173ab90d",
+      "bottom": "e062dbfed0a5195781bf64d295819cea83795821e28ca5ff3482a01b3051e1c9"
+    },
+    "retainTopPhotograph": false,
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. Golden-yellow tonal diamond kurta and wide open-hem beige pleated jogger approximation. Colour, fabric, seam details and construction remain approximate."
+  }
+}

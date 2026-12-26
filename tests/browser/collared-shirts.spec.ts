@@ -4,6 +4,7 @@ import { collaredShirtIds, collaredShirtsEdition, floralCollaredShirtId } from '
 import contract from '../../src/collared-shirts-contract.json' with { type: 'json' };
 import products from '../../src/collared-shirts-products.json' with { type: 'json' };
 import { fashionAutomationRubric } from '../../src/fashion-evidence';
+import { registeredShirtBases } from '../../src/registered-shirt-construction';
 import { getGarment } from '../../src/wardrobe';
 import { choosePieces, click, enter, openOptions, openStyle, openTools, tool } from './viewport-helpers';
 
@@ -13,7 +14,7 @@ function cutoutUrl(id: string): string {
 }
 
 for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
-  test(`${topId} onboarding full-button Business Casual both hems, denim partners, blocked preview and private exports at ${width}`, async ({ page }) => {
+  test(`${topId} onboarding keeps both full-button hems, denim partners, exact preview and private exports at ${width}`, async ({ page }) => {
     test.setTimeout(120000);
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -35,8 +36,15 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator(`#selected-look [data-selected-piece="${topId}"] img`))
       .toHaveAttribute('src', cutoutUrl(topId));
-    await expect(page.locator('#look-photo')).toContainText(/model preview (unavailable|not available)/i);
-    await expect(page.locator('#look-photo canvas')).toHaveCount(0);
+    const tuckedFamily = `${topId}-tucked`;
+    const tucked = registeredShirtBases[tuckedFamily];
+    if (tucked) {
+      await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-family', tuckedFamily);
+      await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+    } else {
+      await expect(page.locator('#look-photo')).toContainText(/model preview (unavailable|not available)/i);
+      await expect(page.locator('#look-photo canvas')).toHaveCount(0);
+    }
     if (topId === floralCollaredShirtId) {
       await expect(page.locator('#current-description')).toContainText('unrolled long sleeves');
       const raster = page.locator(`#selected-look [data-selected-piece="${topId}"] img`);
@@ -60,8 +68,12 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
       await page.locator('#compare-left').selectOption(`${topId}--${bottom}--tucked`);
       for (const hem of ['tucked', 'untucked']) {
         await page.locator('#compare-left-hem').selectOption(`${topId}--${bottom}--${hem}`);
-        await expect(page.locator('#compare-left-result')).toContainText(/model preview (unavailable|not available)/i);
-        await expect(page.locator('#compare-left-result canvas')).toHaveCount(0);
+        const row = registeredShirtBases[`${topId}-${hem}`];
+        if (row) await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-photo', row.photo);
+        else {
+          await expect(page.locator('#compare-left-result')).toContainText(/model preview (unavailable|not available)/i);
+          await expect(page.locator('#compare-left-result canvas')).toHaveCount(0);
+        }
       }
     }
     await page.locator('#compare-display').selectOption('board');
@@ -83,8 +95,10 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     if (topId === floralCollaredShirtId) {
       expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
     } else expect(request.assessment.edition).toBe(collaredShirtsEdition);
-    expect(request.template).toBeNull();
-    expect(request.modelPreview.status).toBe('blocked-no-qualified-full-button-base');
+    expect(request.template).toEqual(tucked ? expect.objectContaining({ style: tuckedFamily,
+      sourceSHA256: tucked.sha256, masks: tucked.masks, maskSHA256: tucked.maskSHA256, width: tucked.width, height: tucked.height,
+      limits: expect.stringContaining(tucked.limits), retainTopPhotograph: true, generatedImageFiles: 0 }) : null);
+    expect(request.modelPreview.status).toBe(tucked ? 'ready-masked-photographic-template' : 'blocked-no-qualified-full-button-base');
     expect(request.selection.pieces[0].reference.kind)
       .toContain(topId === floralCollaredShirtId ? 'Exact owner-supplied' : 'AI-generated ironed');
     const reference = new URL(request.selection.pieces[0].reference.url);

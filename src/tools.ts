@@ -3,7 +3,7 @@ import { scoreBadge } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
 import { initialLife, outfitKey, pickForToday, rateCombination, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife, type LifeState } from './life';
 import { combinationRating, effectiveRatings, garmentCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
-import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
+import { outfitQuickLook, outfitTemplateNote, photographicPreviewPending, renderOutfitTemplates } from './outfit-template';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import { captureFormDrafts } from './preferences-export';
 import { colourContexts, colourGuideView, type ColourContext } from './colour-guide';
@@ -284,7 +284,9 @@ export class WardrobeTools {
           ${outfitBoard(recipe, id => this.photoFor(id))}
           <h4>${recipe.garments.map(g => escape(g.name)).join(' + ')}</h4>
           ${group.variants.length > 1 ? `<label>Styling variant<select id="combination-hem-${group.key}" data-combination-hem="${group.key}" aria-label="Styling variant for ${escape(group.key)}">${group.variants.map(variant => `<option value="${variant.key}"${variant.key === recipe.key ? ' selected' : ''}>${variant.hem}</option>`).join('')}</select></label>` : ''}
-          ${recipe.images || suppliedWornPreview(recipe) ? '' : '<div class="combination-placeholder"><strong>Outfit image not created</strong><span>The colour template and your exact garment references are shown above. No AI image generated; no worn-fit preview claimed.</span></div>'}
+          ${recipe.images || suppliedWornPreview(recipe) ? '' : `<div class="combination-placeholder"><strong>Outfit image not created</strong><span>${photographicPreviewPending(recipe)
+            ? 'No model preview is available for this selection. The garment references remain available.'
+            : 'The colour preview is an approximation, not a dedicated editorial or a worn-fit photograph.'}</span></div>`}
           ${legacy.length ? `<p class="combination-legacy">${legacy.length} existing variant rating${legacy.length === 1 ? '' : 's'} preserved${new Set(legacy.map(key => this.state.ratings[key])).size > 1 ? ' with different values' : ''}. ${this.state.combinationRatings[group.key] === undefined ? 'Lowest existing rating is shown; any existing rating counts as reviewed.' : 'Your combination rating takes priority.'}</p>` : ''}
           <form id="combination-rating-${group.key}" class="combination-rating-form"><input type="hidden" name="combination" value="${group.key}"><label>Your combination rating<select name="rating" aria-label="Rating for ${escape(group.key)}" required${unread ? ' disabled' : ''}><option value="">Choose 1-5</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}"${value === n ? ' selected' : ''}>${n} / 5</option>`).join('')}</select></label><button class="primary-button"${unread ? ' disabled' : ''}>Save rating</button></form>
           ${this.state.combinationRatings[group.key] !== undefined ? action('remove-combination-rating', 'Remove combination rating', group.key) : ''}

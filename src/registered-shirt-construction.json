@@ -1,0 +1,170 @@
+{
+  "black-white-checked-collared-shirt-tucked": {
+    "photo": "editorial/templates/collared-v1/black-white-checked-collared-shirt-tucked-worn-v1.webp",
+    "sha256": "134f48eb05c038424cb215d0e6131287b0c8b412a7080b723035c577d77cc6d2",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/collared-v1/black-white-checked-collared-shirt-tucked-worn-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the tucked full-button shirt. Black/white checks and ordinary full-front buttons remain as photographed. Only trousers are recoloured. The photographed straight plain-denim cut, pockets and seams do not reproduce selected cargo or carpenter construction. Fabric, pattern and fit are approximate; not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "272e17a3aa9daa2bd68590e541329adaf074d354b79ed16af075a37355bfea1b"
+    }
+  },
+  "black-white-checked-collared-shirt-untucked": {
+    "photo": "editorial/templates/collared-v1/black-white-checked-collared-shirt-untucked-worn-v1.webp",
+    "sha256": "e0c760696a1680ac9f6e8722b93eef38340f032f35eed3f6cab760aa57714381",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/collared-v1/black-white-checked-collared-shirt-untucked-worn-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the untucked full-button shirt. Black/white checks and ordinary full-front buttons remain as photographed. Only trousers are recoloured. The photographed straight plain-denim cut, pockets and seams do not reproduce selected cargo or carpenter construction. Fabric, pattern and fit are approximate; not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "e8a29b89dae2fa3d039948782017cc06ddc57eae4b5fd8e2d67a8d3a8c53ab1a"
+    }
+  },
+  "forest-polo-tucked": {
+    "photo": "editorial/templates/polos-v1/forest-polo-tucked-v1.webp",
+    "sha256": "6d24c9b91ccf2582ebeeb937fa783744c7c8b40f796165b8ed56299b3ce668d2",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/polos-v1/forest-polo-tucked-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the tucked polo. This Forest Polo has its own cream-and-sage textured botanical photograph; the shirt pattern, collar and cuffs are not recoloured. Only the selected bottom colour changes. The pictured straight-trouser fabric, seams, pockets, rise and silhouette remain; they do not reproduce selected denim or pleated jogger construction, sizing or personal fit. Not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "f22fb8422f27c42d82496ca009ab239682b8452d27d03cbc3c469175f7a9eae5"
+    }
+  },
+  "forest-polo-untucked": {
+    "photo": "editorial/templates/polos-v1/forest-polo-untucked-v1.webp",
+    "sha256": "62ea19e3ac5183398a5ae82af3164104fd53a16b7f8ba004030abe0c477ae7d0",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/polos-v1/forest-polo-untucked-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the untucked polo. This Forest Polo has its own cream-and-sage textured botanical photograph; the shirt pattern, collar and cuffs are not recoloured. Only the selected bottom colour changes. The pictured straight-trouser fabric, seams, pockets, rise and silhouette remain; they do not reproduce selected denim or pleated jogger construction, sizing or personal fit. Not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "f121b509dcdb0ec48f71fd1f82e9189099f4838ddcee32cbe6336435ac39b585"
+    }
+  },
+  "golf-green-polo-tucked": {
+    "photo": "editorial/templates/polos-v1/golf-green-polo-tucked-v1.webp",
+    "sha256": "d71775d9fcced104c0a9b306713366b903bacd31fc14ae23ec1e84cf950364b3",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/polos-v1/golf-green-polo-tucked-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the tucked polo. The photographed olive/khaki polo, darker olive collar and warm-white tipping are not recoloured. Only the selected bottom colour changes. The pictured straight-trouser fabric, seams, pockets, rise and silhouette remain; they do not reproduce selected denim or pleated jogger construction, sizing or personal fit. Not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "71150791d0ad299799d8949250d31e20e61bfebd409d08e47b1e146c680ed1e6"
+    }
+  },
+  "golf-green-polo-untucked": {
+    "photo": "editorial/templates/polos-v1/golf-green-polo-untucked-v1.webp",
+    "sha256": "a184ee6bb6cf98f975889f67db5585a8ac885f27ae904f59b4c3335c828d03a8",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/polos-v1/golf-green-polo-untucked-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the untucked polo. The photographed olive/khaki polo, darker olive collar and warm-white tipping are not recoloured. Only the selected bottom colour changes. The pictured straight-trouser fabric, seams, pockets, rise and silhouette remain; they do not reproduce selected denim or pleated jogger construction, sizing or personal fit. Not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "e294935c61e95e1808effe361e3153e705d8e8ec3ed333fd6f864dbcd8fb13e6"
+    }
+  },
+  "grey-floral-collared-shirt-tucked": {
+    "photo": "editorial/templates/grey-floral-collared-shirt-tucked-v1.webp",
+    "sha256": "bf131eeb92f2b5a7bcc4167d6e31ec849995e78877abb1b22607f260ed23b815",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "bottom": "editorial/templates/grey-floral-collared-shirt-tucked-bottom-v1.png"
+    },
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male photo approximating this grey floral spread-collar, full-button long-sleeve shirt from its approved product image. The shirt is fully tucked and the waistband is visible. The photographed floral pattern, collar, placket and cuffs remain unchanged. Only trousers are recoloured; their straight-leg silhouette, seams and pockets are retained instead of reconstructing any selected jeans. Fabric, pattern placement and fit are approximate.",
+    "maskSHA256": {
+      "bottom": "bd574f7310d9739fb2d1de42d8b5ffb0624923bc587f057064f308c618f0e148"
+    }
+  },
+  "grey-floral-collared-shirt-untucked": {
+    "photo": "editorial/templates/grey-floral-collared-shirt-untucked-v1.webp",
+    "sha256": "97b4bab4d6284408e869d293430ab98edd8af2b16f9955a0bf58699c1b6a3bcb",
+    "width": 1024,
+    "height": 1536,
+    "masks": {
+      "bottom": "editorial/templates/grey-floral-collared-shirt-untucked-bottom-v1.png"
+    },
+    "colourScale": 1,
+    "limits": "Reusable fictional adult Indian male photo approximating this grey floral spread-collar, full-button long-sleeve shirt from its approved product image. The curved shirt tail hangs outside and covers the waistband. The photographed floral pattern, collar, placket and cuffs remain unchanged. Only trousers are recoloured; their straight-leg silhouette, seams and pockets are retained instead of reconstructing any selected jeans. Fabric, pattern placement and fit are approximate.",
+    "maskSHA256": {
+      "bottom": "1bb3c99d86e05a40cc9a572672652cb94e021a0c152f9e32c8dbacefd430938f"
+    }
+  },
+  "ivory-cyan-polo-tucked": {
+    "photo": "editorial/templates/polos-v1/ivory-cyan-polo-tucked-v1.webp",
+    "sha256": "5c615b0d944f3417c96f6fe28a1a74ede93e983da9fb5723b5a7adc298a47aa7",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/polos-v1/ivory-cyan-polo-tucked-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the tucked polo. The photographed ivory polo, dark navy collar and cuffs, and pale cyan tipping are not recoloured. Only the selected bottom colour changes. The pictured straight-trouser fabric, seams, pockets, rise and silhouette remain; they do not reproduce selected denim or pleated jogger construction, sizing or personal fit. Not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "7d448c8e4f31726fd7d40d5e7c8d9b2d0b1a755fc12e6c01619c0bc7484bc852"
+    }
+  },
+  "ivory-cyan-polo-untucked": {
+    "photo": "editorial/templates/polos-v1/ivory-cyan-polo-untucked-v1.webp",
+    "sha256": "305b248aed5dc64d1539264d25174496c7e48627f545443182d2631ad6bd1337",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/polos-v1/ivory-cyan-polo-untucked-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the untucked polo. The photographed ivory polo, dark navy collar and cuffs, and pale cyan tipping are not recoloured. Only the selected bottom colour changes. The pictured straight-trouser fabric, seams, pockets, rise and silhouette remain; they do not reproduce selected denim or pleated jogger construction, sizing or personal fit. Not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "3f996dfee3f28c2cd4a89536210920b832446dcb96e07acb905d193be4d4448f"
+    }
+  },
+  "washed-blue-snap-collared-shirt-tucked": {
+    "photo": "editorial/templates/collared-v1/washed-blue-snap-collared-shirt-tucked-worn-v1.webp",
+    "sha256": "73ef6e9a7b67a5355696ec716221674047852b1ca9c03e53e890484435091afc",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/collared-v1/washed-blue-snap-collared-shirt-tucked-worn-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the tucked full-button shirt. Washed-blue denim, twin flap pockets, warm stitching, and full-front snaps remain as photographed. Only trousers are recoloured. The photographed straight plain-denim cut, pockets and seams do not reproduce selected cargo or carpenter construction. Fabric, pattern and fit are approximate; not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "4ba79e657af38df13b50b650ee547a33ceb657459e645591781b9ff3ae34d69b"
+    }
+  },
+  "washed-blue-snap-collared-shirt-untucked": {
+    "photo": "editorial/templates/collared-v1/washed-blue-snap-collared-shirt-untucked-worn-v1.webp",
+    "sha256": "4758efd4dce03e2e43f9a8f878911aef3d56339be8752ed0ff8eac81405c3882",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "bottom": "editorial/templates/collared-v1/washed-blue-snap-collared-shirt-untucked-worn-v1-bottom.png"
+    },
+    "colourScale": 1,
+    "limits": "Reused fictional model photograph of the untucked full-button shirt. Washed-blue denim, twin flap pockets, warm stitching, and full-front snaps remain as photographed. Only trousers are recoloured. The photographed straight plain-denim cut, pockets and seams do not reproduce selected cargo or carpenter construction. Fabric, pattern and fit are approximate; not a dedicated outfit editorial.",
+    "maskSHA256": {
+      "bottom": "7a5cfc3cbb2b9978d1a38348dc6a9716384aee814fce193824f72aca70cb04b7"
+    }
+  }
+}

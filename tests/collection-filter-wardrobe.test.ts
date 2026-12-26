@@ -4,26 +4,40 @@ import { getGarment, wardrobe } from '../src/wardrobe';
 import { collectionAddedDates, sortCollection } from '../src/collection-sort';
 
 describe('Collection browsing categories', () => {
-  it('places all ten newly published garments first descending and last among dated garments ascending with stable ties', () => {
-    const newestIds = new Set([
-      'deep-black-straight-jeans', 'sand-cargo-joggers', 'deep-black-carpenter-jeans',
-      'black-white-checked-collared-shirt', 'washed-blue-snap-collared-shirt',
-      'berserk-red-graphic-tee', 'chainsaw-white-graphic-tee', 'berserk-monochrome-graphic-tee',
-      'green-red-lineart-graphic-tee', 'van-gogh-skull-graphic-tee',
-    ]);
-    const original = [...wardrobe];
-    const newest = original.filter(item => newestIds.has(item.id));
-    expect(newest).toHaveLength(10);
-    const descending = sortCollection(wardrobe, 'added', 'desc');
-    const ascending = sortCollection(wardrobe, 'added', 'asc');
-    const ascendingRecorded = ascending.filter(item => collectionAddedDates[item.id]);
-    const gojo = getGarment('lavender-gojo-graphic-tee');
-    expect(descending.slice(0, 11)).toEqual([gojo, ...newest]);
-    expect(ascendingRecorded.slice(-11)).toEqual([...newest, gojo]);
-    expect(descending.slice(11).every(item => !newestIds.has(item.id))).toBe(true);
-    expect(ascendingRecorded.slice(0, -11).every(item => !newestIds.has(item.id))).toBe(true);
-    expect(wardrobe).toEqual(original);
-    expect([...descending, ...ascending].every(item => original.includes(item))).toBe(true);
+  it('orders recently published cohorts ahead of the earlier Gojo and ten-piece batch in Date added descending', () => {
+    const cohorts = [
+      ['warm-brown-solid-oversized-tee', 'black-solid-oversized-tee'],
+      ['mint-dress-shirt', 'teal-checked-necktie', 'black-clip-on-braces', 'charcoal-tailored-trousers'],
+      ['gold-accents-kurta', 'gold-accents-trousers', 'cyan-silver-dupatta-kurta', 'cyan-silver-dupatta-trousers'],
+      ['black-kurta', 'black-kurta-pajama', 'yellow-kurta', 'mehendi-kurta', 'full-size-sherwani',
+        'burgundy-sherwani-trousers', 'vest-jacket-sherwani', 'pink-sherwani-trousers'],
+      ['forest-polo', 'golf-green-polo', 'ivory-cyan-polo'],
+      ['olive-ribbed-shacket'],
+      ['eepy-graphic-tee'],
+      ['blush-beige-solid-oversized-tee', 'sky-blue-solid-oversized-tee', 'light-grey-solid-oversized-tee',
+        'olive-solid-oversized-tee', 'brown-ringer-oversized-tee', 'navy-ringer-oversized-tee',
+        'anthracite-grey-solid-oversized-tee', 'sand-solid-oversized-tee', 'mid-blue-solid-oversized-tee', 'algae-green-solid-oversized-tee'],
+      ['grey-floral-collared-shirt'],
+      ['garuda-graphic-tee'],
+      ['lavender-gojo-graphic-tee'],
+      ['berserk-red-graphic-tee', 'chainsaw-white-graphic-tee', 'berserk-monochrome-graphic-tee',
+        'green-red-lineart-graphic-tee', 'van-gogh-skull-graphic-tee', 'deep-black-straight-jeans', 'sand-cargo-joggers',
+        'deep-black-carpenter-jeans', 'black-white-checked-collared-shirt', 'washed-blue-snap-collared-shirt'],
+      ['mauve-cargo-joggers'],
+      ['dark-brown-oversized-hoodie'],
+    ];
+    const included = new Set(cohorts.flat());
+    const items = Object.freeze(wardrobe.filter(item => included.has(item.id)));
+    expect(sortCollection(items, 'added', 'desc').map(item => item.id)).toEqual(cohorts.flat());
+    expect(sortCollection(items, 'added', 'asc').map(item => item.id)).toEqual([...cohorts].reverse().flat());
+    expect(collectionAddedDates['chainsaw-white-graphic-tee']).toEqual({
+      addedAt: '2026-12-25T17:57:08Z', sourceCommit: 'ba60e9f7b671f4122cc48bf7e0085920137fc8ad',
+      deploymentUrl: 'https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8847820805',
+    });
+    expect(collectionAddedDates['deep-black-oversized-tee']).toEqual({
+      addedAt: '2026-12-21T17:10:49Z', sourceCommit: '2643dcbec16d723cba9b82e847e75bac8eede6db',
+      deploymentUrl: 'https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8733588685',
+    });
   });
   it('orders newly deployed Mandarin garments by their successful publications rather than leaving them behind older pieces', () => {
     const newest = ['navy-striped-mandarin-shirt', 'baby-pink-textured-mandarin-shirt',
@@ -34,15 +48,31 @@ describe('Collection browsing categories', () => {
   });
   it('sorts recorded online additions in either direction and leaves unknown dates last without changing inventory', () => {
     const items = ['white-tee', 'blue-jeans', 'brown-waffle'].map(getGarment);
-    const dates = { 'white-tee': { addedAt: '2026-12-15T17:55:48Z' },
-      'blue-jeans': { addedAt: '2026-12-20T11:00:00Z' } };
+    const dates = { garments: { 'white-tee': { addedAt: '2026-12-15T17:55:48Z' },
+      'blue-jeans': { addedAt: '2026-12-20T11:00:00Z' } }, unknownGarmentIds: ['brown-waffle'] };
     expect(sortCollection(items, 'added', 'asc', dates).map(item => item.id))
       .toEqual(['white-tee', 'blue-jeans', 'brown-waffle']);
     expect(sortCollection(items, 'added', 'desc', dates).map(item => item.id))
       .toEqual(['blue-jeans', 'white-tee', 'brown-waffle']);
-    expect(sortCollection(items, 'added', 'desc', { ...dates, 'blue-jeans': { addedAt: 'unrecorded' } }).map(item => item.id))
+    expect(sortCollection(items, 'added', 'desc', { ...dates, garments: { ...dates.garments, 'blue-jeans': { addedAt: 'unrecorded' } } }).map(item => item.id))
       .toEqual(['white-tee', 'blue-jeans', 'brown-waffle']);
     expect(items.map(item => item.id)).toEqual(['white-tee', 'blue-jeans', 'brown-waffle']);
+  });
+  it('puts newly installed IDs in a stable pending cohort without giving them an online date or reviving unknown IDs', () => {
+    const freshIds = ['deep-black-straight-jeans', 'grey-floral-collared-shirt'];
+    const legacy = { ...getGarment('white-tee'), name: 'New name; new product photo' };
+    const items = [getGarment('brown-waffle'), legacy, getGarment(freshIds[0]), getGarment('blue-jeans'), getGarment(freshIds[1])];
+    const evidence = {
+      garments: { 'white-tee': { addedAt: '2026-12-15T17:55:48Z' }, 'blue-jeans': { addedAt: '2026-12-20T11:00:00Z' } },
+      unknownGarmentIds: ['brown-waffle'],
+    };
+    expect(sortCollection(items, 'added', 'desc', evidence).map(item => item.id))
+      .toEqual([...freshIds, 'blue-jeans', 'white-tee', 'brown-waffle']);
+    expect(sortCollection(items, 'added', 'asc', evidence).map(item => item.id))
+      .toEqual(['white-tee', 'blue-jeans', ...freshIds, 'brown-waffle']);
+    const verified = { ...evidence, garments: { ...evidence.garments, [freshIds[0]]: { addedAt: '2026-12-18T09:00:00Z' } } };
+    expect(sortCollection(items, 'added', 'desc', verified).map(item => item.id))
+      .toEqual([freshIds[1], 'blue-jeans', freshIds[0], 'white-tee', 'brown-waffle']);
   });
   it('keeps stable same-date ties and sorts names, types and original collection order independently', () => {
     const items = [{ ...getGarment('white-tee'), name: 'Zulu' }, { ...getGarment('blue-jeans'), name: 'Beta' },
@@ -51,7 +81,7 @@ describe('Collection browsing categories', () => {
     expect(sortCollection(items, 'name', 'desc').map(item => item.id)).toEqual(['white-tee', 'blue-jeans', 'brown-waffle']);
     expect(sortCollection(items, 'type', 'asc').map(item => item.id)).toEqual(['brown-waffle', 'white-tee', 'blue-jeans']);
     expect(sortCollection(items, 'collection', 'desc')).toEqual([...items].reverse());
-    const tiedDates = Object.fromEntries(items.map(item => [item.id, { addedAt: '2026-12-15T17:55:48Z' }]));
+    const tiedDates = { garments: Object.fromEntries(items.map(item => [item.id, { addedAt: '2026-12-15T17:55:48Z' }])), unknownGarmentIds: [] };
     expect(sortCollection(items, 'added', 'asc', tiedDates)).toEqual(items);
     expect(sortCollection(items, 'added', 'desc', tiedDates)).toEqual(items);
     expect(sortCollection([], 'added', 'desc')).toEqual([]);

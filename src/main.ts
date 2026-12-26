@@ -19,7 +19,7 @@ import { ScreenPager } from './screen-pager';
 import { setupPreferenceExport } from './preferences-export';
 import { combinationRequest, garmentLooks, matchCollection, ownedPieces, selectedGarments } from './collection-builder';
 import { collectionTypes, matchesCollection, type CollectionCategory, type CollectionType } from './collection-filters';
-import { collectionSortMethods, collectionAddedDates, sortCollection, type CollectionSort, type CollectionSortDirection } from './collection-sort';
+import { collectionSortMethods, collectionDateState, sortCollection, type CollectionSort, type CollectionSortDirection } from './collection-sort';
 import { downloadJson } from './private-store';
 import './viewport.css';
 import { setupEditorialUI } from './editorial-ui';
@@ -31,7 +31,7 @@ import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
-import { checkedShacketSleeves, setCheckedShacketSleeves, missingOliveCheckTemplate, outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
+import { checkedShacketSleeves, setCheckedShacketSleeves, missingOliveCheckTemplate, nativePhotoTemplateMetadata, outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
 import { outfitPreviewFor } from './outfit-preview';
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
@@ -210,7 +210,8 @@ app.innerHTML = `
                   <summary id="collection-sort-label" aria-label="Sort collection: Date added online">Sort: Date added online</summary>
                   <div class="collection-sort-options" role="group" aria-label="Sort collection by">
                     ${collectionSortMethods.map(method => `<button type="button" data-collection-sort="${method.id}" aria-pressed="${method.id === collectionSort}">${method.label}</button>`).join('')}
-                    ${wardrobe.some(item => !collectionAddedDates[item.id]) ? '<p>Pieces awaiting a recorded publication date stay last in either direction.</p>' : ''}
+                    ${wardrobe.some(item => collectionDateState(item.id) === 'pending') ? '<p>New pieces may still be awaiting a verified online date.</p>' : ''}
+                    ${wardrobe.some(item => collectionDateState(item.id) === 'unknown') ? '<p>Pieces with unknown online dates stay last.</p>' : ''}
                   </div>
                 </details>
                 <button type="button" id="collection-sort-direction" aria-label="Sort ascending" title="Descending. Switch to ascending." data-direction="desc"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-5 5 5-5 5 5"/></svg></button>
@@ -533,7 +534,8 @@ function renderUncataloguedSelection(): void {
   if (recipe) review.dataset.reviewCombination = recipe.garmentIds.join('--');
   const ratingStatus = document.querySelector<HTMLElement>('#combination-rating-status')!;
   ratingStatus.hidden = !recipe;
-  ratingStatus.textContent = imageGenerationMessage(imageGenerationPolicy(recipe), productOnlyMessage(recipe));
+  ratingStatus.textContent = imageGenerationMessage(imageGenerationPolicy(recipe), productOnlyMessage(recipe),
+    Boolean(recipe && !recipe.images && !photographicPreviewPending(recipe) && !missingOliveCheckTemplate(recipe)));
   const desk = document.querySelector<HTMLElement>('.outfit-desk')!;
   desk.dataset.mode = 'selection';
   desk.dataset.stylingStatus = 'uncatalogued';
@@ -630,8 +632,8 @@ function renderOutfit(): void {
     : isBusinessCasualBracesOutfit(look) ? businessCasualBraces.styling
     : mode === 'colored-shirts' ? getGarment(look.topId).model === 'collared-shirt'
       ? look.topId === floralCollaredShirtId
-        ? 'Business Casual: upright grey florals, full-length button placket and unrolled long sleeves. Tucked or untucked with plain, cargo or carpenter jeans. Your supplied shirt image is unchanged; no model photograph is shown.'
-        : 'Business Casual: standalone full-button spread-collar shirt, both hems. Checked shirt uses ordinary buttons; washed-blue cotton uses press-stud snaps, two flap pockets and orange stitching. Owned plain jeans, cargo denim or carpenter jeans only; no joggers or layers. Model preview unavailable: no qualified full-button spread-collar base; garment boards remain arrangements.'
+        ? 'Business Casual: upright grey florals, full-length button placket and unrolled long sleeves. Tucked or untucked with plain, cargo or carpenter jeans. Your supplied product image is unchanged.'
+        : 'Business Casual: standalone full-button spread-collar shirt, both hems. Checked shirt uses ordinary buttons; washed-blue cotton uses press-stud snaps, two flap pockets and orange stitching. Owned plain jeans, cargo denim or carpenter jeans only; no joggers or layers.'
       : 'Business Casual: standalone spread-collar three-button short-placket popover, both hems. Jeans/trousers only; no joggers or layers. Unchanged deep-black shirt; selected cargo/carpenter geometry remains approximate in the straight-denim preview.'
     : mode === 'sweatshirt' ? `Crew sweatshirt, untucked. ${getGarment(look.bottomId).model === 'carpenter-jeans' ? 'Carpenter jeans; preview retains cargo-denim pockets and geometry' : getGarment(look.bottomId).model === 'pleated-jogger' ? 'Open-hem Pleated Joggers' : 'Cargo joggers or cargo jeans'}. No layers.`
     : mode === 'layered' ? 'Half sleeve over full sleeve.'
@@ -1144,13 +1146,13 @@ function productOnlyMessage(recipe?: OutfitBoardRecipe): string | undefined {
   return garmentOnlyPreview(recipe)?.limits ?? undefined;
 }
 
-function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>, productOnly?: string): string {
+function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>, productOnly: string | undefined, hasTemplate: boolean): string {
   if (productOnly) return `${productOnly} You can still rate and export the outfit.`;
   if (policy.status === 'use-supplied-reference') return 'Use the supplied styling photo unchanged. You can still rate and export the outfit.';
   if (policy.status === 'retired-styling') return 'Historical closed styling is retained for private recovery only, not eligible for new images. Current checked shackets are worn open over full sleeves.';
   if (policy.eligible) return `Your rating ${policy.personalRating}/5 meets the new AI-image threshold. Export remains a manual request; nothing is generated automatically.`;
-  if (policy.status === 'below-threshold') return `Your rating ${policy.personalRating}/5 is below 3/5. Keep this colour template; new AI-image production is not eligible.`;
-  if (policy.status === 'rate-first') return 'Not rated yet. Rate this combination 3/5 or higher before requesting new AI artwork. The colour template remains available.';
+  if (policy.status === 'below-threshold') return `Your rating ${policy.personalRating}/5 is below 3/5. ${hasTemplate ? 'Keep this colour template; new' : 'New'} AI-image production is not eligible.`;
+  if (policy.status === 'rate-first') return `Not rated yet. Rate this combination 3/5 or higher before requesting new AI artwork.${hasTemplate ? ' The colour template remains available.' : ''}`;
   return 'A compatible combination and a readable, saved rating of 3/5 or higher are required before new AI-image production. Export can still carry the garment details.';
 }
 
@@ -1167,6 +1169,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
       template: photo && recipe ? { kind: photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',
         fixedPhotograph: photo.fixedPhotograph ?? false, sourcePhoto: photo.photo,
         sourceSHA256: photo.sha256, masks: photo.masks, limits: photo.limits, ...(photo.crop ? { crop: photo.crop } : {}),
+        ...nativePhotoTemplateMetadata(photo),
         ...(photo.sleeves ? { sleeves: photo.sleeves, availableSleeves: photo.availableSleeves } : {}),
         ...(photo.preserveTopPattern ? { preserveTopPattern: true } : {}),
         ...(photo.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
@@ -1184,7 +1187,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
       ] };
     downloadJson(`valet-combination-${request.exportedAt.replace(/[:.]/g, '-')}.json`, request);
     status.setAttribute('role', 'status');
-    status.textContent = `Download requested. Give the JSON to an agent with any actual product photos you want it to use. Nothing was added to the catalogue. ${unavailable ?? ''} ${imageGenerationMessage(policy, productOnly)}`;
+    status.textContent = `Download requested. Give the JSON to an agent with any actual product photos you want it to use. Nothing was added to the catalogue. ${unavailable ?? ''} ${imageGenerationMessage(policy, productOnly, Boolean(photo))}`;
   } catch (error) {
     console.warn('Combination request export failed.', error);
     status.setAttribute('role', 'alert');

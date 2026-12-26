@@ -106,6 +106,33 @@ These are different source photographs, not recolouring or mirroring one
 universal model. Existing source photographs and garment masks are reused;
 only16 small trouser masks and a registry are added.
 
+Indian Traditional Wear resolves its eight existing untucked selections by
+exact ordered top/bottom pair. The Traditional registry binds each available
+native base and both registered masks; directories or product photographs do
+not implicitly authorize another route. An unregistered pair remains rateable
+and exportable, with garment references instead of a model preview. A registered
+file that fails to decode shows an error, not a substitute. The separate Diwali
+overview does not count as preview or editorial coverage.
+
+The Cyan preview keeps the photographed rolled sleeves, silver dupatta and
+fringe. The dupatta stays outside both masks and is not a removable layer.
+The pink vest and kurta remain one upper selection. Gold retains its
+photographed top to preserve the warm motif colours. Full Size Sherwani has
+no registered model photo. These previews are illustrative; they change
+neither garment boards nor ratings and do not satisfy the dedicated-editorial
+production gate.
+
+Each Oversized Polo and full-button Colored Shirt now has separate tucked and
+untucked photographic bases, including Forest's botanical pattern and the Grey
+Floral shirt. Only the trousers' masked pixels change; the photographed top,
+skin, shoes and room remain intact. Polo's exact 54 legal choices stay limited
+to straight-fit jeans and pleated joggers; the 66 full-button shirt choices
+retain their existing denim and carpenter partners. The photographed bottom's
+cut, seams and pockets are not reconstructed from the selection. Its garment
+board and product photographs remain the guides to those details. The golf
+overview and the unchanged four-piece Business Casual styling photo retain
+their separate roles.
+
 The lavender Gojo oversized tee is the sixth Graphic Tee. It uses the same
 24 bottoms and six qualified crew inners: 24 standalone looks and 144 crew
 layers. The graphic tee always stays untucked; only the inner is tucked.

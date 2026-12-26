@@ -965,6 +965,13 @@
       "width": 301,
       "height": 497,
       "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "olive-ribbed-shacket.webp",
+      "sha256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a",
+      "width": 600,
+      "height": 800,
+      "method": "Previously published garment-only reference used to condition the pressed approximation."
     }
   ],
   "garments": [
@@ -2634,22 +2641,25 @@
       "source": "graphic-stickers-v1/eepy-graphic-tee-studio.webp"
     },
     {
+      "schemaVersion": 1,
       "id": "olive-ribbed-shacket",
-      "path": "olive-ribbed-shacket.webp",
-      "sha256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a",
+      "revision": "pressed-20261226",
+      "layout": "front-only",
+      "method": "A pressed studio approximation generated from the existing garment-only product reference. Local silhouette extraction, smooth white contour and lossless WebP derivatives retain the garment appearance without blurring out its vertical ribs.",
+      "limits": "Muted olive, full sleeves, spread collar, yoke, twin flap pockets, light full-front buttons and curved hem were visually reviewed. The source cropped the sleeve ends; depicted cuffs, button spacing, exact colour, fibre and fit remain approximate. This is not a photograph of the physical garment.",
+      "path": "revisions/olive-ribbed-shacket-pressed-20261226.webp",
+      "sha256": "bdcc80239a72f9d804c418ac7d549ff9f04cfda8677aa368bcfc6aabcbd3201d",
       "width": 600,
       "height": 800,
-      "source": "transparent/olive-ribbed-shacket.webp",
-      "sourceSHA256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347",
-      "method": "Owner-supplied front photograph rotated and cut out locally. The torso and visible sleeves are photographic. Only the missing sleeve ends and cuff bands were reconstructed using visible sleeve fabric and approximate cuff geometry. Exact cuffs, fibre and fit are unknown."
+      "source": "olive-ribbed-shacket.webp",
+      "sourceSHA256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a"
     },
     {
       "id": "forest-polo",
-      "revision": "polos-v1",
-      "fixedPhotograph": true,
+      "revision": "polos-sticker-v2",
       "layout": "front-only",
-      "method": "Unchanged owner-supplied standalone polo PNG. No recolouring, pattern transfer, overlays or invented garment views.",
-      "limits": "Standalone product reference only. Size, fibre, actual fit and an unpictured rear view are not established.",
+      "method": "Reviewed transparent cutout and white sticker using the exact supplied studio product. Garment RGB remains unchanged; the original PNG is retained.",
+      "limits": "Photographic garment reference only. The outline is a display treatment; fabric, size and fit are not established.",
       "path": "polos-v1/forest-polo.png",
       "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700",
       "width": 864,
@@ -2659,11 +2669,10 @@
     },
     {
       "id": "golf-green-polo",
-      "revision": "polos-v1",
-      "fixedPhotograph": true,
+      "revision": "polos-sticker-v2",
       "layout": "front-only",
-      "method": "Unchanged owner-supplied standalone polo PNG. No recolouring, pattern transfer, overlays or invented garment views.",
-      "limits": "Standalone product reference only. Size, fibre, actual fit and an unpictured rear view are not established.",
+      "method": "Reviewed transparent cutout and white sticker using the exact supplied studio product. Garment RGB remains unchanged; the original PNG is retained.",
+      "limits": "Photographic garment reference only. The outline is a display treatment; fabric, size and fit are not established.",
       "path": "polos-v1/golf-green-polo.png",
       "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1",
       "width": 864,
@@ -2673,11 +2682,10 @@
     },
     {
       "id": "ivory-cyan-polo",
-      "revision": "polos-v1",
-      "fixedPhotograph": true,
+      "revision": "polos-sticker-v2",
       "layout": "front-only",
-      "method": "Unchanged owner-supplied standalone polo PNG. No recolouring, pattern transfer, overlays or invented garment views.",
-      "limits": "Standalone product reference only. Size, fibre, actual fit and an unpictured rear view are not established.",
+      "method": "Reviewed transparent cutout and white sticker using the exact supplied studio product. Garment RGB remains unchanged; the original PNG is retained.",
+      "limits": "Photographic garment reference only. The outline is a display treatment; fabric, size and fit are not established.",
       "path": "polos-v1/ivory-cyan-polo.png",
       "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c",
       "width": 864,
@@ -2687,10 +2695,10 @@
     },
     {
       "id": "black-kurta",
-      "revision": "traditional-v1",
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "aa6ab4a6c44bd3280c22049c41e64c0739ca1044eefe918a26d6aff350f4de65",
-      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
       "path": "traditional-v1/black-kurta-opaque.webp",
       "sha256": "aa6ab4a6c44bd3280c22049c41e64c0739ca1044eefe918a26d6aff350f4de65",
@@ -2700,10 +2708,10 @@
     },
     {
       "id": "black-kurta-pajama",
-      "revision": "traditional-v1",
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "28532b6612b458911047339ded9caa6664cdc4dd2d6c36a95835c22a1ec41988",
-      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
       "path": "traditional-v1/black-kurta-pajama-opaque.webp",
       "sha256": "28532b6612b458911047339ded9caa6664cdc4dd2d6c36a95835c22a1ec41988",
@@ -2713,9 +2721,9 @@
     },
     {
       "id": "yellow-kurta",
-      "revision": "traditional-v1",
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
-      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
       "path": "traditional-v1/yellow-kurta-opaque.webp",
       "sha256": "c9dd607136e8ab7d1d6f386eefb3aa287c54b24c6aa940fd40a24bcf5de482c4",
@@ -2726,11 +2734,10 @@
     },
     {
       "id": "mehendi-kurta",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7",
-      "method": "Owner-approved front product image retained byte for byte as a colour and construction approximation.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Color and style approximation only; no photograph of the actual owned garment was supplied. Front only; no rear view. Does not verify exact color, material, sizing, fit or rear construction.",
       "path": "traditional-v1/mehendi-kurta.png",
       "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7",
@@ -2740,8 +2747,7 @@
     },
     {
       "id": "full-size-sherwani",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f",
       "crop": {
@@ -2750,7 +2756,7 @@
         "right": 548,
         "bottom": 848
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Front garment-only product view shows a burgundy long sherwani, stand collar, long sleeves, button front, repeating tonal geometric pattern and small reflective accents. The existing chest brooch remains visible as pictured detail, not a separately owned inventory item; its material and attachment are not verified. Pattern technique, textile or fibre composition, back and interior construction, real dimensions, size and fit cannot be established from this image. Burgundy is a visual approximation in the supplied studio light.",
       "path": "traditional-v1/full-size-sherwani.png",
       "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f",
@@ -2760,8 +2766,7 @@
     },
     {
       "id": "burgundy-sherwani-trousers",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7",
       "crop": {
@@ -2770,7 +2775,7 @@
         "right": 1076,
         "bottom": 839
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
       "limits": "Front garment-only product view shows the matching burgundy trousers with waistband, belt loops, fly, pressed front creases and tapered legs; the waistband and both hems are complete. The original studio background, soft shadows and small pale sparkle in the lower-right margin are retained source pixels, not garment detail. Textile or fibre composition, back and interior construction, real dimensions, size and fit cannot be established from this image. Burgundy is a visual approximation in the supplied studio light.",
       "path": "traditional-v1/burgundy-sherwani-trousers.png",
       "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7",
@@ -2780,8 +2785,7 @@
     },
     {
       "id": "vest-jacket-sherwani",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18",
       "crop": {
@@ -2790,7 +2794,7 @@
         "right": 576,
         "bottom": 864
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound display cutout and smooth white contour. Local pressed treatment preserves the pictured construction; the opaque original remains unchanged.",
       "limits": "Keep the sleeveless patterned vest over the long plain-pink kurta together as one styled upper assembly. The image does not establish physical attachment or independently selectable layers. Pair only with pink-sherwani-trousers in the owner-confirmed pictured set.",
       "path": "traditional-v1/vest-jacket-sherwani.png",
       "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18",
@@ -2800,8 +2804,7 @@
     },
     {
       "id": "pink-sherwani-trousers",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b",
       "crop": {
@@ -2810,7 +2813,7 @@
         "right": 1152,
         "bottom": 864
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound pressed display derivative with a transparent background and white contour. The waistband, hems, fly seams, garment cut and original opaque product are retained; minor natural folds remain.",
       "limits": "These pink trousers are the only matching bottom for vest-jacket-sherwani in the owner-confirmed pictured set. No other garment or alternate pairing is included.",
       "path": "traditional-v1/pink-sherwani-trousers.png",
       "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b",
@@ -2820,8 +2823,7 @@
     },
     {
       "id": "gold-accents-kurta",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
       "crop": {
@@ -2830,8 +2832,8 @@
         "right": 606,
         "bottom": 864
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
-      "limits": "Front view of the ivory kurta with warm gold floral motifs, a standing collar, a short placket, full cuffs and side vents. The pattern technique, actual textile, size and fit are not established.",
+      "method": "Pressed garment-only approximation conditioned on the supplied ivory and gold front reference. The original crop is unchanged. This new display retains the floral style but not exact placement, spacing or seam details.",
+      "limits": "AI-generated pressed product approximation based on the public garment reference; floral placement and details differ. Not a photograph or the exact print of the owned garment. Exact material, sizing and fit are unknown.",
       "path": "traditional-v1/gold-accents-kurta.png",
       "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
       "width": 540,
@@ -2840,8 +2842,7 @@
     },
     {
       "id": "gold-accents-trousers",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
       "crop": {
@@ -2850,7 +2851,7 @@
         "right": 1005,
         "bottom": 864
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound pressed display derivative with a transparent background and white contour. The waistband, hems, fly seams, garment cut and original opaque product are retained; minor natural folds remain.",
       "limits": "Front view of the matching ivory trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
       "path": "traditional-v1/gold-accents-trousers.png",
       "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
@@ -2860,8 +2861,7 @@
     },
     {
       "id": "cyan-silver-dupatta-kurta",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
       "crop": {
@@ -2870,7 +2870,7 @@
         "right": 632,
         "bottom": 848
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound transparent and outlined product cutout; the photographed rolled sleeves, silver drape and fringe are preserved.",
       "limits": "Front view of the cyan kurta with turned cuffs and complete silver dupatta fringe. Treat the pictured drape as fixed in the upper reference, not a separately selectable item. Fibre, unrolled sleeve length, size and fit are unknown.",
       "path": "traditional-v1/cyan-silver-dupatta-kurta.png",
       "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
@@ -2880,8 +2880,7 @@
     },
     {
       "id": "cyan-silver-dupatta-trousers",
-      "revision": "traditional-v1",
-      "fixedPhotograph": true,
+      "revision": "traditional-pressed-v3",
       "layout": "front-only",
       "sourceSHA256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
       "crop": {
@@ -2890,7 +2889,7 @@
         "right": 1002,
         "bottom": 848
       },
-      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "method": "Source-bound pressed display derivative with a transparent background and white contour. The waistband, hems, fly seams, garment cut and original opaque product are retained; minor natural folds remain.",
       "limits": "Front view of the matching pale silver-grey trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
       "path": "traditional-v1/cyan-silver-dupatta-trousers.png",
       "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
@@ -2900,8 +2899,7 @@
     },
     {
       "id": "mint-dress-shirt",
-      "revision": "business-casual-braces-v1",
-      "fixedPhotograph": true,
+      "revision": "pressed-20261226",
       "layout": "front-only",
       "sourceSHA256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5",
       "crop": {
@@ -2910,7 +2908,7 @@
         "right": 444,
         "bottom": 655
       },
-      "method": "Lossless native-resolution crop of the supplied Business Casual product sheet. Visible product pixels and colours were not changed.",
+      "method": "Pressed garment-only approximation conditioned on the supplied front crop, with transparent and white-contour display editions. The original crop and supplied four-piece worn photograph are unchanged.",
       "limits": "Full visible button front, spread collar, down cuffs and curved hem. Pale mint is approximate; size, material and fit are unknown.",
       "path": "business-casual-braces-v1/mint-dress-shirt.png",
       "sha256": "5c240557257be39d3e76be307058e692dc6d9cbbfc3c7fb2ea8e3eb84c88f5c5",
@@ -2920,8 +2918,7 @@
     },
     {
       "id": "charcoal-tailored-trousers",
-      "revision": "business-casual-braces-v1",
-      "fixedPhotograph": true,
+      "revision": "business-casual-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26",
       "crop": {
@@ -2930,7 +2927,7 @@
         "right": 1305,
         "bottom": 655
       },
-      "method": "Lossless native-resolution crop of the supplied Business Casual product sheet. Visible product pixels and colours were not changed.",
+      "method": "Reviewed matte and white-sticker display over the original owner product crop. Product details remain as photographed; the original studio crop is preserved.",
       "limits": "Front view of the matching tailored trousers with belt loops, creases and complete hems. The pale mark near a hem is part of the unretouched source. Size, material and fit are unknown.",
       "path": "business-casual-braces-v1/charcoal-tailored-trousers.png",
       "sha256": "a4bf9842943aed1a0d30d064c7be9b661c6880bf205c09b38532665aaef9ca26",
@@ -2940,8 +2937,7 @@
     },
     {
       "id": "teal-checked-necktie",
-      "revision": "business-casual-braces-v1",
-      "fixedPhotograph": true,
+      "revision": "business-casual-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d",
       "crop": {
@@ -2950,7 +2946,7 @@
         "right": 661,
         "bottom": 654
       },
-      "method": "Lossless native-resolution crop of the supplied Business Casual product sheet. Visible product pixels and colours were not changed.",
+      "method": "Reviewed matte and white-sticker display over the original owner product crop. Product details remain as photographed; the original studio crop is preserved.",
       "limits": "Complete dark teal check pattern, loop, knot and pointed tip. No new pattern or retouch. Material and dimensions are unknown.",
       "path": "business-casual-braces-v1/teal-checked-necktie.png",
       "sha256": "5920624b41826c5973d64c81cfc5c56ed1d758e85831aad5e84e0bf84efca08d",
@@ -2960,8 +2956,7 @@
     },
     {
       "id": "black-clip-on-braces",
-      "revision": "business-casual-braces-v1",
-      "fixedPhotograph": true,
+      "revision": "business-casual-sticker-v2",
       "layout": "front-only",
       "sourceSHA256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d",
       "crop": {
@@ -2970,7 +2965,7 @@
         "right": 992,
         "bottom": 627
       },
-      "method": "Lossless native-resolution crop of the supplied Business Casual product sheet. Visible product pixels and colours were not changed.",
+      "method": "Reviewed matte and white-sticker display over the original owner product crop. Product details remain as photographed; the original studio crop is preserved.",
       "limits": "Separate black braces reference with visible Y-back, length adjusters and three clips. Material and dimensions are unknown.",
       "path": "business-casual-braces-v1/black-clip-on-braces.png",
       "sha256": "7ed3db3b1909d80c2bf38b64406619a3a22afe8c6d60471c203aa66a1c92e34d",
@@ -3689,6 +3684,16 @@
       "height": 1024,
       "source": "ironed-graphic-v2/van-gogh-owner-approved-6803ca.png",
       "method": "Unchanged owner-approved supplied garment-only image"
+    },
+    {
+      "id": "olive-ribbed-shacket",
+      "path": "olive-ribbed-shacket.webp",
+      "sha256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a",
+      "width": 600,
+      "height": 800,
+      "source": "transparent/olive-ribbed-shacket.webp",
+      "sourceSHA256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347",
+      "method": "Owner-supplied front photograph rotated and cut out locally. The torso and visible sleeves are photographic. Only the missing sleeve ends and cuff bands were reconstructed using visible sleeve fabric and approximate cuff geometry. Exact cuffs, fibre and fit are unknown."
     }
   ]
 }

@@ -38,7 +38,7 @@ jobs:
       - run: npm run test:onboarding
       - run: npm run test:action
       - run: npm run test:images
-      - run: node --test tests/website-automation.test.mjs tests/website-automation-workflows.test.mjs
+      - run: node --test tests/website-automation.test.mjs tests/website-automation-workflows.test.mjs tests/collection-date-refresh.test.mjs
       - name: Disclose browser exclusions
         run: |
           'Website excludes the local visual audits and five sweatshirt cases that exceeded the failure limit. See TODO/167_ACTIONS_GREEN_RECOVERY.todo for the exact cases. All enabled cases still gate deployment.' >> $env:GITHUB_STEP_SUMMARY
@@ -75,6 +75,13 @@ jobs:
       - run: npm run build
         env:
           VALET_SPENDING_SHA256: ${{ needs.config_sync.outputs.sha256 }}
+      - name: Verify built Collection products and visual receipts
+        uses: ./.github/actions/collection-product-quality
+      - name: Test the Collection product gate
+        run: |
+          node --test tests/collection-product-quality.test.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B tests/collection-product-raster.test.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -61,6 +61,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: One build, domain pass and isolated exact-ID browser qualification
         run: npm exec --no --package=typescript -- node scripts/qualification-action.mjs run
+      - name: Verify built Collection products and visual receipts
+        if: inputs.retain_site || inputs.source_sha == github.sha
+        uses: ./.github/actions/collection-product-quality
       - name: Preserve qualified site without a rebuild
         if: inputs.retain_site
         uses: actions/upload-artifact@v4

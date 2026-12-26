@@ -121,6 +121,24 @@ export function compositionHasGarment(key, id) {
   return key.split('--').some(member => member === id || member === `owned-${id}`);
 }
 
+function collaredPreview(base, id, files) {
+  const filename = join(base, 'src', 'registered-shirt-construction.json');
+  if (!existsSync(filename)) return 'blocked-no-qualified-full-button-base';
+  const registry = JSON.parse(readFileSync(filename, 'utf8'));
+  const variants = ['tucked', 'untucked'].map(hem => registry[`${id}-${hem}`]);
+  for (const variant of variants.filter(Boolean)) {
+    for (const [path, digest] of [[variant.photo, variant.sha256], [variant.masks.bottom, variant.maskSHA256?.bottom]]) {
+      assert.match(path, /^editorial\/templates\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:webp|png)$/);
+      const file = `public/${path}`;
+      assert.ok(files[file] && !lstatSync(join(base, file)).isSymbolicLink(), `Uncommitted preview asset: ${file}`);
+      assert.match(digest, hashPattern);
+      assert.equal(sha256(readFileSync(join(base, file))), digest, `Reviewed preview differs: ${file}`);
+    }
+  }
+  if (variants.every(Boolean)) return 'ready-masked-photographic-template';
+  return variants.some(Boolean) ? 'partial-registered-photographic-template' : 'blocked-no-qualified-full-button-base';
+}
+
 export function snapshot(ids, base = root, readFiles = applicationFiles) {
   const files = readFiles(base);
   const owned = readOwnedInventory(base);
@@ -187,7 +205,7 @@ export function snapshot(ids, base = root, readFiles = applicationFiles) {
       assert.equal(sha256(readFileSync(join(base, product.path))), product.sha256, `Reviewed product differs: ${product.path}`);
     }
     garments[id] = { garment, module: additions[id], compositions: exact, products,
-      preview: collared ? 'blocked-no-qualified-full-button-base'
+      preview: collared ? collaredPreview(base, id, files)
         : graphic ? 'ready-masked-photographic-template' : 'existing-photographic-templates' };
   }
   for (const item of Object.values(garments)) {

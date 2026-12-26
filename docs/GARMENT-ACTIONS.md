@@ -64,9 +64,12 @@ Git blob map, exact authored composition maps from the closed installed modules
 all product edition paths/SHA-256 hashes. Git blob identities avoid treating
 Windows CRLF checkout conversion as a source change; staged, unstaged and
 untracked application inputs block the snapshot until its source is committed.
-The two collared shirts still have no qualified full-button photographic base.
-Graphic Tee previews use registered print-preserving templates on sources that
-contain them; historical packets retain the preview state they actually reviewed.
+Current sources can register separate native full-button photographic bases by
+shirt and hem. The reviewed snapshot checks the committed photo and bottom
+mask hashes before recording both hems as ready; incomplete registration is
+reported explicitly. Graphic Tee previews use registered print-preserving
+templates on sources that contain them. Historical packets retain the state
+they actually reviewed.
 
 After real native-product review, fill the actual preparing session UUID,
 each garment's `ownership.<id>.confirmed=true` and explicit `evidence`,
