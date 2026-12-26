@@ -37,7 +37,7 @@ vi.mock('../src/onboarded-garments.generated', async importOriginal => {
 import style from '../src/shacket-style.json';
 import { describeOutfit, getGarment, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitLabel,
   outfitMode, outfitOuter, outfitTuck, outfitUsesReference, shacketBottoms, shacketCombinations,
-  shacketInners, shacketOuters, validOutfit, wardrobe } from '../src/wardrobe';
+  shacketInners, shacketInnersFor, shacketOuters, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts } from '../src/fashion';
 import { fashionReview, fashionReviewIfAvailable } from '../src/fashion-score';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
@@ -53,12 +53,9 @@ import { wardrobeCounts } from './wardrobe-counts';
 import { pleatedJoggerIds } from '../src/pleated-jogger-data';
 import { konohaLeafId } from '../src/konoha-leaf-data';
 import oliveCheck from '../src/olive-check-style.json';
+import { solidOversizedTees } from '../src/solid-oversized-tees';
 
 const look: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' };
-const expectedOpenCount = shacketOuters().reduce((count, outer) => count + (outer.id === oliveCheck.garment.id
-  ? oliveCheck.innerIds.filter(id => wardrobe.some(piece => piece.id === id)).length
-  : outer.id === blueIvory.id ? blueIvory.innerIds.length * wardrobe.filter(blueIvoryBottom).length
-  : shacketInners().length * shacketBottoms().length), 0);
 
 describe('owned full-sleeve outerwear domain', () => {
   it('uses a distinct canonical ordered identity and leaves historical defaults intact', () => {
@@ -76,13 +73,29 @@ describe('owned full-sleeve outerwear domain', () => {
     expect(outfitKey({ topId: 'white-tee', bottomId: 'black-cargos', shortSleeveColor: 'charcoal' })).toBe('white-tee--black-cargos--charcoal');
   });
 
-  it('limits the first style to its currently owned smooth crews and five actual trousers', () => {
-    expect(shacketInners().map(inner => inner.id)).toEqual([...style.innerIds, konohaLeafId].filter(id => wardrobe.some(g => g.id === id)));
-    expect(shacketBottoms().map(bottom => bottom.id)).toEqual([...style.bottomIds,
-      ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id), ...pleatedJoggerIds]);
-    expect(shacketCombinations()).toHaveLength(expectedOpenCount);
-    expect(shacketCombinations().every(validOutfit)).toBe(true);
-    expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(shacketCombinations());
+  it('adds the solid tees under ordinary open shackets without widening either checked shacket contract', () => {
+    const fullSleeveIds = [...style.innerIds, konohaLeafId].filter(id => wardrobe.some(g => g.id === id));
+    const solidTeeIds = solidOversizedTees.map(tee => tee.id);
+    const ordinaryBottomIds = [...style.bottomIds,
+      ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id), ...pleatedJoggerIds];
+    expect(shacketInners().map(inner => inner.id)).toEqual(fullSleeveIds);
+    expect(shacketBottoms().map(bottom => bottom.id)).toEqual(ordinaryBottomIds);
+    const expected = shacketOuters().flatMap(({ id: outerId }) => {
+      const restriction = outerId === oliveCheck.garment.id ? oliveCheck : outerId === blueIvory.id ? blueIvory : null;
+      const innerIds = restriction ? fullSleeveIds.filter(id => restriction.innerIds.includes(id)) : [...fullSleeveIds, ...solidTeeIds];
+      const bottomIds = restriction === oliveCheck ? oliveCheck.bottomIds
+        : restriction === blueIvory ? wardrobe.filter(blueIvoryBottom).map(bottom => bottom.id) : ordinaryBottomIds;
+      expect(shacketInnersFor(outerId).map(inner => inner.id)).toEqual(innerIds);
+      if (restriction) {
+        expect(solidTeeIds.some(topId => validOutfit({ ...look, topId, outerId }))).toBe(false);
+      }
+      return innerIds.flatMap(topId => bottomIds.map(bottomId => ({ topId, outerId, bottomId })));
+    });
+    const openOutfits = shacketCombinations();
+    expect(openOutfits).toEqual(expected);
+    expect(openOutfits.filter(({ topId }) => solidTeeIds.includes(topId))).toHaveLength(650);
+    expect(openOutfits.every(validOutfit)).toBe(true);
+    expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(openOutfits);
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
       expect(validOutfit({ ...look, topId })).toBe(false);
     }
@@ -147,7 +160,7 @@ describe('owned full-sleeve outerwear domain', () => {
     const direction = fashionDirections.find(candidate => candidate.id === 'autumn-shacket')!;
     expect(direction.overviewArt?.name).toBe('styles/shacket-autumn-coffee');
     expect(direction.variants.map(variant => variant.id)).toEqual(['shacket-cargo', 'shacket-denim', 'shacket-pleated']);
-    expect(fashionShirts(direction)).toEqual(shacketInners());
+    expect(fashionShirts(direction)).toEqual(shacketInnersFor(style.outerId));
     for (const variant of direction.variants) {
       expect(variant.outfit.topId).toBe('white-tee');
       expect(fashionOutfit(variant, true, 'cloud-white')).toEqual(variant.outfit);

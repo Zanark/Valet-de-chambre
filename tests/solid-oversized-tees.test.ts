@@ -1,0 +1,174 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import products from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
+import { combinationRequest } from '../src/collection-builder';
+import { editorialPath, editorialRevision } from '../src/editorial-assets';
+import { fashionReviewIfAvailable } from '../src/fashion-score';
+import { garmentImageName } from '../src/garment-art';
+import { initialLife, rateOutfit, validateLife } from '../src/life';
+import { boardForOutfit } from '../src/outfit-boards';
+import { outfitCatalogue } from '../src/outfit-catalogue';
+import { photographicPreviewPending, photoTemplateFor } from '../src/outfit-template';
+import { getGarment, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
+
+const midBlue = 'mid-blue-solid-oversized-tee';
+const skyBlue = 'sky-blue-solid-oversized-tee';
+const teeIds = [
+  'blush-beige-solid-oversized-tee', skyBlue, 'light-grey-solid-oversized-tee', 'olive-solid-oversized-tee',
+  'brown-ringer-oversized-tee', 'navy-ringer-oversized-tee', 'anthracite-grey-solid-oversized-tee',
+  'sand-solid-oversized-tee', midBlue, 'algae-green-solid-oversized-tee',
+];
+const isBatchTee = (id: string | undefined) => id !== undefined && teeIds.includes(id);
+const teeTokens = new Set(teeIds.map(id => `owned-${id}`));
+const ordinaryBottoms = [
+  'blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans',
+  'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'indigo-cargo-jeans',
+  'beige-pleated-joggers', 'black-pleated-joggers', 'navy-blue-pleated-joggers',
+  'olive-green-pleated-joggers', 'brown-pleated-joggers', 'grey-pleated-joggers',
+];
+const carpenterBottoms = [
+  'reddish-brown-carpenter-jeans', 'olive-green-carpenter-jeans', 'blue-grey-carpenter-jeans', 'deep-black-carpenter-jeans',
+];
+const crewInners = [
+  'charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'grey-ribbed',
+  'light-blue-long-sleeve', 'camel-ribbed', 'charcoal-ribbed', 'olive-green-ribbed', 'baby-pink-long-sleeve', 'navy-blue-long-sleeve',
+];
+const henleyInners = ['brown-waffle', 'black-henley', 'maroon-henley', 'green-henley', 'white-henley'];
+const shackets = [
+  'navy-corduroy-shacket', 'black-corduroy-shacket', 'blue-denim-shacket', 'red-grey-checked-shacket', 'grey-red-checked-shirt',
+];
+const excludedShackets = ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'];
+
+const identity = (ids: string[], hem: ReturnType<typeof outfitTuck>, key: string) => `${ids.join('--')}--${hem ?? 'layered'}: ${key}`;
+const expected = teeIds.flatMap(tee => [
+  ...[...ordinaryBottoms, ...carpenterBottoms].flatMap(bottom => [
+    identity([tee, bottom], 'untucked', `${tee}--${bottom}`),
+    identity([tee, bottom], 'tucked', `${tee}--${bottom}--tucked`),
+  ]),
+  ...ordinaryBottoms.flatMap(bottom => [...crewInners, ...henleyInners].map(inner =>
+    identity([inner, tee, bottom], null, `${inner}--${bottom}--owned-${tee}`))),
+  ...carpenterBottoms.flatMap(bottom => crewInners.map(inner =>
+    identity([inner, tee, bottom], null, `${inner}--${bottom}--owned-${tee}`))),
+  ...shackets.flatMap(outer => ordinaryBottoms.map(bottom =>
+    identity([tee, outer, bottom], null, `${tee}--${bottom}--outer-${outer}`))),
+]);
+
+const looks = outfitCombinations().filter(look =>
+  isBatchTee(look.topId) || isBatchTee(look.outerId) || teeTokens.has(look.shortSleeveColor ?? ''));
+const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.some(isBatchTee));
+const productBase = 'editorial/garments/solid-oversized-v1';
+const hash = (path: string) => createHash('sha256').update(readFileSync(new URL(`../public/${path}`, import.meta.url))).digest('hex');
+
+function expectExactIdentities(actual: string[], label: string) {
+  const wanted = new Set(expected), seen = new Set(actual);
+  expect({
+    missing: expected.filter(key => !seen.has(key)).slice(0, 5),
+    unexpected: actual.filter(key => !wanted.has(key)).slice(0, 5),
+    duplicates: actual.length - seen.size,
+  }, label).toEqual({ missing: [], unexpected: [], duplicates: 0 });
+}
+
+describe('ten solid oversized tees', () => {
+  it('enumerates the exact 34 standalone, 269 Skater and 65 open-shacket looks per tee', () => {
+    expect(expected).toHaveLength(3680);
+    expectExactIdentities(looks.map(look => identity(outfitGarmentIds(look), outfitTuck(look), outfitKey(look))), 'selectable looks');
+    expect(recipes).toHaveLength(3680);
+    expectExactIdentities(recipes.flatMap(recipe => recipe.privateOutfitKeys.map(key =>
+      `${recipe.key}: ${key}`)), 'ordered board variants and private keys');
+
+    const invalid = teeIds.flatMap(topId => [
+      ...excludedShackets.map(outerId => ({ topId, outerId, bottomId: 'black-cargos' })),
+      ...carpenterBottoms.flatMap(bottomId => henleyInners.map(inner => ({
+        topId: inner, bottomId, layered: true as const, shortSleeveColor: `owned-${topId}`,
+      }))),
+      { topId, bottomId: 'black-cargo-joggers' },
+      { topId, outerId: 'navy-corduroy-shacket', bottomId: 'black-cargos', tuck: 'untucked' },
+      { topId, outerId: 'navy-corduroy-shacket', bottomId: 'deep-black-carpenter-jeans' },
+    ]);
+    expect(invalid.filter(validOutfit)).toEqual([]);
+  });
+
+  it('uses the existing hash-bound product rasters and keeps older similar colors separate', () => {
+    expect(products.garments.map(row => row.id).sort()).toEqual([...teeIds].sort());
+    for (const { id, name, bodyColor, editions } of products.garments) {
+      expect(wardrobe.filter(garment => garment.id === id)).toHaveLength(1);
+      expect(getGarment(id)).toMatchObject({ name, color: bodyColor, category: 'top', model: 'short-sleeve', neckline: 'crew', size: null });
+      expect(getGarment(id).texture).toBeUndefined();
+      const active = garmentImageName(id);
+      expect(active).toBe(`garments/outlined/${id}`);
+      for (const [route, edition] of [[`garments/${id}`, editions.product],
+        [`garments/transparent/${id}`, editions.transparent], [active, editions.outlined]] as const) {
+        expect(editorialPath(route)).toBe(`${productBase}/${edition.path}`);
+        expect(editorialRevision(route)).toBe(edition.sha256.slice(0, 12));
+        expect(hash(editorialPath(route))).toBe(edition.sha256);
+      }
+    }
+
+    for (const [token, id] of [
+      ['navy-blue', 'navy-half-sleeve'], ['warm-sand', 'sand-half-sleeve'], ['light-olive', 'olive-half-sleeve'],
+    ] as const) {
+      const legacy: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', layered: true, shortSleeveColor: token };
+      expect(validOutfit(legacy)).toBe(true);
+      expect(outfitKey(legacy)).toBe(`white-tee--black-cargos--${token}`);
+      expect(outfitGarmentIds(legacy)).toEqual(['white-tee', id, 'black-cargos']);
+      expect(editorialPath(garmentImageName(id))).not.toContain('solid-oversized-v1');
+    }
+  });
+
+  it('resolves reusable photographic masks, without borrowing an editorial or a legacy fashion score', () => {
+    const trimColors = new Map(products.garments.map(product => [product.id, product.contrastTrim]));
+    const trimAssets = new Map<string, string>();
+    const invalidTemplates = recipes.filter(recipe => {
+      if (!recipe.supportedByApp || !recipe.outfit || recipe.images || photographicPreviewPending(recipe)) return true;
+      const role = isBatchTee(recipe.garmentIds[0]) ? 'top' : 'outer';
+      const color = trimColors.get(recipe.garmentIds[role === 'top' ? 0 : 1]);
+      const base = photoTemplateFor(recipe);
+      const trim = base.contrastTrim;
+      if (trim) trimAssets.set(trim.path, trim.sha256);
+      return base.fixedPhotograph || !base.masks[role] || !base.masks.bottom
+        || (color ? trim?.color !== color || trim.role !== role : trim !== undefined);
+    }).map(recipe => recipe.key);
+    expect(invalidTemplates.slice(0, 5)).toEqual([]);
+    for (const [path, sha256] of trimAssets) expect(hash(path)).toBe(sha256);
+    expect(looks.filter(look => fashionReviewIfAvailable(look, false) !== null).slice(0, 5).map(outfitKey)).toEqual([]);
+  });
+
+  it('round-trips separate Mid blue ratings and exports one exact open-shacket request', () => {
+    const untucked: Outfit = { topId: midBlue, bottomId: 'black-cargos' };
+    const tucked: Outfit = { ...untucked, tuck: 'tucked' };
+    const layered: Outfit = { ...untucked, outerId: 'navy-corduroy-shacket' };
+    const state = initialLife();
+    rateOutfit(state, untucked, 2);
+    rateOutfit(state, tucked, 4);
+    rateOutfit(state, layered, 5);
+    rateOutfit(state, { ...untucked, topId: skyBlue }, 1);
+    rateOutfit(state, { ...untucked, topId: 'navy-half-sleeve' }, 3);
+    expect(validateLife(JSON.parse(JSON.stringify(state))).ratings).toEqual({
+      [`${midBlue}--black-cargos`]: 2,
+      [`${midBlue}--black-cargos--tucked`]: 4,
+      [`${midBlue}--black-cargos--outer-navy-corduroy-shacket`]: 5,
+      [`${skyBlue}--black-cargos`]: 1,
+      'navy-half-sleeve--black-cargos': 3,
+    });
+    expect(photoTemplateFor(boardForOutfit(tucked)!).photo).not.toBe(photoTemplateFor(boardForOutfit(untucked)!).photo);
+
+    const garmentIds = [midBlue, 'navy-corduroy-shacket', 'black-cargos'];
+    const key = `${midBlue}--black-cargos--outer-navy-corduroy-shacket`;
+    const site = 'https://example.com/Valet-de-chambre/';
+    const request = combinationRequest(garmentIds, site, '2026-12-26T00:00:00.000Z', layered);
+    expect(request.selection).toMatchObject({
+      garmentIds, matchedOutfitKey: key, requestedOutfitKey: key, layerOrder: garmentIds.slice(0, 2),
+      status: 'catalogued', outerId: 'navy-corduroy-shacket',
+    });
+    const { path, sha256 } = products.garments.find(row => row.id === midBlue)!.editions.outlined;
+    expect(request.selection.pieces[0].reference).toMatchObject({
+      repositoryPath: `public/${productBase}/${path}`,
+      url: `${site}${productBase}/${path}?v=${sha256.slice(0, 12)}`,
+    });
+    expect(request.template).toMatchObject({
+      garmentIds, approximate: true, generatedImageFiles: 0,
+      masks: { top: expect.any(String), bottom: expect.any(String) },
+    });
+  });
+});

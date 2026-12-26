@@ -1,5 +1,18 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The ten tees stopped being pictures on disk
+
+The first request stopped at preparing product pictures. This time the
+owner sent the ten tees back into the queue as ten separate tasks. Getting
+them into the wardrobe meant more than showing ten new thumbnails: the same
+tee could now be tucked, left out, layered over a long sleeve or worn under
+one of five open shackets. The two checked exceptions kept their own rules.
+
+The ringers made the layers visible in a different way. Under a shacket
+their ivory collar shows but the cuff bands disappear. The product board
+keeps both garments intact even where the model preview has to approximate
+them. See `vdc-ten-smooth-tees` in the living manuscript.
+
 ## 26 December 2026 - A white edge, not another photograph
 
 Two collared shirts needed a white edge that still let the background show

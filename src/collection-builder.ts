@@ -14,6 +14,7 @@ import { collaredShirtProductReferenceKind, fullButtonCollaredPreviewMetadata } 
 import { isGraphicTeeSelection, graphicTeeIds } from './graphic-tees-data';
 import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
+import { solidOversizedTee, solidOversizedTeeIn } from './solid-oversized-tees';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
@@ -24,7 +25,7 @@ for (const outfit of ownedLooks) {
   if (!(hasOutfitArtwork(outfit) || isGraphicTeeSelection(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
     || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id || outfit.bottomId === deepBlackJeansId
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
-    || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
+    || solidOversizedTeeIn(outfit) || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
   const group = matchableSets.get(key) ?? [];
   group.push(outfit);
@@ -119,6 +120,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
             revision: revision ?? null,
             kind: graphicTeeIds.has(garment.id)
               ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
+              : solidOversizedTee(garment.id) ? 'Recoloured, realistic garment-only product approximation from the prepared photo, not an actual garment photograph.'
               : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind(garment.id) : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
           },
         };
@@ -132,6 +134,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       ...(template.sleeves ? { sleeves: template.sleeves, availableSleeves: template.availableSleeves } : {}),
       ...(template.preserveTopPattern ? { preserveTopPattern: true } : {}),
       ...(template.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
+      ...(template.contrastTrim ? { contrastTrim: template.contrastTrim } : {}),
       approximate: true, limits: template.limits, generatedImageFiles: 0,
     } : null,
     privacy: 'Only these selected inventory details and illustrative reference paths are included. No personal photos, ratings, saved looks, diary or account data.',

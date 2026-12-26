@@ -539,6 +539,126 @@
     "garments/transparent/grey-floral-collared-shirt": {
       "path": "editorial/garments/grey-floral-collared-shirt-owner-v1.png",
       "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10"
+    },
+    "garments/blush-beige-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/blush-beige-solid-oversized-tee.webp",
+      "sha256": "abb2dc04886814fba58bf6747d863397d4327da144490c556acec090d92b76a7"
+    },
+    "garments/transparent/blush-beige-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/blush-beige-solid-oversized-tee.webp",
+      "sha256": "72fdc25f5fa84bd3608f47b0bee06bb348d74c9e256ea669ba6dc238273af030"
+    },
+    "garments/outlined/blush-beige-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/blush-beige-solid-oversized-tee.webp",
+      "sha256": "d457a9bc20956a8974a4db31e880a71124630e4161abb7b1e31e281e1a524005"
+    },
+    "garments/sky-blue-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/sky-blue-solid-oversized-tee.webp",
+      "sha256": "d8a53c51ba2ae866ee121d4a911b5c74b1b099cde09a6b3e16399c938559f285"
+    },
+    "garments/transparent/sky-blue-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/sky-blue-solid-oversized-tee.webp",
+      "sha256": "af000a255f2c795b5e1e7d1bb7de8ef04eaa6c53a9dbece0f9eb94c63f6402b5"
+    },
+    "garments/outlined/sky-blue-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/sky-blue-solid-oversized-tee.webp",
+      "sha256": "64c7662e00b71ce487340f4ba8b7e4b1582923bf4f10bdd1319d434d5fc09a0f"
+    },
+    "garments/light-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/light-grey-solid-oversized-tee.webp",
+      "sha256": "939170361d8090a39757e0d4004ec13ff6079f08023d35dd873fda22e6fd35d3"
+    },
+    "garments/transparent/light-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/light-grey-solid-oversized-tee.webp",
+      "sha256": "0c9e938309774a1f18004b19e0964ebb4a3ab6c42a5ef6d029c29fd9e2ba4b54"
+    },
+    "garments/outlined/light-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/light-grey-solid-oversized-tee.webp",
+      "sha256": "0da88ccc3f3345db32dba407bff70df9bf05cb40e5e279dd158841c298dcc170"
+    },
+    "garments/olive-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/olive-solid-oversized-tee.webp",
+      "sha256": "32cef75f72737d28662384f39ae72b0bab5fbfa039cfffc6298132f1cbd87a0c"
+    },
+    "garments/transparent/olive-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/olive-solid-oversized-tee.webp",
+      "sha256": "063ee3f2b08d829da73400ba9b42a06b1855ebe2b024123c0a7ce23b70b69aaf"
+    },
+    "garments/outlined/olive-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/olive-solid-oversized-tee.webp",
+      "sha256": "0e23605a3a750c0b7c502fecb2fd07c75956b7f9ca0d96df091aa43abfacca2b"
+    },
+    "garments/brown-ringer-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/brown-ringer-oversized-tee.webp",
+      "sha256": "08dd2daffe76a2fd884882fa643d6adb62bfd8600f2a987c07892e9832cb6fb2"
+    },
+    "garments/transparent/brown-ringer-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/brown-ringer-oversized-tee.webp",
+      "sha256": "c8a21a798416239d370f783a7c93de953554d3865c9bdb68ba2eec079f2cdd6a"
+    },
+    "garments/outlined/brown-ringer-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/brown-ringer-oversized-tee.webp",
+      "sha256": "263877b437eef4280ad5257fbb35df08e235fb56779ea740e8ef6af6651aec78"
+    },
+    "garments/navy-ringer-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/navy-ringer-oversized-tee.webp",
+      "sha256": "1e5f2d6cf2b0e21bdee7c01959a0244902a6f0bc1deb817959639962856c9200"
+    },
+    "garments/transparent/navy-ringer-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/navy-ringer-oversized-tee.webp",
+      "sha256": "9d54b2a944bb040a0d4916e9037bfc89c77942634bcbd4aa8575141fd827fbe2"
+    },
+    "garments/outlined/navy-ringer-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/navy-ringer-oversized-tee.webp",
+      "sha256": "6bd0e66d279cfe7603296f4b8f83decb0f794159d26e0d60bd99ed3b472bb7da"
+    },
+    "garments/anthracite-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/anthracite-grey-solid-oversized-tee.webp",
+      "sha256": "61b4e2d16c3c9b2e3710d281c373e0bd545e25dab23bb98d0a837eb34f1dc65a"
+    },
+    "garments/transparent/anthracite-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/anthracite-grey-solid-oversized-tee.webp",
+      "sha256": "a20cff6fd3730b753da333f0a224489e341938187c280243092f54b03ac63510"
+    },
+    "garments/outlined/anthracite-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/anthracite-grey-solid-oversized-tee.webp",
+      "sha256": "ae72112d8155df17e7d41f4207b490bda2380182682a7b6098bfaedd1b6fd8c1"
+    },
+    "garments/sand-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/sand-solid-oversized-tee.webp",
+      "sha256": "5a353543ac82106d7fd9230c725406bc49b0f3b05c2261eb2f55119ff5f793d4"
+    },
+    "garments/transparent/sand-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/sand-solid-oversized-tee.webp",
+      "sha256": "e31c54487caa6e55366d08658690636d259d7805a99d159600aa168734c5635e"
+    },
+    "garments/outlined/sand-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/sand-solid-oversized-tee.webp",
+      "sha256": "c0f3202899b88be140546ca2aa1f9fad38efc080c6ffc7b551d255bad0f36e6f"
+    },
+    "garments/mid-blue-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/mid-blue-solid-oversized-tee.webp",
+      "sha256": "d8d3f3c50065a4b980723d0e5e98d77eb3e14a197d4a00e88f67007df1b1792e"
+    },
+    "garments/transparent/mid-blue-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/mid-blue-solid-oversized-tee.webp",
+      "sha256": "69f0ca6dbb7ed52e2a3823d8ca42fe63e2f17d62f6f1113f1ad5a1c1ed27f610"
+    },
+    "garments/outlined/mid-blue-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/mid-blue-solid-oversized-tee.webp",
+      "sha256": "13ffa85f336ba22b461a18ddee619ae3dba6989eba6b8aa3925d766ec823c338"
+    },
+    "garments/algae-green-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/algae-green-solid-oversized-tee.webp",
+      "sha256": "02f0aa8674b0ce1f364c9c57529fd6c7b9391c6e6f11a314458f0502f074ab80"
+    },
+    "garments/transparent/algae-green-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/algae-green-solid-oversized-tee.webp",
+      "sha256": "3385c33f0b8d3b3c4dd5b55dfaace65875d176fff5a3a95b225242aa2c2f0e4b"
+    },
+    "garments/outlined/algae-green-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/algae-green-solid-oversized-tee.webp",
+      "sha256": "69a467bcfa7387a842f546c1227a70cc6ab490b03bc71c52d05e30ae3e7c797b"
     }
   },
   "receipts": [
@@ -558,6 +678,7 @@
     "public/editorial/garments/sources/oversized-checked-shackets-v3.json",
     "src/graphic-tees-products.json",
     "src/graphic-tees-ironed-products.json",
-    "src/graphic-tees-sticker-products.json"
+    "src/graphic-tees-sticker-products.json",
+    "public/editorial/garments/solid-oversized-v1/manifest.json"
   ]
 }

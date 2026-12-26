@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v245-white-sticker-corrections",
+  "edition": "v246-ten-smooth-tees",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T06:40:12.2266677+05:30",
-  "scopeNote": "Living source through the sticker correction's Snapshot trigger on 26 December 2026. Older entries retain their evidence cutoffs. No workflow result, complete qualification, public verification, owner appearance acceptance or frozen PDF is implied.",
+  "cutoff": "2026-12-26T07:42:53.0506228+05:30",
+  "scopeNote": "Living source through the local integration checks for the ten smooth tees on 26 December 2026. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "ten-smooth-tees",
+      "path": "TODO/158_SMOOTH_OVERSIZED_TEES.todo",
+      "description": "Reopened onboarding, product-only history, exact wardrobe choices, and the preview and Scoring boundaries."
+    },
     {
       "id": "white-sticker-corrections",
       "path": "TODO/157_WHITE_STICKER_CORRECTIONS.todo",
@@ -1161,6 +1166,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-ten-smooth-tees"],
+      "locator": "Owner's renewed request, acceptance criteria and completion evidence",
+      "note": "The original prepared artwork was kept. This batch adds exact selections and reused photo templates, not new dedicated editorials, personal ratings or a score ledger.",
+      "sourceId": "ten-smooth-tees"
+    },
     {
       "entryIds": ["vdc-white-sticker-corrections"],
       "locator": "Acceptance criteria, completion evidence and dated Snapshot trigger",
@@ -3139,6 +3150,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-ten-smooth-tees",
+      "when": "2026-12-26T07:05:28.214+05:30",
+      "heading": "The ten tees stopped being pictures on disk",
+      "paragraphs": [
+        "The first pass had stopped at the product pictures. The ten tees could be found in the repository, but not in the wardrobe. The owner asked to recover them and start one task per tee. The checks split cleanly along those ten identities; the wardrobe needed the results joined into one set of choices rather than ten new style pages.",
+        "A plain half sleeve could be worn on its own, over an inner in Skater, or beneath an ordinary open shacket. The two special checked shackets still called for full sleeves. The brown and navy ringers made the layering rule easy to see. Their standalone previews could keep the ivory at the neckline and cuffs, but under a shacket only the collar was visible. The board kept the actual pieces even when the preview retained the base photograph's trouser cut.",
+        "The new exact keys needed places to rate and export them, not guessed stars or a score borrowed from a different tee. The first combined run exposed what all those extra choices cost: downloading preferences was rebuilding catalogue data it already had. Reusing the published catalogue and indexing garment lookups brought the same local export under the unchanged test deadline. The Scoring planner recognised all 3,680 choices as new work. The original pictures, ratings and outfit identities did not have to move."
+      ],
+      "evidence": [{"sourceId": "ten-smooth-tees", "locator": "Owner's renewed request, acceptance criteria and completion evidence"}],
+      "capabilities": [
+        {"state": "verified", "text": "The exact build, 253 domain cases and 18 scoped browser checks passed, including one exact journey per tee and six rendered ringer routes."},
+        {"state": "limited", "text": "A broader browser run stopped on an old straight-fit jeans count. Scores remain pending in the independent Scoring Action; no dedicated editorials, live deployment verification or new frozen PDF are claimed."}
+      ]
+    },
     {
       "id": "vdc-white-sticker-corrections",
       "when": "2026-12-26T06:40:12.2266677+05:30",

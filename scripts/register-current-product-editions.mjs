@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 export function registerCurrentProducts(root, garments, revisions, additions = new Set()) {
   const publicRoot = resolve(root, 'public');
-  const sourceFor = garment => garment.generatedBlank ?? garment.editions.native ?? garment.editions.opaque ?? garment.editions.product;
+  const sourceFor = garment => garment.sourceEdition ?? garment.generatedBlank ?? garment.editions.native ?? garment.editions.opaque ?? garment.editions.product;
   const verify = edition => {
     const path = resolve(publicRoot, edition.path);
     if (!path.startsWith(publicRoot + sep)
@@ -35,7 +35,7 @@ export function registerCurrentProducts(root, garments, revisions, additions = n
         && !historical.some(entry => entry.id === previous.id && entry.path === previous.path && entry.sha256 === previous.sha256)) {
         historical.push(previous);
       }
-      const { editions: _, width: _width, height: _height, generatedBlank, ...metadata } = garment;
+      const { editions: _, width: _width, height: _height, generatedBlank, sourceEdition: _source, ...metadata } = garment;
       manifest.garments[index < 0 ? manifest.garments.length : index] = {
         ...metadata, ...edition,
         ...(generatedBlank ? { generatedBlank: { ...generatedBlank, path: assetPath(generatedBlank) } } : {}),
@@ -70,12 +70,48 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const read = filename => JSON.parse(readFileSync(resolve(root, filename), 'utf8'));
   const graphic = read(resolve('src', 'graphic-tees-sticker-products.json'));
   const collared = read(resolve('src', 'collared-shirts-products.json'));
-  const only = process.argv[2];
-  if (process.argv.length > 3 || only && !only.startsWith('--only=')) throw new Error('Expected --only=<garment-id>.');
-  const all = [...graphic.garments, ...collared.garments];
-  const garments = only ? all.filter(garment => garment.id === only.slice('--only='.length)) : all;
-  if (!garments.length) throw new Error(`Unknown current garment: ${only}`);
-  const files = registerCurrentProducts(root, garments, read(resolve('src', 'garment-product-revisions.json')).assets,
-    new Set([...graphic.additions, ...(collared.additions ?? [])]));
+  const target = process.argv[2];
+  if (process.argv.length > 3 || target && target !== '--solid-oversized' && !target.startsWith('--only=')) {
+    throw new Error('Expected --only=<garment-id> or --solid-oversized.');
+  }
+  const revisionPath = resolve('src', 'garment-product-revisions.json');
+  const revisionText = readFileSync(revisionPath, 'utf8');
+  const revisions = JSON.parse(revisionText);
+  const solidPath = 'editorial/garments/solid-oversized-v1';
+  const prepared = read(resolve('public', solidPath, 'manifest.json'));
+  const sourceEdition = {
+    path: 'editorial/garments/transparent/navy-half-sleeve.webp', sha256: prepared.source.sha256,
+    width: 600, height: 800, method: 'Retained smooth garment-only photographic source',
+  };
+  const solid = prepared.garments.map(({ id, editions }) => ({
+    id, revision: 'solid-oversized-v1', method: prepared.method,
+    limits: 'Approximate garment-only reference. Colours, fabric, geometry and fit are not exact.',
+    sourceEdition,
+    editions: Object.fromEntries(Object.entries({ opaque: editions.product, transparent: editions.transparent, outlined: editions.outlined })
+      .map(([kind, edition]) => [kind, { ...edition, path: `${solidPath}/${edition.path}` }])),
+  }));
+  const activate = target === '--solid-oversized';
+  if (activate) {
+    const { readOwnedInventory } = await import('./read-owned-inventory.mjs');
+    const owned = new Map(readOwnedInventory(root).map(garment => [garment.id, garment]));
+    for (const { id, editions } of solid) {
+      if (owned.get(id)?.model !== 'short-sleeve') throw new Error(`Prepared product is not an installed half sleeve: ${id}`);
+      for (const [kind, { path, sha256 }] of Object.entries(editions)) {
+        revisions.assets[`garments/${kind === 'opaque' ? '' : `${kind}/`}${id}`] = { path, sha256 };
+      }
+    }
+    const receipt = `public/${solidPath}/manifest.json`;
+    if (!revisions.receipts.includes(receipt)) revisions.receipts.push(receipt);
+  }
+  const activeSolid = solid.filter(garment => revisions.assets[`garments/outlined/${garment.id}`]);
+  const all = [...graphic.garments, ...collared.garments, ...activeSolid];
+  const garments = activate ? activeSolid : target ? all.filter(garment => garment.id === target.slice('--only='.length)) : all;
+  if (!garments.length) throw new Error(`Unknown current garment: ${target}`);
+  const files = registerCurrentProducts(root, garments, revisions.assets,
+    new Set([...graphic.additions, ...(collared.additions ?? []), ...activeSolid.map(garment => garment.id)]));
+  if (activate) {
+    const ending = revisionText.includes('\r\n') ? '\r\n' : '\n';
+    writeFileSync(revisionPath, (JSON.stringify(revisions, null, 2) + '\n').replace(/\n/g, ending));
+  }
   console.log(`Registered ${garments.length} current product identities in ${files.length} manifests; historical rows and image bytes retained.`);
 }

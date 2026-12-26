@@ -1043,6 +1043,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVKD8s",
       "bodyHash": "cdc8f7a2f152da300c51009e8fce9485f06c717184a7594724a772e016374a78",
       "status": "In Progress"
+    },
+    "158_SMOOTH_OVERSIZED_TEES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/157",
+      "number": 157,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVKcFA",
+      "bodyHash": "42cdd0001a325194ffb08c1d261f323cc310bfe9e6b4d725b46048de554f3b78",
+      "status": "In Progress"
     }
   },
   "project": {

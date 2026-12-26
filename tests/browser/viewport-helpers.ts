@@ -1,6 +1,17 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { initialLife, type LifeState } from '../../src/life';
 import { outfitCombinations, outfitKey } from '../../src/wardrobe';
+import outlinedProducts from '../../public/editorial/garments/outlined/manifest.json' with { type: 'json' };
+
+const outlinedProductsById = new Map(outlinedProducts.garments.map(edition => [edition.id, edition]));
+
+export function expectedOutlinedProduct(id: string, pageUrl: string) {
+  const image = outlinedProductsById.get(id);
+  if (!image) throw new Error(`No current outlined product for ${id}.`);
+  const url = new URL(image.path, new URL('/Valet-de-chambre/editorial/garments/outlined/', pageUrl));
+  url.searchParams.set('v', image.sha256.slice(0, 12));
+  return { image, url: url.href };
+}
 
 export async function enter(page: Page): Promise<void> {
   await page.getByRole('link', { name: 'OPEN THE ISSUE' }).click();

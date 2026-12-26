@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { garmentCollectionType } from '../src/collection-filters';
-import { describeOutfit, getGarment, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitUsesReference, shacketOuters, sweatshirtCombinations, validOutfit, type Outfit } from '../src/wardrobe';
+import { describeOutfit, getGarment, hasOutfitArtwork, outfitCombinations, outfitEditorialTitle, outfitGarmentIds, outfitKey, outfitUsesReference, shacketOuters, sweatshirtCombinations, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
 import { fashionReview, fashionReviewIfAvailable } from '../src/fashion-score';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { outfitTemplate, photoTemplateFor, photographicPreviewPending } from '../src/outfit-template';
@@ -18,6 +18,7 @@ import sweatshirtColours from '../src/sweatshirt-colours.json' with { type: 'jso
 import oliveMandarin from '../src/olive-mandarin-colour.json' with { type: 'json' };
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
+import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
 
 const entry = onboardedEntries.find(entry => entry.garment.id === 'indigo-cargo-jeans');
 describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
@@ -42,6 +43,14 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   const currentPending = new Map(currentEntries.flatMap(entry => Object.entries(entry.pendingRecommendations ?? {}))
     .filter(([key]) => key.split('--')[1] === bottomId));
   const currentKeys = [...currentAuthored.keys(), ...currentPending.keys()];
+  const solidTeeKeys = solidOversizedTees.flatMap<Outfit>(tee => [
+    { topId: tee.id, bottomId },
+    { topId: tee.id, bottomId, tuck: 'tucked' },
+    ...wardrobe.filter(inner => inner.model === 'long-sleeve' && inner.id !== konohaLeafId)
+      .map<Outfit>(inner => ({ topId: inner.id, bottomId, layered: true, shortSleeveColor: `owned-${tee.id}` })),
+    ...shacketOuters().filter(outer => outer.id !== blueIvoryCheckId && outer.id !== 'olive-black-checked-shacket')
+      .map(outer => ({ topId: tee.id, bottomId, outerId: outer.id })),
+  ]).map(outfitKey).sort();
   it('covers exactly every supported owned recipe without promoting historical references, joggers or old scores', () => {
     expect(entry!.garment).toMatchObject({ category: 'bottom', model: 'cargo', texture: 'denim', family: 'denim', size: null });
     expect(garmentCollectionType(entry!.garment)).toBe('cargo-jeans');
@@ -52,9 +61,9 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     expect(konohaKeys).toHaveLength(7);
     expect(new Set(looks.map(outfitKey))).toEqual(new Set([...Object.keys(entry!.compositions), ...addedKeys, ...sweatshirtKeys, ...cosplayKeys, ...konohaKeys, ...shirtKeys, ...checkedKeys]));
     expect(new Set(looks.map(outfitKey)).size).toBe(191 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length + shirtKeys.length + checkedKeys.length);
-    expect(endpoint.map(outfitKey).sort()).toEqual([...legacyKeys, ...currentKeys].sort());
+    expect(endpoint.map(outfitKey).sort()).toEqual([...legacyKeys, ...currentKeys, ...solidTeeKeys].sort());
     expect(new Set(endpoint.map(outfitKey)).size).toBe(endpoint.length);
-    for (const look of endpoint.filter(look => !legacyKeySet.has(outfitKey(look)))) {
+    for (const look of endpoint.filter(look => !legacyKeySet.has(outfitKey(look)) && !solidOversizedTeeIn(look))) {
       const key = outfitKey(look);
       const authored = currentAuthored.get(key);
       expect(validOutfit(look)).toBe(true);
@@ -96,7 +105,8 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     expect(validOutfit({ topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' })).toBe(true);
   });
   it('retains prospective board limits and routes every supported palette to the cargo photo, not invented denim geometry', () => {
-    const endpoint = outfitCatalogue().filter(group => group.variants[0].garmentIds.at(-1) === bottomId);
+    const endpoint = outfitCatalogue().filter(group => group.variants[0].garmentIds.at(-1) === bottomId
+      && !group.variants[0].garmentIds.some(solidOversizedTee));
     const groups = endpoint.filter(group => group.variants[0].garmentIds.every(id => legacyIds.has(id)));
     expect(groups).toHaveLength(181 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length + shirtGroups + checkedKeys.length);
     const variants = groups.flatMap(group => group.variants);
@@ -167,6 +177,23 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     const style = fashionDirections.find(style => style.id === 'grunge')!;
     expect(fashionOutfit(style.variants[0], false, 'cloud-white', bottomId))
       .toEqual({ topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' });
+  });
+  it('catalogues new solid-tee hems, Skater and open-shacket keys with distinct titles and defers assessments to Scoring', () => {
+    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe =>
+      recipe.garmentIds.at(-1) === bottomId && recipe.garmentIds.some(solidOversizedTee));
+    expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(solidTeeKeys);
+    expect(recipes).toHaveLength(solidTeeKeys.length);
+    const titles = recipes.map(recipe => {
+      expect(recipe.supportedByApp).toBe(true);
+      expect(recipe.images).toBeNull();
+      const look = recipe.outfit!;
+      expect(validOutfit(look) && !outfitUsesReference(look)).toBe(true);
+      expect(fashionReviewIfAvailable(look, false)).toBeNull();
+      const title = outfitEditorialTitle(look);
+      expect(title).toContain(solidOversizedTeeIn(look)!.garment.name);
+      return title;
+    });
+    expect(new Set(titles).size).toBe(solidTeeKeys.length);
   });
   it('round-trips an independent exact rating, saved outfit and both exports with revisioned product references', () => {
     const outfit = { topId: 'white-tee', bottomId };

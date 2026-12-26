@@ -1,0 +1,25 @@
+# Onboard ten smooth oversized half sleeves
+
+Status: IN_PROGRESS
+Milestone: The ten prepared products are now owned wardrobe entries with 3,680 supported variants. The exact build, all 253 domain tests and all ten exact-ID browser journeys passed. Scoring and the live release remain separate.
+Dependencies: The 30 prepared product rasters from `16a2f8bd3b8833e8b4311473797342d1781c175e`, current Oversized Half Sleeve and Skater recipes, and the five ordinary open shackets.
+Purpose: Activate the ten previously supplied plain tees without changing the construction of the waffle tees or loosening the two special checked shacket rules.
+Tasks:
+- [x] Recover all ten owner-supplied identities and split product verification into ten separate tasks.
+- [x] Register the existing 30 product images with current revision aliases, preserving historical URLs and both ringers' ivory trim.
+- [x] Add standalone and layered routes, garment boards, templates, rating identities and both exports.
+- [x] Check all 3,680 new keys against the independent Fashion Scoring plan, without copying or authoring scores here.
+- [x] Verify the exact candidate, the ten standalone and open-shacket journeys, and the six rendered ringer routes.
+- [ ] Record the source push and Snapshot trigger in the private run receipt; do not monitor Snapshot.
+Acceptance criteria:
+- Blush beige, sky blue, light grey, olive, brown ringer, navy ringer, anthracite grey, sand, mid blue and algae green are smooth oversized crew tees. Size and fibre remain unknown.
+- Each has 34 standalone, 269 Skater and 65 ordinary open-shacket choices. The two specially restricted checked shackets still require full sleeves; no cargo-jogger or costume option is added.
+- Product references retain the white sticker outlines. The two ringer templates preserve ivory collars and visible cuff bands without recolouring unmasked pixels. A preview is not a new dedicated editorial or an exact fit photograph.
+- Existing keys, existing editorials, private photo overrides, personal ratings and saved records remain compatible.
+Completion evidence: The catalogue has 111 garments and 3,680 new exact keys. All new keys have a photographic template route; existing 5,041 private keys and 57 dedicated previews are unchanged. Both exports retain independent styling keys, and all 736 ringer variants carry the appropriate trim metadata. Six rendered canvases left all pixels outside the garment masks unchanged. The Fashion Scoring planner identified all 3,680 as eligible; its default batch selects 24. No fashion reviews or dedicated editorials are added. An additional browser run passed 11 related checks before it stopped on a stale straight-fit jeans count (expected two; the existing inventory has three).
+Completion log:
+- 2026-12-25 - The owner supplied ten smooth tees for the existing Oversized Half Sleeve style, including two ivory-trim ringers. The first pass was limited to preparing artwork; it did not activate inventory.
+- 2026-12-26T07:05:28.214+05:30 - The owner asked to resume onboarding in ten separate tasks. Product verification ran separately for each tee; the common source integration joins the ten results without multiplying the style cards.
+- 2026-12-26T07:42:53.0506228+05:30 - Exact source passes 253 domain tests and 18 focused Edge checks. The first domain run exposed slow repeated catalogue work and stale fixture endpoints. The corrected candidate reuses published catalogue coverage and indexed garment lookups, retaining byte-identical tested export metadata. In one paired local probe, the cold preference export went from 5.32 s to 1.43 s. Test deadlines did not change.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/157

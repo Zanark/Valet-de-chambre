@@ -3,6 +3,7 @@ import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' 
 import mandarinStyle from '../src/mandarin-style.json' with { type: 'json' };
 import coloredStyle from '../src/colored-shirts-style.json' with { type: 'json' };
 import { deepBlackCarpenterEntries, deepBlackCarpenterProduct } from '../src/deep-black-carpenter-data';
+import { solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
 
 const id = deepBlackCarpenterProduct.id;
 const rows = deepBlackCarpenterEntries[0].compositions;
@@ -83,7 +84,13 @@ describe('deep-black carpenter authored slice', () => {
         ...domain.mandarinCombinations(),
         ...domain.coloredShirtCombinations().filter(look => look.topId === coloredStyle.garment.id)]
         .filter(look => look.bottomId === id);
-      const keys = looks.map(domain.outfitKey);
+      const newKeys = looks.filter(solidOversizedTeeIn).map(domain.outfitKey);
+      const expectedNew = solidOversizedTees.flatMap(top => [
+        `${top.id}--${id}`, `${top.id}--${id}--tucked`,
+        ...contract.innerIds.map(inner => `${inner}--${id}--owned-${top.id}`),
+      ]);
+      expect(newKeys.sort()).toEqual(expectedNew.sort());
+      const keys = looks.filter(look => !solidOversizedTeeIn(look)).map(domain.outfitKey);
       expect(keys.sort()).toEqual(Object.keys(rows).sort());
       expect(looks.every(domain.validOutfit)).toBe(true);
       const canonical = keys.map(key => key.replace(/--reference$/, '--charcoal'));

@@ -647,13 +647,14 @@ See [Config sync](WEBSITE-AUTOMATION.md#config-sync-published-prices-and-product
   did not run onboarding, testing or deployment. "Images pushed" meant
   repository bytes, not public product cards. There is no
   `onboarding/requests/...` packet for that image set in the commit.
-- **What would happen next, if authorized:** Feed the product images into
-  the chosen intake; add those IDs to the live wardrobe; implement and
-  enumerate the requested tee-under-shacket compatibility and honest
-  preview/trim routes; supply judgments if enabled; qualify and publish via
-  the chosen lane. No combinations or scores for these ten are implied by
-  the artwork. Even if a later build copies the files to Pages, the images
-  don't become wardrobe items merely because the URLs exist.
+- **What happened when the owner resumed onboarding:** Ten separate tasks
+  checked the prepared editions. The common integration registers the same
+  30 files and adds the ten owned IDs to Oversized Half Sleeve, Skater, and the
+  five ordinary open shackets. Two restricted checked shackets still require
+  full sleeves. The 3,680 exact choices get boards, photographic templates,
+  separate private keys and both exports; no fresh dedicated editorial or
+  inherited fashion score is part of the batch. See [the activation
+  workstream](../TODO/158_SMOOTH_OVERSIZED_TEES.todo) for evidence.
 
 ## Review agenda: what to move first
 

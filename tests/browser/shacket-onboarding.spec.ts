@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { wardrobe, shacketOuters } from '../../src/wardrobe';
+import { wardrobe, shacketInnersFor, shacketOuters } from '../../src/wardrobe';
 import { blueIvoryCheckId } from '../../src/blue-ivory-check';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import shacketCrop from '../../src/shacket-photo-crop.json' with { type: 'json' };
@@ -53,8 +53,7 @@ for (const width of [1440, 390]) {
     const card = family.locator(`button.style-card[data-use-style="${style}"]`);
     const options = await inner.locator('option').evaluateAll(elements => elements.map(element => (element as HTMLOptionElement).value));
     expect(options).toContain('white-tee');
-    expect(options.every(id => ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee',
-      'light-blue-long-sleeve', 'baby-pink-long-sleeve', 'navy-blue-long-sleeve', 'konoha-leaf-long-sleeve'].includes(id))).toBe(true);
+    expect(options.sort()).toEqual(shacketInnersFor(outer).map(garment => garment.id).sort());
     await inner.selectOption('white-tee');
     if (olive) {
       await expect(bottom.locator('option')).toHaveCount(1);
@@ -64,6 +63,9 @@ for (const width of [1440, 390]) {
       await expect(family.locator('label:not([hidden]) > [data-gallery-sleeves]')).toHaveCount(0);
       await bottom.selectOption('blue-jeans');
       await expect(card).toHaveAttribute('data-outfit-key', `white-tee--blue-jeans--outer-${outer}`);
+      await inner.selectOption('sand-solid-oversized-tee');
+      await expect(card).toHaveAttribute('data-outfit-key', `sand-solid-oversized-tee--blue-jeans--outer-${outer}`);
+      await inner.selectOption('white-tee');
       await bottom.selectOption('black-cargos');
     }
     await expect(family.locator('.style-card')).toHaveCount(1);

@@ -1,9 +1,9 @@
 import { wardrobeCounts } from '../wardrobe-counts';
 import { expect, test } from '@playwright/test';
-import { boardCard, bounds, enter, setTheme } from './viewport-helpers';
+import { boardCard, bounds, enter, expectedOutlinedProduct, setTheme } from './viewport-helpers';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 
-test('all355 combination boards decode every exact garment using only21 reusable raster resources', { tag: '@onboarding-inventory' }, async ({ page }) => {
+test('every outfit board decodes exactly its registered reusable garment rasters', { tag: '@onboarding-inventory' }, async ({ page }) => {
   test.setTimeout(120000);
   await page.goto('./'); await enter(page);
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
@@ -38,24 +38,25 @@ test('all355 combination boards decode every exact garment using only21 reusable
     }
     return results;
   });
+  const expectedProducts = new Map([...new Set(boards.flatMap(board => board.pieces))].map(id =>
+    [id, expectedOutlinedProduct(id, page.url())]));
+  const failures: string[] = [];
   for (const board of boards) {
-      expect(keys.has(board.key)).toBe(false); keys.add(board.key);
-      expect(board.pieces.join('--')).toBe(board.key.replace(/--(?:tucked|untucked|layered)$/, ''));
-      expect(board.images).toHaveLength(board.pieces.length);
-      for (const [position, image] of board.images.entries()) {
-        const id = board.pieces[position];
-        expect(image.src).toContain(id === 'pink-clay-sweatshirt' ? `/editorial/garments/revisions/${id}-light-v3-outlined.webp`
-          : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(id) ? `/editorial/garments/revisions/${id}-oversized-open-v3-outlined.webp`
-          : id === 'reddish-brown-carpenter-jeans' ? `/editorial/garments/revisions/${id}-relaxed-v2-outlined.webp`
-          : id === 'olive-green-mandarin-collar-shirt' ? `/editorial/garments/revisions/${id}-full-button-v3-outlined.webp`
-          : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',
-            'pink-oversized-hoodie', 'green-oversized-hoodie', 'light-blue-oversized-hoodie'].includes(id)
-            ? `/editorial/garments/revisions/${id}-clean-v2-outlined.webp`
-            : `/editorial/garments/outlined/${id}.webp`);
-        expect([image.width, image.height]).toEqual([600, 800]);
-        resources.add(image.src);
+    if (keys.has(board.key)) failures.push(`Duplicate board: ${board.key}`);
+    keys.add(board.key);
+    if (board.pieces.join('--') !== board.key.replace(/--(?:tucked|untucked|layered)$/, '')) {
+      failures.push(`Incorrect piece order: ${board.key}`);
+    }
+    if (board.images.length !== board.pieces.length) failures.push(`Incorrect image count: ${board.key}`);
+    for (const [position, image] of board.images.entries()) {
+      const expected = expectedProducts.get(board.pieces[position]);
+      if (!expected || image.src !== expected.url || image.width !== expected.image.width || image.height !== expected.image.height) {
+        failures.push(`Incorrect raster: ${board.key} piece ${position + 1} (${image.src}, ${image.width}x${image.height})`);
+      }
+      resources.add(image.src);
     }
   }
+  expect(failures.slice(0, 10)).toEqual([]);
   expect(keys.size).toBe(wardrobeCounts.groups); expect(resources.size).toBe(wardrobeCounts.garments);
   await page.locator('#board-editorial').selectOption('available');
   await expect(page.locator('#boards-count')).toContainText(`${outfitCatalogue().filter(group => group.variants.some(variant => variant.images)).length} of ${wardrobeCounts.groups}`);

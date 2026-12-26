@@ -36,7 +36,7 @@ test('bounded domain concurrency preserves every stage, assertion selection and 
   assert.deepEqual(domainArgs('1'), normalArgs);
   assert.deepEqual(domainArgs().slice(2), ['--dir', 'tests', 'wardrobe.test.ts', 'life.test.ts', 'wardrobe-insights.test.ts', 'spending.test.ts',
     'graphic-tees.test.ts', 'graphic-tees-integration.test.ts', 'deep-black-straight-jeans.test.ts', 'sand-jogger-data.test.ts', 'deep-black-carpenter.test.ts', 'collared-shirts-data.test.ts', 'collared-shirts.test.ts',
-    'carpenter-extension.test.ts', 'mandarin-style.test.ts', 'colored-shirts.test.ts', 'olive-check-style.test.ts', 'outfit-preview.test.ts', 'style-selection.test.ts']);
+    'carpenter-extension.test.ts', 'mandarin-style.test.ts', 'colored-shirts.test.ts', 'olive-check-style.test.ts', 'outfit-preview.test.ts', 'style-selection.test.ts', 'solid-oversized-tees.test.ts']);
   assert.throws(() => domainArgs('3'));
   for (const workers of ['0', '3', '1.5', 'many']) {
     assert.throws(() => options(['--garment', 'konoha-leaf-long-sleeve', '--domain-workers', workers]));

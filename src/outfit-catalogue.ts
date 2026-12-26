@@ -3,7 +3,8 @@ import { outfitGarmentIds, type Outfit } from './wardrobe';
 import { standaloneCosplayFor } from './standalone-cosplay';
 
 export const garmentCombinationKey = (look: Outfit): string => outfitGarmentIds(look).join('--');
-const variants = outfitImageCoverage().combinations;
+export const catalogueImageCoverage = outfitImageCoverage();
+const variants = catalogueImageCoverage.combinations;
 export type OutfitVariant = typeof variants[number];
 export type OutfitCombination = { key: string; variants: OutfitVariant[] };
 const groups = new Map<string, OutfitCombination>();

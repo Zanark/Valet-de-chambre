@@ -48,6 +48,8 @@ import { mauveJoggerEdition, mauveJoggerEntries, mauveJoggerId } from '../src/ma
 import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
 import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-straight-jeans-data';
 import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
+import { solidOversizedTeeIn } from '../src/solid-oversized-tees';
+import solidTeeProducts from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
 import { collaredShirtEntries, collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import graphicProducts from '../src/graphic-tees-sticker-products.json' with { type: 'json' };
@@ -608,7 +610,8 @@ describe('checked open cotton outers', () => {
   });
   it('preserves ordered open-layer identities and distinct reviewed products for each registered checked piece', () => {
     for (const id of ['red-grey-checked-shacket', 'grey-red-checked-shirt'].filter(id => wardrobe.some(g => g.id === id))) {
-      const looks = outfitCombinations().filter(look => look.topId !== konohaLeafId && look.outerId === id && look.bottomId !== 'indigo-cargo-jeans'
+      const looks = outfitCombinations().filter(look => look.topId !== konohaLeafId && !solidOversizedTeeIn(look)
+        && look.outerId === id && look.bottomId !== 'indigo-cargo-jeans'
         && getGarment(look.bottomId).model !== 'pleated-jogger');
       expect(looks).toHaveLength(48);
       expect(new Set(looks.map(outfitKey)).size).toBe(48);
@@ -636,7 +639,8 @@ describe('owned deep-black corduroy shacket', () => {
       'light-blue-long-sleeve', 'baby-pink-long-sleeve', 'navy-blue-long-sleeve']
       .flatMap(topId => ['blue-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans', 'indigo-cargo-jeans', 'deep-black-straight-jeans']
         .map(bottomId => `${topId}--${bottomId}--outer-${id}`));
-    const looks = outfitCombinations().filter(look => look.topId !== konohaLeafId && look.outerId === id && getGarment(look.bottomId).model !== 'pleated-jogger');
+    const looks = outfitCombinations().filter(look => look.topId !== konohaLeafId && !solidOversizedTeeIn(look)
+      && look.outerId === id && getGarment(look.bottomId).model !== 'pleated-jogger');
     expect(looks.map(outfitKey).sort()).toEqual(expected.sort());
     for (const look of looks) {
       expect(validOutfit(look)).toBe(true);
@@ -662,7 +666,8 @@ describe('owned blue denim shacket', () => {
       expect(outer).toMatchObject({ category: 'outerwear', model: 'shacket', texture: 'denim', family: 'denim', size: null });
       expect(outer.detail).toContain('60% polyester / 40% cotton');
       expect(outer.detail).toContain('per listing');
-      const looks = outfitCombinations().filter(look => look.topId !== konohaLeafId && look.outerId === outer.id && look.bottomId !== 'indigo-cargo-jeans'
+      const looks = outfitCombinations().filter(look => look.topId !== konohaLeafId && !solidOversizedTeeIn(look)
+        && look.outerId === outer.id && look.bottomId !== 'indigo-cargo-jeans'
         && getGarment(look.bottomId).model !== 'pleated-jogger');
       expect(looks).toHaveLength(48);
       expect(new Set(looks.map(outfitKey)).size).toBe(48);
@@ -1038,6 +1043,7 @@ describe('one garment combination with hem variants', () => {
       'full-tucked', 'full-untucked', 'henley-tucked', 'henley-untucked',
       'half-tucked', 'half-untucked', 'skater', 'skater-henley',
       'graphic-tees-standalone', 'graphic-tees-skater',
+      'ringer-tucked', 'ringer-untucked', 'ringer-skater',
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.model === 'shacket') ? ['shacket'] : []),
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.texture === 'checks') ? ['shacket-checks'] : []),
       ...(wardrobe.some(garment => garment.id === 'blue-denim-shacket') ? ['shacket-denim'] : []),
@@ -1416,6 +1422,8 @@ describe('realistic garment-only product assets', () => {
       const outline = outlined.garments.find(image => image.id === piece.id)!;
       const graphic = graphicProducts.garments.find(garment => garment.id === piece.id);
       const collared = collaredProducts.garments.find(garment => garment.id === piece.id);
+      const solid = solidTeeProducts.garments.find(garment => garment.id === piece.id);
+      const solidRoot = 'editorial/garments/solid-oversized-v1';
       const product = graphic ?? collared;
       const fixed = collared && 'fixedPhotograph' in collared && collared.fixedPhotograph;
       if (piece.id === floralCollaredShirtId) {
@@ -1434,8 +1442,17 @@ describe('realistic garment-only product assets', () => {
       const records = [entry, cutout, outline];
       for (const [index, kind] of (['opaque', 'transparent', 'outlined'] as const).entries()) {
         const record = records[index], directory = directories[index];
-        expectProductRaster(new URL(record.path, directory), record, !!collared && !fixed && kind !== 'opaque');
-        if (product) {
+        expectProductRaster(new URL(record.path, directory), record, (!!solid || !!collared && !fixed) && kind !== 'opaque');
+        if (solid) {
+          const edition = solid.editions[kind === 'opaque' ? 'product' : kind];
+          const path = `${solidRoot}/${edition.path}`;
+          expectMappedEdition(record, { ...edition, path }, directory);
+          const sourcePath = `editorial/garments/${solidTeeProducts.source.path.slice(3)}`;
+          expectMappedSource(record, { ...solidTeeProducts.source, path: sourcePath, width: 600, height: 800 }, manifests[index].sources, directory);
+          const alias = kind === 'opaque' ? `garments/${piece.id}` : `garments/${kind}/${piece.id}`;
+          expect(editorialPath(alias)).toBe(path);
+          expect(editorialRevision(alias)).toBe(record.sha256.slice(0, 12));
+        } else if (product) {
           const aliasDirectory = kind === 'opaque' ? '' : `${kind}/`;
           const alias = `garments/${aliasDirectory}${piece.id}`;
           const source = collared?.editions.native ?? product.editions.opaque;
@@ -1453,7 +1470,7 @@ describe('realistic garment-only product assets', () => {
         expect(collared.editions.opaque.path).toBe(`editorial/garments/${piece.id}-ironed-20261225.webp`);
         expect(collared.editions.transparent.path).not.toBe(collared.editions.outlined.path);
       }
-      if (!product) {
+      if (!product && !solid) {
         expect(entry.path).toBe(`${revisionStem ?? piece.id}.webp`);
         expect([entry.width, entry.height]).toEqual([600, 800]);
         expect(cutout.opaqueSourceSHA256).toBe(entry.sha256);
@@ -1472,6 +1489,7 @@ describe('realistic garment-only product assets', () => {
       }
       expect(editorialRevision(garmentImageName(piece.id))).toBe(outline.sha256.slice(0, 12));
       const productPath = product?.editions.outlined.path
+        ?? (solid && `${solidRoot}/${solid.editions.outlined.path}`)
         ?? `editorial/garments/${revisionStem ? `${revisionStem}-outlined` : `outlined/${piece.id}`}.webp`;
       expect(new URL(outline.path, directories[2]).href).toBe(new URL(`../public/${productPath}`, import.meta.url).href);
       expect(piece.reference.repositoryPath).toBe(`public/${productPath}`);
@@ -2319,7 +2337,7 @@ describe('Copilot-authored fashion reviews', () => {
     expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
     expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
     for (const look of looks) {
-      const deferred = actionPending.has(outfitKey(look));
+      const deferred = actionPending.has(outfitKey(look)) || Boolean(solidOversizedTeeIn(look));
       const review = deferred ? fashionReviewIfAvailable(look) : fashionReview(look);
       if (deferred) {
         expect(fashionReviewIfAvailable(look, false)).toBeNull();

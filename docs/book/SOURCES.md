@@ -985,6 +985,17 @@ without changing any keys or authored ledger values. The push at
 public proof, full suite or frozen edition was checked here. See
 `TODO/157_WHITE_STICKER_CORRECTIONS.todo` for the scoped candidate results.
 
+**S265 - Ten smooth tees and an outer-specific join (26 December 2026).**
+`src/solid-oversized-tees.ts` introduces ten stable garment IDs.
+`shacketInnersFor` in `src/wardrobe.ts` supplies the exact enumeration,
+validator, and pickers; two checked exceptions still require full sleeves.
+`photoTemplateFor` pairs the six source-bound `src/solid-ringer-masks.json`
+trim assets with their original garment masks. The 3,680 new keys resolve
+to templates, while 5,041 earlier private keys and 57 dedicated previews
+remain unchanged. The Scoring plan recognises all new keys but contributes
+no score values. See `TODO/158_SMOOTH_OVERSIZED_TEES.todo` for qualification
+and delivery scope.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

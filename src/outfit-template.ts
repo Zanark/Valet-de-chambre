@@ -19,12 +19,16 @@ import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { collaredPreviewLimit, fullButtonCollaredPreviewPending } from './collared-shirts-preview';
 import { graphicTeeArtwork, graphicTeePreviewIssue, graphicTeePreviewPending, graphicTeePreviewLimits, graphicTeeTemplateRoute } from './graphic-tees-preview';
 import { compositeGraphicPrint } from './graphic-print-composite';
+import { solidOversizedTee } from './solid-oversized-tees';
+import ringerMasks from './solid-ringer-masks.json' with { type: 'json' };
 
+type ContrastTrim = { role: 'top' | 'outer'; path: string; sha256: string; color: string };
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
+  contrastTrim?: ContrastTrim;
   sleeves?: 'straight' | 'rolled'; availableSleeves?: readonly ('straight' | 'rolled')[];
   constructionRepair?: { historicalPhoto: string; mask: string; maskSHA256: string; hiddenDrawcordMask: string; hiddenDrawcordMaskSHA256: string; generatedMasterPNG_SHA256: string };
   crop?: { x: number; y: number; width: number; height: number; sourceWidth: number; sourceHeight: number } };
-type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[] };
+type PreparedBase = { pixels: ImageData; masks: { role: 'top' | 'outer' | 'bottom'; pixels: Uint8ClampedArray; reference: number }[]; trim?: Uint8ClampedArray };
 const templates: Record<string, PhotoBase> = registeredTemplates;
 const variants = new Map(outfitCatalogue().flatMap(group => group.variants.map(variant => [variant.key, variant] as const)));
 const bases = new Map<string, Promise<PreparedBase>>();
@@ -49,6 +53,28 @@ export function photographicPreviewPending(recipe: OutfitVariant): boolean {
 }
 
 export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
+  const tee = solidOversizedTee(recipe.garmentIds[0]) ?? solidOversizedTee(recipe.garmentIds[1]);
+  if (!tee?.trim) return stylePhotoTemplateFor(recipe, sleeves);
+  if (!recipe.outfit || !recipe.supportedByApp) throw new Error('Ringer previews require a supported owned outfit.');
+  const underShacket = Boolean(recipe.outfit.outerId);
+  const skater = !underShacket && recipe.garmentIds.length === 3;
+  const role = skater ? 'outer' : 'top';
+  const bottom = getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]);
+  const trimKey = underShacket
+    ? bottom.model === 'jeans' ? 'shacket-jeans' : bottom.model === 'pleated-jogger' ? 'shacket-pleated' : 'shacket-cargo'
+    : skater ? 'skater' : recipe.hem === 'tucked' ? 'tucked' : 'untucked';
+  const base = underShacket ? stylePhotoTemplateFor(recipe, sleeves)
+    : templates[skater ? 'graphic-tees-skater' : recipe.hem === 'tucked' ? 'half-tucked-jeans' : 'graphic-tees-standalone'];
+  const { path, sha256, sourceMask } = ringerMasks[trimKey];
+  if (base.masks[role] !== sourceMask) throw new Error(`Ringer trim mask does not match the photographed garment: ${trimKey}.`);
+  const limits = underShacket
+    ? `${base.limits} The short-sleeve ringer is tucked beneath the open shacket. Only the visible ivory neckline is tinted; the shacket covers the tee's sleeve bands.`
+    : 'Reused fictional model photograph. Ivory collar and sleeve bands are tinted inside the tee mask. The selected bottom retains the base photograph’s pants cut, seams and pockets; use the garment board for its actual construction. Colours, fabric and fit are approximate; not a dedicated outfit editorial.';
+  return { ...base, family: underShacket ? base.family : `ringer-${trimKey}`,
+    contrastTrim: { role, path, sha256, color: tee.trim }, limits };
+}
+
+function stylePhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
   if (graphicTeePreviewPending(recipe)) throw new Error(graphicTeePreviewIssue(recipe)!);
   const top = getGarment(recipe.garmentIds[0]);
   const graphicRoute = graphicTeeTemplateRoute(recipe);
@@ -256,6 +282,7 @@ export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
   if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) return `<span class="template-construction-note">${oliveCheckStyle.limits}</span>`;
   if (recipe.garmentIds.includes(blueIvoryCheckId)) return `<span class="template-construction-note">${blueIvoryStyle.limits}</span>`;
+  if (recipe.garmentIds.some(id => solidOversizedTee(id)?.trim)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
   const notes = `${getGarment(recipe.garmentIds[0]).model === 'collared-popover-shirt'
       ? `<span class="template-construction-note">${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}</span>` : ''}
     ${recipe.garmentIds[0] === konohaLeafId
@@ -307,7 +334,8 @@ async function prepare(base: PhotoBase): Promise<PreparedBase> {
     if (!(reference > 0)) throw new Error(`Invalid ${role} photographic mask.`);
     return { role, pixels: mask.data, reference };
   }));
-  return { pixels: photo, masks };
+  const trim = base.contrastTrim ? (await pixels(base.contrastTrim.path, width, height)).data : undefined;
+  return { pixels: photo, masks, trim };
 }
 
 async function graphicPrintPixels(path: string, box: number[], width: number, height: number): Promise<ImageData> {
@@ -328,7 +356,7 @@ async function graphicPrintPixels(path: string, box: number[], width: number, he
 
 async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): Promise<void> {
   const base = photoTemplateFor(recipe, sleeves);
-  const cacheKey = `${base.photo}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}`;
+  const cacheKey = `${base.photo}|${base.masks.top ?? ''}|${base.masks.outer ?? ''}|${base.masks.bottom ?? ''}|${base.contrastTrim?.path ?? ''}`;
   let prepared = bases.get(cacheKey);
   if (!prepared) {
     prepared = prepare(base);
@@ -345,6 +373,8 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 
     const colour = getGarment(id).color;
     const colourScale = base.colourScale ?? .68;
     const target = [1, 3, 5].map(index => linear(parseInt(colour.slice(index, index + 2), 16) / 255) * colourScale);
+    const trimColor = base.contrastTrim?.role === mask.role ? base.contrastTrim.color : undefined;
+    const trimTarget = trimColor && [1, 3, 5].map(index => linear(parseInt(trimColor.slice(index, index + 2), 16) / 255) * colourScale);
     for (let offset = 0; offset < output.data.length; offset += 4) {
       const weight = mask.pixels[offset] / 255;
       if (!weight) continue;
@@ -354,8 +384,10 @@ async function draw(canvas: HTMLCanvasElement, recipe: OutfitVariant, sleeves?: 
       const pixelTarget = pattern
         ? [1, 3, 5].map(index => linear(parseInt(pattern.slice(index, index + 2), 16) / 255) * colourScale) : target;
       const shading = (luminance(source.pixels.data, offset) / mask.reference) ** .7;
+      const trimAmount = trimTarget && source.trim ? source.trim[offset] / 255 : 0;
       for (let channel = 0; channel < 3; channel++) {
-        const replacement = pixelTarget[channel] * shading / (1 + pixelTarget[channel] * (shading - 1));
+        const pigment = trimTarget ? pixelTarget[channel] * (1 - trimAmount) + trimTarget[channel] * trimAmount : pixelTarget[channel];
+        const replacement = pigment * shading / (1 + pigment * (shading - 1));
         output.data[offset + channel] = Math.round(source.pixels.data[offset + channel] * (1 - weight) + srgb(Math.max(0, Math.min(1, replacement))) * weight);
       }
     }

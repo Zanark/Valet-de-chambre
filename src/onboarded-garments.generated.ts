@@ -18,9 +18,11 @@ import { sandJoggerEntries } from './sand-jogger-data';
 import { deepBlackCarpenterEntries } from './deep-black-carpenter-data';
 import { collaredShirtEntries } from './collared-shirts-data';
 import { graphicTeeEntries } from './graphic-tees-data';
+import { solidOversizedEntries } from './solid-oversized-tees';
 
 export const onboardedEntries: OnboardedEntry[] = [
   ...graphicTeeEntries,
+  ...solidOversizedEntries,
   ...deepBlackJeansEntries,
   ...sandJoggerEntries,
   ...deepBlackCarpenterEntries,

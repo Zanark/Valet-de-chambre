@@ -2,8 +2,7 @@ import { fashionReviewIfAvailable, scoreEdition, scoreRubric } from './fashion-s
 import { validateLife, type LifeState } from './life';
 import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
-import { outfitImageCoverage } from './outfit-image-coverage';
-import { combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
+import { catalogueImageCoverage, combinationRating, garmentCombinationKey, outfitCatalogue } from './outfit-catalogue';
 import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 import { missingOliveCheckTemplate, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
@@ -46,6 +45,7 @@ function exportPreviewFields(recipe?: CatalogueRecipe) {
       ...(template.preserveTopPattern ? { preserveTopPattern: true } : {}),
       ...(template.crop ? { crop: template.crop } : {}),
       ...(template.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
+      ...(template.contrastTrim ? { contrastTrim: template.contrastTrim } : {}),
       approximate: true, limits: template.limits, generatedImageFiles: 0,
     } : null,
     ...(unavailable ? { templateUnavailable: unavailable } : {}),
@@ -56,7 +56,7 @@ function exportCatalogue() {
   const recipes = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
     variant.privateOutfitKeys.map(key => [key, variant] as const))));
   return {
-    imageCoverage: outfitImageCoverage(),
+    imageCoverage: catalogueImageCoverage,
     choices: outfitCombinations().map(outfit => {
       const key = outfitKey(outfit), recommendation = describeOutfit(outfit);
       const recipe = recipes.get(key);

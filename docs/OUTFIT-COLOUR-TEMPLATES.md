@@ -122,6 +122,17 @@ is in the garment product reference only. The same 24 bottoms and six
 eligible crew inners give 168 exact looks. They enter the Scoring Action
 without copying another tee's assessment or producing dedicated editorials.
 
+The ten smooth oversized half sleeves share the existing standalone and
+Skater routes and can sit under five ordinary open shackets. That adds
+340 standalone, 2,690 Skater and 650 shacket variants. The special
+blue/ivory and olive/black checked shackets retain their full-sleeve rules.
+For the brown and navy ringers, six smaller masks tint the visible ivory
+trim inside the existing tee mask. Under a shacket only the collar shows.
+The other ringer previews disclose the retained trouser cut, seams and
+pockets of the base photograph. Both exports retain the actual selected
+garments and the trim mask's colour, path, role and hash. These are reused
+quick looks, not new dedicated editorials.
+
 The Grey floral collared shirt is a product-only exception in Business Casual.
 Collection, selected pieces, garment boards and export references resolve to
 the same owner-approved 864 × 1152 PNG, including its opaque studio background.

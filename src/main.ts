@@ -2,6 +2,7 @@ import './style.css';
 import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { blueIvoryCheckId } from './blue-ivory-check';
 import { floralCollaredShirtId } from './collared-shirts-data';
+import { solidOversizedTee } from './solid-oversized-tees';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, trouserKind, type FashionDirection, type TrouserKind } from './fashion';
@@ -604,7 +605,9 @@ function renderOutfit(): void {
     ? 'Historical closed styling, retained only for private-record recovery. This oversized shacket is now worn open over full sleeves.'
     : standaloneCosplayFor(look.topId) ? standaloneCosplayFor(look.topId)!.description
     : isCosplayOutfit(look) ? `Named Cosplay. Full-sleeve inner beneath the half sleeve. ${outfitTuck(look) === 'tucked' ? 'Tucked' : 'Untucked'}.`
-    : look.outerId ? 'Smooth crew tucked. Outer open and untucked.'
+    : look.outerId ? solidOversizedTee(look.topId)
+      ? 'Smooth short-sleeve crew tucked under an open, untucked shacket.'
+      : 'Smooth crew tucked. Outer open and untucked.'
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
     : mode === 'mandarin' ? 'Mandarin collar full sleeve shirt, standalone untucked only. Selected denim or Pleated Joggers; no cargo joggers or layers. Reused photographic construction and fit remain approximate.'
     : mode === 'colored-shirts' ? getGarment(look.topId).model === 'collared-shirt'
@@ -1125,6 +1128,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
         ...(photo.sleeves ? { sleeves: photo.sleeves, availableSleeves: photo.availableSleeves } : {}),
         ...(photo.preserveTopPattern ? { preserveTopPattern: true } : {}),
         ...(photo.retainTopPhotograph ? { retainTopPhotograph: true } : {}),
+        ...(photo.contrastTrim ? { contrastTrim: photo.contrastTrim } : {}),
         style: photo.family, garmentIds: recipe.garmentIds,
         hem: recipe.hem, approximate: true, generatedImageFiles: 0 } : unavailable ? { status: 'unavailable', reason: unavailable } : null,
       preview: recipe ? { kind: unavailable ? 'unavailable' : recipe.images ? 'existing-ai-editorial' : !photo ? 'photographic-preview-unavailable' : photo.fixedPhotograph ? 'shared-photographic-preview' : 'masked-photographic-colour-preview',

@@ -187,6 +187,21 @@ not. The export has no worn template; it describes an arrangement. Scoring can
 later supply a separate assessment for either exact key without changing its
 product reference or any personal rating.
 
+### Compatibility depends on the outer, not just its style name
+
+Take the navy ringer and an eligible pair of jeans. Oversized Half Sleeve
+offers distinct tucked and untucked keys. Adding an ordinary open shacket
+keeps the tee tucked and inserts the shacket in the ordered pieces. The
+shacket route uses the selected outer's permitted inners and bottoms to build
+and check that same key. As the sleeves hide the ringer cuffs, the preview
+tints only the visible collar. The board keeps both actual product references
+and the export identifies the trim layer. [S265]
+
+**Changed-condition retry:** replace the outer with the blue/ivory checked
+shacket. It needs a full-sleeve inner. The same tee is not offered and the
+validator rejects that composition; its standalone keys remain legal. This
+is why a shared picker needs both a common layout and per-outer rules.
+
 ### A new label is not a new outfit
 
 The two graphic tee renames leave the ordered garment IDs and styling in

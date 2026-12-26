@@ -1,0 +1,32 @@
+{
+  "tucked": {
+    "path": "editorial/templates/solid-ringers/ringer-tucked-trim.png",
+    "sha256": "5543b17650cfefa9185e9698ffe18e712871d4e97cd8c5ed920308c6315c13a4",
+    "sourceMask": "editorial/combinations/sources/short-tucked--charcoal-half-sleeve--blue-jeans-cloth.png"
+  },
+  "untucked": {
+    "path": "editorial/templates/solid-ringers/ringer-untucked-trim.png",
+    "sha256": "c341a9e589ca950c3e7786cf9fa6259698f821740298645e7517a2833dbaee2d",
+    "sourceMask": "editorial/graphic-templates/standalone-top.png"
+  },
+  "skater": {
+    "path": "editorial/templates/solid-ringers/ringer-skater-trim.png",
+    "sha256": "8463e654fd61f2ea0c1d70c65069f0b51b62207d0678d3257e9c1d5b4df5cfd3",
+    "sourceMask": "editorial/graphic-templates/skater-outer.png"
+  },
+  "shacket-jeans": {
+    "path": "editorial/templates/solid-ringers/ringer-shacket-jeans-trim.png",
+    "sha256": "80b18e95ced142c9c2f53bcd63eb030c213a6ed7f104bbbce1c9216c611f3b02",
+    "sourceMask": "editorial/template-masks/shacket-jeans-top-central-v1.png"
+  },
+  "shacket-cargo": {
+    "path": "editorial/templates/solid-ringers/ringer-shacket-cargo-trim.png",
+    "sha256": "a239b7dab0219c80501866a798b6178085598a6dab6b1f5ac1adaa2d197f475b",
+    "sourceMask": "editorial/template-masks/shacket-cargo-top-central-v1.png"
+  },
+  "shacket-pleated": {
+    "path": "editorial/templates/solid-ringers/ringer-shacket-pleated-trim.png",
+    "sha256": "1ec795863ec42033e174a6a3be49a9fe725b91c40ae89dd85b076bf6aa366cc2",
+    "sourceMask": "editorial/templates/pleated-joggers/shacket-top.png"
+  }
+}

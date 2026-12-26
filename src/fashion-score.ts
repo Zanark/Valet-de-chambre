@@ -24,13 +24,12 @@ const automated: Readonly<Record<string, AutomatedReview>> = generated.reviews;
 const baseline: Readonly<Record<string, string>> = generated.baseline;
 const escape = (value: string): string => value.replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
-class AssessmentPending extends Error {}
 const bandFor = (total: number) => total >= 90 ? 'Exceptional in this edit' : total >= 80 ? 'Strong pairing'
   : total >= 70 ? 'Considered pairing' : total >= 60 ? 'Conditional pairing' : 'Needs refinement';
 
-export function fashionReview(outfit: Outfit) { return reviewOutfit(outfit, true); }
+export function fashionReview(outfit: Outfit) { return reviewOutfit(outfit, true, true)!; }
 
-function reviewOutfit(outfit: Outfit, useAutomated: boolean) {
+function reviewOutfit(outfit: Outfit, useAutomated: boolean, required: boolean) {
   if (!validOutfit(outfit)) throw new Error('Fashion review requires a valid wardrobe composition.');
   const key = outfitKey(outfit);
   const generatedReview = useAutomated ? automated[key] : undefined;
@@ -64,13 +63,17 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean) {
   const correctedReviews: Record<string, { points: number[]; note: string }> = oliveMandarinColourReview.reviews;
   const corrected = outfit.topId === oliveMandarinColourReview.garmentId && ![deepBlackJeansId, 'deep-black-carpenter-jeans'].includes(outfit.bottomId) ? correctedReviews[outfit.bottomId] : undefined;
   const authored = corrected ? { ...oliveMandarinColourReview.edition, ...corrected } : onboarded?.compositions[key]?.assessment;
-  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) throw new AssessmentPending('The onboarded garment needs an exact authored assessment.');
+  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) {
+    if (required) throw new Error('The onboarded garment needs an exact authored assessment.');
+    return null;
+  }
   const bottomIndex = reviewBottomOrder.findIndex(id => id === outfit.bottomId);
   const bottomId = reviewBottomOrder[bottomIndex];
   const points = authored?.points ?? row?.[0][bottomIndex];
   if (!points || points.length !== scoreRubric.length || !(authored?.note ?? row?.[1]) || (!authored && !bottomId)
     || points.some((value, i) => !Number.isInteger(value) || value < 0 || value > scoreRubric[i].maximum)) {
-    throw new AssessmentPending('Fashion review is missing or outside its reviewed rubric. A new Copilot assessment is required.');
+    if (required) throw new Error('Fashion review is missing or outside its reviewed rubric. A new Copilot assessment is required.');
+    return null;
   }
   const note = authored?.note ?? `${row[1]} ${reviewBottomNotes[bottomId]}${row[2]?.[bottomId] ? ` ${row[2][bottomId]}` : ''}`;
   const total = points.reduce((sum, value) => sum + value, 0);
@@ -143,11 +146,7 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean) {
 }
 
 export function fashionReviewIfAvailable(outfit: Outfit, useAutomated = true) {
-  try { return reviewOutfit(outfit, useAutomated); }
-  catch (error) {
-    if (error instanceof AssessmentPending) return null;
-    throw error;
-  }
+  return reviewOutfit(outfit, useAutomated, false);
 }
 
 export function scoreBadge(outfit: Outfit, interactive = false): string {

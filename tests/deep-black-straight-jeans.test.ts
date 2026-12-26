@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { wardrobe, getGarment, outfitCombinations, outfitKey, validOutfit, outfitUsesReference } from '../src/wardrobe';
+import { wardrobe, getGarment, outfitCombinations, outfitEditorialTitle, outfitKey, validOutfit, outfitUsesReference, shacketOuters, type Outfit } from '../src/wardrobe';
 import { deepBlackJeansEntries, deepBlackJeansId, deepBlackJeansEdition } from '../src/deep-black-straight-jeans-data';
 import { outfitCatalogue } from '../src/outfit-catalogue';
-import { fashionReview } from '../src/fashion-score';
+import { fashionReview, fashionReviewIfAvailable } from '../src/fashion-score';
 import { matchCollection, combinationRequest } from '../src/collection-builder';
 import { outfitTemplate, photoTemplateFor } from '../src/outfit-template';
 import { editorialPath, editorialRevision } from '../src/editorial-assets';
@@ -12,12 +12,27 @@ import { garmentImageName } from '../src/garment-art';
 import { trouserColours } from '../src/fashion';
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { photographicPreviewPending } from '../src/outfit-template';
+import { graphicTeeEntries } from '../src/graphic-tees-data';
+import { blueIvoryCheckId } from '../src/blue-ivory-check';
+import { konohaLeafId } from '../src/konoha-leaf-data';
+import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
 
 describe('deep-black plain relaxed straight jeans', () => {
+  const bottomId = deepBlackJeansId;
+  const solidTeeKeys = solidOversizedTees.flatMap<Outfit>(tee => [
+    { topId: tee.id, bottomId },
+    { topId: tee.id, bottomId, tuck: 'tucked' },
+    ...wardrobe.filter(inner => inner.model === 'long-sleeve' && inner.id !== konohaLeafId)
+      .map<Outfit>(inner => ({ topId: inner.id, bottomId, layered: true, shortSleeveColor: `owned-${tee.id}` })),
+    ...shacketOuters().filter(outer => outer.id !== blueIvoryCheckId && outer.id !== 'olive-black-checked-shacket')
+      .map(outer => ({ topId: tee.id, bottomId, outerId: outer.id })),
+  ]).map(outfitKey).sort();
+
   it('joins exact owned hems/layers without borrowing cargo identities, reviews or historical references', () => {
     const allLooks = outfitCombinations().filter(look => look.bottomId === deepBlackJeansId);
-    const looks = allLooks.filter(look => !collaredShirtIds.includes(look.topId)
+    const earlierNonGraphic = allLooks.filter(look => !solidOversizedTeeIn(look)
       && ![look.topId, look.shortSleeveColor?.replace(/^owned-/, '')].some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
+    const looks = earlierNonGraphic.filter(look => !collaredShirtIds.includes(look.topId));
     expect(wardrobe.filter(garment => garment.id === deepBlackJeansId)).toHaveLength(1);
     expect(getGarment(deepBlackJeansId)).toMatchObject({ model: 'jeans', family: 'black', texture: 'denim', color: '#171819', size: null });
     expect(trouserColours('jeans').map(bottom => bottom.id)).toContain(deepBlackJeansId);
@@ -28,10 +43,14 @@ describe('deep-black plain relaxed straight jeans', () => {
       ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
     ]).filter(key => key.split('--')[1] === deepBlackJeansId);
     expect(newShirtKeys).toHaveLength(collaredShirtIds.length * 2);
-    expect(new Set([...Object.keys(deepBlackJeansEntries[0].compositions), ...newShirtKeys])).toEqual(new Set(allLooks.filter(look =>
-      ![look.topId, look.shortSleeveColor?.replace(/^owned-/, '')].some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee'))).map(outfitKey)));
+    const earlierKeys = [...Object.keys(deepBlackJeansEntries[0].compositions), ...newShirtKeys];
+    expect(new Set(earlierKeys)).toEqual(new Set(earlierNonGraphic.map(outfitKey)));
+    const graphicKeys = graphicTeeEntries.flatMap(entry => [
+      ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+    ]).filter(key => key.split('--')[1] === deepBlackJeansId);
+    expect(allLooks.map(outfitKey).sort()).toEqual([...earlierKeys, ...graphicKeys, ...solidTeeKeys].sort());
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId) && !collaredShirtIds.includes(group.variants[0].garmentIds[0])
-      && !group.variants[0].garmentIds.some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
+      && !group.variants[0].garmentIds.some(id => solidOversizedTee(id) || wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
     expect(groups).toHaveLength(208);
     expect(groups.flatMap(group => group.variants)).toHaveLength(234);
     expect(groups.flatMap(group => group.variants).filter(recipe => recipe.supportedByApp)).toHaveLength(202);
@@ -46,6 +65,24 @@ describe('deep-black plain relaxed straight jeans', () => {
       expect(validOutfit({ topId, bottomId: deepBlackJeansId })).toBe(false);
     }
     expect(validOutfit({ topId: 'white-tee', bottomId: deepBlackJeansId, shortSleeveColor: 'red' })).toBe(false);
+  });
+
+  it('catalogues new solid-tee hems, Skater and open-shacket keys with distinct titles and defers assessments to Scoring', () => {
+    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe =>
+      recipe.garmentIds.at(-1) === bottomId && recipe.garmentIds.some(solidOversizedTee));
+    expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(solidTeeKeys);
+    expect(recipes).toHaveLength(solidTeeKeys.length);
+    const titles = recipes.map(recipe => {
+      expect(recipe.supportedByApp).toBe(true);
+      expect(recipe.images).toBeNull();
+      const look = recipe.outfit!;
+      expect(validOutfit(look) && !outfitUsesReference(look)).toBe(true);
+      expect(fashionReviewIfAvailable(look, false)).toBeNull();
+      const title = outfitEditorialTitle(look);
+      expect(title).toContain(solidOversizedTeeIn(look)!.garment.name);
+      return title;
+    });
+    expect(new Set(titles).size).toBe(solidTeeKeys.length);
   });
 
   it('makes plain-denim templates and revisioned products match selections and explicit exports', () => {

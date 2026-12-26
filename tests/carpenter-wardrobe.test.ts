@@ -12,12 +12,24 @@ import { preferenceExport } from '../src/preferences-export';
 import { garmentCollectionType } from '../src/collection-filters';
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
+import { solidOversizedTee, solidOversizedTees } from '../src/solid-oversized-tees';
+import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
 
 describe('owned carpenter jeans bounded construction integration', () => {
   const deepBlackId = deepBlackCarpenterProduct.id;
   const originalIds = new Set(carpenterJeansProducts.map(product => product.id));
   const testedIds = new Set([...originalIds, deepBlackId]);
-  const looks = carpenterCombinations().filter(look => originalIds.has(look.bottomId));
+  const solidTeeIds = new Set(solidOversizedTees.map(tee => tee.id));
+  const hasSolidTee = (ids: readonly string[]) => ids.some(id => solidTeeIds.has(id));
+  const solidRecipesFor = (bottomId: string) => [...solidTeeIds].flatMap(teeId => [
+    { key: `${teeId}--${bottomId}--untucked`, privateKey: `${teeId}--${bottomId}` },
+    { key: `${teeId}--${bottomId}--tucked`, privateKey: `${teeId}--${bottomId}--tucked` },
+    ...contract.innerIds.map(innerId => ({
+      key: `${innerId}--${teeId}--${bottomId}--layered`,
+      privateKey: `${innerId}--${bottomId}--owned-${teeId}`,
+    })),
+  ]);
+  const looks = carpenterCombinations().filter(look => originalIds.has(look.bottomId) && !hasSolidTee(outfitGarmentIds(look)));
   const legacyIds = new Set(carpenterJeansEntries.flatMap(entry => Object.keys(entry.compositions))
     .flatMap(key => key.split('--').map(id => id.replace(/^owned-/, ''))));
   const currentEntries = [...collaredShirtEntries, ...graphicTeeEntries];
@@ -26,13 +38,13 @@ describe('owned carpenter jeans bounded construction integration', () => {
   const currentPending = new Map(currentEntries.flatMap(entry => Object.entries(entry.pendingRecommendations ?? {}))
     .filter(([key]) => testedIds.has(key.split('--')[1])));
   const currentKeys = [...currentAuthored.keys(), ...currentPending.keys()];
-  const deepBlackGroups = outfitCatalogue().filter(group => group.variants[0].garmentIds.at(-1) === deepBlackId);
-  const deepBlackRecipes = deepBlackGroups.flatMap(group => group.variants);
+  const catalogue = outfitCatalogue().flatMap(group => group.variants);
+  const deepBlackRecipes = catalogue.filter(recipe => recipe.garmentIds.at(-1) === deepBlackId && !hasSolidTee(recipe.garmentIds));
   const deepBlackKeys = [...Object.keys(deepBlackCarpenterEntries[0].compositions),
     ...currentKeys.filter(key => key.split('--')[1] === deepBlackId)];
 
-  it('covers exactly seven oversized halves and twelve crew-inner roles, with no forbidden family leakage', () => {
-    expect(carpenterOuters()).toHaveLength(7);
+  it('keeps exactly seven legacy oversized halves and twelve crew-inner roles, with no forbidden family leakage', () => {
+    expect(carpenterOuters().filter(outer => !solidTeeIds.has(outer.id))).toHaveLength(7);
     expect(carpenterInners()).toHaveLength(12);
     expect(looks).toHaveLength(220);
     for (const product of carpenterJeansProducts) {
@@ -54,7 +66,7 @@ describe('owned carpenter jeans bounded construction integration', () => {
       expect(validOutfit({ topId: 'reference-short-tee', bottomId: product.id })).toBe(false);
       const endpoint = garmentLooks(product.id);
       expect(endpoint.filter(look => !outfitGarmentIds(look).some(id =>
-        currentEntries.some(entry => entry.garment.id === id)))).toHaveLength(98 + sweatshirtTops().length
+        solidTeeIds.has(id) || currentEntries.some(entry => entry.garment.id === id)))).toHaveLength(98 + sweatshirtTops().length
         + wardrobe.filter(top => top.model === 'collared-popover-shirt').length * 2
         + wardrobe.filter(top => top.model === 'mandarin-shirt').length);
       const additions = endpoint.filter(look => outfitGarmentIds(look).some(id =>
@@ -67,6 +79,38 @@ describe('owned carpenter jeans bounded construction integration', () => {
     }
     expect(looks.every(look => validOutfit(look) && !outfitUsesReference(look) && !hasOutfitArtwork(look))).toBe(true);
     expect(looks.every(look => outfitMode(look) === 'short' || outfitMode(look) === 'layered')).toBe(true);
+  });
+
+  it('adds two standalone hems and only eligible crew-inner Skater recipes for each new solid tee', () => {
+    expect(solidTeeIds.size).toBe(10);
+    for (const bottom of wardrobe.filter(garment => garment.model === 'carpenter-jeans')) {
+      const expected = solidRecipesFor(bottom.id);
+      const privateKeys = expected.map(({ privateKey }) => privateKey).sort();
+      const recipes = catalogue.filter(recipe => recipe.garmentIds.at(-1) === bottom.id && hasSolidTee(recipe.garmentIds));
+      expect(recipes).toHaveLength(expected.length);
+      expect(garmentLooks(bottom.id).filter(look => hasSolidTee(outfitGarmentIds(look))).map(outfitKey).sort()).toEqual(privateKeys);
+      const byKey = new Map(recipes.map(recipe => [recipe.key, recipe]));
+      for (const { key, privateKey } of expected) {
+        const recipe = byKey.get(key)!;
+        expect(recipe, key).toMatchObject({ supportedByApp: true, images: null, privateOutfitKeys: [privateKey] });
+        expect(recipe.board.pieces.map(piece => piece.garmentId)).toEqual(recipe.garmentIds);
+        expect(fashionReviewIfAvailable(recipe.outfit!, false)).toBeNull();
+        const teeId = recipe.garmentIds.find(id => solidTeeIds.has(id))!;
+        const base = photoTemplateFor(recipe);
+        const layered = recipe.mode === 'layered';
+        if (solidOversizedTee(teeId)?.trim) {
+          expect(base.family).toBe(`ringer-${layered ? 'skater' : recipe.hem}`);
+          expect(base.limits).toMatch(/retain\w* .*(?:cut|geometry)/i);
+        } else {
+          const cut = bottom.id === 'olive-green-carpenter-jeans' ? 'wide' : 'regular';
+          expect(base.family).toBe(`carpenter-${cut}-${layered ? 'skater' : `half-${recipe.hem}`}`);
+        }
+      }
+      for (const teeId of solidTeeIds) {
+        expect(validOutfit({ topId: 'black-henley', bottomId: bottom.id, layered: true,
+          shortSleeveColor: `owned-${teeId}` })).toBe(false);
+      }
+    }
   });
 
   it('binds the installed deep-black carpenter to every scoped recipe and its independent private keys', () => {
@@ -131,8 +175,10 @@ describe('owned carpenter jeans bounded construction integration', () => {
     expect(exported.outfitChoices.filter(choice => originalIds.has(choice.outfit.bottomId)
       && ['short', 'layered'].includes(outfitMode(choice.outfit))
       && outfitGarmentIds(choice.outfit).every(id => legacyIds.has(id)))).toHaveLength(220);
-    expect(exported.outfitChoices.filter(choice => choice.outfit.bottomId === deepBlackId)
+    expect(exported.outfitChoices.filter(choice => choice.outfit.bottomId === deepBlackId && !hasSolidTee(choice.garmentIds))
       .map(choice => choice.key).sort()).toEqual([...deepBlackKeys].sort());
+    expect(exported.outfitChoices.filter(choice => choice.outfit.bottomId === deepBlackId && hasSolidTee(choice.garmentIds))
+      .map(choice => choice.key).sort()).toEqual(solidRecipesFor(deepBlackId).map(({ privateKey }) => privateKey).sort());
     const aliases = deepBlackRecipes.find(recipe => recipe.key === `grey-ribbed--charcoal-half-sleeve--${deepBlackId}--layered`)!;
     expect([...aliases.privateOutfitKeys].sort()).toEqual([outfitKey(implicit), outfitKey(explicit)].sort());
     for (const [outfit, rating] of [[implicit, 2], [explicit, 5]] as const) {

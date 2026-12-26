@@ -13,6 +13,7 @@ import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { fullButtonCollaredPreviewMetadata } from './collared-shirts-preview';
 import { graphicTeeCombinations, isGraphicTeeSelection } from './graphic-tees-data';
 import { graphicTeePreviewMetadata } from './graphic-tees-preview';
+import { solidOversizedTee } from './solid-oversized-tees';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
@@ -53,7 +54,9 @@ export function outfitImageCoverage(includeRetired = false) {
       : garmentIds.length === 2 && garmentIds[0] === oliveCheckStyle.garment.id
       ? { styling: `Historical closed checked shirt / ${hem}; retired from current choices. Rejected model preview withdrawn; private records preserved.` }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
-      ? { outerId: garmentIds[1]!, styling: 'Inner tucked / outer open, untucked' } : {};
+      ? { outerId: garmentIds[1]!, styling: solidOversizedTee(garmentIds[0])
+        ? 'Short-sleeve crew tucked / shacket open, untucked'
+        : 'Inner tucked / outer open, untucked' } : {};
     return {
       key,
       cosplayId: cosplay?.id ?? null,
@@ -125,6 +128,7 @@ export function outfitImageCoverage(includeRetired = false) {
       'A combination is one ordered garment set. Tucked and untucked are variants of that combination, not additional outfits. Styled photo/file targets below count variant artwork, not combinations.',
       'Owned garments only: one crew, Henley or half-sleeve top with legacy trousers, tucked and untucked; one long-sleeve inner plus one owned half-sleeve outer with legacy trousers; the scoped smooth-crew-led open shacket style; one oversized hoodie untucked with scoped baggy cargo joggers; or one crew sweatshirt untucked with scoped cargo joggers or cargo jeans, without layers, plain straight-fit jeans or straight cargo trousers. Other tops with the cargo joggers remain unsupported.',
       'Layered styling uses the existing tucked-inner/untucked-outer convention; other layer orders, multiple bottoms, accessories and arbitrary garment subsets are not counted.',
+      'The ten smooth oversized tees may also be the tucked inner of an ordinary open shacket. The blue/ivory and olive/black checked shackets keep their separate full-sleeve inner rules, and no existing bottom scope changes.',
       'Installed mandarin-collar shirts have one standalone untucked variant per owned plain-denim, true cargo-denim, carpenter-jeans or pleated-jogger bottom; no cargo joggers, tucked versions or layers. Brown, black and dark-maroon button-through shirts and the olive popover use distinct honest construction bases. Registry descriptors alone do not install garments.',
       'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',
       'The Konoha Leaf graphic full sleeve has both standalone hems and compatible owned open shackets only. No ordinary half-over-full or historical outer studies, cargo joggers, carpenter jeans or closed costume jackets are in its scope.',

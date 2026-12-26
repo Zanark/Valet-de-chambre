@@ -1,4 +1,4 @@
-import { coloredShirtBottoms, coloredShirtTops, getGarment, hoodieBottoms, hoodieTops, mandarinBottoms, mandarinTops, oliveCheckGarment, oliveCheckInners, outfitMode, outfitUsesReference, shacketInners, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import { coloredShirtBottoms, coloredShirtTops, getGarment, hoodieBottoms, hoodieTops, mandarinBottoms, mandarinTops, oliveCheckGarment, oliveCheckInners, outfitMode, outfitUsesReference, shacketInnersFor, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import coloredShirtsStyle from './colored-shirts-style.json' with { type: 'json' };
@@ -47,7 +47,7 @@ function shirtsFor(outfit: Outfit) {
   if (standaloneCosplayFor(outfit.topId)) return [getGarment(outfit.topId)];
   const cosplay = cosplayLookFor(outfit.outerId);
   if (cosplay) return cosplay.innerIds.map(getGarment);
-  if (outfit.outerId) return shacketInners();
+  if (outfit.outerId) return shacketInnersFor(outfit.outerId);
   const top = getGarment(outfit.topId);
   if (top.model === 'hoodie') return hoodieTops();
   if (top.model === 'sweatshirt') return sweatshirtTops();
