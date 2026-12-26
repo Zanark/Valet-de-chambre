@@ -1,5 +1,18 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - A white edge, not another photograph
+
+Two collared shirts needed a white edge that still let the background show
+through between the sleeves and body. The Chainsaw tee already had that edge;
+its outline needed smoothing, not a new print. The Grey floral photo kept
+its background, exactly as the owner supplied it.
+
+The two tee labels changed without creating a new outfit or score. The
+candidate passed its focused checks and the 06:40:12.2266677+05:30 push
+triggered Snapshot. See `vdc-white-sticker-corrections` in the living
+manuscript. No workflow or Pages check, owner appearance acceptance, or new
+PDF is implied.
+
 ## 26 December 2026 - The flowers stayed upright
 
 The owner rejected the generated shirt and both worn previews. Their

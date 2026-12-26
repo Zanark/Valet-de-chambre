@@ -187,6 +187,18 @@ not. The export has no worn template; it describes an arrangement. Scoring can
 later supply a separate assessment for either exact key without changing its
 product reference or any personal rating.
 
+### A new label is not a new outfit
+
+The two graphic tee renames leave the ordered garment IDs and styling in
+every key unchanged. `fashionEvidence` includes each garment's display name,
+though, so hashing the evidence JSON yields a different freshness fingerprint
+for 336 exact keys: 168 per tee. The fingerprint checks whether a review
+matches current evidence; it is neither the outfit key nor a score. The rename
+did not write new reviews, score values or personal ratings. The follow-up
+maps only these exact new labels to their historical equivalents for hashing.
+Displayed names stay new, while a real colour or construction change still
+invalidates an assessment. [S264]
+
 ### Two-sided products do not double the outfit identity
 
 The real reviewed packet later exposed a second identity boundary. Each tee

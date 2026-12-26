@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v244-grey-floral",
+  "edition": "v245-white-sticker-corrections",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T06:13:55.7069210+05:30",
-  "scopeNote": "Living source through scoped Grey floral collared shirt verification on 26 December 2026. Older entries retain their evidence cutoffs. No new dedicated editorial, complete qualification, public verification or frozen PDF is implied.",
+  "cutoff": "2026-12-26T06:40:12.2266677+05:30",
+  "scopeNote": "Living source through the sticker correction's Snapshot trigger on 26 December 2026. Older entries retain their evidence cutoffs. No workflow result, complete qualification, public verification, owner appearance acceptance or frozen PDF is implied.",
   "sources": [
+    {
+      "id": "white-sticker-corrections",
+      "path": "TODO/157_WHITE_STICKER_CORRECTIONS.todo",
+      "description": "Owner-directed sticker and name corrections, independent candidate evidence bound to five committed files, and the source trigger without a Pages claim."
+    },
     {
       "id": "grey-floral",
       "path": "TODO/156_GREY_FLORAL_COLLARED_SHIRT.todo",
@@ -1156,6 +1161,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-white-sticker-corrections"],
+      "locator": "Acceptance criteria, completion evidence and dated Snapshot trigger",
+      "note": "Product repair only. The 336 evidence fingerprint differences do not change any outfit key, score value or rating. Private image evidence is not a render input; no workflow or public-site check, full qualification or appearance approval is asserted.",
+      "sourceId": "white-sticker-corrections"
+    },
     {
       "entryIds": ["vdc-grey-floral"],
       "locator": "The owner-supplied product and its 22 separate keys",
@@ -3128,6 +3139,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-white-sticker-corrections",
+      "when": "2026-12-26T06:40:12.2266677+05:30",
+      "heading": "A white edge, not another photograph",
+      "paragraphs": [
+        "The two pressed collared shirts needed a clear white edge, with the background still visible in the gaps beneath the sleeves. The Chainsaw tee needed a smoother version of the outline it already had. Repairing the perimeter kept the checks, snaps and both tee prints in the original photographs. The Grey floral shirt went the other way: its owner-supplied picture stayed whole, background and all.",
+        "Two names changed at the same time: White Chainsaw Man graphic tee and Berserk White outline and red text. They are the same pieces in the same outfits. The scoring tool initially marked 336 reviews stale because its evidence includes display names. A narrow correction now recognises only those two label changes, keeping the existing assessments current without hiding real changes to the clothes.",
+        "The earlier image routes stayed in the source. The candidate's focused checks included the exact Collection paths on desktop and phone. The push was the cue for Snapshot, not proof of what a visitor would see. No workflow or public-site check was made for this correction, and the focused checks do not stand in for full qualification or the owner's review."
+      ],
+      "evidence": [{"sourceId": "white-sticker-corrections", "locator": "Acceptance criteria, completion evidence and dated Snapshot trigger"}],
+      "capabilities": [
+        {"state": "verified", "text": "Five committed raster hashes matched the independent evidence. Candidate typecheck/build, eight domain, six Python, five Node and two exact Edge checks passed."},
+        {"state": "limited", "text": "Source push triggered Snapshot. No live delivery, full qualification, owner appearance acceptance or new reviewed PDF was established."}
+      ]
+    },
     {
       "id": "vdc-grey-floral",
       "when": "2026-12-26T05:38:43.450+05:30",

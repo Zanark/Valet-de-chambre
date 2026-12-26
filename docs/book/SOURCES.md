@@ -972,6 +972,19 @@ the missing-image notice. There is no worn model substitution, no authored
 fashion score in this change, and no public delivery or new book edition
 qualification from these checks. See `TODO/156_GREY_FLORAL_COLLARED_SHIRT.todo`.
 
+**S264 — Sticker derivatives and two exact names (26 December 2026).**
+Name commit `eff240362132ac1cebede2c2f83da2027cb7ad6e` and asset commit
+`3ea8ff4414839b6c2f1ab585b8d2640811e36169` bind this change.
+`src/garment-product-revisions.json` and `tests/browser/sticker-products.spec.ts`
+trace the five revised files and exact Collection routes. The five Git blobs
+match the independent raster receipts; the image reviews are not owner
+approval. `src/fashion-evidence.ts` includes `name` in the hashed JSON.
+Replaying the prior names in that same evidence changes 336 fingerprints
+without changing any keys or authored ledger values. The push at
+`2026-12-26T06:40:12.2266677+05:30` is the Snapshot trigger; no workflow,
+public proof, full suite or frozen edition was checked here. See
+`TODO/157_WHITE_STICKER_CORRECTIONS.todo` for the scoped candidate results.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

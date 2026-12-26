@@ -94,11 +94,12 @@ with unchanged test deadlines. The hosted default remains two workers.
 
 ## Owner correction: sticker edges for the pressed collared shirts
 
-**Owner direction; pending source verification.** The pressed black/white
-checked collared shirt and washed-blue snap collared shirt must each have a
-smooth, visible white sticker outline with real alpha transparency outside it.
-Change only the edge and surrounding transparency; preserve the shirt interior
-pixels and leave the previous product files untouched.
+The pressed black/white checked collared shirt and washed-blue snap collared
+shirt now have a smooth white sticker contour with real alpha transparency
+outside it. Their separate borderless cutouts retain the photographic
+interiors; previous product files remain at their original URLs. The
+[source-bound candidate checks](../TODO/157_WHITE_STICKER_CORRECTIONS.todo)
+do not establish public delivery or owner appearance approval.
 
 The Grey floral collared shirt is separate: retain the exact owner-supplied
 opaque image, including its background. Do not cut it out or add an outline.

@@ -1036,6 +1036,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVJtRQ",
       "bodyHash": "2a46354194a3371d346630e831d95405eb209c40660bf4803574e071cc4d6a3b",
       "status": "In Progress"
+    },
+    "157_WHITE_STICKER_CORRECTIONS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/156",
+      "number": 156,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVKD8s",
+      "bodyHash": "cdc8f7a2f152da300c51009e8fce9485f06c717184a7594724a772e016374a78",
+      "status": "In Progress"
     }
   },
   "project": {

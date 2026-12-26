@@ -1,7 +1,7 @@
 # Correct three sticker thumbnails and two graphic tee labels
 
 Status: IN_PROGRESS
-Milestone: White contours on two collared-shirt thumbnails, a smoother Chainsaw sticker edge, and two exact display names.
+Milestone: Three corrected sticker thumbnails and two exact labels are candidate-verified; the 26 December source push triggered Snapshot. Full-suite qualification and owner appearance acceptance remain separate.
 Dependencies: 152 (collared-shirt product editions), 153 (graphic tee products and names), and 156 (fixed Grey floral product photo).
 Purpose: Apply the owner's targeted thumbnail corrections to the existing photographs and change only the requested display names. The Grey floral collared shirt is an explicit exception to the sticker treatment.
 Tasks:
@@ -9,13 +9,17 @@ Tasks:
 - [x] Add a solid white outer contour on transparent thumbnails for `black-white-checked-collared-shirt` and `washed-blue-snap-collared-shirt`.
 - [x] Smooth only the existing sticker edge for `chainsaw-white-graphic-tee`; retain its white outline and front-left/back-right photographs.
 - [x] Verify the three bound thumbnail assets and exact displayed names, and confirm that all Grey floral editions still resolve to the unchanged opaque owner PNG.
-- [ ] Bind the candidate receipt and final source in the parent handoff after the assets are ready.
+- [x] Bind the focused candidate checks and the five revisioned files to the exact source, and record the Snapshot trigger.
+- [ ] Record full-suite qualification and owner appearance acceptance separately when available.
 Acceptance criteria:
 - Only the two specified collared thumbnails gain a white contour; the Chainsaw edit smooths its existing edge, without repainting the garment or either print. Preserve the photographic interiors, transparent margins, source photographs and non-sticker editions.
 - The Grey floral collared shirt uses the exact approved, fully opaque 864 × 1152 PNG, including its studio background, with no contour, cutout or re-encoding.
 - Display `White Chainsaw Man graphic tee` for `chainsaw-white-graphic-tee` and `Berserk White outline and red text` for `green-red-lineart-graphic-tee`, with that exact capitalisation.
-- No new image generation, outfits, ratings or scoring changes. Preserve garment IDs, outfit/rating/export keys, private photo overrides and historical asset URLs.
-Completion evidence: Names pushed at `eff2403`. Two corrected clean alpha cutouts and three outlined thumbnails have verified immutable hashes. Visual review checked the cuffs, neck, hems and transparent sleeve gaps; the Chainsaw proof retains 321,675 checked interior pixels. Two Edge Collection journeys verify names, visible white contour, transparent margins and exact floral bytes. No new score values, outfit keys or generated pictures. Live deployment is not verified.
+- No new image generation, outfit keys, personal ratings or authored score values. The two exact display aliases retain their existing review fingerprints without suppressing genuine evidence changes. Preserve garment IDs, outfit/rating/export keys, private photo overrides and historical asset URLs.
+Completion evidence: Names at `eff240362132ac1cebede2c2f83da2027cb7ad6e`; assets at `3ea8ff4414839b6c2f1ab585b8d2640811e36169`. Independent visual and raster checks covered cuffs, necklines, hems and transparent sleeve gaps. All five committed hashes match the receipts: two borderless cutouts and three outlined thumbnails. The Chainsaw edit leaves 321,675 checked interior pixels and independently sampled pixels from both prints unchanged. Candidate typecheck and build, eight focused domain checks, six Python checks, five Node checks and two exact Edge Collection journeys (desktop and phone) passed. Follow-up `0beff83` preserves all 336 baseline fingerprints and prevents the historical collared renderer from replacing the active sticker records; seven Node checks, five Python checks and the exact-source build passed. No full-suite result, owner appearance approval, workflow result or Pages verification is claimed.
 Completion log:
 - 2026-12-26 - Owner requests white contours on the black/white checked and washed-blue collared shirts, explicitly keeps the Grey floral photo opaque and unchanged, asks for Chainsaw edge smoothing only, and specifies the two display names above.
 - 2026-12-26 - Corrected the cutouts and outline alpha at the perimeter without repainting fabric or artwork, retained prior editions, and verified new revisioned routes at desktop and phone widths.
+- 2026-12-26T06:40:12.2266677+05:30 - Pushed the exact source to trigger Snapshot. This is a trigger receipt only: no workflow or public-site check was made for this correction.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/156

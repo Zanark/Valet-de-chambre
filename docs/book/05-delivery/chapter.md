@@ -1016,6 +1016,23 @@ check distinguishes remote-backed development from merely copying a localhost
 URL. None of these checks establishes photographic fit, human appearance
 approval or a newly reviewed book edition [S222].
 
+### A thumbnail correction can stop at the source trigger
+
+The checked and washed-blue snap shirts had borderless product cutouts. Their
+current transparent aliases point to repaired cutouts, and their outlined
+aliases point to separate white-rimmed WebPs. The Chainsaw alias changes only
+its outlined edition, smoothing the rim around the same front-left and
+back-right photographs. Historical routes remain registered, and the Grey
+floral shirt keeps its original opaque PNG. A contour is part of the
+presentation, not fabric, and it does not alter an outfit or a rating. [S264]
+
+Compare each of the five new committed file hashes to the independent evidence
+before reporting the source. Focused checks at desktop and phone widths verify
+the exact Collection routes and labels; they cannot prove what Pages serves.
+This push was a Snapshot trigger only. No workflow or public check followed
+in this workstream; full-suite qualification and owner appearance acceptance
+remain separate. [S264]
+
 ### A source push and a collected test are different boundaries
 
 The Collection/Look changes reached source `3670d9c` after a successful local

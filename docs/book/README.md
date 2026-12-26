@@ -930,6 +930,12 @@ legacy state/failures in 4, release operation in 5, private photo workflows in 6
 or exact packing in 7. Explained answers live after an
 attempt boundary inside each chapter, with links back to their questions.
 
+Living **S264** records the sticker correction and display names: three
+thumbnails, five verified committed rasters, and a source push to trigger
+Snapshot. Chapters 2 and 5 distinguish a changed evidence fingerprint from a
+new outfit or score, and a trigger from a deployment receipt. This is a source
+update, not a new reviewed edition.
+
 1. [The wardrobe is the product](01-product/chapter.md)
 2. [A small product, not a black box](02-algorithms/chapter.md)
 3. [Clothes that occupy space](03-geometry/chapter.md)

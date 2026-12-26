@@ -60,17 +60,19 @@ The canvas retains its full accessible limits; export provenance is unchanged.
 
 ### Owner corrections: product edges and display names
 
-**Owner direction; pending source verification.** The [pressed checked and
+The [pressed checked and
 washed-blue snap shirts](COLORED-SHIRTS.md#owner-correction-sticker-edges-for-the-pressed-collared-shirts)
-need visible, smooth white sticker edges with real alpha transparency. This
+have visible, smooth white sticker edges with real alpha transparency. This
 applies only to their product images, not to the separate opaque Grey floral
 image or any model preview.
 
-Repair the Chainsaw tee's product edge without altering either the front or back
-print. Use the exact display names **White Chainsaw Man graphic tee** and
-**Berserk White outline and red text** for the existing white Chainsaw and white
-Berserk tees, respectively. Keep garment IDs, outfit keys, personal ratings and
-authored scores unchanged; do not create new model art.
+The Chainsaw tee's product edge is smoother without altering either print.
+The exact display names are **White Chainsaw Man graphic tee** and **Berserk
+White outline and red text**. The new names change the scoring evidence
+fingerprint for 336 exact keys, not their identity, personal rating or authored
+score value. No new model art or scoring run is part of this correction. See
+[TODO157](../TODO/157_WHITE_STICKER_CORRECTIONS.todo) for candidate evidence
+and the trigger-only Snapshot handoff.
 
 ## Garments on the card, preview in the detail
 
