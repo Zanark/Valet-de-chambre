@@ -2,6 +2,13 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living **S263** adds the Actions recovery to chapter 5: finishing a failed
+browser shard gives better evidence without weakening deployment. Dry runs
+do not compete for the publication queue. Website 51919557803 deployed
+`90944ef` after 265 domain and 438 enabled Chromium cases passed. The
+five exact exclusions and the separate Scoring provider limit remain
+part of the record.
+
 Living S260 records00:22:59.436+05:30: all seven current products register
 successfully in three manifests after six stale shirt aliases are repaired;
 the first attempt writes nothing, old rows/URLs remain. Build/typecheck,

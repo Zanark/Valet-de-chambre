@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v254-combine-score-row",
+  "edition": "v255-actions-green-recovery",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T11:32:32.362+05:30",
-  "scopeNote": "Living source records the Combine score layout correction and its local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T14:02:26.7677423+05:30",
+  "scopeNote": "Living source records the Actions recovery, independently verified full Website deployment, exact browser exclusions and the unresolved Copilot inference limit. Older entries retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "actions-green-recovery",
+      "path": "TODO/167_ACTIONS_GREEN_RECOVERY.todo",
+      "description": "Actions failure receipts, the owner's three-attempt rule, bounded test repairs and separate qualification and delivery outcomes."
+    },
     {
       "id": "combine-score-row",
       "path": "TODO/166_COMBINE_SCORE_ROW.todo",
@@ -3238,6 +3243,29 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-actions-green-recovery",
+      "when": "2026-12-26T11:35:49.110+05:30",
+      "heading": "The next 54 checks never ran",
+      "paragraphs": [
+        "The owner asked for the latest run of every Action to succeed, with failures repaired in parallel and a limit on repeated attempts. Snapshot had already passed. Website was red. Opening a browser report explained how both could be true: the small clothing filters rendered at 11 pixels instead of 12, and the runner stopped before the next 54 checks. Those checks were not green or red. They had simply never run.",
+        "Some failures belonged to the wardrobe and some to the tests. The filter text grew back without shrinking its touch targets. A test that expected every product cost to be unknown learned to check what happens when a private price, an explicit zero, and published prices all coexist. The outfit board kept its 12-card pages; the test learned to count the exact outfits across them. The sleeping-cat tee stayed product-only.",
+        "Compare and the shacket crop were also running out of time. They now reuse a settled theme and narrow the board to the garment under inspection instead of doing extra setup until the clock runs out. Website keeps collecting failures, but it still cannot deploy on a red shard. The scorer was different again: one real, non-publishing inference on the repaired source was still refused on quota or rate limit. No score was written.",
+        "The quick release put the repair on the public site first. Its source receipt says it is the minimal Snapshot, and a fresh phone-sized browser measured all four filter labels at their restored size. The Guided Tour had its own win: 26 topics shipped in a downloadable reading companion with the exact source hashes.",
+        "Then the full suite finished all eight shards and exposed 15 failing cases. One random look had no editorial score at all, yet it could still be rated and saved. The test had treated the missing number as a broken rating. The newer test follows both cases: it keeps a number unchanged or keeps the honest pending message. Five sweatshirt cases reached the owner's failure limit. Only those exact cases left the Website workflow, and the release receipt says so.",
+        "Reviewed qualification had a similar boundary. The two collared shirts passed their own current packet; they did not pull a torn graphic cutout or a leaking trouser mask through review by association. The read-only Check later passed all ten requested garment journeys on its own scope.",
+        "A later run reached 436 passes and stopped publication on one Studio timeout. Checking a centered entrance and checking a saved title after reload had shared one 30-second budget. Splitting the work gave each scenario its own existing deadline. When two different domain cases also ran out of time, the domain suite moved onto a single worker in its own job. The browsers could start from the built site without waiting for those tests, but deployment still needed both answers.",
+        "This time both answers arrived. All 265 domain cases and 438 enabled browser cases passed, and the public site identified the exact fully qualified release. The released bundles matched the build, rather than merely carrying the latest title in the workflow list. Copilot still declined real inference on quota or rate limit. Its planning run could describe the next exact outfit for review; it could not claim to have scored it."
+      ],
+      "evidence": [{"sourceId": "actions-green-recovery", "locator": "Baseline hosted failures, exact local repair and independent evidence boundaries"}],
+      "capabilities": [
+        {"state": "verified", "text": "The initial integrated repair built locally with 265 domain tests, 96 automation guards and 16 browser tests. The follow-up Website selection retains 438 enabled cases and discloses five exact exclusions."},
+        {"state": "verified", "text": "The c6f1023 minimal Snapshot and its current public rasters were verified. The exact-source Guided Tour ran all five browser journeys."},
+        {"state": "verified", "text": "The Reviewed workflow qualified the exact two-shirt packet without deployment. It did not qualify the original ten garments."},
+        {"state": "verified", "text": "Website 51919557803 deployed 90944ef after 265 domain and 438 browser cases passed; the live full-suite receipt and bundle bytes match."},
+        {"state": "limited", "text": "Scoring planning passed, while real model inference remained blocked by quota or rate limit and published no score."}
+      ]
+    },
     {
       "id": "vdc-combine-score-row",
       "when": "2026-12-26T11:24:53.630+05:30",

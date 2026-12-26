@@ -1,5 +1,12 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The next 54 checks never ran
+
+A green Snapshot and a red Website run looked contradictory until the
+reports showed what each one actually tested. The work moved from rerunning
+red lanes to separating real UI regressions, stale assumptions and an
+external quota. See `vdc-actions-green-recovery`.
+
 ## 26 December 2026 - Give the numbers some room
 
 The owner asked for the two Combine score badges on one row and pointed

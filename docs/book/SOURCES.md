@@ -1,5 +1,27 @@
 # Source and claim register
 
+S263 records the 26 December Actions recovery: `.github/workflows/pages.yml`
+and `tests/onboard-workflow.test.mjs` distinguish matrix fail-fast from
+Playwright's per-shard stop rule; hosted 51906780113 shard 7 reports one real
+typography failure and 54 skipped cases. `onboard-garment.yml`,
+`qualify-reviewed-additions.yml` and their guard tests separate dry runs from
+publication concurrency. The repair tree at `49b4296` built locally with
+265 domain cases and 96 automation/qualification guards. Hosted Scoring
+51904915083 and exact-source 51910306874 stopped on quota or rate limit
+without an artifact. Snapshot 51910215997 independently served `c6f1023`
+as `minimal-tests` with 1,406 verified raster files. The successor
+Website run's completed shard 3 executed all 55 cases, exposing a stale
+mauve exact-recipe fixture; shard 7 reported all ten sweatshirt failures
+instead of stopping at the first one. The final Website run 51919557803
+passed 265 domain cases on one independent worker and 438 enabled browser
+cases with zero skips, retries or failures. The live `full-suite` receipt
+and byte-identical public JS/CSS verify `90944ef`. Five exact sweatshirt
+cases are excluded from Website, and all 1,406 public raster hashes and CORS
+were checked. Check 51915426600 qualified ten garments; Reviewed 51912130372
+qualified only the two actual reviewed shirts. Scoring 51921859576 could
+not perform inference; 51922041555 verified planning only. None of these
+technical results records owner appearance acceptance.
+
 S260 records the00:22:59.436+05:30 actual registration and prepublication
 test handoff. Local narrow successes, curated failures and prior hosted
 failure retain their separate scope. All results are parent-reported; no

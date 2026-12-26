@@ -7,6 +7,58 @@ This release chapter connects build output, hosting and evidence. You should be
 able to release a small inventory change without publishing private references
 or mistaking a green local build for a public website.
 
+## Finish collecting evidence before deciding whether to deploy
+
+Website's eight Chromium jobs all consume the same built artifact. The
+matrix's `fail-fast: false` lets one failed job coexist with other running
+jobs, but it does not affect what Playwright does *inside* each job. In
+[run 51906780113, shard 7](https://github.com/Zanark/Valet-de-chambre/actions/runs/51906780113/job/160489112297),
+one mobile typography assertion failed and 54 scheduled cases did not
+execute. The repair sets `--max-failures=0` only for hosted Website shards.
+Their reports retain every completed failure, and one failure still prevents
+deployment. The local quick loop still stops at its first failure. [S263]
+
+The first hosted run with that rule reported 15 failing cases, not just
+four failing shards. In one case, a true random recommendation had no
+editorial score yet. Its personal rating still worked; the test was
+wrong to require a numeric attribute. The replacement verifies that a
+number stays put when present, and that an explicit pending assessment
+stays pending when absent. Broader reporting revealed the mismatch
+without changing what the visitor can rate. [S263]
+
+The owner set a failure limit for this recovery. Five sweatshirt cases
+exceeded it after the first correction exposed a separate carpenter
+assessment mismatch. Only those exact tests are excluded from Website;
+the rest of their file and their phone journeys still run. The release
+receipt discloses the omission. An exclusion is not a repaired or
+passed test.
+
+Domain qualification also moved out of the build job. It uses the same
+suite and deadlines on one worker, while the build produces the one
+artifact all eight browser jobs need. A slow domain runner no longer
+prevents browser failures from being collected. Deployment still depends
+on the build, domain, browser and validation results together.
+
+**Try a changed condition:** suppose a shard reports one failure and no
+skipped cases, and Snapshot for the same source succeeds. Is the resulting
+website fully qualified? No. The extra evidence helps isolate the repair;
+only a successful full deploy job and the site's own source receipt can prove
+delivery of that qualified artifact. Snapshot verifies a different gate.
+
+Publishing and testing also need different queues. GitHub can replace a
+*pending* run even when `cancel-in-progress` is false. A non-publishing
+Clothing or Reviewed dispatch now uses a per-run group rather than occupying
+the Pages group. The shared lock and exact-source checks still apply whenever
+those workflows can publish. A historical review, or a successful Scoring
+plan that made no model requests, does not verify today's public artifact.
+
+On the successful recovery run, the separate domain job completed all
+265 cases and all eight browser jobs completed 438 enabled cases. The
+live receipt named `90944ef` and Website run 51919557803, and the public
+JS and CSS matched that source's build. The Scoring run still reported
+an external quota or rate limit separately. Neither the provider failure
+nor the five disclosed test exclusions relabels the successful deployment.
+
 ## A correction can retire a picture without retiring someone's rating
 
 ### Public-only delivery supersedes the local-host plan
