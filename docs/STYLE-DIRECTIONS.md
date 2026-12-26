@@ -8,7 +8,9 @@ share the same Bottom picker, grouped by construction within that picker.
 Changing a garment keeps the rest of the selection wherever the exact combination
 is supported. The preview updates first; **Use this outfit** applies it.
 
-Graphic Tees can be worn alone with **No inner**, or over a compatible crew.
+Graphic Tees start with Top and Bottom when worn alone. **Styling details →
+Add inner layer** opens the Inner and Outer controls; **No inner** takes the
+preview back to a single Top.
 Autumn shackets share the same controls, including both checked shackets.
 Any supported hem or sleeve presentation is in **Styling details**. Styling
 details also explains approximation or unavailable imagery. The change does

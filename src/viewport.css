@@ -689,6 +689,7 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .style-controls select:focus-visible,.style-options summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .style-options{border-top:1px solid var(--line);color:var(--muted);font:400 12px/1.5 var(--font-body)}
 .style-options summary{cursor:pointer;min-height:44px;padding-block:12px}
+.style-options [data-add-style-inner]{margin-bottom:8px}
 .style-options label,.style-options [data-style-notes]>:not(:empty){margin-bottom:8px}
 #combination-pages .style-info .style-use-label{color:var(--accent);font-weight:600}
 .garment-art,.style-art,.saved-art,.tool-image,.board-stage{background:var(--glass-card);border-color:transparent;border-radius:10px;overflow:hidden}

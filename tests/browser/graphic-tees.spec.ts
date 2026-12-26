@@ -63,14 +63,23 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     const bottom = style.locator('select[data-gallery-bottom="graphic-tees"]');
     const preview = style.locator('button.style-card[data-use-style="graphic-tees"]');
     await expect(style.locator('button.style-card')).toHaveCount(1);
-    await expect(outer).toHaveAccessibleName('Outer');
-    await expect(inner.locator('option[value=""]')).toHaveText('No inner');
-    await click(page, style.locator('details[data-style-options] > summary'));
+    const controls = style.locator('.style-controls');
+    const options = controls.locator('details[data-style-options]');
+    await expect(outer).toHaveAccessibleName('Top');
+    await expect(controls.getByRole('combobox')).toHaveCount(2);
+    await expect(inner).toBeHidden();
+    await click(page, options.locator('summary'));
     await expect(style.locator('[data-gallery-hem="graphic-tees"]')).toBeHidden();
     await outer.selectOption(topId);
     if (topId === garudaGraphicTeeId) await expect(outer.locator('option:checked')).toHaveText('Garuda');
     await bottom.selectOption('deep-black-straight-jeans');
+    await click(page, options.getByRole('button', { name: 'Add inner layer', exact: true }));
+    await expect(inner).toHaveAccessibleName('Inner');
+    await expect(inner).toBeFocused();
+    await expect(outer).toHaveAccessibleName('Outer');
+    await expect(controls.getByRole('combobox')).toHaveCount(3);
     await inner.selectOption('white-tee');
+    await expect(inner.locator('option[value=""]')).toHaveText('No inner');
     await expect(preview).toHaveAttribute('data-outfit-key', `white-tee--deep-black-straight-jeans--owned-${topId}`);
     if (topId === garudaGraphicTeeId && width === 1440) {
       const template = preview.locator('[data-template-key]');
@@ -79,6 +88,9 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     }
     await inner.selectOption('');
     await expect(preview).toHaveAttribute('data-outfit-key', `${topId}--deep-black-straight-jeans`);
+    await expect(outer).toBeFocused();
+    await expect(outer).toHaveAccessibleName('Top');
+    await expect(controls.getByRole('combobox')).toHaveCount(2);
     await click(page, preview);
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', topId);

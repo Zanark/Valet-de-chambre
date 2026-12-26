@@ -1,11 +1,34 @@
 import { expect, test } from '@playwright/test';
+import { styleFamilies } from '../../src/style-selection';
 import { getGarment, shacketOuters } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import blueIvoryStyle from '../../src/blue-ivory-check-style.json' with { type: 'json' };
 import { deepBlackJeansEntries, deepBlackJeansId } from '../../src/deep-black-straight-jeans-data';
-import { click, enter, openStyle, select } from './viewport-helpers';
+import { bounds, click, enter, openStyle, select } from './viewport-helpers';
 
 for (const width of [1440, 390]) {
+  test(`every expanded style shows only its clothing roles at ${width}px`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
+    await page.goto('./'); await enter(page);
+    const current = await page.locator('#current-title').textContent();
+    for (const { id } of styleFamilies) {
+      const family = await openStyle(page, id);
+      const panel = family.locator('.style-variant-panel');
+      const layered = await panel.locator('legend').isVisible();
+      for (const name of layered ? ['Inner', 'Outer', 'Bottom'] : ['Top', 'Bottom']) {
+        await expect(panel.getByRole('combobox', { name, exact: true })).toBeVisible();
+      }
+      await expect(panel.getByRole('combobox')).toHaveCount(layered ? 3 : 2);
+      await expect(panel.locator('[data-use-style]')).toHaveCount(1);
+      await expect(page.locator('#current-title')).toHaveText(current!);
+      await click(page, family.locator(':scope > summary'));
+    }
+    expect(errors).toEqual([]);
+    await bounds(page);
+  });
+
   test(`Skater uses one compatible Bottom picker and applies the preview only on request at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1100 });
     await page.goto('./'); await enter(page);

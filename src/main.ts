@@ -151,6 +151,7 @@ function fashionFamily(style: FashionDirection): string {
         ${select('bottom', 'Bottom')}
         <details class="style-options" data-style-options>
           <summary>Styling details</summary>
+          ${style.id === 'graphic-tees' ? `<button type="button" class="secondary-button" data-add-style-inner="${style.id}">Add inner layer</button>` : ''}
           ${select('hem', 'Hem')}${select('sleeves', 'Outer sleeves')}
           <div data-style-notes></div>
         </details>
@@ -679,10 +680,12 @@ function renderStyle(style: FashionDirection, active: Outfit | undefined): void 
   const namedPiece = style.id === 'graphic-tees' || style.id === 'cosplay';
   const layered = Boolean(pieces.top && pieces.outer);
   const tops = styleOptions(style.id, look, 'top');
-  const showsInner = namedPiece ? tops.some(Boolean) : layered;
-  family.querySelector('legend')!.hidden = !showsInner;
-  select('top', showsInner ? 'Inner' : 'Top', tops, pieces.top, !namedPiece || showsInner, garmentName);
-  select('outer', namedPiece && !showsInner ? 'Top' : 'Outer', styleOptions(style.id, look, 'outer'), pieces.outer,
+  const addInner = family.querySelector<HTMLButtonElement>('[data-add-style-inner]');
+  const canAddInner = !!addInner && !layered && tops.some(Boolean);
+  if (addInner) addInner.hidden = !canAddInner;
+  family.querySelector('legend')!.hidden = !layered;
+  select('top', layered ? 'Inner' : 'Top', tops, pieces.top, !namedPiece || layered, garmentName);
+  select('outer', namedPiece && !layered ? 'Top' : 'Outer', styleOptions(style.id, look, 'outer'), pieces.outer,
     layered || namedPiece, id => style.id === 'cosplay' ? cosplayLookFor(id)?.name ?? standaloneCosplayFor(id)?.name ?? garmentName(id) : garmentName(id));
   select('bottom', 'Bottom', styleOptions(style.id, look, 'bottom'), pieces.bottom, true, garmentName);
   const hems = styleOptions(style.id, look, 'hem');
@@ -708,7 +711,7 @@ function renderStyle(style: FashionDirection, active: Outfit | undefined): void 
     const overviewNote = style.id === 'carpenter-jeans' ? `<p>${style.note}</p>` : '';
     const notes = `${note}${standalone ? `<p>${standalone.previewNote}</p>` : ''}${sleeveNote}${planned}${overviewNote}`;
     const details = family.querySelector<HTMLDetailsElement>('[data-style-options]')!;
-    details.hidden = !notes && !sleeves && hems.length < 2;
+    details.hidden = !notes && !sleeves && !canAddInner && hems.length < 2;
     details.querySelector('[data-style-notes]')!.innerHTML = notes;
     card.innerHTML = `<span class="style-art">${picture}</span><span class="style-info"><strong>${title}</strong><small>${label}</small>${scoreBadge(outfit)}${personalBadge(outfit, false)}<span class="style-use-label">Use this outfit &rarr;</span></span>`;
     card.dataset.outfitKey = key;
@@ -895,6 +898,16 @@ app.addEventListener('click', (event) => {
     selectCollection((collectionSelection ?? ownedPieces(preferences.outfit)).filter(id => id !== button.dataset.removePiece));
     (document.querySelector<HTMLElement>('#selected-look [data-remove-piece]') ?? document.querySelector<HTMLElement>('#selection-title')!).focus({ preventScroll: true });
   }
+  if (button.dataset.addStyleInner) {
+    const styleId = button.dataset.addStyleInner;
+    const look = styleLooks.get(styleId)!;
+    const inners = styleOptions(styleId, look, 'top').filter(Boolean);
+    const inner = inners.includes('white-tee') ? 'white-tee' : inners[0];
+    if (!inner || look.pieces.top) return;
+    styleLooks.set(styleId, changeStyleLook(styleId, look, 'top', inner));
+    renderCombinations(styleId);
+    button.closest('.style-family')!.querySelector<HTMLSelectElement>('[data-gallery-top]')!.focus();
+  }
   if (button.dataset.useStyle) {
     const outfit = styleLooks.get(button.dataset.useStyle)!.outfit;
     const gallery = document.querySelector<HTMLElement>('#combination-pages')!;
@@ -962,6 +975,9 @@ app.addEventListener('change', event => {
   const field = galleryTop ? 'top' : galleryOuter ? 'outer' : galleryBottom ? 'bottom' : 'hem';
   styleLooks.set(styleId, changeStyleLook(styleId, look, field, select.value));
   renderCombinations(styleId);
+  if (styleId === 'graphic-tees' && field === 'top' && !select.value) {
+    select.closest('.style-family')!.querySelector<HTMLSelectElement>('[data-gallery-outer]')!.focus();
+  }
 });
 
 document.querySelector('#search')!.addEventListener('input', (event) => {

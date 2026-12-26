@@ -99,6 +99,12 @@ The picker changes only the draft; **Use this outfit** applies the exact outfit.
 If a change requires a different companion garment, the controls and preview
 show the actual replacement before the owner applies it.
 
+For a Graphic Tee worn on its own, those two roles really are the only
+visible garment controls. **Add inner layer** under Styling details changes
+the draft to a compatible crew layer and moves focus to Inner. Choosing
+**No inner** takes the draft back to Top and Bottom and returns focus to Top.
+Neither transition applies the outfit or changes any saved data.
+
 Legality, preview availability and selection are separate: an eligible recipe
 can lack a photographic base, and the picker never borrows another outfit's
 photo. The checked shackets' sleeve display is visit-only and changes neither

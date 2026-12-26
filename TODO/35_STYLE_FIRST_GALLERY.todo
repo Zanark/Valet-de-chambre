@@ -1,7 +1,7 @@
 # One overview per style with disclosed clothing variants
 
 Status: IN_PROGRESS
-Milestone: Four style overviews with native View variants controls; ribbed full sleeves are a texture option
+Milestone: One compact outfit editor per style, using the existing catalogue and native View variants controls
 Dependencies: 21 style families; 23 independent styling; 33 trouser colours; 34 half-sleeve consolidation
 Purpose: Keep style discovery independent of growing garment, texture, colour and trouser variants.
 Tasks:
@@ -17,13 +17,15 @@ Acceptance criteria:
 - One collapsed overview appears per active family; opening or closing it never wears or rates an outfit.
 - Crew-neck and Henley tops retain separate established styles; construction and colour do not multiply overview cards.
 - An expanded style has one Top, or a grouped Inner and Outer, and one Bottom listing compatible owned garments.
+- A standalone Graphic Tee starts with Top and Bottom only; adding an inner through Styling details reveals Inner and Outer without applying the draft.
 - Browsing preserves the main outfit; card activation and reload preserve exact shirt, hem, bottom and private identity.
 - Shirt choices respect sleeve/neckline compatibility; charcoal layers allow owned full-sleeve inners, olive fixes white, white fixes lilac/plain denim.
 - Choices with incompatible pieces are excluded; available styling and template limits are disclosed separately.
 - Snapshot is a trigger-only handoff. Full qualification and owner acceptance remain separate from the automated trigger.
-Completion evidence: Historical style-first implementation remains recorded below. The revised pickers use the active catalogue without changing recipes, art, scores, private rating keys, or save schema. Local build and focused domain checks are separate from whole-site qualification.
+Completion evidence: Production build and 13 focused Edge checks passed, including all expanded style controls at desktop and phone widths, layered and standalone transitions, exact output and accessible focus. The pickers do not change recipes, art, scores, private rating keys or save schema. This is separate from whole-site qualification.
 Completion log:
 - 2026-12-26 - Owner requests one Top and one Bottom, with Inner and Outer only for layered styles. Replaced separate trouser pickers and previews; secondary styling remains available. Browser and delivery evidence are recorded separately in the development ledger.
+- 2026-12-26 - The last exception was a Graphic Tee with no inner still showing an Inner picker. The standalone view now shows only Top and Bottom. Adding or removing an inner changes only the draft and moves focus to a visible control.
 - 2026-12-18 - Owner requests one basic card per style with View variants and says ribbed full sleeves are regular full sleeves with different texture. Initial source draft also merged Henley; inspection of the earlier explicit allowance in book Chapter6 restored that exception before publication. No new garment, model image, private migration or resumed qualification.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/34
