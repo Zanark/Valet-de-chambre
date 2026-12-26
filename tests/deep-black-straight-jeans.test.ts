@@ -19,6 +19,10 @@ import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../s
 import { oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
 import shackets from '../src/shacket-style.json' with { type: 'json' };
 import { poloItems, poloProductFor } from '../src/polo-data';
+import { brownStraightJeansId } from '../src/brown-straight-fit-jeans';
+import { garmentCollectionType } from '../src/collection-filters';
+import { publishedSpending } from '../src/published-spending';
+import { initialLife, validateLife } from '../src/life';
 
 describe('deep-black plain relaxed straight jeans', () => {
   const bottomId = deepBlackJeansId;
@@ -71,6 +75,77 @@ describe('deep-black plain relaxed straight jeans', () => {
       expect(validOutfit({ topId, bottomId: deepBlackJeansId })).toBe(false);
     }
     expect(validOutfit({ topId: 'white-tee', bottomId: deepBlackJeansId, shortSleeveColor: 'red' })).toBe(false);
+  });
+
+  describe('brown straight-fit jeans', () => {
+    const bottomId = brownStraightJeansId;
+    const brownRecipes = outfitCatalogue().flatMap(group => group.variants)
+      .filter(recipe => recipe.garmentIds.at(-1) === bottomId);
+
+    it('adds the exact plain-denim hems and owned layers but does not expand the checked palette or reference looks', () => {
+      const project = (recipe: typeof brownRecipes[number], id: string) => ({
+        key: recipe.key.replace(id, bottomId),
+        supported: recipe.supportedByApp,
+        layerOrder: recipe.layerOrder,
+        privateKeys: recipe.privateOutfitKeys.map(key => key.replace(id, bottomId)).sort(),
+      });
+      const expected = outfitCatalogue().flatMap(group => group.variants)
+        .filter(recipe => recipe.garmentIds.at(-1) === deepBlackJeansId && !recipe.garmentIds.includes(blueIvoryCheckId))
+        .map(recipe => project(recipe, deepBlackJeansId));
+      const indexed = (rows: typeof expected) => Object.fromEntries(rows.map(row => [row.key, row]));
+      expect(new Set(brownRecipes.map(recipe => recipe.key)).size).toBe(brownRecipes.length);
+      expect(indexed(brownRecipes.map(recipe => project(recipe, bottomId)))).toEqual(indexed(expected));
+
+      const looks = outfitCombinations().filter(outfit => outfit.bottomId === bottomId);
+      expect(looks.map(outfitKey).sort()).toEqual(expected.flatMap(row => row.privateKeys).sort());
+      expect(looks.every(outfit => validOutfit(outfit) && !outfitUsesReference(outfit))).toBe(true);
+      expect(validOutfit({ topId: 'white-tee', bottomId, outerId: blueIvoryCheckId })).toBe(false);
+      expect(validOutfit({ topId: 'white-tee', bottomId, layered: true, shortSleeveColor: 'red' })).toBe(false);
+      expect(validOutfit({ topId: 'reference-short-tee', bottomId })).toBe(false);
+    });
+
+    it('keeps new previews approximate and unscored rather than borrowing an old outfit’s art or points', () => {
+      const titles = new Set<string>();
+      for (const recipe of brownRecipes) {
+        expect(recipe.images).toBeNull();
+        if (!recipe.outfit) continue;
+        const title = outfitEditorialTitle(recipe.outfit);
+        expect(title).toContain('Brown straight-fit jeans');
+        expect(titles.has(title), title).toBe(false);
+        titles.add(title);
+        expect(fashionReviewIfAvailable(recipe.outfit, false), recipe.key).toBeNull();
+        if (photographicPreviewPending(recipe)) {
+          expect(outfitTemplate(recipe)).not.toContain('<canvas');
+        } else {
+          const base = photoTemplateFor(recipe);
+          expect(base.masks.bottom, recipe.key).toBeTruthy();
+          expect(base.fixedPhotograph ?? false, recipe.key).toBe(false);
+          expect(base.limits).toContain('retains its own cut, seams and pockets');
+        }
+      }
+    });
+
+    it('exports the actual sticker and exact hem while retaining independent stored ratings', () => {
+      expect(garmentCollectionType(getGarment(bottomId))).toBe('straight-fit-jeans');
+      expect(publishedSpending[bottomId]).toEqual({ amountInr: 455, shoppingUrl: 'https://www.amazon.in/dp/B0DVZQK3BT' });
+      const look = { topId: 'white-tee', bottomId, tuck: 'untucked' as const };
+      const ids = ['white-tee', bottomId];
+      expect(matchCollection(ids, look)).toEqual(look);
+      const name = garmentImageName(bottomId), path = editorialPath(name);
+      const revision = createHash('sha256').update(readFileSync(`public/${path}`)).digest('hex').slice(0, 12);
+      const request = combinationRequest(ids, 'https://zanark.github.io/Valet-de-chambre/', undefined, look);
+      expect(request).toMatchObject({
+        selection: { garmentIds: ids, requestedHem: 'untucked', matchedOutfitKey: outfitKey(look), status: 'catalogued' },
+        assessment: null, template: { style: 'full-untucked', generatedImageFiles: 0 },
+      });
+      expect(request.selection.pieces[1].reference).toMatchObject({
+        repositoryPath: `public/${path}`, revision,
+        url: `https://zanark.github.io/Valet-de-chambre/${path}?v=${revision}`,
+        kind: expect.stringContaining('Not a photograph of the owned jeans'),
+      });
+      const ratings = { 'white-tee--light-grey-jeans': 5, [`white-tee--${bottomId}`]: 2, [outfitKey(look)]: 4 };
+      expect(validateLife(JSON.parse(JSON.stringify({ ...initialLife(), ratings }))).ratings).toEqual(ratings);
+    });
   });
 
   it('catalogues new solid-tee hems, Skater and open-shacket keys with distinct titles and defers assessments to Scoring', () => {

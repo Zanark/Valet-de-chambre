@@ -118,11 +118,12 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await page.locator('[data-collection-type=cargo-trousers]').click();
     await expect(cards).toHaveCount(wardrobe.filter(item => matchesCollection(item, 'bottom', 'cargo-trousers')).length);
     await page.locator('[data-collection-type=straight-fit-jeans]').click();
-    await expect(cards).toHaveCount(3);
+    const straightFitIds = ['blue-jeans', 'brown-straight-fit-jeans', 'deep-black-straight-jeans', 'light-grey-jeans'];
+    await expect(cards).toHaveCount(straightFitIds.length);
     await expect(cards.locator('.garment-info')).toContainText(sortCollection(wardrobe.filter(item =>
       matchesCollection(item, 'bottom', 'straight-fit-jeans')), 'added', 'desc').map(item => item.name));
     expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
-      .toEqual(['blue-jeans', 'deep-black-straight-jeans', 'light-grey-jeans']);
+      .toEqual(straightFitIds);
     await page.locator('[data-collection-type=traditional-bottoms]').click();
     expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
       .toEqual(['black-kurta-pajama', 'burgundy-sherwani-trousers', 'cyan-silver-dupatta-trousers', 'gold-accents-trousers', 'pink-sherwani-trousers']);

@@ -6,15 +6,17 @@ Dependencies: Existing plain straight-fit denim construction and worn-template r
 Purpose: Add the requested colour without changing the user's blue and grey pairs or inferring a clothing size.
 Tasks:
 - [x] Prepare the reviewed garment-only brown denim product and exact compatible routes locally.
-- [ ] Verify the same ordered identities in Styles, boards, previews, private tools and both exports.
-- [ ] Reconcile the INR 455 entry and the clean product link onto current Spending defaults.
-- [ ] Add Brown-specific browser cases, inspect representative rendered model previews, and finish the focused domain and registration checks.
+- [x] Verify the same ordered identities in Styles, boards, previews, private tools and both exports.
+- [x] Reconcile the INR 455 entry and the clean product link onto current Spending defaults.
+- [x] Add Brown-specific browser cases, inspect representative rendered model previews, and finish the focused domain and registration checks.
+- [ ] Promote the qualified source to trusted main and verify the deployed product and exact routes separately.
 Acceptance criteria:
 - One new owned garment, with the same straight-fit design and no assumed size or invented measured fit.
 - The original blue and grey garments and previews remain intact, and the brown routes have no missing model previews.
 - New Fashion Scores are not produced. Existing scores and private records are preserved.
-Completion evidence: The isolated production build, Collection product gate and provisional model audit passed (10,493 variants, zero missing; 570 new selectable and 32 prospective variants). The rendered previews and focused domain/browser checks are unfinished. The prepared work is a runtime patch, not a supported Clothing request packet; the existing Action does not admit this plain straight-fit bottom.
+Completion evidence: The isolated production gate passed 277 domain and 30 Edge cases, including both exact Brown cases. All 602 Brown variants have previews (570 selectable, 32 prospective); 51 actual rendered previews were reviewed. All 9,983 previous private identities are retained. The photographic product is an approximate colour derivative, not a photograph of the owner's pair. The existing Clothing Action does not admit this plain straight-fit bottom. New scores and editorials were not produced.
 Completion log:
+- 2026-12-27T04:06:29.029+05:30 - Finished the isolated Brown qualification after separate domain and stale Collection count failures. Kept the clock through rework and visual review; the original pre-restart time is not reconstructed.
 - 2026-12-27 - Preserved the reviewed product and runtime candidate for restart. No inventory, draft request or scores were pushed.
 - 2026-12-27 - The owner requested a separate parallel task for the new brown colour and provided the price and public product link.
 

@@ -1,7 +1,7 @@
 import contract from './graphic-tees-contract.json' with { type: 'json' };
 import artwork from './graphic-tees-templates.json' with { type: 'json' };
 import photoTemplates from './outfit-photo-templates.json' with { type: 'json' };
-import { graphicTeeIds } from './graphic-tees-data';
+import { graphicTeeBottomIds, graphicTeeIds } from './graphic-tees-data';
 
 type GraphicRecipe = { garmentIds: string[]; images?: unknown; hem?: string | null };
 const printArtwork: Readonly<Partial<Record<string, (typeof artwork.garments)[keyof typeof artwork.garments]>>> = artwork.garments;
@@ -9,7 +9,7 @@ const graphicTeeIn = ({ garmentIds }: GraphicRecipe) => garmentIds[garmentIds.le
 
 export function graphicTeeTemplateRoute(recipe: GraphicRecipe): 'graphic-tees-standalone' | 'graphic-tees-skater' | null {
   const ids = recipe.garmentIds;
-  if (!contract.bottomIdsAtReview.includes(ids[ids.length - 1])) return null;
+  if (!graphicTeeBottomIds.includes(ids[ids.length - 1])) return null;
   if (ids.length === 2 && graphicTeeIds.has(ids[0]) && recipe.hem === 'untucked') {
     return 'graphic-tees-standalone';
   }

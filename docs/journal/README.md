@@ -1,5 +1,12 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The same cut has a new identity
+
+The brown denim joins blue and grey without taking over their saves or
+pictures. The test that used to count straight-fit jeans had to learn
+about the new garment, while the preview still explains which details
+come from the original photographed trousers. See `vdc-brown-straight-fit-jeans`.
+
 ## 27 December 2026 - The snapshot was live, but Website was red
 
 The new price list filled the last blanks in Spending, so a test that

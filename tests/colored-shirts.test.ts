@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import request from '../onboarding/requests/deep-black-collared-popover-shirt/manifest.json' with { type: 'json' };
 import type { OnboardedEntry } from '../src/garment-onboarding';
+import { brownStraightJeansId } from '../src/brown-straight-fit-jeans';
 
 const id = request.garment.id;
 async function install() {
@@ -39,7 +40,9 @@ describe('Colored Shirts closed construction', () => {
     const { onboardedEntries } = await import('../src/onboarded-garments.generated');
     const keys = onboardedEntries.flatMap(entry => Object.keys(entry.compositions))
       .filter(key => key.startsWith(`${id}--`));
-    expect(new Set(looks.filter(look => look.topId === id).map(domain.outfitKey))).toEqual(new Set(keys));
+    expect(new Set(looks.map(domain.outfitKey))).toEqual(new Set([
+      ...keys, `${id}--${brownStraightJeansId}`, `${id}--${brownStraightJeansId}--untucked`,
+    ]));
     for (const look of looks) {
       expect(domain.validOutfit(look)).toBe(true);
       expect(domain.outfitMode(look)).toBe('colored-shirts');

@@ -1,5 +1,6 @@
 import type { Garment } from './wardrobe';
 import { cosplayGarmentIds } from './cosplay-data';
+import { brownStraightJeansId } from './brown-straight-fit-jeans';
 
 export type CollectionCategory = 'all' | 'top' | 'bottom' | 'accessory';
 export const collectionTypes = [
@@ -61,7 +62,8 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'cargo-jogger': return 'cargo-joggers';
     case 'pleated-jogger': return 'pleated-joggers';
     case 'carpenter-jeans': return 'carpenter-jeans';
-    case 'jeans': return ['blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans'].includes(garment.id) ? 'straight-fit-jeans' : 'other-jeans';
+    case 'jeans': return ['blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans', brownStraightJeansId].includes(garment.id)
+      ? 'straight-fit-jeans' : 'other-jeans';
   }
 }
 

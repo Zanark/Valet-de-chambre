@@ -11,7 +11,7 @@ vi.mock('../src/onboarded-garments.generated', async importOriginal => {
   const { default: style } = await import('../src/shacket-style.json');
   const outerId = 'navy-corduroy-shacket';
   const compositions: OnboardedEntry['compositions'] = {};
-  for (const topId of style.innerIds) for (const bottomId of style.bottomIds.filter(id => id !== 'deep-black-straight-jeans')) {
+  for (const topId of style.innerIds) for (const bottomId of style.bottomIds.filter(id => !['deep-black-straight-jeans', 'brown-straight-fit-jeans'].includes(id))) {
     compositions[`${topId}--${bottomId}--outer-${outerId}`] = {
       recommendation: {
         title: `Fixture ${topId} / open shacket / ${bottomId}`, mood: 'everyday', score: 0, status: 'held',
@@ -101,8 +101,8 @@ describe('owned full-sleeve outerwear domain', () => {
     });
     const openOutfits = shacketCombinations();
     expect(openOutfits).toEqual(expected);
-    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId !== oliveRibbedShacketId)).toHaveLength(780);
-    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId === oliveRibbedShacketId)).toHaveLength(156);
+    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId !== oliveRibbedShacketId)).toHaveLength(840);
+    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId === oliveRibbedShacketId)).toHaveLength(168);
     expect(openOutfits.every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(openOutfits);
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
@@ -116,7 +116,7 @@ describe('owned full-sleeve outerwear domain', () => {
     expect(validOutfit({ ...look, outerId: null })).toBe(false);
   });
 
-  it('joins 273 exact olive ribbed open outfits to the shared product, masks and separate private ratings', () => {
+  it('joins 294 exact olive ribbed open outfits to the shared product, masks and separate private ratings', () => {
     const id = oliveRibbedShacketId;
     expect(getGarment(id)).toMatchObject({ name: 'Olive ribbed shacket', model: 'shacket',
       category: 'outerwear', neckline: 'spread', texture: 'vertical-rib', size: null });
@@ -126,7 +126,7 @@ describe('owned full-sleeve outerwear domain', () => {
     const expected = innerIds.flatMap(topId => bottomIds.map(bottomId => `${topId}--${bottomId}--outer-${id}`)).sort();
     const looks = outfitCombinations().filter(outfit => outfit.outerId === id);
     const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.outerId === id);
-    expect(expected).toHaveLength(273);
+    expect(expected).toHaveLength(294);
     expect(looks.map(outfitKey).sort()).toEqual(expected);
     expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expected);
     expect(recipes.every(recipe => recipe.supportedByApp && !recipe.images
@@ -172,7 +172,8 @@ describe('owned full-sleeve outerwear domain', () => {
     const entry = onboardedEntries.find(candidate => candidate.garment.id === look.outerId)!;
     expect(Object.keys(entry.compositions)).toHaveLength(40);
     for (const outfit of shacketCombinations().filter(outfit => outfit.outerId === look.outerId
-      && style.innerIds.includes(outfit.topId) && style.bottomIds.includes(outfit.bottomId) && outfit.bottomId !== 'deep-black-straight-jeans')) {
+      && style.innerIds.includes(outfit.topId) && style.bottomIds.includes(outfit.bottomId)
+      && !['deep-black-straight-jeans', 'brown-straight-fit-jeans'].includes(outfit.bottomId))) {
       expect(describeOutfit(outfit)).toMatchObject({ status: 'held', score: 0 });
       expect(fashionReview(outfit)).toMatchObject({ edition: 'valet-fashion-v19-shacket-fixture', reference: false });
       expect(fashionReview(outfit).scope).toContain('open untucked corduroy shacket');

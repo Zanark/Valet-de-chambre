@@ -9,6 +9,7 @@ import { nativePhotoTemplateMetadata, photoTemplateFor, photographicPreviewPendi
 import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
+import { brownStraightJeansId, brownStraightJeansProductLimits } from './brown-straight-fit-jeans';
 import { collaredShirtIds } from './collared-shirts-data';
 import { collaredShirtProductReferenceKind } from './collared-shirts-preview';
 import { isGraphicTeeSelection, graphicTeeIds } from './graphic-tees-data';
@@ -26,7 +27,8 @@ const matchableSets = new Map<string, Outfit[]>();
 const singleGarmentLooks = new Map<string, Outfit[]>();
 for (const outfit of ownedLooks) {
   if (!(hasOutfitArtwork(outfit) || isGraphicTeeSelection(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
-    || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id || outfit.bottomId === deepBlackJeansId
+    || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
+    || outfit.bottomId === deepBlackJeansId || outfit.bottomId === brownStraightJeansId
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
     || solidOversizedTeeIn(outfit) || poloProductFor(outfit.topId) || isTraditionalTop(outfit.topId) || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
@@ -132,6 +134,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
               : garment.id === oliveRibbedShacketId ? oliveRibbedProductLimits
               : garment.id === 'gold-accents-kurta' ? goldAccentsProductLimits
               : garment.id === silverGreyLinenTrousersId ? silverGreyLinenProductLimits
+              : garment.id === brownStraightJeansId ? brownStraightJeansProductLimits
               : businessCasualBracesRole(garment.id) ? 'Garment-only reference based on the supplied Business Casual product sheet. Not a worn image or proof of fit.'
               : poloProductFor(garment.id) ? 'Standalone product reference derived from the supplied polo photograph. Size and fit are unknown.'
               : isSuppliedTraditionalReference(garment.id) ? 'Standalone traditional garment reference based on the supplied product, not proof of fabric, sizing or worn fit.'

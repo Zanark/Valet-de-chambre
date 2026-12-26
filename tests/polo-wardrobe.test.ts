@@ -23,7 +23,7 @@ const tops = ['forest-polo', 'golf-green-polo', 'ivory-cyan-polo'];
 const jeans = ['blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans'];
 const pleated = ['beige-pleated-joggers', 'black-pleated-joggers', 'navy-blue-pleated-joggers',
   'olive-green-pleated-joggers', 'brown-pleated-joggers', 'grey-pleated-joggers'];
-const bottoms = [...jeans, ...pleated];
+const bottoms = [...jeans, ...pleated, 'brown-straight-fit-jeans'];
 const expectedKeys = tops.flatMap(top => bottoms.flatMap(bottom => [`${top}--${bottom}`, `${top}--${bottom}--untucked`])).sort();
 const hash = (path: string) => createHash('sha256').update(readFileSync(`public/${path}`)).digest('hex');
 const looks = outfitCombinations().filter(look => tops.includes(look.topId));
@@ -31,12 +31,12 @@ const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe
 const registered = (top: string, hem: string | null) => registeredShirtBases[`${top}-${hem}`];
 
 describe('Oversized Polo Shirts', () => {
-  it('enumerates only the three supplied tops, nine scoped bottoms and two standalone hems', () => {
+  it('enumerates only the three supplied tops, ten scoped bottoms and two standalone hems', () => {
     expect(poloItems.map(item => item.garment.id)).toEqual(tops);
     expect(looks.map(outfitKey).sort()).toEqual(expectedKeys);
     expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expectedKeys);
-    expect(expectedKeys).toHaveLength(54);
-    expect(new Set(recipes.map(recipe => recipe.garmentIds.join('--'))).size).toBe(27);
+    expect(expectedKeys).toHaveLength(60);
+    expect(new Set(recipes.map(recipe => recipe.garmentIds.join('--'))).size).toBe(30);
     for (const topId of tops) {
       expect(getGarment(topId)).toMatchObject({ model: 'polo-shirt', size: null, neckline: 'spread' });
       expect(garmentCollectionType(getGarment(topId))).toBe('oversized-polo-shirts');
@@ -83,7 +83,7 @@ describe('Oversized Polo Shirts', () => {
         expect(editorialPath(`garments/${kind}/${garment.id}`)).toBe(edition.path);
         expect(hash(edition.path)).toBe(edition.sha256);
       }
-      expect(garmentLooks(garment.id)).toHaveLength(18);
+      expect(garmentLooks(garment.id)).toHaveLength(20);
     }
   });
 

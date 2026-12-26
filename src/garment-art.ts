@@ -4,6 +4,7 @@ import { oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import { poloProductFor } from './polo-data';
 import { isSuppliedTraditionalReference, silverGreyLinenTrousersId } from './traditional-wear-data';
 import { businessCasualBracesRole } from './business-casual-braces-data';
+import { brownStraightJeansId } from './brown-straight-fit-jeans';
 
 export const goldAccentsProductLimits = 'Pressed garment approximation based on the supplied ivory-and-gold reference. Individual floral placement and details differ; not a photograph of the actual garment or evidence of fit.';
 export const silverGreyLinenProductLimits = 'Pressed garment-only approximation derived from the supplied silver-grey trouser reference, with fuller legs to represent the owner-confirmed relaxed linen cut. Not an actual garment photograph or evidence of linen weave, size or personal fit.';
@@ -16,6 +17,7 @@ export function garmentPhotoDescription(id: string): string {
   if (id === oliveRibbedShacketId) return 'Pressed garment approximation with reconstructed sleeve ends';
   if (id === 'gold-accents-kurta') return 'Pressed Gold Accents garment approximation; floral detail may differ';
   if (id === silverGreyLinenTrousersId) return 'Pressed relaxed-fit linen trouser approximation';
+  if (id === brownStraightJeansId) return 'Recoloured plain straight-leg denim product approximation';
   if (isSuppliedTraditionalReference(id)) return 'Supplied traditional garment reference';
   if (id === 'mint-dress-shirt') return 'Pressed garment approximation based on the supplied product';
   if (businessCasualBracesRole(id) || poloProductFor(id)) return 'Garment cutout from the supplied product image';

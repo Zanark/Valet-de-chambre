@@ -4,7 +4,7 @@ import { poloItems, poloStyleId } from '../../src/polo-data';
 import { registeredShirtBases } from '../../src/registered-shirt-construction';
 import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openStyle, screen, select } from './viewport-helpers';
 
-const bottoms = ['blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans', 'beige-pleated-joggers',
+const bottoms = ['blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans', 'brown-straight-fit-jeans', 'beige-pleated-joggers',
   'black-pleated-joggers', 'navy-blue-pleated-joggers', 'olive-green-pleated-joggers', 'brown-pleated-joggers', 'grey-pleated-joggers'];
 
 for (const [index, { garment }] of poloItems.entries()) {
@@ -78,7 +78,7 @@ for (const [index, { garment }] of poloItems.entries()) {
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-mode').selectOption('polo');
     await page.locator('#board-garment').selectOption(garment.id);
-    await expect(page.locator('#boards-count')).toContainText('9 of');
+    await expect(page.locator('#boards-count')).toContainText(`${bottoms.length} of`);
     await page.locator('#board-hem').selectOption('untucked');
     await click(page, await boardCard(page, `${key}--untucked`));
     await expect(page.locator('#board-preview-label')).toContainText(untucked ? 'RECOLOURED STYLE PHOTO' : 'NOT A WORN PHOTO');
@@ -112,7 +112,7 @@ for (const [index, { garment }] of poloItems.entries()) {
       await page.locator('#download-preferences').click();
       const handoff = JSON.parse(await readFile((await (await handoffDownload).path())!, 'utf8'));
       const choices = handoff.outfitChoices.filter((choice: { outfit: { topId: string } }) => choice.outfit.topId === garment.id);
-      expect(choices).toHaveLength(18);
+      expect(choices).toHaveLength(2 * bottoms.length);
       for (const choice of choices) {
         const row = choice.outfit.tuck === 'untucked' ? untucked : tucked;
         expect(choice).toMatchObject({ template: row ? { sourceSHA256: row.sha256 } : null,

@@ -1,5 +1,15 @@
 # Source and claim register
 
+S284 records the addition of `brown-straight-fit-jeans`. `src/wardrobe.ts`,
+`src/collection-builder.ts` and `src/outfit-template.ts` retain existing
+identities and use the exact Brown ID through Styles, boards and exports.
+`tests/browser/brown-straight-fit-jeans.spec.ts` exercises both hems, the
+Skater layer, private ratings and the INR 455 published default. In the
+isolated local census, 570 selectable and 32 prospective variants use
+photographic previews, with 51 representative renders visually reviewed.
+Colour, cut and fit disclosures are not proof of actual fit; no dedicated
+editorial, Fashion Score or production onboarding request was added.
+
 S283 records the owner's Suspenders terminology correction.
 `src/business-casual-braces-data.ts` supplies the garment name, outfit title
 and board role. `src/fashion-evidence.ts` retains the assessment fingerprint

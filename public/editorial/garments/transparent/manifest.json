@@ -1924,6 +1924,18 @@
       "opaqueSourceSHA256": "e62f6e2a7807089739da53f3eb1e8576fa9a1f5f7e58eab5bcda9eac2846c4cd"
     },
     {
+      "id": "brown-straight-fit-jeans",
+      "path": "brown-straight-fit-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "04a39e4638bdc6dd234a024f05b63e4cd836cd08ac744f32057a2ca3ca2e5e1f",
+      "source": "light-grey-jeans.webp",
+      "sourceSHA256": "157a2d118982d7a42edca8f93cbbc434634714797cccd04df7e057266855284b",
+      "opaqueSourceSHA256": "901434ae41cbc39828eb1c27095fcdc9022b1f5788f9f96e8a6700ccff8d2c9c",
+      "foregroundPixels": 159260,
+      "method": "Linear-light colour derivative to approximate #76543d, retaining original alpha and all pixels outside the garment mask. Not actual-owned photography."
+    },
+    {
       "id": "sand-cargo-joggers",
       "path": "sand-cargo-joggers.webp",
       "width": 600,

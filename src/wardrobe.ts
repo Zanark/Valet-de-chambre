@@ -21,6 +21,7 @@ import carpenterContract from './carpenter-jeans-contract.json' with { type: 'js
 import { konohaLeafId } from './konoha-leaf-data';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
+import { brownStraightJeansId } from './brown-straight-fit-jeans';
 import { isFullButtonCollaredShirt } from './collared-shirts-data';
 import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, graphicTeeCombinations, graphicTeeKey, graphicTeeGarmentIds, isGraphicTeeSelection } from './graphic-tees-data';
 import { solidOversizedRecommendation, solidOversizedTeeIn, solidOversizedTees } from './solid-oversized-tees';
@@ -75,6 +76,9 @@ export const wardrobe: Garment[] = [
     ...(garment.id === oliveMandarinColour.garmentId ? { color: oliveMandarinColour.color, detail: oliveMandarinColour.detail }
       : { detail: detailCorrections[garment.id] ?? garment.detail }),
   })),
+  { id: brownStraightJeansId, name: 'Brown straight-fit jeans', category: 'bottom', color: '#76543d', family: 'brown',
+    detail: 'Brown plain denim · Owner-confirmed same straight fit as the washed blue and light-grey jeans · Approximate colour; size, fibre and measurements unknown',
+    size: null, model: 'jeans', texture: 'denim' },
 ];
 
 // Decode old private records without continuing to assert withdrawn ownership.
@@ -413,7 +417,7 @@ export function validOutfit(value: unknown): value is Outfit {
       && (graphicTeeIds.has(String(outfit.topId))
         || wardrobe.some(g => g.id === outfit.topId && graphicTeeInnerAllowed(g)));
   }
-  if (outfit.bottomId === deepBlackJeansId && (outfit.topId === shortSleeveReference.id
+  if ((outfit.bottomId === deepBlackJeansId || outfit.bottomId === brownStraightJeansId) && (outfit.topId === shortSleeveReference.id
     || historicalGarments.some(garment => garment.id === outfit.topId)
     || outfit.shortSleeveColor !== undefined
       && !['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(String(outfit.shortSleeveColor))
@@ -688,7 +692,8 @@ export function outfitCombinations(includeRetired = false): Outfit[] {
   ]), ...wardrobe.filter(top => includeRetired && top.id === blueIvoryCheckId).flatMap(top =>
     wardrobe.filter(bottom => blueIvoryBottom(bottom) && bottom.id !== deepBlackJeansId).map(bottom => ({ topId: top.id, bottomId: bottom.id }))),
   ...graphicTeeCombinations(), ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...oliveCheckClosedCombinations(includeRetired), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...[businessCasualBraces.outfit].filter(validOutfit), ...cosplayCombinations(includeRetired), ...poloCombinations(), ...traditionalCombinations()].filter(look =>
-    look.bottomId !== cargoDenim.id && look.bottomId !== deepBlackJeansId && look.topId !== konohaLeafId || validOutfit(look));
+    look.bottomId !== cargoDenim.id && look.bottomId !== deepBlackJeansId
+      && look.bottomId !== brownStraightJeansId && look.topId !== konohaLeafId || validOutfit(look));
 }
 
 export function carpenterInners(): Garment[] {
@@ -770,6 +775,21 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   for (const entry of matchingEntries) {
     const pending = entry.pendingRecommendations?.[key];
     if (pending?.status === 'held' && pending.score === 0) return { ...outfit, ...pending };
+  }
+  if (outfit.bottomId === brownStraightJeansId) {
+    const top = getGarment(outfit.topId), bottom = getGarment(outfit.bottomId);
+    const outer = outfitOuter(outfit), hem = outfitTuck(outfit);
+    const name = (garment: Garment) => wardrobe.some(item => item.id !== garment.id && item.name === garment.name)
+      ? `${garment.name} (${garment.texture === 'waffle' ? 'waffle' : 'smooth'})` : garment.name;
+    const styling = outer
+      ? `${name(top)} tucked beneath ${name(outer)}${outfit.outerId ? ', worn open' : ', worn untucked'}`
+      : `${name(top)}, ${hem}`;
+    return {
+      ...outfit, title: `${styling} / ${bottom.name}`, mood: 'everyday', score: 0, status: 'held',
+      principle: 'Exact owned pieces with the existing straight-denim styling',
+      focalPoint: 'Your selected pieces',
+      reason: `${styling} with ${bottom.name}. The photographic preview is approximate and reuses an existing base. Fashion assessments and personal ratings are separate from the preview.`,
+    };
   }
   if (outfit.outerId === oliveRibbedShacket.id) {
     return { ...outfit, ...oliveRibbedShacketRecommendation(getGarment(outfit.topId), getGarment(outfit.bottomId)) };

@@ -7,11 +7,14 @@ Purpose: Distinguish a live fast Snapshot from a full browser, domain and valida
 Tasks:
 - [x] Verify the minimally tested release is live at `26ab582`.
 - [x] Read the exact initial full Website run's domain, browser, validation and deployment results.
-- [ ] Repair the three confirmed browser failures and run full qualification on the corrected source.
+- [x] Repair the Spending and 320px layout failures, and keep the exact denim journey enabled with startup diagnostics.
+- [x] Trigger full Website qualification on the corrected trusted-main source.
+- [ ] Check the full qualification result later, as the owner requested.
 - [ ] Verify the public release receipt after any successful full deployment.
 Acceptance criteria: Do not treat the minimal-tests receipt, queued jobs or old source as full qualification. Record actual failures without weakening any test or source guard.
-Completion evidence: [Website run 52008005964](https://github.com/Zanark/Valet-de-chambre/actions/runs/52008005964) on `26ab582d60013dea265d0b44a483a6faeb11f7d2` passed build, domain, validation and six browser shards. The other two shards reported three failures, and the full deploy job was skipped. The minimally tested site remains live.
+Completion evidence: [Website run 52008005964](https://github.com/Zanark/Valet-de-chambre/actions/runs/52008005964) on `26ab582d60013dea265d0b44a483a6faeb11f7d2` passed build, domain, validation and six browser shards. The other two shards reported three failures, and the full deploy job was skipped. The replacement [Website run 52017716675](https://github.com/Zanark/Valet-de-chambre/actions/runs/52017716675) was triggered by `b918277bbb246f35751f9f9d5cefaec370337390`. The owner asked to leave it running online and check later; no full deployment is claimed.
 Completion log:
+- 2026-12-27 - Independently verified all 1,531 raster bytes on the already-published minimal snapshot of `b918277`. Pruned only the verified images in the isolated checkout; both missing-file localhost routes redirected to the pinned remote with HTTP 200, CORS and matching bytes. This asset proof is not full-suite qualification.
 - 2026-12-27 - Built the repair and verified the Collection product gate. The Spending scenario with two fixture-only unknown prices, the focused Saved title case and the exact 390px denim journey passed locally. The first complete 320px follow-ups exposed stale removal positions and then the second theme exhausting the shared deadline. Both themes passed as independent cases with the same per-case deadline and every surface retained. Domain initially timed out on three cases with two local workers; the unchanged suite passed all 274 with Website's one-worker setting. The denim startup failure did not reproduce locally, so the exact journey stays enabled and records startup diagnostics.
 - 2026-12-27 - Retrieved both failed-shard artifacts. Shard 5 reported an outdated Spending fixture with no unknown-price item in the chosen group and a Blue denim shacket phone timeout. Shard 8 confirmed Saved title overflow at 320px in both themes. Repairs are isolated; all checks remain enabled.
 - 2026-12-27 - Public Pages identified the minimal release. Local repairs for both previously failing Styles cases passed without deleting tests.

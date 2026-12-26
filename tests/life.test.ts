@@ -156,6 +156,7 @@ describe('transparent inspiration and purchase checks', () => {
       'blue-jeans', 'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'light-grey-jeans', 'deep-black-straight-jeans',
       ...wardrobe.filter(garment => garment.model === 'pleated-jogger').map(garment => garment.id),
       ...wardrobe.filter(garment => garment.id === 'indigo-cargo-jeans').map(garment => garment.id),
+      'brown-straight-fit-jeans',
     ]);
     expect(result.verdict).toContain('Probably skip');
     expect(() => assessPurchase('top', 'url(bad)', 'long-sleeve')).toThrow('six-digit');

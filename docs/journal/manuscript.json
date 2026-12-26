@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v265-restart-and-kurta-panel-products",
+  "edition": "v266-restart-and-brown-straight-denim",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T03:50:50.597+05:30",
-  "scopeNote": "Living source records the restart audit, Website failure, Kurta panel products and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-27T04:06:29.029+05:30",
+  "scopeNote": "Living source records the restart audit, Website failure, Kurta panel products, Brown straight denim and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "brown-straight-fit-jeans",
+      "path": "TODO/181_BROWN_STRAIGHT_FIT_JEANS.todo",
+      "description": "Owned colour addition, the approved price and product link, the actual rendered review and the retained release boundary."
+    },
     {
       "id": "restart-website-audit",
       "path": "TODO/183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo",
@@ -3323,6 +3328,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-brown-straight-fit-jeans",
+      "when": "2026-12-27T04:06:29.029+05:30",
+      "heading": "The same cut has a new identity",
+      "paragraphs": [
+        "The owner asked for the cut they already have in blue and grey, this time in brown, and supplied the price and link. The existing garment photograph could provide the straight leg, seams and pockets, but the new colour still needed its own wardrobe record. If the code treated brown as just light grey with a different tint, it could also borrow the wrong saved look.",
+        "The photographs on models came from existing masked bases, not new outfit shoots. That made it possible to give every supported brown choice a preview, but it did not make the photographed pockets or drape match the actual garment. The preview says so. The first local rounds found stale assertions, including a Collection count still describing the old inventory.",
+        "The Brown-specific checks finally applied the actual tucked and untucked choices, saved an independent rating and reopened the Skater layer on a phone. They could see a real new choice in the wardrobe, without a new Fashion Score or an invented photograph of the owner's jeans. The local qualification finished before promotion to the public site."
+      ],
+      "evidence": [{"sourceId": "brown-straight-fit-jeans", "locator": "Owner scope, preview census and isolated exact-browser gate"}],
+      "capabilities": [
+        {"state": "verified", "text": "The local catalogue includes 570 selectable and 32 prospective Brown variants, with no gaps in the 602 preview routes."},
+        {"state": "implemented", "text": "The new exact ID is independent of every older garment and preserves its own INR 455 public Spending default."}
+      ]
+    },
     {
       "id": "vdc-restart-website-audit",
       "when": "2026-12-27T03:50:50.597+05:30",

@@ -16,6 +16,7 @@ import blueIvoryStyle from './blue-ivory-check-style.json' with { type: 'json' }
 import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
+import { brownStraightJeansId, brownStraightJeansPreviewLimits } from './brown-straight-fit-jeans';
 import { collaredPreviewLimit, fullButtonCollaredPreviewPending } from './collared-shirts-preview';
 import { graphicTeeArtwork, graphicTeePreviewIssue, graphicTeePreviewPending, graphicTeePreviewLimits, graphicTeeTemplateRoute } from './graphic-tees-preview';
 import { compositeGraphicPrint } from './graphic-print-composite';
@@ -70,7 +71,10 @@ export function photographicPreviewPending(recipe: OutfitVariant): boolean {
 
 export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
   if (suppliedWornPreview(recipe)) throw new Error('The supplied worn reference does not use a recoloured template.');
-  const base = resolvedPhotoTemplateFor(recipe, sleeves);
+  const resolved = resolvedPhotoTemplateFor(recipe, sleeves);
+  const base = recipe.garmentIds.includes(brownStraightJeansId)
+    ? { ...resolved, limits: `${resolved.limits} ${brownStraightJeansPreviewLimits}` }
+    : resolved;
   if (recipe.outfit?.outerId !== oliveRibbedShacketId) return base;
   if (!base.masks.outer) throw new Error('The olive ribbed shacket needs an outer recolouring mask.');
   const bottom = getGarment(recipe.outfit.bottomId);

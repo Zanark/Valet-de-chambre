@@ -26,7 +26,7 @@ const teeIds = [
 const isBatchTee = (id: string | undefined) => id !== undefined && teeIds.includes(id);
 const teeTokens = new Set(teeIds.map(id => `owned-${id}`));
 const ordinaryBottoms = [
-  'blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans',
+  'blue-jeans', 'light-grey-jeans', 'deep-black-straight-jeans', 'brown-straight-fit-jeans',
   'black-cargos', 'deep-charcoal-cargos', 'olive-cargos', 'indigo-cargo-jeans',
   'beige-pleated-joggers', 'black-pleated-joggers', 'navy-blue-pleated-joggers',
   'olive-green-pleated-joggers', 'brown-pleated-joggers', 'grey-pleated-joggers',
@@ -75,8 +75,8 @@ function expectExactIdentities(actual: string[], label: string) {
 }
 
 describe('solid oversized tees', () => {
-  it('enumerates the exact 34 standalone, 269 Skater and 78 open-shacket looks per tee', () => {
-    expect(expected).toHaveLength(381 * 12);
+  it('enumerates the exact 36 standalone, 286 Skater and 84 open-shacket looks per tee', () => {
+    expect(expected).toHaveLength(406 * 12);
     expectExactIdentities(looks.map(look => identity(outfitGarmentIds(look), outfitTuck(look), outfitKey(look))), 'selectable looks');
     expect(recipes).toHaveLength(expected.length);
     expectExactIdentities(recipes.flatMap(recipe => recipe.privateOutfitKeys.map(key =>

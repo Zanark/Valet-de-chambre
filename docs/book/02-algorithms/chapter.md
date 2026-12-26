@@ -501,6 +501,15 @@ Crossed collar stitching is likewise a picture-detail correction, not a
 V-neck garment or additional inventory. Source S40 separates authored
 assets from the owner-deferred validation and deployment-monitoring gate.
 
+Brown straight-fit jeans illustrate the other case: this time the owner
+explicitly owns the new colour. It gets an independent denim ID and rating
+keys, not a swatch on the blue or grey records. Compatible Styles and the
+outfit board share that ID, but the board may show a prospective layer that
+the app does not offer as a selectable look. The photograph reuses the
+existing straight-leg product construction and the worn templates retain
+the photographed base's seams and pockets. A new picture option is not a
+new score or approval of fit. [S284]
+
 ## A selection is not necessarily an outfit
 
 The Collection builder introduces a different question: can **all** the

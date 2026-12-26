@@ -8,6 +8,8 @@ import { registeredShirtBases } from '../../src/registered-shirt-construction';
 import { getGarment } from '../../src/wardrobe';
 import { choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle, openTools, tool } from './viewport-helpers';
 
+const currentBottoms = [...contract.bottomIdsAtReview, 'brown-straight-fit-jeans'];
+
 function cutoutUrl(id: string): string {
   const { path, sha256 } = products.garments.find(product => product.id === id)!.editions.outlined;
   return `/Valet-de-chambre/${path}?v=${sha256.slice(0, 12)}`;
@@ -23,7 +25,7 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     await expect(style.locator(`[data-gallery-top=colored-shirts] option[value="${topId}"]`)).toHaveCount(1);
     const bottomIds = await style.locator('[data-gallery-bottom=colored-shirts] option').evaluateAll(options =>
       options.map(option => (option as HTMLOptionElement).value));
-    expect(bottomIds.sort()).toEqual([...contract.bottomIdsAtReview].sort());
+    expect(bottomIds.sort()).toEqual([...currentBottoms].sort());
     if (topId === floralCollaredShirtId) {
       await style.getByRole('combobox', { name: 'Top', exact: true }).selectOption(topId);
       await style.getByRole('combobox', { name: 'Bottom', exact: true }).selectOption('deep-black-straight-jeans');
@@ -59,12 +61,12 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
-    const expected = contract.bottomIdsAtReview.flatMap(bottom =>
+    const expected = currentBottoms.flatMap(bottom =>
       [`${topId}--${bottom}--tucked`, `${topId}--${bottom}--untucked`]);
     const keys = await page.locator('#compare-left option').evaluateAll((options, id) =>
       options.map(option => (option as HTMLOptionElement).value).filter(value => value.startsWith(`${id}--`)), topId);
-    expect(keys.sort()).toEqual(contract.bottomIdsAtReview.map(bottom => `${topId}--${bottom}--tucked`).sort());
-    for (const bottom of contract.bottomIdsAtReview) {
+    expect(keys.sort()).toEqual(currentBottoms.map(bottom => `${topId}--${bottom}--tucked`).sort());
+    for (const bottom of currentBottoms) {
       await page.locator('#compare-left').selectOption(`${topId}--${bottom}--tucked`);
       for (const hem of ['tucked', 'untucked']) {
         await page.locator('#compare-left-hem').selectOption(`${topId}--${bottom}--${hem}`);
@@ -81,7 +83,7 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
       .toHaveAttribute('src', cutoutUrl(topId));
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(topId);
-    await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(contract.bottomIdsAtReview.length);
+    await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(currentBottoms.length);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     await click(page, page.locator(`[data-open-board="${topId}--deep-black-carpenter-jeans--tucked"]`));
     await expectPreviewNotes(page, page.locator('#board-score button'), /full-button|button placket|press-stud/i);

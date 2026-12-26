@@ -924,6 +924,16 @@
       "method": "Reviewed-source linear-light solid deep-black colour derivative of plain grey denim; ordinary pockets, relaxed straight legs and seam geometry retained. Not actual-owned photography."
     },
     {
+      "id": "brown-straight-fit-jeans",
+      "path": "brown-straight-fit-jeans.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "f971610a3d0f7ca50d108984458d84873a55d4b0497f8436630fce277b9fc84f",
+      "source": "../transparent/brown-straight-fit-jeans.webp",
+      "sourceSHA256": "04a39e4638bdc6dd234a024f05b63e4cd836cd08ac744f32057a2ca3ca2e5e1f",
+      "method": "Smoothed white sticker contour from the lossless brown plain-denim colour derivative, retaining the light-grey source's outline geometry."
+    },
+    {
       "id": "sand-cargo-joggers",
       "path": "sand-cargo-joggers.webp",
       "width": 600,

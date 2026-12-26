@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "reviews": [
     {
+      "garmentId": "brown-straight-fit-jeans",
+      "path": "public/editorial/garments/outlined/brown-straight-fit-jeans.webp",
+      "sha256": "f971610a3d0f7ca50d108984458d84873a55d4b0497f8436630fce277b9fc84f",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T02:19:39.387+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
       "garmentId": "algae-green-solid-oversized-tee",
       "path": "public/editorial/garments/solid-oversized-v1/outlined/algae-green-solid-oversized-tee.webp",
       "sha256": "69a467bcfa7387a842f546c1227a70cc6ab490b03bc71c52d05e30ae3e7c797b",

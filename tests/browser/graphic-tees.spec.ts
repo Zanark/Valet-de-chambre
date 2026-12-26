@@ -7,6 +7,7 @@ import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 
 import artwork from '../../src/graphic-tees-templates.json' with { type: 'json' };
 import type { preferenceExport } from '../../src/preferences-export';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
+import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
 import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openStyle } from './viewport-helpers';
 
 const teeIds = graphicTeeProducts.map(garment => garment.id);
@@ -224,9 +225,12 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     const choices = handoff.outfitChoices.filter(choice =>
       choice.outfit.topId === topId || choice.outfit.shortSleeveColor === `owned-${topId}`);
     expect(choices).toHaveLength(expected.length);
-    expect(choices.every(choice => usesAction(topId)
-      ? choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric
-      : choice.fashionAssessment?.edition === graphicTeesEdition)).toBe(true);
+    for (const choice of choices) {
+      if (choice.outfit.bottomId === brownStraightJeansId) expect(choice.fashionAssessment, choice.key).toBeNull();
+      else if (usesAction(topId)) {
+        expect(choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric, choice.key).toBe(true);
+      } else expect(choice.fashionAssessment?.edition, choice.key).toBe(graphicTeesEdition);
+    }
     if (frontOnly) for (const choice of choices) {
       const family = choice.outfit.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
       expect(choice, choice.key).toMatchObject({

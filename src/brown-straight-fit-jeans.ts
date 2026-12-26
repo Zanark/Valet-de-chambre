@@ -1,0 +1,3 @@
+export const brownStraightJeansId = 'brown-straight-fit-jeans';
+export const brownStraightJeansProductLimits = 'Garment-only colour derivative of the existing light-grey plain denim photograph. Retains its straight legs, seams and pockets; the brown shade is approximate. Not a photograph of the owned jeans or evidence of personal fit.';
+export const brownStraightJeansPreviewLimits = 'Brown straight-fit jeans are shown by recolouring the photographed trousers. The base retains its own cut, seams and pockets; use the garment reference for the plain straight-leg construction. Colour and fit are approximate.';

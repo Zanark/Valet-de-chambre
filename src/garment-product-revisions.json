@@ -1,5 +1,17 @@
 {
   "assets": {
+    "garments/brown-straight-fit-jeans": {
+      "path": "editorial/garments/brown-straight-fit-jeans.webp",
+      "sha256": "901434ae41cbc39828eb1c27095fcdc9022b1f5788f9f96e8a6700ccff8d2c9c"
+    },
+    "garments/transparent/brown-straight-fit-jeans": {
+      "path": "editorial/garments/transparent/brown-straight-fit-jeans.webp",
+      "sha256": "04a39e4638bdc6dd234a024f05b63e4cd836cd08ac744f32057a2ca3ca2e5e1f"
+    },
+    "garments/outlined/brown-straight-fit-jeans": {
+      "path": "editorial/garments/outlined/brown-straight-fit-jeans.webp",
+      "sha256": "f971610a3d0f7ca50d108984458d84873a55d4b0497f8436630fce277b9fc84f"
+    },
     "garments/deep-black-straight-jeans": {
       "path": "editorial/garments/deep-black-straight-jeans.webp",
       "sha256": "e62f6e2a7807089739da53f3eb1e8576fa9a1f5f7e58eab5bcda9eac2846c4cd"

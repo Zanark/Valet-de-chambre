@@ -15,14 +15,16 @@ import { spendingView } from '../src/spending-ui';
 import products from '../src/collared-shirts-products.json';
 import { registeredShirtBases } from '../src/registered-shirt-construction';
 
+const bottomIds = [...contract.bottomIdsAtReview, 'brown-straight-fit-jeans'];
+
 describe('full-button Business Casual integration', () => {
   it('keeps full-button shirts in the existing collared family with all denim partners and canonical hems', () => {
-    expect(coloredShirtBottoms().map(bottom => bottom.id).sort()).toEqual([...contract.bottomIdsAtReview].sort());
+    expect(coloredShirtBottoms().map(bottom => bottom.id).sort()).toEqual([...bottomIds].sort());
     expect(coloredShirtTops().map(top => top.id)).toEqual(expect.arrayContaining(collaredShirtIds));
     for (const topId of collaredShirtIds) expect(garmentCollectionType(getGarment(topId))).toBe('colored-shirts');
     expect(assessPurchase('top', '#7595ad', 'collared-shirt').partners.map(partner => partner.id).sort())
-      .toEqual([...contract.bottomIdsAtReview].sort());
-    for (const topId of collaredShirtIds) for (const bottomId of contract.bottomIdsAtReview) {
+      .toEqual([...bottomIds].sort());
+    for (const topId of collaredShirtIds) for (const bottomId of bottomIds) {
       const look = { topId, bottomId };
       expect(validOutfit(look)).toBe(true);
       expect(outfitMode(look)).toBe('colored-shirts');
@@ -30,7 +32,7 @@ describe('full-button Business Casual integration', () => {
       expect(outfitKey({ ...look, tuck: 'untucked' })).toBe(`${topId}--${bottomId}--untucked`);
       expect(validOutfit({ ...look, layered: true })).toBe(false);
       expect(validOutfit({ ...look, outerId: 'charcoal-half-sleeve' })).toBe(false);
-      if (topId === floralCollaredShirtId) expect(fashionReviewIfAvailable(look, false)).toBeNull();
+      if (topId === floralCollaredShirtId || bottomId === 'brown-straight-fit-jeans') expect(fashionReviewIfAvailable(look, false)).toBeNull();
       else expect(fashionReview(look).edition).toBe(collaredShirtsEdition);
     }
     for (const topId of collaredShirtIds) for (const bottom of wardrobe.filter(item =>
@@ -44,7 +46,7 @@ describe('full-button Business Casual integration', () => {
     const recipes = outfitCatalogue().flatMap(group => group.variants);
     for (const topId of collaredShirtIds) {
       const subset = recipes.filter(recipe => recipe.garmentIds[0] === topId);
-      expect(subset.map(recipe => recipe.key).sort()).toEqual(contract.bottomIdsAtReview
+      expect(subset.map(recipe => recipe.key).sort()).toEqual(bottomIds
         .flatMap(bottom => [`${topId}--${bottom}--tucked`, `${topId}--${bottom}--untucked`]).sort());
       for (const recipe of subset) {
         expect(recipe.supportedByApp).toBe(true);

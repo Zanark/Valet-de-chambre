@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { wardrobe } from '../src/wardrobe';
 import {
-  eepyGraphicTeeId, garudaGraphicTeeId, gojoGraphicTeeId, graphicTeeBottomAllowed, graphicTeeCombinations, graphicTeeEntries, graphicTeeGarmentIds,
+  eepyGraphicTeeId, garudaGraphicTeeId, gojoGraphicTeeId, graphicTeeBottomAllowed, graphicTeeBottomIds, graphicTeeCombinations, graphicTeeEntries, graphicTeeGarmentIds,
   graphicTeeInnerAllowed, graphicTeeKey, graphicTeeProducts, isGraphicTeeSelection,
 } from '../src/graphic-tees-data';
 import contract from '../src/graphic-tees-contract.json' with { type: 'json' };
@@ -11,13 +11,14 @@ import { photoTemplateFor, outfitQuickLook, outfitTemplate } from '../src/outfit
 import { outfitCatalogue } from '../src/outfit-catalogue';
 
 const reviewedIds = new Set(contract.garmentIds);
-const reviewedLooks = graphicTeeCombinations().filter(look => graphicTeeGarmentIds(look).some(id => reviewedIds.has(id)));
+const reviewedLooks = graphicTeeCombinations().filter(look => contract.bottomIdsAtReview.includes(look.bottomId)
+  && graphicTeeGarmentIds(look).some(id => reviewedIds.has(id)));
 
 describe('Graphic Tees independent untucked contract', () => {
   it('covers every current ordinary bottom and qualified crew, including the three latest bottoms', () => {
     const bottoms = wardrobe.filter(garment => garment.category === 'bottom'
       && contract.bottomModels.includes(garment.model));
-    expect(bottoms.map(bottom => bottom.id).sort()).toEqual([...contract.bottomIdsAtReview].sort());
+    expect(bottoms.map(bottom => bottom.id).sort()).toEqual([...graphicTeeBottomIds].sort());
     expect(bottoms.every(graphicTeeBottomAllowed)).toBe(true);
     for (const id of contract.innerIdsAtReview) expect(graphicTeeInnerAllowed(wardrobe.find(g => g.id === id)!)).toBe(true);
     for (const id of ['brown-waffle', 'black-henley', 'konoha-leaf-long-sleeve']) {

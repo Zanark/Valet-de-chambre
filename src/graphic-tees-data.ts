@@ -4,8 +4,10 @@ import contract from './graphic-tees-contract.json' with { type: 'json' };
 import assessments from './graphic-tees-assessments.json' with { type: 'json' };
 import ironedProducts from './graphic-tees-ironed-products.json' with { type: 'json' };
 import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
+import { brownStraightJeansId } from './brown-straight-fit-jeans';
 
 const reviewedCompositions = assessments as OnboardedEntry['compositions'];
+export const graphicTeeBottomIds: readonly string[] = [...contract.bottomIdsAtReview, brownStraightJeansId];
 export type GraphicTeeGarment = Omit<Garment, 'model'> & { model: 'graphic-tee' };
 export const gojoGraphicTeeId = 'lavender-gojo-graphic-tee';
 export const garudaGraphicTeeId = 'garuda-graphic-tee';
@@ -55,7 +57,7 @@ export function graphicTeeImageAlt(id: string): string {
 }
 
 export function graphicTeeBottomAllowed(garment: Pick<Garment, 'id' | 'category' | 'model'>): boolean {
-  return garment.category === 'bottom' && contract.bottomIdsAtReview.includes(garment.id)
+  return garment.category === 'bottom' && graphicTeeBottomIds.includes(garment.id)
     && contract.bottomModels.includes(garment.model);
 }
 export function graphicTeeInnerAllowed(garment: Pick<Garment, 'id' | 'category' | 'model' | 'neckline'>): boolean {
@@ -66,7 +68,7 @@ export function graphicTeeInnerAllowed(garment: Pick<Garment, 'id' | 'category' 
 export function isGraphicTeeSelection(value: unknown): boolean {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
-  if (!contract.bottomIdsAtReview.includes(String(outfit.bottomId)) || outfit.outerId !== undefined) return false;
+  if (!graphicTeeBottomIds.includes(String(outfit.bottomId)) || outfit.outerId !== undefined) return false;
   if (graphicTeeIds.has(String(outfit.topId))) {
     return outfit.layered === undefined && outfit.shortSleeveColor === undefined
       && (outfit.tuck === undefined || outfit.tuck === 'untucked');
@@ -75,8 +77,8 @@ export function isGraphicTeeSelection(value: unknown): boolean {
     && outfit.tuck === undefined && typeof outfit.shortSleeveColor === 'string'
     && outfit.shortSleeveColor.startsWith('owned-') && graphicTeeIds.has(outfit.shortSleeveColor.slice('owned-'.length));
 }
-function combinationsForTee(topId: string): Outfit[] {
-  return contract.bottomIdsAtReview.flatMap(bottomId => [
+function combinationsForTee(topId: string, bottoms = graphicTeeBottomIds): Outfit[] {
+  return bottoms.flatMap(bottomId => [
     { topId, bottomId, tuck: 'untucked' as const },
     ...contract.innerIdsAtReview.map(inner => ({
       topId: inner, bottomId, layered: true, shortSleeveColor: `owned-${topId}`,
@@ -84,7 +86,7 @@ function combinationsForTee(topId: string): Outfit[] {
   ]);
 }
 export function graphicTeeCombinations(): Outfit[] {
-  return [...graphicTeeIds].flatMap(combinationsForTee);
+  return [...graphicTeeIds].flatMap(topId => combinationsForTee(topId));
 }
 export function graphicTeeKey(outfit: Outfit): string {
   if (!isGraphicTeeSelection(outfit)) throw new Error('Unsupported Graphic Tees selection.');
@@ -101,7 +103,7 @@ function pendingGraphicTee(garment: GraphicTeeGarment, reason: { standalone: str
   return {
     garment,
     compositions: {},
-    pendingRecommendations: Object.fromEntries(combinationsForTee(garment.id).map(outfit => {
+    pendingRecommendations: Object.fromEntries(combinationsForTee(garment.id, contract.bottomIdsAtReview).map(outfit => {
       const bottom = outfit.bottomId.replaceAll('-', ' ');
       const inner = outfit.layered ? outfit.topId.replaceAll('-', ' ') : null;
       return [graphicTeeKey(outfit), {
