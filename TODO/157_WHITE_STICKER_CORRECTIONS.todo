@@ -1,0 +1,21 @@
+# Correct three sticker thumbnails and two graphic tee labels
+
+Status: IN_PROGRESS
+Milestone: White contours on two collared-shirt thumbnails, a smoother Chainsaw sticker edge, and two exact display names.
+Dependencies: 152 (collared-shirt product editions), 153 (graphic tee products and names), and 156 (fixed Grey floral product photo).
+Purpose: Apply the owner's targeted thumbnail corrections to the existing photographs and change only the requested display names. The Grey floral collared shirt is an explicit exception to the sticker treatment.
+Tasks:
+- [x] Record the owner correction and confirm the two requested label literals in local source.
+- [x] Add a solid white outer contour on transparent thumbnails for `black-white-checked-collared-shirt` and `washed-blue-snap-collared-shirt`.
+- [x] Smooth only the existing sticker edge for `chainsaw-white-graphic-tee`; retain its white outline and front-left/back-right photographs.
+- [x] Verify the three bound thumbnail assets and exact displayed names, and confirm that all Grey floral editions still resolve to the unchanged opaque owner PNG.
+- [ ] Bind the candidate receipt and final source in the parent handoff after the assets are ready.
+Acceptance criteria:
+- Only the two specified collared thumbnails gain a white contour; the Chainsaw edit smooths its existing edge, without repainting the garment or either print. Preserve the photographic interiors, transparent margins, source photographs and non-sticker editions.
+- The Grey floral collared shirt uses the exact approved, fully opaque 864 × 1152 PNG, including its studio background, with no contour, cutout or re-encoding.
+- Display `White Chainsaw Man graphic tee` for `chainsaw-white-graphic-tee` and `Berserk White outline and red text` for `green-red-lineart-graphic-tee`, with that exact capitalisation.
+- No new image generation, outfits, ratings or scoring changes. Preserve garment IDs, outfit/rating/export keys, private photo overrides and historical asset URLs.
+Completion evidence: Names pushed at `eff2403`. Two corrected clean alpha cutouts and three outlined thumbnails have verified immutable hashes. Visual review checked the cuffs, neck, hems and transparent sleeve gaps; the Chainsaw proof retains 321,675 checked interior pixels. Two Edge Collection journeys verify names, visible white contour, transparent margins and exact floral bytes. No new score values, outfit keys or generated pictures. Live deployment is not verified.
+Completion log:
+- 2026-12-26 - Owner requests white contours on the black/white checked and washed-blue collared shirts, explicitly keeps the Grey floral photo opaque and unchanged, asks for Chainsaw edge smoothing only, and specifies the two display names above.
+- 2026-12-26 - Corrected the cutouts and outline alpha at the perimeter without repainting fabric or artwork, retained prior editions, and verified new revisioned routes at desktop and phone widths.

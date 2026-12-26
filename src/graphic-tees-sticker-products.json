@@ -110,10 +110,16 @@
           "height": 1280
         },
         "outlined": {
-          "path": "editorial/garments/graphic-stickers-v1/chainsaw-white-graphic-tee-sticker.webp",
-          "sha256": "2805c34056bcfcc8dd30967339ccbc162b6b8da7c9d17a1dc886158ca01fc5f5",
+          "path": "editorial/garments/graphic-stickers-v1/chainsaw-white-graphic-tee-sticker-smooth-v2.webp",
+          "sha256": "a5b2fbae3e22cb088f0a30ae9e615bf4b52a4e186f3ce27a7976f042310dc2c1",
           "width": 960,
-          "height": 1280
+          "height": 1280,
+          "edgeTreatment": {
+            "method": "Source-guided matte smoothing and rounded white rim; native print and fabric RGB retained in the garment interior.",
+            "sourceMatteSHA256": "40da77654b65fd871baefa5416c828f549a1ca428cb60839878fbf5318033560",
+            "previousStickerSHA256": "2805c34056bcfcc8dd30967339ccbc162b6b8da7c9d17a1dc886158ca01fc5f5",
+            "rendererSHA256": "93f774cb96870467fb87794d39fad69093f46f5e5a736c8373dfcb7f7bbad185"
+          }
         },
         "front": {
           "path": "editorial/garments/graphic-stickers-v1/chainsaw-white-graphic-tee-front.webp",

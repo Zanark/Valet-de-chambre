@@ -91,3 +91,14 @@ On a contended local host the same npm Action qualification may use
 `--domain-workers 1`; only domain concurrency changes. All build, domain,
 environment, exact garment desktop/phone and tools stages remain mandatory,
 with unchanged test deadlines. The hosted default remains two workers.
+
+## Owner correction: sticker edges for the pressed collared shirts
+
+**Owner direction; pending source verification.** The pressed black/white
+checked collared shirt and washed-blue snap collared shirt must each have a
+smooth, visible white sticker outline with real alpha transparency outside it.
+Change only the edge and surrounding transparency; preserve the shirt interior
+pixels and leave the previous product files untouched.
+
+The Grey floral collared shirt is separate: retain the exact owner-supplied
+opaque image, including its background. Do not cut it out or add an outline.

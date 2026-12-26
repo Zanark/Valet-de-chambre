@@ -85,7 +85,7 @@ const existing = read(join(input, 'existing', 'products.json'));
 assert.equal(existing.garments.length, 5);
 const previousIds = read(join('src', 'graphic-tees-contract.json')).garmentIds;
 assert.deepEqual(new Set(existing.garmentIds), new Set(previousIds.filter(key => key !== id)));
-const garments = existing.garments.map(record => ({
+const stagedGarments = existing.garments.map(record => ({
   ...record,
   editions: Object.fromEntries(Object.entries(record.editions).map(([kind, edition]) => [kind,
     addAsset(join(input, 'existing', basename(edition.path)), edition.path, edition.sha256, [edition.width, edition.height])])),
@@ -93,7 +93,7 @@ const garments = existing.garments.map(record => ({
 const gojo = read(join(input, 'gojo', 'asset-receipt.json'));
 assert.equal(gojo.garmentId, id);
 const mapped = { opaque: 'product', transparent: 'transparent', outlined: 'outlined', front: 'frontDetail', back: 'backDetail' };
-garments.push({
+stagedGarments.push({
   id, revision: release, layout: 'front-left-back-right',
   poseSourceSHA256: gojo.sourceFiles.c64853.sha256,
   printSources: Object.fromEntries(Object.entries(gojo.sources).filter(([role]) => role === 'front' || role === 'back')
@@ -108,9 +108,13 @@ garments.push({
 const fragment = gojo.templateSuggestion;
 addAsset(join(input, 'gojo', basename(fragment.path)), fragment.path, fragment.sha256, gojo.outputs.frontFragment.size);
 const manifestPath = join('src', 'graphic-tees-sticker-products.json');
-const additions = read(manifestPath).garments.filter(garment => !garments.some(next => next.id === garment.id));
+const current = read(manifestPath);
+const currentById = new Map(current.garments.map(garment => [garment.id, garment]));
+// The historical batch can restore its files without replacing a reviewed current record.
+const garments = stagedGarments.map(garment => currentById.get(garment.id) ?? garment);
+const additions = current.garments.filter(garment => !garments.some(next => next.id === garment.id));
 garments.push(...additions);
-const manifest = { schemaVersion: 1, additions: [id, ...additions.map(garment => garment.id)], garments };
+const manifest = { ...current, additions: [id, ...additions.map(garment => garment.id)], garments };
 const revisionsPath = join('src', 'garment-product-revisions.json');
 const revisions = read(revisionsPath);
 for (const garment of garments) {
@@ -119,8 +123,8 @@ for (const garment of garments) {
     revisions.assets[`garments/${alias}${garment.id}`] = { path, sha256 };
   }
 }
-const collared = read(join('src', 'collared-shirts-products.json')).garments;
-for (const garment of collared) {
+const collared = read(join('src', 'collared-shirts-products.json'));
+for (const garment of collared.garments) {
   const { path, sha256 } = garment.editions.outlined;
   revisions.assets[`garments/outlined/${garment.id}`] = { path, sha256 };
 }
@@ -131,8 +135,9 @@ const previews = read(templatePath);
 const { path, sha256, sourceSHA256, sourceCrop, box } = fragment;
 previews.garments[id] = [{ path, sha256, sourceSHA256, sourceCrop, box }];
 copyAssets();
-registerCurrentProducts(root, [...garments, ...collared], revisions.assets, new Set(manifest.additions));
+registerCurrentProducts(root, [...garments, ...collared.garments], revisions.assets,
+  new Set([...manifest.additions, ...(collared.additions ?? [])]));
 write(manifestPath, manifest);
 write(revisionsPath, revisions);
 write(templatePath, previews);
-console.log(`Registered ${garments.length} Graphic Tee sticker sets and ${collared.length} current collared cutouts.`);
+console.log(`Registered ${garments.length} Graphic Tee sticker sets and ${collared.garments.length} current collared cutouts.`);

@@ -8,7 +8,7 @@
       "revision": "ironed-20261225",
       "width": 600,
       "height": 800,
-      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. The white sticker border is a display treatment, not piping. No model, mirrored back, added glow, fabric repainting or worn-fit claim.",
       "editions": {
         "native": {
           "path": "editorial/garments/native/black-white-checked-collared-shirt-ironed-20261225.webp",
@@ -23,16 +23,22 @@
           "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
-          "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
+          "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v4.webp",
+          "sha256": "7f37bea0481cc8ab4a3449ed3a8e933a8d4c806d454b1f14a058b7b44a6104c4",
           "width": 600,
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
-          "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
+          "path": "editorial/garments/outlined/black-white-checked-collared-shirt-ironed-20261225-sticker-v1.webp",
+          "sha256": "b9cbffd88e83de2315d490f42ff10bdad7554269c11bba20ddbabf5e6fa9e35e",
           "width": 600,
-          "height": 800
+          "height": 800,
+          "edgeTreatment": {
+            "method": "Matte traced from unchanged studio RGB with a tapered white rim in the tight sleeve gaps.",
+            "sourceMatteSHA256": "7f37bea0481cc8ab4a3449ed3a8e933a8d4c806d454b1f14a058b7b44a6104c4",
+            "previousMatteSHA256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
+            "rendererSHA256": "f53504f57b1705ef2db8022f05669c597fe43447c2d296ffc67a038bbf749807"
+          }
         }
       }
     },
@@ -42,7 +48,7 @@
       "revision": "ironed-20261225",
       "width": 600,
       "height": 800,
-      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. The white sticker border is a display treatment, not piping. No model, mirrored back, added glow, fabric repainting or worn-fit claim.",
       "editions": {
         "native": {
           "path": "editorial/garments/native/washed-blue-snap-collared-shirt-ironed-20261225.webp",
@@ -57,16 +63,22 @@
           "height": 800
         },
         "transparent": {
-          "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
-          "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
+          "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v4.webp",
+          "sha256": "5eb5cf6d31f8f09474001c8af4a389fd5aa9c27365d5ef25b2b4f8e6f9aba48d",
           "width": 600,
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
-          "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
+          "path": "editorial/garments/outlined/washed-blue-snap-collared-shirt-ironed-20261225-sticker-v1.webp",
+          "sha256": "5a63f2a1feda2c32109d79cafd87899aaf4c5f846cbf494290b301f2215492ef",
           "width": 600,
-          "height": 800
+          "height": 800,
+          "edgeTreatment": {
+            "method": "Matte traced from unchanged studio RGB with a tapered white rim in the tight sleeve gaps.",
+            "sourceMatteSHA256": "5eb5cf6d31f8f09474001c8af4a389fd5aa9c27365d5ef25b2b4f8e6f9aba48d",
+            "previousMatteSHA256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
+            "rendererSHA256": "f53504f57b1705ef2db8022f05669c597fe43447c2d296ffc67a038bbf749807"
+          }
         }
       }
     },

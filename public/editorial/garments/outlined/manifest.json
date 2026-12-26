@@ -948,11 +948,17 @@
       "id": "black-white-checked-collared-shirt",
       "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
       "revision": "ironed-20261225",
-      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
-      "path": "../transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
-      "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. The white sticker border is a display treatment, not piping. No model, mirrored back, added glow, fabric repainting or worn-fit claim.",
+      "path": "black-white-checked-collared-shirt-ironed-20261225-sticker-v1.webp",
+      "sha256": "b9cbffd88e83de2315d490f42ff10bdad7554269c11bba20ddbabf5e6fa9e35e",
       "width": 600,
       "height": 800,
+      "edgeTreatment": {
+        "method": "Matte traced from unchanged studio RGB with a tapered white rim in the tight sleeve gaps.",
+        "sourceMatteSHA256": "7f37bea0481cc8ab4a3449ed3a8e933a8d4c806d454b1f14a058b7b44a6104c4",
+        "previousMatteSHA256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
+        "rendererSHA256": "f53504f57b1705ef2db8022f05669c597fe43447c2d296ffc67a038bbf749807"
+      },
       "source": "../native/black-white-checked-collared-shirt-ironed-20261225.webp",
       "sourceSHA256": "2dcbc016c4d0fdabcc5e73b7b83fcb1651953ec83989da1f2d0168f984ff61e9"
     },
@@ -960,11 +966,17 @@
       "id": "washed-blue-snap-collared-shirt",
       "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
       "revision": "ironed-20261225",
-      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
-      "path": "../transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
-      "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. The white sticker border is a display treatment, not piping. No model, mirrored back, added glow, fabric repainting or worn-fit claim.",
+      "path": "washed-blue-snap-collared-shirt-ironed-20261225-sticker-v1.webp",
+      "sha256": "5a63f2a1feda2c32109d79cafd87899aaf4c5f846cbf494290b301f2215492ef",
       "width": 600,
       "height": 800,
+      "edgeTreatment": {
+        "method": "Matte traced from unchanged studio RGB with a tapered white rim in the tight sleeve gaps.",
+        "sourceMatteSHA256": "5eb5cf6d31f8f09474001c8af4a389fd5aa9c27365d5ef25b2b4f8e6f9aba48d",
+        "previousMatteSHA256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
+        "rendererSHA256": "f53504f57b1705ef2db8022f05669c597fe43447c2d296ffc67a038bbf749807"
+      },
       "source": "../native/washed-blue-snap-collared-shirt-ironed-20261225.webp",
       "sourceSHA256": "10578b3db0c339da55e1347ef940971508736fdab463ea3acd6a5c04095eed71"
     },
@@ -1032,10 +1044,16 @@
       },
       "method": "Lossless local edit of the owner-provided photographed product pair. No print regeneration, retouching, colour correction or image resizing.",
       "limits": "Source print, fabric shading and pose remain unchanged at native pixel scale. Only the outside garment boundary is isolated; the white edge is a sticker treatment, not piping. The side details keep the source overlap, not reconstructed hidden fabric. The source is a product reference, not actual fit, fabric or size evidence.",
-      "path": "../graphic-stickers-v1/chainsaw-white-graphic-tee-sticker.webp",
-      "sha256": "2805c34056bcfcc8dd30967339ccbc162b6b8da7c9d17a1dc886158ca01fc5f5",
+      "path": "../graphic-stickers-v1/chainsaw-white-graphic-tee-sticker-smooth-v2.webp",
+      "sha256": "a5b2fbae3e22cb088f0a30ae9e615bf4b52a4e186f3ce27a7976f042310dc2c1",
       "width": 960,
       "height": 1280,
+      "edgeTreatment": {
+        "method": "Source-guided matte smoothing and rounded white rim; native print and fabric RGB retained in the garment interior.",
+        "sourceMatteSHA256": "40da77654b65fd871baefa5416c828f549a1ca428cb60839878fbf5318033560",
+        "previousStickerSHA256": "2805c34056bcfcc8dd30967339ccbc162b6b8da7c9d17a1dc886158ca01fc5f5",
+        "rendererSHA256": "93f774cb96870467fb87794d39fad69093f46f5e5a736c8373dfcb7f7bbad185"
+      },
       "source": "../graphic-stickers-v1/chainsaw-white-graphic-tee-studio.webp"
     },
     {
@@ -2008,6 +2026,65 @@
       "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
       "path": "../washed-blue-snap-collared-shirt-ironed-20261225.webp",
       "sha256": "38a57ba8bc669c5f064f8e0b974e66a53a5a33e3bec32b237872f3b7ef0b908f",
+      "width": 600,
+      "height": 800,
+      "source": "../native/washed-blue-snap-collared-shirt-ironed-20261225.webp",
+      "sourceSHA256": "10578b3db0c339da55e1347ef940971508736fdab463ea3acd6a5c04095eed71"
+    },
+    {
+      "id": "chainsaw-white-graphic-tee",
+      "revision": "graphic-stickers-v1",
+      "layout": "front-left-back-right",
+      "sourceSHA256": "b9ca556a4a05c114d7cdf1d5b70ac81d756bc894647498e1a365831032fabd2f",
+      "sourceGeometry": [
+        882,
+        1152
+      ],
+      "canvasOffset": [
+        39,
+        -46
+      ],
+      "sideCrops": {
+        "front": [
+          0,
+          278,
+          488,
+          908
+        ],
+        "back": [
+          440,
+          278,
+          882,
+          908
+        ]
+      },
+      "method": "Lossless local edit of the owner-provided photographed product pair. No print regeneration, retouching, colour correction or image resizing.",
+      "limits": "Source print, fabric shading and pose remain unchanged at native pixel scale. Only the outside garment boundary is isolated; the white edge is a sticker treatment, not piping. The side details keep the source overlap, not reconstructed hidden fabric. The source is a product reference, not actual fit, fabric or size evidence.",
+      "path": "../graphic-stickers-v1/chainsaw-white-graphic-tee-sticker.webp",
+      "sha256": "2805c34056bcfcc8dd30967339ccbc162b6b8da7c9d17a1dc886158ca01fc5f5",
+      "width": 960,
+      "height": 1280,
+      "source": "../graphic-stickers-v1/chainsaw-white-graphic-tee-studio.webp"
+    },
+    {
+      "id": "black-white-checked-collared-shirt",
+      "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
+      "revision": "ironed-20261225",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
+      "path": "../transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
+      "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec",
+      "width": 600,
+      "height": 800,
+      "source": "../native/black-white-checked-collared-shirt-ironed-20261225.webp",
+      "sourceSHA256": "2dcbc016c4d0fdabcc5e73b7b83fcb1651953ec83989da1f2d0168f984ff61e9"
+    },
+    {
+      "id": "washed-blue-snap-collared-shirt",
+      "method": "Copilot-reviewed AI-generated ironed garment-only product approximation",
+      "revision": "ironed-20261225",
+      "limits": "Copilot-reviewed AI-generated ironed garment-only product approximation, not a photograph of the actual owned garment. Front only; collar, fabric, geometry and colour remain approximate. No model, mirrored back, outline, added glow, fabric inpainting or worn-fit claim.",
+      "path": "../transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
+      "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68",
       "width": 600,
       "height": 800,
       "source": "../native/washed-blue-snap-collared-shirt-ironed-20261225.webp",

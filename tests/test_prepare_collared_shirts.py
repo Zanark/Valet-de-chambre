@@ -20,7 +20,9 @@ class CollaredShirtProducts(unittest.TestCase):
             if garment.get("fixedPhotograph"):
                 self.assertEqual(len({edition["path"] for edition in garment["editions"].values()}), 1)
                 self.assertEqual(len({edition["sha256"] for edition in garment["editions"].values()}), 1)
-            self.assertEqual(garment["editions"]["outlined"], garment["editions"]["transparent"])
+                self.assertEqual(garment["editions"]["outlined"], garment["editions"]["transparent"])
+            else:
+                self.assertNotEqual(garment["editions"]["outlined"], garment["editions"]["transparent"])
             for name, edition in garment["editions"].items():
                 path = ROOT / "public" / edition["path"]
                 self.assertEqual(sha256(path.read_bytes()).hexdigest(), edition["sha256"])

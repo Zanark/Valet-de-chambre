@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import products from '../src/graphic-tees-ironed-products.json' with { type: 'json' };
 import stickerProducts from '../src/graphic-tees-sticker-products.json' with { type: 'json' };
@@ -32,6 +32,50 @@ describe('Ironed Graphic Tees immutable product and Styles routing', () => {
       }
       expect(graphicTeeImageAlt(garment.id)).toContain('front left and back right');
     }
+  });
+  it('serves the current Chainsaw outline separately from the retained v1 sticker and photo', () => {
+    const id = 'chainsaw-white-graphic-tee';
+    const garment = stickerProducts.garments.find(product => product.id === id)!;
+    const { opaque, outlined, transparent } = garment.editions;
+    const v1 = `garments/graphic-stickers-v1/${id}`;
+    const historicalName = `${v1}-sticker`;
+    const historicalPath = `editorial/${historicalName}.webp`;
+    const historicalHash = '2805c34056bcfcc8dd30967339ccbc162b6b8da7c9d17a1dc886158ca01fc5f5';
+
+    expect(garment.sourceSHA256).toBe('c6c6ede655f7008d0be45c9b2f9ae8a2572a799fba8ff067fe8ac4ce507bc183');
+    expect(opaque).toMatchObject({
+      path: `editorial/${v1}-studio.webp`,
+      sha256: 'b9ca556a4a05c114d7cdf1d5b70ac81d756bc894647498e1a365831032fabd2f',
+    });
+    expect(transparent).toMatchObject({
+      path: `editorial/${v1}-transparent.webp`,
+      sha256: '40da77654b65fd871baefa5416c828f549a1ca428cb60839878fbf5318033560',
+    });
+    expect(editorialPath(historicalName)).toBe(historicalPath);
+    expect(digest(historicalPath)).toBe(historicalHash);
+    expect(outlined).toMatchObject({
+      path: `editorial/${v1}-sticker-smooth-v2.webp`,
+      edgeTreatment: {
+        sourceMatteSHA256: transparent.sha256,
+        previousStickerSHA256: historicalHash,
+      },
+    });
+    expect(outlined.sha256).not.toBe(transparent.sha256);
+    expect(outlined.sha256).not.toBe(historicalHash);
+    const activeName = `garments/outlined/${id}`;
+    expect(editorialPath(activeName)).toBe(outlined.path);
+    expect(editorialRevision(activeName)).toBe(outlined.sha256.slice(0, 12));
+    expect(digest(outlined.path)).toBe(outlined.sha256);
+    expect(digest(opaque.path)).toBe(opaque.sha256);
+
+    const published = JSON.parse(readFileSync(join('public', 'editorial', 'garments', 'outlined', 'manifest.json'), 'utf8'));
+    const current = published.garments.find((record: { id: string }) => record.id === id);
+    expect(current).toMatchObject({
+      sha256: outlined.sha256,
+      sourceSHA256: opaque.sha256,
+    });
+    expect(posix.join('editorial/garments/outlined', current.path)).toBe(outlined.path);
+    expect(posix.join('editorial/garments/outlined', current.source)).toBe(opaque.path);
   });
   it('retains the approved Van Gogh master without repainting or colour/text corrections', () => {
     const garment = products.garments.find(product => product.id === 'van-gogh-skull-graphic-tee')!;

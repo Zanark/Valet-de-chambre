@@ -321,28 +321,28 @@
       "sha256": "38a57ba8bc669c5f064f8e0b974e66a53a5a33e3bec32b237872f3b7ef0b908f"
     },
     "garments/transparent/black-white-checked-collared-shirt": {
-      "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
-      "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec"
+      "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v4.webp",
+      "sha256": "7f37bea0481cc8ab4a3449ed3a8e933a8d4c806d454b1f14a058b7b44a6104c4"
     },
     "garments/transparent/washed-blue-snap-collared-shirt": {
-      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
-      "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68"
+      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v4.webp",
+      "sha256": "5eb5cf6d31f8f09474001c8af4a389fd5aa9c27365d5ef25b2b4f8e6f9aba48d"
     },
     "garments/outlined/black-white-checked-collared-shirt": {
-      "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v3.webp",
-      "sha256": "c1802d751d710aaefa54c4ef13c07393a7c90cf77188545c07b16d1fb7a734ec"
+      "path": "editorial/garments/outlined/black-white-checked-collared-shirt-ironed-20261225-sticker-v1.webp",
+      "sha256": "b9cbffd88e83de2315d490f42ff10bdad7554269c11bba20ddbabf5e6fa9e35e"
     },
     "garments/outlined/washed-blue-snap-collared-shirt": {
-      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
-      "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68"
+      "path": "editorial/garments/outlined/washed-blue-snap-collared-shirt-ironed-20261225-sticker-v1.webp",
+      "sha256": "5a63f2a1feda2c32109d79cafd87899aaf4c5f846cbf494290b301f2215492ef"
     },
     "garments/outlined/berserk-red-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/berserk-red-graphic-tee-sticker.webp",
       "sha256": "45891b9f72d7ce1925ec32ed1c92c944626678d67c411b3177f4d1e2f014c5f6"
     },
     "garments/outlined/chainsaw-white-graphic-tee": {
-      "path": "editorial/garments/graphic-stickers-v1/chainsaw-white-graphic-tee-sticker.webp",
-      "sha256": "2805c34056bcfcc8dd30967339ccbc162b6b8da7c9d17a1dc886158ca01fc5f5"
+      "path": "editorial/garments/graphic-stickers-v1/chainsaw-white-graphic-tee-sticker-smooth-v2.webp",
+      "sha256": "a5b2fbae3e22cb088f0a30ae9e615bf4b52a4e186f3ce27a7976f042310dc2c1"
     },
     "garments/outlined/berserk-monochrome-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/berserk-monochrome-graphic-tee-sticker.webp",
@@ -463,6 +463,26 @@
     "garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3": {
       "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v3.webp",
       "sha256": "33e7a75fe1ea253a7aaf5ce2b35cfb989d27def92a0afccb46e0596eafc70d68"
+    },
+    "garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v4": {
+      "path": "editorial/garments/transparent/black-white-checked-collared-shirt-ironed-20261225-clean-v4.webp",
+      "sha256": "7f37bea0481cc8ab4a3449ed3a8e933a8d4c806d454b1f14a058b7b44a6104c4"
+    },
+    "garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v4": {
+      "path": "editorial/garments/transparent/washed-blue-snap-collared-shirt-ironed-20261225-clean-v4.webp",
+      "sha256": "5eb5cf6d31f8f09474001c8af4a389fd5aa9c27365d5ef25b2b4f8e6f9aba48d"
+    },
+    "garments/outlined/black-white-checked-collared-shirt-ironed-20261225-sticker-v1": {
+      "path": "editorial/garments/outlined/black-white-checked-collared-shirt-ironed-20261225-sticker-v1.webp",
+      "sha256": "b9cbffd88e83de2315d490f42ff10bdad7554269c11bba20ddbabf5e6fa9e35e"
+    },
+    "garments/outlined/washed-blue-snap-collared-shirt-ironed-20261225-sticker-v1": {
+      "path": "editorial/garments/outlined/washed-blue-snap-collared-shirt-ironed-20261225-sticker-v1.webp",
+      "sha256": "5a63f2a1feda2c32109d79cafd87899aaf4c5f846cbf494290b301f2215492ef"
+    },
+    "garments/graphic-stickers-v1/chainsaw-white-graphic-tee-sticker-smooth-v2": {
+      "path": "editorial/garments/graphic-stickers-v1/chainsaw-white-graphic-tee-sticker-smooth-v2.webp",
+      "sha256": "a5b2fbae3e22cb088f0a30ae9e615bf4b52a4e186f3ce27a7976f042310dc2c1"
     },
     "garments/lavender-gojo-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/lavender-gojo-graphic-tee-product.png",
