@@ -5,6 +5,7 @@ Milestone:147 completes exact6fa136c/Website51679500674/actual Pages8831842191 w
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 166_COMBINE_SCORE_ROW.todo - DONE: one padded row for Fashion score and Your rating in Combine. Build, 265 domain and six focused Edge checks pass.
 - 165_PLAIN_BROWN_AND_BLACK_TEES.todo - DONE: two smooth oversized tees, 762 exact variants and INR 999 each. Build, 265 domain and 30 scoped Edge checks pass.
 - 164_BUSINESS_CASUAL_TIE_AND_BRACES.todo - DONE: four separate pieces and one supplied photo; build, 264 domain and 32 scoped Edge cases pass. Snapshot is trigger-only.
 - 163_GOLD_AND_CYAN_KURTA_SETS.todo - DONE: two fixed kurta sets keep the pictured trousers and silver dupatta. Build, 261 domain and 30 scoped Edge checks pass; Snapshot is trigger-only.

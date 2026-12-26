@@ -825,6 +825,11 @@ also exposed an inherited full-width/margin rule: a tiny preview dropped to
 layout rather than weakening the existing preview requirement. See S31 and
 the [personal-rating receipt](../../PERSONAL-OUTFIT-RATINGS.md).
 
+Combine has a different layout from the interactive Look bar. Its two
+padded score boxes share one responsive row. If a box narrows, its label
+and value can stack inside it rather than pushing the whole rating to a
+second row. The fashion assessment and private rating remain separate. [S273]
+
 <a id="ch06-q07"></a>
 **CH06-Q07.** Two studies share one preview but have different keys. After a
 failed stale-tab save, should they share a preference, should the draft

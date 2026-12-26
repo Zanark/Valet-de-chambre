@@ -1,0 +1,19 @@
+# Align the Combine score badges
+
+Status: DONE
+Milestone: Fashion score and Your rating sit side by side, with room inside each badge.
+Dependencies: The Combine style card and its independent score and rating badges.
+Purpose: Replace the two stacked badge rows shown in the owner's screenshot without changing any score or rating.
+Tasks:
+- [x] Put both badges on one responsive row and add internal padding.
+- [x] Verify desktop, phone, and short-landscape layout before the main-branch Snapshot trigger. Snapshot status is outside this workstream.
+Acceptance criteria:
+- Both badges share one row in the expanded Combine card.
+- The label and value remain inside the padded box at narrow widths without losing legibility.
+- Existing scores, stored ratings, the separate detail controls and style selection behavior are unchanged.
+Completion evidence: The exact production build, all 265 domain checks and six focused Edge checks passed. The browser cases verify both badge bounds and actual text insets at four screen sizes in both themes. A dark phone capture was reviewed with a disposable five-star fixture. Numeric values and private rating inputs are untouched.
+Completion log:
+- 2026-12-26T11:24:53.630+05:30 - The owner requests that the pictured badges share a row and that the rating text have more space inside its box.
+- 2026-12-26T11:32:32.362+05:30 - Local build, domain and Edge verification are complete. Existing score details, focus return and style selection remain functional.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/165

@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v253-plain-brown-and-black",
+  "edition": "v254-combine-score-row",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T11:21:28.936+05:30",
-  "scopeNote": "Living source records the two smooth oversized tees, their separate spending entries and local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T11:32:32.362+05:30",
+  "scopeNote": "Living source records the Combine score layout correction and its local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "combine-score-row",
+      "path": "TODO/166_COMBINE_SCORE_ROW.todo",
+      "description": "Owner's request for a shared score row and space inside the rating badge."
+    },
     {
       "id": "plain-brown-and-black-tees",
       "path": "TODO/165_PLAIN_BROWN_AND_BLACK_TEES.todo",
@@ -1201,6 +1206,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-combine-score-row"],
+      "locator": "One-row score layout and padding",
+      "note": "The example in the owner's screenshot is not an instruction to save or publish a rating.",
+      "sourceId": "combine-score-row"
+    },
     {
       "entryIds": ["vdc-plain-brown-and-black-tees"],
       "locator": "Plain construction, separate prices, and prior identity preservation",
@@ -3227,6 +3238,19 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-combine-score-row",
+      "when": "2026-12-26T11:24:53.630+05:30",
+      "heading": "Give the numbers some room",
+      "paragraphs": [
+        "The owner asked for the two scores on one row after seeing the personal rating pressed against the edge of its coloured box. The value did not need rethinking. The layout needed a shared row and each badge needed its own padding.",
+        "On a narrow card the label can sit above its value inside the badge. That keeps the two badges together without shrinking the type or hiding the difference between the editorial assessment and the owner's private rating."
+      ],
+      "evidence": [{"sourceId": "combine-score-row", "locator": "One-row score layout and padding"}],
+      "capabilities": [
+        {"state": "verified", "text": "Combine uses two padded badges in one row, with the original score and rating values. The build, 265 domain and six focused Edge checks passed."}
+      ]
+    },
     {
       "id": "vdc-plain-brown-and-black-tees",
       "when": "2026-12-26T10:59:21.624+05:30",

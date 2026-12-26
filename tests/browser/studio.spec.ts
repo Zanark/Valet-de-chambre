@@ -4,6 +4,7 @@ import { hasOutfitArtwork, outfitCombinations, outfitKey, wardrobe } from '../..
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
 import { fashionDirections } from '../../src/fashion';
+import { initialLife } from '../../src/life';
 import { expect, test } from '@playwright/test';
 import { bounds, choosePieces, click, enter, excludedWardrobe, openOptions, openPanel, openStyle, screen, seedPrivateWardrobe, select, setTheme } from './viewport-helpers';
 
@@ -385,34 +386,52 @@ test('optional hem selectors change only their own previews and preserve exact s
 });
 
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
-  test(`Combine captions and assessment rows share image edges with readable type at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+  test(`Combine keeps both scores on one padded row at ${viewport.width}x${viewport.height}`, async ({ page }, info) => {
     await page.setViewportSize(viewport);
-    await page.goto('./'); await enter(page);
+    await seedPrivateWardrobe(page, { ...initialLife(), ratings: { 'white-tee--black-cargos': 5 } });
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
       await page.locator('.panel-tabs [data-panel=combinations]').click();
       const skater = await openStyle(page, 'grunge');
       await skater.locator('[data-gallery-outer=grunge]').selectOption('charcoal-half-sleeve');
-      await openStyle(page, 'minimal'); await openStyle(page, 'texture'); await openStyle(page, 'oversized-half-sleeve');
+      const minimal = await openStyle(page, 'minimal');
+      await minimal.locator('[data-gallery-top=minimal]').selectOption('white-tee');
+      await minimal.locator('[data-gallery-bottom=minimal]').selectOption('black-cargos');
+      await expect(minimal.locator('.personal-rating > strong')).toHaveText('5/5');
+      await openStyle(page, 'texture'); await openStyle(page, 'oversized-half-sleeve');
       const previews = page.locator('[data-use-style]:visible');
       await expect(previews).toHaveCount(4);
       const failures = await previews.evaluateAll(cards => cards.flatMap(card => {
         const art = card.querySelector('.style-art')!.getBoundingClientRect();
         const info = card.querySelector('.style-info')!;
-        const selectors = [':scope>strong', '.style-use-label', ':scope>small',
-          '.fashion-score>span', '.personal-rating>span'];
+        const selectors = [':scope>strong', '.style-use-label', ':scope>small'];
         const errors: string[] = [];
         for (const [index, selector] of selectors.entries()) {
           const node = info.querySelector<HTMLElement>(selector)!, box = node.getBoundingClientRect();
           const style = getComputedStyle(node);
           if (Math.abs(box.left - art.left) > 1) errors.push(`${selector}: left edge`);
           if (box.right > art.right + 1 || node.scrollWidth > node.clientWidth + 1) errors.push(`${selector}: clipping`);
-          if (parseFloat(style.fontSize) < [16, 14, 12, 12, 12][index]) errors.push(`${selector}: tiny text`);
+          if (parseFloat(style.fontSize) < [16, 14, 12][index]) errors.push(`${selector}: tiny text`);
         }
-        for (const selector of ['.fashion-score>strong', '.personal-rating>strong']) {
-          const value = info.querySelector<HTMLElement>(selector)!;
-          if (Math.abs(value.getBoundingClientRect().right - art.right) > 1) errors.push(`${selector}: right edge`);
-          if (parseFloat(getComputedStyle(value).fontSize) < 20) errors.push(`${selector}: inherited heading`);
+        const badges = ['.fashion-score', '.personal-rating'].map(selector => info.querySelector<HTMLElement>(selector)!);
+        const [score, rating] = badges.map(badge => badge.getBoundingClientRect());
+        if (Math.abs(score.top - rating.top) > 1 || Math.abs(score.bottom - rating.bottom) > 1 || rating.left - score.right < 7) {
+          errors.push('scores are not side by side');
+        }
+        if (Math.abs(score.left - art.left) > 1 || Math.abs(rating.right - art.right) > 1) errors.push('score row exceeds image edges');
+        for (const badge of badges) {
+          const box = badge.getBoundingClientRect();
+          for (const node of badge.querySelectorAll<HTMLElement>(':scope > span, :scope > strong')) {
+            const text = document.createRange();
+            text.selectNodeContents(node);
+            if ([...text.getClientRects()].some(rect =>
+              rect.left < box.left + 9 || rect.right > box.right - 9 || rect.top < box.top + 6 || rect.bottom > box.bottom - 6)) {
+              errors.push(`${badge.className}: text too close to edge`);
+            }
+            if (parseFloat(getComputedStyle(node).fontSize) < (node.matches('strong') ? 20 : 12)) {
+              errors.push(`${badge.className}: tiny text`);
+            }
+          }
         }
         if (info.getBoundingClientRect().right > art.right + 1) errors.push('caption wider than image');
         return errors.map(error => `${card.getAttribute('data-use-style')}: ${error}`);
@@ -420,6 +439,9 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
       expect(failures, `${viewport.width}x${viewport.height}/${theme}`).toEqual([]);
       for (const basis of await previews.locator('.fashion-score>em').all()) await expect(basis).toBeHidden();
       await bounds(page);
+      if (viewport.width === 390 && theme === 'dark') {
+        await minimal.locator('.style-card .score-pair').screenshot({ path: info.outputPath('combine-score-row.png') });
+      }
     }
   });
 }

@@ -744,7 +744,7 @@ function renderStyle(style: FashionDirection, active: Outfit | undefined): void 
     const details = family.querySelector<HTMLDetailsElement>('[data-style-options]')!;
     details.hidden = !notes && !sleeves && !canAddInner && hems.length < 2;
     details.querySelector('[data-style-notes]')!.innerHTML = notes;
-    card.innerHTML = `<span class="style-art">${picture}</span><span class="style-info"><strong>${title}</strong><small>${label}</small>${scoreBadge(outfit)}${personalBadge(outfit, false)}<span class="style-use-label">Use this outfit &rarr;</span></span>`;
+    card.innerHTML = `<span class="style-art">${picture}</span><span class="style-info"><strong>${title}</strong><small>${label}</small><span class="score-pair">${scoreBadge(outfit)}${personalBadge(outfit, false)}</span><span class="style-use-label">Use this outfit &rarr;</span></span>`;
     card.dataset.outfitKey = key;
     card.dataset.sleeves = sleeves ?? '';
     card.setAttribute('aria-label', `Use this outfit: ${label}`);

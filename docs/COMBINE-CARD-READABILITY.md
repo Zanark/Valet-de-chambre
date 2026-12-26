@@ -20,22 +20,22 @@ Composition notes use sentence case and distinguish tucked, untucked and
 unknown-outer layering. Accessible button names now include the trousers,
 so two white variants do not have indistinguishable labels.
 
-Captions and both score labels share the image's left edge. Each assessment
-is a two-column grid: label left, value right, explanatory basis underneath.
-AI and personal scores remain separate rows, not unpredictably wrapping
-side-by-side badges. A stretchable caption keeps footers at the bottom of
-equal-height neighbours. The family grid chooses a comfortable minimum210px
-card width, falling to one column rather than crushing text. Glass fills,
-native scrolling, image aspect ratio and keyboard selection are retained.
+Captions and the assessment group share the image's left edge. The owner's
+26 December update replaces the earlier stacked assessments with two badges
+on one row, each with 10px horizontal and 8px vertical padding. On narrow
+cards the label and value can stack inside a badge without moving that badge
+to another row. The fashion score and personal rating remain independent.
+The family grid falls to one card column rather than crushing text. Glass
+fills, scrolling, image proportions and keyboard selection are retained.
 
 ## Evidence and limits
 
-The targeted browser regression checks every card in both themes at
-1440x1100,390x844,320x568 and844x390: image/caption/label edges, shared value
-edges, minimum computed font sizes, actual text overflow and workspace
-bounds. These checks complement the wheel/keyboard gallery and existing
-material/contrast/fallback cases; numerical alignment alone is not owner
-appearance acceptance. At the later19:50 IST checkpoint, build, all35 units
+The current browser regression checks four expanded cards in both themes
+at 1440x1100, 390x844, 320x568 and 844x390: image/caption edges, same-row
+badge bounds, actual text insets, minimum font sizes and workspace overflow.
+The five-star value is a disposable test fixture. Numerical alignment is
+not owner appearance acceptance. At the earlier19:50 IST checkpoint for the
+stacked layout, build, all35 units
 and all57 local Edge cases pass together, including the final Skater fashion
 label. One private four-state desktop/phone, light/dark contact was inspected
 for typography; desktop lazy images had not settled in that capture, so it

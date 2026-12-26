@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - Give the numbers some room
+
+The owner asked for the two Combine score badges on one row and pointed
+out that the personal rating hugged the edge of its box. The fix is
+layout and padding, not new ratings. See `vdc-combine-score-row`.
+
 ## 26 December 2026 - Plain black was not another waffle shirt
 
 The warm brown and black tees came with one explicit construction rule:

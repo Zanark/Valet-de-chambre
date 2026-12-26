@@ -1055,6 +1055,12 @@ records INR 999 for each exact new ID; no price is transferred to a similar
 item. The exact product, recipe and price checks follow
 `TODO/165_PLAIN_BROWN_AND_BLACK_TEES.todo`.
 
+**S273 - A shared row for the Combine score badges (26 December 2026).**
+`renderStyle` groups the separate badges in `src/main.ts`; the
+`#combination-pages .score-pair` layout in `src/viewport.css` keeps both
+boxes in one row with their own text insets. The `tests/browser/studio.spec.ts`
+regression measures their placement and readability without using owner ratings.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

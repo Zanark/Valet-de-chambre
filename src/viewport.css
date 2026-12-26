@@ -607,12 +607,13 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .style-card .personal-rating{display:flex;flex-direction:row;align-items:baseline;gap:6px;margin-top:6px;padding:0;border:0}
 .style-card .personal-rating>strong{font-size:11px}
 .style-card .personal-rating>span{font-size:9px}
-#combination-pages .score-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;margin:auto 0 0;padding-top:12px}
-#combination-pages .fashion-score,#combination-pages .personal-rating{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 8px;width:100%;margin:0;padding:0;border:0;text-align:left}
-#combination-pages .fashion-score>span,#combination-pages .personal-rating>span{font:500 12px/1.5 var(--font-body);letter-spacing:0}
-#combination-pages .fashion-score>strong,#combination-pages .personal-rating>strong{font:600 20px/1.5 var(--font-body);letter-spacing:-.025em;white-space:nowrap}
+#combination-pages .score-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0;container-type:inline-size}
+#combination-pages .score-pair>:is(.fashion-score,.personal-rating){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:center;gap:2px 8px;width:100%;min-width:0;margin:0;padding:8px 10px;border:0;text-align:left}
+#combination-pages .fashion-score>span,#combination-pages .personal-rating>span{font:500 12px/1.5 var(--font-body);letter-spacing:0;overflow-wrap:anywhere}
+#combination-pages .fashion-score>strong,#combination-pages .personal-rating>strong{font:600 20px/1.5 var(--font-body);letter-spacing:-.025em;justify-self:end;text-align:right;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #combination-pages .fashion-score>strong>small{font:400 11px/1.5 var(--font-body);letter-spacing:0}
 #combination-pages .fashion-score>em,#combination-pages .personal-rating>em{grid-column:1/-1;font:400 11px/1.5 var(--font-body);letter-spacing:0;color:var(--muted)}
+@container (max-width:360px){#combination-pages .score-pair>:is(.fashion-score,.personal-rating){grid-template-columns:minmax(0,1fr)}}
 #personal-rating-dialog{position:fixed;inset:0;width:min(540px,calc(100vw - 24px));height:fit-content;min-height:0;max-height:calc(100dvh - 24px);margin:auto;padding:26px;background:#f4f0e8;color:#171715;border:1px solid #c6bbaa;overflow:auto;overscroll-behavior:contain}
 #personal-rating-dialog::backdrop{background:#171715b8}
 #personal-rating-dialog .rating-close{display:flex;justify-content:end;margin:0 0 12px}
