@@ -1,6 +1,6 @@
 # Product-reference olive outer and crossed V stitching
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Reference-correct muted olive alongside charcoal, both with crossed V stitching below the crew neck
 Dependencies: 23 style-heading controls; 24 neutral cloth and independent historical identities
 Purpose: Add the owner's requested not-too-dark olive colour without repainting earlier studies or inferring ownership.
@@ -21,6 +21,7 @@ Acceptance criteria:
 - Visible disclosure distinguishes a colour preview from owned inventory.
 Completion evidence: Initial bfc95f4 is committed/pushed and has earlier local build/42-unit/60-browser proof. The subsequent product-reference correction is generated with eight outfit outputs/three cards and an inspected six-panel authoring contact. Per the owner's new boundary, further application validation and deployment monitoring are deferred, not passed. See docs/OLIVE-AND-CROSSED-V.md.
 Completion log:
+- 2026-12-27 - Restart audit: Both supported light-olive pairs were published as a colour study, not new ownership. Later preview choices retain the older olive identity. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18 - Superseded production/ownership boundary: the owner explicitly
   confirms the olive half sleeve as actual Collection inventory and rejects
   the manually aligned V. TODO26/27 now use shared owned membership and

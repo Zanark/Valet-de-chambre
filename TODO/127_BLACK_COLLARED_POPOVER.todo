@@ -1,6 +1,6 @@
 # Create Colored Shirts with the deep-black short-placket shirt
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Complete18-recipe garment is deployed by successful four-request51560965492/sourcef57c7f7; exact public artifact/products verified, final public UI follow-through pending
 Dependencies: New Colored Shirts family, spread-collar short-placket support and non-jogger denim/trouser admission
 Purpose: Add the owner's deep-black collared popover without replacing its distinctive short button opening with a full-length shirt front.
@@ -11,10 +11,11 @@ Tasks:
 - [x] Prepare the reviewed clean pressed deep-black garment, weave and single pocket.
 - [x] Complete18 jeans/trouser-only recipes, assessments, compatibility/exports and local scoped qualification.
 - [x] Start the owner's one combined Action with the other two complete requests.
-- [ ] Verify actual qualified publication, deployment and independent public readback.
+- [x] Verify actual qualified publication, deployment and independent public readback.
 Acceptance criteria: No joggers of any kind, explicitly including pleated joggers. No buttons down the hem, invented extra layer, background/hand/hanger publication or wrong plain-tee substitute.
 Completion evidence: Complete tracked reviewed public-safe product/manifest and non-draft package, exact18-recipe planning and prior combined local qualification replace the earlier worker-only state. New independent CSV batch validation passes38 controller guards without changing reviewed recipe objects. Actual51542203074 plan succeeds from27cedbc226dab2104a9d907eb3f4ae3429a112ce and three parallel preparation jobs start. This is not yet a hosted qualification or public installation claim.
 Completion log:
+- 2026-12-27 - Restart audit: The black short-placket popover shipped in `f57c7f7`; both public viewports confirm its exact selection and route without joggers. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/51560965492).
 - 2026-12-24T16:41:37.7382302+05:30 - Actual51560965492 succeeds through all four preparations, qualification, publication and Pages. Sourcef57c7f733deef63ef589eac3fc1fb73a2e229720 installs86; independent artifact/page/bundle/product verification succeeds at10:18:33.555440Z. Historical original51542203074 remains failed. This garment retains its own short placket; correcting the different olive Mandarin does not alter it.
 - 2026-12-24T15:36:24.0531239+05:30 - Reviewed sourcebba95282f26b984552a978286730c9db81c19cd2 reaches trusted main; actual https://github.com/Zanark/Valet-de-chambre/actions/runs/51560965492 selects all four packets together and passes plan. Four parallel preparations are present. This is source/trigger evidence, not deployment; preserve the failed original51542203074 and hold main unchanged.
 - 2026-12-24T15:28:04.296532+05:30 - Complete corrected four-request86-item gate passes build202domains/environment1/garment34/tools1, inputc9bf00981599c31dd5ac754f6ddc77705260b50a72961d7f9ef0fd8fc0cfbf35. This unchanged18-recipe packet is locally qualified with all three partners; actual monitored publication/deployment remains next.

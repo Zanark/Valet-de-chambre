@@ -1,6 +1,6 @@
 # Collection multi-selection and missing-combination handoff
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Exact owned-piece builder and vertical model-side gallery implemented; qualification owner-deferred
 Dependencies: 19 preference snapshot; 24 confirmed owned half sleeve; 25 current shirt reference details
 Purpose: Let the owner choose actual pieces together and carry an uncatalogued combination to an agent without inventing a model image, assessment or ownership.
@@ -21,6 +21,7 @@ Acceptance criteria:
 - Authored code, executed checks, publication and owner acceptance remain distinct.
 Completion evidence: Implementation and three domain/three browser regression cases authored; affected replacement-on-click fixtures updated. Application build/tests/browser/visual qualification and deployment monitoring remain owner-deferred. See docs/COLLECTION-BUILDER.md. Book S41/journal v28 sources maintained; further PDFs remain deferred.
 Completion log:
+- 2026-12-27 - Restart audit: The Collection builder, exact or honest missing matches, and their export contract were qualified. Later filtering work is tracked in TODO43. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-17 - Owner requests independent multi-selection, exact existing/missing combination behavior, a downloadable agent request and a vertical selected-piece gallery in the model's left strip. No new inventory or ownership inference.
 - 2026-12-17 - Authored separate visit-only draft state, whole-set owned matcher, existing-image selection, missing-state safeguards and minimal JSON handoff. Preserve manual held pairs and historical keys. Commit/push is authorized; app validation and deployment watching remain paused.
 - Owner screenshots expose the too-restrictive initial matcher. Shared exact garment membership now connects the actual charcoal layer; olive joins owned inventory with standalone hems and white-inner compositions. Personal keys and withdrawn green full-sleeve history remain unchanged. Authored regression cases are updated, not executed.

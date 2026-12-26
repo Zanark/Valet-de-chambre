@@ -5,12 +5,13 @@ Milestone:147 completes exact6fa136c/Website51679500674/actual Pages8831842191 w
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 189_PARKED_GOJO_PRODUCT_THUMBNAIL.todo - PARKED: split from the completed Collection recovery; retain the current product until resumed.
 - 188_REPLACE_YELLOW_AND_BLACK_KURTA_THUMBNAILS.todo - NOT_STARTED: replace the two garment-only thumbnails from the supplied reference; leave worn previews unchanged.
 - 187_OWNER_RUN_FASHION_SCORING.todo - NOT_STARTED: scoring is reserved for an owner-initiated run.
 - 186_SUSPENDERS_TERMINOLOGY.todo - IN_PROGRESS: locally prepared; reconcile and publish without changing saved IDs.
-- 185_PRIVATE_OUTFIT_RECOVERY_VALIDATION.todo - NOT_STARTED: local recovery prepared; verify the non-overwriting browser merge.
-- 184_GARUDA_NAVY_STRAIGHT_JEANS_COMBINATION.todo - NOT_STARTED: intake checked; exact crew layer is not supported yet.
-- 183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo - IN_PROGRESS: live minimal source; full Website run pending its final gates.
+- 185_PRIVATE_OUTFIT_RECOVERY_VALIDATION.todo - DONE: Eight synthetic disposable Edge checks passed, including missing/matching/conflicting entries, repeated imports, a rejected localStorage write, an aborted IndexedDB transaction and invalid existing data. The local-only instructions explain backing up and using the exact loopback origin before previewing and applying each store separately. The owner browser, actual private records and hosted storage were not imported, tested or modified.
+- 184_GARUDA_NAVY_STRAIGHT_JEANS_COMBINATION.todo - PARKED: owner deferred this exact requested crew layer.
+- 183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo - IN_PROGRESS: initial full run found three browser failures; repairs and a new guarded run are pending.
 - 182_PUBLISH_ADDITIONAL_SPENDING_DEFAULTS.todo - DONE: 25 prices and 12 links added; `26ab582` verified live.
 - 181_BROWN_STRAIGHT_FIT_JEANS.todo - IN_PROGRESS: build and preview census pass; exact browser, domain and visual checks remain.
 - 180_WEBSITE_SHARD_REPAIR.todo - DONE: both reported Styles checks passed one repair; none deleted.
@@ -25,26 +26,26 @@ Tasks:
 - 171_MODEL_PREVIEW_COVERAGE.todo - DONE: exact hosted coverage passed; the expanded Traditional release passed all 9,891 variants.
 - 170_GREY_FLORAL_STICKER.todo - DONE: native transparent sticker, open sleeve gaps, unchanged original and exact export routes passed.
 - 169_FASHION_SCORE_PREVIEW_DETAILS.todo - DONE: outfit explanations are behind Fashion Score; exact variants, pending states and keyboard actions passed.
-- 168_COLLECTION_QUALITY_RECOVERY.todo - IN_PROGRESS: corrected dates, product thumbnails and worn previews delivered; faithful pressed Gojo front/back product remains open.
+- 168_COLLECTION_QUALITY_RECOVERY.todo - DONE: corrected dates, product thumbnails and worn previews delivered; Gojo moved to parked TODO189.
 - 167_ACTIONS_GREEN_RECOVERY.todo - IN_PROGRESS: historical Website recovery passed; the last live inference attempt was quota/rate-limited. Current manual Scoring is tracked in TODO187.
 - 166_COMBINE_SCORE_ROW.todo - DONE: one padded row for Fashion score and Your rating in Combine. Build, 265 domain and six focused Edge checks pass.
 - 165_PLAIN_BROWN_AND_BLACK_TEES.todo - DONE: two smooth oversized tees, 762 exact variants and INR 999 each. Build, 265 domain and 30 scoped Edge checks pass.
 - 164_BUSINESS_CASUAL_TIE_AND_BRACES.todo - DONE: four separate pieces and one supplied photo; build, 264 domain and 32 scoped Edge cases pass. Snapshot is trigger-only.
 - 163_GOLD_AND_CYAN_KURTA_SETS.todo - DONE: two fixed kurta sets keep the pictured trousers and silver dupatta. Build, 261 domain and 30 scoped Edge checks pass; Snapshot is trigger-only.
 - 162_INDIAN_TRADITIONAL_WEAR.todo - DONE: five named looks, six exact pairings and one Diwali thumbnail; build, 261 domain and 33 scoped Edge cases pass. Public verification is separate.
-- 161_OVERSIZED_POLO_SHIRTS.todo - IN_PROGRESS: Forest Polo, Golf Green and Ivory Cyan with 54 exact hems and one golf style thumbnail.
-- 160_OLIVE_RIBBED_SHACKET.todo - IN_PROGRESS: one full-sleeve vertically ribbed outer and 247 exact open-layer choices; product and Snapshot evidence follow.
-- 159_EEPY_GRAPHIC_TEE.todo - IN_PROGRESS: one front-only Eepy thumbnail and 168 exact Graphic Tees choices; no rear view or worn model.
-- 158_SMOOTH_OVERSIZED_TEES.todo - IN_PROGRESS: ten prepared tees activated with 3,680 exact choices; exact build, 253 domain cases and ten tee journeys passed. Independent Scoring and live deployment evidence remain separate.
+- 161_OVERSIZED_POLO_SHIRTS.todo - DONE: All three polos from `48166a4` passed their exact public release cases. Qualified photo templates are not separate dedicated editorials.
+- 160_OLIVE_RIBBED_SHACKET.todo - DONE: Olive ribbed shacket source `663a2e7` passed its exact public release cases. The later footprint correction `12fbb12` separately matched the live product bytes.
+- 159_EEPY_GRAPHIC_TEE.todo - DONE: Eepy source `a1f2b59` passed its exact public release cases. Later owner-authorized worn preview coverage passed separately in `51985859426`; the original front-only product stays unchanged.
+- 158_SMOOTH_OVERSIZED_TEES.todo - DONE: All ten same-construction smooth tees from `6ac738a` passed their exact public release cases. No Fashion Scoring run is claimed.
 - 157_WHITE_STICKER_CORRECTIONS.todo - IN_PROGRESS: three corrected sticker thumbnails and two exact labels passed candidate checks; Snapshot triggered by source push. Full-suite qualification and owner appearance acceptance remain separate; public state not checked.
-- 156_GREY_FLORAL_COLLARED_SHIRT.todo - One byte-identical owner image, 22 exact standalone hems and no worn preview; scoped local checks passed, Scoring and public proof separate.
-- 155_GARUDA_GRAPHIC_TEE.todo - Garuda's two-sided product and 168 looks pushed at 1b53716; scoped checks passed, full qualification remains open.
-- 154_ACTIONS_REVIEWED_ADDITIONS.todo - IN_PROGRESS public-only testing/qualification/publication lanes; trusted source/hash/recipe/exact-ID gates, nonblocking queued work and observed-failure repair.
-- 153_GRAPHIC_TEES.todo - IN_PROGRESS five IDs/840authored rows/25reviewed both-side rasters promoted; shared integration implemented, model photographs unavailable, Actions/public delivery pending.
-- 152_FULL_BUTTON_COLLARED_SHIRTS.todo - IN_PROGRESS two owned Business Casual shirts/44authored rows/six reviewed products; shared model integration and qualified full-button photograph remain unresolved.
-- 151_DEEP_BLACK_CARPENTER_JEANS.todo - IN_PROGRESS same brown-cut black carpenter/130authored item keys/three reviewed products/four browser cases prepared; complete local qualification/delivery pending.
-- 150_SAND_CARGO_JOGGERS.todo - IN_PROGRESS same-fit sand cargo/sixteen authored untucked rows/three reviewed products/two browser cases prepared; complete local qualification/delivery pending.
-- 149_DEEP_BLACK_STRAIGHT_JEANS.todo - IN_PROGRESS plain relaxed straight non-cargo black denim/219initial exact keys/three reviewed products; additional shirt/graphic partners, complete qualification and delivery pending.
+- 156_GREY_FLORAL_COLLARED_SHIRT.todo - DONE: Grey Floral source `7f8818c` had three exact cases in the full public release. Later transparent routing in `38a7e55` retains the original supplied PNG.
+- 155_GARUDA_GRAPHIC_TEE.todo - DONE: Garuda source `1b53716` had three exact cases in the full public release. The later requested crew layer is independently parked in TODO184; it is not part of this delivery.
+- 154_ACTIONS_REVIEWED_ADDITIONS.todo - IN_PROGRESS: The ten-ID and later Website releases are qualified independently. Reviewed-additions run 51912130372 only qualified the two-shirt packet; its frozen-artifact and deployment jobs skipped. The fast lane does not discharge this pending guarded reviewed-artifact deployment.
+- 153_GRAPHIC_TEES.todo - DONE: All five requested front/back graphic products shipped in `90944ef`; their exact cases passed after `51915426600`. This does not claim that dedicated print-preserving editorials were approved or produced.
+- 152_FULL_BUTTON_COLLARED_SHIRTS.todo - DONE: Both full-button Business Casual shirts shipped in `90944ef`; six exact cases passed after `51915426600`. Dedicated editorial eligibility and owner appearance acceptance are separate.
+- 151_DEEP_BLACK_CARPENTER_JEANS.todo - DONE: The deep-black carpenter denim shipped in full Website `90944ef`; four exact journeys passed after the ten-ID qualification `51915426600`.
+- 150_SAND_CARGO_JOGGERS.todo - DONE: The Sand cargo joggers shipped in full Website `90944ef`; six exact journeys, including graphic joins, passed after the ten-ID qualification `51915426600`.
+- 149_DEEP_BLACK_STRAIGHT_JEANS.todo - DONE: The legacy tracked straight denim shipped in full Website `90944ef`; its two exact journeys passed, following the qualified ten-ID suite `51915426600`.
 - 148_OVERSIZED_CHECKED_SHACKETS.todo - DONE c05ad62/Website51706878768/340exact hosted cases/actual Pages8834723171; oversized open-only straight/rolled checked previews, products and seven historical private identities verified publicly and on new protected5190.1199images/custody/pruning complete; appearance acceptance separate.
 - 147_WHOLE_SITE_RELEASE.todo - DONE exact6fa/Website51679500674/actual Pages8831842191;338hosted/335ordinary public plus three explicitly local fixtures;1206public image hashes-CORS/final plan0/protected-local custody verify. Earlier failures and separate documentation/Mesh blockers remain visible.
 - 146_CURRENT_SITE_DEPLOYMENT.todo - DONE exact de4c73d/all ten jobs/335 hosted cases/actual Pages, public artifact/21live journeys/1206images/final custody verified. Older stale-source rejection retained; no guard or timeout weakened.
@@ -66,19 +67,19 @@ Tasks:
 - 130_BABY_PINK_TEXTURED_MANDARIN.todo - DONE51534829712/45d8b1a deployed; exact public artifact/three product editions verified.
 - 129_NAVY_STRIPED_MANDARIN.todo - DONE51537010831/7086b998 deployed; exact public artifact/three product editions verified.
 - 128_SLUB_MANDARIN_POPOVER.todo - IN_PROGRESS actual51560965492 deploys15-key garment/sourcef57c7f7; exact public bytes verify, final public UI follow-through pending.
-- 127_BLACK_COLLARED_POPOVER.todo - IN_PROGRESS actual51560965492 deploys18-key Colored Shirts garment/sourcef57c7f7; no joggers, exact public bytes verify, final public UI follow-through pending.
-- 126_MAROON_MANDARIN_ACTION.todo - IN_PROGRESS own Action51479188754 succeeds through Pages atfa9e729; safe local adoption74items and195domain passes; independent public UI readback remains separate.
-- 125_BLUE_IVORY_CHECK_SHACKET.todo - IN_PROGRESS actual51560965492 deploys60-key dual-use garment/sourcef57c7f7; exact public bytes verify, final public UI follow-through pending.
-- 124_OLIVE_BLACK_CHECK_SHACKET.todo - IN_PROGRESS actual51560965492 deploys exact ten-look garment/sourcef57c7f7; all nine open inners plus closed/tucked, exact public bytes verify, final public UI follow-through pending.
+- 127_BLACK_COLLARED_POPOVER.todo - DONE: The black short-placket popover shipped in `f57c7f7`; both public viewports confirm its exact selection and route without joggers.
+- 126_MAROON_MANDARIN_ACTION.todo - DONE: The separate Maroon Mandarin Action deployed `fa9e729`; 15 scoped recipes, 1,129 image hashes and both public Collection viewports verified.
+- 125_BLUE_IVORY_CHECK_SHACKET.todo - DONE: The reviewed blue/ivory checked shacket shipped in `f57c7f7` and passed independent public journeys. The later `c05ad62` release made the outer open-only and retained the retired private keys.
+- 124_OLIVE_BLACK_CHECK_SHACKET.todo - DONE: The reviewed olive/black checked shacket shipped in `f57c7f7` and passed independent public journeys. The later `c05ad62` release made the outer open-only and retained the retired private keys.
 - 123_STITCHED_FULL_SLEEVE_HEMS.todo - DONE existing Skater dropdown/cargo card, untucked only; retired private keys preserved. Delivered in130559e/Website51514238606, independently verified in the actual-public six-case Edge gate; earlier failed runs retained.
-- 122_LOCAL_MONITOR_AND_PREVIEW_REPAIR.todo - IN_PROGRESS live5183 verified; independent repair merged/build174domains/two exact Edge cases pass; current deployment pending.
+- 122_LOCAL_MONITOR_AND_PREVIEW_REPAIR.todo - DONE: The `f27881b` repair shipped in `6fa136c`; both public preview-note and visible editorial-failure tests passed. The earlier local monitor was withdrawn.
 - 121_BLACK_MANDARIN_ACTION.todo - DONE corrected button-through Action51474721786 deploysf08120d; exact public hashes and desktop/phone73-item Collection pass.
 - 120_OLIVE_MANDARIN_ACTION.todo - DONE own Action51472500967 deploys880d699; exact public hashes and disposable desktop/phone72-item readback pass.
 - 119_BROWN_MANDARIN_ACTION.todo - DONE separate51468085558 publishes/deploysd1b9e7f; actual71-item public bytes/default independently verified, historical failures retained.
-- 118_BLUE_GREY_CARPENTER_ACTION.todo - IN_PROGRESS actual51437738539 succeeds/deployse2a16a6;1079public image hashes verified; final combined custody/tracking closure pending.
-- 117_RELAXED_BROWN_CARPENTER_PRODUCT.todo - IN_PROGRESS immutable reviewed relaxed-v2 product replaces skinny routing locally; historical assets preserved.
-- 116_BEN_10_ALIEN_FORCE_JACKET.todo - IN_PROGRESS exact2keys/one unchanged owner-selected v4; scoped canonical local green/applicationa3cdb02 published, test-only924c3c7 after first hosted count failure/two exact local passes. Reviewed new private book/journal/README complete; follow-up hosted/Pages/public closure pending.
-- 115_KONOHA_LEAF_TEE.todo - IN_PROGRESS84variants72groups/84authored43recommended41held; scoped local canonical green/sourcea3cdb02, first hosted stale188-versus194 pleated expectation preserved/test-only924c3c7 after two exact local passes. Private198-page book/509-page205-scene journal/README reviewed, hosted/Pages/public follow-up pending.
+- 118_BLUE_GREY_CARPENTER_ACTION.todo - DONE: Following two failed attempts, source `e2a16a6` qualified, published and deployed; 1,079 deployed image hashes verified.
+- 117_RELAXED_BROWN_CARPENTER_PRODUCT.todo - DONE: The selected relaxed-v2 brown carpenter correction passed the hosted combined integration; the current outline matched its registered hash.
+- 116_BEN_10_ALIEN_FORCE_JACKET.todo - DONE: The Ben 10 release shipped in `e960a4e`; two independent public outfit keys retain one byte-identical v4 photo.
+- 115_KONOHA_LEAF_TEE.todo - DONE: Konoha Leaf shipped in `e960a4e`; actual-public selector, Saved hem and exact export checks passed.
 - 114_PLEATED_PINTUCK_CORRECTION.todo - DONE exact qualifiedf20d363/Website51329101333 complete275-ID/eight-shard/deploy/public59assets1041images/registry parity/zero-cleanup-custody proof. Compatibility1074reviews/publicEdge7/54PNG parity retained. Managed issue113/Project22 closure verified separately; preceding16-file documentation closeout now committed in8b59eed, contained by origin/main. Frozen PDFs/cutoffs preserved; human appearance/pose/shared Mesh boundaries unchanged.
 - 113_README_AND_RELEASE_CLOSEOUT.todo - DONE requested dark showcase/current book-journal, two exact275-case hosted/public releases, final thin-image custody and owned handoff; shared dashboard publication blocker explicit.
 - 112_COMPACT_PREVIEW_AND_SAVED_HEART.todo - DONE exact824cca9/Website51225297755: all275 hosted cases/deploy,95 public assets and seven public journeys pass. Complete preview, compact hem, exact Saved heart, tablet/board/Today repairs delivered; palette approval/new frozen PDFs remain separate.
@@ -90,32 +91,32 @@ Tasks:
 - 106_PARALLEL_BROWSER_CI.todo - Four-runner release delivered; eight independent runners and per-test timing receipts refine its measured tail without dropping coverage or all-shard deployment gating.
 - 105_CLEAN_HOODIE_PRODUCTS.todo - Four clean evenly lit hoodie products/twelve reviewed editions, immutable shared/export routing and isolated publication while the preceding main deployment runs.
 - 104_PHOTOGRAPHIC_DEFAULTS_AND_QUIET_IMAGES.todo - Default exact-editorial/recoloured model previews, explicit Compare boards, no image-caption overlays and no Collection count eyebrow.
-- 102_COMPARE_VIEWPORT_AND_SEARCH_FOCUS.todo - Full-width Compare with complete fixed artwork, independently scrolling side controls and a whole-search focus ring.
-- 103_BRIGHTER_PINK_CLAY.todo - Owner-corrected light blush product/shared palette and eight authored v29 judgments supersede rejected saturated rose; private/historical imagery retained.
-- 101_COLLECTION_IMAGES_AND_NAMES.todo - Collection cards show only photographs/names; read-only garment descriptions and sizes belong in Tools Inventory, with search/selection/errors preserved.
-- 99_CLEAN_JOGGER_PRODUCTS.todo - Separate clean beige/grey generations, three reviewed product editions each, new hash-bound URLs and preserved historical/private imagery.
-- 100_CARGO_JEANS_CORRECTION.todo - Three stable cargo identities corrected to denim; forty permitted sweatshirt recipes and15 new authored reviews without silently recalibrating old scores.
-- 97_SWEATSHIRTS.todo - Five owned crews/two constructions, seven styles and25 exact untucked cargo-jogger/cargo-jeans pairs; reviewed products/photographic templates and independent v26 judgments, combined delivery pending.
+- 102_COMPARE_VIEWPORT_AND_SEARCH_FOCUS.todo - DONE: Full-width fixed-art Compare and whole-search keyboard focus passed hosted and actual-public checks on `6fa136c`.
+- 103_BRIGHTER_PINK_CLAY.todo - DONE: The light-v3 Clay Pink product and eight corrected palettes passed actual-public verification. The saturated candidate was superseded.
+- 101_COLLECTION_IMAGES_AND_NAMES.todo - DONE: Collection image-and-name-only cards qualified and deployed; public checks kept descriptions in Tools Inventory.
+- 99_CLEAN_JOGGER_PRODUCTS.todo - DONE: The beige, grey and brown clean-v2 editions qualified and deployed; all three active outlined hashes matched.
+- 100_CARGO_JEANS_CORRECTION.todo - DONE: Cargo jeans classification and exact palette/export checks passed while retaining stable garment IDs.
+- 97_SWEATSHIRTS.todo - DONE: All five original sweatshirts and 40 scoped recipes qualified and deployed; their five active product hashes matched.
 - 96_PRIVATE_GARMENT_SPENDING.todo - Optional private INR/product-link tagging, owned count and recorded-total overview, subcategory drilldown and both private exports; focused finance qualification complete, combined release pending.
-- 98_LIGHT_SHADOWS_AND_COLLECTION_FOOTER.todo - Stronger light shadows; left-aligned double-padding notes, comfortable header/2x Garment types label, collapsed types and flexible gallery, retaining native scrolling and dark/forced-colour behavior.
+- 98_LIGHT_SHADOWS_AND_COLLECTION_FOOTER.todo - DONE: The light-only shadows and compact left-aligned Collection footer shipped in the qualified Website release.
 - 95_BLACK_CORDUROY_SHACKET.todo - Deep-black oversized corduroy,48 authored exact open layers, reviewed masked photographic previews and explicitly unconfirmed retained construction.
 - 94_PUBLISHED_IMAGE_STORAGE.todo - Restoration recurrence delivered:1003 absent/remote-routed images,7.372GB pre-existing duplicate file bytes removed; ca7f087/Website51234832342/public readback pass after one unchanged-source job rerun.
 - 93_DARK_README_IMAGES.todo - Five fresh dark-background README magazine pages from seven actual-public dark-theme captures; current42-piece wardrobe and six styles.
 - 92_INDIGO_CARGO_JEANS.todo - Dark indigo cargo denim with contrast seams,184 exact private keys/167 supported styling variants and explicit retained-photo limits.
-- 91_BLUE_DENIM_SHACKET.todo - Oversized blue denim-look shacket with listing-attributed60/40 blend, asymmetric pockets and forty exact open-layer arrangements.
-- 90_CHECKED_COTTON_OUTERS.todo - Red oversized rough-feel and grey regular soft-feel cotton checks, eighty exact open-layer arrangements and honest pocket/base-cut limits.
-- 89_MAROON_OVERSIZED_TEE.todo - One smooth maroon oversized half sleeve, owner-confirmed dusky-blue-like material,95 exact outfits and reviewed same-construction product derivative.
+- 91_BLUE_DENIM_SHACKET.todo - DONE: The blue denim shacket qualified and deployed `26a249d`; desktop and phone public checks passed. The later unrelated startup timeout belongs to TODO183.
+- 90_CHECKED_COTTON_OUTERS.todo - DONE: Both checked cotton outers qualified and deployed `628dbe6`; desktop and phone public checks passed.
+- 89_MAROON_OVERSIZED_TEE.todo - DONE: The maroon oversized tee qualified and deployed `bd1f3c4`.
 - 88_WEBSITE_RELEASE_GATES.todo - Explicit local visual audits do not block website releases; retain functional/accessibility/storage/export coverage.
-- 87_HOODIE_FEVER_ACTIONS.todo - Four oversized hoodies, four heavy-duty baggy2+1-pocket joggers, sixteen exact pairs and owner-selected normal standing style.
+- 87_HOODIE_FEVER_ACTIONS.todo - DONE: All eight Hoodie Fever pieces qualified and deployed `6d021d6`; all eight current product hashes matched.
 - 86_COLLECTION_SUBCATEGORIES.todo - Parent-scoped wrapping garment-type buttons and hidden scrollbar chrome throughout native-scrolling workspaces.
-- 85_CORDUROY_SHACKET_ACTIONS.todo - Genuine navy corduroy outerwear, researched denim/cargo pairings and a new autumn park coffee style; reviewed nonblocking Actions request.
-- 84_SMOOTH_OVERSIZED_COLOUR_ACTIONS.todo - Baby pink and navy smooth oversized full sleeves, plus the owner's original smooth-crew cut correction; nonblocking Actions delivery.
-- 83_RIBBED_COLOUR_ACTIONS_BATCH.todo - Olive green, charcoal and camel ribbed full sleeves; compatible nonblocking Actions batch with distinct identities and preserved historical records.
-- 82_LIGHT_BLUE_ACTIONS_ONBOARDING.todo - Light-blue smooth full sleeve, reviewed30-preview request, exact35-recipe assessments and actual hosted integration/publication/deployment.
+- 85_CORDUROY_SHACKET_ACTIONS.todo - DONE: The navy corduroy shacket qualified and deployed `9988461`.
+- 84_SMOOTH_OVERSIZED_COLOUR_ACTIONS.todo - DONE: The pink and navy smooth crews qualified and deployed `1a6fd31`.
+- 83_RIBBED_COLOUR_ACTIONS_BATCH.todo - DONE: All three ribbed crews qualified and deployed `7fdcd8f`.
+- 82_LIGHT_BLUE_ACTIONS_ONBOARDING.todo - DONE: The light-blue crew qualified and deployed `dc1dcb0`.
 - 81_REPOSITORY_MENU_LINK.todo - Native GitHub repository link in the hamburger menu, isolated new tab and existing keyboard/action-row styling.
 - 80_ACTIONS_GARMENT_ONBOARDING.todo - Separate Actions experiment/skill, reviewed deep-black waffle package, parallel hosted preparation and frozen qualified publication/deployment.
-- 79_HENLEY_COLOUR_BATCH.todo - Three smooth same-construction Henleys, one scoped local qualification, authorized push/deployment trigger and actual30-minute batch measurement.
-- 78_SMOOTH_BLACK_HENLEY.todo - Onboard one smooth black four-button Henley with all legal hems/layers, exact assessments, product references and source-bound delivery.
+- 79_HENLEY_COLOUR_BATCH.todo - DONE: All three additional smooth Henleys qualified and deployed with `816331d`. Delivery is complete, but the owner corrected the elapsed time: the trigger at 29:21.772 was not end-to-end completion, which took at least 36:57.249. The 30-minute target was missed and is not recorded as passed.
+- 78_SMOOTH_BLACK_HENLEY.todo - DONE: The scoped black Henley release passed 101 domain and 18 browser cases and deployed source `816331d`.
 - 77_SMOOTH_NAVY_ONBOARDING.todo - Delivered smooth dusky-blue tee, both hems/skater layers and measured executable fast onboarding; full/local/public/library receipts remain separate from human acceptance.
 - 76_VISUAL_ALIGNMENT_REVIEW.todo - Delivered actual desktop/mobile/theme visual inspection, seven layout-owner corrections, paint-boundary preservation and exact local/public qualification; human/older optical acceptance stays separate.
 - 75_SAND_HALF_SLEEVE_ONBOARDING.todo - Delivered one owned warm-sand waffle colour, complete combinations/templates/assessments, smooth product contours/shadows and native-discoverable source-bound library workflow; owner appearance acceptance remains separate.
@@ -147,28 +148,28 @@ Tasks:
 - 49_PREVIEW_PALETTE_WALLPAPER.todo - Derive a quiet moving wallpaper from the loaded preview, with smooth colour changes and subtle local Gaussian grain.
 - 48_STYLE_VARIANT_BOUNDARIES.todo - Visually group expanded clothing options with their selected style and separate neighbouring overview cards.
 - 47_IMAGE_BRAND_SPELLING.todo - Exact VALET de CHAMBRE mastheads on current images, deterministic lettering and preserved photographic/provenance boundaries.
-- 46_UNIQUE_OUTFIT_POSES.todo - Every distinct pictured outfit has a visibly unique full-body pose; preserve three exact locked photos and matching clean/cover pairs.
+- 46_UNIQUE_OUTFIT_POSES.todo - PARKED: Owner-directed pose verification is paused. Preserve the prior incomplete review and held images; do not reopen contact sheets, a pose registry or uniqueness checks until explicitly resumed. This is not completion.
 - 45_PREVIEW_SPACE_AND_SCROLLBARS.todo - Wider side sections, especially the look list; small portrait gutters and native scrolling without scrollbar chrome.
 - 44_STYLE_GALLERY_THUMBNAILS.todo - Explicit sand-under-charcoal Skater and lilac full-sleeve family overviews; retain white-over-lilac denim within variants.
-- 43_GARMENT_LOOK_EXPLORER.todo - Every supported owned look containing one pinned garment; scrollable preview-side discovery and exact activation.
+- 43_GARMENT_LOOK_EXPLORER.todo - DONE: The constrained garment looks explorer, focus toggles and activation without dropped selections passed later Website qualification.
 - 42_REALISTIC_GARMENT_IMAGES.todo - Replace rejected SVG clothing cards with reviewed realistic garment-only product assets and prevent recurrence.
 - 41_GARMENT_ONBOARDING_SKILL.todo - Photo-led owned garment integration, exact complete coverage, paired art/scoring/private compatibility and authorized delivery.
 - 40_CURRENT_README_AND_RELEASE.todo - Fresh public-safe UI captures, resumed full checks and observed public deployment.
-- 39_QUIET_GRADIENT_WALLPAPER.todo - Original static theme-aware fields; the later explicit motion/grain request is tracked in49.
-- 38_DESKTOP_ENTRANCE_BLUR.todo - Restore the desktop entrance's blurred photographic surround; keep the foreground cover sharp and outfit previews unchanged.
-- 37_DEEP_CHARCOAL_CARGOS.todo - Same black-cargo design in lighter very dark grey; exact separate colour, pending outfit art/review.
-- 36_GARMENT_ONLY_COLLECTION.todo - Individual garment-only thumbnails; complete outfits retain model editorials.
-- 35_STYLE_FIRST_GALLERY.todo - One overview per style; ribbed full sleeves inside clothing options, with native View variants and the established Henley exception.
-- 34_HALF_SLEEVE_VARIANTS.todo - One cargo/denim pair with shirt-colour selection; thick-fabric cargo-jogger slot explicitly outside inventory.
-- 33_TROUSER_COLOURS.todo - Independent per-style cargo/denim colours; olive/grey inventory, exact private identities and honest pending artwork/reviews.
-- 32_WHITE_WAFFLE_INVENTORY.todo - Owned white waffle, exact lilac/denim layer and historical-reference isolation.
-- 31_PAIRED_EDITORIAL_COVERS.todo - Outfit-named covers, clean galleries, reviewed source-panel crops/revision URLs, four Indian family casts and below-cover assessment bar.
-- 30_EDITORIAL_SPACING.todo - Balanced gutters and short-window breathing room; rejected threefold type superseded by compact branding.
-- 29_PERSONAL_DAILY_PICKS.todo - Personal1–2-star exclusion, unrated/3–5 eligibility and private three-day variety.
-- 28_SUNRISE_THEME.todo - Actual Career OS sunrise/sunset orbit and smooth palette transition; existing qualification pause retained.
-- 27_EDITORIAL_ROOM_SHOOTS.todo - Real photographic rooms, reference-conditioned shirt construction and sharp-left/rounded-right magazine controls.
-- 26_COLLECTION_BUILDER.todo - Independent piece selection, vertical gallery, honest missing state and minimal agent handoff.
-- 25_LIGHT_OLIVE_LAYER.todo - Reference-correct olive, crossed V stitching, stable private keys and no inferred ownership.
+- 39_QUIET_GRADIENT_WALLPAPER.todo - DONE: Theme-specific gradient backgrounds qualified; subsequent painted-wallpaper observations are tracked separately in TODO74.
+- 38_DESKTOP_ENTRANCE_BLUR.todo - DONE: The desktop-only entrance blur was delivered behind the unfiltered magazine foreground.
+- 37_DEEP_CHARCOAL_CARGOS.todo - DONE: The owned lighter charcoal cargo and distinct keys were delivered; subsequent catalogues retain that garment.
+- 36_GARMENT_ONLY_COLLECTION.todo - DONE: The historical garment-only Collection split was delivered. Its illustrations were later superseded by photographic products; current defaults do not use drawings.
+- 35_STYLE_FIRST_GALLERY.todo - DONE: Collapsed style navigation and compatible Top/Inner/Outer/Bottom selectors shipped, with browsing separate from wearing.
+- 34_HALF_SLEEVE_VARIANTS.todo - DONE: The owned half-sleeve choices shipped through the consolidated style controls; later jogger work is independent.
+- 33_TROUSER_COLOURS.todo - DONE: The owned trouser colours and compatible identities shipped; later full Website qualification superseded the historical application pause, not PDF review.
+- 32_WHITE_WAFFLE_INVENTORY.todo - DONE: The white-waffle inventory and compatible restricted layers shipped with their historical references distinct.
+- 31_PAIRED_EDITORIAL_COVERS.todo - DONE: The 57 matched photographic pairs and clean/cover routing were delivered. The historical count predates later exact previews.
+- 30_EDITORIAL_SPACING.todo - DONE: Balanced navigation and responsive scrollable spacing were qualified; later spacing work remains separately documented.
+- 29_PERSONAL_DAILY_PICKS.todo - DONE: Personal-rating exclusions and lower priority for recent suggestions qualified independently of actual wear.
+- 28_SUNRISE_THEME.todo - DONE: The standalone Sun/Moon action and settled/reduced-motion theme behavior were delivered.
+- 27_EDITORIAL_ROOM_SHOOTS.todo - DONE: The historical owned room photographs and backdrop-strength release were qualified. Later editorial and wallpaper work supersedes their presentation, not the historical delivery.
+- 26_COLLECTION_BUILDER.todo - DONE: The Collection builder, exact or honest missing matches, and their export contract were qualified. Later filtering work is tracked in TODO43.
+- 25_LIGHT_OLIVE_LAYER.todo - DONE: Both supported light-olive pairs were published as a colour study, not new ownership. Later preview choices retain the older olive identity.
 - 24_CONFIRMED_HALF_SLEEVE.todo - Cloth-local neutral colours and a separately owned oversized half sleeve.
 - 23_STYLE_GROUP_CONTROLS.todo - Independent heading toggles, one card per composition and comfortable magazine typography.
 - 22_COMBINE_CARD_READABILITY.todo - Image-edge captions, legible metadata and consistent assessment rows.

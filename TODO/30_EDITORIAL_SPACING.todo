@@ -1,6 +1,6 @@
 # Balanced editorial spacing and a larger masthead
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Consistent interior gutters and breathing room across the magazine
 Dependencies: 27 editorial room/interface treatment; 28 visible sunrise theme control
 Purpose: Correct the logo hugging the navbar edge and expand shared panel/window spacing. The initially requested threefold logo was subsequently rejected; compact branding now preserves navbar height.
@@ -21,6 +21,7 @@ Acceptance criteria:
 - A private rating, saved outfit, image or theme setting is not rewritten by a spacing change.
 Completion evidence: src/editorial-ui.css, the labelled main workspace and focused browser geometry/keyboard fixture; docs/EDITORIAL-ROOMS.md and Book S45. Source is authored, not application/browser-verified or human-accepted. Application checks, deployment monitoring and renewed PDF production/review remain owner-deferred.
 Completion log:
+- 2026-12-27 - Restart audit: Balanced navigation and responsive scrollable spacing were qualified; later spacing work remains separately documented. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18 - Owner rejects the threefold font and asks for a smaller increase without changing navbar size. Desktop28px type and fixed92/86/88/64px responsive tracks supersede the earlier enlargement. Shared padding remains; source geometry fixtures updated, not executed.
 - 2026-12-18 - Owner supplies the left-hugging logo screenshot and explicitly requests uniform breathing room plus a three-times larger logo. Shared inset/rhythm, real-type growth, responsive header tracks and short-window workspace scrolling authored.
 

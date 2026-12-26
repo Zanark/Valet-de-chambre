@@ -6,11 +6,13 @@ Dependencies: TODO180, the exact production build, and the trusted-main deployme
 Purpose: Distinguish a live fast Snapshot from a full browser, domain and validation pass.
 Tasks:
 - [x] Verify the minimally tested release is live at `26ab582`.
-- [ ] Read the exact full Website run's domain, browser, validation and deployment results.
+- [x] Read the exact initial full Website run's domain, browser, validation and deployment results.
+- [ ] Repair the three confirmed browser failures and run full qualification on the corrected source.
 - [ ] Verify the public release receipt after any successful full deployment.
 Acceptance criteria: Do not treat the minimal-tests receipt, queued jobs or old source as full qualification. Record actual failures without weakening any test or source guard.
-Completion evidence: [Website run 52008005964](https://github.com/Zanark/Valet-de-chambre/actions/runs/52008005964) was dispatched on `26ab582d60013dea265d0b44a483a6faeb11f7d2`. Build and validation finished successfully; domain and browser results were not complete at the restart checkpoint.
+Completion evidence: [Website run 52008005964](https://github.com/Zanark/Valet-de-chambre/actions/runs/52008005964) on `26ab582d60013dea265d0b44a483a6faeb11f7d2` passed build, domain, validation and six browser shards. The other two shards reported three failures, and the full deploy job was skipped. The minimally tested site remains live.
 Completion log:
+- 2026-12-27 - Retrieved both failed-shard artifacts. Shard 5 reported an outdated Spending fixture with no unknown-price item in the chosen group and a Blue denim shacket phone timeout. Shard 8 confirmed Saved title overflow at 320px in both themes. Repairs are isolated; all checks remain enabled.
 - 2026-12-27 - Public Pages identified the minimal release. Local repairs for both previously failing Styles cases passed without deleting tests.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/182

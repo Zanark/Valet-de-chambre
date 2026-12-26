@@ -1,16 +1,18 @@
 # Verify a non-overwriting private outfit recovery
 
-Status: NOT_STARTED
+Status: DONE
 Milestone: A disposable browser verifies that Saved outfits and personal ratings can be recovered locally without replacing unrelated data.
 Dependencies: TODO17, local recovery files and the private storage validators.
 Purpose: Keep outfit recovery separate from the public Spending configuration and avoid replacing unrelated private records.
 Tasks:
 - [x] Verify that a local-only recovery payload can be read and validated.
-- [ ] Verify merging into a disposable browser with existing unrelated data.
-- [ ] Document the exact user-controlled recovery step and keep the data out of Git.
+- [x] Verify merging into a disposable browser with existing unrelated data.
+- [x] Document the exact user-controlled recovery step and keep the data out of Git.
 Acceptance criteria: Nothing reads or changes the owner's active browser during testing. No private records, exports or local data paths are committed or uploaded.
-Completion evidence: The local payload and localhost-only check are available. No browser merge has been exercised.
+Completion evidence: The local payload validates. The non-overwriting merge passed eight disposable browser fixtures. No owner record was imported; actual recovery remains user-controlled.
 Completion log:
+- 2026-12-27 - Restart audit: Eight synthetic disposable Edge checks passed, including missing/matching/conflicting entries, repeated imports, a rejected localStorage write, an aborted IndexedDB transaction and invalid existing data. The local-only instructions explain backing up and using the exact loopback origin before previewing and applying each store separately. The owner browser, actual private records and hosted storage were not imported, tested or modified.
+- 2026-12-27 - The owner prioritized disposable-browser verification of the private, non-overwriting merge. No owner browser or private records will be used in the test fixtures.
 - 2026-12-27 - Kept the recovery handoff local. The site's full private-tools restore is not a non-overwriting Saved outfit merge.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/184

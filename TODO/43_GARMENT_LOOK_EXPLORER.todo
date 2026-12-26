@@ -1,6 +1,6 @@
 # Every supported look containing a garment
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: A garment-first vertical explorer beside the full preview
 Dependencies: Existing owned inventory, supported outfit catalogue and exact-selection preview
 Purpose: Reuse the preview's empty side space to discover every supported styling of one owned piece, not only automatic recommendations.
@@ -19,6 +19,7 @@ Acceptance criteria:
 - Historical unowned references are not promoted to owned combinations, and pending artwork never inherits another colour's picture or score.
 Completion evidence: Candidate build/62 domain/full97 disposable Edge cases pass. Seven promoted runtime/test files and compiled entry/JS/CSS exactly match the qualified candidate; root build/62 domain and four actual5173 cases pass. Coverage includes45 charcoal-half-sleeve looks,28 pending deep-charcoal-cargo looks, keyboard/scroll continuity, exact exported hem,390/700px layouts and retained Preview across desktop resize. Eight renewed production captures were inspected at1440x1100 and390x844; no remaining visual defect observed in that bounded scope. Phone trays still scroll and descriptive Remove wraps. Initial90/94 failure and actual responsive/harness repairs remain recorded in .local/garment-look-explorer/qualification.json and docs/COLLECTION-BUILDER.md. Original5173 PID16432 retained; bounded4178/4179 helpers stopped. No commit, push, public deployment, renewed PDF edition or human acceptance claimed.
 Completion log:
+- 2026-12-27 - Restart audit: The constrained garment looks explorer, focus toggles and activation without dropped selections passed later Website qualification. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/51514238606).
 - 2026-12-24 - Owner supersedes the earlier dropdown design with an all-listed-piece intersection and reversible single-piece focus. The Look-only outer panel is rectangular. Isolated affbbdf candidate passes build/typecheck,175 existing domain cases and12 focused disposable Edge journeys on separate4186, including exact hems/layers/exports, keyboard toggle, stale-focus removal and phone bounds. Shared root, owner5183 and parent4178 are untouched by this worker; no promotion, commit, push or deployment.
 - 2026-12-18,13:25 IST - Owner asks to reuse preview side space for a vertical list of all styles and combinations containing a chosen garment.
 - 2026-12-18,13:35 IST - Focused qualification passes after fixing a colliding data-garment hook and collapsing historical visual aliases, not weakening the expected combinations.

@@ -1,6 +1,6 @@
 # Three smooth Henley colours on the owner's clock
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Locally qualify maroon, green and white Henleys, push and initiate exact-source deployment within the owner's30-minute batch target
 Dependencies: Workstream78 smooth black Henley construction, photographic masks and existing contour renderer
 Purpose: Add the owner's three explicitly owned same-construction colours without waffle fabric, repeated generation or unrelated wallpaper/full-site release gates.
@@ -9,8 +9,8 @@ Tasks:
 - [x] Derive and actually inspect all nine photographic product editions with smooth white contours and object shadows; retain honest black-product lineage.
 - [x] Complete75 independently authored exact assessments, all legal/prospective/private joins and white-Henley versus white-crew identity separation.
 - [x] Qualify one compiled batch through domain, relevant storage/raster, inventory-sensitive and exact desktop/phone garment checks.
-- [ ] Commit/push the reviewed changes and trigger an immutable-source deployment; public readback is a separate follow-up.
-- [ ] Record original-clock durations, failures, skill correction, book/journal and actual issue/Project tracking.
+- [x] Commit/push the reviewed changes and trigger an immutable-source deployment; public readback is a separate follow-up.
+- [x] Record original-clock durations, failures, skill correction, book/journal and actual issue/Project tracking.
 Acceptance criteria:
 - Three new owned smooth four-button long-sleeve Henleys; no inferred size, fibre, fit, accessory ownership, personal rating or new unrated model editorial.
 - Each adds30 ordered catalogue groups/35 variants,20 legal groups/25 variants and30 private keys; all old identities/resources remain preserved.
@@ -18,6 +18,7 @@ Acceptance criteria:
 - The owner's maximum is10 minutes each/30 minutes total; actual elapsed time and any overrun remain visible.
 Completion evidence: Execution clock recorded at2026-12-21T20:53:03.6173227+05:30, not a fabricated exact message-receipt time. Reviewed private product sheet and references are excluded from publication.
 Completion log:
+- 2026-12-27 - Restart audit: All three additional smooth Henleys qualified and deployed with `816331d`. Delivery is complete, but the owner corrected the elapsed time: the trigger at 29:21.772 was not end-to-end completion, which took at least 36:57.249. The 30-minute target was missed and is not recorded as passed. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50839039760).
 - 2026-12-21T20:53:03.6173227+05:30 - Start the timed three-colour batch; parallelize workflow guards and runtime/assessment integration while the parent derives/reviews products, exact browser journeys and publication.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/78

@@ -1,6 +1,6 @@
 # Qualify the Garuda, navy crew and black straight-jeans outfit
 
-Status: NOT_STARTED
+Status: PARKED
 Milestone: The approved exact navy and Garuda layer resolves in Collection, outfit boards and previews with Deep Black Straight Jeans.
 Dependencies: Owned Garuda, Navy Blue Oversized Full Sleeve and Deep Black Straight Jeans; the Graphic Tees crew-inner rule and print-preserving template.
 Purpose: Support the requested combination without broadening unrelated Graphic Tees choices or inventing a rating or editorial.
@@ -8,8 +8,9 @@ Tasks:
 - [ ] Establish the exact layer order and hems; the existing request leaves both unspecified.
 - [ ] Add the narrow eligible outfit route, verify the selected product and print-preserving preview, and test both exports.
 Acceptance criteria: The exact owned choices are visible and keep distinct keys. Nothing borrows a different crew's product, image, assessment or personal rating.
-Completion evidence: Intake confirmed the three garments are owned. The existing Graphic Tees layer does not admit this navy crew; no candidate is published.
+Completion evidence: Intake confirmed the three garments are owned. The existing Graphic Tees layer does not admit this navy crew; no candidate is published. This outfit is deferred, not completed.
 Completion log:
+- 2026-12-27 - Parked at the owner's request. Resume only when the owner reopens the work.
 - 2026-12-27 - Verified the current matching rule and handed off the missing exact styling and qualification.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/183

@@ -1,6 +1,6 @@
 # Quiet gradient wallpaper
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Theme-aware gradient behind the glass; qualification owner-deferred
 Dependencies: 18 frosted glass; 20 shared glass refinement
 Purpose: Give the frosted interface a calm, visibly coloured backdrop without noisy detail or altered outfit imagery.
@@ -18,6 +18,7 @@ Acceptance criteria:
 - Application/browser/release and new PDF qualification stay paused.
 Completion evidence: CSS/source and diff inspection only. One desktop/phone, both-theme browser scenario authored; forced-colors wallpaper assertion added to the existing fallback case. Sources not run; perceptual noise, actual appearance and deployment are not newly qualified.
 Completion log:
+- 2026-12-27 - Restart audit: Theme-specific gradient backgrounds qualified; subsequent painted-wallpaper observations are tracked separately in TODO74. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18 - Owner explicitly requests a nice, not-too-noisy gradient wallpaper so frosted glass stands out. Rework only ambient theme colours/background paint; preserve the separately restored photographic entrance surround.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/38

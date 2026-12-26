@@ -1,6 +1,6 @@
 # Two full-button Business Casual shirts
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Add black-white checks and washed-blue cotton with snap closures.
 Dependencies: Separate collared-shirt model, existing Business Casual family, exact eleven denim partners/both hems, reviewed products and truthful photographic preview availability
 Purpose: Represent the two owned spread-collar full-length closures without disguising them as the existing short-placket black popover or as shackets.
@@ -10,10 +10,11 @@ Tasks:
 - [x] Prepare item/integration/browser tests.
 - [x] Implement parent shared model, Styles, Collection, validation, boards and both exports while preserving old popover keys.
 - [x] Visibly report unavailable qualified full-button spread-collar model previews; no withdrawn studio or short-placket substitution.
-- [ ] Pass source-bound GitHub Actions qualification, publication/trigger and tracking/book/journal gates; localhost promotion is withdrawn.
+- [x] Pass source-bound GitHub Actions qualification, publication/trigger and tracking/book/journal gates; localhost promotion is withdrawn.
 Acceptance criteria: Both shirts are full-button-through spread collars; washed-blue is owner-confirmed cotton with snap hardware, flap pockets and contrast stitching. Both hems preserve separate exact keys. Joggers/layers excluded. Product cards are garment-only raster; approximate extraction/neckline limitations remain visible. No new unrated dedicated editorial.
 Completion evidence: Three Python/four data checks pass and six products visually reviewed.44rows include all four new plain-black and four new carpenter-black shirt keys. Qualified full-button photographic model base remains unresolved; boards are not a silently substituted worn preview. Full local integration and delivery not claimed.
 Completion log:
+- 2026-12-27 - Restart audit: Both full-button Business Casual shirts shipped in `90944ef`; six exact cases passed after `51915426600`. Dedicated editorial eligibility and owner appearance acceptance are separate. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/51919557803).
 - 2026-12-25 - Owner requests two full-button collared shirts in a separate subagent; blue cotton uses nonstandard snap closures.
 - 2026-12-25T20:47:25.2224269+05:30 - Item handoff ready. Shared integration and truthful photographic alternatives pending; black popover and withdrawn checked-shacket studios remain separate.
 

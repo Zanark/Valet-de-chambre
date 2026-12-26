@@ -1,6 +1,6 @@
 # Paired magazine covers and clean galleries
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Consistent full-body 3:4 art, distinct Indian casting per style and a bounded portrait preview
 Dependencies: 27 editorial rooms; 30 shared spacing; 32 owned white waffle
 Purpose: Replace the rejected dramatic rooms and blurred preview gutters with outfit-named magazine covers, while galleries retain clean photographs.
@@ -26,6 +26,7 @@ Acceptance criteria:
 - Logo enlargement does not require the rejected taller navbar.
 Completion evidence: Authored source and regression fixtures; scripts/render-editorial-covers.py; sources/editorial-covers.json. Asset-authoring readback finds 114 unique 600x800 exports and 145 matching source/output/casting hashes. Generated sheets were inspected during authoring. No application/browser, deployed-byte or human-acceptance evidence is renewed.
 Completion log:
+- 2026-12-27 - Restart audit: The 57 matched photographic pairs and clean/cover routing were delivered. The historical count predates later exact previews. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18 - Owner rejects oversized logo, cropped/distracting imagery and blurred-gutter preview; requests paired editorial covers and clean galleries. Later correction explicitly requires Indian models and a new model per style. Generic casting and a nested lilac collage were rejected, not relabelled as compliant.
 - 2026-12-18 - Fifteen paired batches exported. Actual outfit headlines replace the generic slogan; four family casts and separate cover/clean paths are recorded. Compact navbar and below-cover assessment bar authored. Qualification remains paused.
 - 2026-12-18,03:11 IST - Owner screenshot exposes neighboring-scene leakage from unequal source rows. Reviewed boundaries now bind all30 retained sources;114 assets and the white thumbnail re-exported with proportional containment and output-hash URL revisions. Asset readback checks actual hashes, source preservation, bounds and proportions; five invalid-layout cases fail explicitly. Two labelled contacts show no adjacent-scene strips at contact scale. Regression source updated but not run. Screenshot matches historical art; deployment/cache cause is unverified. App/release/PDF qualification remains paused.

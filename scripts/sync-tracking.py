@@ -135,6 +135,12 @@ FILES.extend([
     "146_CURRENT_SITE_DEPLOYMENT.todo",
     "147_WHOLE_SITE_RELEASE.todo",
     "148_OVERSIZED_CHECKED_SHACKETS.todo",
+    "149_DEEP_BLACK_STRAIGHT_JEANS.todo",
+    "150_SAND_CARGO_JOGGERS.todo",
+    "151_DEEP_BLACK_CARPENTER_JEANS.todo",
+    "152_FULL_BUTTON_COLLARED_SHIRTS.todo",
+    "153_GRAPHIC_TEES.todo",
+    "154_ACTIONS_REVIEWED_ADDITIONS.todo",
     "155_GARUDA_GRAPHIC_TEE.todo",
     "156_GREY_FLORAL_COLLARED_SHIRT.todo",
     "157_WHITE_STICKER_CORRECTIONS.todo",
@@ -169,6 +175,7 @@ FILES.extend([
     "186_SUSPENDERS_TERMINOLOGY.todo",
     "187_OWNER_RUN_FASHION_SCORING.todo",
     "188_REPLACE_YELLOW_AND_BLACK_KURTA_THUMBNAILS.todo",
+    "189_PARKED_GOJO_PRODUCT_THUMBNAIL.todo",
 ])
 
 
@@ -236,7 +243,8 @@ def main():
         page_info = page["pageInfo"]
     status_field = next(f for f in details["fields"]["nodes"] if f.get("name") == "Status")
     options = {o["name"]: o["id"] for o in status_field["options"]}
-    required = {"DONE": "Done", "IN_PROGRESS": "In Progress", "NOT_STARTED": "Todo"}
+    required = {"DONE": "Done", "IN_PROGRESS": "In Progress", "NOT_STARTED": "Todo", "PARKED": "Todo"}
+    closed_reasons = {"DONE": "completed", "PARKED": "not_planned"}
     if not set(required.values()) <= options.keys():
         raise RuntimeError("Actual Project Status options do not match the adopted mapping.")
     issues = gh("api", "--paginate", f"repos/{REPO}/issues?state=all&per_page=100", "--slurp")
@@ -246,19 +254,24 @@ def main():
         text = path.read_text(encoding="utf-8")
         title = text.splitlines()[0].removeprefix("# ")
         marker = f"<!-- valet-workstream:{filename} -->"
-        matches = [i for i in issues if marker in (i.get("body") or "")]
+        legacy_marker = f"<!-- TODO workstream: {path.stem} -->"
+        matches = [i for i in issues if {marker, legacy_marker}.intersection((i.get("body") or "").splitlines())]
         if len(matches) > 1:
             raise RuntimeError(f"Duplicate stable marker: {filename}")
         issue = matches[0] if matches else None
         prior = saved["workstreams"].get(filename, {})
+        backlink = re.search(r"^GitHub issue: (.+)$", text, re.MULTILINE)
+        if backlink and (not issue or backlink.group(1) != issue["html_url"]):
+            raise RuntimeError(f"Existing backlink does not identify the matched issue: {filename}")
         if issue and prior.get("bodyHash") and fingerprint(issue.get("body") or "") != prior["bodyHash"]:
             raise RuntimeError(f"Remote body changed outside sync: {filename}")
         status = re.search(r"^Status: (\w+)$", text, re.MULTILINE).group(1)
         if status not in required:
             raise RuntimeError(f"Unmapped status: {status}")
-        desired_state = "closed" if status == "DONE" else "open"
+        desired_reason = closed_reasons.get(status)
+        desired_state = "closed" if desired_reason else "open"
         if not apply:
-            print(f"{filename}: issue {'existing' if issue else 'new'}, {desired_state}, Project {required[status]}")
+            print(f"{filename}: issue {'existing' if issue else 'new'}, {desired_state} ({desired_reason or 'active'}), Project {required[status]}")
             continue
         if not issue:
             issue = gh("api", "--method", "POST", f"repos/{REPO}/issues", "-f", f"title={title}", "-f", f"body={marker}\n{text}")
@@ -270,10 +283,10 @@ def main():
             text = text.rstrip() + "\n\n" + backlink + "\n"
         path.write_text(text, encoding="utf-8")
         body = f"{marker}\n{text}"
-        if issue.get("body") != body or issue["state"] != desired_state:
+        if issue.get("body") != body or issue["state"] != desired_state or (desired_reason and issue.get("state_reason") != desired_reason):
             args = ["api", "--method", "PATCH", f"repos/{REPO}/issues/{issue['number']}", "-f", f"body={body}", "-f", f"state={desired_state}"]
-            if desired_state == "closed":
-                args += ["-f", "state_reason=completed"]
+            if desired_reason:
+                args += ["-f", f"state_reason={desired_reason}"]
             issue = gh(*args)
         item = next((i for i in details["items"]["nodes"] if (i.get("content") or {}).get("id") == issue["node_id"]), None)
         if not item:
@@ -282,7 +295,7 @@ def main():
         graphql("mutation($project:ID!,$item:ID!,$field:ID!,$option:String!) { updateProjectV2ItemFieldValue(input:{projectId:$project,itemId:$item,fieldId:$field,value:{singleSelectOptionId:$option}}) { projectV2Item { id } } }",
                 project=project["id"], item=item["id"], field=status_field["id"], option=options[required[status]])
         verified = gh("api", f"repos/{REPO}/issues/{issue['number']}")
-        if verified["body"] != body or verified["state"] != desired_state:
+        if verified["body"] != body or verified["state"] != desired_state or (desired_reason and verified.get("state_reason") != desired_reason):
             raise RuntimeError(f"Issue readback mismatch: {filename}")
         saved["workstreams"][filename] = {"issue": url, "number": issue["number"], "itemId": item["id"], "bodyHash": fingerprint(body), "status": required[status]}
         STATE.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8")

@@ -1,6 +1,6 @@
 # Personal ratings and three-day Today's Pick variety
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Today's Pick respects explicit dislikes and browser-private recent recommendations
 Dependencies: 17 personal ratings; 26 owned-composition identity; 27 owned room catalogue
 Purpose: Never recommend a personal1–2-star look; keep unrated and3–5-star owned looks eligible and prefer three-day variety.
@@ -21,6 +21,7 @@ Acceptance criteria:
 - Existing private snapshots restore without the new optional field; malformed history is rejected.
 Completion evidence: docs/TODAYS-PICK.md, life.ts/tools.ts/main.ts and six unit/three browser regression sources. Application checks, browser inspection, deployment observation and renewed PDF production/review are explicitly owner-deferred. This is authored implementation, not a renewed release or human acceptance receipt.
 Completion log:
+- 2026-12-27 - Restart audit: Personal-rating exclusions and lower priority for recent suggestions qualified independently of actual wear. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18,01:20 IST - Owner explicitly chooses1–2 exclusion, inclusion of unrated/3–5 and best-effort three-day variety. Authored hard eligibility before soft recency, owned-alias resolution, bounded transactional history, fail-closed read/conflict behavior and visible quota/repeat/empty states.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/28

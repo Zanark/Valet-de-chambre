@@ -1,0 +1,16 @@
+# Prepare faithful pressed front and back Gojo product images
+
+Status: PARKED
+Milestone: Once resumed, Gojo has faithful pressed front and back product views with the exact existing artwork.
+Dependencies: The Gojo product references, the existing Collection image routes, and the Collection quality gate.
+Purpose: Keep the remaining Gojo image work separate from the completed Collection recovery in issue #167.
+Tasks:
+- [ ] Obtain or reconstruct a faithful flat front and back reference without inventing, erasing or warping the artwork.
+- [ ] Review and register the two garment-only views with true transparency and a smooth white edge.
+- [ ] Verify Collection, outfit boards, Spending and both exports use the accepted revision.
+Acceptance criteria: Keep the active product and all outfit previews unchanged until the owner resumes the task and the replacement meets the product gate. Preserve the garment ID, addition date, prior image bytes and private photo overrides.
+Completion evidence: Existing angled references do not establish both flat artwork layers. No replacement has been accepted or deployed.
+Completion log:
+- 2026-12-27 - Split from issue #167 and parked at the owner's request. Do not start production until explicitly resumed.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/188

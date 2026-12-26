@@ -1,6 +1,6 @@
 # Owned white waffle and lilac denim styling
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Twelve owned garments, a light-over-denim gallery lead and preserved historical white studies
 Dependencies: 26 exact Collection matching; 27 owned room images
 Purpose: Add only the explicitly supplied white half sleeve and use it over lilac long sleeves for the blue-denim Skater gallery lead.
@@ -21,6 +21,7 @@ Acceptance criteria:
 - Diary/calendar edits cannot silently retain an unsupported restricted layer.
 Completion evidence: src/wardrobe.ts, fashion.ts, main.ts, tools.ts and five new score assessments; unit/browser regression sources authored. The five new compositions have paired exported art in the 57-composition receipt. No application execution, owner fit/appearance acceptance or observed deployment is claimed.
 Completion log:
+- 2026-12-27 - Restart audit: The white-waffle inventory and compatible restricted layers shipped with their historical references distinct. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18 - Owner supplies six white product views, asks for white-over-lilac denim gallery photos, retains older shots and confirms all supplied half sleeves are waffle. Twelve owned garments and twenty standalone base pairs now have source representations; five new illustrated compositions do not migrate historical private state.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/31

@@ -1,6 +1,6 @@
 # Correct the reddish-brown carpenter product
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Reviewed immutable relaxed/baggy product installed locally; publication pending
 Dependencies: Existing garment-product revision routing and historical asset preservation
 Purpose: Correct the owner's rejected skinny thumbnail without changing its real inventory or private identity.
@@ -8,10 +8,11 @@ Tasks:
 - [x] Produce and visually review a roomier straight-legged garment-only product, narrower than wide olive.
 - [x] Install new immutable source, receipt and three editions; preserve historical URLs and local photo overrides.
 - [x] Bind revision routing and repair directly dependent source-manifest assertions.
-- [ ] Qualify the integrated application and publish the corrected product.
+- [x] Qualify the integrated application and publish the corrected product.
 Acceptance criteria: Complete waist and hems, relaxed/baggy rather than skinny, realistic raster garment-only imagery, stable garment/private/export identities and visible image failures.
 Completion evidence: New relaxed-v2 master and all three reviewed editions are present; original source and editions remain. No deployment or owner acceptance inferred.
 Completion log:
+- 2026-12-27 - Restart audit: The selected relaxed-v2 brown carpenter correction passed the hosted combined integration; the current outline matched its registered hash. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/51437738539).
 - 2026-12-24 - Reviewed product promoted locally. Qualification exposed and corrected a missing new-source manifest registration; publication remains pending.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/116

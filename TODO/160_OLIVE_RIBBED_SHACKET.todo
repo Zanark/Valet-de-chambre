@@ -1,6 +1,6 @@
 # Add the olive ribbed shacket
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: The full-sleeve olive shacket joins Autumn Shacket with 247 exact open-layer choices. The exact build, all 255 domain tests and three focused Edge checks passed after the mask refinements.
 Dependencies: The existing Autumn Shacket style, matching outer masks for the corduroy photograph, and the current product edition route.
 Purpose: Add the owner's new vertical-ribbed shacket without mistaking the cropped photo for shorter sleeves or changing either restricted checked shacket.
@@ -9,7 +9,7 @@ Tasks:
 - [x] Qualify and register the front reference in its opaque, transparent and white-contour editions, with the reconstructed sleeve ends disclosed.
 - [x] Resolve all 247 open-layer choices to the exact pieces, an outer-mask preview and separate rating identities.
 - [x] Qualify the exact candidate on desktop and phone, both exports and three rendered trouser families.
-- [ ] Record the eligible source push in the private receipt. Do not monitor Snapshot.
+- [x] Record the eligible source push in the private receipt. Do not monitor Snapshot.
 Acceptance criteria:
 - Preserve the spread collar, light front buttons, paired chest flap pockets, yoke and curved hem as visible reference details. Clearly disclose any reconstructed sleeve ends; do not infer cuff construction, size, fibre or exact colour.
 - Add one existing-family option, not another style. The outer stays open and untucked over the usual tucked crew options. The blue/ivory and olive/black checked shackets retain their separate restrictions.
@@ -17,6 +17,7 @@ Acceptance criteria:
 - All 247 new choices have separate identities and remain available to independent Scoring. No new dedicated editorial or personal rating is invented.
 Completion evidence: The reviewed 600 × 800 front sticker keeps the photographic torso, curved hem, ribs and visible sleeve fabric. Both reconstructed ends remain approximate. The source enumerates 19 eligible crew inners (nine full sleeves and ten smooth half sleeves) and 13 compatible bottoms. Every one of the 247 variants resolves to an open shacket template with an outer mask. The independent Scoring planner identifies all 247 as eligible.
 Completion log:
+- 2026-12-27 - Restart audit: Olive ribbed shacket source `663a2e7` passed its exact public release cases. The later footprint correction `12fbb12` separately matched the live product bytes. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/51919557803).
 - 2026-12-26T08:11:36.034+05:30 - The owner supplied a new shacket, confirmed full sleeves despite the crop, and identified the texture as vertical ribbing.
 - 2026-12-26 - The basic navy preview was found to leave its own outer unmasked. The new olive shacket uses the compatible outer mask instead, while the original navy route and its existing identities stay unchanged.
 - 2026-12-26T08:19:58.799+05:30 - The separate asset task reviewed the exact final outline and reproduced the three display-sized editions byte-for-byte. The original source photos stay private.

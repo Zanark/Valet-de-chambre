@@ -1,6 +1,6 @@
 # Full-room fashion editorials and quieter controls
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Fifty-two current owned photographs and interface changes authored; qualification owner-deferred
 Dependencies: 18 frosted material; 19 preference export; 26 exact owned composition membership
 Purpose: Replace detached subjects with complete magazine-like room scenes and make the surrounding interface quieter and more coherent.
@@ -23,6 +23,7 @@ Acceptance criteria:
 - Commit/push, authoring review, application qualification and owner appearance acceptance remain distinct.
 Completion evidence: Thirteen retained final generated sheets produce52 mapped individual pictures via scripts/render-editorial-scenes.py; exact source/output lineage is in combinations/sources/editorial-scenes.json. All final sheets were viewed during authoring. A mistaken Henley outer was explicitly regenerated as a crew neck. Source changes and regression cases are authored; application tests/build/browser checks, deployment observation, further PDFs and owner acceptance remain deferred.
 Completion log:
+- 2026-12-27 - Restart audit: The historical owned room photographs and backdrop-strength release were qualified. Later editorial and wallpaper work supersedes their presentation, not the historical delivery. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - Owner requests sharp left/rounded right surfaces, burger utilities with theme outside,0–200% card tint, hidden scrollbars, one-line masthead, shorter hero copy and full realistic fashion-shoot rooms instead of separated subjects.
 - Implemented dedicated material/menu module, persisted optional setting and full-room namespace. Original commercial references stay ignored/private. Legacy art remains for historical references only.
 

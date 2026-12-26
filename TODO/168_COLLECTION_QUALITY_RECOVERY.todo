@@ -1,6 +1,6 @@
 # Correct Collection dates, product thumbnails and missing worn previews
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Recent garments sort to the top, newly reviewed product thumbnails obey the presentation standard, and each supported requested style has an honest worn-preview route.
 Dependencies: Exact inventory and successful Pages history, immutable product references, native photographic bases and masks, and the Collection/Spending/release test lanes.
 Purpose: Correct the owner's reported regressions without changing wardrobe ownership, outfit identities, private data or permitted pairings.
@@ -8,7 +8,6 @@ Tasks:
 - [x] Recover actual first-live dates for the complete owned inventory and verify the newest-first Collection sequence.
 - [x] Audit the 43 recent current thumbnails, including all Traditional Wear items and the olive shacket.
 - [x] Fix the 25 affected products that qualified, including all 12 Traditional Wear thumbnails and the pressed olive shacket. Validate the 16 recent products that needed no pixel changes.
-- [ ] Replace Gojo when a faithful pressed front/back product is possible. Grey Floral's later sticker correction is in TODO170.
 - [x] Verify all 120 Polo and full-button shirt variants have applicable photographic previews without replacing outfit boards.
 - [x] Complete the original eight Traditional Wear worn-preview routes; the Full Size Sherwani now uses its exact supplied photograph.
 - [x] Keep Spending thumbnails inside uniform frames for tall and wide products, including private overrides.
@@ -19,8 +18,9 @@ Acceptance criteria:
 - A current new thumbnail has clean alpha transparency, a smooth white sticker edge, a realistic well-pressed garment without a person, and both exports resolve its exact revision. Natural seams, pleats and texture are not defects. Only Aqua-Mint's exact original sticker is exempt from pressing under TODO179.
 - Use professional, distinct art direction for the eight requested Traditional Wear previews. Keep the Diwali style thumbnail separate; preserve the silver dupatta, exact bottoms and both Polo/collared hems. Reusable model templates do not imply exact physical fit or authorize new dedicated editorials.
 - Keep failed media visible, respect private image overrides, and do not claim publication or human acceptance without evidence.
-Completion evidence: Build, 270 curated domain cases, 38 final joined Node guards and four raster regressions passed for the original repair. Follow-up TODO171/172/176 resolved the worn-preview gap; the [hosted audit](https://github.com/Zanark/Valet-de-chambre/actions/runs/52001524806) verified all 9,891 variants. Gojo's pressed front/back product is the remaining work. No new frozen PDF or owner acceptance is implied.
+Completion evidence: Build, 270 curated domain cases, 38 final joined Node guards and four raster regressions passed for the original repair. Follow-up TODO170 completed Grey Floral; TODO171/172/176 resolved the worn-preview gap. The [hosted audit](https://github.com/Zanark/Valet-de-chambre/actions/runs/52001524806) verified all 9,891 variants. The deployed release and supplied Full Size Sherwani photograph were verified independently. The owner moved Gojo's unmodified product into parked TODO189. No new frozen PDF or owner acceptance is implied.
 Completion log:
+- 2026-12-27 - Closed the delivered Collection recovery after the owner split out and parked the Gojo product work in TODO189. No Gojo asset was changed.
 - 2026-12-27 - Full Size Sherwani now has the exact owner-supplied preview; verified on the live site. The Gojo product was not changed.
 - 2026-12-26 - The all-owned preview repair in TODO171 supplies the final Full Size Sherwani construction template without changing the product, ownership or exact pairing.
 - 2026-12-26 - Qualified source `2996763b2cc78df05aade58d285bdff0bd76c2d6` was normally pushed and read back. The eligible push triggered the Snapshot lane. Its run and live status were not checked under the trigger-only contract.

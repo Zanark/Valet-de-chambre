@@ -1,6 +1,6 @@
 # One oversized half-sleeve gallery with type variants
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Two active trouser-type cards, one shirt-colour control and an explicitly unowned cargo-jogger slot
 Dependencies: 23 style-group controls; 33 independent trouser colours
 Purpose: Remove oversized half-sleeve colour duplicates while preserving exact outfits and the owner's thick-fabric, non-military jogger direction.
@@ -21,6 +21,7 @@ Acceptance criteria:
 - Application/browser/release and PDF qualification remain pending under the owner's continuing pause.
 Completion evidence: fashion/main/CSS source changes, one domain and one browser scenario authored; not executed. Inventory remains14, supported identities414, existing assessments207 and paired owned editorials57. Source inspection is not runtime/appearance acceptance.
 Completion log:
+- 2026-12-27 - Restart audit: The owned half-sleeve choices shipped through the consolidated style controls; later jogger work is independent. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18 - Owner rejects cargo/denim cards duplicated by olive shirt colour and asks for one Oversized Half Sleeve gallery. They suggest cargo joggers and clarify heavy-duty means thick fabric, not army styling. Implement the two active types with a shared owned-shirt selector and a separately labelled future jogger slot; no jogger ownership or colour is asserted.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/33

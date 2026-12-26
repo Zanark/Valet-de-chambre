@@ -1,6 +1,6 @@
 # Onboard the olive and black checked dual-use shacket
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Exact ten-look package is deployed with all four garments by successful51560965492/sourcef57c7f7; independent public artifact/product bytes verify, final public UI follow-through pending
 Dependencies: Deliberate dual closed-shirt/open-shacket construction, faithful product/template assets and black-cargo-only admission
 Purpose: Add the owner's green/black large-check shacket as one garment with two wear modes, not two inventory items.
@@ -11,10 +11,11 @@ Tasks:
 - [x] Complete authored assessments, UI/private/export support and scoped qualification.
 - [x] Reproduce and qualify the owner-authorized ten-look package; preserve the excluded closed-untucked failure without retrying generation.
 - [x] Join the other ready pending garments in one reviewed GitHub Action and verify actual publication/deployment/product bytes.
-- [ ] Complete the final independent public UI journeys without disturbing the owner's preview.
+- [x] Complete the final independent public UI journeys without disturbing the owner's preview.
 Acceptance criteria: Only black-cargos; no other jeans or joggers, unowned inner or model accessory. Size/fibre/fit unknown. No silent wrong-construction template or unrated dedicated editorial.
 Completion evidence: Owner says "only keep 10, leave that missing one": exact scope is closed/tucked plus nine open inners INCLUDING Konoha. All13 reviewed rasters reproduce unchanged, with separately measured reduced metadata. Final four-package local integration passes build202domains/environment1/garment34/tools1, fingerprintc9bf00981599c31dd5ac754f6ddc77705260b50a72961d7f9ef0fd8fc0cfbf35, finished2026-12-24T09:57:46.612Z. Root/public remain82 until the actual hosted publisher succeeds. Original eleven-look handoff/failure remains .local/garment-onboarding/olive-black-checked-shacket/candidate/.local/handoff/RECEIPT.json; no generation retry or new appearance approval.
 Completion log:
+- 2026-12-27 - Restart audit: The reviewed olive/black checked shacket shipped in `f57c7f7` and passed independent public journeys. The later `c05ad62` release made the outer open-only and retained the retired private keys. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/51560965492).
 - 2026-12-24T16:41:37.7382302+05:30 - Actual51560965492 succeeds through all four preparations, qualification, publication and Pages. Sourcef57c7f733deef63ef589eac3fc1fb73a2e229720 installs86; independent artifact/page/bundle/product verification succeeds at10:18:33.555440Z. Earlier82-item statements below are historical. Later dates/full-button olive Mandarin correction have separate Website failures and follow-through; do not redispatch these installed garments.
 - 2026-12-24T15:36:24.0531239+05:30 - Reviewed supportbba95282f26b984552a978286730c9db81c19cd2 and preceding ordering/thumbnail correction are normally pushed as Zanark. One actual workflow_dispatch https://github.com/Zanark/Valet-de-chambre/actions/runs/51560965492 selects all four complete requests. Exact source/event, successful plan and presence of four preparation jobs verified; their outcome and deployment are not yet claimed. Trusted main held unchanged.
 - 2026-12-24T15:28:04.296532+05:30 - Fresh complete four-request qualification succeeds at all five stages, including all34 garment/inventory browsers and isolated automatic-tools case. Preserve the earlier failed receipts; no skips, extended deadlines or relaxed golden thresholds. Actual publication/deployment is next.

@@ -1,6 +1,6 @@
 # Trouser types with independent colour variants
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Four trouser records, type-first style controls and honest pending editorials
 Dependencies: 21 style families; 26 exact Collection matching; 31 paired editorials
 Purpose: Implement the owner's olive-green cargo and light-grey plain-denim example without making each colour a new style.
@@ -23,6 +23,7 @@ Acceptance criteria:
 - Application/browser/release qualification remains pending under the owner's continuing pause.
 Completion evidence: Source implementation and three domain/one browser regression scenarios authored; not executed. Existing57 clean/cover pairs and207 reviewed identities remain;414 supported identities include pending new-colour variants. No new human imagery, product-reference evidence, build/test result, observed deployment, owner appearance approval or PDF edition is claimed.
 Completion log:
+- 2026-12-27 - Restart audit: The owned trouser colours and compatible identities shipped; later full Website qualification superseded the historical application pause, not PDF review. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18 - Interpret the corrected spoken example as olive-green cargo trousers and light-grey plain denim. Add only those two requested records, sizes unknown. Add native per-family/type selects and exact pending-art/score handling. An initial approach omitted new colours from supported identities; source tracing exposed the private-rating/backup consequence, so supported compositions now include them while published matching and automatic picks stay explicitly filtered.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/32
