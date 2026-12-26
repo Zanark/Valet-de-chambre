@@ -880,8 +880,8 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/127",
       "number": 127,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhUd_Y8",
-      "bodyHash": "c87c5d7e2631d9998dfbb8f48103fa5dbcfc891f02bd100a26a13e543b7b4342",
-      "status": "In Progress"
+      "bodyHash": "1d67fcdb000eccb9dc0c86a98d656ffe2d0bfa1489dfbb10d83705e3358e7b6b",
+      "status": "Done"
     },
     "129_NAVY_STRIPED_MANDARIN.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/128",
@@ -1244,7 +1244,7 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/185",
       "number": 185,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVXzh8",
-      "bodyHash": "650c17d9522c5079d34cd11b2bab1deeae82c3efeafa6ea8bac7b2510c45d69d",
+      "bodyHash": "5350ae4c57ee2be6c22a888b6e3988d34daeeee9f38b1f5246b4395e4bb189d6",
       "status": "In Progress"
     },
     "187_OWNER_RUN_FASHION_SCORING.todo": {
@@ -1258,8 +1258,8 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/187",
       "number": 187,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVYClQ",
-      "bodyHash": "ff2604032be844cc3742d3845f0a1d663f538ee9544251c9b80791651ed49194",
-      "status": "Todo"
+      "bodyHash": "cec25086172b841317629218153874d57979a1b66212b4b518184bd9bd4d45c3",
+      "status": "In Progress"
     },
     "189_PARKED_GOJO_PRODUCT_THUMBNAIL.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/188",

@@ -8,8 +8,9 @@ Tasks:
 - [x] Prepare and locally verify the terminology change.
 - [ ] Reconcile it onto current main and verify the exact public release.
 Acceptance criteria: The name and board role use Suspenders while the stable garment ID, photo paths, ratings and assessment identity stay unchanged.
-Completion evidence: An earlier local change exists. The current published source still displays the previous term.
+Completion evidence: The isolated source changes the visible names and roles while retaining `black-clip-on-braces`, all 13 raster bytes and the unchanged assessment evidence fingerprint. Build and 12 focused domain checks passed. The integrated production build also passed the exact accessory and four-piece export browser checks. Public verification remains pending.
 Completion log:
+- 2026-12-27 - Reconciled the reviewed name change onto the next guarded Website candidate, separately from any rating or Fashion Scoring changes.
 - 2026-12-27 - Verified the display correction remains local and needs separate publication.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/185

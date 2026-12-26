@@ -6,9 +6,9 @@ Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
 - 189_PARKED_GOJO_PRODUCT_THUMBNAIL.todo - PARKED: split from the completed Collection recovery; retain the current product until resumed.
-- 188_REPLACE_YELLOW_AND_BLACK_KURTA_THUMBNAILS.todo - NOT_STARTED: replace the two garment-only thumbnails from the supplied reference; leave worn previews unchanged.
+- 188_REPLACE_YELLOW_AND_BLACK_KURTA_THUMBNAILS.todo - IN_PROGRESS: both reviewed stickers pass local qualification; public delivery is pending and worn previews are unchanged.
 - 187_OWNER_RUN_FASHION_SCORING.todo - NOT_STARTED: scoring is reserved for an owner-initiated run.
-- 186_SUSPENDERS_TERMINOLOGY.todo - IN_PROGRESS: locally prepared; reconcile and publish without changing saved IDs.
+- 186_SUSPENDERS_TERMINOLOGY.todo - IN_PROGRESS: reconciled and qualified locally; public delivery is pending and saved IDs are unchanged.
 - 185_PRIVATE_OUTFIT_RECOVERY_VALIDATION.todo - DONE: Eight synthetic disposable Edge checks passed, including missing/matching/conflicting entries, repeated imports, a rejected localStorage write, an aborted IndexedDB transaction and invalid existing data. The local-only instructions explain backing up and using the exact loopback origin before previewing and applying each store separately. The owner browser, actual private records and hosted storage were not imported, tested or modified.
 - 184_GARUDA_NAVY_STRAIGHT_JEANS_COMBINATION.todo - PARKED: owner deferred this exact requested crew layer.
 - 183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo - IN_PROGRESS: initial full run found three browser failures; repairs and a new guarded run are pending.
@@ -66,7 +66,7 @@ Tasks:
 - 131_MINT_MANDARIN_POPOVER.todo - DONE51532502409/8e696435 deployed; exact public artifact/three product editions verified.
 - 130_BABY_PINK_TEXTURED_MANDARIN.todo - DONE51534829712/45d8b1a deployed; exact public artifact/three product editions verified.
 - 129_NAVY_STRIPED_MANDARIN.todo - DONE51537010831/7086b998 deployed; exact public artifact/three product editions verified.
-- 128_SLUB_MANDARIN_POPOVER.todo - IN_PROGRESS actual51560965492 deploys15-key garment/sourcef57c7f7; exact public bytes verify, final public UI follow-through pending.
+- 128_SLUB_MANDARIN_POPOVER.todo - DONE: original scoped batch delivered; 1440px and 390px public checks verified the exact sticker, 17 current partners and unchanged rating identity.
 - 127_BLACK_COLLARED_POPOVER.todo - DONE: The black short-placket popover shipped in `f57c7f7`; both public viewports confirm its exact selection and route without joggers.
 - 126_MAROON_MANDARIN_ACTION.todo - DONE: The separate Maroon Mandarin Action deployed `fa9e729`; 15 scoped recipes, 1,129 image hashes and both public Collection viewports verified.
 - 125_BLUE_IVORY_CHECK_SHACKET.todo - DONE: The reviewed blue/ivory checked shacket shipped in `f57c7f7` and passed independent public journeys. The later `c05ad62` release made the outer open-only and retained the retired private keys.
