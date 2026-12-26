@@ -26,6 +26,7 @@ import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, graphic
 import { solidOversizedRecommendation, solidOversizedTeeIn, solidOversizedTees } from './solid-oversized-tees';
 import { oliveRibbedShacket, oliveRibbedShacketRecommendation } from './olive-ribbed-shacket-data';
 import { poloBottomAllowed, poloProductFor, poloRecommendation } from './polo-data';
+import { isTraditionalTop, traditionalRecipeFor, traditionalRecipes, traditionalRecommendation } from './traditional-wear-data';
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const oliveMandarinReviews: Record<string, { note: string }> = oliveMandarinColour.reviews;
@@ -40,7 +41,7 @@ export type Garment = {
   family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green' | 'yellow' | 'orange';
   detail: string;
   size: string | null;
-  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'shacket' | 'jacket';
+  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'shacket' | 'jacket';
   texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim' | 'slub' | 'grouped-stripes' | 'basketweave';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread' | 'mandarin';
 };
@@ -122,7 +123,7 @@ export const shortSleeveColors = [
 ] as const;
 export type ShortSleeveColor = typeof shortSleeveColors[number]['id'];
 export type Outfit = { topId: string; bottomId: string; outerId?: string; layered?: boolean; shortSleeveColor?: ShortSleeveColor; tuck?: 'untucked' | 'tucked' };
-export type OutfitMode = 'long' | 'short' | 'graphic-tees' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin' | 'colored-shirts' | 'polo' | 'jacket' | 'shacket-shirt' | 'layered';
+export type OutfitMode = 'long' | 'short' | 'graphic-tees' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin' | 'colored-shirts' | 'polo' | 'traditional' | 'jacket' | 'shacket-shirt' | 'layered';
 export type Recommendation = Outfit & {
   title: string; mood: string; reason: string; score: number;
   status: 'recommended' | 'held' | 'unconfirmed'; principle: string; focalPoint: string;
@@ -296,6 +297,10 @@ export function poloCombinations(): Outfit[] {
   ]));
 }
 
+export function traditionalCombinations(): Outfit[] {
+  return traditionalRecipes.map(({ topId, bottomId }) => ({ topId, bottomId })).filter(validOutfit);
+}
+
 export function shacketInners(): Garment[] {
   return selectOwnedGarments([...shacketStyle.innerIds, konohaLeafId], garment => garment.category === 'top'
     && garment.model === 'long-sleeve' && garment.texture === undefined && (garment.neckline ?? 'crew') === 'crew');
@@ -378,6 +383,11 @@ export function validOutfit(value: unknown): value is Outfit {
   const outfit = value as Record<string, unknown>;
   const top = typeof outfit.topId === 'string' ? ownedGarmentsById.get(outfit.topId) : undefined;
   const bottom = typeof outfit.bottomId === 'string' ? ownedGarmentsById.get(outfit.bottomId) : undefined;
+  if (top?.model === 'kurta' || top?.model === 'sherwani' || bottom?.model === 'traditional-bottom') {
+    return top?.category === 'top' && bottom?.category === 'bottom' && Boolean(traditionalRecipeFor(top.id, bottom.id))
+      && outfit.outerId === undefined && outfit.layered === undefined && outfit.shortSleeveColor === undefined
+      && (outfit.tuck === undefined || outfit.tuck === 'untucked');
+  }
   if (top?.model === 'polo-shirt') {
     return top.category === 'top' && Boolean(poloProductFor(top.id)) && !!bottom && poloBottomAllowed(bottom)
       && outfit.outerId === undefined && outfit.layered === undefined && outfit.shortSleeveColor === undefined
@@ -513,6 +523,7 @@ export function validOutfit(value: unknown): value is Outfit {
 
 export function outfitMode(outfit: Outfit): OutfitMode {
   if (graphicTeeIds.has(outfit.topId)) return 'graphic-tees';
+  if (isTraditionalTop(outfit.topId)) return 'traditional';
   if (getGarment(outfit.topId).model === 'polo-shirt') return 'polo';
   if (['collared-popover-shirt', 'collared-shirt'].includes(getGarment(outfit.topId).model)) return 'colored-shirts';
   if (outfit.topId === blueIvoryCheckId) return 'shacket-shirt';
@@ -557,7 +568,7 @@ export function outfitTuck(outfit: Outfit): 'tucked' | 'untucked' | null {
   if (isCosplayOutfit(outfit)) return outfit.tuck === 'tucked' && cosplayLookFor(outfit.outerId)
     && cosplayHems(cosplayLookFor(outfit.outerId)!).includes('tucked') ? 'tucked' : 'untucked';
   if (outfitUsesReference(outfit) || outfitMode(outfit) === 'layered') return null;
-  if (['hoodie', 'sweatshirt', 'mandarin'].includes(outfitMode(outfit))) return 'untucked';
+  if (['hoodie', 'sweatshirt', 'mandarin', 'traditional'].includes(outfitMode(outfit))) return 'untucked';
   return outfitMode(outfit) === 'short'
     ? outfit.tuck === 'tucked' ? 'tucked' : 'untucked'
     : outfit.tuck === 'untucked' ? 'untucked' : 'tucked';
@@ -570,7 +581,7 @@ export function outfitKey(outfit: Outfit): string {
   if (outfit.topId === blueIvoryCheckId) return base;
   if (outfit.outerId !== undefined) return `${base}--outer-${outfit.outerId}${cosplayLookFor(outfit.outerId) && outfit.tuck === 'tucked' ? '--tucked' : ''}`;
   if (standaloneCosplayFor(outfit.topId)) return `${base}${outfitTuck(outfit) === 'tucked' ? '--tucked' : ''}`;
-  if (['hoodie', 'sweatshirt', 'mandarin'].includes(outfitMode(outfit))) return base;
+  if (['hoodie', 'sweatshirt', 'mandarin', 'traditional'].includes(outfitMode(outfit))) return base;
   if (outfitMode(outfit) === 'short' && !outfitUsesReference(outfit)) return `${base}${outfit.tuck === 'tucked' ? '--tucked' : ''}`;
   return outfitMode(outfit) === 'long' ? `${base}${outfit.tuck === 'untucked' ? '--untucked' : ''}` : `${base}--${outfit.shortSleeveColor ?? (outfit.layered !== undefined ? 'reference' : 'charcoal')}`;
 }
@@ -621,7 +632,7 @@ export function outfitEditorialTitle(outfit: Outfit): string {
 }
 
 export function outfitCombinations(includeRetired = false): Outfit[] {
-  return [...wardrobe.filter(g => g.category === 'bottom' && g.model !== 'cargo-jogger' && g.model !== 'pleated-jogger' && g.model !== 'carpenter-jeans').flatMap<Outfit>(bottom => [
+  return [...wardrobe.filter(g => g.category === 'bottom' && !['cargo-jogger', 'pleated-jogger', 'carpenter-jeans', 'traditional-bottom'].includes(g.model)).flatMap<Outfit>(bottom => [
     ...[...wardrobe, ...historicalGarments].filter(g => g.model === 'long-sleeve').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, layered: true as const },
@@ -652,7 +663,7 @@ export function outfitCombinations(includeRetired = false): Outfit[] {
     ...(bottom.model === 'jeans' || bottom.id === cargoDenim.id ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
   ]), ...wardrobe.filter(top => includeRetired && top.id === blueIvoryCheckId).flatMap(top =>
     wardrobe.filter(bottom => blueIvoryBottom(bottom) && bottom.id !== deepBlackJeansId).map(bottom => ({ topId: top.id, bottomId: bottom.id }))),
-  ...graphicTeeCombinations(), ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...oliveCheckClosedCombinations(includeRetired), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...cosplayCombinations(includeRetired), ...poloCombinations()].filter(look =>
+  ...graphicTeeCombinations(), ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...oliveCheckClosedCombinations(includeRetired), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...cosplayCombinations(includeRetired), ...poloCombinations(), ...traditionalCombinations()].filter(look =>
     look.bottomId !== cargoDenim.id && look.bottomId !== deepBlackJeansId && look.topId !== konohaLeafId || validOutfit(look));
 }
 
@@ -738,6 +749,9 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   }
   if (outfit.outerId === oliveRibbedShacket.id) {
     return { ...outfit, ...oliveRibbedShacketRecommendation(getGarment(outfit.topId), getGarment(outfit.bottomId)) };
+  }
+  if (traditionalRecipeFor(outfit.topId, outfit.bottomId)) {
+    return { ...outfit, ...traditionalRecommendation(getGarment(outfit.topId), getGarment(outfit.bottomId)) };
   }
   if (poloProductFor(outfit.topId)) {
     return { ...outfit, ...poloRecommendation(getGarment(outfit.topId), getGarment(outfit.bottomId), outfit.tuck ?? 'tucked') };

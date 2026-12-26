@@ -1,5 +1,5 @@
 import { outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
-import { outfitCatalogue, outfitComposition } from './outfit-catalogue';
+import { garmentOnlyPreview, outfitCatalogue, outfitComposition } from './outfit-catalogue';
 import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { graphicTeeIds } from './graphic-tees-data';
@@ -21,8 +21,8 @@ export class OutfitComparison {
     };
     const combinations = outfitCatalogue().map(group => group.variants.find(recipe => recipe.images) ?? group.variants[0]);
     for (const recipe of combinations) this.representativeKeys.set(recipe.garmentIds.join('--'), recipe.key);
-    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'mandarin', 'colored-shirts', 'polo', 'shacket-shirt', 'skater', 'layered', 'cosplay', 'graphic-tees'] as const).map(mode =>
-      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'mandarin' ? 'Mandarin Collar Full Sleeve Shirts' : mode === 'colored-shirts' ? 'Colored Shirts' : mode === 'polo' ? 'Oversized Polo Shirts' : mode === 'shacket-shirt' ? 'Shacket shirts' : mode === 'skater' ? 'Skater fashion' : mode === 'cosplay' ? 'Cosplay' : mode === 'graphic-tees' ? 'Graphic Tees' : 'Layered'}">${combinations.filter(recipe => outfitComposition(recipe) === mode).map(recipe =>
+    const options = (['long', 'short', 'hoodie', 'sweatshirt', 'mandarin', 'colored-shirts', 'polo', 'traditional', 'shacket-shirt', 'skater', 'layered', 'cosplay', 'graphic-tees'] as const).map(mode =>
+      `<optgroup label="${mode === 'long' ? 'Full sleeves' : mode === 'short' ? 'Half sleeves' : mode === 'hoodie' ? 'Hoodies' : mode === 'sweatshirt' ? 'Sweatshirts' : mode === 'mandarin' ? 'Mandarin Collar Full Sleeve Shirts' : mode === 'colored-shirts' ? 'Colored Shirts' : mode === 'polo' ? 'Oversized Polo Shirts' : mode === 'traditional' ? 'Indian Traditional Wear' : mode === 'shacket-shirt' ? 'Shacket shirts' : mode === 'skater' ? 'Skater fashion' : mode === 'cosplay' ? 'Cosplay' : mode === 'graphic-tees' ? 'Graphic Tees' : 'Layered'}">${combinations.filter(recipe => outfitComposition(recipe) === mode).map(recipe =>
         `<option value="${recipe.key}">${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')} / ${recipe.hem ?? 'layered'}</option>`).join('')}</optgroup>`).join('');
     root.innerHTML = `<header class="compare-heading"><div><p class="eyebrow">TWO OUTFITS. ONE VIEW.</p><h2 id="compare-title">Make the <em>comparison.</em></h2></div>
       <div class="compare-toolbar"><label>Display<select id="compare-display"><option value="preview">Model photos and colour previews</option><option value="editorial">Model editorial when available</option><option value="board">Garment boards</option></select></label><button id="compare-swap" class="secondary-button">Swap sides</button></div>
@@ -83,8 +83,8 @@ export class OutfitComparison {
     hem.innerHTML = variants.map(variant => `<option value="${variant.key}">${variant.hem ?? 'Layered convention'}</option>`).join('');
     hem.value = recipe.key;
     const display = this.root.querySelector<HTMLSelectElement>('#compare-display')!.value;
-    const polo = recipe.modelPreview?.status === 'polo-product-only' ? recipe.modelPreview : undefined;
-    const model = !polo && (display === 'preview' || (display === 'editorial' && Boolean(recipe.images)));
+    const product = garmentOnlyPreview(recipe);
+    const model = !product && (display === 'preview' || (display === 'editorial' && Boolean(recipe.images)));
     const editorial = model && Boolean(recipe.images);
     const result = this.root.querySelector<HTMLElement>(`#compare-${side}-result`)!;
     result.dataset.recipe = recipe.key;
@@ -97,7 +97,7 @@ export class OutfitComparison {
       : recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling';
     this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? pending ? 'Model preview unavailable / garment references retained' : recipe.cosplayId === 'naruto' || recipe.cosplayId === 'ben-10-alien-force' ? 'Unchanged shared photograph / approximate construction and fit' : 'Recoloured model preview / approximate fabric and fit' : recipe.images ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
-      <p>${styling}</p>${polo ? `<p>${polo.limits}</p>` : model ? outfitTemplateNote(recipe) : ''}${standalone ? `<p>${standalone.note}</p>` : ''}`;
+      <p>${styling}</p>${product ? `<p>${product.limits}</p>${'stylingDirection' in product ? `<p>${product.stylingDirection}</p>` : ''}` : model ? outfitTemplateNote(recipe) : ''}${standalone ? `<p>${standalone.note}</p>` : ''}`;
     renderOutfitTemplates(result);
   }
 }

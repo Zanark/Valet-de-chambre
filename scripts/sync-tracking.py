@@ -142,6 +142,7 @@ FILES.extend([
     "159_EEPY_GRAPHIC_TEE.todo",
     "160_OLIVE_RIBBED_SHACKET.todo",
     "161_OVERSIZED_POLO_SHIRTS.todo",
+    "162_INDIAN_TRADITIONAL_WEAR.todo",
 ])
 
 

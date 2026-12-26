@@ -2,6 +2,7 @@ import { wardrobe } from './wardrobe';
 import collaredProducts from './collared-shirts-products.json' with { type: 'json' };
 import { oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import { poloProductFor } from './polo-data';
+import { isSuppliedTraditionalReference } from './traditional-wear-data';
 
 const ownerImages = new Set(collaredProducts.garments
   .filter(product => 'fixedPhotograph' in product && product.fixedPhotograph)
@@ -9,6 +10,7 @@ const ownerImages = new Set(collaredProducts.garments
 
 export function garmentPhotoDescription(id: string): string {
   if (id === oliveRibbedShacketId) return 'Photo-derived garment reference with reconstructed sleeve ends';
+  if (isSuppliedTraditionalReference(id)) return 'Supplied traditional garment reference';
   return ownerImages.has(id) || poloProductFor(id) ? 'Owner-supplied garment image' : 'Generated product approximation';
 }
 

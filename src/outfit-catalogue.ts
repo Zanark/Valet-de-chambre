@@ -7,6 +7,11 @@ export const catalogueImageCoverage = outfitImageCoverage();
 const variants = catalogueImageCoverage.combinations;
 export type OutfitVariant = typeof variants[number];
 export type OutfitCombination = { key: string; variants: OutfitVariant[] };
+export function garmentOnlyPreview(recipe?: OutfitVariant) {
+  if (recipe?.images) return undefined;
+  const preview = recipe?.modelPreview;
+  return preview?.status === 'polo-product-only' || preview?.status === 'traditional-product-only' ? preview : undefined;
+}
 const groups = new Map<string, OutfitCombination>();
 for (const variant of variants) {
   const key = variant.garmentIds.join('--');

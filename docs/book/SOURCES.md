@@ -1020,6 +1020,17 @@ style. The three product records preserve approved PNG bytes. The separately
 registered golf image is not an exact editorial, mask base or inventory
 item. `TODO/161_OVERSIZED_POLO_SHIRTS.todo` records the scope and checks.
 
+**S269 - Explicit pairings for Indian Traditional Wear (26 December 2026).**
+`traditionalRecipes` in `src/traditional-wear-data.ts` supplies the exact
+six set choices. `validOutfit` enforces that rule before generic garments
+can appear as partners. The asset registry distinguishes supplied product
+views, lossless sherwani crops and generated kurta/pajama approximations.
+The Diwali thumbnail is not an exact editorial; footwear art direction
+never becomes inventory. `tests/traditional-wear.test.ts` checks the allowed
+keys and reserved bottoms; `tests/browser/traditional-wear.spec.ts` checks
+the picker, references, Compare and the downloads. See
+`TODO/162_INDIAN_TRADITIONAL_WEAR.todo` for the qualification scope.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

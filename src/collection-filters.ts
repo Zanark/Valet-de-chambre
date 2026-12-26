@@ -9,6 +9,7 @@ export const collectionTypes = [
   { id: 'mandarin-collar', label: 'Mandarin Collar Full Sleeve Shirts', category: 'top' },
   { id: 'colored-shirts', label: 'Colored Shirts', category: 'top' },
   { id: 'oversized-polo-shirts', label: 'Oversized Polo Shirts', category: 'top' },
+  { id: 'indian-traditional-wear', label: 'Indian Traditional Wear', category: 'top' },
   { id: 'oversized-half-sleeves', label: 'Oversized half sleeves', category: 'top' },
   { id: 'hoodies', label: 'Hoodies', category: 'top' },
   { id: 'sweatshirts', label: 'Sweatshirts', category: 'top' },
@@ -26,6 +27,7 @@ export const collectionTypes = [
   { id: 'straight-fit-jeans', label: 'Straight fit jeans', category: 'bottom' },
   { id: 'other-jeans', label: 'Jeans / cut unspecified', category: 'bottom' },
   { id: 'shorts', label: 'Shorts', category: 'bottom' },
+  { id: 'traditional-bottoms', label: 'Traditional bottoms', category: 'bottom' },
 ] as const;
 export type CollectionType = typeof collectionTypes[number]['id'];
 
@@ -39,6 +41,9 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'collared-popover-shirt':
     case 'collared-shirt': return 'colored-shirts';
     case 'polo-shirt': return 'oversized-polo-shirts';
+    case 'kurta':
+    case 'sherwani': return 'indian-traditional-wear';
+    case 'traditional-bottom': return 'traditional-bottoms';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';

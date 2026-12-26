@@ -1071,6 +1071,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVLdgw",
       "bodyHash": "6c600fe15d175e09b7acc58f1da5b48b41207066ab9d528475b81ccf7baab93a",
       "status": "In Progress"
+    },
+    "162_INDIAN_TRADITIONAL_WEAR.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/161",
+      "number": 161,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVLq-o",
+      "bodyHash": "8ba5c4b8339e8650dd71104e73a8481bb7d0a84f129a38148809e070a9870b70",
+      "status": "Done"
     }
   },
   "project": {

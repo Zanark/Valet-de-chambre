@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v249-oversized-polo-shirts",
+  "edition": "v250-indian-traditional-wear",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T08:55:51.258+05:30",
-  "scopeNote": "Living source records the Oversized Polo Shirts setup and the golf-course overview on 26 December 2026. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T09:50:18.736+05:30",
+  "scopeNote": "Living source records the Indian Traditional Wear request, integration and local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "indian-traditional-wear",
+      "path": "TODO/162_INDIAN_TRADITIONAL_WEAR.todo",
+      "description": "Traditional set pairings, distinct product evidence, the Diwali style thumbnail and the separate worn-photo gate."
+    },
     {
       "id": "oversized-polo-shirts",
       "path": "TODO/161_OVERSIZED_POLO_SHIRTS.todo",
@@ -1181,6 +1186,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-indian-traditional-wear"],
+      "locator": "Owner's pairings, product references and completion evidence",
+      "note": "The scene belongs to the style overview. Treat footwear and hairstyles as notes and preserve the distinction between approved product images and generated approximations.",
+      "sourceId": "indian-traditional-wear"
+    },
     {
       "entryIds": ["vdc-oversized-polo-shirts"],
       "locator": "Owner instruction, product evidence and exact pairing limits",
@@ -3183,6 +3194,23 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-indian-traditional-wear",
+      "when": "2026-12-26T09:08:57.194+05:30",
+      "heading": "A Diwali invitation, not a mix-and-match rack",
+      "paragraphs": [
+        "The owner wanted the new style to open like an invitation: Yellow Kurta, a box of diamond-shaped kaju katli held out to the viewer, and diyas lit in the background. The photograph could welcome someone into the style without claiming to show every possible look.",
+        "Most of the trousers were already decided. Black had its included Pajama and the sherwanis came as matching pairs. Yellow, without its own Pajama, went with the existing beige pleated joggers. Only Mehendi took both black and beige. That made six outfits from the five named looks, with the supplied pink vest and long kurta kept together as one upper selection.",
+        "The product evidence also came in different forms. The exact Mehendi approximation stayed as supplied, the two sherwani panels became lossless garment crops, and the pieces seen only on people received separate garment-only approximations. None of those sources establishes personal fit. The footwear and hair choices can guide a later image without pretending that one has already been produced.",
+        "The reserved bottoms exposed a different mistake: a legacy purchase helper would suggest the sherwani trousers for ordinary tops. The validation had to guard both ends of a pairing, not just what the new top picker displayed. The existing browser checks also caught stale assumptions about the Collection types, the location of Mandarin styling details and the image formats allowed in an export."
+      ],
+      "evidence": [{"sourceId": "indian-traditional-wear", "locator": "Owner's pairings, product references and completion evidence"}],
+      "capabilities": [
+        {"state": "verified", "text": "The five named looks give six exact untucked pairings and one style-only Diwali thumbnail."},
+        {"state": "verified", "text": "The production build, 261 domain tests and 33 scoped Edge cases passed against the staged inputs."},
+        {"state": "limited", "text": "Individual worn editorials remain subject to the saved-rating gate. No new reviewed PDF or live-site verification is implied."}
+      ]
+    },
     {
       "id": "vdc-oversized-polo-shirts",
       "when": "2026-12-26T08:40:45.410+05:30",

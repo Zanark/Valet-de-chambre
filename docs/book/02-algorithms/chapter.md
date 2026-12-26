@@ -245,6 +245,23 @@ pair. The board does not offer a supported polo recipe, and the same rule
 rejects it when read from storage. Choose straight-fit jeans instead and
 the current hem can stay selected. Neither change alters the product image.
 
+### A named set is an explicit join, not a cross-product
+
+Indian Traditional Wear uses the same Bottom picker for both flexible and
+fixed looks. The Black Kurta links to its Pajama; the two sherwanis link to
+their matching trousers. Only Mehendi has two bottom choices. In total the
+five named looks produce six exact untucked keys. The pictured vest and
+kurta are kept as one upper selection without treating the layers as
+physically attached. The matched bottom is still a separate inventory item.
+The validator checks both ends before applying general compatibility rules.
+Otherwise a casual top could still pick a reserved sherwani trouser even
+when the sherwani's own choices were correct. [S269]
+
+**Changed-condition retry:** change from Mehendi with black pleated joggers
+to Yellow Kurta. Black is not a valid bottom for Yellow, so the picker falls
+back to beige. The thumbnail can still illustrate a Diwali scene, but it
+does not supply a worn photograph for either exact recipe.
+
 ### Two-sided products do not double the outfit identity
 
 The real reviewed packet later exposed a second identity boundary. Each tee

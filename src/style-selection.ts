@@ -3,6 +3,7 @@ import { isGraphicTeeSelection } from './graphic-tees-data';
 import { outfitCatalogue } from './outfit-catalogue';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { poloStyleId } from './polo-data';
+import { traditionalStyleId } from './traditional-wear-data';
 import { getGarment, isCosplayOutfit, outfitKey, outfitMode, validOutfit, type Outfit } from './wardrobe';
 
 export const styleFamilies = fashionDirections.filter(style => !style.familyId);
@@ -31,6 +32,7 @@ function styleIds(outfit: Outfit): string[] {
     case 'mandarin': return ['mandarin-collar'];
     case 'colored-shirts': return ['colored-shirts'];
     case 'polo': return [poloStyleId];
+    case 'traditional': return [traditionalStyleId];
     default: return [];
   }
 }

@@ -110,11 +110,19 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await page.locator('[data-collection-type=cargo-trousers]').click();
     await expect(cards).toHaveCount(wardrobe.filter(item => matchesCollection(item, 'bottom', 'cargo-trousers')).length);
     await page.locator('[data-collection-type=straight-fit-jeans]').click();
-    await expect(cards).toHaveCount(2);
+    await expect(cards).toHaveCount(3);
     await expect(cards.locator('.garment-info')).toContainText(sortCollection(wardrobe.filter(item =>
       matchesCollection(item, 'bottom', 'straight-fit-jeans')), 'added', 'desc').map(item => item.name));
-    await expect(page.locator('#garments [data-garment=blue-jeans]')).toHaveCount(1);
-    await expect(page.locator('#garments [data-garment=light-grey-jeans]')).toHaveCount(1);
+    expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
+      .toEqual(['blue-jeans', 'deep-black-straight-jeans', 'light-grey-jeans']);
+    await page.locator('[data-collection-type=traditional-bottoms]').click();
+    expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
+      .toEqual(['black-kurta-pajama', 'burgundy-sherwani-trousers', 'pink-sherwani-trousers']);
+    await page.locator('[data-category=top]').click();
+    await expect(page.locator('[data-collection-type=traditional-bottoms]')).toHaveCount(0);
+    await page.locator('[data-collection-type=indian-traditional-wear]').click();
+    expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
+      .toEqual(['black-kurta', 'full-size-sherwani', 'mehendi-kurta', 'vest-jacket-sherwani', 'yellow-kurta']);
     await page.locator('[data-category=all]').click();
     await expect(buttons).toHaveCount(collectionTypes.length + 1);
     await expect(cards).toHaveCount(wardrobe.length);

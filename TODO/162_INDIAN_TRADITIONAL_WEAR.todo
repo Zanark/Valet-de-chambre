@@ -1,0 +1,23 @@
+# Add Indian Traditional Wear
+
+Status: DONE
+Milestone: The five named traditional looks resolve to six exact pairings under one style, with eight new owned selections and a separate Yellow Kurta Diwali thumbnail.
+Dependencies: The supplied kurta and sherwani references, the existing beige and black pleated joggers, the garment-board renderer, and durable outfit ratings.
+Purpose: Keep the owner's specified kurta and sherwani sets intact while making each approved combination selectable, rateable and exportable.
+Tasks:
+- [x] Prepare and review one garment reference for each new item or fixed upper assembly.
+- [x] Add the exact pairings and one Diwali thumbnail with the Yellow Kurta, kaju katli and diyas.
+- [x] Define hairstyle and footwear direction as notes, not additional owned pieces.
+- [x] Qualify the exact candidate for the main-branch Snapshot trigger. Snapshot status and public-site verification are outside this workstream.
+Acceptance criteria:
+- Black Kurta uses its Black Pajama. Yellow Kurta uses only the existing beige pleated joggers. Mehendi Kurta uses the existing black or beige pleated joggers. Each sherwani uses only its supplied matching trousers.
+- The pink vest over the long pink kurta remains one styled upper selection, without assuming the two layers are sewn together or separately interchangeable.
+- Every traditional top stays untucked. No other bottoms, generic layers, shoes or props are added to these combinations.
+- The Diwali photograph is a style thumbnail, not a worn-photo fallback or an exact outfit editorial. Individual model artwork relies on the existing durable rating and production-authority gate.
+Completion evidence: The catalogue has 124 owned selections and six new exact private outfit keys. The agent-reviewed product derivatives include original approximations of the Black Kurta, Black Pajama and Yellow Kurta, the unchanged Mehendi approximation and lossless independent sherwani product crops. The staged-source production build, all 261 domain tests, and all 33 scoped Edge cases passed. The separate Scoring planner identifies six pending exact compositions; no dedicated worn photographs were generated.
+Completion log:
+- 2026-12-26T09:08:57.194+05:30 - The owner requests Indian Traditional Wear, specifies five looks and the allowed bottoms, and asks for a Yellow Kurta Diwali thumbnail.
+- 2026-12-26 - The six exact pairings keep their own garment references. The style image shows the requested Yellow Kurta, beige pleated joggers and a box of kaju katli, with diyas in the setting. No outfit-specific worn publication is inferred.
+- 2026-12-26T09:50:18.736+05:30 - The disposable onboarding lane passed one storage/raster case, 29 inventory and exact-look cases, and three fresh Tools cases. This qualifies the source locally, not the public deployment.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/161

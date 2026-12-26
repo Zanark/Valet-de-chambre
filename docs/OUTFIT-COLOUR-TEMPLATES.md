@@ -160,6 +160,15 @@ golf-course image shows tucked Golf Green with beige pleated joggers and
 belongs to the style overview only. It is not substituted as a worn photo
 for any of the 54 exact variants.
 
+**Indian Traditional Wear** offers the six specified untucked pairings.
+Black Kurta has its own Black Pajama; Yellow uses beige pleated joggers
+only; Mehendi uses black or beige pleated joggers. Each sherwani keeps its
+matching trousers, and the pink layered upper stays as one selection.
+The Yellow Kurta Diwali image with kaju katli and diyas is the style
+overview only. The boards and exports keep the actual product references
+and distinct footwear and hairstyle directions, without presenting the
+overview as a worn photo for any pair.
+
 The Grey floral collared shirt is a product-only exception in Business Casual.
 Collection, selected pieces, garment boards and export references resolve to
 the same owner-approved 864 × 1152 PNG, including its opaque studio background.

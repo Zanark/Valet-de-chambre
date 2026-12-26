@@ -115,6 +115,7 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
       ['minimal', 'full-sleeve-flowers-denim', 'lilac-tee--blue-jeans--tucked'],
       ['texture', 'henley-metro-cargo-v2', 'brown-waffle--black-cargos--tucked'],
       ['oversized-half-sleeve', 'half-sleeve-gaming-cargo-v2', 'charcoal-half-sleeve--black-cargos--tucked'],
+      ['indian-traditional-wear', 'indian-traditional-diwali-v1', 'yellow-kurta--beige-pleated-joggers--untucked'],
     ].map(([styleId, name, coverageKey]) => expect.objectContaining({
       styleId, coverageKey, image: expect.objectContaining({ webPath: `editorial/styles/${name}.webp` }),
     })),
@@ -130,7 +131,8 @@ test('one private handoff preserves exact ratings, saves, legacy collections, se
   for (const image of [covered.images.clean, covered.images.cover, repaired.images.clean, repaired.images.cover, ...result.imageCoverage.styleOverviewImages.map((overview: { image: { webPath: string; revision: string } }) => overview.image)]) {
     const response = await page.request.get(`${image.webPath}?v=${image.revision}`);
     expect(response.ok()).toBe(true);
-    expect(response.headers()['content-type']).toContain('image/webp');
+    expect(image.webPath).toMatch(/\.(png|webp)$/);
+    expect(response.headers()['content-type']).toBe(image.webPath.endsWith('.png') ? 'image/png' : 'image/webp');
   }
   expect(JSON.stringify(result)).not.toContain('outside-valet-fixture');
   expect(JSON.stringify(result)).not.toContain('UNSUBMITTED-PHOTO-CONTENTS');

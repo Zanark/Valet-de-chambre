@@ -1439,6 +1439,139 @@
       "height": 1152,
       "source": "../polos-v1/ivory-cyan-polo.png",
       "sourceSHA256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
+    },
+    {
+      "id": "black-kurta",
+      "revision": "traditional-v1",
+      "layout": "front-only",
+      "sourceSHA256": "aa6ab4a6c44bd3280c22049c41e64c0739ca1044eefe918a26d6aff350f4de65",
+      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
+      "path": "../traditional-v1/black-kurta-outlined.webp",
+      "sha256": "d1ab8b93d9296f7b23aa1b0d3f5ef012b614cd0aea6bf18ca45775211aacf2e2",
+      "width": 600,
+      "height": 800,
+      "source": "../traditional-v1/black-kurta-opaque.webp"
+    },
+    {
+      "id": "black-kurta-pajama",
+      "revision": "traditional-v1",
+      "layout": "front-only",
+      "sourceSHA256": "28532b6612b458911047339ded9caa6664cdc4dd2d6c36a95835c22a1ec41988",
+      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
+      "path": "../traditional-v1/black-kurta-pajama-outlined.webp",
+      "sha256": "e4ff0d9251b6279e77073e53f6200e277b2096350081e3f51760785bcbd40bfb",
+      "width": 600,
+      "height": 800,
+      "source": "../traditional-v1/black-kurta-pajama-opaque.webp"
+    },
+    {
+      "id": "yellow-kurta",
+      "revision": "traditional-v1",
+      "layout": "front-only",
+      "method": "Original garment-only photographic approximation, generated from construction descriptions without submitting source photos. The three product editions share one frame; the outline and shadow are presentation only.",
+      "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
+      "path": "../traditional-v1/yellow-kurta-outlined.webp",
+      "sha256": "41d9e95db9f54ad3423f6b5da952cf0e1e10dffb7dbf95c1808b3fb19fda9b02",
+      "width": 600,
+      "height": 800,
+      "source": "../traditional-v1/yellow-kurta-opaque.webp",
+      "sourceSHA256": "c9dd607136e8ab7d1d6f386eefb3aa287c54b24c6aa940fd40a24bcf5de482c4"
+    },
+    {
+      "id": "mehendi-kurta",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7",
+      "method": "Owner-approved front product image retained byte for byte as a colour and construction approximation.",
+      "limits": "Color and style approximation only; no photograph of the actual owned garment was supplied. Front only; no rear view. Does not verify exact color, material, sizing, fit or rear construction.",
+      "path": "../traditional-v1/mehendi-kurta.png",
+      "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7",
+      "width": 864,
+      "height": 1152,
+      "source": "../traditional-v1/mehendi-kurta.png"
+    },
+    {
+      "id": "full-size-sherwani",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f",
+      "crop": {
+        "left": 48,
+        "top": 20,
+        "right": 548,
+        "bottom": 848
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front garment-only product view shows a burgundy long sherwani, stand collar, long sleeves, button front, repeating tonal geometric pattern and small reflective accents. The existing chest brooch remains visible as pictured detail, not a separately owned inventory item; its material and attachment are not verified. Pattern technique, textile or fibre composition, back and interior construction, real dimensions, size and fit cannot be established from this image. Burgundy is a visual approximation in the supplied studio light.",
+      "path": "../traditional-v1/full-size-sherwani.png",
+      "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f",
+      "width": 500,
+      "height": 828,
+      "source": "../traditional-v1/full-size-sherwani.png"
+    },
+    {
+      "id": "burgundy-sherwani-trousers",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7",
+      "crop": {
+        "left": 650,
+        "top": 78,
+        "right": 1076,
+        "bottom": 839
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front garment-only product view shows the matching burgundy trousers with waistband, belt loops, fly, pressed front creases and tapered legs; the waistband and both hems are complete. The original studio background, soft shadows and small pale sparkle in the lower-right margin are retained source pixels, not garment detail. Textile or fibre composition, back and interior construction, real dimensions, size and fit cannot be established from this image. Burgundy is a visual approximation in the supplied studio light.",
+      "path": "../traditional-v1/burgundy-sherwani-trousers.png",
+      "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7",
+      "width": 426,
+      "height": 761,
+      "source": "../traditional-v1/burgundy-sherwani-trousers.png"
+    },
+    {
+      "id": "vest-jacket-sherwani",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18",
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "right": 576,
+        "bottom": 864
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Keep the sleeveless patterned vest over the long plain-pink kurta together as one styled upper assembly. The image does not establish physical attachment or independently selectable layers. Pair only with pink-sherwani-trousers in the owner-confirmed pictured set.",
+      "path": "../traditional-v1/vest-jacket-sherwani.png",
+      "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18",
+      "width": 576,
+      "height": 864,
+      "source": "../traditional-v1/vest-jacket-sherwani.png"
+    },
+    {
+      "id": "pink-sherwani-trousers",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b",
+      "crop": {
+        "left": 576,
+        "top": 0,
+        "right": 1152,
+        "bottom": 864
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "These pink trousers are the only matching bottom for vest-jacket-sherwani in the owner-confirmed pictured set. No other garment or alternate pairing is included.",
+      "path": "../traditional-v1/pink-sherwani-trousers.png",
+      "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b",
+      "width": 576,
+      "height": 864,
+      "source": "../traditional-v1/pink-sherwani-trousers.png"
     }
   ],
   "review": {
@@ -1598,6 +1731,62 @@
       "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c",
       "width": 864,
       "height": 1152,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/black-kurta-opaque.webp",
+      "sha256": "aa6ab4a6c44bd3280c22049c41e64c0739ca1044eefe918a26d6aff350f4de65",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../traditional-v1/black-kurta-pajama-opaque.webp",
+      "sha256": "28532b6612b458911047339ded9caa6664cdc4dd2d6c36a95835c22a1ec41988",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../traditional-v1/yellow-kurta-opaque.webp",
+      "sha256": "c9dd607136e8ab7d1d6f386eefb3aa287c54b24c6aa940fd40a24bcf5de482c4",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../traditional-v1/mehendi-kurta.png",
+      "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7",
+      "width": 864,
+      "height": 1152,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/full-size-sherwani.png",
+      "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f",
+      "width": 500,
+      "height": 828,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/burgundy-sherwani-trousers.png",
+      "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7",
+      "width": 426,
+      "height": 761,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/vest-jacket-sherwani.png",
+      "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18",
+      "width": 576,
+      "height": 864,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/pink-sherwani-trousers.png",
+      "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b",
+      "width": 576,
+      "height": 864,
       "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
     }
   ],

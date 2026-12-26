@@ -21,11 +21,13 @@ import { graphicTeeEntries } from './graphic-tees-data';
 import { solidOversizedEntries } from './solid-oversized-tees';
 import { oliveRibbedShacketEntry } from './olive-ribbed-shacket-data';
 import { poloEntries } from './polo-data';
+import { traditionalEntries } from './traditional-wear-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
   ...graphicTeeEntries,
   ...solidOversizedEntries,
   ...poloEntries,
+  ...traditionalEntries,
   ...deepBlackJeansEntries,
   ...sandJoggerEntries,
   ...deepBlackCarpenterEntries,

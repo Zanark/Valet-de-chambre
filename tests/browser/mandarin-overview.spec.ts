@@ -27,7 +27,11 @@ for (const width of [1440, 390]) {
         await image.decode(); return [image.naturalWidth, image.naturalHeight];
       })).toEqual([1086, 1448]);
       const family = await openStyle(page, 'mandarin-collar');
-      await expect(family.locator('.style-variant-panel > header > .combination-note')).toContainText('Standalone untucked only');
+      const details = family.locator('[data-style-options]');
+      await click(page, details.locator('summary'));
+      const note = details.locator('[data-style-notes]');
+      await expect(note).toBeVisible();
+      await expect(note).toContainText('Standalone untucked only');
       await page.getByRole('button', { name: 'All outfits', exact: true }).click();
       await page.locator('#board-garment').selectOption('brown-mandarin-collar-shirt');
       await click(page, await boardCard(page, 'brown-mandarin-collar-shirt--black-cargos--untucked'));

@@ -1,5 +1,13 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - A Diwali invitation, not a mix-and-match rack
+
+The owner asked for Yellow Kurta with a box of kaju katli and diyas in the
+background. The outfits behind that cover have tighter rules than the
+ordinary wardrobe: the Black Kurta has its own Pajama, and the sherwanis
+keep their matching trousers. Only Mehendi takes two different bottoms.
+See `vdc-indian-traditional-wear` in the living manuscript.
+
 ## 26 December 2026 - The polo gets its own lane
 
 The owner ruled out cargos and carpenter jeans before the first polo went

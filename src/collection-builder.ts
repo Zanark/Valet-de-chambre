@@ -16,6 +16,7 @@ import stickerProducts from './graphic-tees-sticker-products.json' with { type: 
 import { solidOversizedTee, solidOversizedTeeIn } from './solid-oversized-tees';
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import { poloProductFor } from './polo-data';
+import { isSuppliedTraditionalReference, isTraditionalTop } from './traditional-wear-data';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
@@ -26,7 +27,7 @@ for (const outfit of ownedLooks) {
   if (!(hasOutfitArtwork(outfit) || isGraphicTeeSelection(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
     || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id || outfit.bottomId === deepBlackJeansId
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
-    || solidOversizedTeeIn(outfit) || poloProductFor(outfit.topId) || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
+    || solidOversizedTeeIn(outfit) || poloProductFor(outfit.topId) || isTraditionalTop(outfit.topId) || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
   const group = matchableSets.get(key) ?? [];
   group.push(outfit);
@@ -123,6 +124,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
               ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
               : garment.id === oliveRibbedShacketId ? oliveRibbedProductLimits
               : poloProductFor(garment.id) ? 'Unchanged owner-supplied standalone product image. No pattern transfer, layered or worn preview; size and fit are unknown.'
+              : isSuppliedTraditionalReference(garment.id) ? 'Supplied standalone traditional product reference, not a photograph of the actual owned garment or worn fit.'
               : solidOversizedTee(garment.id) ? 'Recoloured, realistic garment-only product approximation from the prepared photo, not an actual garment photograph.'
               : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind(garment.id) : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
           },

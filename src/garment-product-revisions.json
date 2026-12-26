@@ -719,6 +719,102 @@
     "garments/outlined/ivory-cyan-polo": {
       "path": "editorial/garments/polos-v1/ivory-cyan-polo.png",
       "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
+    },
+    "garments/black-kurta": {
+      "path": "editorial/garments/traditional-v1/black-kurta-opaque.webp",
+      "sha256": "aa6ab4a6c44bd3280c22049c41e64c0739ca1044eefe918a26d6aff350f4de65"
+    },
+    "garments/transparent/black-kurta": {
+      "path": "editorial/garments/traditional-v1/black-kurta-transparent.webp",
+      "sha256": "9ce74cf3da80e4fcbcee3d87cb3264f41f00bc2942cf80c994949788b2a10431"
+    },
+    "garments/outlined/black-kurta": {
+      "path": "editorial/garments/traditional-v1/black-kurta-outlined.webp",
+      "sha256": "d1ab8b93d9296f7b23aa1b0d3f5ef012b614cd0aea6bf18ca45775211aacf2e2"
+    },
+    "garments/black-kurta-pajama": {
+      "path": "editorial/garments/traditional-v1/black-kurta-pajama-opaque.webp",
+      "sha256": "28532b6612b458911047339ded9caa6664cdc4dd2d6c36a95835c22a1ec41988"
+    },
+    "garments/transparent/black-kurta-pajama": {
+      "path": "editorial/garments/traditional-v1/black-kurta-pajama-transparent.webp",
+      "sha256": "554ee78d267a5965a6ab59bdc455b5b3d818d89da4e1e15f4fac1a0fe16b0dd6"
+    },
+    "garments/outlined/black-kurta-pajama": {
+      "path": "editorial/garments/traditional-v1/black-kurta-pajama-outlined.webp",
+      "sha256": "e4ff0d9251b6279e77073e53f6200e277b2096350081e3f51760785bcbd40bfb"
+    },
+    "garments/yellow-kurta": {
+      "path": "editorial/garments/traditional-v1/yellow-kurta-opaque.webp",
+      "sha256": "c9dd607136e8ab7d1d6f386eefb3aa287c54b24c6aa940fd40a24bcf5de482c4"
+    },
+    "garments/transparent/yellow-kurta": {
+      "path": "editorial/garments/traditional-v1/yellow-kurta-transparent.webp",
+      "sha256": "d481c31a1ead6d50a9ac49d2bb2827d8331941b15611694d3c193d7ef2fa9f6a"
+    },
+    "garments/outlined/yellow-kurta": {
+      "path": "editorial/garments/traditional-v1/yellow-kurta-outlined.webp",
+      "sha256": "41d9e95db9f54ad3423f6b5da952cf0e1e10dffb7dbf95c1808b3fb19fda9b02"
+    },
+    "garments/mehendi-kurta": {
+      "path": "editorial/garments/traditional-v1/mehendi-kurta.png",
+      "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7"
+    },
+    "garments/transparent/mehendi-kurta": {
+      "path": "editorial/garments/traditional-v1/mehendi-kurta.png",
+      "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7"
+    },
+    "garments/outlined/mehendi-kurta": {
+      "path": "editorial/garments/traditional-v1/mehendi-kurta.png",
+      "sha256": "6f732fe78c78fee72941acc6c1eff5c5511d7b7aa9898c0ae8890890d75300a7"
+    },
+    "garments/full-size-sherwani": {
+      "path": "editorial/garments/traditional-v1/full-size-sherwani.png",
+      "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f"
+    },
+    "garments/transparent/full-size-sherwani": {
+      "path": "editorial/garments/traditional-v1/full-size-sherwani.png",
+      "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f"
+    },
+    "garments/outlined/full-size-sherwani": {
+      "path": "editorial/garments/traditional-v1/full-size-sherwani.png",
+      "sha256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f"
+    },
+    "garments/burgundy-sherwani-trousers": {
+      "path": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
+      "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7"
+    },
+    "garments/transparent/burgundy-sherwani-trousers": {
+      "path": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
+      "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7"
+    },
+    "garments/outlined/burgundy-sherwani-trousers": {
+      "path": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
+      "sha256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7"
+    },
+    "garments/vest-jacket-sherwani": {
+      "path": "editorial/garments/traditional-v1/vest-jacket-sherwani.png",
+      "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18"
+    },
+    "garments/transparent/vest-jacket-sherwani": {
+      "path": "editorial/garments/traditional-v1/vest-jacket-sherwani.png",
+      "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18"
+    },
+    "garments/outlined/vest-jacket-sherwani": {
+      "path": "editorial/garments/traditional-v1/vest-jacket-sherwani.png",
+      "sha256": "53fb52dd95f95733ceb5fdad49c227cb57f882ff3347fe4a0df3f15de1ca1c18"
+    },
+    "garments/pink-sherwani-trousers": {
+      "path": "editorial/garments/traditional-v1/pink-sherwani-trousers.png",
+      "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b"
+    },
+    "garments/transparent/pink-sherwani-trousers": {
+      "path": "editorial/garments/traditional-v1/pink-sherwani-trousers.png",
+      "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b"
+    },
+    "garments/outlined/pink-sherwani-trousers": {
+      "path": "editorial/garments/traditional-v1/pink-sherwani-trousers.png",
+      "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b"
     }
   },
   "receipts": [
@@ -743,6 +839,7 @@
     "public/editorial/garments/sources/olive-ribbed-shacket-v1.json",
     "src/polo-items/forest-polo.json",
     "src/polo-items/golf-green-polo.json",
-    "src/polo-items/ivory-cyan-polo.json"
+    "src/polo-items/ivory-cyan-polo.json",
+    "src/traditional-wear-products.json"
   ]
 }
