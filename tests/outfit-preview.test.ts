@@ -40,6 +40,13 @@ describe('main photographic preview selection', () => {
       if (preview.kind !== 'template') throw new Error(recipe.key);
       expect(preview.recipe.key).toBe(recipe.key);
       if (expectEepyProductOnly(recipe)) continue;
+      if (recipe.modelPreview?.status === 'polo-product-only') {
+        expect(photographicPreviewPending(recipe)).toBe(true);
+        expect(outfitQuickLook(recipe)).toContain('Garment references only.');
+        expect(outfitQuickLook(recipe)).not.toContain('<canvas');
+        expect(() => photoTemplateFor(recipe)).toThrow('No qualified worn polo preview');
+        continue;
+      }
       if (photographicPreviewPending(recipe)) {
         if (recipe.garmentIds[0] === 'spider-man-stitched-top') {
           expect(recipe.hem).toBe('tucked');

@@ -4,6 +4,7 @@ import { garmentLooks } from '../../src/collection-builder';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photographicPreviewPending } from '../../src/outfit-template';
 import { oliveRibbedShacketId } from '../../src/olive-ribbed-shacket-data';
+import { poloProductFor } from '../../src/polo-data';
 import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
 import stickerProducts from '../../src/graphic-tees-sticker-products.json' with { type: 'json' };
 import { fashionDirections } from '../../src/fashion';
@@ -348,7 +349,7 @@ test('Collection shows garments without models while outfit editorials keep thei
     await expect(image).toHaveAttribute('alt', graphic
       ? graphic.layout === 'front-only' ? /front-only garment reference.*No back print/
         : /realistic garment-only (?:front left and back right|front above back), showing both distinct prints on one tee/
-      : collared && 'fixedPhotograph' in collared && collared.fixedPhotograph
+      : poloProductFor(id) || collared && 'fixedPhotograph' in collared && collared.fixedPhotograph
         ? `Owner-supplied garment image: ${name}`
         : id === oliveRibbedShacketId ? /^Photo-derived garment reference with reconstructed sleeve ends: /
           : /^Generated (?:realistic garment-only product image|product approximation): /);

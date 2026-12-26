@@ -3,6 +3,7 @@ import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork
 import { blueIvoryCheckId } from './blue-ivory-check';
 import { floralCollaredShirtId } from './collared-shirts-data';
 import { solidOversizedTee } from './solid-oversized-tees';
+import { poloStyleId } from './polo-data';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, trouserKind, type FashionDirection, type TrouserKind } from './fashion';
@@ -132,6 +133,7 @@ function fashionFamily(style: FashionDirection): string {
   const hero = style.overviewOutfit ?? fashionOutfit(style.variants[0], false);
   const description = style.id === 'cosplay' ? 'Named costumes.'
     : style.id === 'graphic-tees' ? 'Printed half sleeves, alone or layered.'
+    : style.id === poloStyleId ? 'Tucked or untucked with straight-fit jeans or pleated joggers.'
     : style.id === 'carpenter-jeans' ? 'Utility denim with oversized half sleeves.'
     : hero.outerId ? 'Open outer. Smooth crew-neck inner.'
     : style.id === 'psuedo-pleats' ? 'Drawstring waist. Open hems. Tucked Henleys lead.'
@@ -430,7 +432,9 @@ function renderSelectedPieces(): void {
     return `<figure data-selected-piece="${id}">${owned ? `<button class="piece-browse" data-browse-garment="${id}" aria-label="See all looks with ${name}" aria-pressed="${exploredGarment === id}" aria-controls="garment-looks-list" aria-describedby="garment-looks-count">${image}</button>` : image}<figcaption><strong>${name}</strong><span>${owned ? 'Owned piece' : 'Styling reference / not inventory'}</span></figcaption>${owned ? `<button class="remove-button" data-remove-piece="${id}" aria-label="Remove ${name} from selection">Remove<span class="remove-piece-name"> ${name}</span></button>` : ''}</figure>`;
   }).join('') : '<p class="selection-empty">Your chosen pieces will appear here.</p>';
   gallery.scrollTop = scrollTop;
-  document.querySelector('#selection-label')!.textContent = collectionSelection === undefined ? 'ON THE MODEL' : 'YOUR SELECTION';
+  document.querySelector('#selection-label')!.textContent = collectionSelection === undefined
+    ? outfitMode(look) === 'polo' && !hasOutfitArtwork(look) ? 'GARMENT REFERENCES' : 'ON THE MODEL'
+    : 'YOUR SELECTION';
   document.querySelector('#selection-count')!.textContent = `${ids.length} ${ids.length === 1 ? 'piece' : 'pieces'}`;
   document.querySelector<HTMLButtonElement>('#selection-clear')!.disabled = ids.length === 0;
   document.querySelector<HTMLElement>('#selection-restore')!.hidden = collectionSelection === undefined || match !== undefined;
@@ -514,6 +518,7 @@ function renderUncataloguedSelection(): void {
   const recipe = requestedLook ? boardForOutfit(requestedLook) : outfitBoardRecipes().find(recipe =>
     recipe.garmentIds.length === count && recipe.garmentIds.every(id => collectionSelection!.includes(id)));
   const unsupportedJoggers = !recipe && collectionSelection!.some(id => getGarment(id).model === 'cargo-jogger');
+  const unsupportedPolo = !recipe && collectionSelection!.some(id => getGarment(id).model === 'polo-shirt');
   document.querySelector('#selection-board')!.innerHTML = recipe
     ? `<div class="combination-visuals">${outfitQuickLook(recipe)}<div>${outfitBoard(recipe, id => tools?.photoFor(id))}</div></div>${outfitTemplateNote(recipe)}<p class="selection-board-note">Not a worn-fit image. ${recipe.images ? 'The existing AI model editorial takes priority over a template; it is a generated garment approximation, not exact fit or your likeness.' : 'A reused fictional model photograph, recoloured inside garment masks. Base fabric, geometry and pose remain approximate, not your likeness or exact fit.'} Garment references stay beside it.</p>` : '';
   const review = document.querySelector<HTMLButtonElement>('#review-combination')!;
@@ -521,7 +526,7 @@ function renderUncataloguedSelection(): void {
   if (recipe) review.dataset.reviewCombination = recipe.garmentIds.join('--');
   const ratingStatus = document.querySelector<HTMLElement>('#combination-rating-status')!;
   ratingStatus.hidden = !recipe;
-  ratingStatus.textContent = imageGenerationMessage(imageGenerationPolicy(recipe), recipe?.modelPreview?.status === 'graphic-product-only');
+  ratingStatus.textContent = imageGenerationMessage(imageGenerationPolicy(recipe), productOnlyMessage(recipe));
   const desk = document.querySelector<HTMLElement>('.outfit-desk')!;
   desk.dataset.mode = 'selection';
   desk.dataset.stylingStatus = 'uncatalogued';
@@ -544,7 +549,8 @@ function renderUncataloguedSelection(): void {
   document.querySelector<HTMLElement>('#combination-empty')!.hidden = false;
   document.querySelector('#combination-empty-title')!.textContent = complete ? 'Not in the catalogue. Yet.' : count ? 'Add another piece.' : 'Start with a piece.';
   document.querySelector('#combination-empty-message')!.textContent = complete
-    ? unsupportedJoggers ? 'These cargo joggers support Hoodie Fever or Sweatshirts, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
+    ? unsupportedPolo ? 'Choose one oversized polo with straight-fit jeans or pleated joggers, tucked or untucked. Cargo, carpenter jeans and layers are outside this style.'
+    : unsupportedJoggers ? 'These cargo joggers support Hoodie Fever or Sweatshirts, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
     : `This exact selection has no editorial preview. ${recipe ? 'Review the colour template and garment references, then rate the combination.' : 'No compatible colour template exists for these pieces.'} A compatible outfit can have an authored metadata-led score without a photograph. Export the selected pieces to request catalogue work. New AI images require a saved rating of 3/5 or higher; nothing is generated or uploaded here.`
     : 'Open Collection and choose the pieces you want together. Existing combinations will show their model image here.';
   document.querySelector<HTMLElement>('#export-combination')!.hidden = !complete;
@@ -574,7 +580,7 @@ function renderRecommendation(): void {
 
 function renderOutfit(): void {
   if (collectionSelection === undefined && !hasOutfitArtwork(preferences.outfit) && !preferences.outfit.outerId
-    && !['hoodie', 'sweatshirt', 'mandarin', 'colored-shirts'].includes(outfitMode(preferences.outfit)) && preferences.outfit.bottomId !== cargoDenim.id
+    && !['hoodie', 'sweatshirt', 'mandarin', 'colored-shirts', 'polo'].includes(outfitMode(preferences.outfit)) && preferences.outfit.bottomId !== cargoDenim.id
     && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(preferences.outfit.bottomId).model)) {
     collectionSelection = ownedPieces(preferences.outfit);
     requestedLook = preferences.outfit;
@@ -610,6 +616,7 @@ function renderOutfit(): void {
       : 'Smooth crew tucked. Outer open and untucked.'
     : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
     : mode === 'mandarin' ? 'Mandarin collar full sleeve shirt, standalone untucked only. Selected denim or Pleated Joggers; no cargo joggers or layers. Reused photographic construction and fit remain approximate.'
+    : mode === 'polo' ? `${outfitTuck(look) === 'untucked' ? 'Untucked' : 'Tucked'} standalone polo with ${getGarment(look.bottomId).name}.`
     : mode === 'colored-shirts' ? getGarment(look.topId).model === 'collared-shirt'
       ? look.topId === floralCollaredShirtId
         ? 'Business Casual: upright grey florals, full-length button placket and unrolled long sleeves. Tucked or untucked with plain, cargo or carpenter jeans. Your supplied shirt image is unchanged; no model photograph is shown.'
@@ -623,11 +630,14 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
   const preview = outfitPreviewFor(look);
   const recipe = preview.kind === 'template' ? preview.recipe : undefined;
-  document.querySelector('#look-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
+  const poloBoard = recipe?.modelPreview?.status === 'polo-product-only' ? recipe : undefined;
+  document.querySelector('#look-photo')!.innerHTML = poloBoard ? outfitBoard(poloBoard, id => tools?.photoFor(id), true)
+    : recipe ? outfitQuickLook(recipe)
     : preview.kind === 'editorial' ? photograph(preview.image,
       `Fictional ${mode === 'layered' ? 'layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"')
     : '<span class="image-failure" role="status">No registered photographic preview for this selection. The selected garment references remain available.</span>';
-  document.querySelector('#look-preview-context')!.innerHTML = recipe ? outfitTemplateNote(recipe) : '';
+  document.querySelector('#look-preview-context')!.innerHTML = poloBoard ? `<span class="template-construction-note">${poloBoard.modelPreview?.limits}</span>`
+    : recipe ? outfitTemplateNote(recipe) : '';
   updateWallpaper();
   updateStudio(document.querySelector<HTMLElement>('#look-scene')!, look);
   if (recipe) {
@@ -706,11 +716,12 @@ function renderStyle(style: FashionDirection, active: Outfit | undefined): void 
     const label = outfitLabel(outfit);
     const recipe = boardForOutfit(outfit);
     const editorial = hasOutfitArtwork(outfit);
+    const polo = recipe?.modelPreview?.status === 'polo-product-only' ? recipe.modelPreview : undefined;
     const picture = editorial
       ? photograph(outfitImage(outfit), `Fictional model editorial: ${label}.`, 'loading="lazy" width="600" height="800"')
-      : recipe ? outfitQuickLook(recipe, sleeves)
+      : polo ? garmentPhoto(outfit.topId) : recipe ? outfitQuickLook(recipe, sleeves)
       : '<span class="style-preview-pending" role="status">Model preview unavailable.</span>';
-    const note = !editorial && recipe ? outfitTemplateNote(recipe) : '';
+    const note = polo ? `<p>${polo.limits}</p>` : !editorial && recipe ? outfitTemplateNote(recipe) : '';
     const standalone = standaloneCosplayFor(outfit.topId);
     const sleeveNote = sleeves ? '<p>Straight and rolled sleeves use the same outfit and rating.</p>' : '';
     const planned = (style.plannedVariants ?? []).map(variant => `<p>${variant.note}</p>`).join('');
@@ -1106,8 +1117,14 @@ function imageGenerationPolicy(recipe?: OutfitBoardRecipe) {
     status, eligible: status === 'eligible', automaticGeneration: false };
 }
 
-function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>, productOnly = false): string {
-  if (productOnly) return 'Eepy uses a front-only garment thumbnail. No worn preview was requested; you can still rate and export the outfit.';
+function productOnlyMessage(recipe?: OutfitBoardRecipe): string | undefined {
+  const preview = recipe?.modelPreview;
+  if (preview?.status === 'graphic-product-only') return 'Eepy uses a front-only garment thumbnail. No worn preview was requested.';
+  if (preview?.status === 'polo-product-only') return preview.limits ?? undefined;
+}
+
+function imageGenerationMessage(policy: ReturnType<typeof imageGenerationPolicy>, productOnly?: string): string {
+  if (productOnly) return `${productOnly} You can still rate and export the outfit.`;
   if (policy.status === 'retired-styling') return 'Historical closed styling is retained for private recovery only, not eligible for new images. Current checked shackets are worn open over full sleeves.';
   if (policy.eligible) return `Your rating ${policy.personalRating}/5 meets the new AI-image threshold. Export remains a manual request; nothing is generated automatically.`;
   if (policy.status === 'below-threshold') return `Your rating ${policy.personalRating}/5 is below 3/5. Keep this colour template; new AI-image production is not eligible.`;
@@ -1120,7 +1137,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
     const base = combinationRequest(recipe?.garmentIds ?? collectionSelection ?? [],
       new URL(import.meta.env.BASE_URL, location.href).href, undefined, recipe?.outfit ?? requestedLook);
     const policy = imageGenerationPolicy(recipe);
-    const productOnly = recipe?.modelPreview?.status === 'graphic-product-only';
+    const productOnly = productOnlyMessage(recipe);
     const unavailable = recipe ? missingOliveCheckTemplate(recipe) : undefined;
     const photo = recipe && !recipe.images && !unavailable && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
     const request = { ...base, imageGeneration: policy,
@@ -1139,7 +1156,7 @@ function exportCombinationRequest(recipe: OutfitBoardRecipe | undefined, status:
       agentBrief: [
         'New AI-image production requires this exact combination’s current durable personal rating of 3/5 or higher and explicit production authority. Recheck stale ratings; ineligible requests are metadata/catalogue work only. Never erase existing editorials because of this prospective policy.',
         ...base.agentBrief.map((brief, index) => index === 1 && recipe
-          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${recipe.images ? 'Use the existing AI editorial instead of a template.' : recipe.cosplayId === 'ben-10-alien-force' ? 'Reuse the one owner-authorized unchanged Ben 10: Alien Force photograph for dark indigo cargo jeans and black cargo jeans, with no recolouring or additional image variants. Pictured black-denim geometry and colour are retained for dark-indigo selection; keep distinct ratings, boards and export keys. This item-specific reuse authority does not change the generic new-editorial production gate.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : productOnly ? 'Keep the front-only garment thumbnail; no worn preview was requested.' : 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
+          ? `Preserve the preview’s ordered garment IDs and hem: ${recipe.garmentIds.join(' / ')}; ${recipe.hem ?? 'inner tucked / outer untucked'}. ${recipe.images ? 'Use the existing AI editorial instead of a template.' : recipe.cosplayId === 'ben-10-alien-force' ? 'Reuse the one owner-authorized unchanged Ben 10: Alien Force photograph for dark indigo cargo jeans and black cargo jeans, with no recolouring or additional image variants. Pictured black-denim geometry and colour are retained for dark-indigo selection; keep distinct ratings, boards and export keys. This item-specific reuse authority does not change the generic new-editorial production gate.' : photo?.fixedPhotograph ? 'Reuse the unchanged shared photograph for both permitted black cargos; it retains jogger geometry, not evidence of the selected denim cut or worn fit.' : productOnly ?? 'The recoloured style photograph is an approximation, not evidence of worn fit.'}` : brief),
       ] };
     downloadJson(`valet-combination-${request.exportedAt.replace(/[:.]/g, '-')}.json`, request);
     status.setAttribute('role', 'status');

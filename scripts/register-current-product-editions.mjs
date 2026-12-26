@@ -3,6 +3,21 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export function fixedPoloProducts(root) {
+  return ['forest-polo', 'golf-green-polo', 'ivory-cyan-polo'].map(id => {
+    const { garment, product } = JSON.parse(readFileSync(resolve(root, 'src', 'polo-items', `${id}.json`), 'utf8'));
+    if (garment.id !== id || garment.model !== 'polo-shirt' || product.path !== `editorial/garments/polos-v1/${id}.png`) {
+      throw new Error(`Unknown approved polo product: ${id}`);
+    }
+    return {
+      id, revision: 'polos-v1', fixedPhotograph: true, layout: 'front-only',
+      method: 'Unchanged owner-supplied standalone polo PNG. No recolouring, pattern transfer, overlays or invented garment views.',
+      limits: 'Standalone product reference only. Size, fibre, actual fit and an unpictured rear view are not established.',
+      editions: { opaque: product, transparent: product, outlined: product },
+    };
+  });
+}
+
 export function registerCurrentProducts(root, garments, revisions, additions = new Set()) {
   const publicRoot = resolve(root, 'public');
   const sourceFor = garment => garment.sourceEdition ?? garment.generatedBlank ?? garment.editions.native ?? garment.editions.opaque ?? garment.editions.product;
@@ -104,11 +119,12 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
     if (!revisions.receipts.includes(receipt)) revisions.receipts.push(receipt);
   }
   const activeSolid = solid.filter(garment => revisions.assets[`garments/outlined/${garment.id}`]);
-  const all = [...graphic.garments, ...collared.garments, ...activeSolid];
+  const polo = fixedPoloProducts(root);
+  const all = [...graphic.garments, ...collared.garments, ...activeSolid, ...polo];
   const garments = activate ? activeSolid : target ? all.filter(garment => garment.id === target.slice('--only='.length)) : all;
   if (!garments.length) throw new Error(`Unknown current garment: ${target}`);
   const files = registerCurrentProducts(root, garments, revisions.assets,
-    new Set([...graphic.additions, ...(collared.additions ?? []), ...activeSolid.map(garment => garment.id)]));
+    new Set([...graphic.additions, ...(collared.additions ?? []), ...activeSolid.map(garment => garment.id), ...polo.map(garment => garment.id)]));
   if (activate) {
     const ending = revisionText.includes('\r\n') ? '\r\n' : '\n';
     writeFileSync(revisionPath, (JSON.stringify(revisions, null, 2) + '\n').replace(/\n/g, ending));

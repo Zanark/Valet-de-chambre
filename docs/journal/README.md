@@ -1,5 +1,13 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The polo gets its own lane
+
+The owner ruled out cargos and carpenter jeans before the first polo went
+in. Forest, Golf Green and Ivory Cyan keep the finished pictures the owner
+chose. The style opens on the tucked Golf Green and beige pleated example,
+with an elegant golfer at address in the overview. The actual choices stay
+with their garment references. See `vdc-oversized-polo-shirts` in the living manuscript.
+
 ## 26 December 2026 - The crop did not make it short-sleeved
 
 The olive shacket looked short only because the picture stopped at the sleeve

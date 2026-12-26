@@ -114,7 +114,8 @@ const ownedPickSupported = (look: Outfit) => !outfitUsesReference(look)
   && (hasOutfitArtwork(look) || ((getGarment(look.bottomId).model === 'carpenter-jeans'
     || getGarment(look.topId).model === 'graphic-tee'
     || wardrobe.some(g => g.model === 'graphic-tee' && look.shortSleeveColor === `owned-${g.id}`)
-    || getGarment(look.topId).model === 'mandarin-shirt' || getGarment(look.topId).model === 'collared-popover-shirt' || getGarment(look.topId).model === 'collared-shirt') && validOutfit(look)));
+    || getGarment(look.topId).model === 'mandarin-shirt' || getGarment(look.topId).model === 'collared-popover-shirt' || getGarment(look.topId).model === 'collared-shirt'
+    || getGarment(look.topId).model === 'polo-shirt') && validOutfit(look)));
 const ownedPickAliases = new Map(outfitCombinations().filter(ownedPickSupported)
   .map(look => [outfitKey(look), pickIdentity(look)]));
 const ownedPicks = [...new Map(outfitCombinations().filter(ownedPickSupported)

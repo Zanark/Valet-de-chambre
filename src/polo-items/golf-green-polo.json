@@ -1,0 +1,19 @@
+{
+  "garment": {
+    "id": "golf-green-polo",
+    "name": "Golf Green",
+    "category": "top",
+    "model": "polo-shirt",
+    "neckline": "spread",
+    "size": null,
+    "color": "#9a8e74",
+    "family": "olive",
+    "detail": "Muted olive/khaki body · Oversized polo with short sleeves and a short button placket · Darker olive spread collar and cuff bands with warm-white tipping"
+  },
+  "product": {
+    "path": "editorial/garments/polos-v1/golf-green-polo.png",
+    "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1",
+    "width": 864,
+    "height": 1152
+  }
+}

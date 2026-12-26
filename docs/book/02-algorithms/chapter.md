@@ -230,6 +230,21 @@ maps only these exact new labels to their historical equivalents for hashing.
 Displayed names stay new, while a real colour or construction change still
 invalidates an assessment. [S264]
 
+### A shared Bottom picker need not allow the same trousers for every style
+
+Oversized Polo Shirts uses the same Top and Bottom controls as the other
+standalone styles. The compatible bottoms come from the polo rule, not
+from the fact that their cards sit on the same screen. Three straight-fit
+jeans and six pleated joggers give nine bottoms per polo. Add two hems and
+three polos, and there are 54 exact outfits but only 27 ordered pairs. The
+golf overview teaches the tucked Golf Green example without becoming a
+model preview for its neighbours. [S268]
+
+**Changed-condition retry:** replace the beige pleated joggers with a cargo
+pair. The board does not offer a supported polo recipe, and the same rule
+rejects it when read from storage. Choose straight-fit jeans instead and
+the current hem can stay selected. Neither change alters the product image.
+
 ### Two-sided products do not double the outfit identity
 
 The real reviewed packet later exposed a second identity boundary. Each tee

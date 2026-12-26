@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v248-olive-ribbed-shacket",
+  "edition": "v249-oversized-polo-shirts",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T08:19:58.799+05:30",
-  "scopeNote": "Living source records the olive ribbed shacket's request and product review on 26 December 2026. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T08:55:51.258+05:30",
+  "scopeNote": "Living source records the Oversized Polo Shirts setup and the golf-course overview on 26 December 2026. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "oversized-polo-shirts",
+      "path": "TODO/161_OVERSIZED_POLO_SHIRTS.todo",
+      "description": "Owner's three finished product references, compatible trouser and hem rules, and scope of the golf style overview."
+    },
     {
       "id": "olive-ribbed-shacket",
       "path": "TODO/160_OLIVE_RIBBED_SHACKET.todo",
@@ -1176,6 +1181,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-oversized-polo-shirts"],
+      "locator": "Owner instruction, product evidence and exact pairing limits",
+      "note": "The scene belongs only to the style overview. Preserve the 54 exact apparel variants and do not infer a new worn editorial, body fit or human acceptance.",
+      "sourceId": "oversized-polo-shirts"
+    },
     {
       "entryIds": ["vdc-olive-ribbed-shacket"],
       "locator": "Owner's construction correction, acceptance criteria and outer-mask finding",
@@ -3172,6 +3183,20 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-oversized-polo-shirts",
+      "when": "2026-12-26T08:40:45.410+05:30",
+      "heading": "The polo gets its own lane",
+      "paragraphs": [
+        "The owner was specific about the trousers: straight-fit denim or pleated joggers, not cargos or carpenter jeans. Either hem was fair game. Forest's pale foliage and textured cloth already showed clearly in the finished image, so it stayed a separate product photograph rather than becoming a pattern stretched over another model. The Golf Green and Ivory Cyan pictures stayed unchanged too.",
+        "The style card got a different job. Its golfer stands ready to take the shot, wearing Golf Green tucked into beige pleated joggers. That one image explains the style without pretending to show all 54 combinations. Changing a hem or trousers still gives an exact outfit to rate and export, with the original garment images beside the choice."
+      ],
+      "evidence": [{"sourceId": "oversized-polo-shirts", "locator": "Owner instruction, product evidence and exact pairing limits"}],
+      "capabilities": [
+        {"state": "verified", "text": "The three finished product images match their source bytes. The catalogue distinguishes 27 garment pairs and 54 exact hems."},
+        {"state": "limited", "text": "The generated golf photograph is a style overview only. No worn polo editorial, new frozen PDF, or public-site result is implied."}
+      ]
+    },
     {
       "id": "vdc-olive-ribbed-shacket",
       "when": "2026-12-26T08:11:36.034+05:30",

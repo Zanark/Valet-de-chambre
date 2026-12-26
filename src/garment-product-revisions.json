@@ -683,6 +683,42 @@
     "garments/outlined/olive-ribbed-shacket": {
       "path": "editorial/garments/outlined/olive-ribbed-shacket.webp",
       "sha256": "402639325293263fe68ffbcced8345471382af89f385530fa3baffb63438b247"
+    },
+    "garments/forest-polo": {
+      "path": "editorial/garments/polos-v1/forest-polo.png",
+      "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700"
+    },
+    "garments/transparent/forest-polo": {
+      "path": "editorial/garments/polos-v1/forest-polo.png",
+      "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700"
+    },
+    "garments/outlined/forest-polo": {
+      "path": "editorial/garments/polos-v1/forest-polo.png",
+      "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700"
+    },
+    "garments/golf-green-polo": {
+      "path": "editorial/garments/polos-v1/golf-green-polo.png",
+      "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1"
+    },
+    "garments/transparent/golf-green-polo": {
+      "path": "editorial/garments/polos-v1/golf-green-polo.png",
+      "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1"
+    },
+    "garments/outlined/golf-green-polo": {
+      "path": "editorial/garments/polos-v1/golf-green-polo.png",
+      "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1"
+    },
+    "garments/ivory-cyan-polo": {
+      "path": "editorial/garments/polos-v1/ivory-cyan-polo.png",
+      "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
+    },
+    "garments/transparent/ivory-cyan-polo": {
+      "path": "editorial/garments/polos-v1/ivory-cyan-polo.png",
+      "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
+    },
+    "garments/outlined/ivory-cyan-polo": {
+      "path": "editorial/garments/polos-v1/ivory-cyan-polo.png",
+      "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
     }
   },
   "receipts": [
@@ -704,6 +740,9 @@
     "src/graphic-tees-ironed-products.json",
     "src/graphic-tees-sticker-products.json",
     "public/editorial/garments/solid-oversized-v1/manifest.json",
-    "public/editorial/garments/sources/olive-ribbed-shacket-v1.json"
+    "public/editorial/garments/sources/olive-ribbed-shacket-v1.json",
+    "src/polo-items/forest-polo.json",
+    "src/polo-items/golf-green-polo.json",
+    "src/polo-items/ivory-cyan-polo.json"
   ]
 }

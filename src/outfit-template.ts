@@ -23,6 +23,7 @@ import { solidOversizedTee } from './solid-oversized-tees';
 import ringerMasks from './solid-ringer-masks.json' with { type: 'json' };
 import { oliveRibbedPreviewLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import ribbedShacketMasks from './olive-ribbed-shacket-masks.json' with { type: 'json' };
+import { poloPreviewMetadata } from './polo-data';
 
 type ContrastTrim = { role: 'top' | 'outer'; path: string; sha256: string; color: string };
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
@@ -50,7 +51,7 @@ export function setCheckedShacketSleeves(garmentId: string, sleeves: 'straight' 
 }
 
 export function photographicPreviewPending(recipe: OutfitVariant): boolean {
-  return graphicTeePreviewPending(recipe) || fullButtonCollaredPreviewPending(recipe)
+  return Boolean(poloPreviewMetadata(recipe)) || graphicTeePreviewPending(recipe) || fullButtonCollaredPreviewPending(recipe)
     || getGarment(recipe.garmentIds[0]).model === 'stitched-top' && recipe.hem === 'tucked';
 }
 
@@ -96,6 +97,7 @@ function resolvedPhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 
 }
 
 function stylePhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
+  if (recipe.mode === 'polo') throw new Error('No qualified worn polo preview. Use the approved standalone garment references.');
   if (graphicTeePreviewPending(recipe)) throw new Error(graphicTeePreviewIssue(recipe)!);
   const top = getGarment(recipe.garmentIds[0]);
   const graphicRoute = graphicTeeTemplateRoute(recipe);
@@ -278,6 +280,8 @@ export function missingOliveCheckTemplate(recipe: OutfitVariant): string | undef
 }
 
 export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
+  const polo = poloPreviewMetadata(recipe);
+  if (polo) return `<span class="style-preview-pending" role="status"><strong>Garment references only.</strong><small>${polo.limits}</small></span>`;
   if (graphicTeePreviewPending(recipe)) {
     return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${graphicTeePreviewIssue(recipe)}</small></span>`;
   }
@@ -298,7 +302,7 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
 }
 
 export function outfitTemplateNote(recipe: OutfitVariant): string {
-  if (recipe.images) return '';
+  if (recipe.images || poloPreviewMetadata(recipe)) return '';
   if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewIssue(recipe)}</span>`;
   if (graphicTeeTemplateRoute(recipe)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
   if (fullButtonCollaredPreviewPending(recipe)) return `<span class="template-construction-note">${collaredPreviewLimit(recipe.garmentIds[0])}</span>`;

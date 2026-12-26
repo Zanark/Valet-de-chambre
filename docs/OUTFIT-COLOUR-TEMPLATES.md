@@ -152,6 +152,14 @@ Konoha Leaf print stays fixed. Recolouring does not reconstruct the
 selected shacket's rib spacing, pockets, buttons or cuffs. The two special
 checked shacket restrictions remain unchanged.
 
+**Oversized Polo Shirts** accepts one polo and one pair of straight-fit jeans
+or pleated joggers, with both hems. Forest Polo, Golf Green and Ivory Cyan
+use their distinct, unchanged owner-supplied photographs. Forest's foliage
+stays on its standalone product; it is not transferred onto a model. The
+golf-course image shows tucked Golf Green with beige pleated joggers and
+belongs to the style overview only. It is not substituted as a worn photo
+for any of the 54 exact variants.
+
 The Grey floral collared shirt is a product-only exception in Business Casual.
 Collection, selected pieces, garment boards and export references resolve to
 the same owner-approved 864 × 1152 PNG, including its opaque studio background.

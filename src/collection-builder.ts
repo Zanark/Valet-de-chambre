@@ -10,12 +10,12 @@ import { blueIvoryCheckId } from './blue-ivory-check';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { collaredShirtIds } from './collared-shirts-data';
-import { collaredShirtProductReferenceKind, fullButtonCollaredPreviewMetadata } from './collared-shirts-preview';
+import { collaredShirtProductReferenceKind } from './collared-shirts-preview';
 import { isGraphicTeeSelection, graphicTeeIds } from './graphic-tees-data';
-import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
 import { solidOversizedTee, solidOversizedTeeIn } from './solid-oversized-tees';
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
+import { poloProductFor } from './polo-data';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
@@ -26,7 +26,7 @@ for (const outfit of ownedLooks) {
   if (!(hasOutfitArtwork(outfit) || isGraphicTeeSelection(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
     || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id || outfit.bottomId === deepBlackJeansId
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
-    || solidOversizedTeeIn(outfit) || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
+    || solidOversizedTeeIn(outfit) || poloProductFor(outfit.topId) || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
   const group = matchableSets.get(key) ?? [];
   group.push(outfit);
@@ -122,6 +122,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
             kind: graphicTeeIds.has(garment.id)
               ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
               : garment.id === oliveRibbedShacketId ? oliveRibbedProductLimits
+              : poloProductFor(garment.id) ? 'Unchanged owner-supplied standalone product image. No pattern transfer, layered or worn preview; size and fit are unknown.'
               : solidOversizedTee(garment.id) ? 'Recoloured, realistic garment-only product approximation from the prepared photo, not an actual garment photograph.'
               : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind(garment.id) : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
           },
@@ -129,7 +130,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       }),
     },
     assessment: styling ? fashionReviewIfAvailable(styling) : null,
-    modelPreview: recipe ? graphicTeePreviewMetadata(recipe) ?? fullButtonCollaredPreviewMetadata(recipe) : null,
+    modelPreview: recipe?.modelPreview ?? null,
     template: template ? {
       style: template.family, sourcePhoto: template.photo, sourceSHA256: template.sha256,
       masks: template.masks, garmentIds: recipe!.garmentIds, hem: recipe!.hem,

@@ -1,0 +1,19 @@
+{
+  "garment": {
+    "id": "forest-polo",
+    "name": "Forest Polo",
+    "category": "top",
+    "model": "polo-shirt",
+    "neckline": "spread",
+    "size": null,
+    "color": "#939a87",
+    "family": "green",
+    "detail": "Oversized polo · Pale cream base with a sage botanical pattern · Visibly textured cloth · Short sleeves · Spread collar and short button placket · Contrast trim at collar and cuffs"
+  },
+  "product": {
+    "path": "editorial/garments/polos-v1/forest-polo.png",
+    "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700",
+    "width": 864,
+    "height": 1152
+  }
+}

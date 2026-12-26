@@ -1,0 +1,16 @@
+{
+  "scope": "Generated style overview only; deliberately not an exact outfit editorial, reusable model base, product image or inventory record.",
+  "sourceSHA256": "8d7dee584fc77128e3b5f21835fe5e37d8e56e1f1304f3304791c1651291dc6b",
+  "encodedSHA256": "d5079e844b61693ffb0c6063eda6c4d723a1a0cd209d39899bea97476079707c",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "path": "public/editorial/styles/oversized-polos-golf-v1.webp",
+  "requestedStyle": "Tucked Golf Green with beige pleated joggers, elegant at address on a golf course.",
+  "references": {
+    "golfGreenSHA256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1",
+    "beigePleatedSHA256": "f2252bf9c51c3ae435c7b07f57c4ad8c9776911e0523369ed992ce3c5594bea6"
+  },
+  "review": "Original image checked for the olive contrast-trim polo, tucked waist, beige open hems with pleats, full face and shoes, plausible pose, golf iron and ball. No apparel sizing, exact fit, human acceptance or pose uniqueness claim."
+}

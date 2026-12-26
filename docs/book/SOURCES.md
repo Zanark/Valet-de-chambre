@@ -1013,6 +1013,13 @@ registered outer mask for each of the 247 new exact choices. The default
 navy artwork does not change. `TODO/160_OLIVE_RIBBED_SHACKET.todo` records
 product and preview limits, qualification and delivery evidence.
 
+**S268 - Polo pairing rules and a style-only golf photograph (26 December 2026).**
+`src/polo-data.ts`, `poloCombinations` in `src/wardrobe.ts`, and
+`src/style-selection.ts` join 27 ordered pairs and 54 exact variants to one
+style. The three product records preserve approved PNG bytes. The separately
+registered golf image is not an exact editorial, mask base or inventory
+item. `TODO/161_OVERSIZED_POLO_SHIRTS.todo` records the scope and checks.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

@@ -549,6 +549,27 @@
       "width": 600,
       "height": 800,
       "method": "Owner-supplied front photograph rotated and cut out locally. The torso and visible sleeves are photographic. Only the missing sleeve ends and cuff bands were reconstructed using visible sleeve fabric and approximate cuff geometry. Exact cuffs, fibre and fit are unknown."
+    },
+    {
+      "path": "../polos-v1/forest-polo.png",
+      "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700",
+      "width": 864,
+      "height": 1152,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../polos-v1/golf-green-polo.png",
+      "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1",
+      "width": 864,
+      "height": 1152,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../polos-v1/ivory-cyan-polo.png",
+      "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c",
+      "width": 864,
+      "height": 1152,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
     }
   ],
   "garments": [
@@ -2209,6 +2230,48 @@
       "sourceSHA256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347",
       "opaqueSourceSHA256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a",
       "method": "Owner-supplied front photograph rotated and cut out locally. The torso and visible sleeves are photographic. Only the missing sleeve ends and cuff bands were reconstructed using visible sleeve fabric and approximate cuff geometry. Exact cuffs, fibre and fit are unknown."
+    },
+    {
+      "id": "forest-polo",
+      "revision": "polos-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "method": "Unchanged owner-supplied standalone polo PNG. No recolouring, pattern transfer, overlays or invented garment views.",
+      "limits": "Standalone product reference only. Size, fibre, actual fit and an unpictured rear view are not established.",
+      "path": "../polos-v1/forest-polo.png",
+      "sha256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700",
+      "width": 864,
+      "height": 1152,
+      "source": "../polos-v1/forest-polo.png",
+      "sourceSHA256": "19a7b38df8eeaef11b11ab8d60d3cec9d8a4251929797c04a5911317a792f700"
+    },
+    {
+      "id": "golf-green-polo",
+      "revision": "polos-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "method": "Unchanged owner-supplied standalone polo PNG. No recolouring, pattern transfer, overlays or invented garment views.",
+      "limits": "Standalone product reference only. Size, fibre, actual fit and an unpictured rear view are not established.",
+      "path": "../polos-v1/golf-green-polo.png",
+      "sha256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1",
+      "width": 864,
+      "height": 1152,
+      "source": "../polos-v1/golf-green-polo.png",
+      "sourceSHA256": "3d2ac6089f5b58cbac138cf4d6c6429c10ea14cad6e194ff5225d55949f602c1"
+    },
+    {
+      "id": "ivory-cyan-polo",
+      "revision": "polos-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "method": "Unchanged owner-supplied standalone polo PNG. No recolouring, pattern transfer, overlays or invented garment views.",
+      "limits": "Standalone product reference only. Size, fibre, actual fit and an unpictured rear view are not established.",
+      "path": "../polos-v1/ivory-cyan-polo.png",
+      "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c",
+      "width": 864,
+      "height": 1152,
+      "source": "../polos-v1/ivory-cyan-polo.png",
+      "sourceSHA256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c"
     }
   ],
   "visualReview": {

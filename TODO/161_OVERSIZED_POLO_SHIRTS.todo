@@ -1,0 +1,24 @@
+# Add Oversized Polo Shirts
+
+Status: IN_PROGRESS
+Milestone: The three owner-supplied polos and golf-course style thumbnail are qualified locally. The exact build, all 258 domain tests and all three polo browser journeys passed. Scoring and live deployment remain separate.
+Dependencies: The three approved finished garment images, owned straight-fit jeans and pleated joggers, and the existing garment-board and saved-rating routes.
+Purpose: Add one simple polo style with Forest Polo, Golf Green and Ivory Cyan. Keep product photos separate from the golf overview and individual outfit previews.
+Tasks:
+- [x] Run three separate polo onboarding tasks and verify the supplied finished images are unchanged.
+- [x] Add one style with Top, Bottom and the two hem choices; reject cargo, carpenter and layered outfits.
+- [x] Produce the style-only golf image: an elegant fictional golfer at address in tucked Golf Green and beige pleated joggers.
+- [x] Qualify the exact pieces, hems, restricted bottom choices, rating identities, photo routes and both exports.
+- [ ] Record the eligible source push in the private receipt. Do not monitor Snapshot.
+Acceptance criteria:
+- The finished Forest Polo photograph stays standalone. Its visible botanical pattern is never recreated, overlaid or recoloured. Golf Green and Ivory Cyan use their own unchanged finished product photographs.
+- The three polos may be tucked or untucked with the three owned straight-fit jeans and six pleated joggers. No cargo, carpenter, or layered constructions appear.
+- All 27 ordered pairs and 54 exact hems have independent identities, boards, ratings and exports. The golf scene is visible only as style overview art, not as the exact worn preview for Golf Green or another pair.
+- Fashion Scoring remains independent. No earlier rating, score, dedicated editorial, or garment identity is changed.
+Completion evidence: The three supplied PNGs decode at 864 × 1152, remain opaque and hash-match their authorized source. The style image shows the requested Golf Green contrast trim, tucked waist, beige open-hem pleats, full face and shoes, club and ball. All 9,136 earlier private keys and 57 dedicated editorials are preserved. The Scoring planner identifies all 54 new keys; it did not run or publish assessments.
+Completion log:
+- 2026-12-26T08:40:45.410+05:30 - The owner requests a new Oversized Polo Shirts family, three separate tasks, the supplied finished images, both hems and an elegant golf-course thumbnail.
+- 2026-12-26 - The three product tasks retain the approved bytes. A new style overview is rendered once; no worn outfit editorial or Forest pattern transfer is made.
+- 2026-12-26 - An initial test expected the old standalone count, and the phone fixture waited on an offscreen lazy image. The corrected checks include the 27 new pairs and bring the picture into view before decoding. The exact production build, 258 domain tests and all three exact polo browser journeys pass without changing test deadlines.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/160

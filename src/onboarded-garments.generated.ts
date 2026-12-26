@@ -20,10 +20,12 @@ import { collaredShirtEntries } from './collared-shirts-data';
 import { graphicTeeEntries } from './graphic-tees-data';
 import { solidOversizedEntries } from './solid-oversized-tees';
 import { oliveRibbedShacketEntry } from './olive-ribbed-shacket-data';
+import { poloEntries } from './polo-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
   ...graphicTeeEntries,
   ...solidOversizedEntries,
+  ...poloEntries,
   ...deepBlackJeansEntries,
   ...sandJoggerEntries,
   ...deepBlackCarpenterEntries,

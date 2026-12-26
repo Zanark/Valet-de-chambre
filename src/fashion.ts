@@ -1,4 +1,4 @@
-import { coloredShirtBottoms, coloredShirtTops, getGarment, hoodieBottoms, hoodieTops, mandarinBottoms, mandarinTops, oliveCheckGarment, oliveCheckInners, outfitMode, outfitUsesReference, shacketInnersFor, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
+import { coloredShirtBottoms, coloredShirtTops, getGarment, hoodieBottoms, hoodieTops, mandarinBottoms, mandarinTops, oliveCheckGarment, oliveCheckInners, outfitMode, outfitUsesReference, poloBottoms, poloTops, shacketInnersFor, shacketOuters, sweatshirtBottoms, sweatshirtTops, validOutfit, wardrobe, type Outfit } from './wardrobe';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import mandarinStyle from './mandarin-style.json' with { type: 'json' };
 import coloredShirtsStyle from './colored-shirts-style.json' with { type: 'json' };
@@ -14,6 +14,7 @@ import { carpenterJeansIds } from './carpenter-jeans-data';
 import { konohaLeafId } from './konoha-leaf-data';
 import { blueIvoryCheckId, blueIvoryBottom, blueIvoryInner } from './blue-ivory-check';
 import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, isGraphicTeeSelection, graphicTeesOverviewArt } from './graphic-tees-data';
+import { golfGreenPoloId, poloOverview, poloStyleId, poloStyleName } from './polo-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
 export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans';
@@ -52,6 +53,7 @@ function shirtsFor(outfit: Outfit) {
   if (top.model === 'hoodie') return hoodieTops();
   if (top.model === 'sweatshirt') return sweatshirtTops();
   if (top.model === 'mandarin-shirt') return mandarinTops();
+  if (top.model === 'polo-shirt') return poloTops();
   if (['collared-popover-shirt', 'collared-shirt'].includes(top.model)) return coloredShirtTops();
   return wardrobe.filter(garment => garment.category === 'top' && garment.model === top.model
     && !cosplayGarmentIds.has(garment.id)
@@ -71,6 +73,7 @@ export function fashionShirts(style: FashionDirection) {
 
 export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
   if (style.id === 'graphic-tees') return wardrobe.filter(g => g.model === kind && graphicTeeBottomAllowed(g));
+  if (style.id === poloStyleId) return poloBottoms().filter(bottom => bottom.model === kind);
   if (style.id === 'blue-ivory-checked-shirt') return wardrobe.filter(blueIvoryBottom).filter(bottom => bottom.model === kind);
   if (style.id.startsWith('olive-check-')) return wardrobe.filter(bottom => bottom.model === kind
     && oliveCheckStyle.bottomIds.includes(bottom.id));
@@ -233,6 +236,15 @@ export const fashionDirections: FashionDirection[] = [
         outfit: { topId: look.garmentId, bottomId: look.defaultBottomId } }))],
   },
   ...blueIvoryDirections,
+  { id: poloStyleId, name: poloStyleName,
+    note: 'One polo, tucked or untucked, with straight-fit jeans or pleated joggers. No cargo, carpenter or layered looks.',
+    overviewOutfit: { topId: golfGreenPoloId, bottomId: 'beige-pleated-joggers' },
+    overviewArt: poloOverview,
+    variants: [
+      { id: 'polo-pleated', name: 'Pleated joggers', outfit: { topId: golfGreenPoloId, bottomId: 'beige-pleated-joggers' } },
+      { id: 'polo-denim', name: 'Straight-fit jeans', outfit: { topId: golfGreenPoloId, bottomId: 'blue-jeans' } },
+    ],
+  },
   { id: 'graphic-tees', name: 'Graphic Tees',
     note: 'Oversized printed half sleeves, always untucked. Wear alone or over crew full sleeves.',
     overviewArt: graphicTeesOverviewArt,
@@ -247,6 +259,13 @@ export const fashionDirections: FashionDirection[] = [
 ];
 
 export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer: GalleryOuter = 'charcoal', bottomId = variant.outfit.bottomId, shirtId?: string): Outfit {
+  if (getGarment(variant.outfit.topId).model === 'polo-shirt') {
+    const outfit: Outfit = { topId: shirtId ?? variant.outfit.topId, bottomId, ...(untucked ? { tuck: 'untucked' } : {}) };
+    if (!poloTops().some(top => top.id === outfit.topId) || !validOutfit(outfit)) {
+      throw new Error('Choose a standalone owned polo and straight-fit jeans or pleated joggers.');
+    }
+    return outfit;
+  }
   const graphicOuter = [...graphicTeeIds].some(id => outer === `owned-${id}`);
   if (isGraphicTeeSelection(variant.outfit) || variant.outfit.layered && graphicOuter) {
     if (trouserKind(bottomId) !== trouserKind(variant.outfit.bottomId)) throw new Error('Keep the selected trouser type.');

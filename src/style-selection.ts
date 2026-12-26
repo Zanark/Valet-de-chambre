@@ -2,6 +2,7 @@ import { fashionDirections, fashionOutfit, type FashionVariant } from './fashion
 import { isGraphicTeeSelection } from './graphic-tees-data';
 import { outfitCatalogue } from './outfit-catalogue';
 import { standaloneCosplayFor } from './standalone-cosplay';
+import { poloStyleId } from './polo-data';
 import { getGarment, isCosplayOutfit, outfitKey, outfitMode, validOutfit, type Outfit } from './wardrobe';
 
 export const styleFamilies = fashionDirections.filter(style => !style.familyId);
@@ -29,6 +30,7 @@ function styleIds(outfit: Outfit): string[] {
     case 'sweatshirt': return bottom.model === 'pleated-jogger' ? ['sweatshirts', 'psuedo-pleats'] : ['sweatshirts'];
     case 'mandarin': return ['mandarin-collar'];
     case 'colored-shirts': return ['colored-shirts'];
+    case 'polo': return [poloStyleId];
     default: return [];
   }
 }

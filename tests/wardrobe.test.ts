@@ -50,6 +50,7 @@ import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-strai
 import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
 import { expectEepyProductOnly, expectEepyProductOnlyExport, isEepyProductOnly } from './eepy-product-only';
 import { solidOversizedTeeIn } from '../src/solid-oversized-tees';
+import { poloProductFor, poloStyleName } from '../src/polo-data';
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
 import solidTeeProducts from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
 import { collaredShirtEntries, collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
@@ -1009,6 +1010,12 @@ describe('one garment combination with hem variants', () => {
     const unavailable: string[] = [];
     for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
       if (expectEepyProductOnly(recipe)) continue;
+      if (poloProductFor(recipe.garmentIds[0])) {
+        expect(recipe).toMatchObject({ supportedByApp: true, images: null, modelPreview: { status: 'polo-product-only', sourcePhoto: null } });
+        expect(outfitTemplate(recipe)).toContain('Garment references only.');
+        expect(() => photoTemplateFor(recipe)).toThrow('No qualified worn polo preview');
+        continue;
+      }
       if (photographicPreviewPending(recipe)) {
         if (collaredShirtIds.includes(recipe.garmentIds[0])) {
           expect(recipe.supportedByApp).toBe(true);
@@ -1425,6 +1432,18 @@ describe('realistic garment-only product assets', () => {
     }
     expect(request.selection.pieces.map(piece => piece.id).sort()).toEqual(sortedIds);
     for (const piece of request.selection.pieces) {
+      const polo = poloProductFor(piece.id);
+      if (polo) {
+        for (const [directory, current] of [[root, manifest], [new URL('transparent/', root), cutouts], [new URL('outlined/', root), outlined]] as const) {
+          const record = current.garments.find((row: { id: string }) => row.id === piece.id);
+          if (!record) throw new Error(`Missing registered polo: ${piece.id}`);
+          expect(record).toMatchObject({ sha256: polo.sha256, sourceSHA256: polo.sha256, width: 864, height: 1152, fixedPhotograph: true });
+          expect(new URL(record.path, directory).href).toBe(new URL(`../public/${polo.path}`, import.meta.url).href);
+          expect(createHash('sha256').update(readFileSync(new URL(record.path, directory))).digest('hex')).toBe(polo.sha256);
+        }
+        expect(piece.reference).toMatchObject({ repositoryPath: `public/${polo.path}`, revision: polo.sha256.slice(0, 12) });
+        continue;
+      }
       const entry = manifest.garments.find(image => image.id === piece.id)!;
       const cutout = cutouts.garments.find(image => image.id === piece.id)!;
       const outline = outlined.garments.find(image => image.id === piece.id)!;
@@ -1621,7 +1640,7 @@ describe('trouser type and exact colour', () => {
     expect(hasOutfitArtwork(fashionOutfit(fashionDirections[0].variants[1], false, 'cloud-white'))).toBe(true);
     const candidates = todayPickCandidates(initialLife());
     expect(candidates.filter(look => !carpenterJeansIds.has(look.bottomId)
-      && !['colored-shirts', 'mandarin'].includes(outfitMode(look))
+      && !['colored-shirts', 'mandarin', 'polo'].includes(outfitMode(look))
       && !outfitGarmentIds(look).some(id => graphicTeeIds.has(id))).every(hasOutfitArtwork)).toBe(true);
     const graphics = candidates.filter(look => outfitGarmentIds(look).some(id => graphicTeeIds.has(id)));
     expect(graphics.map(outfitKey).sort())
@@ -1778,8 +1797,8 @@ describe('owned inventory and pairings', () => {
     }
     const owned = ownedCombinations();
     expect(owned.filter(look => !outfitGarmentIds(look).some(id => graphicTeeIds.has(id))))
-      .toHaveLength((wardrobeCounts.tops - graphicTeeIds.size - wardrobeCounts.restrictedTops - wardrobeCounts.hoodies - wardrobeCounts.sweatshirts - wardrobeCounts.standaloneHoodies - wardrobeCounts.stitchedTops - wardrobeCounts.coloredShirts - wardrobeCounts.mandarinShirts) * wardrobeCounts.ordinaryBottoms
-      + wardrobeCounts.hoodieLooks + wardrobeCounts.sweatshirtLooks + wardrobeCounts.carpenters * carpenterOuters().length + wardrobeCounts.coloredShirtGroups + wardrobeCounts.mandarinLooks + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0));
+      .toHaveLength((wardrobeCounts.tops - graphicTeeIds.size - wardrobeCounts.restrictedTops - wardrobeCounts.hoodies - wardrobeCounts.sweatshirts - wardrobeCounts.standaloneHoodies - wardrobeCounts.stitchedTops - wardrobeCounts.coloredShirts - wardrobeCounts.mandarinShirts - wardrobeCounts.poloShirts) * wardrobeCounts.ordinaryBottoms
+      + wardrobeCounts.hoodieLooks + wardrobeCounts.sweatshirtLooks + wardrobeCounts.carpenters * carpenterOuters().length + wardrobeCounts.coloredShirtGroups + wardrobeCounts.mandarinLooks + wardrobeCounts.poloGroups + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0));
     expect(owned.filter(look => outfitGarmentIds(look).some(id => graphicTeeIds.has(id))).map(outfitKey).sort())
       .toEqual(graphicTeeEntries.flatMap(entry => [
         ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
@@ -1962,6 +1981,7 @@ describe('owned inventory and pairings', () => {
       ...(wardrobeCounts.coloredShirts ? ['Business Casual'] : []), ...(wardrobeCounts.mandarinShirts ? [mandarinStyle.name] : []),
       'Psuedo Pleats', 'Carpenter jeans', 'Cosplay',
       ...(wardrobe.some(garment => garment.id === blueIvoryCheckId) ? ['Blue / ivory checked shacket'] : []),
+      poloStyleName,
       graphicTeesContract.name]);
     expect(fashionDirections.at(-1)?.id).toBe(graphicTeesContract.styleId);
     const graphics = fashionDirections.find(direction => direction.id === graphicTeesContract.styleId)!;
@@ -2347,7 +2367,8 @@ describe('Copilot-authored fashion reviews', () => {
     expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
     expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
     for (const look of looks) {
-      const deferred = actionPending.has(outfitKey(look)) || Boolean(solidOversizedTeeIn(look)) || look.outerId === oliveRibbedShacketId;
+      const deferred = actionPending.has(outfitKey(look)) || Boolean(solidOversizedTeeIn(look)) || look.outerId === oliveRibbedShacketId
+        || Boolean(poloProductFor(look.topId));
       const review = deferred ? fashionReviewIfAvailable(look) : fashionReview(look);
       if (deferred) {
         expect(fashionReviewIfAvailable(look, false)).toBeNull();

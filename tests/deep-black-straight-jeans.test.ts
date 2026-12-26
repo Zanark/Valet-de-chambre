@@ -19,6 +19,7 @@ import { konohaLeafId } from '../src/konoha-leaf-data';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
 import { oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
 import shackets from '../src/shacket-style.json' with { type: 'json' };
+import { poloItems, poloProductFor } from '../src/polo-data';
 
 describe('deep-black plain relaxed straight jeans', () => {
   const bottomId = deepBlackJeansId;
@@ -33,7 +34,7 @@ describe('deep-black plain relaxed straight jeans', () => {
 
   it('joins exact owned hems/layers without borrowing cargo identities, reviews or historical references', () => {
     const allLooks = outfitCombinations().filter(look => look.bottomId === deepBlackJeansId);
-    const earlierNonGraphic = allLooks.filter(look => !solidOversizedTeeIn(look) && look.outerId !== oliveRibbedShacketId
+    const earlierNonGraphic = allLooks.filter(look => !solidOversizedTeeIn(look) && look.outerId !== oliveRibbedShacketId && !poloProductFor(look.topId)
       && ![look.topId, look.shortSleeveColor?.replace(/^owned-/, '')].some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
     const looks = earlierNonGraphic.filter(look => !collaredShirtIds.includes(look.topId));
     expect(wardrobe.filter(garment => garment.id === deepBlackJeansId)).toHaveLength(1);
@@ -52,9 +53,10 @@ describe('deep-black plain relaxed straight jeans', () => {
       ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
     ]).filter(key => key.split('--')[1] === deepBlackJeansId);
     const ribbedKeys = [...shackets.innerIds, konohaLeafId].map(topId => `${topId}--${bottomId}--outer-${oliveRibbedShacketId}`);
-    expect(allLooks.map(outfitKey).sort()).toEqual([...earlierKeys, ...graphicKeys, ...solidTeeKeys, ...ribbedKeys].sort());
+    const poloKeys = poloItems.flatMap(({ garment }) => [`${garment.id}--${bottomId}`, `${garment.id}--${bottomId}--untucked`]);
+    expect(allLooks.map(outfitKey).sort()).toEqual([...earlierKeys, ...graphicKeys, ...solidTeeKeys, ...ribbedKeys, ...poloKeys].sort());
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId) && !collaredShirtIds.includes(group.variants[0].garmentIds[0])
-      && !group.variants[0].garmentIds.some(id => id === oliveRibbedShacketId
+      && !group.variants[0].garmentIds.some(id => id === oliveRibbedShacketId || poloProductFor(id)
         || solidOversizedTee(id) || wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
     expect(groups).toHaveLength(208);
     expect(groups.flatMap(group => group.variants)).toHaveLength(234);
@@ -94,6 +96,12 @@ describe('deep-black plain relaxed straight jeans', () => {
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId));
     for (const recipe of groups.flatMap(group => group.variants).filter(recipe => recipe.supportedByApp)) {
       expect(recipe.images).toBeNull();
+      if (poloProductFor(recipe.garmentIds[0])) {
+        expect(photographicPreviewPending(recipe)).toBe(true);
+        expect(outfitTemplate(recipe)).toContain('Garment references only.');
+        expect(recipe.modelPreview?.status).toBe('polo-product-only');
+        continue;
+      }
       if (expectEepyProductOnly(recipe)) {
         expectEepyProductOnlyExport(combinationRequest(recipe.garmentIds, 'https://example.com/Valet-de-chambre/', undefined, recipe.outfit!));
         continue;

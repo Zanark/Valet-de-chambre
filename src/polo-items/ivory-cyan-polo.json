@@ -1,0 +1,19 @@
+{
+  "garment": {
+    "id": "ivory-cyan-polo",
+    "name": "Ivory Cyan",
+    "category": "top",
+    "model": "polo-shirt",
+    "neckline": "spread",
+    "size": null,
+    "color": "#ede7db",
+    "family": "white",
+    "detail": "Oversized short-sleeve polo with an ivory body, dark navy spread collar and cuff bands, narrow pale blue/cyan trim, and a short button placket. Colour approximate; fibre and size unknown."
+  },
+  "product": {
+    "path": "editorial/garments/polos-v1/ivory-cyan-polo.png",
+    "sha256": "9a9550a27876bfd3a3273549b7250e46c9414a858e54630aacc433d7101fc01c",
+    "width": 864,
+    "height": 1152
+  }
+}
