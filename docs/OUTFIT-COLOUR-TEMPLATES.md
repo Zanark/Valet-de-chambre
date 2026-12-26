@@ -121,8 +121,10 @@ overview does not count as preview or editorial coverage.
 The Cyan preview keeps the photographed rolled sleeves, silver dupatta and
 fringe. The dupatta stays outside both masks and is not a removable layer.
 The pink vest and kurta remain one upper selection. Gold retains its
-photographed top to preserve the warm motif colours. Full Size Sherwani has
-no registered model photo. These previews are illustrative; they change
+photographed top to preserve the warm motif colours. Full Size Sherwani
+recolours the long button-through coat and matching trousers on separate
+masks; the geometric weave approximates the source and the brooch is
+not reproduced. These previews are illustrative; they change
 neither garment boards nor ratings and do not satisfy the dedicated-editorial
 production gate.
 
@@ -153,12 +155,13 @@ is in the garment product reference only. The same 24 bottoms and six
 eligible crew inners give 168 exact looks. They enter the Scoring Action
 without copying another tee's assessment or producing dedicated editorials.
 
-Eepy uses a front-only sticker of the supplied black tee with the square
-sleeping-cat chest print. The owner confirmed it has no back print and asked
-for a thumbnail only. Its 24 standalone and 144 crew-layer choices have
-exact boards, ratings and exports, but explicitly no worn model preview.
-The product image is never presented as a worn photo. Fashion assessments
-remain pending in the independent Scoring Action.
+Eepy keeps the supplied front-only black tee sticker and its square
+sleeping-cat chest print. The owner confirmed there is no back print. The
+later full-catalogue request supersedes thumbnail-only display: the exact
+front crop is composited inside the existing standalone and crew-layer tee
+masks for 24 standalone and 144 layered choices. No back artwork was
+created, and neither the product image nor a plain black tee is substituted.
+Fashion assessments remain separate from model-preview coverage.
 
 The ten smooth oversized half sleeves share the existing standalone and
 Skater routes. They first joined five ordinary open shackets, adding

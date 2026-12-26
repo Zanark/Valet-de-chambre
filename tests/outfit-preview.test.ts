@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { expectEepyProductOnly } from './eepy-product-only';
 import { outfitPreviewFor } from '../src/outfit-preview';
 import { outfitQuickLook, outfitPreviewNotes, photoTemplateFor, photographicPreviewPending } from '../src/outfit-template';
 import { boardForOutfit } from '../src/outfit-boards';
@@ -47,7 +46,6 @@ describe('main photographic preview selection', () => {
       expect(preview.kind, recipe.key).toBe('template');
       if (preview.kind !== 'template') throw new Error(recipe.key);
       expect(preview.recipe.key).toBe(recipe.key);
-      if (expectEepyProductOnly(recipe)) continue;
       if (recipe.modelPreview?.status === 'polo-product-only' || recipe.modelPreview?.status === 'traditional-product-only') {
         expect(photographicPreviewPending(recipe)).toBe(true);
         expect(outfitQuickLook(recipe)).toContain('Garment references only.');

@@ -273,19 +273,18 @@ test('the garment rail includes unpictured combinations and keeps the selected e
     await expect(notice).toContainText('Model preview unavailable.');
     await expect(row.locator('canvas,img')).toHaveCount(0);
   }
-  const pendingLook = unavailable.find(({ recipe }) => recipe.modelPreview?.status === 'graphic-product-only');
-  if (!pendingLook) throw new Error('Expected the intentional front-only Graphic Tee selection.');
-  const pendingRow = list.locator(`[data-garment-look="${pendingLook.key}"]`);
-  await pendingRow.scrollIntoViewIfNeeded();
-  await pendingRow.focus(); await page.keyboard.press('Enter');
-  await expect(pendingRow).toBeFocused();
-  await expect(list.locator('[data-garment-look][aria-pressed=true]')).toHaveAttribute('data-garment-look', pendingLook.key);
+  const eepyLook = expected.find(({ key }) => key === 'eepy-graphic-tee--deep-charcoal-cargos');
+  if (!eepyLook) throw new Error('Expected the exact standalone Eepy recipe.');
+  const eepyRow = list.locator(`[data-garment-look="${eepyLook.key}"]`);
+  await eepyRow.scrollIntoViewIfNeeded();
+  await eepyRow.focus(); await page.keyboard.press('Enter');
+  await expect(eepyRow).toBeFocused();
+  await expect(list.locator('[data-garment-look][aria-pressed=true]')).toHaveAttribute('data-garment-look', eepyLook.key);
   expect(await page.locator('#selected-look [data-selected-piece]').evaluateAll(pieces =>
-    pieces.map(piece => piece.getAttribute('data-selected-piece')))).toEqual(pendingLook.recipe.garmentIds);
-  await expect(page.locator('#look-rating .personal-rating')).toHaveAttribute('data-personal-rating', pendingLook.key);
-  await expect(page.locator('#look-photo .style-preview-pending[role=status]')).toBeVisible();
-  await expect(page.locator('#look-photo')).toContainText('Model preview unavailable.');
-  await expect(page.locator('#look-photo canvas,#look-photo img')).toHaveCount(0);
+    pieces.map(piece => piece.getAttribute('data-selected-piece')))).toEqual(eepyLook.recipe.garmentIds);
+  await expect(page.locator('#look-rating .personal-rating')).toHaveAttribute('data-personal-rating', eepyLook.key);
+  await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  await expect(page.locator('#look-photo canvas')).toHaveAccessibleName(/Print-preserving photographic template/);
 
   const look = list.locator('[data-garment-look="brown-waffle--deep-charcoal-cargos--untucked"]');
   await look.scrollIntoViewIfNeeded(); await look.click();

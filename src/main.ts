@@ -1103,8 +1103,6 @@ function imageGenerationPolicy(recipe?: OutfitBoardRecipe) {
 }
 
 function productOnlyMessage(recipe?: OutfitBoardRecipe): string | undefined {
-  const preview = recipe?.modelPreview;
-  if (preview?.status === 'graphic-product-only') return 'Eepy uses a front-only garment thumbnail. No worn preview was requested.';
   return garmentOnlyPreview(recipe)?.limits ?? undefined;
 }
 

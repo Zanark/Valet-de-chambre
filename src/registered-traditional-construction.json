@@ -33,6 +33,23 @@
     "colourScale": 1,
     "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. The silver dupatta and fringe remain as photographed, outside the cyan recolouring mask. Seams, fabric, colors and trouser fit remain approximate."
   },
+  "full-size-sherwani-set": {
+    "photo": "editorial/templates/traditional-v1/full-size-sherwani-set.webp",
+    "sha256": "7bf02ac2846d492d88ac06d701527a274a874cd102e5149c12fac9225d84f41f",
+    "width": 1086,
+    "height": 1448,
+    "masks": {
+      "top": "editorial/templates/traditional-v1/full-size-sherwani-set-top.png",
+      "bottom": "editorial/templates/traditional-v1/full-size-sherwani-set-bottom.png"
+    },
+    "maskSHA256": {
+      "top": "2462da381f16e591b339c4dda79c014c9dd2b94e1d045047c030ce5085478ecc",
+      "bottom": "b17b0db2cd63a905289a0f9f16146fe95dfb6473146bc6160eb22d4c59a4254c"
+    },
+    "retainTopPhotograph": false,
+    "colourScale": 0.72,
+    "limits": "Reusable fictional adult Indian male studio photograph, not a dedicated outfit editorial, actual garment photograph or fit evidence. Both garments are recoloured burgundy. The stand collar, full button front, tonal pattern and creased narrow-hem trousers retain the photographed construction. The brooch visible in the product reference is not reproduced, and the photographed shoes are not owned inventory. Colours, pattern, buttons and fit remain approximate."
+  },
   "gold-accents-set": {
     "photo": "editorial/templates/traditional-v1/gold-accents-set.webp",
     "sha256": "1b9ee4d81bff17d730d4b020a47c316465da3bf4691be12c0fd3fe53fd3c2168",

@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-import { expectEepyProductOnly } from './eepy-product-only';
 import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
 import sweatshirtColours from '../src/sweatshirt-colours.json' with { type: 'json' };
 import { deepBlackCarpenterEntries, deepBlackCarpenterProduct } from '../src/deep-black-carpenter-data';
@@ -153,7 +152,6 @@ describe('carpenter sweatshirt extension', () => {
       for (const recipe of recipes) {
         expect(recipe.supportedByApp).toBe(true);
         expect(recipe.images).toBeNull();
-        if (expectEepyProductOnly(recipe)) continue;
         if (photographicPreviewPending(recipe)) {
           expect(recipe.modelPreview?.status).toMatch(/^blocked-no-qualified-(full-button|print-preserving)-base$/);
           expect(() => photoTemplateFor(recipe)).toThrow();

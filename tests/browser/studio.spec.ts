@@ -317,8 +317,8 @@ test(`Styles offers reviewed colour directions and preserves unendorsed historic
   await click(page, page.locator('[data-garment=red-tee]'));
   await expect(page.locator('#look-photo img')).toHaveCount(0);
   await expect(page.locator('#selected-look figure')).toHaveCount(3);
-  await expect(page.locator('#combination-empty-message')).toContainText('No dedicated editorial preview');
-  await expect(page.locator('#selection-board button[data-fashion-recipe]')).toBeAttached();
+  await expect(page.locator('#combination-empty-message')).toContainText('No compatible colour template exists');
+  await expect(page.locator('#selection-board [data-fashion-recipe],#selection-board canvas')).toHaveCount(0);
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const restoredFull = await openStyle(page, 'minimal');
   await restoredFull.locator('[data-gallery-top=minimal]').selectOption('red-tee');

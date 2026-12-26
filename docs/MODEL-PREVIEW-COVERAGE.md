@@ -1,6 +1,6 @@
 # Audit every owned outfit model preview
 
-**Coverage | Audit Every Model Preview** runs on trusted `main` when the
+**Coverage | Audit Model Previews** runs on trusted `main` when the
 preview source or media changes, or when its audit implementation changes.
 It can also be dispatched on `main` from
 Actions. It reads the exact run commit and does not deploy, edit the wardrobe,
@@ -29,6 +29,12 @@ there are many gaps, the summary shows at most 200 and tells you how many
 remain in the artifact. The last step fails if any variant is missing or the
 audit was incomplete. Fix the identified source or media, then rerun against
 the corrected commit; retrying unchanged data does not fix coverage.
+
+The startup [baseline run](https://github.com/Zanark/Valet-de-chambre/actions/runs/51983709399)
+reported 169 exact missing variants: 168 Eepy choices and the Full Size
+Sherwani pair. The repair keeps the same 9,879 variant keys. It transfers
+Eepy's exact front print without a rear view and registers a separate
+neutral Sherwani base with independent coat and trouser masks.
 
 For an already restored checkout with the locked npm dependencies and Pillow:
 

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scope": "Reusable construction template for the exact ordered Full Size Sherwani pairing only. No dedicated outfit editorial or new garment.",
+  "reviewedOn": "2026-12-26",
+  "recipe": {
+    "id": "full-size-sherwani-set",
+    "garmentIds": ["full-size-sherwani", "burgundy-sherwani-trousers"],
+    "hem": "untucked",
+    "generatedImageFiles": 0
+  },
+  "source": {
+    "kind": "Generated neutral construction-template photograph of a fictional adult Indian male",
+    "sha256": "20d6e12610876d5d391ddb1c054d2547cd7535b3bb186fb08e46f7638bd7a7dc",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "conversion": "Native lossless WebP; decoded RGB pixels match the supplied PNG exactly. No crop, scaling, palette edit or retouch."
+  },
+  "assets": {
+    "photo": {
+      "path": "editorial/templates/traditional-v1/full-size-sherwani-set.webp",
+      "sha256": "7bf02ac2846d492d88ac06d701527a274a874cd102e5149c12fac9225d84f41f"
+    },
+    "topMask": {
+      "path": "editorial/templates/traditional-v1/full-size-sherwani-set-top.png",
+      "sha256": "2462da381f16e591b339c4dda79c014c9dd2b94e1d045047c030ce5085478ecc"
+    },
+    "bottomMask": {
+      "path": "editorial/templates/traditional-v1/full-size-sherwani-set-bottom.png",
+      "sha256": "b17b0db2cd63a905289a0f9f16146fe95dfb6473146bc6160eb22d4c59a4254c"
+    }
+  },
+  "masks": {
+    "method": "Hand-traced source silhouettes with supersampled antialiasing, disjoint ownership at the coat hem and conservative exclusion of exposed skin at the collar, wrists and trouser hems.",
+    "topNonzeroPixels": 230439,
+    "bottomNonzeroPixels": 50528,
+    "overlapPixels": 0
+  },
+  "runtimeReview": {
+    "browser": "Microsoft Edge 159.0.4402.78",
+    "baseRoute": "/Valet-de-chambre/",
+    "versionedAssetResponses": "All three actual preview requests returned HTTP 200, expected image MIME types and SHA-256-matching bytes, with no redirects.",
+    "renderedCanvas": [1086, 1448],
+    "topChangedPixels": 230424,
+    "bottomChangedPixels": 50528,
+    "outsideMaskPixels": 1291561,
+    "outsideMaskChangedPixels": 0,
+    "sourceAndRenderedOutsideMaskRGBASHA256": "0e61dca08e7fb48776f193718affb1bd62457b53181a43e8c3693526c2259758",
+    "protectedProbes": "14 zero-weight, unchanged RGBA samples: face, collar skin, both hands, both ankles, both shoes, both sleeve gaps, interleg gap and background.",
+    "visualCheck": "The face, hands and both shoes are in frame. The stand collar, front closure, tonal weave and trouser creases remain readable. No pose-uniqueness checks were run.",
+    "colourScale": 0.72,
+    "colourComparison": {
+      "method": "Per-channel RGB medians across fully masked rendered garment pixels, compared with the burgundy pixels of the unchanged public product references.",
+      "top": {
+        "reference": "editorial/garments/traditional-v1/full-size-sherwani.png",
+        "referenceSHA256": "7f6553838857e2e72452f03d40734c13c46512ad8175b2407fa1e09a88bc233f",
+        "referenceMedianRGB": [87, 41, 56],
+        "renderedMedianRGB": [87, 43, 59]
+      },
+      "bottom": {
+        "reference": "editorial/garments/traditional-v1/burgundy-sherwani-trousers.png",
+        "referenceSHA256": "20d1f92c1255876ae768d62e739ceb5392fcee545bd947cabe69268c562c1eb7",
+        "referenceMedianRGB": [84, 40, 53],
+        "renderedMedianRGB": [89, 39, 58]
+      }
+    }
+  },
+  "limits": "Fictional, approximate construction and runtime colour, not a dedicated outfit editorial, actual worn garment, exact pattern, sizing or fit evidence. The product brooch is not reproduced. Photographed shoes are not owned inventory. Local review only; no hosted deployment or owner acceptance is asserted."
+}

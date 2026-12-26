@@ -1,4 +1,4 @@
-name: "Coverage | Audit Every Model Preview"
+name: "Coverage | Audit Model Previews | Auto on push / Manual / No deploy"
 
 on:
   push:

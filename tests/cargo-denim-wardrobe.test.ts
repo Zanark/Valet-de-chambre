@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { expectEepyProductOnly, expectEepyProductOnlyExport } from './eepy-product-only';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { garmentCollectionType } from '../src/collection-filters';
 import { describeOutfit, getGarment, hasOutfitArtwork, outfitCombinations, outfitEditorialTitle, outfitGarmentIds, outfitKey, outfitUsesReference, shacketOuters, sweatshirtCombinations, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
@@ -134,10 +133,6 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
       if (variant.outerId === oliveRibbedShacketId) {
         expect(request.template).toMatchObject({ garmentIds: variant.garmentIds, generatedImageFiles: 0,
           limits: expect.stringContaining('rib spacing') });
-        continue;
-      }
-      if (expectEepyProductOnly(variant)) {
-        expectEepyProductOnlyExport(request);
         continue;
       }
       if (variant.garmentIds.some(id => graphicTeeIds.has(id))) {

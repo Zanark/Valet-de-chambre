@@ -186,6 +186,26 @@
           80
         ]
       }
+    ],
+    "eepy-graphic-tee": [
+      {
+        "path": "editorial/graphic-templates/artwork/eepy-graphic-tee-front.png",
+        "sha256": "59d7092705f0fe03e18574adf2674c1d4ff31b6fe85cd26988498fb5d5d48109",
+        "sourcePath": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-studio.webp",
+        "sourceSHA256": "3f7c66936be58787617912346c1c5cb0a09739f5f3264d422a6dc2ffdee0e089",
+        "sourceCrop": [
+          219,
+          258,
+          381,
+          420
+        ],
+        "box": [
+          431,
+          350,
+          162,
+          162
+        ]
+      }
     ]
   }
 }

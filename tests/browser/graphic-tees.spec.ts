@@ -5,20 +5,16 @@ import { eepyGraphicTeeId, garudaGraphicTeeId, graphicTeeGarmentIds, graphicTeeP
 import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import artwork from '../../src/graphic-tees-templates.json' with { type: 'json' };
+import type { preferenceExport } from '../../src/preferences-export';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openStyle } from './viewport-helpers';
 
 const teeIds = graphicTeeProducts.map(garment => garment.id);
 const usesAction = (id: string) => !contract.garmentIds.includes(id);
 
-async function expectGraphicPreview(host: Locator, frontOnly: boolean) {
-  if (frontOnly) {
-    await expect(host.locator('.style-preview-pending')).toContainText('No worn preview was requested');
-    await expect(host.locator('canvas')).toHaveCount(0);
-  } else {
-    await expect(host.locator('[data-template-key]')).toHaveAttribute('data-template-ready', 'true');
-    await expect(host.locator('canvas')).toHaveCount(1);
-  }
+async function expectGraphicPreview(host: Locator) {
+  await expect(host.locator('[data-template-key]')).toHaveAttribute('data-template-ready', 'true');
+  await expect(host.locator('canvas')).toHaveCount(1);
 }
 
 async function expectUnchangedGraphicPixels(template: Locator, id: string, layered: boolean) {
@@ -60,6 +56,33 @@ async function expectUnchangedGraphicPixels(template: Locator, id: string, layer
   expect(result).toMatchObject({ outsideChanges: 0, incorrectInk: 0, width: 1024, height: 1536 });
   expect(result.exactInk.reduce((sum, ink) => sum + ink, 0)).toBeGreaterThan(10);
   if (id === garudaGraphicTeeId) expect(result.exactInk.every(ink => ink > 10)).toBe(true);
+  if (id === eepyGraphicTeeId) {
+    const { sourceCrop: [left, top, right, bottom] } = artwork.garments[eepyGraphicTeeId][0];
+    expect(result.exactInk).toEqual([(right - left) * (bottom - top)]);
+  }
+}
+
+async function expectExactEepyCrop(host: Locator) {
+  const [fragment] = artwork.garments[eepyGraphicTeeId];
+  const audit = await host.evaluate(async (_, { sourcePath, sourceCrop: [x, y, right, bottom], path }) => {
+    const width = right - x, height = bottom - y;
+    const pixels = async (url: string, left: number, top: number) => {
+      const image = new Image();
+      image.crossOrigin = 'anonymous';
+      image.src = new URL(url, document.baseURI).href;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(image, left, top, width, height, 0, 0, width, height);
+      return context.getImageData(0, 0, width, height).data;
+    };
+    const [source, print] = await Promise.all([pixels(sourcePath, x, y), pixels(path, 0, 0)]);
+    return { samePixels: source.every((value, index) => value === print[index]),
+      opaque: print.every((alpha, index) => index % 4 !== 3 || alpha === 255) };
+  }, fragment);
+  expect(audit).toEqual({ samePixels: true, opaque: true });
 }
 
 for (const topId of teeIds) for (const width of [1440, 390]) {
@@ -81,6 +104,7 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
       });
       expect(decoded).toEqual([url, image.width, image.height]);
       await expect(card.locator('img')).toHaveAttribute('alt', /front-only.*sleeping-cat.*No back print/);
+      if (width === 1440) await expectExactEepyCrop(card);
     }
     const style = await openStyle(page, 'graphic-tees');
     const inner = style.locator('select[data-gallery-top="graphic-tees"]');
@@ -106,10 +130,12 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     await inner.selectOption('white-tee');
     await expect(inner.locator('option[value=""]')).toHaveText('No inner');
     await expect(preview).toHaveAttribute('data-outfit-key', `white-tee--deep-black-straight-jeans--owned-${topId}`);
-    if (topId === garudaGraphicTeeId && width === 1440) {
+    if ((topId === garudaGraphicTeeId || frontOnly) && width === 1440) {
       const template = preview.locator('[data-template-key]');
       await expectUnchangedGraphicPixels(template, topId, true);
-      await template.locator('canvas').screenshot({ path: '.local\\garment-onboarding\\garuda-graphic-tee\\preview-layered.png' });
+      if (topId === garudaGraphicTeeId) {
+        await template.locator('canvas').screenshot({ path: '.local\\garment-onboarding\\garuda-graphic-tee\\preview-layered.png' });
+      }
     }
     await inner.selectOption('');
     await expect(preview).toHaveAttribute('data-outfit-key', `${topId}--deep-black-straight-jeans`);
@@ -123,11 +149,14 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     const product = page.locator(`#selected-look [data-selected-piece="${topId}"] img`);
     await expect(product).toHaveAttribute('src', new RegExp(`${topId}.*\\.(?:webp|png)\\?v=[a-f0-9]{12}$`));
     await expect(product).toHaveAttribute('alt', frontOnly ? /front-only garment reference/ : /front left and back right/);
-    await expectGraphicPreview(page.locator('#look-photo'), frontOnly);
+    await expectGraphicPreview(page.locator('#look-photo'));
     if (topId === garudaGraphicTeeId && width === 1440) {
       const template = page.locator('#look-photo [data-template-key]');
       await expectUnchangedGraphicPixels(template, topId, false);
       await template.locator('canvas').screenshot({ path: '.local\\garment-onboarding\\garuda-graphic-tee\\preview-standalone.png' });
+    }
+    if (frontOnly && width === 1440) {
+      await expectUnchangedGraphicPixels(page.locator('#look-photo [data-template-key]'), topId, false);
     }
     await click(page, page.locator('#look-rating button.personal-rating'));
     await page.locator('#personal-rating-dialog input[value="4"]').check();
@@ -145,7 +174,7 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     expect(keys.sort()).toEqual(expected.sort());
     for (const bottom of ['deep-black-straight-jeans', 'deep-black-carpenter-jeans', 'sand-cargo-joggers']) {
       await page.locator('#compare-left').selectOption(`${topId}--${bottom}--untucked`);
-      await expectGraphicPreview(page.locator('#compare-left-result'), frontOnly);
+      await expectGraphicPreview(page.locator('#compare-left-result'));
     }
     if (usesAction(topId)) {
       await page.locator('#compare-left').selectOption(`white-tee--${topId}--sand-cargo-joggers--tucked`);
@@ -157,6 +186,12 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     for (const key of [`${topId}--deep-black-carpenter-jeans--untucked`, `white-tee--${topId}--sand-cargo-joggers--tucked`]) {
       await click(page, await boardCard(page, key));
+      const layered = key.endsWith('--tucked');
+      if (frontOnly) {
+        const template = page.locator('#board-detail [data-template-key]');
+        if (width === 1440) await expectUnchangedGraphicPixels(template, topId, layered);
+        else await expect(template).toHaveAttribute('data-template-ready', 'true');
+      }
       const pending = page.waitForEvent('download');
       await click(page, page.locator('#board-export'));
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
@@ -165,16 +200,18 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
       if (usesAction(topId)) {
         expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
       } else expect(request.assessment.edition).toBe(graphicTeesEdition);
+      expect(request.template.generatedImageFiles).toBe(0);
+      expect(request.modelPreview.status).toBe('ready-masked-photographic-template');
       if (frontOnly) {
-        expect(request.template).toBeNull();
-        expect(request.preview).toMatchObject({ kind: 'photographic-preview-unavailable' });
-        expect(request.modelPreview).toMatchObject({ status: 'graphic-product-only', artwork: [], sourcePhoto: null });
+        const family = layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+        const base = photoTemplates[family];
+        expect(request.preview).toMatchObject({ kind: 'masked-photographic-colour-preview' });
+        expect(request.template).toMatchObject({ style: family, sourcePhoto: base.photo, masks: base.masks });
+        expect(request.modelPreview).toMatchObject({ family, artworkSide: 'front', printPreserving: true,
+          sourcePhoto: base.photo, artwork: artwork.garments[eepyGraphicTeeId] });
         const { url } = expectedOutlinedProduct(topId, page.url());
         expect(request.selection.pieces).toContainEqual(expect.objectContaining({ id: topId,
           reference: expect.objectContaining({ url }) }));
-      } else {
-        expect(request.template.generatedImageFiles).toBe(0);
-        expect(request.modelPreview.status).toBe('ready-masked-photographic-template');
       }
       expect(request.modelPreview.graphicTeeHem).toBe('untucked');
       await click(page, page.locator('#board-close'));
@@ -182,17 +219,24 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     await openOptions(page); await page.locator('#export-data').click();
     const pending = page.waitForEvent('download');
     await page.locator('#download-preferences').click();
-    const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
-    expect(handoff.inventory.find((garment: { id: string }) => garment.id === topId).model).toBe('graphic-tee');
-    const choices = handoff.outfitChoices.filter((choice: { outfit: { topId: string; shortSleeveColor?: string } }) =>
+    const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8')) as ReturnType<typeof preferenceExport>;
+    expect(handoff.inventory.find(garment => garment.id === topId)?.model).toBe('graphic-tee');
+    const choices = handoff.outfitChoices.filter(choice =>
       choice.outfit.topId === topId || choice.outfit.shortSleeveColor === `owned-${topId}`);
     expect(choices).toHaveLength(expected.length);
-    expect(choices.every((choice: { fashionAssessment: { edition: string } | null }) => usesAction(topId)
+    expect(choices.every(choice => usesAction(topId)
       ? choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric
       : choice.fashionAssessment?.edition === graphicTeesEdition)).toBe(true);
-    if (frontOnly) expect(choices.every((choice: { template: unknown; modelPreview: { status: string } }) =>
-      choice.template === null && choice.modelPreview.status === 'graphic-product-only')).toBe(true);
-    expect(handoff.imageCoverage.combinations.filter((entry: { garmentIds: string[] }) => entry.garmentIds.includes(topId)))
+    if (frontOnly) for (const choice of choices) {
+      const family = choice.outfit.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+      expect(choice, choice.key).toMatchObject({
+        artworkAvailable: false,
+        template: { style: family, generatedImageFiles: 0 },
+        modelPreview: { status: 'ready-masked-photographic-template', family,
+          artworkSide: 'front', artwork: artwork.garments[eepyGraphicTeeId] },
+      });
+    }
+    expect(handoff.imageCoverage.combinations.filter(entry => entry.garmentIds.includes(topId)))
       .toHaveLength(expected.length);
   });
 }
@@ -200,11 +244,11 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
       test.setTimeout(120000);
       await page.goto('./'); await enter(page);
       await page.getByRole('button', { name: 'Compare', exact: true }).click();
-      for (const id of teeIds.filter(id => id !== eepyGraphicTeeId)) for (const layered of [false, true]) {
+      for (const id of teeIds) for (const layered of [false, true]) {
         await page.locator('#compare-left').selectOption(layered ? `white-tee--${id}--black-cargos--tucked` : `${id}--black-cargos--untucked`);
         const template = page.locator('#compare-left-result [data-template-key]');
         await expectUnchangedGraphicPixels(template, id, layered);
-        if (!layered || id === contract.garmentIds[0]) {
+        if (!layered || id === eepyGraphicTeeId || id === contract.garmentIds[0]) {
           await template.locator('canvas').screenshot({ path: `.local\\graphic-model-previews\\${id}-${layered ? 'skater' : 'standalone'}-review.png` });
         }
       }
@@ -221,6 +265,20 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
       await expect(template.locator('.template-error')).toBeVisible();
       await expect(template.locator('img, svg')).toHaveCount(0);
     });
+
+test('missing Eepy front print never falls back on either model base', async ({ page }) => {
+  await page.route(`**/${artwork.garments[eepyGraphicTeeId][0].path}`, route => route.abort());
+  await page.goto('./'); await enter(page);
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  for (const key of [`${eepyGraphicTeeId}--black-cargos--untucked`, `white-tee--${eepyGraphicTeeId}--black-cargos--tucked`]) {
+    await page.locator('#compare-left').selectOption(key);
+    const template = page.locator(`#compare-left-result [data-template-key="${key}"]`);
+    await expect(template).toHaveAttribute('data-template-ready', 'failed');
+    await expect(template.locator('canvas')).toBeHidden();
+    await expect(template.getByRole('status')).toContainText('Photographic preview unavailable.');
+    await expect(template.locator('img, svg')).toHaveCount(0);
+  }
+});
 for (const topId of teeIds) test(`${topId} onboarding missing ${topId === eepyGraphicTeeId ? 'front-only' : 'both-side'} product remains visible`, async ({ page }) => {
   await page.route(new RegExp(`${topId}.*\\.(?:webp|png)`), route => route.abort());
   await page.goto('./'); await enter(page);

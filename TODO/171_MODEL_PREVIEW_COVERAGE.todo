@@ -6,7 +6,7 @@ Dependencies: Exact outfit catalogue routes, public model photos and masks, revi
 Purpose: Make missing model previews visible in Actions and use the complete report to fix gaps without confusing garment boards, masked previews and dedicated editorials.
 Tasks:
 - [x] Audit every current owned recipe and its registered media, publishing diagnostics before the coverage gate.
-- [ ] Capture the first hosted report and complete its missing preview routes.
+- [x] Capture the first hosted report and complete its missing preview routes.
 - [ ] Run the audit on the repaired source and verify zero missing variants.
 Acceptance criteria:
 - Include both hems, current preview-only boards and registered sleeve presentations. Do not count a product thumbnail or placeholder as a worn preview.
@@ -14,6 +14,8 @@ Acceptance criteria:
 - Preserve existing editorial priority, source images, product photos, exact keys, private ratings and the dedicated-editorial rating gate.
 Completion evidence: The initial local scan found 9,710 of 9,879 variants across 9,239 ordered combinations; the 169 actual gaps were 168 Eepy variants and one Full Size Sherwani. It reported all affected variants after decoding 383 unique assets. Four focused scanner/workflow tests passed.
 Completion log:
+- 2026-12-26 - The repaired frozen source covers the same 9,879 variant keys in all 9,239 combinations with zero gaps. Eepy transfers the exact front print on standalone and layered templates; the Full Size Sherwani uses the new long-coat construction base and two garment masks. The build, 270 domain tests and 17 Actions/coverage checks pass.
+- 2026-12-26 - Hosted audit [51983709399](https://github.com/Zanark/Valet-de-chambre/actions/runs/51983709399) reproduced exactly 169 gaps. Scan, job summary and complete artifact upload passed; only the last coverage gate failed.
 - 2026-12-26T22:48:47.315+05:30 - The owner asked for an Action that reports all missing previews at the end, followed by repair and rerun to full coverage.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/170

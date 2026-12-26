@@ -48,9 +48,17 @@ async function expectPreview(host: Locator, recipe: OutfitVariant) {
 }
 
 async function expectRenderedMasks(template: Locator, base: ReturnType<typeof photoTemplateFor>) {
-  const protectedPoints = base.family === 'traditional-cyan-silver-dupatta-set'
+  const sherwani = base.family === 'traditional-full-size-sherwani-set';
+  const protectedPoints = sherwani ? [
+    [494, 146], [523, 246], [393, 782], [429, 806], [770, 750], [762, 776], [508, 1311], [547, 1243],
+    [495, 1373], [566, 1306], [387, 553], [638, 556], [529, 978], [244, 788],
+  ] : base.family === 'traditional-cyan-silver-dupatta-set'
     ? [[630, 740], [350, 615], [704, 661], [589, 1151], [516, 197]] : [];
-  const audit = await template.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, { photo, masks, protectedPoints }) => {
+  const garmentSamples = sherwani ? [
+    { role: 'top', x: 485, y: 348 }, { role: 'top', x: 358, y: 516 }, { role: 'top', x: 601, y: 844 },
+    { role: 'bottom', x: 485, y: 1060 }, { role: 'bottom', x: 561, y: 1120 },
+  ] : [];
+  const audit = await template.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, { photo, masks, protectedPoints, garmentSamples }) => {
     const pixels = async (path: string) => {
       const image = new Image();
       image.crossOrigin = 'anonymous';
@@ -83,8 +91,13 @@ async function expectRenderedMasks(template: Locator, base: ReturnType<typeof ph
       sizes: [original, top, bottom].map(image => [image.width, image.height]),
       protectedPixels, protectedChanged, topChanged, bottomChanged, overlap,
       protectedPointWeights: protectedPoints.map(([x, y]) => Math.max(top.data[(y * width + x) * 4], bottom.data[(y * width + x) * 4])),
+      garments: garmentSamples.map(({ role, x, y }) => {
+        const offset = (y * width + x) * 4;
+        return { role, weight: (role === 'top' ? top : bottom).data[offset],
+          rgb: Array.from(visible.slice(offset, offset + 3)) };
+      }),
     };
-  }, { photo: base.photo, masks: base.masks, protectedPoints });
+  }, { photo: base.photo, masks: base.masks, protectedPoints, garmentSamples });
   expect(audit.sizes).toEqual(Array.from({ length: 3 }, () => [base.width, base.height]));
   expect(audit.protectedPixels).toBeGreaterThan(base.width! * base.height! / 2);
   expect(audit.protectedChanged).toBe(0);
@@ -93,6 +106,14 @@ async function expectRenderedMasks(template: Locator, base: ReturnType<typeof ph
   if (base.retainTopPhotograph) expect(audit.topChanged).toBe(0);
   else expect(audit.topChanged).toBeGreaterThan(1000);
   expect(audit.bottomChanged).toBeGreaterThan(1000);
+  for (const { weight, rgb: [red, green, blue], role } of audit.garments) {
+    expect(weight, `${role} cloth sample`).toBe(255);
+    expect(red, `${role} burgundy red`).toBeGreaterThan(55);
+    expect(red).toBeLessThan(135);
+    expect(red - green).toBeGreaterThan(30);
+    expect(blue - green).toBeGreaterThan(10);
+    expect(red - blue).toBeGreaterThan(15);
+  }
 }
 
 for (const [index, [id, name, bottoms]] of choices.entries()) {
@@ -154,6 +175,9 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
     if (base) {
       await expect(look.locator('[data-board-piece]')).toHaveCount(0);
       await expectRenderedMasks(look.locator('[data-template-key]'), base);
+      if (id === 'full-size-sherwani') {
+        await expect(look.locator('canvas')).toHaveAttribute('aria-description', /not a dedicated outfit editorial.*brooch.*not reproduced/);
+      }
     } else {
       await expect(look.locator('[data-board-piece]')).toHaveCount(2);
       await expect(look.getByRole('status')).toContainText('Model preview unavailable');
@@ -266,9 +290,9 @@ test('Traditional Saved and Tools retain real previews, exact boards and rating 
   await expect(card.locator('.outfit-board [data-board-piece]')).toHaveCount(2);
   await expect(card.getByRole('button', { name: 'Save rating' })).toBeEnabled();
   await page.locator('#combination-garment').selectOption('full-size-sherwani');
-  const sherwani = page.locator('[data-combination="full-size-sherwani--burgundy-sherwani-trousers"]');
-  await expect(sherwani).toContainText('No model preview is available for this selection');
-  await expect(sherwani.locator('canvas')).toHaveCount(0);
+  const sherwaniKey = 'full-size-sherwani--burgundy-sherwani-trousers';
+  const sherwani = page.locator(`[data-combination="${sherwaniKey}"]`);
+  await expectPreview(sherwani, recipeFor(sherwaniKey));
   await expect(sherwani.locator('.outfit-board [data-board-piece]')).toHaveCount(2);
 });
 

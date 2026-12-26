@@ -138,7 +138,7 @@ describe('Indian Traditional Wear', () => {
       expect(() => photoTemplateFor({ ...recipe, garmentIds: [...recipe.garmentIds].reverse() })).toThrow('No qualified worn traditional preview');
     }
     expect(readyIds.sort()).toEqual(Object.keys(registrations).sort());
-    expect(readyIds).toEqual(['black-kurta-set', 'cyan-silver-dupatta-set', 'gold-accents-set',
+    expect(readyIds).toEqual(['black-kurta-set', 'cyan-silver-dupatta-set', 'full-size-sherwani-set', 'gold-accents-set',
       'mehendi-kurta-beige', 'mehendi-kurta-black', 'vest-jacket-sherwani-set', 'yellow-kurta-beige']);
   });
 

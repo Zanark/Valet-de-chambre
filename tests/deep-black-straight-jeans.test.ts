@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { expectEepyProductOnly, expectEepyProductOnlyExport } from './eepy-product-only';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { wardrobe, getGarment, outfitCombinations, outfitEditorialTitle, outfitKey, validOutfit, outfitUsesReference, shacketOuters, type Outfit } from '../src/wardrobe';
@@ -100,10 +99,6 @@ describe('deep-black plain relaxed straight jeans', () => {
         expect(photographicPreviewPending(recipe)).toBe(true);
         expect(outfitTemplate(recipe)).toContain('Garment references only.');
         expect(recipe.modelPreview?.status).toBe('polo-product-only');
-        continue;
-      }
-      if (expectEepyProductOnly(recipe)) {
-        expectEepyProductOnlyExport(combinationRequest(recipe.garmentIds, 'https://example.com/Valet-de-chambre/', undefined, recipe.outfit!));
         continue;
       }
       if (collaredShirtIds.includes(recipe.garmentIds[0]) && photographicPreviewPending(recipe)) {

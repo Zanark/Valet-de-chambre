@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { expectEepyProductOnly, expectEepyProductOnlyExport, isEepyProductOnly } from './eepy-product-only';
 import { carpenterJeansEntries, carpenterJeansProducts } from '../src/carpenter-jeans-data';
 import { deepBlackCarpenterEntries, deepBlackCarpenterProduct } from '../src/deep-black-carpenter-data';
 import { carpenterCombinations, carpenterInners, carpenterOuters, getGarment, hasOutfitArtwork, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, sweatshirtTops, validOutfit, wardrobe } from '../src/wardrobe';
@@ -123,7 +122,6 @@ describe('owned carpenter jeans bounded construction integration', () => {
     expect(new Set(deepBlackRecipes.map(recipe => recipe.key)).size).toBe(deepBlackRecipes.length);
     for (const recipe of deepBlackRecipes) {
       expect(recipe).toMatchObject({ supportedByApp: true, images: null });
-      if (expectEepyProductOnly(recipe)) continue;
       if (collaredShirtIds.includes(recipe.garmentIds[0])) {
         const family = `${recipe.garmentIds[0]}-${recipe.hem}`;
         expect(photographicPreviewPending(recipe)).toBe(!registeredShirtBases[family]);
@@ -208,9 +206,7 @@ describe('owned carpenter jeans bounded construction integration', () => {
         expect(choice.recommendation).toMatchObject({ status: pending.status, rank: pending.score, reason: pending.reason });
       }
       expect(choice.artworkAvailable).toBe(false);
-      if (isEepyProductOnly(choice.garmentIds)) {
-        expectEepyProductOnlyExport(choice);
-      } else if (choice.garmentIds.some(id => graphicTeeIds.has(id))) {
+      if (choice.garmentIds.some(id => graphicTeeIds.has(id))) {
         const family = choice.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
         expect(choice.template).toMatchObject({ style: family, garmentIds: choice.garmentIds, generatedImageFiles: 0 });
         expect(choice.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',

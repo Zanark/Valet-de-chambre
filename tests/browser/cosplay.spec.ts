@@ -7,7 +7,7 @@ import naruto from '../../src/naruto-style.json' with { type: 'json' };
 import kakashi from '../../src/kakashi-style.json' with { type: 'json' };
 import { standaloneCostumeLooks } from '../../src/standalone-cosplay';
 import { cosplayHems } from '../../src/cosplay-hems';
-import { eepyGraphicTeeId, graphicTeeEntries } from '../../src/graphic-tees-data';
+import { graphicTeeEntries } from '../../src/graphic-tees-data';
 import { outfitGarmentIds, outfitKey, validOutfit, type Outfit } from '../../src/wardrobe';
 import { bounds, choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle, setTheme } from './viewport-helpers';
 
@@ -398,13 +398,6 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
     expect(choice.artworkAvailable).toBe(false);
     const styling = { graphicTeeHem: 'untucked', innerHem: choice.outfit.layered ? 'tucked' : null,
       generatedImageFiles: 0 };
-    if (choice.garmentIds.includes(eepyGraphicTeeId)) {
-      expect(choice.template).toBeNull();
-      expect(choice.modelPreview).toMatchObject({ ...styling, status: 'graphic-product-only',
-        family: null, sourcePhoto: null, artwork: [], artworkSide: 'front', printPreserving: false,
-        limits: expect.stringContaining('No worn preview was requested') });
-      continue;
-    }
     const family = choice.outfit.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
     expect(choice.template).toMatchObject({ style: family, generatedImageFiles: 0 });
     expect(choice.modelPreview).toMatchObject({ ...styling, status: 'ready-masked-photographic-template',

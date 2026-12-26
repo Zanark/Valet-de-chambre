@@ -80,6 +80,8 @@ test('failed garment images are visible and unavailable storage never reports a 
   await expect(page.locator('#combination-count')).toContainText('rating status unavailable');
   await page.locator('.combination-card').first().locator('.outfit-board img').first().scrollIntoViewIfNeeded();
   await expect(page.locator('.combination-card').first().locator('.outfit-board .image-failure').first()).toBeVisible();
-  await expect(page.locator('.combination-card button').first()).toBeDisabled();
+  const card = page.locator('.combination-card').first();
+  await expect(card.getByRole('button', { name: 'Save rating' })).toBeDisabled();
+  await expect(card.getByRole('button', { name: 'Fashion score' })).toBeEnabled();
   await expect(page.locator('#tools-view .notice')).toContainText('Existing data was not replaced');
 });

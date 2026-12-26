@@ -128,7 +128,7 @@ test('spider-man-stitched-top is a dropdown-only Skater choice with one untucked
   await expect(top).toHaveAccessibleName('Top');
   await expect(outer).toBeHidden();
   await expect(bottom).toHaveCount(1);
-  await click(page, family.locator('details[data-style-options] > summary'));
+  await expect(family.locator('details[data-style-options]')).toBeHidden();
   await expect(family.locator('[data-gallery-hem="grunge"]')).toBeHidden();
   const key = `${style.garmentId}--${style.defaultBottomId}`;
   await expect(family.locator('button.style-card')).toHaveCount(1);

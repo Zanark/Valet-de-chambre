@@ -149,8 +149,8 @@ export function checkModelPreviews(root, sourceSha, { load = sourceLoader(root).
       const detail = `${item.role}: ${item.path}`;
       if (!actual || actual.error) row.issues.push(issue('missing-or-broken-raster', `${detail} (${actual?.error ?? 'not inspected'})`));
       else if (item.sha && !actual.sha256.startsWith(item.sha)) row.issues.push(issue('raster-hash', `${detail} has the wrong bytes`));
-      else if (item.role === 'front print' && actual.transparentOnly) {
-        row.issues.push(issue('empty-print', `${detail} is fully transparent`));
+      else if (actual.transparentOnly) {
+        row.issues.push(issue('empty-raster', `${detail} is fully transparent`));
       }
       else if (item.geometry && (actual.width !== item.geometry[0] || actual.height !== item.geometry[1])) {
         row.issues.push(issue('raster-dimensions', `${detail} is ${actual.width}x${actual.height}, expected ${item.geometry.join('x')}`));
