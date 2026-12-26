@@ -2,6 +2,14 @@
   "format": "valet-garment-spending",
   "version": 1,
   "garmentSpending": {
+    "algae-green-solid-oversized-tee": {
+      "amountInr": 449,
+      "shoppingUrl": "https://amzn.in/d/0efTFspW"
+    },
+    "anthracite-grey-solid-oversized-tee": {
+      "amountInr": 449,
+      "shoppingUrl": "https://amzn.in/d/0efTFspW"
+    },
     "baby-pink-long-sleeve": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
@@ -9,6 +17,22 @@
     "beige-cargo-joggers": {
       "amountInr": 999,
       "shoppingUrl": "https://amzn.in/d/06OMTgOb"
+    },
+    "beige-pleated-joggers": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/04k0piad"
+    },
+    "ben-10-alien-force-jacket": {
+      "amountInr": 2299,
+      "shoppingUrl": "https://www.thesouledstore.com/product/ben-10-alien-force-men-jacket"
+    },
+    "berserk-monochrome-graphic-tee": {
+      "amountInr": 405,
+      "shoppingUrl": "https://amzn.in/d/0ax8uZj2"
+    },
+    "berserk-red-graphic-tee": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/02rXSQIg"
     },
     "black-cargo-joggers": {
       "amountInr": 1199,
@@ -18,6 +42,9 @@
       "amountInr": 850,
       "shoppingUrl": "https://amzn.in/d/03F6vxDi"
     },
+    "black-clip-on-braces": {
+      "amountInr": 399
+    },
     "black-corduroy-shacket": {
       "amountInr": 949,
       "shoppingUrl": "https://amzn.in/d/02uHSMv3"
@@ -26,24 +53,72 @@
       "amountInr": 369,
       "shoppingUrl": "https://amzn.in/d/01CKgCQJ"
     },
+    "black-kurta": {
+      "amountInr": 2500,
+      "shoppingUrl": "https://www.myntra.com/mailers/kurta-sets/vastramay/vastramay-men-ethnic-motifs-embroidered-regular-sequinned-kurta-with-patiala/33506321/buy"
+    },
+    "black-kurta-pajama": {
+      "amountInr": 899,
+      "shoppingUrl": "https://amzn.in/d/0gdd8jQ2"
+    },
     "black-oversized-hoodie": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0iZpNXME"
     },
+    "black-oversized-sweatshirt": {
+      "amountInr": 599,
+      "shoppingUrl": "https://amzn.in/d/04EtOrE2"
+    },
+    "black-pleated-joggers": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/04k0piad"
+    },
     "black-solid-oversized-tee": {
       "amountInr": 999
+    },
+    "black-white-checked-collared-shirt": {
+      "amountInr": 599
+    },
+    "blue-jeans": {
+      "amountInr": 799,
+      "shoppingUrl": "https://amzn.in/d/0gIhyCSv"
+    },
+    "blush-beige-solid-oversized-tee": {
+      "amountInr": 599,
+      "shoppingUrl": "https://amzn.in/d/04rQQ8r7"
     },
     "brown-cargo-joggers": {
       "amountInr": 999,
       "shoppingUrl": "https://amzn.in/d/09nSHfRo"
     },
+    "brown-pleated-joggers": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/04k0piad"
+    },
+    "brown-ringer-oversized-tee": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/0fvpKpic"
+    },
+    "brown-sweatshirt": {
+      "amountInr": 599
+    },
     "brown-waffle": {
       "amountInr": 329,
       "shoppingUrl": "https://amzn.in/d/0heodxnl"
     },
+    "burgundy-sherwani-trousers": {
+      "amountInr": 899
+    },
+    "burgundy-sweatshirt": {
+      "amountInr": 599
+    },
     "camel-ribbed": {
       "amountInr": 299,
       "shoppingUrl": "https://amzn.in/d/078tg4Y5"
+    },
+    "chainsaw-white-graphic-tee": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/0c8ajPyG"
     },
     "charcoal-half-sleeve": {
       "amountInr": 499,
@@ -53,21 +128,62 @@
       "amountInr": 299,
       "shoppingUrl": "https://amzn.in/d/078tg4Y5"
     },
+    "charcoal-tailored-trousers": {
+      "amountInr": 999
+    },
     "charcoal-tee": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "cyan-silver-dupatta-kurta": {
+      "amountInr": 499
+    },
+    "cyan-silver-dupatta-trousers": {
+      "amountInr": 599
     },
     "dark-brown-oversized-hoodie": {
       "amountInr": 799,
       "shoppingUrl": "https://amzn.in/d/0iZpNXME"
     },
+    "dark-brown-sweatshirt": {
+      "amountInr": 599
+    },
+    "deep-black-carpenter-jeans": {
+      "amountInr": 888,
+      "shoppingUrl": "https://amzn.in/d/0iJ0Qzde"
+    },
     "deep-black-oversized-tee": {
       "amountInr": 499,
       "shoppingUrl": "https://amzn.in/d/02cGNs0J"
     },
+    "deep-black-straight-jeans": {
+      "amountInr": 899
+    },
     "deep-charcoal-cargos": {
       "amountInr": 850,
       "shoppingUrl": "https://amzn.in/d/03F6vxDi"
+    },
+    "eepy-graphic-tee": {
+      "amountInr": 799
+    },
+    "forest-polo": {
+      "amountInr": 599
+    },
+    "full-size-sherwani": {
+      "amountInr": 5000
+    },
+    "garuda-graphic-tee": {
+      "amountInr": 999
+    },
+    "gold-accents-kurta": {
+      "amountInr": 1101,
+      "shoppingUrl": "https://www.myntra.com/mailers/kurta-sets/anouk/anouk-men-off-white-ethnic-motifs-printed-pure-cotton-kurta-with-pyjamas/17094604/buy"
+    },
+    "gold-accents-trousers": {
+      "amountInr": 599
+    },
+    "golf-green-polo": {
+      "amountInr": 599
     },
     "green-cargo-joggers": {
       "amountInr": 999,
@@ -81,9 +197,24 @@
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0iZpNXME"
     },
+    "green-red-lineart-graphic-tee": {
+      "amountInr": 405,
+      "shoppingUrl": "https://amzn.in/d/0iJbDH4j"
+    },
     "grey-cargo-joggers": {
       "amountInr": 999,
       "shoppingUrl": "https://amzn.in/d/09nSHfRo"
+    },
+    "grey-floral-collared-shirt": {
+      "amountInr": 699
+    },
+    "grey-oversized-sweatshirt": {
+      "amountInr": 599,
+      "shoppingUrl": "https://amzn.in/d/04EtOrE2"
+    },
+    "grey-pleated-joggers": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/04k0piad"
     },
     "grey-ribbed": {
       "amountInr": 299,
@@ -93,9 +224,16 @@
       "amountInr": 850,
       "shoppingUrl": "https://amzn.in/d/03F6vxDi"
     },
+    "ivory-cyan-polo": {
+      "amountInr": 599
+    },
     "konoha-leaf-long-sleeve": {
       "amountInr": 1299,
       "shoppingUrl": "https://www.thesouledstore.com/product/naruto-symbol-of-konoha-men-oversized-full-sleeve-t-shirts"
+    },
+    "lavender-gojo-graphic-tee": {
+      "amountInr": 699,
+      "shoppingUrl": "https://amzn.in/d/00Iu8GYh"
     },
     "light-blue-long-sleeve": {
       "amountInr": 699,
@@ -104,6 +242,17 @@
     "light-blue-oversized-hoodie": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0iZpNXME"
+    },
+    "light-green-sweatshirt": {
+      "amountInr": 599
+    },
+    "light-grey-jeans": {
+      "amountInr": 899,
+      "shoppingUrl": "https://amzn.in/d/0iJd644A"
+    },
+    "light-grey-solid-oversized-tee": {
+      "amountInr": 599,
+      "shoppingUrl": "https://amzn.in/d/06mzIabd"
     },
     "lilac-tee": {
       "amountInr": 699,
@@ -121,9 +270,30 @@
       "amountInr": 999,
       "shoppingUrl": "https://amzn.in/d/06OMTgOb"
     },
+    "mehendi-kurta": {
+      "amountInr": 2000
+    },
+    "mid-blue-solid-oversized-tee": {
+      "amountInr": 449,
+      "shoppingUrl": "https://amzn.in/d/0efTFspW"
+    },
+    "mint-dress-shirt": {
+      "amountInr": 899
+    },
+    "mocha-bisque-sweatshirt": {
+      "amountInr": 899,
+      "shoppingUrl": "https://amzn.in/d/0dqGVnD3"
+    },
     "navy-blue-long-sleeve": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "navy-blue-pleated-joggers": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/04k0piad"
+    },
+    "navy-blue-sweatshirt": {
+      "amountInr": 599
     },
     "navy-corduroy-shacket": {
       "amountInr": 949,
@@ -133,9 +303,21 @@
       "amountInr": 399,
       "shoppingUrl": "https://amzn.in/d/0im2zoR4"
     },
+    "navy-ringer-oversized-tee": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/0fvpKpic"
+    },
     "olive-cargos": {
       "amountInr": 850,
       "shoppingUrl": "https://amzn.in/d/03F6vxDi"
+    },
+    "olive-green-carpenter-jeans": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/04k0piad"
+    },
+    "olive-green-pleated-joggers": {
+      "amountInr": 499,
+      "shoppingUrl": "https://amzn.in/d/04k0piad"
     },
     "olive-green-ribbed": {
       "amountInr": 299,
@@ -145,9 +327,24 @@
       "amountInr": 499,
       "shoppingUrl": "https://amzn.in/d/02cGNs0J"
     },
+    "olive-solid-oversized-tee": {
+      "amountInr": 599,
+      "shoppingUrl": "https://amzn.in/d/06mzIabd"
+    },
+    "olive-sweatshirt": {
+      "amountInr": 899,
+      "shoppingUrl": "https://amzn.in/d/0dqGVnD3"
+    },
+    "pink-clay-sweatshirt": {
+      "amountInr": 899,
+      "shoppingUrl": "https://amzn.in/d/0dqGVnD3"
+    },
     "pink-oversized-hoodie": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0iZpNXME"
+    },
+    "pink-sherwani-trousers": {
+      "amountInr": 799
     },
     "raimon-jersey": {
       "amountInr": 999,
@@ -157,20 +354,48 @@
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
     },
+    "reddish-brown-carpenter-jeans": {
+      "amountInr": 820,
+      "shoppingUrl": "https://amzn.in/d/0gsGBlXb"
+    },
+    "sand-cargo-joggers": {
+      "amountInr": 899,
+      "shoppingUrl": "https://amzn.in/d/0h4jEgUL"
+    },
     "sand-half-sleeve": {
       "amountInr": 499,
       "shoppingUrl": "https://amzn.in/d/02cGNs0J"
+    },
+    "sand-solid-oversized-tee": {
+      "amountInr": 449,
+      "shoppingUrl": "https://amzn.in/d/0efTFspW"
     },
     "sand-tee": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
     },
+    "sky-blue-solid-oversized-tee": {
+      "amountInr": 539,
+      "shoppingUrl": "https://amzn.in/d/00uwrqEy"
+    },
     "spider-man-stitched-top": {
       "amountInr": 1199,
       "shoppingUrl": "https://www.bonkerscorner.com/products/spider-signal-long-sleeve-t-shirt"
     },
+    "teal-checked-necktie": {
+      "amountInr": 499
+    },
+    "van-gogh-skull-graphic-tee": {
+      "amountInr": 999
+    },
+    "vest-jacket-sherwani": {
+      "amountInr": 4000
+    },
     "warm-brown-solid-oversized-tee": {
       "amountInr": 999
+    },
+    "washed-blue-snap-collared-shirt": {
+      "amountInr": 599
     },
     "white-half-sleeve": {
       "amountInr": 499,
@@ -183,6 +408,9 @@
     "white-tee": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
+    },
+    "yellow-kurta": {
+      "amountInr": 2500
     }
   }
 }
