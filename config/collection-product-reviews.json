@@ -63,10 +63,10 @@
     },
     {
       "garmentId": "black-kurta",
-      "path": "public/editorial/garments/traditional-sticker-v2/black-kurta-outlined.webp",
-      "sha256": "200508f6543534431f1b3173e2baf24e2133a5c420f94146af7f95b2e4598014",
-      "reviewer": "GitHub Copilot (Traditional Wear product review)",
-      "reviewedAt": "2026-12-26T20:51:26.269+05:30",
+      "path": "public/editorial/garments/traditional-sticker-v4/black-kurta-outlined.webp",
+      "sha256": "6bf5562000582088cf1252b3bec1b2aabf23655f5278ff233df8b17cf1404225",
+      "reviewer": "GitHub Copilot (TODO188 product review)",
+      "reviewedAt": "2026-12-27T03:39:38.000+05:30",
       "criteria": {
         "garmentOnly": true,
         "wellPressed": true,
@@ -507,10 +507,10 @@
     },
     {
       "garmentId": "yellow-kurta",
-      "path": "public/editorial/garments/traditional-sticker-v2/yellow-kurta-outlined.webp",
-      "sha256": "863afbdd5c885ddb8947d63b024d2687267a07fdcd6932070d6ffb23286f3eb1",
-      "reviewer": "GitHub Copilot (Traditional Wear product review)",
-      "reviewedAt": "2026-12-26T20:51:26.269+05:30",
+      "path": "public/editorial/garments/traditional-sticker-v4/yellow-kurta-outlined.webp",
+      "sha256": "19b0bacfd6d42de2838da20a9f58404e165280575f5a98a23badb12d8caea2ae",
+      "reviewer": "GitHub Copilot (TODO188 product review)",
+      "reviewedAt": "2026-12-27T03:39:38.000+05:30",
       "criteria": {
         "garmentOnly": true,
         "wellPressed": true,

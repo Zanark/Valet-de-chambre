@@ -41,6 +41,30 @@ test('current product registration preserves historical rows and is repeatable a
   } finally { rmSync(input.root, { recursive: true }); }
 });
 
+test('a private panel is attributed only on its outline without registering the former product as its source', () => {
+  const input = fixture();
+  const sourceReference = { panel: 'right', sha256: 'c'.repeat(64) };
+  input.garments[0].editions.outlined = {
+    ...input.edition, path: 'editorial/garments/panel-outlined.webp', sourceReference,
+  };
+  const outline = input.garments[0].editions.outlined;
+  writeFileSync(join(input.root, 'public', outline.path), readFileSync(join(input.root, 'public', input.edition.path)));
+  input.revisions['garments/outlined/test-tee'] = outline;
+  try {
+    registerCurrentProducts(input.root, input.garments, input.revisions);
+    const [opaque, cutout, sticker] = input.files.map(filename => JSON.parse(readFileSync(filename, 'utf8')));
+    for (const manifest of [opaque, cutout]) {
+      assert.equal(manifest.garments[0].sourceReference, undefined);
+      assert.equal(manifest.garments[0].sourceSHA256, input.edition.sha256);
+    }
+    assert.deepEqual(sticker.garments[0].sourceReference, sourceReference);
+    assert.equal(sticker.garments[0].source, undefined);
+    assert.equal(sticker.garments[0].sourceSHA256, undefined);
+    assert.deepEqual(sticker.sources, []);
+    assert.deepEqual(sticker.historicalEditions, [input.previous]);
+  } finally { rmSync(input.root, { recursive: true }); }
+});
+
 test('asset drift or an unknown edition rejects registration before any manifest is written', () => {
   const input = fixture();
   try {

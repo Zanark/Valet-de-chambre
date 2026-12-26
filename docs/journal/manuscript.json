@@ -3,11 +3,11 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v264-restart-website-audit",
+  "edition": "v265-restart-and-kurta-panel-products",
   "audience": "private-local",
   "displayOffset": "+05:30",
   "cutoff": "2026-12-27T03:50:50.597+05:30",
-  "scopeNote": "Living source records the restart audit, Website failure and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "scopeNote": "Living source records the restart audit, Website failure, Kurta panel products and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
       "id": "restart-website-audit",
@@ -18,6 +18,11 @@
       "id": "restart-tracker-reconciliation",
       "path": "TODO/04_DEVELOPMENT_LEDGER.todo",
       "description": "Verified historical issues, explicit parking and separate disposable-browser recovery."
+    },
+    {
+      "id": "kurta-panel-products",
+      "path": "docs/COLLECTION-PRODUCT-QUALITY.md",
+      "description": "TODO188 panel assignment, restrained local extraction, outline provenance and retained earlier routes."
     },
     {
       "id": "traditional-accessory-photos",
@@ -1256,6 +1261,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "kurta-panel-products",
+      "locator": "TODO188 local paired reference and exact Collection product review",
+      "entryIds": ["vdc-kurta-panel-products"],
+      "note": "The private sheet and captures are not journal inputs. A local agent review does not establish approval or publication."
+    },
     {
       "sourceId": "traditional-accessory-photos",
       "locator": "Exact ordered product IDs, untouched photo bytes and route verification",
@@ -3328,6 +3339,19 @@
       "capabilities": [
         {"state": "verified", "text": "The prior snapshot was live; its full Website run failed and skipped deployment."},
         {"state": "implemented", "text": "The Spending fixture no longer assumes the published inventory lacks a price, and the fixed Saved title band contains the measured narrow title."}
+      ]
+    },
+    {
+      "id": "vdc-kurta-panel-products",
+      "when": "2026-12-27T03:39:38.000+05:30",
+      "heading": "Two cutouts from one sheet",
+      "paragraphs": [
+        "Yellow was on the left and Black on the right, with a printed label below each. The request was to use the garments, not to drop the sheet into the Collection. Cutting out each front at its original scale kept the diamond texture and reflected points of light without putting the studio backdrop on either card.",
+        "A little retouch eased the sleeve shadows without replacing the fabric pattern. The new white rims were inspected at full size and as small cards against light and dark. What changed was the picture on each card. The old product editions, worn photos and ratings stayed put, and the two new pictures remained a local candidate."
+      ],
+      "evidence": [{"sourceId": "kurta-panel-products", "locator": "TODO188 product cutouts and the visual gate"}],
+      "capabilities": [
+        {"state": "verified", "text": "The two exact local outlined editions pass the product gate and have separate visual receipts without a change to outfit identities."}
       ]
     },
     {

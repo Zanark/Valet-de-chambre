@@ -1162,6 +1162,7 @@ type ProductManifestEntry = ProductRaster & {
   id: string;
   source?: string;
   sourceSHA256?: string;
+  sourceReference?: { panel: string; sha256: string };
   opaqueSourceSHA256?: string;
   revision?: string;
   fixedPhotograph?: boolean;
@@ -1471,7 +1472,13 @@ describe('realistic garment-only product assets', () => {
           const record = current.garments.find((row: { id: string }) => row.id === piece.id);
           if (!record) throw new Error(`Missing registered product: ${piece.id}`);
           expectMappedEdition(record, edition, directory);
-          expectMappedSource(record, source, current.sources, directory);
+          if ('sourceReference' in edition && edition.sourceReference) {
+            expect(record.sourceReference).toEqual(edition.sourceReference);
+            expect(record.source).toBeUndefined();
+            expect(record.sourceSHA256).toBeUndefined();
+          } else {
+            expectMappedSource(record, source, current.sources, directory);
+          }
           expect(createHash('sha256').update(readFileSync(new URL(record.path, directory))).digest('hex')).toBe(edition.sha256);
         }
         const { path, sha256 } = scopedProduct.editions.outlined, revision = sha256.slice(0, 12);

@@ -3414,6 +3414,15 @@ none of those checks establishes exact fit, colour calibration or owner approval
 The complete16-product review and source-bound delivery are recorded separately
 in S106/S107.
 
+TODO188 applied that distinction to one supplied sheet with two garments.
+Yellow uses the left panel, Black the right. Only their outlined product
+routes change; the old editions and worn previews keep their URLs, and
+private ratings still follow the same outfit keys. The new outline's source
+record names the sheet hash and panel rather than attributing it to the old
+opaque image. The [Collection product gate](../../COLLECTION-PRODUCT-QUALITY.md)
+shows why the release needs both exact-byte checks and native/card inspection:
+a valid transparent raster could still be the wrong panel or lose its weave.
+
 Six supplied views can describe one shirt, not six inventory entries. The
 warm-sand onboarding candidate demonstrates why that identity decision comes
 before rendering. A short sleeve and the already owned smooth sand long

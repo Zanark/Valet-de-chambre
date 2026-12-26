@@ -8,6 +8,12 @@ a Saved title that did not fit. The restart taught the same lesson in
 the issue tracker and the browser: check what actually happened instead
 of trusting a stale status or fixture. See `vdc-restart-website-audit`.
 
+## 27 December 2026 - Two cutouts from one sheet
+
+The supplied sheet gave Yellow and Black their own diamond-patterned fronts.
+The Collection gets just the two garments, not the backdrop or labels. The
+worn photos and the stars stay where they were. See `vdc-kurta-panel-products`.
+
 ## 27 December 2026 - Keep the wrinkles this time
 
 The owner chose the original Aqua-Mint drape. The Collection uses the

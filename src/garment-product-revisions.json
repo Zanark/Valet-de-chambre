@@ -729,8 +729,8 @@
       "sha256": "9ce74cf3da80e4fcbcee3d87cb3264f41f00bc2942cf80c994949788b2a10431"
     },
     "garments/outlined/black-kurta": {
-      "path": "editorial/garments/traditional-sticker-v2/black-kurta-outlined.webp",
-      "sha256": "200508f6543534431f1b3173e2baf24e2133a5c420f94146af7f95b2e4598014"
+      "path": "editorial/garments/traditional-sticker-v4/black-kurta-outlined.webp",
+      "sha256": "6bf5562000582088cf1252b3bec1b2aabf23655f5278ff233df8b17cf1404225"
     },
     "garments/black-kurta-pajama": {
       "path": "editorial/garments/traditional-v1/black-kurta-pajama-opaque.webp",
@@ -753,8 +753,8 @@
       "sha256": "d481c31a1ead6d50a9ac49d2bb2827d8331941b15611694d3c193d7ef2fa9f6a"
     },
     "garments/outlined/yellow-kurta": {
-      "path": "editorial/garments/traditional-sticker-v2/yellow-kurta-outlined.webp",
-      "sha256": "863afbdd5c885ddb8947d63b024d2687267a07fdcd6932070d6ffb23286f3eb1"
+      "path": "editorial/garments/traditional-sticker-v4/yellow-kurta-outlined.webp",
+      "sha256": "19b0bacfd6d42de2838da20a9f58404e165280575f5a98a23badb12d8caea2ae"
     },
     "garments/mehendi-kurta": {
       "path": "editorial/garments/traditional-v1/mehendi-kurta.png",

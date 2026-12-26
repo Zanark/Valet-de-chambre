@@ -70,6 +70,16 @@ received its own exact review and the old exemption retired. The original
 PNG stays available. Gojo's unchanged original is not labelled as having
 passed the new thumbnail standard.
 
+For TODO188, the Yellow and Black Kurta outlined editions use the left and
+right panels, respectively, of one supplied reference. Their current
+`sourceReference` records the sheet hash and the individual panel, not a
+public path for the private sheet or a claim that the earlier opaque images
+were the inputs. The two lossless outlines retain the original scale, cut,
+diamond texture and reflections with localized sleeve-shadow retouch. The
+printed labels and backdrop stay out of both cutouts. The previous outlined
+editions stay in history; the older opaque/transparent and worn photographs
+keep their existing routes. Local visual attestation is not owner approval.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

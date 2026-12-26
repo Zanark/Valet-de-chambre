@@ -1468,16 +1468,18 @@
     },
     {
       "id": "black-kurta",
-      "revision": "traditional-sticker-v2",
+      "revision": "traditional-sticker-v4",
       "layout": "front-only",
-      "sourceSHA256": "aa6ab4a6c44bd3280c22049c41e64c0739ca1044eefe918a26d6aff350f4de65",
-      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
+      "method": "Local native-scale extraction of the supplied right panel, with restrained elbow-shadow retouch and a smooth white contour. Retains the diamond texture, reflective details and cut.",
       "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
-      "path": "../traditional-sticker-v2/black-kurta-outlined.webp",
-      "sha256": "200508f6543534431f1b3173e2baf24e2133a5c420f94146af7f95b2e4598014",
+      "path": "../traditional-sticker-v4/black-kurta-outlined.webp",
+      "sha256": "6bf5562000582088cf1252b3bec1b2aabf23655f5278ff233df8b17cf1404225",
       "width": 600,
       "height": 800,
-      "source": "../traditional-v1/black-kurta-opaque.webp"
+      "sourceReference": {
+        "panel": "right",
+        "sha256": "01aeaeb19f7c8c730f2ea2a4160cf1723a35f0b9e4c3137798190cfde59973ae"
+      }
     },
     {
       "id": "black-kurta-pajama",
@@ -1494,16 +1496,18 @@
     },
     {
       "id": "yellow-kurta",
-      "revision": "traditional-sticker-v2",
+      "revision": "traditional-sticker-v4",
       "layout": "front-only",
-      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
+      "method": "Local native-scale extraction of the supplied left panel, with restrained elbow-shadow retouch and a smooth white contour. Retains the diamond texture, reflective details and cut.",
       "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
-      "path": "../traditional-sticker-v2/yellow-kurta-outlined.webp",
-      "sha256": "863afbdd5c885ddb8947d63b024d2687267a07fdcd6932070d6ffb23286f3eb1",
+      "path": "../traditional-sticker-v4/yellow-kurta-outlined.webp",
+      "sha256": "19b0bacfd6d42de2838da20a9f58404e165280575f5a98a23badb12d8caea2ae",
       "width": 600,
       "height": 800,
-      "source": "../traditional-v1/yellow-kurta-opaque.webp",
-      "sourceSHA256": "c9dd607136e8ab7d1d6f386eefb3aa287c54b24c6aa940fd40a24bcf5de482c4"
+      "sourceReference": {
+        "panel": "left",
+        "sha256": "01aeaeb19f7c8c730f2ea2a4160cf1723a35f0b9e4c3137798190cfde59973ae"
+      }
     },
     {
       "id": "mehendi-kurta",
@@ -3454,6 +3458,32 @@
       "width": 600,
       "height": 800,
       "source": "../traditional-split-v3/cyan-silver-dupatta-kurta-transparent.webp"
+    },
+    {
+      "id": "black-kurta",
+      "revision": "traditional-sticker-v2",
+      "layout": "front-only",
+      "sourceSHA256": "aa6ab4a6c44bd3280c22049c41e64c0739ca1044eefe918a26d6aff350f4de65",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
+      "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
+      "path": "../traditional-sticker-v2/black-kurta-outlined.webp",
+      "sha256": "200508f6543534431f1b3173e2baf24e2133a5c420f94146af7f95b2e4598014",
+      "width": 600,
+      "height": 800,
+      "source": "../traditional-v1/black-kurta-opaque.webp"
+    },
+    {
+      "id": "yellow-kurta",
+      "revision": "traditional-sticker-v2",
+      "layout": "front-only",
+      "method": "Source-bound transparent product and smooth white contour. Preserve the garment, construction and original edition; the white edge is presentation, not piping.",
+      "limits": "Not a photograph of the physical owned garment. Colour, material, stitch size, dimensions and fit are approximate; no rear view or worn model is supplied.",
+      "path": "../traditional-sticker-v2/yellow-kurta-outlined.webp",
+      "sha256": "863afbdd5c885ddb8947d63b024d2687267a07fdcd6932070d6ffb23286f3eb1",
+      "width": 600,
+      "height": 800,
+      "source": "../traditional-v1/yellow-kurta-opaque.webp",
+      "sourceSHA256": "c9dd607136e8ab7d1d6f386eefb3aa287c54b24c6aa940fd40a24bcf5de482c4"
     }
   ]
 }

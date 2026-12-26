@@ -4,7 +4,7 @@ import { initialLife } from '../../src/life';
 import { outfitCatalogue, suppliedWornPreview, type OutfitVariant } from '../../src/outfit-catalogue';
 import { photoTemplateFor, photographicPreviewPending } from '../../src/outfit-template';
 import { aquaDupattaCombinationKey, aquaMintKurtaId, legacyAquaDupattaKey, silverGrayDupattaId, silverGreyLinenTrousersId, traditionalStyleId } from '../../src/traditional-wear-data';
-import { boardCard, click, enter, expectedOutlinedProduct, expectPreviewNotes, explorePiece, openOptions, openStyle, screen, seedPrivateWardrobe, tool } from './viewport-helpers';
+import { boardCard, click, enter, expectedOutlinedProduct, expectPreviewNotes, explorePiece, openOptions, openStyle, screen, seedPrivateWardrobe, setTheme, tool } from './viewport-helpers';
 
 const choices = [
   ['black-kurta', 'Black Kurta', ['black-kurta-pajama', silverGreyLinenTrousersId]],
@@ -26,6 +26,31 @@ const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe
 const recipeFor = (key: string) => recipes.find(recipe => recipe.key === `${key}--untucked`)!;
 const plainPrivateKey = (key: string) => key === legacyAquaDupattaKey ? `${key}--without-dupatta` : key;
 const baseFor = (recipe: OutfitVariant) => suppliedWornPreview(recipe) || photographicPreviewPending(recipe) ? undefined : photoTemplateFor(recipe);
+
+test('Yellow and Black Kurta Collection cards decode their separate revisioned stickers', async ({ page, baseURL }, testInfo) => {
+  const origin = new URL(baseURL!).origin;
+  await page.route(url => /^https?:$/.test(url.protocol) && url.origin !== origin, route => route.abort());
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.locator('#search').fill('kurta');
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
+    for (const [id, name] of [['yellow-kurta', 'Yellow Kurta'], ['black-kurta', 'Black Kurta']]) {
+      const card = page.locator(`#garments [data-garment="${id}"]`);
+      await expect(card.locator('.garment-info')).toHaveText(name);
+      const product = card.locator('.garment-art img');
+      await product.scrollIntoViewIfNeeded();
+      const { url, image } = expectedOutlinedProduct(id, page.url());
+      expect(url).toContain(`/traditional-sticker-v4/${id}-outlined.webp?v=`);
+      expect(await product.evaluate(async (img: HTMLImageElement) => {
+        await img.decode();
+        return { url: img.currentSrc, width: img.naturalWidth, height: img.naturalHeight };
+      })).toEqual({ url, width: image.width, height: image.height });
+      await card.screenshot({ path: testInfo.outputPath(`${id}-${theme}.png`), animations: 'disabled' });
+    }
+  }
+});
 
 async function openTraditionalBoard(page: Page, recipe: OutfitVariant) {
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();

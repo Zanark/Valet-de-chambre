@@ -47,24 +47,31 @@ export function registerCurrentProducts(root, garments, revisions, additions = n
       const revision = revisions[alias];
       const edition = Object.values(garment.editions).find(value => value.path === revision?.path);
       if (!edition || edition.sha256 !== revision.sha256) throw new Error(`Unknown current product edition: ${alias}`);
-      const source = sourceFor(garment);
-      verify(edition); verify(source);
+      const { sourceReference } = edition;
+      if (sourceReference && (Object.keys(sourceReference).length !== 2 ||
+        !['left', 'right'].includes(sourceReference.panel) || !/^[a-f0-9]{64}$/.test(sourceReference.sha256))) {
+        throw new Error(`Invalid local panel provenance: ${alias}`);
+      }
+      const source = sourceReference ? undefined : sourceFor(garment);
+      verify(edition);
+      if (source) verify(source);
       const previous = manifest.garments[index];
       if (previous && (previous.sha256 !== edition.sha256 || previous.path !== assetPath(edition))
         && !historical.some(entry => entry.id === previous.id && entry.path === previous.path && entry.sha256 === previous.sha256)) {
         historical.push(previous);
       }
       const { editions: _, width: _width, height: _height, generatedBlank, sourceEdition: _source, ...metadata } = garment;
+      if (sourceReference) delete metadata.sourceSHA256;
       manifest.garments[index < 0 ? manifest.garments.length : index] = {
         ...metadata, ...edition,
         ...(generatedBlank ? { generatedBlank: { ...generatedBlank, path: assetPath(generatedBlank) } } : {}),
         path: assetPath(edition),
-        source: assetPath(source),
-        sourceSHA256: source.sha256,
-        method: garment.method ?? (garment.fixedPhotograph
+        ...(source ? { source: assetPath(source), sourceSHA256: source.sha256 } : {}),
+        method: edition.method ?? garment.method ?? (garment.fixedPhotograph
           ? 'Unchanged owner-approved supplied garment-only image'
           : 'Ironed photographic blank with retained, non-regenerated source-print transfer'),
       };
+      if (!source) continue;
       const sourcePath = assetPath(source);
       const existing = sources.find(entry => entry.path === sourcePath);
       if (existing && existing.sha256 !== source.sha256) throw new Error(`Historical source bytes changed: ${sourcePath}`);

@@ -22,10 +22,16 @@
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-sticker-v2/black-kurta-outlined.webp",
-          "sha256": "200508f6543534431f1b3173e2baf24e2133a5c420f94146af7f95b2e4598014",
+          "path": "editorial/garments/traditional-sticker-v4/black-kurta-outlined.webp",
+          "sha256": "6bf5562000582088cf1252b3bec1b2aabf23655f5278ff233df8b17cf1404225",
           "width": 600,
-          "height": 800
+          "height": 800,
+          "revision": "traditional-sticker-v4",
+          "method": "Local native-scale extraction of the supplied right panel, with restrained elbow-shadow retouch and a smooth white contour. Retains the diamond texture, reflective details and cut.",
+          "sourceReference": {
+            "panel": "right",
+            "sha256": "01aeaeb19f7c8c730f2ea2a4160cf1723a35f0b9e4c3137798190cfde59973ae"
+          }
         }
       }
     },
@@ -77,10 +83,16 @@
           "height": 800
         },
         "outlined": {
-          "path": "editorial/garments/traditional-sticker-v2/yellow-kurta-outlined.webp",
-          "sha256": "863afbdd5c885ddb8947d63b024d2687267a07fdcd6932070d6ffb23286f3eb1",
+          "path": "editorial/garments/traditional-sticker-v4/yellow-kurta-outlined.webp",
+          "sha256": "19b0bacfd6d42de2838da20a9f58404e165280575f5a98a23badb12d8caea2ae",
           "width": 600,
-          "height": 800
+          "height": 800,
+          "revision": "traditional-sticker-v4",
+          "method": "Local native-scale extraction of the supplied left panel, with restrained elbow-shadow retouch and a smooth white contour. Retains the diamond texture, reflective details and cut.",
+          "sourceReference": {
+            "panel": "left",
+            "sha256": "01aeaeb19f7c8c730f2ea2a4160cf1723a35f0b9e4c3137798190cfde59973ae"
+          }
         }
       }
     },
