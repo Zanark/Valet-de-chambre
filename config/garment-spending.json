@@ -2,6 +2,10 @@
   "format": "valet-garment-spending",
   "version": 1,
   "garmentSpending": {
+    "albedo-omniverse-half-sleeve": {
+      "amountInr": 1199,
+      "shoppingUrl": "https://www.thesouledstore.com/product/ben-10-albedo-men-oversized-t-shirts"
+    },
     "algae-green-solid-oversized-tee": {
       "amountInr": 449,
       "shoppingUrl": "https://amzn.in/d/0efTFspW"
@@ -14,6 +18,9 @@
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
     },
+    "baby-pink-textured-mandarin-shirt": {
+      "amountInr": 899
+    },
     "beige-cargo-joggers": {
       "amountInr": 999,
       "shoppingUrl": "https://amzn.in/d/06OMTgOb"
@@ -25,6 +32,14 @@
     "ben-10-alien-force-jacket": {
       "amountInr": 2299,
       "shoppingUrl": "https://www.thesouledstore.com/product/ben-10-alien-force-men-jacket"
+    },
+    "ben-ten-classic-half-sleeve": {
+      "amountInr": 1099,
+      "shoppingUrl": "https://www.thesouledstore.com/product/men-oversized-fit-ben-omnitrix-t-shirts"
+    },
+    "ben-ten-omniverse-half-sleeve": {
+      "amountInr": 1199,
+      "shoppingUrl": "https://www.thesouledstore.com/product/ben-10-tennyson-men-oversized-t-shirts"
     },
     "berserk-monochrome-graphic-tee": {
       "amountInr": 405,
@@ -61,6 +76,9 @@
       "amountInr": 899,
       "shoppingUrl": "https://amzn.in/d/0gdd8jQ2"
     },
+    "black-mandarin-collar-shirt": {
+      "amountInr": 899
+    },
     "black-oversized-hoodie": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0iZpNXME"
@@ -79,6 +97,17 @@
     "black-white-checked-collared-shirt": {
       "amountInr": 599
     },
+    "blue-denim-shacket": {
+      "amountInr": 699,
+      "shoppingUrl": "https://www.amazon.in/dp/B0FPD2ZHVX"
+    },
+    "blue-grey-carpenter-jeans": {
+      "amountInr": 808,
+      "shoppingUrl": "https://www.amazon.in/dp/B0D35VNRJV"
+    },
+    "blue-ivory-checked-shacket": {
+      "amountInr": 999
+    },
     "blue-jeans": {
       "amountInr": 799,
       "shoppingUrl": "https://amzn.in/d/0gIhyCSv"
@@ -90,6 +119,9 @@
     "brown-cargo-joggers": {
       "amountInr": 999,
       "shoppingUrl": "https://amzn.in/d/09nSHfRo"
+    },
+    "brown-mandarin-collar-shirt": {
+      "amountInr": 699
     },
     "brown-pleated-joggers": {
       "amountInr": 499,
@@ -148,9 +180,15 @@
     "dark-brown-sweatshirt": {
       "amountInr": 599
     },
+    "dark-maroon-mandarin-collar-shirt": {
+      "amountInr": 899
+    },
     "deep-black-carpenter-jeans": {
       "amountInr": 888,
       "shoppingUrl": "https://amzn.in/d/0iJ0Qzde"
+    },
+    "deep-black-collared-popover-shirt": {
+      "amountInr": 599
     },
     "deep-black-oversized-tee": {
       "amountInr": 499,
@@ -165,6 +203,10 @@
     },
     "eepy-graphic-tee": {
       "amountInr": 799
+    },
+    "fantastic-four-half-sleeve": {
+      "amountInr": 1199,
+      "shoppingUrl": "https://www.thesouledstore.com/product/marvel-fantastic-four-oversized-tshirt"
     },
     "forest-polo": {
       "amountInr": 599
@@ -216,6 +258,10 @@
       "amountInr": 499,
       "shoppingUrl": "https://amzn.in/d/04k0piad"
     },
+    "grey-red-checked-shirt": {
+      "amountInr": 829,
+      "shoppingUrl": "https://www.amazon.in/dp/B0CXR1R7JR"
+    },
     "grey-ribbed": {
       "amountInr": 299,
       "shoppingUrl": "https://amzn.in/d/078tg4Y5"
@@ -226,6 +272,10 @@
     },
     "ivory-cyan-polo": {
       "amountInr": 599
+    },
+    "kakashi-jacket": {
+      "amountInr": 2799,
+      "shoppingUrl": "https://www.myntra.com/jackets/comicsense/comicsense-unisex-anime-printed-naruto-kakashi-bomber-jacket/21791072/buy"
     },
     "konoha-leaf-long-sleeve": {
       "amountInr": 1299,
@@ -242,6 +292,9 @@
     "light-blue-oversized-hoodie": {
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0iZpNXME"
+    },
+    "light-brown-slub-mandarin-shirt": {
+      "amountInr": 899
     },
     "light-green-sweatshirt": {
       "amountInr": 599
@@ -280,9 +333,16 @@
     "mint-dress-shirt": {
       "amountInr": 899
     },
+    "mint-mandarin-popover-shirt": {
+      "amountInr": 899
+    },
     "mocha-bisque-sweatshirt": {
       "amountInr": 899,
       "shoppingUrl": "https://amzn.in/d/0dqGVnD3"
+    },
+    "naruto-jacket": {
+      "amountInr": 2799,
+      "shoppingUrl": "https://www.myntra.com/jackets/comicsense/comicsense-unisex-black-anime-printed-naruto-shinobi-bomber-jacket/20363378/buy"
     },
     "navy-blue-long-sleeve": {
       "amountInr": 699,
@@ -307,6 +367,12 @@
       "amountInr": 499,
       "shoppingUrl": "https://amzn.in/d/0fvpKpic"
     },
+    "navy-striped-mandarin-shirt": {
+      "amountInr": 899
+    },
+    "olive-black-checked-shacket": {
+      "amountInr": 999
+    },
     "olive-cargos": {
       "amountInr": 850,
       "shoppingUrl": "https://amzn.in/d/03F6vxDi"
@@ -314,6 +380,9 @@
     "olive-green-carpenter-jeans": {
       "amountInr": 499,
       "shoppingUrl": "https://amzn.in/d/04k0piad"
+    },
+    "olive-green-mandarin-collar-shirt": {
+      "amountInr": 899
     },
     "olive-green-pleated-joggers": {
       "amountInr": 499,
@@ -326,6 +395,9 @@
     "olive-half-sleeve": {
       "amountInr": 499,
       "shoppingUrl": "https://amzn.in/d/02cGNs0J"
+    },
+    "olive-ribbed-shacket": {
+      "amountInr": 499
     },
     "olive-solid-oversized-tee": {
       "amountInr": 599,
@@ -349,6 +421,10 @@
     "raimon-jersey": {
       "amountInr": 999,
       "shoppingUrl": "https://amzn.in/d/005ocNVv"
+    },
+    "red-grey-checked-shacket": {
+      "amountInr": 629,
+      "shoppingUrl": "https://www.amazon.in/dp/B0D3PPHZ4L"
     },
     "red-tee": {
       "amountInr": 699,
@@ -374,9 +450,16 @@
       "amountInr": 699,
       "shoppingUrl": "https://amzn.in/d/0cf4gHFf"
     },
+    "silver-gray-dupatta": {
+      "amountInr": 500
+    },
     "sky-blue-solid-oversized-tee": {
       "amountInr": 539,
       "shoppingUrl": "https://amzn.in/d/00uwrqEy"
+    },
+    "spider-man-half-sleeve": {
+      "amountInr": 1299,
+      "shoppingUrl": "https://www.bonkerscorner.com/products/spider-grid-oversized-t-shirt"
     },
     "spider-man-stitched-top": {
       "amountInr": 1199,
@@ -411,6 +494,10 @@
     },
     "yellow-kurta": {
       "amountInr": 2500
+    },
+    "yuji-itadori-hoodie": {
+      "amountInr": 2405,
+      "shoppingUrl": "https://www.myntra.com/sweatshirts/comicsense/comicsense-unisex-anime-printed-jujutsu-kaisen-itadori-hooded-sweatshirt/20377856/buy"
     }
   }
 }
