@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { getGarment, describeOutfit, hasOutfitArtwork, outfitCombinations, outfitCoverImage, outfitEditorialTitle, outfitGarmentIds, outfitImage, outfitKey, outfitLabel, outfitMode, outfitOuter, outfitTuck, outfitUsesReference, ownedCombinations, randomRecommendation, recommendations, reviewedTrouser, shortSleeveReference, validOutfit, wardrobe } from '../src/wardrobe';
 import { fashionDirections, fashionOutfit, fashionShirts, halfSleeveColours, trouserColours, trouserKind } from '../src/fashion';
 import { combinationRequest, garmentLooks, matchCollection, ownedPieces } from '../src/collection-builder';
-import { fashionReview, scoreBadge, scoreBreakdown, scoreRubric } from '../src/fashion-score';
+import { fashionReview, fashionReviewIfAvailable, scoreBadge, scoreBreakdown, scoreRubric } from '../src/fashion-score';
+import { fashionAutomationRubric } from '../src/fashion-evidence';
 import { initialPreferences, loadPreferences, savePreferences } from '../src/storage';
 import { createPerlinNoise } from '../src/perlin-noise';
 import { readFileSync } from 'node:fs';
@@ -46,9 +47,28 @@ import sweatshirtStyle from '../src/sweatshirt-style.json' with { type: 'json' }
 import { mauveJoggerEdition, mauveJoggerEntries, mauveJoggerId } from '../src/mauve-jogger-data';
 import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
 import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-straight-jeans-data';
-import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
+import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import collaredShirtsContract from '../src/collared-shirts-contract.json' with { type: 'json' };
+import graphicProducts from '../src/graphic-tees-sticker-products.json' with { type: 'json' };
+import collaredProducts from '../src/collared-shirts-products.json' with { type: 'json' };
+
+function expectGraphicPreview(recipe: ReturnType<typeof outfitBoardRecipes>[number]) {
+  const layered = recipe.garmentIds.length === 3;
+  const family = layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+  expect(recipe.images).toBeNull();
+  expect(photographicPreviewPending(recipe)).toBe(false);
+  expect(recipe.hem).toBe(layered ? 'tucked' : 'untucked');
+  expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template', family,
+    graphicTeeHem: 'untucked', innerHem: layered ? 'tucked' : null, printPreserving: true,
+    generatedImageFiles: 0, garmentIds: recipe.garmentIds });
+  expect(photoTemplateFor(recipe)).toMatchObject({ family,
+    photo: `editorial/graphic-templates/${layered ? 'skater' : 'standalone'}-native.webp` });
+  expect(photoTemplateFor(recipe).fixedPhotograph ?? false).toBe(false);
+  expect(photoTemplateFor(recipe).masks.bottom).toBeTruthy();
+  expect(outfitTemplate(recipe)).toContain('Print-preserving photographic template');
+  expect(outfitTemplate(recipe)).not.toContain('Model preview unavailable');
+}
 
 const originalCosplay = cosplay.looks.filter(recipe => !('hems' in recipe));
 const cosplayVariantCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.innerIds.length * recipe.bottomIds.length * cosplayHems(recipe).length, 0)
@@ -57,7 +77,9 @@ const cosplayVariantCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.i
 describe('same-fit mauve cargo joggers', () => {
   const topIds = [...hoodieStyle.garmentIds, ...sweatshirtStyle.garmentIds, raimon.garmentId];
   const keys = topIds.map(topId => `${topId}--${mauveJoggerId}`);
-  const graphicKeys = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+  const graphicKeys = graphicTeeEntries.flatMap(entry => [
+    ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+  ])
     .filter(key => key.split('--')[1] === mauveJoggerId);
 
   it('mauve-cargo-joggers onboarding joins every declared hoodie, sweatshirt and standalone jersey without expanding restricted cosplay palettes', () => {
@@ -81,14 +103,18 @@ describe('same-fit mauve cargo joggers', () => {
         .toBe(topIds.includes(top.id) || graphicKeys.includes(`${top.id}--${mauveJoggerId}`));
     }
     for (const look of endpoint.filter(look => graphicKeys.includes(outfitKey(look)))) {
-      const exact = graphicTeeEntries.find(entry => entry.compositions[outfitKey(look)])!.compositions[outfitKey(look)];
-      expect(fashionReview(look)).toMatchObject({ edition: exact.assessment.version,
-        points: exact.assessment.points, reference: false });
+      const key = outfitKey(look);
+      const exact = graphicTeeEntries.find(entry => entry.compositions[key])?.compositions[key];
+      if (exact) {
+        expect(fashionReview(look)).toMatchObject({ edition: exact.assessment.version,
+          points: exact.assessment.points, reference: false });
+      } else {
+        expect(fashionReviewIfAvailable(look, false)).toBeNull();
+        expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
+      }
       expect(validOutfit({ ...look, tuck: 'tucked' })).toBe(false);
       const recipe = boardForOutfit(look)!;
-      expect(photographicPreviewPending(recipe)).toBe(true);
-      expect(() => photoTemplateFor(recipe)).toThrow(/qualified/);
-      expect(outfitTemplate(recipe)).toContain('Model preview unavailable');
+      expectGraphicPreview(recipe);
       expect(matchCollection(outfitGarmentIds(look), look)).toEqual(look);
     }
     for (const look of cosplay.looks) for (const topId of look.innerIds) {
@@ -128,8 +154,11 @@ describe('same-fit mauve cargo joggers', () => {
     expect(choices.filter(choice => keys.includes(choice.key)).map(choice => choice.key)).toEqual(keys);
     expect(choices.map(choice => choice.key).sort()).toEqual([...keys, ...graphicKeys].sort());
     for (const choice of choices.filter(choice => graphicKeys.includes(choice.key))) {
-      expect(choice).toMatchObject({ personalRating: null, artworkAvailable: false, template: null });
-      expect(choice.modelPreview).toMatchObject({ family: null, sourcePhoto: null, generatedImageFiles: 0 });
+      const family = choice.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+      expect(choice).toMatchObject({ personalRating: null, artworkAvailable: false,
+        template: { style: family, garmentIds: choice.garmentIds, generatedImageFiles: 0 } });
+      expect(choice.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
+        family, graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
     }
     expect(handoff.outfitChoices.find(choice => choice.key === outfitKey(old))?.personalRating).toBe(2);
     expect(handoff.privateTools?.photos[`garment:${mauveJoggerId}`]).toBe(state.photos[`garment:${mauveJoggerId}`]);
@@ -162,8 +191,7 @@ describe('same-fit mauve cargo joggers', () => {
       expect(entry.rating).toBeUndefined();
       expect(hasOutfitArtwork(entry.look)).toBe(false);
       const recipe = boardForOutfit(entry.look)!;
-      expect(photographicPreviewPending(recipe)).toBe(true);
-      expect(outfitTemplate(recipe)).toContain('Model preview unavailable');
+      expectGraphicPreview(recipe);
     }
   });
 });
@@ -387,7 +415,9 @@ describe('named restricted Cosplay recipes', () => {
     expect(greenJoggers.filter(isCosplayOutfit)).toEqual([
       { topId: 'black-henley', outerId: 'ben-ten-classic-half-sleeve', bottomId: 'green-cargo-joggers' },
     ]);
-    const graphicKeys = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+    const graphicKeys = graphicTeeEntries.flatMap(entry => [
+      ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+    ])
       .filter(key => key.split('--')[1] === 'green-cargo-joggers');
     expect(greenJoggers.filter(look => !isCosplayOutfit(look)).map(outfitKey).sort()).toEqual(graphicKeys.sort());
   });
@@ -967,9 +997,11 @@ describe('one garment combination with hem variants', () => {
     const unavailable: string[] = [];
     for (const recipe of outfitCatalogue().flatMap(group => group.variants)) {
       if (photographicPreviewPending(recipe)) {
-        if (recipe.garmentIds.some(id => graphicTeeIds.has(id) || collaredShirtsContract.garmentIds.includes(id))) {
+        if (recipe.garmentIds.some(id => collaredShirtsContract.garmentIds.includes(id))) {
           expect(recipe.supportedByApp).toBe(true);
           expect(recipe.images).toBeNull();
+          expect(recipe.modelPreview).toMatchObject({ status: 'blocked-no-qualified-full-button-base',
+            family: null, sourcePhoto: null, generatedImageFiles: 0 });
           expect(outfitTemplate(recipe)).toContain('Model preview unavailable');
           expect(() => photoTemplateFor(recipe)).toThrow(/qualified/);
           unavailable.push(...recipe.privateOutfitKeys);
@@ -992,15 +1024,19 @@ describe('one garment combination with hem variants', () => {
         const descriptor = mandarinStyle.garments.find(garment => garment.id === recipe.garmentIds[0])!;
         const kind = getGarment(recipe.garmentIds.at(-1)!).model === 'pleated-jogger' ? 'pleated' : 'jeans';
         expect(base.family).toBe(`mandarin-${descriptor.construction}${descriptor.fixedTop ? `-${kind}` : ''}`);
+      } else if (recipe.garmentIds.some(id => graphicTeeIds.has(id))) {
+        expectGraphicPreview(recipe);
+        expect(base.family).toBe(recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone');
       } else if (recipe.mode !== 'layered') expect(base.family).toContain(recipe.hem ?? 'tucked');
     }
     expect(pending).toEqual([]);
-    const unavailableKeys = onboardedEntries.filter(entry => graphicTeeIds.has(entry.garment.id)
-      || collaredShirtsContract.garmentIds.includes(entry.garment.id)).flatMap(entry => Object.keys(entry.compositions));
+    const unavailableKeys = onboardedEntries.filter(entry =>
+      collaredShirtsContract.garmentIds.includes(entry.garment.id)).flatMap(entry => Object.keys(entry.compositions));
     expect(unavailable.sort()).toEqual(unavailableKeys.sort());
     expect(new Set([...bases.values()].map(base => base.family))).toEqual(new Set([
       'full-tucked', 'full-untucked', 'henley-tucked', 'henley-untucked',
       'half-tucked', 'half-untucked', 'skater', 'skater-henley',
+      'graphic-tees-standalone', 'graphic-tees-skater',
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.model === 'shacket') ? ['shacket'] : []),
       ...(wardrobe.some(garment => garment.category === 'outerwear' && garment.texture === 'checks') ? ['shacket-checks'] : []),
       ...(wardrobe.some(garment => garment.id === 'blue-denim-shacket') ? ['shacket-denim'] : []),
@@ -1398,15 +1434,15 @@ describe('trouser type and exact colour', () => {
       && !outfitGarmentIds(look).some(id => graphicTeeIds.has(id))).every(hasOutfitArtwork)).toBe(true);
     const graphics = candidates.filter(look => outfitGarmentIds(look).some(id => graphicTeeIds.has(id)));
     expect(graphics.map(outfitKey).sort())
-      .toEqual(graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions)).sort());
+      .toEqual(graphicTeeEntries.flatMap(entry => [
+        ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+      ]).sort());
     for (const look of graphics) {
       expect(validOutfit(look)).toBe(true);
       expect(hasOutfitArtwork(look)).toBe(false);
       const recipe = boardForOutfit(look)!;
       expect(recipe.images).toBeNull();
-      expect(photographicPreviewPending(recipe)).toBe(true);
-      expect(outfitTemplate(recipe)).toContain('Model preview unavailable');
-      expect(() => photoTemplateFor(recipe)).toThrow(/qualified/);
+      expectGraphicPreview(recipe);
     }
   });
   it('round-trips exact pending-colour ratings and tool records without copying reviewed assessments', () => {
@@ -1554,7 +1590,9 @@ describe('owned inventory and pairings', () => {
       .toHaveLength((wardrobeCounts.tops - graphicTeeIds.size - wardrobeCounts.restrictedTops - wardrobeCounts.hoodies - wardrobeCounts.sweatshirts - wardrobeCounts.standaloneHoodies - wardrobeCounts.stitchedTops - wardrobeCounts.coloredShirts - wardrobeCounts.mandarinShirts) * wardrobeCounts.ordinaryBottoms
       + wardrobeCounts.hoodieLooks + wardrobeCounts.sweatshirtLooks + wardrobeCounts.carpenters * carpenterOuters().length + wardrobeCounts.coloredShirtGroups + wardrobeCounts.mandarinLooks + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0));
     expect(owned.filter(look => outfitGarmentIds(look).some(id => graphicTeeIds.has(id))).map(outfitKey).sort())
-      .toEqual(graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+      .toEqual(graphicTeeEntries.flatMap(entry => [
+        ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+      ])
         .filter(key => key.split('--').length === 2).sort());
   });
   it('preserves the original owned-short free hem and adds a real, independent tucked composition for each bottom', () => {
@@ -1738,7 +1776,7 @@ describe('owned inventory and pairings', () => {
     const graphics = fashionDirections.find(direction => direction.id === graphicTeesContract.styleId)!;
     expect(graphics.variants.map(variant => variant.id)).toEqual(['graphic-standalone', 'graphic-denim',
       'graphic-jogger', 'graphic-pintuck', 'graphic-carpenter', 'graphic-layered']);
-    expect(fashionShirts(graphics).map(garment => garment.id)).toEqual(graphicTeesContract.garmentIds);
+    expect(fashionShirts(graphics).map(garment => garment.id)).toEqual(graphicTeeProducts.map(garment => garment.id));
     expect(fashionDirections.filter(direction => direction.familyId).map(direction => [direction.id, direction.familyId]))
       .toEqual([
         ...(wardrobe.some(garment => garment.id === 'olive-black-checked-shacket')
@@ -2111,12 +2149,25 @@ describe('Copilot-authored fashion reviews', () => {
     expect(outfitGarmentIds(historic)).toEqual(['white-tee', 'reference-short-tee', 'black-cargos']);
     expect(wardrobe.some(g => g.id === 'light-olive' || g.id === 'olive-ribbed')).toBe(false);
   });
-  it('covers every supported identity including unpictured colours with bounded explained component scores', () => {
-    const looks = outfitCombinations(), reviews = looks.map(fashionReview);
+  it('covers every supported identity with a bounded assessment or an explicit independent-scoring deferral', () => {
+    const looks = outfitCombinations();
+    const actionPending = new Set(graphicTeeEntries.flatMap(entry => Object.keys(entry.pendingRecommendations ?? {})));
     expect(looks).toHaveLength(wardrobeCounts.privateKeys);
     expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
     expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
-    for (const [i, review] of reviews.entries()) {
+    for (const look of looks) {
+      const deferred = actionPending.has(outfitKey(look));
+      const review = deferred ? fashionReviewIfAvailable(look) : fashionReview(look);
+      if (deferred) {
+        expect(fashionReviewIfAvailable(look, false)).toBeNull();
+        expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
+        if (!review) {
+          expect(scoreBadge(look)).toContain('Editorial assessment pending');
+          continue;
+        }
+        expect(review.edition).toBe(fashionAutomationRubric);
+      }
+      if (!review) throw new Error('Missing expected fashion review.');
       expect(review.points).toHaveLength(5);
       review.points.forEach((value, part) => {
         expect(Number.isInteger(value)).toBe(true);
@@ -2125,9 +2176,9 @@ describe('Copilot-authored fashion reviews', () => {
       });
 
       expect(review.total).toBe(review.points.reduce((sum, value) => sum + value, 0));
-      expect(review.note.length).toBeGreaterThan(80);
-      expect(review.reference).toBe(outfitUsesReference(looks[i]));
-      expect(scoreBadge(looks[i])).toContain(`${review.total}<small>/100`);
+      expect(review.note.length).toBeGreaterThan(deferred ? 50 : 80);
+      expect(review.reference).toBe(outfitUsesReference(look));
+      expect(scoreBadge(look)).toContain(`${review.total}<small>/100`);
     }
   });
   it('scores confirmed charcoal aliases as owned without replacing historical keys, points or recommendation ranks', () => {

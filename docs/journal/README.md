@@ -1,5 +1,15 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - Garuda's wings made it into the wardrobe
+
+The two-sided reference already showed the garment clearly. Instead of making
+another image, the product cutout kept its pixels. For the existing
+front-facing previews, only the chest print and two sleeve fragments needed
+to move. The back remains in the product picture, where it can be seen in full.
+
+Garuda adds 24 standalone and 144 layered looks. Those are new choices, not
+new editorials or copied scores. See `vdc-garuda` in the living manuscript.
+
 ## 26 December 2026 - One choice for everything below the waist
 
 The owner pointed at several separate trouser pickers and said they were all

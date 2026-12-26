@@ -9,10 +9,11 @@ Tasks:
 - [x] Bind five lossless product editions and three front-view print fragments to the supplied source.
 - [x] Join 24 scoped bottoms and six existing crew inners into exact catalogue, Styles, Compare and export entries.
 - [x] Verify desktop and phone outfit, rating and export journeys, plus visible missing-image behavior.
-- [ ] Record the exact source publication and Snapshot handoff; keep independent Scoring and full qualification separate.
+- [x] Record the exact source publication and Snapshot handoff; keep independent Scoring and full qualification separate.
 Acceptance criteria: One Collection card with the front on the left and back on the right, a transparent background and white contour. Preserve the visible source print. Offer 24 standalone and 144 layered looks, tee always untucked, with the inner tucked when present. No new dedicated outfits, private data or guessed size.
 Completion evidence: Production build, 21 focused domain checks, three registration checks and three targeted Edge cases pass. The checked model previews retain all three front-view print fragments and unchanged pixels outside the masks. Existing 4,511 catalogue private keys match the pre-addition digest; all 168 Garuda keys are eligible for the Scoring Action.
 Completion log:
 - 2026-12-26T05:14:27.233+05:30 - Owner supplies the two-sided product reference and names the new tee Garuda.
+- 2026-12-26T05:28:53.6841161+05:30 - Pushed source 1b5371638e01bd431e730b5acc9ab2554fe3013d to main to trigger Snapshot. No run-status or public check under the trigger-only instruction. Full onboarding qualification remains open.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/154

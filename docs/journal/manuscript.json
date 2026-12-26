@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v242-one-bottom",
+  "edition": "v243-garuda",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T05:02:36+05:30",
-  "scopeNote": "Living source through 26 December 2026, 05:02:36 IST. Records the simpler Styles controls, IST menu display and trigger-only Snapshot handoff. Prior public receipts, full-suite failures and image evidence remain dated history. No new full qualification, deployment completion, appearance approval or frozen PDF is implied.",
+  "cutoff": "2026-12-26T05:28:53.6841161+05:30",
+  "scopeNote": "Living source through the Garuda source push on 26 December 2026. Older entries retain their evidence cutoffs. No new dedicated editorial, complete qualification, public verification, owner appearance approval or frozen PDF is implied.",
   "sources": [
+    {
+      "id": "garuda",
+      "path": "docs/OUTFIT-COLOUR-TEMPLATES.md",
+      "description": "Garuda product and exact recipe coverage. The two product sides retain their source graphics; model previews transfer the three front-view fragments and do not invent a rear photo."
+    },
     {
       "id": "one-bottom",
       "path": "docs/STYLE-DIRECTIONS.md",
@@ -1146,6 +1151,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-garuda"],
+      "locator": "Garuda is the seventh Graphic Tee",
+      "note": "The garment is new; the photographic bases and all earlier artwork and exact identities remain.",
+      "sourceId": "garuda"
+    },
     {
       "entryIds": ["vdc-one-bottom"],
       "locator": "One Top and one Bottom",
@@ -3106,6 +3117,32 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-garuda",
+      "when": "2026-12-26T05:14:27.233+05:30",
+      "heading": "Garuda's wings made it into the wardrobe",
+      "paragraphs": [
+        "The owner supplied one image with both sides already visible and asked to call the new tee Garuda. The black shirt had a small chest mark, feathers on both sleeves and a much larger winged figure on the back. The two-sided card did not need regenerated artwork: the existing pose supplied everything visible, so only the matte and white sticker edge changed.",
+        "The outfit previews needed a different decision. They face forward, so the model gets the chest and sleeve prints inside the existing tee mask, not a fabricated view of the mighty back print. The product image keeps the back. A browser comparison checked that the three fragments made it onto both example outfits without changing pixels elsewhere.",
+        "Adding one garment gave the same picker 168 exact looks without adding a new style or a dedicated photograph. The first export test had mistaken another tee's pending-score exception for a garment rule. It now checks the real distinction: an earlier authored score is not the same as an outfit waiting for the separate Scoring Action. The tested garment source was pushed to trigger Snapshot, without checking deployment completion."
+      ],
+      "evidence": [
+        {
+          "sourceId": "garuda",
+          "locator": "Product sides and print-preserving template coverage"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "One new garment, 24 standalone and 144 layered exact looks. Production build, 21 focused domain checks and three exact Edge cases pass."
+        },
+        {
+          "state": "limited",
+          "text": "No new dedicated editorial or inherited fashion score. These checks do not establish full-suite qualification, public delivery or owner appearance approval."
+        }
+      ]
+    },
     {
       "id": "vdc-one-bottom",
       "when": "2026-12-26T05:02:36+05:30",

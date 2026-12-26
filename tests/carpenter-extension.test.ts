@@ -11,7 +11,8 @@ import { photographicPreviewPending, photoTemplateFor } from '../src/outfit-temp
 import { initialLife, todayPickCandidates, validateLife } from '../src/life';
 import { boardForOutfit } from '../src/outfit-boards';
 import { wardrobeInsights } from '../src/wardrobe-insights';
-import { graphicTeeEntries } from '../src/graphic-tees-data';
+import { graphicTeeEntries, graphicTeeProducts } from '../src/graphic-tees-data';
+import graphicTeeContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 
 describe('carpenter sweatshirt extension', () => {
   it('keeps bounded controller facts identical to runtime without installing the pending descriptor', () => {
@@ -110,9 +111,11 @@ describe('carpenter sweatshirt extension', () => {
         .filter(look => look.bottomId === contract.pendingGarment.id).map(domain.outfitKey);
       const checkedKeys = looks.filter(look => look.topId === 'blue-ivory-checked-shacket' || look.outerId === 'blue-ivory-checked-shacket')
         .map(domain.outfitKey);
-      const graphicKeys = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions))
+      const graphicKeys = graphicTeeEntries.flatMap(entry => [
+        ...Object.keys(entry.compositions), ...Object.keys(entry.pendingRecommendations ?? {}),
+      ])
         .filter(key => key.split('--')[1] === contract.pendingGarment.id);
-      expect(graphicKeys).toHaveLength(35);
+      expect(graphicKeys).toHaveLength(graphicTeeProducts.length * (1 + graphicTeeContract.innerIdsAtReview.length));
       expect(looks.filter(look => graphicKeys.includes(domain.outfitKey(look))).map(domain.outfitKey).sort())
         .toEqual([...graphicKeys].sort());
       const sweatshirtCount = contract.recipes.sweatshirt.topIds.length;
@@ -141,7 +144,13 @@ describe('carpenter sweatshirt extension', () => {
           continue;
         }
         const base = photoTemplateFor(recipe);
-        if (domain.getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt') {
+        if (graphicKeys.includes(recipe.privateOutfitKeys[0])) {
+          expect(photographicPreviewPending(recipe)).toBe(false);
+          expect(base.family).toBe(recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone');
+          expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
+            graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
+          expect(base.limits).toContain('Retained cargo-denim pockets, cut and straight legs');
+        } else if (domain.getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt') {
           expect(base.family).toMatch(/^mandarin-/);
         } else expect(base.limits).toMatch(/retains|retained/);
         expect(base.photo).not.toContain('carpenter-wide');
