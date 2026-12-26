@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v247-eepy-front-only",
+  "edition": "v248-olive-ribbed-shacket",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T07:59:26.249+05:30",
-  "scopeNote": "Living source through Eepy's front-thumbnail review on 26 December 2026. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T08:19:58.799+05:30",
+  "scopeNote": "Living source records the olive ribbed shacket's request and product review on 26 December 2026. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "olive-ribbed-shacket",
+      "path": "TODO/160_OLIVE_RIBBED_SHACKET.todo",
+      "description": "Full-sleeve confirmation, reconstructed product scope, reuse of registered outer masks and qualification evidence."
+    },
     {
       "id": "eepy-front-only",
       "path": "TODO/159_EEPY_GRAPHIC_TEE.todo",
@@ -1171,6 +1176,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-olive-ribbed-shacket"],
+      "locator": "Owner's construction correction, acceptance criteria and outer-mask finding",
+      "note": "The original sleeve ends are not visible in the supplied front. Reconstructed ends and model-base geometry do not prove exact cuff construction or fit.",
+      "sourceId": "olive-ribbed-shacket"
+    },
     {
       "entryIds": ["vdc-eepy-front-only"],
       "locator": "Owner instruction, visual qualification, exact outfit and export boundaries",
@@ -3161,6 +3172,20 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-olive-ribbed-shacket",
+      "when": "2026-12-26T08:11:36.034+05:30",
+      "heading": "The crop did not make it short-sleeved",
+      "paragraphs": [
+        "The first picture ended before both cuffs. The owner clarified that the olive shacket has full sleeves; the close view showed the vertical ribs. Rotating the picture put the collar upright, but it did not recover what was off-camera. The cutout keeps the photographed front and visible sleeve fabric, with only the missing ends reconstructed and labelled approximate.",
+        "The wardrobe already knew how to put an Autumn Shacket over a tucked crew. The old navy photograph, though, left the navy outer alone when changing the inner or trousers. A first olive preview had the right average colour but still showed dark islands on the jacket. The cleaner straight-sleeve mask followed the fabric more closely. The pleated preview needed its own repair: the old jacket mask also included two grey trouser panels. Giving those pixels back to the trousers removed the pale bands without painting new parts of the picture."
+      ],
+      "evidence": [{"sourceId": "olive-ribbed-shacket", "locator": "Owner's construction correction, acceptance criteria and outer-mask finding"}],
+      "capabilities": [
+        {"state": "verified", "text": "The owner confirmed full sleeves and vertical ribbing; the cropped picture does not establish exact cuffs or fibre."},
+        {"state": "limited", "text": "Product reconstruction and reused model geometry are distinct. No owner appearance approval, new dedicated editorial, public verification or new frozen PDF is implied."}
+      ]
+    },
     {
       "id": "vdc-eepy-front-only",
       "when": "2026-12-26T07:55:07.733+05:30",

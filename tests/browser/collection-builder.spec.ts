@@ -3,6 +3,7 @@ import { hasOutfitArtwork, outfitKey, wardrobe } from '../../src/wardrobe';
 import { garmentLooks } from '../../src/collection-builder';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photographicPreviewPending } from '../../src/outfit-template';
+import { oliveRibbedShacketId } from '../../src/olive-ribbed-shacket-data';
 import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
 import stickerProducts from '../../src/graphic-tees-sticker-products.json' with { type: 'json' };
 import { fashionDirections } from '../../src/fashion';
@@ -349,7 +350,8 @@ test('Collection shows garments without models while outfit editorials keep thei
         : /realistic garment-only (?:front left and back right|front above back), showing both distinct prints on one tee/
       : collared && 'fixedPhotograph' in collared && collared.fixedPhotograph
         ? `Owner-supplied garment image: ${name}`
-        : /^Generated (?:realistic garment-only product image|product approximation): /);
+        : id === oliveRibbedShacketId ? /^Photo-derived garment reference with reconstructed sleeve ends: /
+          : /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;
       return [photo.naturalWidth, photo.naturalHeight];

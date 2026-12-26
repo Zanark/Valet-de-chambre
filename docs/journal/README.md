@@ -1,5 +1,13 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The crop did not make it short-sleeved
+
+The olive shacket looked short only because the picture stopped at the sleeve
+ends. The owner confirmed full sleeves and supplied a close view of the
+vertical ribs. On the outfit board the new piece fits the existing Autumn
+Shacket choices, but the navy model photo needed its outer mask before olive
+could replace navy. See `vdc-olive-ribbed-shacket` in the living manuscript.
+
 ## 26 December 2026 - Eepy only needed one view
 
 The black tee already showed its whole graphic: a sleeping cat and the word

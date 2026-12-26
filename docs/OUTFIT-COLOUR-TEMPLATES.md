@@ -130,8 +130,8 @@ The product image is never presented as a worn photo. Fashion assessments
 remain pending in the independent Scoring Action.
 
 The ten smooth oversized half sleeves share the existing standalone and
-Skater routes and can sit under five ordinary open shackets. That adds
-340 standalone, 2,690 Skater and 650 shacket variants. The special
+Skater routes. They first joined five ordinary open shackets, adding
+340 standalone, 2,690 Skater and 650 shacket variants in that release. The special
 blue/ivory and olive/black checked shackets retain their full-sleeve rules.
 For the brown and navy ringers, six smaller masks tint the visible ivory
 trim inside the existing tee mask. Under a shacket only the collar shows.
@@ -139,6 +139,18 @@ The other ringer previews disclose the retained trouser cut, seams and
 pockets of the base photograph. Both exports retain the actual selected
 garments and the trim mask's colour, path, role and hash. These are reused
 quick looks, not new dedicated editorials.
+
+The muted olive shacket has full sleeves and vertical ribbing. Its reference
+photos crop both sleeve ends, so the complete product reference discloses
+the reconstruction. It joins Autumn Shacket as an ordinary open outer:
+19 compatible inners and 13 bottoms give 247 exact choices. The original navy
+quick look leaves its outer unmasked. The olive route uses the existing
+source-matched straight-sleeve masks instead of the earlier porous
+corduroy mask. The olive pleated route separates the adjacent trouser,
+inner and jacket masks without expanding their combined boundary. The
+Konoha Leaf print stays fixed. Recolouring does not reconstruct the
+selected shacket's rib spacing, pockets, buttons or cuffs. The two special
+checked shacket restrictions remain unchanged.
 
 The Grey floral collared shirt is a product-only exception in Business Casual.
 Collection, selected pieces, garment boards and export references resolve to

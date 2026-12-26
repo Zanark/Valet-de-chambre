@@ -1005,6 +1005,14 @@ and 144 layered keys retain ratings and exports with no rear asset or
 model substitution. `TODO/159_EEPY_GRAPHIC_TEE.todo` records the scope and
 actual checks. New fashion scores and live delivery are separate.
 
+**S267 - The olive shacket's outer mask (26 December 2026).**
+`src/olive-ribbed-shacket-data.ts` records the owner-confirmed full sleeves
+and vertical ribbing separately from the approximate colour.
+`shacketInnersFor` keeps the inner rules; `photoTemplateFor` requires a
+registered outer mask for each of the 247 new exact choices. The default
+navy artwork does not change. `TODO/160_OLIVE_RIBBED_SHACKET.todo` records
+product and preview limits, qualification and delivery evidence.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

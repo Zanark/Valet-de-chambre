@@ -24,6 +24,7 @@ import { deepBlackJeansId } from './deep-black-straight-jeans-data';
 import { isFullButtonCollaredShirt } from './collared-shirts-data';
 import { graphicTeeIds, graphicTeeBottomAllowed, graphicTeeInnerAllowed, graphicTeeCombinations, graphicTeeKey, graphicTeeGarmentIds, isGraphicTeeSelection } from './graphic-tees-data';
 import { solidOversizedRecommendation, solidOversizedTeeIn, solidOversizedTees } from './solid-oversized-tees';
+import { oliveRibbedShacket, oliveRibbedShacketRecommendation } from './olive-ribbed-shacket-data';
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const oliveMandarinReviews: Record<string, { note: string }> = oliveMandarinColour.reviews;
@@ -320,7 +321,8 @@ export function shacketOuters(): Garment[] {
         && garment.color === shacketStyle.blackOuter.color && garment.family === shacketStyle.blackOuter.family
       || garment.id in checkedOvershirts && garment.texture === 'checks'
       || garment.id === shacketStyle.denimOuter.id && garment.texture === 'denim'
-        && garment.color === shacketStyle.denimOuter.color && garment.family === shacketStyle.denimOuter.family));
+        && garment.color === shacketStyle.denimOuter.color && garment.family === shacketStyle.denimOuter.family
+      || garment.id === oliveRibbedShacket.id && garment.texture === oliveRibbedShacket.texture));
 }
 
 export function shacketBottoms(): Garment[] {
@@ -710,6 +712,9 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   for (const entry of matchingEntries) {
     const pending = entry.pendingRecommendations?.[key];
     if (pending?.status === 'held' && pending.score === 0) return { ...outfit, ...pending };
+  }
+  if (outfit.outerId === oliveRibbedShacket.id) {
+    return { ...outfit, ...oliveRibbedShacketRecommendation(getGarment(outfit.topId), getGarment(outfit.bottomId)) };
   }
   const plainTee = solidOversizedTeeIn(outfit);
   if (plainTee) {

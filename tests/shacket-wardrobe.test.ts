@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import type { OnboardedEntry } from '../src/garment-onboarding';
 import type { Outfit } from '../src/wardrobe';
 import blueIvory from '../src/blue-ivory-check-style.json' with { type: 'json' };
@@ -54,6 +56,11 @@ import { pleatedJoggerIds } from '../src/pleated-jogger-data';
 import { konohaLeafId } from '../src/konoha-leaf-data';
 import oliveCheck from '../src/olive-check-style.json';
 import { solidOversizedTees } from '../src/solid-oversized-tees';
+import { oliveRibbedShacketId, oliveRibbedProductLimits, oliveRibbedPreviewLimits } from '../src/olive-ribbed-shacket-data';
+import { photoTemplateFor } from '../src/outfit-template';
+import { editorialPath, editorialRevision } from '../src/editorial-assets';
+import { garmentImageName } from '../src/garment-art';
+import ribbedMasks from '../src/olive-ribbed-shacket-masks.json' with { type: 'json' };
 
 const look: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' };
 
@@ -93,7 +100,8 @@ describe('owned full-sleeve outerwear domain', () => {
     });
     const openOutfits = shacketCombinations();
     expect(openOutfits).toEqual(expected);
-    expect(openOutfits.filter(({ topId }) => solidTeeIds.includes(topId))).toHaveLength(650);
+    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId !== oliveRibbedShacketId)).toHaveLength(650);
+    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId === oliveRibbedShacketId)).toHaveLength(130);
     expect(openOutfits.every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(openOutfits);
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
@@ -105,6 +113,55 @@ describe('owned full-sleeve outerwear domain', () => {
       expect(validOutfit({ ...look, ...extra })).toBe(false);
     }
     expect(validOutfit({ ...look, outerId: null })).toBe(false);
+  });
+
+  it('joins 247 exact olive ribbed open outfits to the shared product, masks and separate private ratings', () => {
+    const id = oliveRibbedShacketId;
+    expect(getGarment(id)).toMatchObject({ name: 'Olive ribbed shacket', model: 'shacket',
+      category: 'outerwear', neckline: 'spread', texture: 'vertical-rib', size: null });
+    expect(getGarment(id).detail).toContain('Full sleeves');
+    const innerIds = [...style.innerIds, konohaLeafId, ...solidOversizedTees.map(tee => tee.id)];
+    const bottomIds = [...style.bottomIds, 'indigo-cargo-jeans', ...pleatedJoggerIds];
+    const expected = innerIds.flatMap(topId => bottomIds.map(bottomId => `${topId}--${bottomId}--outer-${id}`)).sort();
+    const looks = outfitCombinations().filter(outfit => outfit.outerId === id);
+    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.outerId === id);
+    expect(expected).toHaveLength(247);
+    expect(looks.map(outfitKey).sort()).toEqual(expected);
+    expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expected);
+    expect(recipes.every(recipe => recipe.supportedByApp && !recipe.images
+      && !!photoTemplateFor(recipe).masks.outer && photoTemplateFor(recipe).limits.includes(oliveRibbedPreviewLimits))).toBe(true);
+    for (const recipe of recipes) {
+      const base = photoTemplateFor(recipe);
+      if (getGarment(recipe.outfit!.bottomId).model === 'pleated-jogger') {
+        expect(base.masks).toMatchObject({ bottom: ribbedMasks.pleated.path, outer: ribbedMasks.pleated.outer.path });
+      } else {
+        expect(base.masks.outer).toMatch(/\/oversized-checked-v8\/straight-(jeans|cargo)-outer\.png$/);
+      }
+    }
+    expect(createHash('sha256').update(readFileSync(`public/${ribbedMasks.pleated.path}`)).digest('hex')).toBe(ribbedMasks.pleated.sha256);
+    expect(createHash('sha256').update(readFileSync(`public/${ribbedMasks.pleated.outer.path}`)).digest('hex')).toBe(ribbedMasks.pleated.outer.sha256);
+    expect(looks.every(outfit => fashionReviewIfAvailable(outfit, false) === null)).toBe(true);
+    for (const outfit of [{ topId: id, bottomId: 'black-cargos' },
+      { ...look, topId: 'black-henley', outerId: id }, { ...look, topId: 'eepy-graphic-tee', outerId: id },
+      { ...look, outerId: id, bottomId: 'sand-cargo-joggers' }, { ...look, outerId: id, tuck: 'tucked' }]) {
+      expect(validOutfit(outfit)).toBe(false);
+    }
+
+    const outfit = { ...look, outerId: id };
+    const key = outfitKey(outfit), garmentIds = outfitGarmentIds(outfit);
+    const privateData = initialLife();
+    rateOutfit(privateData, outfit, 4);
+    rateOutfit(privateData, look, 2);
+    const handoff = preferenceExport({ preferences: initialPreferences(), privateData, session: {}, storageWarnings: [] });
+    expect(handoff.outfitChoices.find(row => row.key === outfitKey(look))?.personalRating).toBe(2);
+    expect(handoff.outfitChoices.find(row => row.key === key)).toMatchObject({ personalRating: 4, garmentIds,
+      template: { limits: expect.stringContaining(oliveRibbedPreviewLimits), generatedImageFiles: 0 } });
+    const request = combinationRequest(garmentIds, 'https://example.com/Valet-de-chambre/', undefined, outfit);
+    const name = garmentImageName(id);
+    expect(request.selection).toMatchObject({ garmentIds, requestedOutfitKey: key, outerId: id });
+    expect(request.selection.pieces.find(piece => piece.id === id)?.reference).toMatchObject({
+      repositoryPath: `public/${editorialPath(name)}`, revision: editorialRevision(name), kind: oliveRibbedProductLimits,
+    });
   });
 
   it('dispatches only exact generated assessments, without the old-cut warning or a fallback score', () => {

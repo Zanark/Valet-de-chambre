@@ -15,6 +15,7 @@ import { isGraphicTeeSelection, graphicTeeIds } from './graphic-tees-data';
 import { graphicTeePreviewMetadata } from './graphic-tees-preview';
 import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
 import { solidOversizedTee, solidOversizedTeeIn } from './solid-oversized-tees';
+import { oliveRibbedProductLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
@@ -120,6 +121,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
             revision: revision ?? null,
             kind: graphicTeeIds.has(garment.id)
               ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
+              : garment.id === oliveRibbedShacketId ? oliveRibbedProductLimits
               : solidOversizedTee(garment.id) ? 'Recoloured, realistic garment-only product approximation from the prepared photo, not an actual garment photograph.'
               : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind(garment.id) : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
           },

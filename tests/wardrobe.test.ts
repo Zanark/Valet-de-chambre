@@ -50,6 +50,7 @@ import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-strai
 import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
 import { expectEepyProductOnly, expectEepyProductOnlyExport, isEepyProductOnly } from './eepy-product-only';
 import { solidOversizedTeeIn } from '../src/solid-oversized-tees';
+import { oliveRibbedProductLimits, oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
 import solidTeeProducts from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
 import { collaredShirtEntries, collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
@@ -1092,7 +1093,7 @@ describe('one garment combination with hem variants', () => {
     expect(base.variants.map(variant => variant.hem)).toEqual(['tucked', 'untucked']);
     expect(base.variants.every(variant => variant.garmentIds.join('--') === base.key)).toBe(true);
     expect(catalogue.flatMap(group => group.variants).filter(variant => variant.images)).toHaveLength(57);
-    expect(catalogue.every(group => !group.key.includes('reference') && !group.key.includes('olive-ribbed'))).toBe(true);
+    expect(catalogue.every(group => !group.key.includes('reference') && !group.key.split('--').includes('olive-ribbed'))).toBe(true);
   });
   it('recognises any legacy variant rating without rewriting conflicting values', () => {
     const group = outfitCatalogue().find(group => group.key === 'brown-waffle--blue-jeans')!;
@@ -1508,6 +1509,8 @@ describe('realistic garment-only product assets', () => {
         expect(piece.reference.kind).toContain(collared.method);
         expect(piece.reference.kind).toContain(fixed ? 'displayed unchanged. Not sizing, fabric or worn-fit evidence.'
           : 'Not a photograph of the actual owned garment');
+      } else if (piece.id === oliveRibbedShacketId) {
+        expect(piece.reference.kind).toBe(oliveRibbedProductLimits);
       } else expect(piece.reference.kind).toContain('not an actual garment photograph');
     }
     const ironed = JSON.parse(readFileSync(new URL('../src/graphic-tees-ironed-products.json', import.meta.url), 'utf8')) as {
@@ -2344,7 +2347,7 @@ describe('Copilot-authored fashion reviews', () => {
     expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
     expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
     for (const look of looks) {
-      const deferred = actionPending.has(outfitKey(look)) || Boolean(solidOversizedTeeIn(look));
+      const deferred = actionPending.has(outfitKey(look)) || Boolean(solidOversizedTeeIn(look)) || look.outerId === oliveRibbedShacketId;
       const review = deferred ? fashionReviewIfAvailable(look) : fashionReview(look);
       if (deferred) {
         expect(fashionReviewIfAvailable(look, false)).toBeNull();

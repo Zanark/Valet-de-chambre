@@ -148,7 +148,7 @@ export const fashionDirections: FashionDirection[] = [
     ] },
   ...shacketOuters().filter(outer => outer.id !== oliveCheckStyle.garment.id && outer.id !== blueIvoryCheckId).slice(0, 1).map(outer => ({
     id: 'autumn-shacket', name: 'Autumn shacket',
-    note: 'Choose an owned corduroy, checked or denim-look shacket over an eligible tucked full-sleeve crew, including Konoha Leaf. Blue / ivory and olive / black are oversized, open only, with straight and rolled outer-sleeve previews. Each piece retains its own bottom and inner restrictions. Reused photographic construction, colour and fit remain approximate.',
+    note: 'An open shacket over a tucked crew. Each outer has its own compatible inners and bottoms; photographic previews are approximate.',
     overviewOutfit: { topId: 'white-tee', bottomId: 'blue-jeans', outerId: outer.id },
     overviewArt: { name: 'styles/shacket-autumn-coffee', alt: 'Style preview: a fictional adult Indian male walking and drinking coffee in a cold autumn park, wearing an open navy corduroy shacket over a tucked white smooth full-sleeve crew and wide washed-blue jeans. Coffee and accessories are styling props, not owned inventory. Reused style preview, not a dedicated outfit editorial.' },
     variants: [

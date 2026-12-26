@@ -1,0 +1,23 @@
+{
+  "pleated": {
+    "path": "editorial/templates/olive-ribbed-shacket/pleated-bottom.png",
+    "sha256": "454e0d6893de24d1bb430e0896e2d1ffe25d2f5c9561da5e2e562a6f0ac3e532",
+    "outer": {
+      "path": "editorial/templates/olive-ribbed-shacket/pleated-outer.png",
+      "sha256": "bc5682fefd3b574b51c9468f1ad8995976996bbc9f3682639ae42702e5f9ab92"
+    },
+    "width": 600,
+    "height": 800,
+    "photoHashes": [
+      "4c7a2cfc9448c87b0da2f8e8a309be7209767b4c9595e2d0ad9a62cdfd7c68f3",
+      "08ba1fdf658e85b504482b3517d77c44415d6d5b94bd22932e37d4de568872fd"
+    ],
+    "sourceMasks": {
+      "top": "editorial/templates/pleated-joggers/shacket-top.png",
+      "outer": "editorial/templates/pleated-joggers/shacket-outer.png",
+      "bottom": "editorial/templates/pleated-joggers/shacket-bottom-pintuck-v2.png"
+    },
+    "correctedTrouserPixels": 4027,
+    "method": "Reassign two measured neutral trouser panels that the old outer mask incorrectly included. Keep bottom attribution disjoint from the outer and inner. The union of the three active masks is unchanged."
+  }
+}

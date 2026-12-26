@@ -37,6 +37,7 @@ const crewInners = [
 const henleyInners = ['brown-waffle', 'black-henley', 'maroon-henley', 'green-henley', 'white-henley'];
 const shackets = [
   'navy-corduroy-shacket', 'black-corduroy-shacket', 'blue-denim-shacket', 'red-grey-checked-shacket', 'grey-red-checked-shirt',
+  'olive-ribbed-shacket',
 ];
 const excludedShackets = ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'];
 
@@ -70,10 +71,10 @@ function expectExactIdentities(actual: string[], label: string) {
 }
 
 describe('ten solid oversized tees', () => {
-  it('enumerates the exact 34 standalone, 269 Skater and 65 open-shacket looks per tee', () => {
-    expect(expected).toHaveLength(3680);
+  it('enumerates the exact 34 standalone, 269 Skater and 78 open-shacket looks per tee', () => {
+    expect(expected).toHaveLength(3810);
     expectExactIdentities(looks.map(look => identity(outfitGarmentIds(look), outfitTuck(look), outfitKey(look))), 'selectable looks');
-    expect(recipes).toHaveLength(3680);
+    expect(recipes).toHaveLength(3810);
     expectExactIdentities(recipes.flatMap(recipe => recipe.privateOutfitKeys.map(key =>
       `${recipe.key}: ${key}`)), 'ordered board variants and private keys');
 

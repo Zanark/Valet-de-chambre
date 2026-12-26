@@ -20,6 +20,8 @@ import oliveMandarin from '../src/olive-mandarin-colour.json' with { type: 'json
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
+import { oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
+import shackets from '../src/shacket-style.json' with { type: 'json' };
 
 const entry = onboardedEntries.find(entry => entry.garment.id === 'indigo-cargo-jeans');
 describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
@@ -44,6 +46,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   const currentPending = new Map(currentEntries.flatMap(entry => Object.entries(entry.pendingRecommendations ?? {}))
     .filter(([key]) => key.split('--')[1] === bottomId));
   const currentKeys = [...currentAuthored.keys(), ...currentPending.keys()];
+  const ribbedKeys = [...shackets.innerIds, konohaLeafId].map(topId => `${topId}--${bottomId}--outer-${oliveRibbedShacketId}`);
   const solidTeeKeys = solidOversizedTees.flatMap<Outfit>(tee => [
     { topId: tee.id, bottomId },
     { topId: tee.id, bottomId, tuck: 'tucked' },
@@ -62,14 +65,17 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     expect(konohaKeys).toHaveLength(7);
     expect(new Set(looks.map(outfitKey))).toEqual(new Set([...Object.keys(entry!.compositions), ...addedKeys, ...sweatshirtKeys, ...cosplayKeys, ...konohaKeys, ...shirtKeys, ...checkedKeys]));
     expect(new Set(looks.map(outfitKey)).size).toBe(191 + addedKeys.length + sweatshirtKeys.length + cosplayKeys.length + shirtKeys.length + checkedKeys.length);
-    expect(endpoint.map(outfitKey).sort()).toEqual([...legacyKeys, ...currentKeys, ...solidTeeKeys].sort());
+    expect(endpoint.map(outfitKey).sort()).toEqual([...legacyKeys, ...currentKeys, ...solidTeeKeys, ...ribbedKeys].sort());
     expect(new Set(endpoint.map(outfitKey)).size).toBe(endpoint.length);
     for (const look of endpoint.filter(look => !legacyKeySet.has(outfitKey(look)) && !solidOversizedTeeIn(look))) {
       const key = outfitKey(look);
       const authored = currentAuthored.get(key);
       expect(validOutfit(look)).toBe(true);
       expect(outfitUsesReference(look)).toBe(false);
-      if (authored) {
+      if (look.outerId === oliveRibbedShacketId) {
+        expect(fashionReviewIfAvailable(look, false)).toBeNull();
+        expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
+      } else if (authored) {
         expect(describeOutfit(look)).toMatchObject(authored.recommendation);
         expect(fashionReviewIfAvailable(look, false)).toMatchObject({ edition: authored.assessment.version,
           points: authored.assessment.points, reference: false });
@@ -97,7 +103,8 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
       });
     }
     for (const outer of shacketOuters()) {
-      expect(looks.filter(look => look.outerId === outer.id)).toHaveLength(outer.id === 'olive-black-checked-shacket' ? 0 : 9);
+      expect(looks.filter(look => look.outerId === outer.id)).toHaveLength(
+        outer.id === 'olive-black-checked-shacket' || outer.id === oliveRibbedShacketId ? 0 : 9);
     }
     expect(validOutfit({ topId: 'reference-short-tee', bottomId })).toBe(false);
     expect(validOutfit({ topId: 'olive-ribbed', bottomId })).toBe(false);
@@ -116,13 +123,18 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     expect(variants.filter(variant => !variant.supportedByApp)).toHaveLength(32);
     const additions = endpoint.filter(group => !group.variants[0].garmentIds.every(id => legacyIds.has(id)))
       .flatMap(group => group.variants);
-    expect(additions.flatMap(variant => variant.privateOutfitKeys).sort()).toEqual([...currentKeys].sort());
+    expect(additions.flatMap(variant => variant.privateOutfitKeys).sort()).toEqual([...currentKeys, ...ribbedKeys].sort());
     for (const variant of additions) {
       expect(variant.supportedByApp).toBe(true);
       expect(variant.images).toBeNull();
       const request = combinationRequest(variant.garmentIds, 'https://example.com/Valet-de-chambre/', undefined, variant.outfit!);
       expect(request.selection).toMatchObject({ garmentIds: variant.garmentIds, requestedHem: variant.hem,
         matchedOutfitKey: outfitKey(variant.outfit!), layerOrder: variant.garmentIds.slice(0, -1), status: 'catalogued' });
+      if (variant.outerId === oliveRibbedShacketId) {
+        expect(request.template).toMatchObject({ garmentIds: variant.garmentIds, generatedImageFiles: 0,
+          limits: expect.stringContaining('rib spacing') });
+        continue;
+      }
       if (expectEepyProductOnly(variant)) {
         expectEepyProductOnlyExport(request);
         continue;

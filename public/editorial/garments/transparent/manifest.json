@@ -542,6 +542,13 @@
       "width": 600,
       "height": 800,
       "method": "Owner-supplied front image reformatted as a garment-only product reference; no generated blank."
+    },
+    {
+      "path": "olive-ribbed-shacket.webp",
+      "sha256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347",
+      "width": 600,
+      "height": 800,
+      "method": "Owner-supplied front photograph rotated and cut out locally. The torso and visible sleeves are photographic. Only the missing sleeve ends and cuff bands were reconstructed using visible sleeve fabric and approximate cuff geometry. Exact cuffs, fibre and fit are unknown."
     }
   ],
   "garments": [
@@ -2191,6 +2198,17 @@
       "width": 600,
       "height": 800,
       "source": "../graphic-stickers-v1/eepy-graphic-tee-studio.webp"
+    },
+    {
+      "id": "olive-ribbed-shacket",
+      "path": "olive-ribbed-shacket.webp",
+      "sha256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347",
+      "width": 600,
+      "height": 800,
+      "source": "olive-ribbed-shacket.webp",
+      "sourceSHA256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347",
+      "opaqueSourceSHA256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a",
+      "method": "Owner-supplied front photograph rotated and cut out locally. The torso and visible sleeves are photographic. Only the missing sleeve ends and cuff bands were reconstructed using visible sleeve fabric and approximate cuff geometry. Exact cuffs, fibre and fit are unknown."
     }
   ],
   "visualReview": {

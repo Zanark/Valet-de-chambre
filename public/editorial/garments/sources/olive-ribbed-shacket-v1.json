@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "olive-ribbed-shacket",
+  "revision": "olive-ribbed-shacket-v1",
+  "method": "Owner-supplied front photograph rotated and cut out locally. The torso and visible sleeves are photographic. Only the missing sleeve ends and cuff bands were reconstructed using visible sleeve fabric and approximate cuff geometry. Exact cuffs, fibre and fit are unknown.",
+  "sources": {
+    "frontSHA256": "df611f7d29117bf20d2bb68d51306ce50940b155872df252d74df464021ac9c6",
+    "ribDetailSHA256": "3f7a828d586d390c8e366cc4df0a08a6a5a9b17ba38b3f72a49d38873f78cf2a",
+    "cuffGeometryReferenceSHA256": "7839d9b486f16a2c2b3aaa431b426f3ef7cce7114dc70e77df98b16b759b022a"
+  },
+  "reconstructedForegroundFraction": 0.18767,
+  "editions": {
+    "opaque": {
+      "path": "editorial/garments/olive-ribbed-shacket.webp",
+      "sha256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a",
+      "width": 600,
+      "height": 800
+    },
+    "transparent": {
+      "path": "editorial/garments/transparent/olive-ribbed-shacket.webp",
+      "sha256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347",
+      "width": 600,
+      "height": 800
+    },
+    "outlined": {
+      "path": "editorial/garments/outlined/olive-ribbed-shacket.webp",
+      "sha256": "402639325293263fe68ffbcced8345471382af89f385530fa3baffb63438b247",
+      "width": 600,
+      "height": 800
+    }
+  },
+  "limits": "The owner confirmed full sleeves and vertical ribbing. The supplied photo crops the sleeve ends. Reconstructed portions are not evidence of the original length, cuff fastening, fabric composition or fit."
+}

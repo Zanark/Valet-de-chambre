@@ -1057,6 +1057,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVK49Q",
       "bodyHash": "e3c642e3095c899fd667c2b31e000dee5d766e82b4444e1a61ebdc48406e8941",
       "status": "In Progress"
+    },
+    "160_OLIVE_RIBBED_SHACKET.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/159",
+      "number": 159,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVLFB4",
+      "bodyHash": "2d6961fcfae31a0086e6d60a296a448b9bb2e6c3c93e17db03649f837a834789",
+      "status": "In Progress"
     }
   },
   "project": {

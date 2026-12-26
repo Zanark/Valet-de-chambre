@@ -21,6 +21,8 @@ import { graphicTeeArtwork, graphicTeePreviewIssue, graphicTeePreviewPending, gr
 import { compositeGraphicPrint } from './graphic-print-composite';
 import { solidOversizedTee } from './solid-oversized-tees';
 import ringerMasks from './solid-ringer-masks.json' with { type: 'json' };
+import { oliveRibbedPreviewLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
+import ribbedShacketMasks from './olive-ribbed-shacket-masks.json' with { type: 'json' };
 
 type ContrastTrim = { role: 'top' | 'outer'; path: string; sha256: string; color: string };
 type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
@@ -53,6 +55,25 @@ export function photographicPreviewPending(recipe: OutfitVariant): boolean {
 }
 
 export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
+  const base = resolvedPhotoTemplateFor(recipe, sleeves);
+  if (recipe.outfit?.outerId !== oliveRibbedShacketId) return base;
+  if (!base.masks.outer) throw new Error('The olive ribbed shacket needs an outer recolouring mask.');
+  const bottom = getGarment(recipe.outfit.bottomId);
+  const limits = base.limits.includes(oliveRibbedPreviewLimits) ? base.limits : `${base.limits} ${oliveRibbedPreviewLimits}`;
+  if (bottom.model === 'pleated-jogger') {
+    const { path, outer, photoHashes, sourceMasks } = ribbedShacketMasks.pleated;
+    if (!photoHashes.includes(base.sha256) || base.masks.outer !== sourceMasks.outer || base.masks.bottom !== sourceMasks.bottom
+      || (base.masks.top && base.masks.top !== sourceMasks.top)) throw new Error('The olive shacket pleated mask does not match its photo.');
+    return { ...base, masks: { ...base.masks, outer: outer.path, bottom: path }, limits };
+  }
+  const suffix = bottom.model === 'jeans' ? 'jeans' : 'cargo';
+  const straight = templates[`oversized-check-${recipe.outfit.topId === konohaLeafId ? 'konoha-' : ''}straight-${suffix}`];
+  if (!straight?.masks.outer || base.photo !== straight.photo || base.sha256 !== straight.sha256
+    || JSON.stringify(base.crop) !== JSON.stringify(straight.crop)) throw new Error('The olive shacket outer mask does not match its photo.');
+  return { ...base, masks: { ...base.masks, outer: straight.masks.outer }, limits };
+}
+
+function resolvedPhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
   const tee = solidOversizedTee(recipe.garmentIds[0]) ?? solidOversizedTee(recipe.garmentIds[1]);
   if (!tee?.trim) return stylePhotoTemplateFor(recipe, sleeves);
   if (!recipe.outfit || !recipe.supportedByApp) throw new Error('Ringer previews require a supported owned outfit.');
@@ -226,13 +247,15 @@ function stylePhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
   }
   const hem = recipe.hem === 'untucked' ? 'untucked' : 'tucked';
   const shacket = recipe.garmentIds.length === 3 && getGarment(recipe.garmentIds[1]).model === 'shacket';
+  const ribbedShacket = shacket && recipe.outfit?.outerId === oliveRibbedShacketId;
   const family = top.model === 'hoodie' ? 'hoodie-untucked' : shacket
-    ? recipe.garmentIds[1] === shacketStyle.blackOuter.id ? 'shacket-corduroy'
+    ? ribbedShacket || recipe.garmentIds[1] === shacketStyle.blackOuter.id ? 'shacket-corduroy'
       : recipe.garmentIds[1] === shacketStyle.denimOuter.id ? 'shacket-denim'
       : checkedPattern(recipe.garmentIds[1]) ? 'shacket-checks' : 'shacket' : recipe.mode === 'layered' ? (top.neckline === 'henley' ? 'skater-henley' : 'skater')
     : `${top.model === 'short-sleeve' ? 'half' : top.neckline === 'henley' ? 'henley' : 'full'}-${hem}`;
   const base = templates[`${family}-${bottom.model === 'cargo-jogger' ? 'cargo-jogger' : bottom.model === 'jeans' ? 'jeans' : 'cargo'}`];
   if (!base) throw new Error('No registered photographic base for this style.');
+  if (ribbedShacket) return { ...base, limits: oliveRibbedPreviewLimits };
   if (isSmoothHenley(top.id)) {
     if (!base.smoothHenleyTopMask) throw new Error('No registered smooth Henley shirt mask.');
     return { ...base, masks: { ...base.masks, top: base.smoothHenleyTopMask } };
@@ -282,7 +305,9 @@ export function outfitTemplateNote(recipe: OutfitVariant): string {
   if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
   if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) return `<span class="template-construction-note">${oliveCheckStyle.limits}</span>`;
   if (recipe.garmentIds.includes(blueIvoryCheckId)) return `<span class="template-construction-note">${blueIvoryStyle.limits}</span>`;
-  if (recipe.garmentIds.some(id => solidOversizedTee(id)?.trim)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
+  if (recipe.outfit?.outerId === oliveRibbedShacketId || recipe.garmentIds.some(id => solidOversizedTee(id)?.trim)) {
+    return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
+  }
   const notes = `${getGarment(recipe.garmentIds[0]).model === 'collared-popover-shirt'
       ? `<span class="template-construction-note">${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}</span>` : ''}
     ${recipe.garmentIds[0] === konohaLeafId

@@ -202,6 +202,22 @@ shacket. It needs a full-sleeve inner. The same tee is not offered and the
 validator rejects that composition; its standalone keys remain legal. This
 is why a shared picker needs both a common layout and per-outer rules.
 
+### A different outer colour needs a real outer mask
+
+In the original navy quick look the shacket is already navy, so its mask
+only covers the inner and trousers. An olive selection cannot simply reuse
+that route: the pieces and rating key would change, but the photographed
+outer would still be navy. The olive route uses the outer mask registered
+against the same corduroy photograph rather than colouring by the entire
+image. Rib spacing, pocket positions and cuffs remain the base photograph's
+construction. The separate product board records the selected garment and
+its reference limits. [S267]
+
+**Changed-condition retry:** select pleated trousers or the Konoha Leaf
+inner. Use the matching shacket base and its own outer mask; the existing
+Konoha Leaf print stays unmodified. Changing that base must not create
+another private key for the same ordered pieces.
+
 ### A new label is not a new outfit
 
 The two graphic tee renames leave the ordered garment IDs and styling in

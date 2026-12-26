@@ -671,6 +671,18 @@
     "garments/outlined/eepy-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/eepy-graphic-tee-sticker.webp",
       "sha256": "487841bf154bf921d8a93eb67b35a4d8141d132fbeecb54e8752b434890f3598"
+    },
+    "garments/olive-ribbed-shacket": {
+      "path": "editorial/garments/olive-ribbed-shacket.webp",
+      "sha256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a"
+    },
+    "garments/transparent/olive-ribbed-shacket": {
+      "path": "editorial/garments/transparent/olive-ribbed-shacket.webp",
+      "sha256": "b05af8a108dd28372aa4761e95e2966f6db93402c1a27ef82b9c57c965aef347"
+    },
+    "garments/outlined/olive-ribbed-shacket": {
+      "path": "editorial/garments/outlined/olive-ribbed-shacket.webp",
+      "sha256": "402639325293263fe68ffbcced8345471382af89f385530fa3baffb63438b247"
     }
   },
   "receipts": [
@@ -691,6 +703,7 @@
     "src/graphic-tees-products.json",
     "src/graphic-tees-ironed-products.json",
     "src/graphic-tees-sticker-products.json",
-    "public/editorial/garments/solid-oversized-v1/manifest.json"
+    "public/editorial/garments/solid-oversized-v1/manifest.json",
+    "public/editorial/garments/sources/olive-ribbed-shacket-v1.json"
   ]
 }
