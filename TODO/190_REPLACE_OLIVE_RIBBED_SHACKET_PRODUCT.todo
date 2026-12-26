@@ -1,0 +1,21 @@
+# Replace the Olive ribbed shacket product with the supplied front image
+
+Status: IN_PROGRESS
+Milestone: The Olive ribbed shacket displays the supplied garment on true transparency with a smooth white sticker edge.
+Dependencies: Existing Olive ribbed shacket, TODO178's card-scale benchmark, and the Collection product gate.
+Purpose: Replace one product image without substituting a new inventory item or a worn photograph.
+Tasks:
+- [x] Extract the supplied garment, retain both cuffs, remove its backdrop and cast shadows, and review the exact white-edged sticker.
+- [x] Register new immutable product editions and preserve the previous routes.
+- [ ] Verify the production build, Collection gate, relevant browser journeys and exports.
+- [ ] Push the verified source to trigger deployment and defer public readback as requested.
+Acceptance criteria:
+- The supplied collar, vertical ribs, buttons, yoke, pocket flaps, cuffs and curved hem remain visible.
+- Both sleeve gaps and the surrounding background are transparent; the white outline is smooth, unclipped and reviewed on light and dark.
+- The prior thumbnail height and the checked shacket remain comparable without stretching. The owner-supplied product depiction does not change size, inventory facts, worn previews, outfit keys, stored ratings or Fashion Scores.
+Completion evidence: The candidate outline is `public/editorial/garments/revisions/olive-ribbed-shacket-supplied-20261227-v1-outlined.webp`, SHA-256 `8fa9e0b1b9c4ee7abce76b28cd496268d1d6d50d761846b0716e46893a5be71e`. Viewed the exact 600 x 800 outline natively and at card scale on light and dark. Its opaque silhouette is 664 pixels tall at the common raster scale; the unchanged checked shacket is 663. The source and provenance are recorded separately from visual sign-off and do not imply owner acceptance.
+Completion log:
+- 2026-12-27T04:42:39.719+05:30 - Reviewed the corrected sticker after rejecting the first cutout's retained cuff-gap shadows. Mask refinement and alpha clipping removed the stray backdrop and prevented the contour render from restoring dark pixels outside the garment.
+- 2026-12-27 - The owner supplied a new full front image and explicitly requested a white sticker outline and transparent background.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/189

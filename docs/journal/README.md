@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Keep the shacket, lose the backdrop
+
+The owner sent a new Olive ribbed shacket image with both cuffs visible.
+The sticker kept that front and its fabric texture, but the first proof
+still carried shadow in the narrow gaps. See `vdc-olive-ribbed-supplied-front`.
+
 ## 27 December 2026 - The same cut has a new identity
 
 The brown denim joins blue and grey without taking over their saves or

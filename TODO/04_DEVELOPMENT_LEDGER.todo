@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-27 - TODO190: the owner supplied a different front image for the Olive ribbed shacket and confirmed the transparent background and white sticker edge. The first silhouette passed a coarse pixel check but retained shadow between the cuffs and body. The corrected matte leaves those gaps clear and its outline measures 664 pixels against 663 for the unchanged checked shacket. This is a product-image change, not a worn-template or inventory change.
+
 - 2026-12-27 - Brown straight denim, the Suspenders naming correction and the two reviewed Kurta stickers were combined without touching main. The combined onboarding gate passed build, domain, environment, both exact Brown cases, the related inventory journeys and Tools (30 browser cases total). A separate production build already passed the integrated accessory, export and Kurta route checks. The owner asked to leave Website 52017716675 running online and defer checking its outcome; the next package stays off main so it does not supersede that exact-source deployment.
 
 - 2026-12-27 - Restart audit reviewed all 68 initially open issues. Closure evidence records qualified historical releases, scope supersessions and the missed Henley timing target separately. Owner-paused Garuda, Gojo and pose work are not marked complete. The private Saved merge passed disposable non-overwrite and failure cases; no owner browser or private exports were used in those tests. Website 52008005964 failed and skipped deployment, despite the separate live minimal snapshot.

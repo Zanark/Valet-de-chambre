@@ -1,5 +1,14 @@
 # Source and claim register
 
+S285 records the new supplied Olive ribbed shacket product in
+`public/editorial/garments/sources/olive-ribbed-shacket-supplied-20261227-v1.json`
+and its exact outline review in `config/collection-product-reviews.json`.
+Native and card-scale review on light and dark distinguished neutral shadows
+in the sleeve gaps from the ribbed fabric. The matching test in
+`tests/browser/sticker-products.spec.ts` verifies the active canvas corners,
+white pixels outside the matte and absence of opaque dark pixels there.
+The checked photo is unchanged, and the product reference does not establish fit.
+
 S284 records the addition of `brown-straight-fit-jeans`. `src/wardrobe.ts`,
 `src/collection-builder.ts` and `src/outfit-template.ts` retain existing
 identities and use the exact Brown ID through Styles, boards and exports.

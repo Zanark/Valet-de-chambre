@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "olive-ribbed-shacket",
+  "revision": "supplied-20261227-v1",
+  "layout": "front-only",
+  "inputReference": {
+    "kind": "Owner-supplied standalone product reference",
+    "sha256": "9bf36b240e6560d824b2b92fb5945e4c2d5b3896689b76886279cd00d2730143",
+    "width": 864,
+    "height": 1152
+  },
+  "sourceEdition": {
+    "path": "editorial/garments/revisions/olive-ribbed-shacket-supplied-20261227-v1-transparent.webp",
+    "sha256": "00c803b42c5d00925ea686ab4fdebce741ad3a7dd7917833b4ac335e03f6ea42",
+    "width": 600,
+    "height": 800,
+    "method": "Normalized transparent cutout from the supplied image; the original background and cast shadows are not retained."
+  },
+  "method": "Local foreground extraction from the supplied front image; neutral cast shadows removed from the sleeve gaps. Proportional resampling preserves the full collar, cuffs, hem, ribbing and pocket geometry without recolouring. A smooth white contour is composited under the cutout.",
+  "limits": "Garment-only cutout of the supplied front image. Colour, material, cuff construction and actual fit are not confirmed by the image.",
+  "editions": {
+    "opaque": {
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-supplied-20261227-v1.webp",
+      "sha256": "b715fa55944b019dcaf48922d2c6dbb6ee176307405e8e4f7ee51a2183691497",
+      "width": 600,
+      "height": 800
+    },
+    "transparent": {
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-supplied-20261227-v1-transparent.webp",
+      "sha256": "00c803b42c5d00925ea686ab4fdebce741ad3a7dd7917833b4ac335e03f6ea42",
+      "width": 600,
+      "height": 800
+    },
+    "outlined": {
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-supplied-20261227-v1-outlined.webp",
+      "sha256": "8fa9e0b1b9c4ee7abce76b28cd496268d1d6d50d761846b0716e46893a5be71e",
+      "width": 600,
+      "height": 800
+    }
+  }
+}

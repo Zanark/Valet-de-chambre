@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v266-restart-and-brown-straight-denim",
+  "edition": "v267-olive-ribbed-supplied-front",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T04:06:29.029+05:30",
-  "scopeNote": "Living source records the restart audit, Website failure, Kurta panel products, Brown straight denim and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-27T04:42:39.719+05:30",
+  "scopeNote": "Living source records the supplied Olive ribbed product, restart audit, Website failure, Kurta panel products, Brown straight denim and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "olive-ribbed-supplied-front",
+      "path": "TODO/190_REPLACE_OLIVE_RIBBED_SHACKET_PRODUCT.todo",
+      "description": "Owner-requested white sticker and transparency, foreground correction, thumbnail-scale comparison and exact review."
+    },
     {
       "id": "brown-straight-fit-jeans",
       "path": "TODO/181_BROWN_STRAIGHT_FIT_JEANS.todo",
@@ -3328,6 +3333,20 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-olive-ribbed-supplied-front",
+      "when": "2026-12-27T04:42:39.719+05:30",
+      "heading": "Keep the shacket, lose the backdrop",
+      "paragraphs": [
+        "The earlier Olive shacket thumbnail finally occupied about as much space as the checked one, but it needed an approximation for the sleeve ends. The owner supplied a different front with both cuffs in view and asked for the same white sticker treatment on a transparent background. This time there was no need to draw the cuffs in.",
+        "The first cutout left a little cast shadow between each sleeve and the body. The full-size proof made that easier to see than the tiny card did. The corrected matte lets the background show through those openings, while the separate white rim still follows the garment. Both versions use the supplied fabric pixels rather than a new rendered shacket.",
+        "The replacement keeps the two shackets at nearly the same card height. Its change stops at the product picture. Browsing an outfit still opens the same worn preview and the same rating."
+      ],
+      "evidence": [{"sourceId": "olive-ribbed-supplied-front", "locator": "Attached front, rejected first cutout and hash-bound native/card review"}],
+      "capabilities": [
+        {"state": "verified", "text": "The exact local sticker has transparent corners, a smooth white contour and a comparable card footprint on light and dark."}
+      ]
+    },
     {
       "id": "vdc-brown-straight-fit-jeans",
       "when": "2026-12-27T04:06:29.029+05:30",

@@ -118,6 +118,14 @@ checks the garment-only review, the white contour and alpha, and the
 agreement between the source, route and build. Move the same image to a
 different path and the pressing exception no longer applies. [S281]
 
+The next Olive reference already shows both sleeve ends. The job was to keep
+that supplied front, not to reconstruct the cuffs again. At native size the
+first draft revealed a trap: cast shadows had been mistaken for garment inside
+the narrow openings, and smoothing the matte could restore dark pixels that
+had already been cut out. Restrict fabric alpha to the cleaned matte and
+paint the white rim separately. The resulting product and the unchanged
+checked shacket occupy almost the same height in the common card. [S285]
+
 ## A correction can retire a picture without retiring someone's rating
 
 ### Public-only delivery supersedes the local-host plan

@@ -1,8 +1,17 @@
 import { expect, test } from '@playwright/test';
 import { enter, openTools, screen, tool } from './viewport-helpers';
+import ribbedProduct from '../../public/editorial/garments/sources/olive-ribbed-shacket-supplied-20261227-v1.json' with { type: 'json' };
 
 const garmentUrl = (path: string) => `/Valet-de-chambre/editorial/garments/${path}`;
+const versionedEdition = ({ path, sha256 }: { path: string; sha256: string }) =>
+  `${path.replace(/^editorial\/garments\//, '')}?v=${sha256.slice(0, 12)}`;
 const stickers = [
+  {
+    id: ribbedProduct.id,
+    name: 'Olive ribbed shacket',
+    outlined: versionedEdition(ribbedProduct.editions.outlined),
+    matte: versionedEdition(ribbedProduct.editions.transparent),
+  },
   {
     id: 'black-white-checked-collared-shirt',
     name: 'Black / white checked collared shirt',
@@ -49,7 +58,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       const card = await cardFor(id, name);
       const image = await screen(page, card.locator('img'));
       await expect(image).toHaveJSProperty('currentSrc', new URL(garmentUrl(outlined), page.url()).href);
-      const { corners, whiteBorder } = await image.evaluate(async (product: HTMLImageElement, matteUrl) => {
+      const { corners, whiteBorder, darkOutside } = await image.evaluate(async (product: HTMLImageElement, matteUrl) => {
         await product.decode();
         const { naturalWidth: width, naturalHeight: height } = product;
         const canvas = document.createElement('canvas');
@@ -71,16 +80,18 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
         context.clearRect(0, 0, width, height);
         context.drawImage(matte, 0, 0);
         const cutout = context.getImageData(0, 0, width, height).data;
-        let whiteBorder = 0;
+        let whiteBorder = 0, darkOutside = 0;
         // Count only white pixels outside the garment, not its white fabric or print.
         for (let i = 0; i < pixels.length; i += 4) {
-          if (cutout[i + 3] === 0 && pixels[i + 3] === 255
-            && pixels[i] === 255 && pixels[i + 1] === 255 && pixels[i + 2] === 255) whiteBorder++;
+          if (cutout[i + 3] !== 0 || pixels[i + 3] < 221) continue;
+          if (pixels[i + 3] === 255 && pixels[i] === 255 && pixels[i + 1] === 255 && pixels[i + 2] === 255) whiteBorder++;
+          if (Math.max(pixels[i], pixels[i + 1], pixels[i + 2]) < 130) darkOutside++;
         }
-        return { corners, whiteBorder };
+        return { corners, whiteBorder, darkOutside };
       }, garmentUrl(matte));
       expect(corners).toEqual([0, 0, 0, 0]);
       expect(whiteBorder).toBeGreaterThan(0);
+      if (id === ribbedProduct.id) expect(darkOutside).toBe(0);
     });
 
     await cardFor('green-red-lineart-graphic-tee', 'Berserk White outline and red text');

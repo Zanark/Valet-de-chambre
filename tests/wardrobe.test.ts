@@ -57,7 +57,7 @@ import { isTraditionalTop, traditionalStyleName } from '../src/traditional-wear-
 import traditionalProducts from '../src/traditional-wear-products.json' with { type: 'json' };
 import businessCasualBracesProducts from '../src/business-casual-braces-products.json' with { type: 'json' };
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
-import ribbedShacketProduct from '../public/editorial/garments/sources/olive-ribbed-shacket-footprint-20261227-v1.json' with { type: 'json' };
+import ribbedShacketProduct from '../public/editorial/garments/sources/olive-ribbed-shacket-supplied-20261227-v1.json' with { type: 'json' };
 import solidTeeProducts from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
 import { collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };

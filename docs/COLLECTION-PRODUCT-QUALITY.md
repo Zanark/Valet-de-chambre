@@ -80,6 +80,15 @@ printed labels and backdrop stay out of both cutouts. The previous outlined
 editions stay in history; the older opaque/transparent and worn photographs
 keep their existing routes. Local visual attestation is not owner approval.
 
+For TODO190, the Olive ribbed shacket uses the newly supplied full front
+instead of the previously reconstructed sleeve ends. The registered product
+receipt identifies the private input by hash; only its garment-only derivatives
+are public. Neutral cast shadows in both sleeve openings are excluded from
+the matte. The smoothed fabric alpha stays inside that matte so only the
+white contour, and not dark background pixels, extends past the garment.
+A proportional resize keeps the checked and ribbed card heights comparable
+without changing either garment's identity or worn previews.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true
