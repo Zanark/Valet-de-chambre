@@ -1,8 +1,7 @@
-import { outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
+import { boardStyling, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
 import { garmentOnlyPreview, outfitCatalogue, outfitComposition, suppliedWornPreview } from './outfit-catalogue';
-import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
-import { standaloneCosplayFor } from './standalone-cosplay';
-import { graphicTeeIds } from './graphic-tees-data';
+import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
+import { scoreDetailsButton } from './fashion-score';
 
 type Side = 'left' | 'right';
 
@@ -93,12 +92,9 @@ export class OutfitComparison {
       ? outfitQuickLook(recipe)
       : outfitBoard(recipe, this.photoFor)}</div>`;
     const pending = Boolean(result.querySelector('.style-preview-pending'));
-    const standalone = standaloneCosplayFor(recipe.garmentIds[0]);
-    const styling = supplied || recipe.garmentIds.some(id => graphicTeeIds.has(id)) ? recipe.styling
-      : recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling';
-    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial / approximate fit' : model ? supplied ? 'Supplied styling photo / not a try-on' : pending ? 'Model preview unavailable / garment references retained' : recipe.cosplayId === 'naruto' || recipe.cosplayId === 'ben-10-alien-force' ? 'Unchanged shared photograph / approximate construction and fit' : 'Recoloured model preview / approximate fabric and fit' : recipe.images || supplied ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
+    this.root.querySelector<HTMLElement>(`#compare-${side}-copy`)!.innerHTML = `<p class="compare-kind">${editorial ? 'Model editorial' : model ? supplied ? 'Supplied styling photo' : pending ? 'Model preview unavailable' : ['naruto', 'kakashi', 'ben-10-alien-force'].includes(recipe.cosplayId ?? '') ? 'Unchanged shared photograph' : 'Recoloured model preview' : recipe.images || supplied || display === 'board' ? 'Photographic garment board' : 'Garment board / model editorial not created'}</p>
       <h4>${recipe.name ? `${recipe.name} / ` : ''}${recipe.garments.map(garment => garment.name).join(' + ')}</h4>
-      <p>${styling}</p>${product ? `<p>${product.limits}</p>${'stylingDirection' in product ? `<p>${product.stylingDirection}</p>` : ''}` : model ? outfitTemplateNote(recipe) : ''}${standalone ? `<p>${standalone.note}</p>` : ''}`;
+      <p>${boardStyling(recipe)}</p>${scoreDetailsButton(recipe.outfit, { recipeKey: recipe.key, boardOnly: !model })}`;
     renderOutfitTemplates(result);
   }
 }

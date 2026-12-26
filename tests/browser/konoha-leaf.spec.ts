@@ -6,7 +6,7 @@ import { blueIvoryCheckId } from '../../src/blue-ivory-check';
 import oliveCheck from '../../src/olive-check-style.json' with { type: 'json' };
 import { shacketCombinations } from '../../src/wardrobe';
 import { oliveRibbedShacketId } from '../../src/olive-ribbed-shacket-data';
-import { boardCard, bounds, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { boardCard, bounds, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 const laterOuters = new Set([blueIvoryCheckId, oliveCheck.garment.id, oliveRibbedShacketId]);
 const additionalLooks = shacketCombinations().filter(look => look.topId === id && laterOuters.has(look.outerId ?? ''));
@@ -45,7 +45,7 @@ test('konoha-leaf-long-sleeve onboarding retains multicolour panels across all n
       await expect(preview).toHaveAttribute('data-template-family', `konoha-leaf-${hem}-${suffix}`);
       await expect(preview).toHaveAttribute('data-template-ready', 'true');
       await expect(preview.locator('.template-construction-note')).toHaveCount(0);
-      await expect(page.locator('#board-detail > .template-construction-note').first()).toContainText('without top recolouring');
+      await expectPreviewNotes(page, page.locator('#board-score button'), 'without top recolouring');
       const template = (registry as Record<string, { photo: string; masks: { top?: string; bottom?: string; outer?: string } }>)[`konoha-leaf-${hem}-${suffix}`];
       expect(template.masks.top).toBeUndefined();
       const untouched = await preview.evaluate(async (element, registered) => {

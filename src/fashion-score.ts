@@ -149,26 +149,54 @@ export function fashionReviewIfAvailable(outfit: Outfit, useAutomated = true) {
   return reviewOutfit(outfit, useAutomated, false);
 }
 
-export function scoreBadge(outfit: Outfit, interactive = false): string {
-  if (!validOutfit(outfit)) throw new Error('Fashion score requires a valid wardrobe composition.');
-  const review = fashionReviewIfAvailable(outfit), tag = interactive ? 'button' : 'span';
-  if (!review) return '<span class="fashion-score"><span>Fashion score</span><em>Editorial assessment pending</em></span>';
-  const basis = 'updatePending' in review ? 'Earlier assessment / update pending' : review.basis;
-  return `<${tag} class="fashion-score" data-score="${review.total}" data-score-basis="${review.reference ? 'reference' : 'owned'}"${interactive ? ` type="button" data-fashion-score="${outfitKey(outfit)}" aria-haspopup="dialog" aria-label="Fashion score ${review.total} out of 100. ${basis}. Read the breakdown"` : ''}><span>Fashion score</span><strong>${review.total}<small>/100</small></strong><em>${basis}</em></${tag}>`;
+type ScorePreview = { recipeKey?: string; sleeves?: 'straight' | 'rolled'; boardOnly?: boolean; rationale?: boolean; suggestion?: string };
+const scoreTarget = (outfit: Outfit | null, preview?: ScorePreview) =>
+  ' type="button" aria-haspopup="dialog"'
+  + (outfit ? ` data-fashion-score="${escape(outfitKey(outfit))}"` : '')
+  + (preview?.recipeKey ? ` data-fashion-recipe="${escape(preview.recipeKey)}"` : '')
+  + (preview?.sleeves ? ` data-fashion-sleeves="${preview.sleeves}"` : '')
+  + (preview?.boardOnly ? ' data-fashion-board' : '')
+  + (preview?.rationale ? ' data-fashion-rationale' : '')
+  + (preview?.suggestion ? ` data-fashion-suggestion="${escape(preview.suggestion)}"` : '');
+
+export function scoreDetailsButton(outfit: Outfit | null, preview?: ScorePreview): string {
+  return `<button class="secondary-button fashion-score-action"${scoreTarget(outfit, preview)}>Fashion score</button>`;
+}
+
+export function scoreBadge(outfit: Outfit, interactive = false, preview?: ScorePreview): string {
+  const review = fashionReviewIfAvailable(outfit);
+  const tag = interactive ? 'button' : 'span';
+  const basis = review ? 'updatePending' in review ? 'Earlier assessment / update pending' : review.basis : 'Editorial assessment pending';
+  const value = review ? `${review.total}<small>/100</small>` : 'Pending';
+  const summary = review ? ` ${review.total} out of 100.` : '.';
+  const trigger = interactive ? `${scoreTarget(outfit, preview)} aria-label="Fashion score${summary} ${escape(basis)}. Read the details"` : '';
+  return `<${tag} class="fashion-score"${review ? ` data-score="${review.total}" data-score-basis="${review.reference ? 'reference' : 'owned'}"` : ''}${trigger}><span>Fashion score</span><strong>${value}</strong><em>${escape(basis)}</em></${tag}>`;
+}
+
+let outfitsByScoreKey: Map<string, Outfit> | undefined;
+export function outfitForScoreKey(key: string): Outfit | undefined {
+  if (!outfitsByScoreKey) {
+    outfitsByScoreKey = new Map();
+    for (const look of outfitCombinations(true)) {
+      const id = outfitKey(look);
+      if (!outfitsByScoreKey.has(id)) outfitsByScoreKey.set(id, look);
+    }
+  }
+  return outfitsByScoreKey.get(key);
 }
 
 export function scoreBreakdown(identity: string | Outfit): string {
-  const combinations = outfitCombinations();
-  let outfit = typeof identity === 'string' ? combinations.find(look => outfitKey(look) === identity) : identity;
+  let outfit = typeof identity === 'string' ? outfitForScoreKey(identity) : identity;
   if (!outfit && typeof identity === 'string') {
-    const pictures = combinations.filter(look => outfitImage(look) === identity);
+    const pictures = outfitCombinations().filter(look => outfitImage(look) === identity);
     if (new Set(pictures.map(look => JSON.stringify(fashionReviewIfAvailable(look)))).size > 1) {
       throw new Error('This illustration has distinct owned and reference reviews. Choose an exact outfit identity.');
     }
     outfit = pictures[0];
   }
   if (!outfit) throw new Error('No reviewed fashion score exists for this illustration.');
-  const review = fashionReview(outfit);
+  const review = fashionReviewIfAvailable(outfit);
+  if (!review) return '<p class="score-basis">Editorial assessment pending.</p><p>No fashion score has been published for this exact outfit. Your personal rating is separate.</p>';
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const paletteName = (color: ShortSleeveColor): string => shortSleeveColors.find(candidate => candidate.id === color)!.name;
   const base = review.reference && !withdrawn && outfitMode(outfit) === 'layered'

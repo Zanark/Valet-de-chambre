@@ -317,8 +317,8 @@ test(`Styles offers reviewed colour directions and preserves unendorsed historic
   await click(page, page.locator('[data-garment=red-tee]'));
   await expect(page.locator('#look-photo img')).toHaveCount(0);
   await expect(page.locator('#selected-look figure')).toHaveCount(3);
-  await expect(page.locator('#combination-empty-message')).toContainText('no editorial preview');
-  await expect(page.locator('#combination-empty-message')).toContainText('authored metadata-led score without a photograph');
+  await expect(page.locator('#combination-empty-message')).toContainText('No dedicated editorial preview');
+  await expect(page.locator('#selection-board button[data-fashion-recipe]')).toBeAttached();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const restoredFull = await openStyle(page, 'minimal');
   await restoredFull.locator('[data-gallery-top=minimal]').selectOption('red-tee');
@@ -359,7 +359,7 @@ test('optional hem selectors change only their own previews and preserve exact s
   await select(page, halfHem, 'tucked');
   await select(page, whiteHem, 'untucked');
   await expect(white.locator('img')).toHaveAttribute('src', /editorial\/white-tee--black-cargos--untucked/);
-  await expect(white.locator('.personal-rating')).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--untucked');
+  await expect(single.locator('[data-style-scores] .personal-rating')).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--untucked');
   await expect(half.locator('img')).toHaveAttribute('src', /editorial\/charcoal-half-sleeve--blue-jeans--tucked/);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', original!);
   await click(page, white);
@@ -413,7 +413,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
           if (box.right > art.right + 1 || node.scrollWidth > node.clientWidth + 1) errors.push(`${selector}: clipping`);
           if (parseFloat(style.fontSize) < [16, 14, 12][index]) errors.push(`${selector}: tiny text`);
         }
-        const badges = ['.fashion-score', '.personal-rating'].map(selector => info.querySelector<HTMLElement>(selector)!);
+        const badges = ['.fashion-score', '.personal-rating'].map(selector => card.parentElement!.querySelector<HTMLElement>(selector)!);
         const [score, rating] = badges.map(badge => badge.getBoundingClientRect());
         if (Math.abs(score.top - rating.top) > 1 || Math.abs(score.bottom - rating.bottom) > 1 || rating.left - score.right < 7) {
           errors.push('scores are not side by side');
@@ -437,10 +437,10 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
         return errors.map(error => `${card.getAttribute('data-use-style')}: ${error}`);
       }));
       expect(failures, `${viewport.width}x${viewport.height}/${theme}`).toEqual([]);
-      for (const basis of await previews.locator('.fashion-score>em').all()) await expect(basis).toBeHidden();
+      for (const basis of await page.locator('[data-style-scores] .fashion-score:visible>em').all()) await expect(basis).toBeHidden();
       await bounds(page);
       if (viewport.width === 390 && theme === 'dark') {
-        await minimal.locator('.style-card .score-pair').screenshot({ path: info.outputPath('combine-score-row.png') });
+        await minimal.locator('[data-style-scores]').screenshot({ path: info.outputPath('combine-score-row.png') });
       }
     }
   });
@@ -458,7 +458,11 @@ test('Pairings never fills an empty curated lock with held pairs and cycles only
   for (let i = 0; i < 10; i++) {
     await click(page, page.locator('#try-look'));
     await expect(page.locator('.outfit-desk')).toHaveAttribute('data-styling-status', 'recommended');
-    await expect(page.locator('#recommendation')).toContainText('Focal point:');
+    const recommendation = page.locator('#recommendation');
+    await expect(recommendation).not.toContainText('Focal point:');
+    await click(page, recommendation.locator('button.fashion-score'));
+    await expect(page.locator('#fashion-styling-reason')).toContainText('Focal point:');
+    await page.keyboard.press('Escape');
     seen.add(await page.locator('#selected-look').evaluate(e => `${(e as HTMLElement).dataset.top}--${(e as HTMLElement).dataset.bottom}`));
     await click(page, page.locator('#next-look'));
   }

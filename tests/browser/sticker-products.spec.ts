@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
 import { enter, screen } from './viewport-helpers';
 
 const garmentUrl = (path: string) => `/Valet-de-chambre/editorial/garments/${path}`;
@@ -22,8 +21,13 @@ const stickers = [
     outlined: 'graphic-stickers-v1/chainsaw-white-graphic-tee-sticker-smooth-v2.webp?v=a5b2fbae3e22',
     matte: 'graphic-stickers-v1/chainsaw-white-graphic-tee-transparent.webp?v=40da77654b65',
   },
+  {
+    id: 'grey-floral-collared-shirt',
+    name: 'Grey floral collared shirt',
+    outlined: 'outlined/grey-floral-collared-shirt-owner-sticker-v2.webp?v=161ea9d322de',
+    matte: 'transparent/grey-floral-collared-shirt-owner-transparent-v2.webp?v=ca5e87f35329',
+  },
 ];
-const floralId = 'grey-floral-collared-shirt';
 const floralSha = 'dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10';
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
@@ -81,19 +85,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 
     await cardFor('green-red-lineart-graphic-tee', 'Berserk White outline and red text');
 
-    if (collaredProducts.garments.some(product => product.id === floralId)) {
-      const card = await cardFor(floralId, 'Grey floral collared shirt');
-      const image = await screen(page, card.locator('img'));
-      const url = garmentUrl(`${floralId}-owner-v1.png?v=${floralSha.slice(0, 12)}`);
-      await expect(image).toHaveJSProperty('currentSrc', new URL(url, page.url()).href);
-      const sha256 = await image.evaluate(async (product: HTMLImageElement) => {
-        await product.decode();
-        const response = await fetch(product.currentSrc);
-        if (!response.ok) throw new Error(`The retained floral image returned ${response.status}.`);
-        const digest = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
-        return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-      });
-      expect(sha256).toBe(floralSha);
-    }
+    const sha256 = await page.evaluate(async url => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`The retained floral image returned ${response.status}.`);
+      const digest = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
+      return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    }, garmentUrl(`grey-floral-collared-shirt-owner-v1.png?v=${floralSha.slice(0, 12)}`));
+    expect(sha256).toBe(floralSha);
   });
 }

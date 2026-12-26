@@ -149,7 +149,7 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     }
     if (usesAction(topId)) {
       await page.locator('#compare-left').selectOption(`white-tee--${topId}--sand-cargo-joggers--tucked`);
-      await expect(page.locator('#compare-left-copy')).toContainText('Crew inner tucked / graphic tee outer untucked');
+      await expect(page.locator('#compare-left-copy')).toContainText('Inner tucked / outer untucked');
     }
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(topId);

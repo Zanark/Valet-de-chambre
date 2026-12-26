@@ -1,5 +1,25 @@
 # Source and claim register
 
+S276 records the Grey Floral correction in TODO170.
+`src/collared-shirts-products.json` and `src/garment-product-revisions.json`
+keep the original opaque PNG and activate the native cutout and sticker
+on their separate routes. `tests/test_sticker_rasters.py` compares solid
+interior pixels to the original and probes the transparent sleeve openings.
+`config/collection-product-reviews.json` binds the actual light/dark
+inspection to the sticker bytes. The current gate has 42 reviewed editions
+and 92 unchanged transition routes. Neither the source URL nor either
+existing worn template was overwritten. No new assessment is implied.
+
+S275 records the 26 December preview-copy correction in TODO169.
+`src/fashion-score-dialog.ts` resolves the local trigger's exact
+outfit or board recipe and optional sleeve presentation; `src/fashion-score.ts`
+keeps assessment availability and authored numbers separate from preview
+notes. `src/outfit-template.ts` uses the same photographic base for its limits
+and its canvas description. `tests/browser/fashion-score-details.spec.ts`
+covers the reported graphic layer, a pending Polo across hems and views,
+and an unapplied checked shacket sleeve choice. No new artwork, scores or
+personal records are implied.
+
 S274 records the Collection quality correction requested on 26 December.
 The shirt-shaped white contour is distinct from a pressed cloth appearance.
 `public/editorial/garments/sources/olive-ribbed-shacket-pressed-20261226.json`

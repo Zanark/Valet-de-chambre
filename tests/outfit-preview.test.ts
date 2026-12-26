@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { expectEepyProductOnly } from './eepy-product-only';
 import { outfitPreviewFor } from '../src/outfit-preview';
-import { outfitQuickLook, outfitTemplateNote, photoTemplateFor, photographicPreviewPending } from '../src/outfit-template';
+import { outfitQuickLook, outfitPreviewNotes, photoTemplateFor, photographicPreviewPending } from '../src/outfit-template';
 import { boardForOutfit } from '../src/outfit-boards';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { hasOutfitArtwork, outfitCoverImage, type Outfit } from '../src/wardrobe';
@@ -26,7 +26,7 @@ describe('main photographic preview selection', () => {
       expect(art).toContain('aria-description=');
       expect(art).toContain('without top recolouring');
       expect(art).toContain('template-error');
-      expect(outfitTemplateNote(preview.recipe)).toContain('not a worn-fit photograph');
+      expect(outfitPreviewNotes(preview.recipe).join(' ')).toContain('without top recolouring');
     }
   });
 
@@ -90,7 +90,7 @@ describe('main photographic preview selection', () => {
     expect(art).toContain('Model editorial unavailable. No template substituted');
     expect(art).not.toContain('<canvas');
     expect(art).not.toContain('data-template-key=');
-    expect(outfitTemplateNote(recipe)).toBe('');
+    expect(outfitPreviewNotes(recipe).join(' ')).toContain('published model editorial');
   });
 
   it('does not invent an editorial URL for an unsupported composition', () => {

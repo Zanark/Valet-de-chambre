@@ -47,24 +47,28 @@ boards and names only, with the model after opening a card.
 
 Images have no caption strips. Approximation, reused-pose and retained
 fabric/geometry information remains in accessible image descriptions,
-outside-image guidance and exported template metadata. Real image failures
+the Fashion Score window and exported template metadata. Real image failures
 remain visible; no failed exact editorial silently changes to a template.
 
 The main **The look** preview uses the same coverage decision as the galleries:
 `outfitPreviewFor` selects an existing exact editorial first, otherwise the
 supported recipe's registered quick look. It never treats a constructed
 editorial filename as evidence that an unpictured outfit has artwork.
-Construction notes are separate caption content (`outfitTemplateNote`), outside
-the canvas and photo frame in Styles, The look, boards, Saved and private tools.
-The canvas retains its full accessible limits; export provenance is unchanged.
+Outfit previews do not print construction explanations under their names.
+Open **Fashion score** for the exact outfit or board variant's **Preview notes**.
+The window is available for pending assessments and board-only combinations,
+without a numeric score in either case. Checked sleeve notes describe the
+previewed sleeve choice without creating a separate rating. The canvas retains
+its accessible limits, image failures stay in the preview, and export
+provenance is unchanged.
 
 ### Owner corrections: product edges and display names
 
 The [pressed checked and
 washed-blue snap shirts](COLORED-SHIRTS.md#owner-correction-sticker-edges-for-the-pressed-collared-shirts)
-have visible, smooth white sticker edges with real alpha transparency. This
-applies only to their product images, not to the separate opaque Grey floral
-image or any model preview.
+have visible, smooth white sticker edges with real alpha transparency. A
+later correction applies the same product-only treatment to Grey Floral
+without altering its original PNG or its worn templates.
 
 The Chainsaw tee's product edge is smoother without altering either print.
 The exact display names are **White Chainsaw Man graphic tee** and **Berserk
@@ -213,12 +217,12 @@ unchanged, with no mask, recolouring or replacement when it fails. It is
 not counted as a generated clean/cover editorial and is not reused for
 other combinations. The office-party overview and denim choices stay unchanged.
 
-The Grey floral collared shirt is a product-only exception in Business Casual.
-Collection, selected pieces, garment boards and export references resolve to
-the same owner-approved 864 × 1152 PNG, including its opaque studio background.
-It is not a worn preview or a cutout. The eleven denim partners each have
-distinct tucked and untucked choices for personal ratings. No model template
-is substituted, and the 22 exact choices enter the independent Scoring Action.
+The Grey floral collared shirt has a separate 864 × 1152 product sticker,
+derived from its retained owner-supplied PNG. Collection, selected pieces,
+garment boards and export references use that sticker. The eleven denim
+partners keep both hems, their existing full-button photographic templates
+and separate rating identities. The sticker does not add an editorial or a
+score to those 22 exact choices.
 
 The browser decodes a photograph and its masks, measures masked luminance,
 and applies the selected garment colour while retaining photographic shading.

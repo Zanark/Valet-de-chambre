@@ -314,7 +314,7 @@ export function missingOliveCheckTemplate(recipe: OutfitVariant): string | undef
 
 export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
   const product = garmentOnlyPreview(recipe);
-  if (product) return `<span class="style-preview-pending" role="status"><strong>Garment references only.</strong><small>${product.limits}</small></span>`;
+  if (product) return '<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>Garment references only.</small></span>';
   if (graphicTeePreviewPending(recipe)) {
     return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${graphicTeePreviewIssue(recipe)}</small></span>`;
   }
@@ -334,41 +334,23 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
   </span>`;
 }
 
-export function outfitTemplateNote(recipe: OutfitVariant): string {
+export function outfitPreviewNotes(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string[] {
   const supplied = suppliedWornPreview(recipe);
-  if (supplied) return `<span class="template-construction-note">${supplied.limits}</span>`;
-  const preview = recipe.modelPreview;
-  if (recipe.mode === 'traditional' && !recipe.images && preview && 'stylingDirection' in preview) {
-    return `<span class="template-construction-note">${preview.sourcePhoto ? `${preview.limits} ` : ''}${preview.stylingDirection}</span>`;
-  }
-  if (recipe.images || garmentOnlyPreview(recipe)) return '';
-  const shirt = registeredShirtPhotoTemplateFor(recipe);
-  if (shirt) return `<span class="template-construction-note">${shirt.limits}</span>`;
-  if (graphicTeePreviewPending(recipe)) return `<span class="template-construction-note">${graphicTeePreviewIssue(recipe)}</span>`;
-  if (graphicTeeTemplateRoute(recipe)) return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
-  if (fullButtonCollaredPreviewPending(recipe)) return `<span class="template-construction-note">${collaredPreviewLimit(recipe.garmentIds[0])}</span>`;
-  if (photographicPreviewPending(recipe)) return '<span class="template-construction-note">Tucked styling is supported; a separate tucked model photograph has not been created. Garment boards are arrangements, not worn-fit photographs.</span>';
-  if (recipe.garmentIds.includes(oliveCheckStyle.garment.id)) return `<span class="template-construction-note">${oliveCheckStyle.limits}</span>`;
-  if (recipe.garmentIds.includes(blueIvoryCheckId)) return `<span class="template-construction-note">${blueIvoryStyle.limits}</span>`;
-  if (recipe.outfit?.outerId === oliveRibbedShacketId || recipe.garmentIds.some(id => plainBrownOrBlackTee(id) || solidOversizedTee(id)?.trim)) {
-    return `<span class="template-construction-note">${photoTemplateFor(recipe).limits}</span>`;
-  }
-  const notes = `${getGarment(recipe.garmentIds[0]).model === 'collared-popover-shirt'
-      ? `<span class="template-construction-note">${coloredShirtsStyle.limits} ${coloredShirtsStyle.templateLimits}</span>` : ''}
-    ${recipe.garmentIds[0] === konohaLeafId
-      ? '<span class="template-construction-note">Konoha Leaf multicolour panels and emblem retained without top recolouring. Reused photographic cut, texture, seams, pockets and fit approximate; not a worn-fit photograph.</span>' : ''}
-    ${getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt'
-      ? `<span class="template-construction-note">${mandarinStyle.garments.find(garment => garment.id === recipe.garmentIds[0])?.previewLimits ?? ''} ${mandarinStyle.limits} ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger' ? '' : mandarinStyle.denimTemplateLimits}</span>` : ''}
-    ${!['mandarin-shirt', 'collared-popover-shirt', 'collared-shirt'].includes(getGarment(recipe.garmentIds[0]).model) && getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'carpenter-jeans'
-      ? `<span class="template-construction-note">${getGarment(recipe.garmentIds[0]).model === 'sweatshirt'
-        ? carpenterContract.sweatshirtTemplateLimits
-        : 'Reused carpenter photograph: historical regular base retains photographed brown geometry for relaxed brown / blue-grey; wide base retains olive geometry. Selected shirt texture, exact pockets, seams and volume remain approximate; not exact fit.'}</span>` : ''}
-    ${getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]).model === 'pleated-jogger'
-      ? `<span class="template-construction-note">Sewn pintucks form trouser-like front folds; waist cord tucked inside. Reused photographic construction: fold depth, selected texture, pockets, volume and dyes approximate.${recipe.garmentIds.includes('grey-pleated-joggers') ? ' Grey has no supplied photograph.' : ''}</span>` : ''}
-  `;
-  const plainDenim = recipe.garmentIds.includes(deepBlackJeansId)
-    ? '<span class="template-construction-note">Deep-black plain relaxed straight jeans, not cargo or carpenter jeans. Reused plain-denim photographic legs, hip pockets, seams and shading remain approximate; solid black dye and actual fit are not reproduced exactly.</span>' : '';
-  return notes.trim() + plainDenim || '<span class="template-construction-note">Shared fictional model photograph; colours, base fabric, construction and fit remain approximate. Not a worn-fit photograph or your likeness.</span>';
+  if (supplied) return [supplied.limits];
+  const missing = missingOliveCheckTemplate(recipe);
+  if (missing) return [missing];
+  if (recipe.images) return ['The published model editorial depicts this exact selection. It is an illustration of the garments, not an actual worn-fit photograph or your likeness.'];
+  const product = garmentOnlyPreview(recipe);
+  const metadata = recipe.modelPreview;
+  const direction = metadata && 'stylingDirection' in metadata ? metadata.stylingDirection : undefined;
+  if (product) return [product.limits, direction].filter((note): note is string => typeof note === 'string');
+  if (graphicTeePreviewPending(recipe)) return [graphicTeePreviewIssue(recipe)!];
+  if (fullButtonCollaredPreviewPending(recipe)) return [collaredPreviewLimit(recipe.garmentIds[0])];
+  if (photographicPreviewPending(recipe)) return ['Tucked styling is supported; a separate tucked model photograph has not been created. The garment board is an arrangement, not a worn-fit photograph.'];
+  const notes = [photoTemplateFor(recipe, sleeves).limits];
+  if (direction) notes.push(direction);
+  if (recipe.garmentIds.includes(deepBlackJeansId)) notes.push('Deep-black plain relaxed straight jeans, not cargo or carpenter jeans. The photograph does not reproduce their exact dye or fit.');
+  return notes;
 }
 
 async function pixels(path: string, width: number, height: number, sha256?: string): Promise<ImageData> {

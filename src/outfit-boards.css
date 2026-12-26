@@ -36,7 +36,7 @@
 #board-dialog{width:min(900px,94vw);max-width:94vw;max-height:92dvh;height:fit-content;overflow:auto;color:var(--ink);background:var(--page);padding:clamp(16px,3vw,32px)}
 #board-title{font:400 clamp(24px,3vw,38px)/1.2 var(--font-display);overflow-wrap:anywhere;margin:16px 0}
 #board-detail .outfit-board{max-width:700px;margin:0 auto}
-#board-explanation{font:400 13px/1.7 var(--font-body)}
+#board-score{margin:0 0 16px}
 .board-actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
 .outfit-boards .empty-state{grid-column:1/-1}
 #board-detail{container-type:inline-size}
@@ -48,7 +48,6 @@
 .selection-board{margin:16px 0;container-type:inline-size}
 .selection-board .outfit-board{background:transparent;color:var(--ink);padding:0;gap:16px}
 .selection-board .board-piece>strong{font-size:12px;line-height:1.5}
-.selection-board-note{font:400 11px/1.6 var(--font-body)}
 .outfit-desk[data-mode=selection] .cover-sheet{justify-content:flex-start;grid-template-rows:max-content max-content;align-content:start}
 .outfit-desk[data-mode=selection] .cover-sheet>.studio-scene,
 .outfit-desk[data-mode=selection] .cover-sheet>.outfit-caption,
@@ -60,7 +59,6 @@
 .outfit-desk[data-mode=selection] .combination-empty>div{margin:0}
 .outfit-desk[data-mode=selection] .combination-empty h3{font-size:clamp(22px,2vw,28px);line-height:1.2;margin:12px 0}
 .selection-board .board-piece-photo{background:var(--glass-card);border-radius:6px;overflow:hidden}
-.combination-empty p.selection-board-note{font-size:11px;line-height:1.6;margin-top:12px}
 @media(max-width:700px){
  .outfit-desk[data-mode=selection] .combination-empty{padding:12px}
 }

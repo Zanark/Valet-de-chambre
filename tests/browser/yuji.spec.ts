@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import yuji from '../../src/yuji-style.json' with { type: 'json' };
-import { bounds, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { bounds, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 test('yuji-itadori-hoodie onboarding preserves three restricted bottoms, bottom-only pixels, private keys and both exports', async ({ page }) => {
   test.setTimeout(90000);
@@ -27,7 +27,7 @@ test('yuji-itadori-hoodie onboarding preserves three restricted bottoms, bottom-
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', yuji.garmentId);
-    await expect(page.locator('#current-description')).toContainText('two gold neck buttons');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'two gold neck buttons');
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-family', 'cosplay-yuji-itadori-untucked');
     await expect(preview).toHaveAttribute('data-template-ready', 'true');

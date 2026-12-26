@@ -174,18 +174,19 @@ workload or turn missing model photography into supported image production.
 
 ### One product image can back two different hems
 
-The Grey floral collared shirt's approved product image resolves to the same
-PNG in Collection and on both outfit boards. The owner wanted the original
-background and shirt pixels kept unchanged, so this route does no cutout or
-recolouring. Each of the eleven denim partners still gives two choices: for
+Grey Floral's original PNG remains unchanged. The owner later asked to remove
+its background from Collection. The active sticker keeps the original shirt
+pixels and adds a smooth white edge, leaving the sleeve openings transparent.
+The picker and both outfit boards resolve the same new product URL. Each of
+the eleven denim partners still gives two choices: for
 the same shirt and jeans, the tucked private key ends with the jeans ID, and
-the untucked one adds `--untucked`. Compare presents both choices. [S263]
+the untucked one adds `--untucked`. Compare presents both choices. [S276]
 
 **Changed-condition retry:** switch the hem, then export the outfit. The
 selection and private rating key change but the product URL and revision do
-not. The export has no worn template; it describes an arrangement. Scoring can
-later supply a separate assessment for either exact key without changing its
-product reference or any personal rating.
+not. Each hem still has its existing model template. Scoring can supply a
+separate assessment for either exact key without changing its product
+reference or any personal rating.
 
 ### Compatibility depends on the outer, not just its style name
 

@@ -8,7 +8,7 @@ import { businessCasualBracesRole } from './business-casual-braces-data';
 export const goldAccentsProductLimits = 'Pressed garment approximation based on the supplied ivory-and-gold reference. Individual floral placement and details differ; not a photograph of the actual garment or evidence of fit.';
 
 const ownerImages = new Set(collaredProducts.garments
-  .filter(product => 'fixedPhotograph' in product && product.fixedPhotograph)
+  .filter(product => 'ownerSupplied' in product && product.ownerSupplied)
   .map(product => product.id));
 
 export function garmentPhotoDescription(id: string): string {
@@ -17,7 +17,7 @@ export function garmentPhotoDescription(id: string): string {
   if (isSuppliedTraditionalReference(id)) return 'Supplied traditional garment reference';
   if (id === 'mint-dress-shirt') return 'Pressed garment approximation based on the supplied product';
   if (businessCasualBracesRole(id) || poloProductFor(id)) return 'Garment cutout from the supplied product image';
-  return ownerImages.has(id) ? 'Owner-supplied garment image' : 'Generated product approximation';
+  return ownerImages.has(id) ? 'Garment cutout from the supplied product image' : 'Generated product approximation';
 }
 
 export function garmentImageName(id: string): string {

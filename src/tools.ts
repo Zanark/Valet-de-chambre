@@ -1,9 +1,9 @@
 import { getGarment, outfitLabel, wardrobe, type Outfit, type Recommendation } from './wardrobe';
-import { scoreBadge } from './fashion-score';
+import { scoreBadge, scoreDetailsButton } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
 import { initialLife, outfitKey, pickForToday, rateCombination, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife, type LifeState } from './life';
 import { combinationRating, effectiveRatings, garmentCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
-import { outfitQuickLook, outfitTemplateNote, photographicPreviewPending, renderOutfitTemplates } from './outfit-template';
+import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import { captureFormDrafts } from './preferences-export';
 import { colourContexts, colourGuideView, type ColourContext } from './colour-guide';
@@ -280,13 +280,12 @@ export class WardrobeTools {
         const legacy = group.variants.flatMap(variant => variant.privateOutfitKeys).filter(key => this.state.ratings[key] !== undefined);
         return `<article class="tool-card combination-card" data-combination="${group.key}">
           <p class="eyebrow">${unread ? 'RATING UNAVAILABLE' : value === undefined ? 'NOT YET RATED' : `YOUR RATING / ${value} OF 5`}</p>
-          ${outfitQuickLook(recipe)}${outfitTemplateNote(recipe)}
+          ${outfitQuickLook(recipe)}
           ${outfitBoard(recipe, id => this.photoFor(id))}
           <h4>${recipe.garments.map(g => escape(g.name)).join(' + ')}</h4>
+          ${scoreDetailsButton(recipe.outfit, { recipeKey: recipe.key })}
           ${group.variants.length > 1 ? `<label>Styling variant<select id="combination-hem-${group.key}" data-combination-hem="${group.key}" aria-label="Styling variant for ${escape(group.key)}">${group.variants.map(variant => `<option value="${variant.key}"${variant.key === recipe.key ? ' selected' : ''}>${variant.hem}</option>`).join('')}</select></label>` : ''}
-          ${recipe.images || suppliedWornPreview(recipe) ? '' : `<div class="combination-placeholder"><strong>Outfit image not created</strong><span>${photographicPreviewPending(recipe)
-            ? 'No model preview is available for this selection. The garment references remain available.'
-            : 'The colour preview is an approximation, not a dedicated editorial or a worn-fit photograph.'}</span></div>`}
+          ${recipe.images || suppliedWornPreview(recipe) ? '' : '<p class="combination-placeholder">Dedicated outfit image not created</p>'}
           ${legacy.length ? `<p class="combination-legacy">${legacy.length} existing variant rating${legacy.length === 1 ? '' : 's'} preserved${new Set(legacy.map(key => this.state.ratings[key])).size > 1 ? ' with different values' : ''}. ${this.state.combinationRatings[group.key] === undefined ? 'Lowest existing rating is shown; any existing rating counts as reviewed.' : 'Your combination rating takes priority.'}</p>` : ''}
           <form id="combination-rating-${group.key}" class="combination-rating-form"><input type="hidden" name="combination" value="${group.key}"><label>Your combination rating<select name="rating" aria-label="Rating for ${escape(group.key)}" required${unread ? ' disabled' : ''}><option value="">Choose 1-5</option>${[1, 2, 3, 4, 5].map(n => `<option value="${n}"${value === n ? ' selected' : ''}>${n} / 5</option>`).join('')}</select></label><button class="primary-button"${unread ? ' disabled' : ''}>Save rating</button></form>
           ${this.state.combinationRatings[group.key] !== undefined ? action('remove-combination-rating', 'Remove combination rating', group.key) : ''}
@@ -295,10 +294,10 @@ export class WardrobeTools {
       ${pages > 1 ? `<nav class="tool-pages" aria-label="Combination pages">${this.page ? action('previous-page', 'Previous combinations') : ''}<span>Page ${this.page + 1} of ${pages}</span>${this.page + 1 < pages ? action('next-page', 'More combinations') : ''}</nav>` : ''}
       <p>Combination ratings apply to both hems. Old variant ratings and Saved outfits are not rewritten. Removing a combination rating reveals any retained variant ratings. Board-only layers can be rated here but are not silently added to model-based recommendations.</p>`;
   }
-  private look(look: Outfit): string {
+  private look(look: Outfit, suggestion?: string): string {
     const recipe = boardForOutfit(look);
-    return `${recipe ? `${outfitQuickLook(recipe)}${outfitTemplateNote(recipe)}${outfitBoard(recipe, id => this.photoFor(id))}` : '<p class="tool-callout">This historical reference has no owned-garment board. Choose an owned look from For you.</p>'}
-      <div class="score-pair">${scoreBadge(look)}${personalRatingBadge(look, this.ratingFor(look))}</div>`;
+    return `${recipe ? `${outfitQuickLook(recipe)}${outfitBoard(recipe, id => this.photoFor(id))}` : '<p class="tool-callout">This historical reference has no owned-garment board. Choose an owned look from For you.</p>'}
+      <div class="score-pair">${scoreBadge(look, true, { suggestion })}${personalRatingBadge(look, this.ratingFor(look))}</div>`;
   }
   private cards(entries: readonly WardrobeInsight[], captions: ReadonlyMap<string, string> = new Map()): string {
     if (!entries.length) return '<p class="tool-callout">No eligible looks in this selection. Your 1-2-star ratings are respected; nothing excluded is silently substituted. You can revise a rating in Your taste.</p>';
@@ -306,12 +305,11 @@ export class WardrobeTools {
     this.page = Math.min(this.page, pages - 1);
     return `<div class="tool-card-grid">${entries.slice(this.page * 6, this.page * 6 + 6).map(entry => `<article class="tool-card" data-outfit="${escape(outfitKey(entry.look))}">
       <p class="eyebrow">${escape(captions.get(entry.key) ?? (entry.rating === undefined ? 'NOT YET RATED' : `YOUR RATING / ${entry.rating} OF 5`))}</p>
-      ${this.look(entry.look)}<h4>${escape(outfitLabel(entry.look))}</h4>
-      <p>${entry.excluded ? 'Kept here so you can change your rating. Excluded from automatic suggestions.'
+      ${this.look(entry.look, entry.excluded ? 'Kept here so you can change your rating. Excluded from automatic suggestions.'
         : entry.rating !== undefined ? 'Your explicit outfit rating takes priority over inferred preferences.'
         : entry.relatedRatings ? `Shares pieces with ${entry.relatedRatings} rated look${entry.relatedRatings === 1 ? '' : 's'}. This is a tentative discovery, not a predicted star rating.`
-        : 'A starting idea from the existing styling edit. No personal preference is assumed.'}</p>
-      ${entry.excluded ? '' : action('open-look', 'Put on outfit board', entry.key)}</article>`).join('')}</div>
+        : 'A starting idea from the existing styling edit. No personal preference is assumed.')}<h4>${escape(outfitLabel(entry.look))}</h4>
+      ${entry.excluded ? '<p>Excluded from automatic suggestions.</p>' : action('open-look', 'Put on outfit board', entry.key)}</article>`).join('')}</div>
       ${pages > 1 ? `<nav class="tool-pages" aria-label="Outfit suggestion pages">${this.page ? action('previous-page', 'Previous looks') : ''}<span>Page ${this.page + 1} of ${pages}</span>${this.page + 1 < pages ? action('next-page', 'More looks') : ''}</nav>` : ''}`;
   }
   private view(): string {
@@ -340,8 +338,8 @@ export class WardrobeTools {
     if (this.tab === 'diary') {
       const rotation = suggestedRotation(entries, today());
       const captions = new Map(rotation.map(day => [day.entry.key, `${day.date} / SUGGESTED${day.repeated ? ' / REPEAT' : ''}`]));
-      return `${this.intro('A rotation, not a wear diary.', 'Seven suggested days, generated automatically from your clothes and ratings. You never need to log what you wore. This is not a saved calendar, a cleanliness check or evidence of actual wear; it refreshes as your ratings or the date change.')}
-        <section class="tool-results" aria-label="Suggested rotation">${rotation.length ? `<div class="tool-card-grid">${rotation.map(day => `<article class="tool-card" data-outfit="${escape(outfitKey(day.entry.look))}"><p class="eyebrow">${day.date} / SUGGESTED${day.repeated ? ' / REPEATED IDEA' : ''}</p>${this.look(day.entry.look)}<h4>${escape(outfitLabel(day.entry.look))}</h4><p>${day.repeated ? 'The eligible pool is small, so this suggestion repeats. No actual wear is assumed.' : 'An idea for this day, not a record of what you wore.'}</p>${action('open-look', 'Put on outfit board', day.entry.key)}</article>`).join('')}</div>` : this.cards([], captions)}</section>
+      return `${this.intro('A rotation, not a wear diary.', 'Seven suggested days, generated from your clothes and ratings. This is not a record of what you wore, a saved calendar or a cleanliness check. It refreshes with your ratings or the date.')}
+        <section class="tool-results" aria-label="Suggested rotation">${rotation.length ? `<div class="tool-card-grid">${rotation.map(day => `<article class="tool-card" data-outfit="${escape(outfitKey(day.entry.look))}"><p class="eyebrow">${day.date} / SUGGESTED${day.repeated ? ' / REPEATED IDEA' : ''}</p>${this.look(day.entry.look, day.repeated ? 'The eligible pool is small, so this suggestion repeats. No actual wear is assumed.' : 'An idea for this day, not a record of what you wore.')}<h4>${escape(outfitLabel(day.entry.look))}</h4>${action('open-look', 'Put on outfit board', day.entry.key)}</article>`).join('')}</div>` : this.cards([], captions)}</section>
         <details class="tool-details"><summary>Previously issued Today&apos;s Picks (${this.state.recommendationHistory.length})</summary><p>These are only suggestions you requested, never wear records.</p>${this.state.recommendationHistory.slice().sort((a, b) => b.date.localeCompare(a.date)).map(item => `<p>${item.date} / ${escape(item.key)}</p>`).join('') || '<p>No issued suggestions have been recorded.</p>'}</details>`;
     }
     if (this.tab === 'inspiration') return `${this.intro('Your taste, without a questionnaire.', `${rated.length} owned styling combinations rated. Whole-outfit ratings do not prove that you like or dislike a garment, colour, body type or skin undertone. Low-rated looks remain editable; fashion scores are unchanged. Where legacy keys describe the same pieces and hem, the lowest rating controls suggestions. Exact original ratings remain in your private data.`)}

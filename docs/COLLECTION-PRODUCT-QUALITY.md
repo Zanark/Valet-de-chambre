@@ -54,9 +54,10 @@ requires exact review, including on subsequent releases. Deleting a receipt
 does not turn that asset into a legacy exception.
 
 The first migration explicitly reviewed the recent-product audit scope,
-not every historical photograph. Grey Floral retains its exact opaque
-owner-approved image. The Gojo original stays active until a faithful
-pressed front/back product is possible. Neither is labelled as having
+not every historical photograph. Grey Floral initially retained its opaque
+source. After the owner requested a matching sticker, the active cutout
+received its own exact review and the old exemption retired. The original
+PNG stays available. Gojo's unchanged original is not labelled as having
 passed the new thumbnail standard.
 
 The gate resolves the app's actual public Collection URLs and checks the

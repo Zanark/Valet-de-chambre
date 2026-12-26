@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-COLLARED = ("black-white-checked-collared-shirt", "washed-blue-snap-collared-shirt")
+COLLARED = ("black-white-checked-collared-shirt", "washed-blue-snap-collared-shirt", "grey-floral-collared-shirt")
 
 
 def source_json(filename):
@@ -73,19 +73,25 @@ class StickerRasters(unittest.TestCase):
                     self.assertEqual(routes[f"garments/{name}/{garment_id}"],
                                      {key: editions[name][key] for key in ("path", "sha256")})
 
-    def test_grey_floral_uses_the_exact_opaque_owner_photo_for_every_edition(self):
+    def test_grey_floral_retains_source_fabric_and_open_sleeve_gaps_in_the_new_sticker(self):
         garment_id = "grey-floral-collared-shirt"
         floral = products("collared-shirts-products.json")[garment_id]
-        self.assertIs(floral["fixedPhotograph"], True)
+        self.assertIs(floral["ownerSupplied"], True)
         photo = floral["editions"]["opaque"]
         self.assertEqual(photo["path"], f"editorial/garments/{garment_id}-owner-v1.png")
         self.assertEqual(photo["sha256"], "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10")
-        self.assertTrue(all(edition == photo for edition in floral["editions"].values()))
+        self.assertEqual(floral["editions"]["native"], photo)
         routes = source_json("garment-product-revisions.json")["assets"]
-        for directory in ("", "transparent/", "outlined/"):
-            self.assertEqual(routes[f"garments/{directory}{garment_id}"],
-                             {key: photo[key] for key in ("path", "sha256")})
-        self.assertEqual(self.read_edition(photo).getchannel("A").getextrema(), (255, 255))
+        self.assertEqual(routes[f"garments/{garment_id}"], {key: photo[key] for key in ("path", "sha256")})
+        source = self.read_edition(photo)
+        matte = self.read_edition(floral["editions"]["transparent"])
+        sticker = self.read_edition(floral["editions"]["outlined"])
+        self.assertEqual(source.getchannel("A").getextrema(), (255, 255))
+        interior = np.asarray(matte.getchannel("A").filter(ImageFilter.MinFilter(11))) == 255
+        self.assertGreater(interior.sum(), 300000)
+        np.testing.assert_array_equal(np.asarray(sticker)[interior], np.asarray(source)[interior])
+        for point in ((0, 0), (434, 1065), (240, 720), (624, 720), (218, 905), (640, 925)):
+            self.assertEqual(sticker.getpixel(point)[3], 0, f"Background remains at {point}")
 
 
 if __name__ == "__main__":

@@ -3,9 +3,9 @@ import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { getGarment, outfitGarmentIds, outfitTuck, type Outfit } from './wardrobe';
 import { garmentOnlyPreview, outfitCatalogue, outfitComposition, suppliedWornPreview } from './outfit-catalogue';
-import { outfitQuickLook, outfitTemplateNote, renderOutfitTemplates } from './outfit-template';
-import { standaloneCosplayFor } from './standalone-cosplay';
+import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 import { businessCasualBracesRole } from './business-casual-braces-data';
+import { scoreDetailsButton } from './fashion-score';
 
 export type OutfitBoardRecipe = ReturnType<typeof outfitImageCoverage>['combinations'][number];
 
@@ -18,6 +18,12 @@ export function boardForOutfit(outfit: Outfit): OutfitBoardRecipe | undefined {
   return recipesByKey.get(`${ids.join('--')}--${outfitTuck(outfit) ?? 'layered'}`);
 }
 
+export function boardStyling(recipe: OutfitBoardRecipe): string {
+  if (!recipe.hem && recipe.outerId) return 'Inner tucked / outer open, untucked';
+  return recipe.garmentIds.length === 3 && (!recipe.hem || recipe.mode === 'layered' && !recipe.cosplayId)
+    ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling';
+}
+
 export function outfitBoard(recipe: OutfitBoardRecipe, photoFor: (id: string) => string | undefined, compact = false): string {
   return `<span class="outfit-board${compact ? ' outfit-board-compact' : ''}" data-board-recipe="${recipe.key}" data-piece-count="${recipe.garmentIds.length}">
     ${recipe.garmentIds.map((id, index) => {
@@ -27,7 +33,7 @@ export function outfitBoard(recipe: OutfitBoardRecipe, photoFor: (id: string) =>
         ?? (index === recipe.garmentIds.length - 1 ? 'Trousers' : recipe.garmentIds.length === 3 ? index === 0 ? 'Inner' : 'Outer' : 'Top');
       return `<span class="board-piece" data-board-piece="${id}"><span class="board-piece-photo image-frame"><img src="${local ?? editorialAsset(garmentImageName(id))}" alt="${local ? 'Your local garment photograph' : garmentPhotoDescription(id)}: ${garment.name}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${garment.name}. No substitute used.</span></span><span class="board-piece-role">${role}</span>${compact ? '' : `<strong>${garment.name}</strong>`}</span>`;
     }).join('')}
-    <span class="board-hem">${recipe.styling ?? (recipe.hem === null ? 'Inner tucked / outer untucked' : recipe.hem === 'tucked' ? 'Tucked styling' : 'Untucked styling')}</span>
+    ${compact ? '' : `<span class="board-hem">${boardStyling(recipe)}</span>`}
   </span>`;
 }
 
@@ -49,7 +55,7 @@ export class OutfitBoards {
       <label>Model editorial<select id="board-editorial"><option value="">All boards</option><option value="available">With a model editorial</option><option value="missing">Without a model editorial</option></select></label></div>
       <p id="boards-count" role="status"></p><div id="board-grid" role="region" aria-label="Complete outfit board gallery" tabindex="0"></div>
       <nav class="boards-pages" aria-label="Outfit board pages"><button id="boards-previous" class="secondary-button">Previous</button><label>Page<select id="boards-page"></select></label><button id="boards-next" class="secondary-button">Next</button></nav>
-      <dialog id="board-dialog" aria-labelledby="board-title" tabindex="0"><button id="board-close" class="secondary-button" autofocus>Close board</button><p class="eyebrow" id="board-preview-label">OUTFIT PREVIEW + GARMENT REFERENCES / NOT A TRY-ON</p><h2 id="board-title"></h2><label id="board-variant-label">Styling variant<select id="board-variant"></select></label><div id="board-detail"></div><p id="board-explanation"></p><div class="board-actions"><button id="board-use" class="primary-button">Use these pieces</button><button id="board-model" class="secondary-button">View model editorial</button><button id="board-review" class="secondary-button">Rate this combination</button><button id="board-export" class="secondary-button">Export combination request &darr;</button></div><p id="board-export-status" role="status" hidden></p></dialog>`;
+      <dialog id="board-dialog" aria-labelledby="board-title" tabindex="0"><button id="board-close" class="secondary-button" autofocus>Close board</button><p class="eyebrow" id="board-preview-label">OUTFIT PREVIEW + GARMENT REFERENCES / NOT A TRY-ON</p><h2 id="board-title"></h2><div id="board-score"></div><label id="board-variant-label">Styling variant<select id="board-variant"></select></label><div id="board-detail"></div><div class="board-actions"><button id="board-use" class="primary-button">Use these pieces</button><button id="board-model" class="secondary-button">View model editorial</button><button id="board-review" class="secondary-button">Rate this combination</button><button id="board-export" class="secondary-button">Export combination request &darr;</button></div><p id="board-export-status" role="status" hidden></p></dialog>`;
     root.addEventListener('change', event => {
       const select = event.target;
       if (!(select instanceof HTMLSelectElement)) return;
@@ -127,24 +133,17 @@ export class OutfitBoards {
     this.root.querySelector('#board-title')!.textContent = `${this.selected.name ? `${this.selected.name} / ` : ''}${this.selected.garments.map(garment => garment.name).join(' + ')}`;
     const product = garmentOnlyPreview(this.selected);
     const supplied = suppliedWornPreview(this.selected);
+    this.root.querySelector('#board-score')!.innerHTML = scoreDetailsButton(this.selected.outfit, { recipeKey: this.selected.key, boardOnly: Boolean(product) });
     this.root.querySelector('#board-detail')!.innerHTML = product ? outfitBoard(this.selected, this.photoFor)
-      : `<div class="combination-visuals">${outfitQuickLook(this.selected)}<div>${outfitBoard(this.selected, this.photoFor)}</div></div>${outfitTemplateNote(this.selected)}`;
+      : `<div class="combination-visuals">${outfitQuickLook(this.selected)}<div>${outfitBoard(this.selected, this.photoFor)}</div></div>`;
     this.root.querySelector('#board-preview-label')!.textContent = this.selected.images
       ? 'MODEL EDITORIAL + GARMENT REFERENCES / NOT A TRY-ON'
       : supplied ? 'SUPPLIED STYLING PHOTO + GARMENT REFERENCES / NOT A TRY-ON'
       : product ? 'GARMENT REFERENCES / NOT A WORN PHOTO' : 'RECOLOURED STYLE PHOTO + GARMENT REFERENCES / NOT A TRY-ON';
     renderOutfitTemplates(this.root);
-    const imagery = supplied ? 'The supplied styling photo is shown unchanged beside its four garment references.'
-      : product?.limits ?? (this.selected.images ? 'The existing AI model editorial takes priority over the template. It is a generated garment approximation, not exact fit or your likeness. Product photographs remain beside it.'
-        : 'A style-specific fictional model photograph is recoloured only inside garment masks. The base pose, fabric and geometry are retained; this is a colour approximation, not new AI artwork or exact fit. Product photographs remain beside it.');
-    const ratingGate = supplied ? '' : ' Rate the combination before requesting new AI artwork: a current durable rating of 3/5 or higher is required.';
-    this.root.querySelector('#board-explanation')!.textContent =
-      `${imagery}${product && 'stylingDirection' in product ? ` ${product.stylingDirection}` : ''}${ratingGate} ${this.selected.supportedByApp ? 'Use these pieces opens the exact existing selection; saving and assessments retain their current rules.' : 'The legacy model/saving/score schema does not yet support it. Use these pieces keeps this board-only layer as an unsaved Collection selection, without inventing a score or changing your last saved look.'}`;
     const photoButton = this.root.querySelector<HTMLButtonElement>('#board-model')!;
     photoButton.hidden = !this.selected.images && !supplied;
     photoButton.textContent = supplied ? 'View supplied styling photo' : 'View model editorial';
-    const standalone = standaloneCosplayFor(this.selected.garmentIds[0]);
-    if (standalone) this.root.querySelector('#board-explanation')!.textContent += ` ${standalone.note}`;
     this.root.querySelector<HTMLButtonElement>('#board-review')!.dataset.reviewCombination = this.selected.garmentIds.join('--');
     this.root.querySelector<HTMLButtonElement>('#board-export')!.dataset.exportRecipe = this.selected.key;
     this.root.querySelector<HTMLElement>('#board-export-status')!.hidden = true;

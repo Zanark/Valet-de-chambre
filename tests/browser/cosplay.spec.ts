@@ -9,7 +9,7 @@ import { standaloneCostumeLooks } from '../../src/standalone-cosplay';
 import { cosplayHems } from '../../src/cosplay-hems';
 import { eepyGraphicTeeId, graphicTeeEntries } from '../../src/graphic-tees-data';
 import { outfitGarmentIds, outfitKey, validOutfit, type Outfit } from '../../src/wardrobe';
-import { bounds, choosePieces, click, enter, openOptions, openStyle, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle, setTheme } from './viewport-helpers';
 
 const bases: Record<string, { masks: { top?: string; bottom?: string } }> = templates;
 const cosplayCombinationCount = cosplay.looks.reduce((sum, recipe) => sum + recipe.innerIds.length * recipe.bottomIds.length, 0)
@@ -48,7 +48,7 @@ test(`${config.garmentId} onboarding keeps one unchanged photo across black carg
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', config.garmentId);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
-    await expect(page.locator('#current-description')).toContainText('does not change or recolour');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'does not change or recolour');
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-family', `cosplay-${config.id}-untucked`);
     await expect(preview).toHaveAttribute('data-template-ready', 'true');
@@ -82,14 +82,14 @@ test(`${config.garmentId} onboarding keeps one unchanged photo across black carg
   await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   await page.locator('#compare-left').selectOption(`${config.garmentId}--black-cargos--untucked`);
-  await expect(page.locator('#compare-left-copy')).toContainText('unchanged photograph');
+  await expect(page.locator('#compare-left-copy')).toContainText('Unchanged shared photograph');
   await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption(config.garmentId);
   await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(2);
   await expect(page.locator('#board-grid canvas')).toHaveCount(0);
   await click(page, page.locator(`[data-open-board="${config.garmentId}--black-cargos--untucked"]`));
-  await expect(page.locator('#board-explanation')).toContainText('one unchanged photograph');
+  await expectPreviewNotes(page, page.locator('#board-score button'), 'one unchanged photograph');
   const requestPending = page.waitForEvent('download');
   await click(page, page.locator('#board-export'));
   const request = JSON.parse(await readFile((await (await requestPending).path())!, 'utf8'));
@@ -136,8 +136,7 @@ test('raimon-jersey onboarding preserves all scoped standalone Fire Tornado prev
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', raimon.garmentId);
-    await expect(page.locator('#current-description')).toContainText('jersey alone, untucked');
-    await expect(page.locator('#current-description')).toContainText('including for denim');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'jersey alone, untucked', 'including for denim');
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-family', 'cosplay-goenji-shuuya-untucked');
     await expect(preview).toHaveAttribute('data-template-ready', 'true');
@@ -182,7 +181,7 @@ test('raimon-jersey onboarding preserves all scoped standalone Fire Tornado prev
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   await expect(page.locator('#compare-left optgroup[label=Cosplay] option')).toHaveCount(cosplayCombinationCount);
   await page.locator('#compare-left').selectOption(`${raimon.garmentId}--${raimon.defaultBottomId}--untucked`);
-  await expect(page.locator('#compare-left-copy')).toContainText('baggy gathered-cuff');
+  await expectPreviewNotes(page, page.locator('#compare-left-copy button'), 'baggy gathered-cuff');
   await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await openOptions(page); await page.locator('#export-data').click();
   const pending = page.waitForEvent('download');
@@ -265,7 +264,7 @@ for (const recipe of cosplay.looks.filter(look => !('hems' in look))) {
       await expect(card).toHaveAttribute('data-outfit-key', key);
       await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();
-      await expect(page.locator('#current-description')).toContainText('Untucked');
+      await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), /untucked/i);
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
       const preview = page.locator('#look-photo [data-template-key]');
       await expect(preview).toHaveAttribute('data-template-family', `cosplay-${recipe.id}`);

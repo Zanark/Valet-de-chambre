@@ -9,7 +9,7 @@ import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import { sandJoggerColour, sandJoggerEdition, sandJoggerEntries, sandJoggerId } from '../../src/sand-jogger-data';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
-import { boardCard, bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { boardCard, bounds, choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 const representatives = [
   { topId: 'black-oversized-hoodie', family: 'hoodie-untucked', rating: 2 },
@@ -147,7 +147,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
       await expect(page.locator('#selected-look')).toHaveAttribute('data-top', topId);
       await expect(page.locator(`#selected-look [data-selected-piece="${sandJoggerId}"] img`)).toHaveAttribute('src', productRoute);
-      await expect(page.locator('#current-description')).toContainText('untucked');
+      await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'untucked');
       const preview = page.locator('#look-photo [data-template-key]');
       await expect(preview).toHaveAttribute('data-template-family', family);
       await expectSandPixels(preview, topId);

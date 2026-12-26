@@ -1,7 +1,7 @@
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { bounds, click, enter, openStyle, setTheme } from './viewport-helpers';
+import { bounds, click, enter, expectPreviewNotes, openStyle, setTheme } from './viewport-helpers';
 
 const reviewDirectory = join('.local', 'preview-review');
 
@@ -36,7 +36,7 @@ async function spiderMan(page: Page): Promise<void> {
 }
 
 for (const id of ['mint-mandarin-popover-shirt', 'olive-green-mandarin-collar-shirt']) {
-  test(`long construction notes keep ${id} photographic preview above zero height in short landscape`, async ({ page }) => {
+  test(`${id} construction notes stay in Fashion Score and leave space for the photograph in short landscape`, async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
@@ -46,7 +46,8 @@ for (const id of ['mint-mandarin-popover-shirt', 'olive-green-mandarin-collar-sh
     await click(page, family.locator('[data-use-style=mandarin-collar]'));
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
-    await expect(page.locator('#look-preview-context')).toContainText('approximate');
+    await expect(page.locator('.cover-caption')).not.toContainText('approximate');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), /approximate|approximation/i);
     await page.locator('#save-look').scrollIntoViewIfNeeded();
     const photo = await page.locator('#look-photo').boundingBox();
     expect(photo!.height).toBeGreaterThan(100);
@@ -70,7 +71,7 @@ for (const size of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }, 
       await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
       const layout = await page.evaluate(() => {
         const selectors = ['.cover-sheet', '#look-scene', '.outfit-caption', '#current-title',
-          '#current-description', '#look-rating .fashion-score', '#look-rating .personal-rating',
+          '#look-rating .fashion-score', '#look-rating .personal-rating',
           '#save-look', '#combine-cosplay-hem'];
         const rects = selectors.map(selector => {
           const element = document.querySelector<HTMLElement>(selector)!;
@@ -104,11 +105,13 @@ for (const size of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }, 
       const photo = layout.rects[1], caption = layout.rects[2];
       expect(photo.height).toBeGreaterThan(180);
       expect(photo.bottom).toBeLessThanOrEqual(caption.top);
-      const score = layout.rects[5], rating = layout.rects[6], heart = layout.rects[7];
+      const score = layout.rects.find(rect => rect.selector === '#look-rating .fashion-score')!;
+      const rating = layout.rects.find(rect => rect.selector === '#look-rating .personal-rating')!;
+      const heart = layout.rects.find(rect => rect.selector === '#save-look')!;
       expect(Math.abs(score.top - rating.top)).toBeLessThan(1);
       expect(Math.abs(score.top - heart.top)).toBeLessThan(1);
       expect(layout.canvasFit).toBe('contain');
-      const hemBox = layout.rects[8];
+      const hemBox = layout.rects.find(rect => rect.selector === '#combine-cosplay-hem')!;
       expect(hemBox.height).toBeGreaterThanOrEqual(44);
       expect(hemBox.height).toBeLessThanOrEqual(52);
       await bounds(page);

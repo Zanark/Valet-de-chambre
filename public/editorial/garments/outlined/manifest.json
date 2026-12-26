@@ -1252,14 +1252,19 @@
     },
     {
       "id": "grey-floral-collared-shirt",
-      "method": "Exact owner-supplied garment-only product reference",
-      "revision": "owner-v1",
-      "fixedPhotograph": true,
-      "limits": "Owner-supplied image kept byte-for-byte, including the studio background. The shirt has upright flowers, full unrolled sleeves and a full-length button placket. Product reference only; not fabric, sizing or worn-fit evidence.",
-      "path": "../grey-floral-collared-shirt-owner-v1.png",
-      "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10",
+      "method": "Cutout from the exact owner-supplied pressed front image",
+      "revision": "owner-sticker-v2",
+      "ownerSupplied": true,
+      "limits": "The original opaque PNG remains unchanged. The active sticker removes only the studio background and shadow, adding a smooth white perimeter outside the same pressed shirt. Floral print, collar, placket and cuffs retain source pixels away from the edge. Product reference only; not fabric, sizing or worn-fit evidence.",
+      "path": "grey-floral-collared-shirt-owner-sticker-v2.webp",
+      "sha256": "161ea9d322de0b4a46e5cae27336b8a02d01fd651e7fbe78d8444d42ff55a6f2",
       "width": 864,
       "height": 1152,
+      "edgeTreatment": {
+        "method": "Source-luma silhouette and smoothed alpha. Round white contour tapering inside the two sleeve openings; no remade garment pixels.",
+        "sourceMatteSHA256": "ca5e87f35329defa5965e7b3d0321d8ef41cf1c6bf66fe9e31454a50aa7679af",
+        "rendererSHA256": "b43f2366306c0251d36f89f19f3e9abfcd387fa77adafe572f28309530c12fb4"
+      },
       "source": "../grey-floral-collared-shirt-owner-v1.png",
       "sourceSHA256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10"
     },
@@ -3292,6 +3297,19 @@
       "width": 540,
       "height": 864,
       "source": "../traditional-v1/gold-accents-kurta.png"
+    },
+    {
+      "id": "grey-floral-collared-shirt",
+      "method": "Exact owner-supplied garment-only product reference",
+      "revision": "owner-v1",
+      "fixedPhotograph": true,
+      "limits": "Owner-supplied image kept byte-for-byte, including the studio background. The shirt has upright flowers, full unrolled sleeves and a full-length button placket. Product reference only; not fabric, sizing or worn-fit evidence.",
+      "path": "../grey-floral-collared-shirt-owner-v1.png",
+      "sha256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10",
+      "width": 864,
+      "height": 1152,
+      "source": "../grey-floral-collared-shirt-owner-v1.png",
+      "sourceSHA256": "dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10"
     }
   ]
 }

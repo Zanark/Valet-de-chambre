@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { konohaLeafId } from '../../src/konoha-leaf-data';
-import { click, enter, openStyle, select } from './viewport-helpers';
+import { click, enter, expectPreviewNotes, openStyle, select } from './viewport-helpers';
 
-test('Konoha Styles and The look share registered photos with construction notes outside the image', async ({ page }) => {
+test('Konoha Styles and The look share registered photos with construction notes in Fashion Score', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const missingEditorials: string[] = [];
   page.on('request', request => {
@@ -17,15 +17,14 @@ test('Konoha Styles and The look share registered photos with construction notes
     await select(page, family.locator('details[data-style-options] [data-gallery-hem]'), hem);
     await expect(card.locator('[data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     await expect(card.locator('.style-art .template-construction-note')).toHaveCount(0);
-    await expect(family.locator('details[data-style-options] [data-style-notes] .template-construction-note'))
-      .toContainText('not a worn-fit photograph');
+    await expectPreviewNotes(page, family.locator('[data-style-scores] button.fashion-score'), 'without top recolouring');
     await click(page, card);
     await page.locator('.panel-tabs [data-panel=preview]').click();
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-family', `konoha-leaf-${hem}-cargo`);
     await expect(preview).toHaveAttribute('data-template-ready', 'true');
     await expect(page.locator('#look-photo img,#look-photo .template-construction-note')).toHaveCount(0);
-    await expect(page.locator('#look-preview-context')).toContainText('without top recolouring');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'without top recolouring');
     expect(await preview.locator('canvas').evaluate(canvas => getComputedStyle(canvas).objectFit)).toBe('contain');
     await page.locator('.panel-tabs [data-panel=combinations]').click();
   }

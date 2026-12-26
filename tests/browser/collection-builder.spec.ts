@@ -354,7 +354,7 @@ test('Collection shows garments without models while outfit editorials keep thei
       : id === 'mint-dress-shirt' ? /^Pressed garment approximation based on the supplied product: /
         : id === 'gold-accents-kurta' ? /^Pressed Gold Accents garment approximation; floral detail may differ: /
         : businessCasualBracesRole(id) || poloProductFor(id) ? `Garment cutout from the supplied product image: ${name}`
-          : collared && 'fixedPhotograph' in collared && collared.fixedPhotograph ? `Owner-supplied garment image: ${name}`
+          : collared && 'ownerSupplied' in collared && collared.ownerSupplied ? `Garment cutout from the supplied product image: ${name}`
             : isSuppliedTraditionalReference(id) ? /^Supplied traditional garment reference: /
               : id === oliveRibbedShacketId ? /^Pressed garment approximation with reconstructed sleeve ends: /
                 : /^Generated (?:realistic garment-only product image|product approximation): /);
@@ -430,8 +430,7 @@ test('Collection retains every chosen piece, matches exact sets and exports an u
   await expect(page.locator('#selected-look figure')).toHaveCount(4);
   await expect(page.locator('#look-photo img,#look-rating .fashion-score')).toHaveCount(0);
   await expect(page.locator('#save-look')).toBeDisabled();
-  await expect(page.locator('#combination-empty-message')).toContainText('no editorial preview');
-  await expect(page.locator('#combination-empty-message')).toContainText('authored metadata-led score without a photograph');
+  await expect(page.locator('#combination-empty-message')).toContainText('No compatible colour template exists');
   await page.locator('[data-category=bottom]').click();
   await page.locator('#search').fill('cargo');
   await expect(page.locator('#selected-look figure')).toHaveCount(4);
@@ -468,7 +467,7 @@ test('one bottom selector preserves each family’s trouser scope and honest pen
   await expect(page.locator('.style-overview')).toHaveCount(fashionDirections.filter(style => !style.familyId).length);
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
   await expect(preview).toContainText('Olive-green cargo jeans');
-  await expect(preview.locator('.fashion-score')).toHaveAttribute('data-score-basis', 'owned');
+  await expect(family.locator('[data-style-scores] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   const full = page.locator('[data-gallery-bottom=minimal]');
   const fullBottom = await full.inputValue();
   const hem = family.locator('details[data-style-options] [data-gallery-hem]');
@@ -500,7 +499,7 @@ test('one bottom selector preserves each family’s trouser scope and honest pen
   await expect(preview).toContainText('Deep charcoal cargo jeans');
   await expect(preview.locator('[data-template-key]')).toHaveAttribute('data-template-key', 'charcoal-half-sleeve--deep-charcoal-cargos--untucked');
   await expect(preview.locator('[data-template-key]')).toHaveAttribute('data-template-ready', 'true');
-  await expect(preview.locator('.fashion-score')).toHaveAttribute('data-score-basis', 'owned');
+  await expect(family.locator('[data-style-scores] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await click(page, preview);
   await expect(page.locator('#selected-look [data-selected-piece=deep-charcoal-cargos]')).toHaveCount(1);
   await expect(page.locator('#selected-look [data-selected-piece=deep-charcoal-cargos] img')).toHaveAttribute('src', /\/editorial\/garments\/outlined\/deep-charcoal-cargos\.webp\?v=[a-f0-9]{12}$/);

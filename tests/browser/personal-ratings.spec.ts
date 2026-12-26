@@ -4,7 +4,7 @@ import { initialLife } from '../../src/life';
 import { outfitKey, wardrobe } from '../../src/wardrobe';
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
-import { bounds, click, enter, openOptions, openStyle, screen, seedPrivateWardrobe, select, tool } from './viewport-helpers';
+import { bounds, click, enter, expectPreviewNotes, openOptions, openStyle, screen, seedPrivateWardrobe, select, tool } from './viewport-helpers';
 import { privateState, restoreLegacyOutfit } from './private-fixtures';
 
 const current = (page: Page) => page.locator('#look-rating button.personal-rating');
@@ -47,7 +47,7 @@ test('Skater olive previews preserve charcoal and keep exact scores, saves and r
   await bottom.selectOption('black-cargos');
   await click(page, card);
   await expect(current(page)).toHaveAttribute('data-personal-rating', 'white-tee--black-cargos--light-olive');
-  await expect(page.locator('#current-description')).toHaveText('Half sleeve over full sleeve.');
+  await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'Half sleeve over full sleeve.');
   await expect(page.locator('#selected-look [data-selected-piece=olive-half-sleeve]')).toContainText('Owned piece');
   await expect(page.locator('#look-rating .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   await click(page, current(page)); await rate(page, 4);
@@ -160,7 +160,7 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
     await family.locator('[data-gallery-top=grunge]').selectOption('white-tee');
     await family.locator('[data-gallery-bottom=grunge]').selectOption(bottomId);
     const card = family.locator('[data-use-style=grunge]');
-    scores.push((await card.locator('.fashion-score').getAttribute('data-score'))!);
+    scores.push((await family.locator('[data-style-scores] .fashion-score').getAttribute('data-score'))!);
     await click(page, card);
     await click(page, page.locator('#combination-preview'));
     keys.push((await current(page).getAttribute('data-personal-rating'))!);
@@ -172,12 +172,12 @@ test('one layered style keeps cargo and denim ratings, saves and AI scores indep
   await page.reload(); await enter(page); await expect(current(page)).toBeEnabled();
   await page.locator('.panel-tabs [data-panel=combinations]').click();
   const family = await openStyle(page, 'grunge');
-  const card = family.locator('[data-use-style=grunge]');
+  const badges = family.locator('[data-style-scores]');
   for (const [index, bottomId] of bottoms.entries()) {
     await family.locator('[data-gallery-bottom=grunge]').selectOption(bottomId);
-    await expect(card.locator('.personal-rating')).toContainText(index ? '5/5' : '1/5');
-    await expect(card.locator('.fashion-score')).toHaveAttribute('data-score', scores[index]);
-    await expect(card.locator('.personal-rating')).toHaveAttribute('data-personal-rating', keys[index]);
+    await expect(badges.locator('.personal-rating')).toContainText(index ? '5/5' : '1/5');
+    await expect(badges.locator('.fashion-score')).toHaveAttribute('data-score', scores[index]);
+    await expect(badges.locator('.personal-rating')).toHaveAttribute('data-personal-rating', keys[index]);
   }
   await page.locator('[data-nav=saved]').click();
   await expect(page.locator('.saved-card')).toHaveCount(2);
@@ -205,7 +205,7 @@ test('untucked Henley keeps its exact image, rating and save while legacy record
     await click(page, page.locator('#save-look'));
   }
   await page.reload(); await enter(page); await expect(current(page)).toContainText('5/5');
-  await expect(page.locator('#current-description')).toContainText('Untucked');
+  await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'Untucked styling');
   await page.locator('[data-nav=tools]').click();
   await restoreLegacyOutfit(page, { topId: 'brown-waffle', bottomId: 'blue-jeans', tuck: 'untucked' }, 'Still untucked.');
   await openOptions(page);
@@ -282,7 +282,7 @@ test('confirmed charcoal half sleeves keep owned scores, ratings and saved hems 
   const key = await card.getAttribute('data-outfit-key');
   if (!key) throw new Error('Owned half-sleeve card has no exact identity.');
   expect(key).not.toBe(legacyKey);
-  await expect(card.locator('.fashion-score')).toHaveAttribute('data-score-basis', 'owned');
+  await expect(family.locator('[data-style-scores] .fashion-score')).toHaveAttribute('data-score-basis', 'owned');
   const image = await card.locator('img').getAttribute('src');
   await click(page, page.locator('#combination-preview'));
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', /brand\/v1\/charcoal-half-sleeve--blue-jeans--untucked\.webp\?v=[a-f0-9]{12}$/);

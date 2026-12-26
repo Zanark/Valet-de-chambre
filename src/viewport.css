@@ -475,7 +475,6 @@ dialog::backdrop{background:#171715c9}
 .random-copy .eyebrow{font-size:9px;letter-spacing:.12em;color:var(--accent)}
 #random-result{display:flex;flex-direction:column;gap:12px}
 #random-result h3{font-size:32px;line-height:1.15;margin:0}
-.random-condition{border-left:2px solid var(--accent);padding-left:12px}
 .random-art{min-width:0;min-height:0;background:var(--photo);display:grid;place-items:center}
 .random-art>.image-frame{height:100%;width:100%;min-height:0}
 .random-art img{object-fit:contain}
@@ -568,7 +567,11 @@ button.fashion-score:focus-visible{outline:2px solid #783b3b;outline-offset:3px}
 .tool-card .fashion-score,.tool-board .fashion-score{padding:5px 8px;gap:6px}
 #fashion-dialog{position:fixed;inset:0;width:min(540px,calc(100vw - 24px));height:fit-content;min-height:0;max-height:calc(100dvh - 24px);margin:auto;padding:26px;background:#f4f0e8;color:#171715;border:1px solid #c6bbaa;overflow:auto;overscroll-behavior:contain}
 #fashion-dialog::backdrop{background:#171715b8}
-#fashion-dialog form{display:flex;justify-content:end;margin:0 0 12px}
+#fashion-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+#fashion-dialog form{display:flex;justify-content:end;flex-shrink:0;margin:0}
+.fashion-dialog-copy{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#fashion-outfit{color:var(--muted);margin-bottom:12px}
+#fashion-preview-notes p+p,#fashion-styling-reason p+p{margin-top:8px}
 #fashion-dialog h2{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:8px 0 16px}
 #fashion-dialog h3{font-size:22px;margin:20px 0 8px}
 #fashion-dialog p{font-size:13px;line-height:1.65;overflow-wrap:anywhere}
@@ -576,6 +579,7 @@ button.fashion-score:focus-visible{outline:2px solid #783b3b;outline-offset:3px}
 #fashion-dialog .score-total>small{font-size:17px}
 #fashion-dialog .score-total>span{flex-basis:100%;font:500 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase}
 #fashion-dialog .score-basis{color:#783b3b;font-weight:600}
+#fashion-preview-notes{margin-bottom:16px}
 .score-components{margin:20px 0}
 .score-components>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #c6bbaa99}
 .score-components dt{font-size:13px}.score-components dd{margin:0;font:600 16px var(--font-body);white-space:nowrap}.score-components dd>span{font-size:11px;font-weight:400;color:#5e5d58}
@@ -609,6 +613,10 @@ button.personal-rating:disabled{opacity:.6;cursor:wait}
 .style-card .personal-rating>span{font-size:9px}
 #combination-pages .score-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0;container-type:inline-size}
 #combination-pages .score-pair>:is(.fashion-score,.personal-rating){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;align-content:center;gap:2px 8px;width:100%;min-width:0;margin:0;padding:8px 10px;border:0;text-align:left}
+#combination-pages .style-preview-card{min-width:0;display:grid;gap:8px;padding:16px;border-radius:12px;background:var(--glass-card)}
+.editorial-ui #combination-pages .style-preview-card>.style-card{width:100%;padding:0;background:transparent}
+#combination-pages .style-preview-card:has(>.style-card[aria-pressed=true]){background:var(--glass-selected)}
+#combination-pages .style-preview-card .fashion-score>em{display:none}
 #combination-pages .fashion-score>span,#combination-pages .personal-rating>span{font:500 12px/1.5 var(--font-body);letter-spacing:0;overflow-wrap:anywhere}
 #combination-pages .fashion-score>strong,#combination-pages .personal-rating>strong{font:600 20px/1.5 var(--font-body);letter-spacing:-.025em;justify-self:end;text-align:right;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #combination-pages .fashion-score>strong>small{font:400 11px/1.5 var(--font-body);letter-spacing:0}
@@ -881,13 +889,14 @@ dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{bac
 .outfit-caption .fashion-score{grid-column:1;grid-row:1}
 .outfit-caption .personal-rating{grid-column:3;grid-row:1;justify-self:end}
 .outfit-caption .cover-caption{grid-column:2;grid-row:1;min-width:0;text-align:center;overflow-wrap:anywhere}
-.editorial-ui .cover-caption h2{font-size:clamp(16px,1.5vw,24px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:0 0 5px}
+.editorial-ui .cover-caption h2{font-size:clamp(16px,1.5vw,24px);line-height:1.15;letter-spacing:-.02em;color:var(--ink);margin:0}
 .editorial-ui .cover-caption p:not(.eyebrow){font-size:10px;line-height:1.5;color:var(--muted);margin:0}
 .outfit-caption :is(.fashion-score,.personal-rating){display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;min-height:44px;margin:0;padding:7px;max-width:100%;border:0;background:var(--glass-card)}
 .outfit-caption .personal-rating{align-items:flex-end;text-align:right}
 .outfit-caption :is(.fashion-score,.personal-rating)>span{font-size:9px}
 .outfit-caption .fashion-score>strong,.outfit-caption .personal-rating>strong{font-size:16px;white-space:nowrap}
 .outfit-caption .fashion-score>em{display:none}
+.look-photo>.preview-status{position:absolute;inset:auto 8px 8px;padding:6px;background:var(--page);color:var(--ink);border-radius:6px;text-align:center;font:12px/1.5 var(--font-body)}
 .editorial-ui .cover-sheet>.look-bottom{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:0;border:0}
 .cover-sheet>.look-bottom>div{min-width:0}
 .outfit-desk .cover-sheet .look-bottom p{max-width:none;margin:0;color:var(--muted);font-size:7px}
@@ -925,6 +934,8 @@ dialog::backdrop,#fashion-dialog::backdrop,#personal-rating-dialog::backdrop{bac
 #garment-looks-count{margin-top:12px;font:400 11px/1.5 var(--font-body);color:var(--muted)}
 #garment-looks-list{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;padding:4px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable}
 .garment-look{display:grid;grid-template-columns:clamp(88px,8vw,140px) minmax(0,1fr);gap:16px;flex-shrink:0;padding:12px;text-align:left;background:var(--glass-control);border:1px solid var(--glass-edge);border-radius:8px;color:var(--ink)}
+.garment-look-entry{display:grid;min-width:0;gap:4px;flex-shrink:0}
+.garment-look-entry .fashion-score-action,.saved-card .fashion-score-action{justify-self:start}
 .garment-look[aria-pressed=true]{background:var(--glass-selected);border-color:var(--accent)}
 .garment-look-art{display:block;min-width:0}
 .garment-look-art .image-frame{aspect-ratio:3/4;border-radius:4px;overflow:hidden}

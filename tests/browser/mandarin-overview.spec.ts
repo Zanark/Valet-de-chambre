@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import revisions from '../../src/editorial-image-revisions.json' with { type: 'json' };
-import { boardCard, click, enter, openPanel, openStyle } from './viewport-helpers';
+import { boardCard, click, enter, expectPreviewNotes, openPanel, openStyle } from './viewport-helpers';
 
 for (const width of [1440, 390]) {
   test(`Mandarin Styles has concise copy and an activity-only thumbnail, with newest published shirts ahead of old pieces at ${width}px`,
@@ -27,11 +27,7 @@ for (const width of [1440, 390]) {
         await image.decode(); return [image.naturalWidth, image.naturalHeight];
       })).toEqual([1086, 1448]);
       const family = await openStyle(page, 'mandarin-collar');
-      const details = family.locator('[data-style-options]');
-      await click(page, details.locator('summary'));
-      const note = details.locator('[data-style-notes]');
-      await expect(note).toBeVisible();
-      await expect(note).toContainText('Standalone untucked only');
+      await expectPreviewNotes(page, family.locator('[data-style-scores] button.fashion-score'), 'standalone untucked only');
       await page.getByRole('button', { name: 'All outfits', exact: true }).click();
       await page.locator('#board-garment').selectOption('brown-mandarin-collar-shirt');
       await click(page, await boardCard(page, 'brown-mandarin-collar-shirt--black-cargos--untucked'));

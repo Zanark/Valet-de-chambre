@@ -4,7 +4,7 @@ import { getGarment, shacketOuters } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import blueIvoryStyle from '../../src/blue-ivory-check-style.json' with { type: 'json' };
 import { deepBlackJeansEntries, deepBlackJeansId } from '../../src/deep-black-straight-jeans-data';
-import { bounds, click, enter, openStyle, select } from './viewport-helpers';
+import { bounds, click, enter, expectPreviewNotes, openStyle, select } from './viewport-helpers';
 
 for (const width of [1440, 390]) {
   test(`every expanded style shows only its clothing roles at ${width}px`, async ({ page }) => {
@@ -155,9 +155,7 @@ for (const width of [1440, 390]) {
     await expect(preview).toHaveAttribute('data-outfit-key', key);
     await family.locator('details[data-style-options] summary').click();
     await select(page, family.locator('details[data-style-options] [data-gallery-hem="colored-shirts"]'), 'untucked');
-    const note = family.locator('details[data-style-options] [data-style-notes]');
-    await expect(note).toBeVisible();
-    await expect(note).toContainText('short placket');
+    await expectPreviewNotes(page, family.locator('[data-style-scores] button.fashion-score'), /short[- ]placket/);
     const untucked = `${key}--untucked`;
     const rating = page.locator('#look-rating button.personal-rating');
     await expect(preview).toHaveAttribute('data-outfit-key', untucked);

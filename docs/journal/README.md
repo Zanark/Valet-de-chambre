@@ -1,5 +1,17 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The last rectangle was intentional until it wasn't
+
+The Grey floral source had been kept opaque at the owner's earlier request.
+When the owner asked for the same sticker treatment, the original stayed
+intact while the catalogue switched to a cutout. See `vdc-grey-floral-sticker`.
+
+## 26 December 2026 - Let the outfit speak first
+
+The layered Berserk photograph was finally visible, but the caption tried
+to explain the whole image pipeline. The owner asked to move that explanation
+inside Fashion Score instead. See `vdc-fashion-score-preview-details`.
+
 ## 26 December 2026 - The picture was there, but it was the wrong picture
 
 The owner's screenshots exposed dates the gallery could not sort, rectangles

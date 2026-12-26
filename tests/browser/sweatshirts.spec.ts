@@ -9,7 +9,7 @@ import { getGarment, sweatshirtBottoms } from '../../src/wardrobe';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
 import { wardrobeCounts } from '../wardrobe-counts';
-import { bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 const lightGreenProductImage = /garments\/revisions\/light-green-sweatshirt-reference-v2-outlined\.webp\?v=[a-f0-9]{12}$/;
 
@@ -77,7 +77,7 @@ for (const id of style.garmentIds) {
       await click(page, card);
       await page.locator('.panel-tabs [data-panel=preview]').click();
       await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'sweatshirt');
-      await expect(page.locator('#current-description')).toContainText('untucked');
+      await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'untucked');
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
       const preview = page.locator('#look-photo [data-template-key]');
       const template = photoTemplateFor(boardForOutfit({ topId: id, bottomId: bottom })!);

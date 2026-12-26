@@ -112,6 +112,14 @@ export async function screen(page: Page, locator: Locator): Promise<Locator> {
 export async function click(page: Page, locator: Locator): Promise<void> {
   await (await screen(page, locator)).click();
 }
+export async function expectPreviewNotes(page: Page, trigger: Locator, ...notes: (string | RegExp)[]): Promise<void> {
+  await click(page, trigger);
+  const dialog = page.locator('#fashion-dialog');
+  await expect(dialog).toBeVisible();
+  for (const note of notes) await expect(dialog.locator('#fashion-preview-notes')).toContainText(note);
+  await dialog.getByRole('button', { name: 'Close score' }).click();
+  await expect(dialog).toBeHidden();
+}
 export async function openStyle(page: Page, id: string): Promise<Locator> {
   const family = page.locator(`.style-family[data-style-family="${id}"]`);
   const summary = family.locator(':scope>summary');

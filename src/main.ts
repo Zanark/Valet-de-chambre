@@ -1,8 +1,6 @@
 import './style.css';
 import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { blueIvoryCheckId } from './blue-ivory-check';
-import { floralCollaredShirtId } from './collared-shirts-data';
-import { solidOversizedTee } from './solid-oversized-tees';
 import { poloStyleId } from './polo-data';
 import { isTraditionalTop, traditionalStyleId } from './traditional-wear-data';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
@@ -10,7 +8,8 @@ import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { fashionDirections, fashionOutfit, fashionShirts, trouserKind, type FashionDirection, type TrouserKind } from './fashion';
 import { changeStyleLook, initialStyleLook, matchStyleLook, styleFamilies, styleOptions, type StyleField } from './style-selection';
 import { graphicTeeIds, graphicTeeImageAlt, isGraphicTeeSelection } from './graphic-tees-data';
-import { scoreBadge, scoreBreakdown } from './fashion-score';
+import { scoreBadge, scoreDetailsButton } from './fashion-score';
+import { setupFashionScoreDialog } from './fashion-score-dialog';
 import { personalRatingBadge, setupPersonalRatings } from './personal-ratings';
 import { initialPreferences, loadPreferences, savePreferences, type Preferences } from './storage';
 import './outfit-template.css';
@@ -31,12 +30,12 @@ import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
-import { checkedShacketSleeves, setCheckedShacketSleeves, missingOliveCheckTemplate, nativePhotoTemplateMetadata, outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
+import { checkedShacketSleeves, setCheckedShacketSleeves, missingOliveCheckTemplate, nativePhotoTemplateMetadata, outfitQuickLook, photographicPreviewPending, photoTemplateFor, renderOutfitTemplates } from './outfit-template';
 import { outfitPreviewFor } from './outfit-preview';
 import './outfit-boards.css';
 import { OutfitComparison } from './outfit-compare';
 import { garmentCombinationKey, garmentOnlyPreview, suppliedWornPreview } from './outfit-catalogue';
-import { businessCasualBraces, businessCasualBracesRole, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
+import { businessCasualBracesRole, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 import './outfit-compare.css';
 import './todays-pick.css';
 import './saved-outfits.css';
@@ -55,8 +54,8 @@ let comparison: OutfitComparison | undefined;
 const savedVariants = new Map<string, string>();
 const savedCombinationKey = (look: Outfit): string => outfitUsesReference(look) ? outfitKey(look) : garmentCombinationKey(look);
 const personalBadge = (look: Outfit, interactive = true): string => personalRatingBadge(look, tools?.ratingFor(look), interactive);
-const scores = (look: Outfit, interactive = false): string =>
-  `<div class="score-pair">${scoreBadge(look, interactive)}${personalBadge(look)}</div>`;
+const scores = (look: Outfit, rationale = false): string =>
+  `<div class="score-pair">${scoreBadge(look, true, { rationale })}${personalBadge(look)}</div>`;
 const topCount = wardrobe.filter(item => item.category === 'top').length;
 const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
 const accessoryCount = wardrobe.filter(item => item.category === 'accessory').length;
@@ -164,7 +163,7 @@ function fashionFamily(style: FashionDirection): string {
           <div data-style-notes></div>
         </details>
       </div>
-      <button type="button" class="style-card" data-use-style="${style.id}" aria-pressed="false"></button>
+      <div class="style-preview-card"><button type="button" class="style-card" data-use-style="${style.id}" aria-pressed="false"></button><div class="score-pair" data-style-scores></div></div>
       ${style.id === 'colored-shirts' ? '<div class="style-fixed-pieces" data-style-fixed-pieces role="group" aria-label="Business Casual outfit pieces" hidden></div>' : ''}
     </div>
   </details>`;
@@ -226,7 +225,7 @@ app.innerHTML = `
               <aside class="selection-rail" aria-labelledby="selection-title"><header><p class="eyebrow" id="selection-label">ON THE MODEL</p><h3 id="selection-title" tabindex="-1">The pieces.</h3><p id="selection-count"></p></header><div class="selected-look" id="selected-look" role="region" aria-label="Selected garment gallery" tabindex="0"></div><div class="selection-actions"><button id="selection-clear" class="secondary-button">Clear all</button><button id="selection-restore" class="secondary-button" hidden>Back to look</button></div></aside>
               <div class="cover-sheet">
                 <div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="combination-empty" id="combination-empty" hidden><div><p class="eyebrow">YOUR NEXT COMBINATION</p><div id="selection-board" class="selection-board"></div><h3 id="combination-empty-title"></h3><p id="combination-empty-message"></p><p id="combination-rating-status" hidden></p><div class="combination-review-actions"><button id="review-combination" class="secondary-button" hidden>Rate this combination</button><button id="export-combination" class="primary-button" hidden>Export combination request &darr;</button></div><p class="combination-export-note" id="combination-export-note" hidden>Piece details and this combination's rating for an agent, not automatic image generation. Nothing is uploaded.</p><p id="combination-export-status" role="status" hidden></p></div></div></div>
-                <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2><p id="current-description"></p><div id="look-preview-context"></div></div><button id="save-look" class="save-heart" type="button" aria-label="Save outfit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.7 12.4C-1 7.6 5.7 1.1 10.1 5.5L12 7.4l1.9-1.9c4.4-4.4 11.1 2.1 6.4 6.9Z"/></svg><span>Save</span></button><div id="combine-cosplay-hem-control" class="preview-hem-control" hidden><select id="combine-cosplay-hem" aria-label="Outfit hem"><option value="untucked">Untucked</option><option value="tucked">Tucked (optional)</option></select></div></div>
+                <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2></div><button id="save-look" class="save-heart" type="button" aria-label="Save outfit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.7 12.4C-1 7.6 5.7 1.1 10.1 5.5L12 7.4l1.9-1.9c4.4-4.4 11.1 2.1 6.4 6.9Z"/></svg><span>Save</span></button><div id="combine-cosplay-hem-control" class="preview-hem-control" hidden><select id="combine-cosplay-hem" aria-label="Outfit hem"><option value="untucked">Untucked</option><option value="tucked">Tucked (optional)</option></select></div></div>
               </div>
               <aside class="garment-looks" aria-labelledby="garment-looks-title">
                 <header><p class="eyebrow">YOUR PIECES, EVERY POSSIBILITY</p><h3 id="garment-looks-title">Looks with this piece.</h3>
@@ -268,7 +267,7 @@ app.innerHTML = `
     <p>${wardrobe.length} owned pieces: ${wardrobe.filter(item => item.model === 'long-sleeve').length} long sleeves, white, charcoal and khaki-olive oversized waffle half sleeves, washed-blue and light-grey plain denim, black and olive-green cargos. The original five tops are L; subsequent tops and all lower sizes are unknown. Individual pieces have generated realistic garment-only product images, not actual garment photographs. The new trouser colours' complete outfit photographs and fashion assessments are not created yet. The previously inferred olive-green full sleeve remains withdrawn; that is not the owned olive half sleeve or trousers. Older private records remain readable.</p>
     <p>${fashionDirections.filter(style => !style.familyId).length} directions: ${fashionDirections.filter(style => !style.familyId).map(style => style.name).join(', ')}. Tucked and untucked are variants of one garment combination. ${pairingCount} of ${topCount * bottomCount} owned base pairs are current colour-reviewed picks; the others remain manual choices, not universally wrong outfits. Variant previews and assessments remain separate; old variant ratings are preserved. Your tools / Unrated outfits lists all combinations and lets you rate each once. Ranking, AI assessment and personal taste are independent; none is a scientific attractiveness measurement.</p>
     <p>Today's Pick uses owned catalogue looks and your outfit ratings, including manual studies, both hems and owned layers. Personal 1–2-star ratings exclude a look; unrated and 3–5-star looks stay eligible. Fresh looks take priority over those shown today or in the previous three calendar days, then higher personal ratings lead. If every eligible choice was shown recently, the least-recent day is preferred and a repeat is labelled. Issued suggestions are not wear records. No laundry, calendar or wear logging is required; legacy records remain in private backups but no longer guide suggestions. Other historical colours and withdrawn ownership remain references. AI scores and saved looks are not rewritten.</p>
-    <p>Fashion scores are current AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open the score on the outfit desk or random pick for the breakdown. Reference-only scores assess historical pictured studies, not proof that their outer was supplied. Scores do not automatically change recommendation eligibility or historical records.</p>
+    <p>Fashion scores are AI-authored editorial assessments made in Copilot using a five-part 100-point rubric, not live inference or attractiveness percentages. Open Fashion score to read the breakdown and preview notes. A pending assessment or a board-only combination can have notes without a score. Reference-only scores assess historical pictured studies, not proof that their outer was supplied. Scores do not automatically change recommendation eligibility or historical records.</p>
     <p>Style families use fictional adult Indian male models, not personal likenesses. The 57 existing owned compositions have paired 3:4 room photographs: a lettered magazine cover in the main preview and a clean photograph in galleries, Saved and Today's Pick. Supplied shirt references guide construction: charcoal, olive, white and warm sand half sleeves are waffle; the navy half sleeve has smooth uniform fabric. Recoloured previews reuse a style photograph and retain its base fabric and geometry, not exact garment construction. ${outerwear.length ? 'Autumn styling uses an open untucked owned outer over a tucked qualified crew. Navy corduroy, oversized red checks and regular-fit grey checks keep separate identities; their retained base-cut limits remain visible. Light-blue/pale-ivory checks have a separate closed-untucked shirt or open-shacket construction, including the already-owned Konoha Leaf inner, with scoped plain/cargo/carpenter denim only. This does not add joggers, trousers, accessories or extra hems to that checked garment. ' : ''}Generated edits can change small details; colours, fabric, proportions and fit remain approximations, not photographs of your actual garments or try-ons. Shoes and furnishings are styling, not inventory. Historical unowned studies retain earlier art. Changing an outfit makes no generation calls. Source production used an image-generation tool, not local inference or verified free credits.</p>
     <p>3D remains parked. Colours, texture, cut and proportions are approximate; sizing remains deferred. Add actual garment photographs in Your tools for faithful references.</p>
     <p>Styles shows one example card per direction. Open View variants, pick a Top (Inner and Outer for layered looks) and a Bottom, then use the preview to select that outfit. All compatible bottoms share one picker. Styling details holds any optional hem or sleeve choices.</p>
@@ -277,14 +276,7 @@ app.innerHTML = `
     <p>No account, analytics, remote photo uploads or runtime AI service. Photos stay in this browser's IndexedDB; they do not sync across devices. Clearing browser data can remove them. Export data combines this tab's preferences, private tools and current choices for a reviewed handoff; personal photos are optional. Keep the file private. The separate private tools backup remains the in-app restore format. New inventory still requires a reviewed change; purchases are never added automatically.</p>
     </div><nav id="about-navigation" class="screen-pager" aria-label="Information pages"></nav><button class="primary-button close-dialog-button">Back to the wardrobe</button></dialog>`;
 
-app.insertAdjacentHTML('beforeend', '<dialog id="fashion-dialog" aria-labelledby="fashion-title"><form method="dialog"><button class="secondary-button" autofocus>Close score</button></form><p class="eyebrow">THE COPILOT EDIT</p><h2 id="fashion-title">Why this score?</h2><div id="fashion-breakdown"></div></dialog>');
-app.addEventListener('click', event => {
-  if (!(event.target instanceof Element)) return;
-  const button = event.target.closest<HTMLButtonElement>('button[data-fashion-score]');
-  if (!button) return;
-  document.querySelector('#fashion-breakdown')!.innerHTML = scoreBreakdown(button.dataset.fashionScore!);
-  document.querySelector<HTMLDialogElement>('#fashion-dialog')!.showModal();
-});
+setupFashionScoreDialog(app);
 
 const previewWallpaper = createPreviewWallpaper(document.querySelector<HTMLElement>('#issue')!, notify);
 function updateWallpaper(): void {
@@ -471,12 +463,12 @@ function renderGarmentLooks(): void {
       : 'No owned pieces selected. Add a garment from Collection to see its looks.';
     gallery.innerHTML = looks.length ? looks.map(look => {
       const style = fashionDirections.find(style => styleMatchesOutfit(style, look))!;
-      return `<button class="garment-look" data-garment-look="${outfitKey(look)}" data-look-image="${outfitImage(look)}" aria-pressed="false">
+      return `<div class="garment-look-entry"><button class="garment-look" data-garment-look="${outfitKey(look)}" data-look-image="${outfitImage(look)}" aria-pressed="false">
         <span class="garment-look-art">${hasOutfitArtwork(look)
           ? photograph(outfitImage(look), `Fictional outfit: ${outfitLabel(look)}`, 'loading="lazy" width="600" height="800"')
           : outfitQuickLook(boardForOutfit(look)!)}</span>
-        <span class="garment-look-copy"><small>${style.name}</small><strong>${outfitEditorialTitle(look)}</strong><span>${outfitLabel(look)}</span>${!hasOutfitArtwork(look) ? outfitTemplateNote(boardForOutfit(look)!) : ''}<em>View look &rarr;</em></span>
-      </button>`;
+        <span class="garment-look-copy"><small>${style.name}</small><strong>${outfitEditorialTitle(look)}</strong><span>${outfitLabel(look)}</span><em>View look &rarr;</em></span>
+      </button>${scoreDetailsButton(look)}</div>`;
     }).join('') : `<p class="selection-empty">${ids.length
       ? 'No supported looks contain all these pieces together. Click one listed piece to explore it, or remove a piece to broaden the results.'
       : 'Choose owned garments in Collection. Their supported looks will appear here automatically.'}</p>`;
@@ -528,7 +520,7 @@ function renderUncataloguedSelection(): void {
   const unsupportedTraditional = !recipe && collectionSelection!.some(id => isTraditionalTop(id) || getGarment(id).model === 'traditional-bottom');
   const incompleteBracesSet = !recipe && collectionSelection!.some(id => businessCasualBracesRole(id));
   document.querySelector('#selection-board')!.innerHTML = recipe
-    ? `<div class="combination-visuals">${outfitQuickLook(recipe)}<div>${outfitBoard(recipe, id => tools?.photoFor(id))}</div></div>${outfitTemplateNote(recipe)}<p class="selection-board-note">Not a worn-fit image. ${recipe.images ? 'The existing AI model editorial takes priority over a template; it is a generated garment approximation, not exact fit or your likeness.' : 'A reused fictional model photograph, recoloured inside garment masks. Base fabric, geometry and pose remain approximate, not your likeness or exact fit.'} Garment references stay beside it.</p>` : '';
+    ? `<div class="combination-visuals">${outfitQuickLook(recipe)}<div>${outfitBoard(recipe, id => tools?.photoFor(id))}</div></div>${requestedLook ? '' : scoreDetailsButton(recipe.outfit, { recipeKey: recipe.key })}` : '';
   const review = document.querySelector<HTMLButtonElement>('#review-combination')!;
   review.hidden = !recipe;
   if (recipe) review.dataset.reviewCombination = recipe.garmentIds.join('--');
@@ -547,12 +539,9 @@ function renderUncataloguedSelection(): void {
   scene.style.removeProperty('--studio-subject');
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = true;
   document.querySelector('#look-photo')!.replaceChildren();
-  document.querySelector('#look-preview-context')!.replaceChildren();
   updateWallpaper();
   document.querySelector('#look-rating')!.innerHTML = requestedLook ? scoreBadge(requestedLook, true) : '';
   document.querySelector('#current-title')!.textContent = count === 0 ? 'A fresh start.' : complete ? 'A look to create.' : 'Keep building.';
-  document.querySelector('#current-description')!.textContent = requestedLook ? outfitLabel(requestedLook)
-    : count ? `${count} selected ${count === 1 ? 'piece' : 'pieces'}, shown in the gallery beside the preview.` : 'Choose pieces from Collection to build your look.';
   document.querySelector<HTMLButtonElement>('#save-look')!.disabled = true;
   document.querySelector<HTMLElement>('#save-look')!.hidden = true;
   document.querySelector<HTMLElement>('#combination-empty')!.hidden = false;
@@ -562,7 +551,7 @@ function renderUncataloguedSelection(): void {
     : unsupportedTraditional ? 'Choose one traditional top and its specified bottom. These are untucked looks without additional layers.'
     : incompleteBracesSet ? 'For this Business Casual look, choose all four pieces: the mint shirt, checked tie, black braces and charcoal tailored trousers.'
     : unsupportedJoggers ? 'These cargo joggers support Hoodie Fever or Sweatshirts, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
-    : `This exact selection has no editorial preview. ${recipe ? 'Review the colour template and garment references, then rate the combination.' : 'No compatible colour template exists for these pieces.'} A compatible outfit can have an authored metadata-led score without a photograph. Export the selected pieces to request catalogue work. New AI images require a saved rating of 3/5 or higher; nothing is generated or uploaded here.`
+    : recipe ? 'No dedicated editorial preview for this exact selection.' : 'No compatible colour template exists for these pieces.'
     : 'Open Collection and choose the pieces you want together. Existing combinations will show their model image here.';
   document.querySelector<HTMLElement>('#export-combination')!.hidden = !complete;
   document.querySelector<HTMLElement>('#combination-export-note')!.hidden = !complete;
@@ -584,7 +573,7 @@ function renderRecommendation(): void {
   const look = choices[recommendationIndex];
   document.querySelector<HTMLButtonElement>('#try-look')!.disabled = !look;
   document.querySelector<HTMLButtonElement>('#next-look')!.disabled = !look;
-  document.querySelector('#recommendation')!.innerHTML = look ? `<p class="pairing-kicker">PAIRING ${String(recommendationIndex + 1).padStart(2, '0')} / ${String(choices.length).padStart(2, '0')} &mdash; COLOUR-REVIEWED</p><h3>${look.title}</h3>${scores(look)}<p class="pairing-names">${getGarment(look.topId).name} + ${getGarment(look.bottomId).name}</p><p><strong>${look.principle}.</strong> ${look.reason}</p><p><strong>Focal point:</strong> ${look.focalPoint}.</p>` : '<div class="no-pairing"><h3>No matching curated pairings.</h3><p>No reviewed outfit meets this selection. Try another mood or unlock the top; a held pairing will not be substituted.</p></div>';
+  document.querySelector('#recommendation')!.innerHTML = look ? `<p class="pairing-kicker">PAIRING ${String(recommendationIndex + 1).padStart(2, '0')} / ${String(choices.length).padStart(2, '0')} &mdash; COLOUR-REVIEWED</p><h3>${look.title}</h3>${scores(look, true)}<p class="pairing-names">${getGarment(look.topId).name} + ${getGarment(look.bottomId).name}</p>` : '<div class="no-pairing"><h3>No matching curated pairings.</h3><p>No reviewed outfit meets this selection. Try another mood or unlock the top; a held pairing will not be substituted.</p></div>';
   stylistPager = new ScreenPager(document.querySelector('#stylist-pages')!, document.querySelector('#stylist-navigation')!,
     { flatten: true, page: stylistPage, changed: page => { stylistPage = page; } });
 }
@@ -617,41 +606,18 @@ function renderOutfit(): void {
   const mode = outfitMode(look);
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = look.topId === shortSleeveReference.id;
   document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
-  document.querySelector('#look-rating')!.innerHTML = scores(look, true);
-  document.querySelector('#current-description')!.textContent = retiredCheckedOutfit(look)
-    ? 'Historical closed styling, retained only for private-record recovery. This oversized shacket is now worn open over full sleeves.'
-    : standaloneCosplayFor(look.topId) ? standaloneCosplayFor(look.topId)!.description
-    : isCosplayOutfit(look) ? `Named Cosplay. Full-sleeve inner beneath the half sleeve. ${outfitTuck(look) === 'tucked' ? 'Tucked' : 'Untucked'}.`
-    : look.outerId ? solidOversizedTee(look.topId)
-      ? 'Smooth short-sleeve crew tucked under an open, untucked shacket.'
-      : 'Smooth crew tucked. Outer open and untucked.'
-    : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
-    : mode === 'mandarin' ? 'Mandarin collar full sleeve shirt, standalone untucked only. Selected denim or Pleated Joggers; no cargo joggers or layers. Reused photographic construction and fit remain approximate.'
-    : mode === 'polo' ? `${outfitTuck(look) === 'untucked' ? 'Untucked' : 'Tucked'} standalone polo with ${getGarment(look.bottomId).name}.`
-    : mode === 'traditional' ? `Untucked ${getGarment(look.topId).name} with ${getGarment(look.bottomId).name}.`
-    : isBusinessCasualBracesOutfit(look) ? businessCasualBraces.styling
-    : mode === 'colored-shirts' ? getGarment(look.topId).model === 'collared-shirt'
-      ? look.topId === floralCollaredShirtId
-        ? 'Business Casual: upright grey florals, full-length button placket and unrolled long sleeves. Tucked or untucked with plain, cargo or carpenter jeans. Your supplied product image is unchanged.'
-        : 'Business Casual: standalone full-button spread-collar shirt, both hems. Checked shirt uses ordinary buttons; washed-blue cotton uses press-stud snaps, two flap pockets and orange stitching. Owned plain jeans, cargo denim or carpenter jeans only; no joggers or layers.'
-      : 'Business Casual: standalone spread-collar three-button short-placket popover, both hems. Jeans/trousers only; no joggers or layers. Unchanged deep-black shirt; selected cargo/carpenter geometry remains approximate in the straight-denim preview.'
-    : mode === 'sweatshirt' ? `Crew sweatshirt, untucked. ${getGarment(look.bottomId).model === 'carpenter-jeans' ? 'Carpenter jeans; preview retains cargo-denim pockets and geometry' : getGarment(look.bottomId).model === 'pleated-jogger' ? 'Open-hem Pleated Joggers' : 'Cargo joggers or cargo jeans'}. No layers.`
-    : mode === 'layered' ? 'Half sleeve over full sleeve.'
-    : outfitUsesReference(look) ? outfitLabel(look) : `${outfitTuck(look) === 'untucked' ? 'Untucked' : 'Tucked'}. Effortlessly yours.`;
+  document.querySelector('#look-rating')!.innerHTML = scores(look);
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
   document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
   const preview = outfitPreviewFor(look);
   const recipe = 'recipe' in preview ? preview.recipe : undefined;
   const product = garmentOnlyPreview(recipe);
-  document.querySelector('#look-photo')!.innerHTML = product && recipe ? outfitBoard(recipe, id => tools?.photoFor(id), true)
+  document.querySelector('#look-photo')!.innerHTML = product && recipe ? `${outfitBoard(recipe, id => tools?.photoFor(id), true)}<span class="preview-status" role="status">Model preview unavailable</span>`
     : recipe ? outfitQuickLook(recipe)
     : preview.kind === 'editorial' ? photograph(preview.image,
       `Fictional ${mode === 'layered' ? 'layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"')
     : '<span class="image-failure" role="status">No registered photographic preview for this selection. The selected garment references remain available.</span>';
-  document.querySelector('#look-preview-context')!.innerHTML = product
-    ? `<span class="template-construction-note">${product.limits}${'stylingDirection' in product ? ` ${product.stylingDirection}` : ''}</span>`
-    : recipe ? outfitTemplateNote(recipe) : '';
   updateWallpaper();
   updateStudio(document.querySelector<HTMLElement>('#look-scene')!, look);
   if (recipe) {
@@ -725,6 +691,7 @@ function renderStyle(style: FashionDirection, active: Outfit | undefined): void 
   select('sleeves', 'Outer sleeves', sleeves ? ['straight', 'rolled'] : [], sleeves ?? '', !!sleeves, stylingName);
 
   const card = family.querySelector<HTMLButtonElement>('[data-use-style]')!;
+  const badges = family.querySelector<HTMLElement>('[data-style-scores]')!;
   const key = outfitKey(outfit);
   if (card.dataset.outfitKey !== key || card.dataset.sleeves !== (sleeves ?? '')) {
     const title = outfitEditorialTitle(outfit);
@@ -736,22 +703,20 @@ function renderStyle(style: FashionDirection, active: Outfit | undefined): void 
       ? photograph(outfitImage(outfit), `Fictional model editorial: ${label}.`, 'loading="lazy" width="600" height="800"')
       : product ? garmentPhoto(outfit.topId) : recipe ? outfitQuickLook(recipe, sleeves)
       : '<span class="style-preview-pending" role="status">Model preview unavailable.</span>';
-    const note = product ? `<p>${product.limits}</p>${'stylingDirection' in product ? `<p>${product.stylingDirection}</p>` : ''}`
-      : !editorial && recipe ? outfitTemplateNote(recipe) : '';
-    const standalone = standaloneCosplayFor(outfit.topId);
     const sleeveNote = sleeves ? '<p>Straight and rolled sleeves use the same outfit and rating.</p>' : '';
     const planned = (style.plannedVariants ?? []).map(variant => `<p>${variant.note}</p>`).join('');
     const overviewNote = style.id === 'carpenter-jeans' ? `<p>${style.note}</p>` : '';
-    const notes = `${note}${standalone ? `<p>${standalone.previewNote}</p>` : ''}${sleeveNote}${planned}${overviewNote}`;
+    const notes = `${sleeveNote}${planned}${overviewNote}`;
     const details = family.querySelector<HTMLDetailsElement>('[data-style-options]')!;
     details.hidden = !notes && !sleeves && !canAddInner && hems.length < 2;
     details.querySelector('[data-style-notes]')!.innerHTML = notes;
-    card.innerHTML = `<span class="style-art">${picture}</span><span class="style-info"><strong>${title}</strong><small>${label}</small><span class="score-pair">${scoreBadge(outfit)}${personalBadge(outfit, false)}</span><span class="style-use-label">Use this outfit &rarr;</span></span>`;
+    card.innerHTML = `<span class="style-art">${picture}</span><span class="style-info"><strong>${title}</strong><small>${label}</small>${product ? '<small role="status">Model preview unavailable</small>' : ''}<span class="style-use-label">Use this outfit &rarr;</span></span>`;
+    badges.innerHTML = `${scoreBadge(outfit, true, { sleeves })}${personalBadge(outfit, false)}`;
     card.dataset.outfitKey = key;
     card.dataset.sleeves = sleeves ?? '';
     card.setAttribute('aria-label', `Use this outfit: ${label}`);
   } else {
-    card.querySelector('.personal-rating')!.outerHTML = personalBadge(outfit, false);
+    badges.querySelector('.personal-rating')!.outerHTML = personalBadge(outfit, false);
   }
   const fixedPieces = family.querySelector<HTMLElement>('[data-style-fixed-pieces]');
   if (fixedPieces) {
@@ -813,7 +778,7 @@ function renderSaved(): void {
     const recipe = boardForOutfit(look);
     const picture = hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')
       : recipe ? outfitQuickLook(recipe) : '<span class="style-preview-pending">Editorial preview not created</span>';
-    return `<article class="saved-card" data-outfit-key="${look.id}" data-saved-combination="${key}"><div class="saved-art">${picture}</div>${recipe ? outfitTemplateNote(recipe) : ''}${variants.length > 1 ? `<label class="saved-variant">Saved styling variant<select data-saved-variant="${key}" aria-label="Saved styling variant">${variants.map(variant => `<option value="${variant.id}"${variant.id === look.id ? ' selected' : ''}>${outfitTuck(variant) ?? 'Layered'} styling</option>`).join('')}</select></label>` : ''}<div class="saved-actions"><h3>${describeOutfit(look).title}</h3><button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} and its saved variants from saved outfits">&times;</button></div></article>`;
+    return `<article class="saved-card" data-outfit-key="${look.id}" data-saved-combination="${key}"><div class="saved-art">${picture}</div>${variants.length > 1 ? `<label class="saved-variant">Saved styling variant<select data-saved-variant="${key}" aria-label="Saved styling variant">${variants.map(variant => `<option value="${variant.id}"${variant.id === look.id ? ' selected' : ''}>${outfitTuck(variant) ?? 'Layered'} styling</option>`).join('')}</select></label>` : ''}<div class="saved-actions"><h3>${describeOutfit(look).title}</h3><button class="secondary-button" data-wear-saved="${look.id}" aria-label="Use this outfit" title="Use this outfit"><span class="saved-use-label">Use this outfit</span><span aria-hidden="true">&rarr;</span></button><button class="remove-button" data-remove="${look.id}" aria-label="Remove ${describeOutfit(look).title} and its saved variants from saved outfits">&times;</button></div>${scoreDetailsButton(look)}</article>`;
   }).join('')
     : '<div class="saved-empty"><p class="eyebrow">AN ARCHIVE OF YOUR OWN</p><h3>A good outfit is<br><em>worth remembering.</em></h3><p>Build a pairing, then save it for another day.</p><button class="primary-button" data-nav="studio">Explore your wardrobe &rarr;</button></div>';
   renderOutfitTemplates(document.querySelector('#saved-grid')!);
@@ -1066,9 +1031,7 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
       <section class="random-section" aria-labelledby="random-pieces-title"><h4 id="random-pieces-title">The pieces</h4><dl class="random-pieces">${outfitGarmentIds(look).map((id, index) => {
         const garment = getGarment(id);
         return `<div><dt>${businessCasualBracesRole(id) ?? (garment.category === 'bottom' ? 'Trousers' : layered ? index === 0 ? 'Inner layer' : 'Outer layer' : 'Top')}</dt><dd>${garment.name}</dd></div>`;
-      }).join('')}${hem ? `<div><dt>Shirt hem</dt><dd>${hem === 'tucked' ? 'Tucked in' : 'Untucked'}</dd></div>` : ''}</dl></section>
-      <section class="random-section" aria-labelledby="random-why-title"><h4 id="random-why-title">Why this works</h4><p class="random-principle">${look.principle}.</p><p>${look.reason}</p></section>
-      ${layered ? '<p class="random-condition">Three owned pieces. The complete layered styling remains an editorial suggestion, not verified fabric or fit.</p>' : ''}`;
+      }).join('')}${hem ? `<div><dt>Shirt hem</dt><dd>${hem === 'tucked' ? 'Tucked in' : 'Untucked'}</dd></div>` : ''}</dl></section>`;
     const recipe = !hasOutfitArtwork(look) ? boardForOutfit(look) : undefined;
     document.querySelector('#random-photo')!.innerHTML = recipe ? outfitQuickLook(recipe)
       : photograph(outfitImage(look),
@@ -1077,7 +1040,6 @@ document.querySelector('#random-pick')!.addEventListener('click', async () => {
     updateStudio(document.querySelector<HTMLElement>('#random-image')!, look);
     if (recipe) {
       document.querySelector<HTMLElement>('#random-image')!.style.removeProperty('--studio-subject');
-      document.querySelector('#random-result')!.insertAdjacentHTML('beforeend', outfitTemplateNote(recipe));
       renderOutfitTemplates(document.querySelector('#random-photo')!);
     }
     document.querySelector<HTMLElement>('#random-view')!.dataset.outfit = outfitKey(look);

@@ -1,6 +1,6 @@
 import { wardrobeCounts } from '../wardrobe-counts';
 import { expect, test } from '@playwright/test';
-import { boardCard, bounds, enter, expectedOutlinedProduct, setTheme } from './viewport-helpers';
+import { boardCard, bounds, enter, expectPreviewNotes, expectedOutlinedProduct, setTheme } from './viewport-helpers';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 
 test('every outfit board decodes exactly its registered reusable garment rasters', { tag: '@onboarding-inventory' }, async ({ page }) => {
@@ -75,11 +75,18 @@ test('a previously unsupported layer has a complete board and opens its exact un
   await expect(page.locator('#board-dialog')).toBeVisible();
   await expect(page.locator('#board-detail [data-board-piece]')).toHaveCount(3);
   await expect(page.locator('#board-model')).toBeHidden();
-  await expect(page.locator('#board-explanation')).toContainText('does not yet support it');
+  const trigger = page.locator('#board-score button');
+  await trigger.focus(); await page.keyboard.press('Enter');
+  const score = page.locator('#fashion-dialog');
+  await expect(score).toContainText('does not yet support this board-only combination');
+  await expect(score.locator('.score-total')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#board-dialog')).toBeVisible();
+  await expect(trigger).toBeFocused();
   await page.getByRole('button', { name: 'Use these pieces', exact: true }).click();
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(3);
   await expect(page.locator('#selection-board [data-board-piece]')).toHaveCount(3);
-  await expect(page.locator('#selection-board')).toContainText('Not a worn-fit image');
+  await expectPreviewNotes(page, page.locator('#selection-board button'), 'not a worn image or simulated drape');
   await expect(page.locator('#look-rating .fashion-score')).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toBe(previous);
 });

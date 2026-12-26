@@ -1,5 +1,9 @@
 # Development ledger
 
+- 2026-12-26 - TODO170: Grey Floral's owner-supplied master stays byte-identical. The active sticker has native resolution, true transparency around the collar, hem and sleeve gaps, and a white perimeter. The exact visual review retires its opaque-display exception.
+
+- 2026-12-26 - TODO169: Outfit explanations move to Fashion Score. Pending assessments and prospective boards can open details without a number; exact hems, sleeve presentations, rating keys and visible image failures remain separate.
+
 - 2026-12-26 - TODO168: first-live dates for all 134 pieces sort newest first, 25 recent product thumbnails are repaired, and Spending contains tall images. Seven Traditional sets and 120 Polo/full-button shirt choices have photographic previews; no new dedicated editorials. Forty-one exact recent products passed the new release gate. Full Size Sherwani's model and the pressed Gojo product remain open.
 
 - 2026-12-26 - TODO167: Website 51919557803 delivered verified full source `90944ef`: 265 domain and 438 enabled Chromium cases passed, with five exact retry-limit exclusions. Ten-ID Check and two-shirt Reviewed scopes passed independently. The Copilot inference quota/rate-limit issue, and the older ten-ID visual review, remain separate blocked work.

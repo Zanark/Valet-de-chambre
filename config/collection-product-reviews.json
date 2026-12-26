@@ -278,6 +278,18 @@
       }
     },
     {
+      "garmentId": "grey-floral-collared-shirt",
+      "path": "public/editorial/garments/outlined/grey-floral-collared-shirt-owner-sticker-v2.webp",
+      "sha256": "161ea9d322de0b4a46e5cae27336b8a02d01fd651e7fbe78d8444d42ff55a6f2",
+      "reviewer": "GitHub Copilot (native and card-scale light/dark review)",
+      "reviewedAt": "2026-12-26T22:07:15.105+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
       "garmentId": "green-red-lineart-graphic-tee",
       "path": "public/editorial/garments/graphic-stickers-v1/green-red-lineart-graphic-tee-sticker-edge-aa-20261226.webp",
       "sha256": "55d0bdc48197048337ead03237e6dc6e6447112559a7f1c1d588b88803d4ac61",

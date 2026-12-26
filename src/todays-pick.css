@@ -34,8 +34,6 @@
 .random-pieces>div { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .random-pieces dt { font: 500 11px/1.6 var(--font-body); color: var(--muted); }
 .random-pieces dd { margin: 0; font-weight: 500; }
-.random-copy .random-principle { font-weight: 600; color: var(--ink); }
-.random-copy .random-condition { font-size: 12px; line-height: 1.7; }
 #random-open { flex-shrink: 0; min-height: 44px; }
 #random-view .random-art.studio-scene {
   display: grid; place-items: center; container-type: size;

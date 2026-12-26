@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import style from '../../src/spider-man-stitched-style.json' with { type: 'json' };
 import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
-import { bounds, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { bounds, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 test('spider-man-stitched-top onboarding preserves attached red sleeves across exact cargo choices, private state and both exports', async ({ page }) => {
   test.setTimeout(90000);
@@ -29,8 +29,7 @@ test('spider-man-stitched-top onboarding preserves attached red sleeves across e
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', style.garmentId);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
-    await expect(page.locator('#current-description')).toContainText('ONE owned garment');
-    await expect(page.locator('#current-description')).toContainText('permanently stitched');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'ONE owned garment', 'permanently stitched');
     await expect(page.locator(`#selected-look [data-selected-piece="${style.garmentId}"] img`))
       .toHaveAttribute('src', /outlined\/spider-man-stitched-top\.webp\?v=[a-f0-9]{12}/);
     const preview = page.locator('#look-photo [data-template-key]');
@@ -74,13 +73,13 @@ test('spider-man-stitched-top onboarding preserves attached red sleeves across e
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   await page.locator('#compare-left').selectOption(`${style.garmentId}--deep-charcoal-cargos--untucked`);
   await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
-  await expect(page.locator('#compare-left-copy')).toContainText('permanently');
+  await expectPreviewNotes(page, page.locator('#compare-left-copy button'), 'permanently stitched');
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption(style.garmentId);
   await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(3);
   await expect(page.locator('#board-grid canvas')).toHaveCount(0);
   await click(page, page.locator(`[data-open-board="${style.garmentId}--deep-charcoal-cargos--untucked"]`));
-  await expect(page.locator('#board-explanation')).toContainText('permanently stitched');
+  await expectPreviewNotes(page, page.locator('#board-score button'), 'permanently stitched');
   const pendingRequest = page.waitForEvent('download');
   await click(page, page.locator('#board-export'));
   const request = JSON.parse(await readFile((await (await pendingRequest).path())!, 'utf8'));

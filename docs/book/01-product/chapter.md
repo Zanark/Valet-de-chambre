@@ -80,11 +80,12 @@ The main preview now distinguishes registered artwork from an unpictured
 supported recipe. Existing editorials keep their real routes and visible
 failure state; an unpictured recipe uses its registered photographic quick
 look, including the Konoha Leaf tee with olive cargo jeans. No missing
-editorial filename is invented. Construction explanations sit in caption
-content outside the photograph; accessible descriptions and exported template
-limits remain intact. See `src/outfit-preview.ts` and
-`tests/outfit-preview.test.ts`. This isolated correction does not authorize
-new imagery, pose checks or deployment.
+editorial filename is invented. The initial correction put construction
+explanations outside the photograph, but they still crowded the caption.
+The owner moved them behind **Fashion score**. The name and picture remain
+the first read; the dialog explains what the exact image can and cannot
+show. A failed image still shows its notice in the preview. Accessible
+descriptions and exported template limits remain intact. [S275]
 
 **Current reading checkpoint, 23 December 2026:** the delivered application has
 67 owned garments, ten Styles families (including Psuedo Pleats and Carpenter)

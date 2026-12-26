@@ -5,7 +5,7 @@ import { editorialPath, editorialRevision } from '../../src/editorial-assets';
 import { garmentImageName } from '../../src/garment-art';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { photoTemplateFor } from '../../src/outfit-template';
-import { boardCard, bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { boardCard, bounds, choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 const id = deepBlackCarpenterProduct.id;
 const rows = deepBlackCarpenterEntries[0].compositions;
@@ -171,7 +171,7 @@ for (const width of [1440, 390]) {
       expect(audit.changedProtected).toBe(0);
       expect(audit.changedBottom).toBeGreaterThan(3000);
       expect(audit.bottomValueCount, 'Photographic denim shading must not become a flat fill').toBeGreaterThan(10);
-      await expect(page.locator('#look-preview-context .template-construction-note')).toBeVisible();
+      await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), /approximate|approximation/i);
       await testInfo.attach(`${width}-${route.hem}-photographic-mask-evidence`, {
         body: Buffer.from(audit.png, 'base64'), contentType: 'image/png',
       });

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import style from '../../src/hoodie-style.json' with { type: 'json' };
 import { wardrobe } from '../../src/wardrobe';
-import { choosePieces, click, enter, openStyle } from './viewport-helpers';
+import { choosePieces, click, enter, expectPreviewNotes, openStyle } from './viewport-helpers';
 
 test('clean hoodie products decode their new editions and preserve selected-piece references', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -57,7 +57,7 @@ test('black-oversized-hoodie onboarding keeps Hoodie Fever controls jogger-only 
   await click(page, preview);
   await page.locator('.panel-tabs [data-panel=preview]').click();
   await expect(page.locator('.outfit-desk')).toHaveAttribute('data-mode', 'hoodie');
-  await expect(page.locator('#current-description')).toContainText('untucked');
+  await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'untucked');
   await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
   await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-family', 'hoodie-untucked');
   await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');

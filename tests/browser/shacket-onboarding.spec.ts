@@ -9,7 +9,7 @@ import { garmentImageName } from '../../src/garment-art';
 import { oliveRibbedPreviewLimits, oliveRibbedProductLimits, oliveRibbedShacketId } from '../../src/olive-ribbed-shacket-data';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
-import { boardCard, bounds, choosePieces, chooseShacket, click, enter, openOptions, openStyle, tool } from './viewport-helpers';
+import { boardCard, bounds, choosePieces, chooseShacket, click, enter, expectPreviewNotes, openOptions, openStyle, tool } from './viewport-helpers';
 
 for (const outer of shacketOuters().filter(garment => garment.id !== blueIvoryCheckId).map(garment => garment.id)) {
 const olive = outer === 'olive-black-checked-shacket';
@@ -84,7 +84,7 @@ for (const width of [1440, 390]) {
       expect(await page.locator('#selected-look').evaluate(element => element.clientHeight)).toBeGreaterThan(100);
       await expect(page.locator('.cover-sheet > .look-bottom')).toHaveCount(0);
     }
-    await expect(page.locator('#current-description')).toContainText('open and untucked');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'open and untucked');
     await expect(page.locator('#look-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     const rating = page.locator('#look-rating button.personal-rating');
     await expect(rating).toHaveAttribute('data-personal-rating', key);

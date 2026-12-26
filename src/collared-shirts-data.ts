@@ -7,6 +7,8 @@ const reviewedCompositions = assessments as OnboardedEntry['compositions'];
 
 export const floralCollaredShirtId = 'grey-floral-collared-shirt';
 export const collaredShirtsEdition = 'valet-fashion-v55-full-button-collared-shirts';
+export const floralSourceDescription = 'Owner-supplied pressed front image, displayed unchanged';
+export const floralStickerDescription = 'Pressed front cutout from the owner-supplied image';
 export const collaredShirtProducts: Garment[] = [
   {
     id: 'black-white-checked-collared-shirt',
@@ -27,7 +29,7 @@ export const collaredShirtProducts: Garment[] = [
     name: 'Grey floral collared shirt',
     category: 'top', model: 'collared-shirt', neckline: 'spread',
     color: '#494948', family: 'grey', size: null,
-    detail: 'Owned grey shirt with dense upright charcoal flowers over fine crosshatched cloth · Folded pointed spread collar · Ordinary dark buttons on a full-length button-through placket · Full sleeves with unrolled cuffs · Owner-supplied pressed front image, displayed unchanged · Size, fibre, dimensions and personal fit unknown · Standalone Business Casual with plain jeans, cargo denim or carpenter jeans, tucked or untucked',
+    detail: `Owned grey shirt with dense upright charcoal flowers over fine crosshatched cloth · Folded pointed spread collar · Ordinary dark buttons on a full-length button-through placket · Full sleeves with unrolled cuffs · ${floralStickerDescription} · Size, fibre, dimensions and personal fit unknown · Standalone Business Casual with plain jeans, cargo denim or carpenter jeans, tucked or untucked`,
   },
 ];
 export const collaredShirtIds = collaredShirtProducts.map(garment => garment.id);

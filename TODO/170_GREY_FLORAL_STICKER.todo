@@ -1,0 +1,20 @@
+# Match the Grey floral shirt to the Collection sticker treatment
+
+Status: DONE
+Milestone: Grey floral has real transparency and a white edge while retaining the original pressed floral shirt.
+Dependencies: The retained 864×1152 owner image, shared product routes and the Collection thumbnail gate.
+Purpose: Remove the remaining opaque product backdrop at the owner's explicit correction; do not add or recolour a garment.
+Tasks:
+- [x] Derive and visually review borderless and outlined native editions.
+- [x] Preserve the original URL and byte hash; register the active sticker and retire the former exception.
+- [x] Verify the transparent sleeve openings, unchanged interior, Collection, boards, Spending and both exports.
+- [x] Qualify the exact reviewed source. Record the deployment trigger separately from the local proof.
+Acceptance criteria:
+- The Collection shows only the pressed floral shirt with smooth white outline and transparent surroundings, including both sleeve openings.
+- The original source remains unchanged. Legal outfits, preview photos, scores, private overrides, dates and rating identities do not change.
+Completion evidence: Exact production build and 270 domain cases passed. The built Collection gate verifies 42 reviewed editions and 92 unchanged routes. Eight Python image tests, seven Node guards and desktop/phone Edge checks verified the cutout, original PNG, visible failures and both revisioned exports. No owner acceptance or deployment is inferred.
+Completion log:
+- 2026-12-26 - Inspected the native outlined raster on light and dark, including Collection card scale. Matched solid fabric pixels against the original, preserved both sleeve gaps, and verified one active sticker route for the same 22 existing outfit choices.
+- 2026-12-26 - The owner points out that the Grey floral shirt still lacks a transparent background and sticker outline, superseding the earlier opaque-display exception.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/169

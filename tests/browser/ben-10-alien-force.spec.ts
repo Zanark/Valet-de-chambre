@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import style from '../../src/ben-10-alien-force-style.json' with { type: 'json' };
-import { bounds, choosePieces, click, enter, explorePiece, openOptions, openStyle } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, expectPreviewNotes, explorePiece, openOptions, openStyle } from './viewport-helpers';
 
 test('ben-10-alien-force-jacket onboarding preserves two exact denim identities, unchanged native pixels, private ratings and both exports', async ({ page }) => {
   test.setTimeout(90000);
@@ -37,7 +37,7 @@ test('ben-10-alien-force-jacket onboarding preserves two exact denim identities,
     await expect(page.locator(`#selected-look [data-selected-piece="${bottomId}"]`)).toHaveCount(1);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', style.garmentId);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-outer', '');
-    await expect(page.locator('#current-description')).toContainText('black-denim geometry and colour');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'black-denim geometry and colour');
     await expect(page.locator('#combine-cosplay-hem-control')).toBeHidden();
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-family', 'cosplay-ben-10-alien-force');
@@ -73,7 +73,7 @@ test('ben-10-alien-force-jacket onboarding preserves two exact denim identities,
   await page.getByRole('button', { name: 'Compare', exact: true }).click();
   await page.locator('#compare-left').selectOption(`${style.garmentId}--indigo-cargo-jeans--untucked`);
   await expect(page.locator('#compare-left-copy')).toContainText('Unchanged shared photograph');
-  await expect(page.locator('#compare-left-copy')).toContainText('black-denim geometry and colour');
+  await expectPreviewNotes(page, page.locator('#compare-left-copy button'), 'black-denim geometry and colour');
   await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption(style.garmentId);
@@ -81,8 +81,7 @@ test('ben-10-alien-force-jacket onboarding preserves two exact denim identities,
   await expect(page.locator('#board-grid canvas')).toHaveCount(0);
   for (const bottomId of style.bottomIds) {
     await click(page, page.locator(`[data-open-board="${style.garmentId}--${bottomId}--untucked"]`));
-    await expect(page.locator('#board-explanation')).toContainText('one unchanged photograph');
-    await expect(page.locator('#board-explanation')).toContainText('black-denim geometry and colour');
+    await expectPreviewNotes(page, page.locator('#board-score button'), 'one unchanged photograph', 'black-denim geometry and colour');
     const pending = page.waitForEvent('download');
     await click(page, page.locator('#board-export'));
     const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));

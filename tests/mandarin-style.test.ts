@@ -109,7 +109,7 @@ describe('Action-installed mandarin construction', () => {
     await installMockEntries();
     const domain = await import('../src/wardrobe');
     const { outfitCatalogue } = await import('../src/outfit-catalogue');
-    const { photoTemplateFor, outfitTemplateNote } = await import('../src/outfit-template');
+    const { photoTemplateFor, outfitPreviewNotes } = await import('../src/outfit-template');
     const { fashionDirections, fashionShirts, fashionTrouserColours } = await import('../src/fashion');
     const { wardrobeCounts } = await import('./wardrobe-counts');
     const selected = fashionDirections.find(direction => direction.id === style.styleId)!;
@@ -130,7 +130,7 @@ describe('Action-installed mandarin construction', () => {
       expect(template.family).toBe(`mandarin-${descriptor.construction}${descriptor.fixedTop ? `-${kind}` : ''}`);
       if (descriptor.previewLimits) {
         expect(template.limits).toContain(descriptor.previewLimits);
-        expect(outfitTemplateNote(recipe)).toContain(descriptor.previewLimits);
+        expect(outfitPreviewNotes(recipe).join(' ')).toContain(descriptor.previewLimits);
       }
     }
     expect(wardrobeCounts.mandarinLooks).toBe(recipes.length);

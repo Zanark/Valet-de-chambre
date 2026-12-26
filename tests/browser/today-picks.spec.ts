@@ -53,8 +53,7 @@ for (const fixture of [
   await expect(page.locator('#random-open')).toBeVisible();
   if (fixture.template) {
     await expect(page.locator('#random-photo [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
-    await expect(page.locator('#random-result .template-construction-note')).toContainText('Reused carpenter photograph');
-    await expect(page.locator('#random-photo .template-construction-note')).toHaveCount(0);
+    await expect(page.locator('#random-result')).not.toContainText(/(approximate|recoloured) photographic/i);
   }
   for (const [width, height] of [[390, 844], [320, 568], [844, 390]]) {
     await page.setViewportSize({ width, height });
@@ -66,10 +65,12 @@ for (const fixture of [
       expect(photo!.width).toBeGreaterThan(width < 760 ? width * .7 : 160);
       expect(photo!.height).toBeGreaterThan(width < 760 ? 300 : 220);
       await expect(page.getByRole('heading', { name: 'The pieces', exact: true })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'Why this works', exact: true })).toBeVisible();
+      await expect(page.locator('#random-result')).not.toContainText('Why this works');
       const badge = page.locator('#random-result button.fashion-score');
       await badge.focus(); await page.keyboard.press('Enter');
       await expect(page.locator('#fashion-dialog')).toBeVisible();
+      await expect(page.locator('#fashion-styling-reason')).toContainText('Why this works');
+      if (fixture.template) await expect(page.locator('#fashion-preview-notes')).toContainText('Reused brown photograph retains its photographed leg width');
       await page.keyboard.press('Escape'); await expect(badge).toBeFocused();
       await page.locator('#random-open').focus();
       const action = await page.locator('#random-open').boundingBox();

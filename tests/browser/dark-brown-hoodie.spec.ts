@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { darkBrownHoodieEdition, darkBrownHoodieId } from '../../src/dark-brown-hoodie-data';
 import style from '../../src/hoodie-style.json' with { type: 'json' };
-import { bounds, choosePieces, click, enter, openOptions, openStyle } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 test('dark-brown-oversized-hoodie onboarding joins all scoped exact untucked pairs, masked previews, ratings, Compare and both exports', async ({ page }) => {
   test.setTimeout(90000);
@@ -30,7 +30,7 @@ test('dark-brown-oversized-hoodie onboarding joins all scoped exact untucked pai
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(2);
     await expect(page.locator('#selected-look')).toHaveAttribute('data-top', darkBrownHoodieId);
-    await expect(page.locator('#current-description')).toContainText('untucked');
+    await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'untucked');
     const preview = page.locator('#look-photo [data-template-key]');
     await expect(preview).toHaveAttribute('data-template-family', 'hoodie-untucked');
     await expect(preview).toHaveAttribute('data-template-ready', 'true');

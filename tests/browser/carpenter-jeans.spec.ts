@@ -9,7 +9,7 @@ import { editorialPath, editorialRevision } from '../../src/editorial-assets';
 import { garmentImageName } from '../../src/garment-art';
 import { fashionReviewIfAvailable } from '../../src/fashion-score';
 import type { preferenceExport } from '../../src/preferences-export';
-import { boardCard, bounds, click, enter, openOptions, openStyle, screen } from './viewport-helpers';
+import { boardCard, bounds, click, enter, expectPreviewNotes, openOptions, openStyle, screen } from './viewport-helpers';
 
 for (const garment of carpenterJeansProducts) {
   test(`${garment.id} onboarding qualifies products, three distinct masked routes, saved ratings and both exact exports`, async ({ page }) => {
@@ -61,7 +61,7 @@ for (const garment of carpenterJeansProducts) {
       await expect(preview).toHaveAttribute('data-template-family', `carpenter-${garment.construction}-${route.base}`);
       await expect(preview).toHaveAttribute('data-template-ready', 'true');
       await expect(preview.locator('.template-construction-note')).toHaveCount(0);
-      await expect(page.locator('#look-preview-context .template-construction-note')).toBeVisible();
+      await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), /approximate|approximation/i);
       await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(route.hem === 'layered' ? 3 : 2);
       const audit = await preview.evaluate(async element => {
         const canvas = element.querySelector('canvas')!;

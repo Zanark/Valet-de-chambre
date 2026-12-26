@@ -89,8 +89,8 @@ for (const [index, product] of prepared.garments.entries()) {
     const selectedIds = () => pieces.evaluateAll(figures => figures.map(figure => figure.getAttribute('data-selected-piece')));
     const beforeBrowse = await selectedIds();
     expect(beforeBrowse).toContain(product.id);
-    const description = page.locator('#current-description');
-    const originalDescription = await description.textContent();
+    const title = page.locator('#current-title');
+    const originalTitle = await title.textContent();
 
     await page.locator('.panel-tabs [data-panel=combinations]').click();
     const half = await openStyle(page, standaloneStyle);
@@ -113,7 +113,7 @@ for (const [index, product] of prepared.garments.entries()) {
       }
       photos.push(await preview.getAttribute('data-template-photo'));
       expect(await selectedIds()).toEqual(beforeBrowse);
-      await expect(description).toHaveText(originalDescription!);
+      await expect(title).toHaveText(originalTitle!);
     }
     expect(photos[0]).toBeTruthy();
     expect(photos[1]).toBeTruthy();

@@ -1,4 +1,5 @@
 import { businessCasualBraces, businessCasualBracesRole, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
+import { floralCollaredShirtId, floralSourceDescription, floralStickerDescription } from './collared-shirts-data';
 import {
   getGarment, historicalGarments, isCosplayOutfit, outfitGarmentIds, outfitKey, outfitMode, outfitOuter,
   outfitTuck, outfitUsesReference, shortSleeveColors, shortSleeveReference, type Garment, type Outfit,
@@ -68,6 +69,10 @@ const evidenceNameAliases = new Map([
 
 export function fashionEvidenceRevision(evidence: FashionEvidence): string {
   const garments = evidence.garments.map(garment => {
+    // The sticker changes display provenance, not the evidence about the shirt.
+    if (garment.id === floralCollaredShirtId && garment.detail.includes(floralStickerDescription)) {
+      return { ...garment, detail: garment.detail.replace(floralStickerDescription, floralSourceDescription) };
+    }
     const alias = evidenceNameAliases.get(garment.id);
     return alias && garment.name === alias.current ? { ...garment, name: alias.baseline } : garment;
   });

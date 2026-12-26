@@ -2,6 +2,11 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living **S275–S276** show two independent changes: Fashion Score now owns
+outfit explanations, and Grey Floral's new transparent product sticker
+retains the approved opaque original. Neither change redefines an outfit key
+or a personal rating. Previous frozen editions retain their own source dates.
+
 Living **S274** distinguishes the original garment photograph, the active
 white-contour thumbnail and the worn preview. A new product edition can
 change the picture without changing the original addition date or ratings.

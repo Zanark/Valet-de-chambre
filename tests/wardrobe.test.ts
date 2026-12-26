@@ -1229,7 +1229,9 @@ describe('complete reusable photographic outfit boards', () => {
             expect(piece.image.repositoryPath).toBe(`public/${sticker.path}`);
             expect(current.sha256).toBe(sticker.sha256);
           } else if (piece.garmentId === floralCollaredShirtId) {
-            expect(piece.image.repositoryPath).toBe('public/editorial/garments/grey-floral-collared-shirt-owner-v1.png');
+            const sticker = collaredProducts.garments.find(garment => garment.id === piece.garmentId)!.editions.outlined;
+            expect(piece.image.repositoryPath).toBe(`public/${sticker.path}`);
+            expect(current.sha256).toBe(sticker.sha256);
           }
           expectProductRaster(url, current);
           expect(current.sha256.slice(0, 12)).toBe(editorialRevision(garmentImageName(piece.garmentId)));
@@ -1491,9 +1493,8 @@ describe('realistic garment-only product assets', () => {
       const solid = solidTeeProducts.garments.find(garment => garment.id === piece.id);
       const solidRoot = 'editorial/garments/solid-oversized-v1';
       const product = graphic ?? collared;
-      const fixed = collared && 'fixedPhotograph' in collared && collared.fixedPhotograph;
       if (piece.id === floralCollaredShirtId) {
-        expect(fixed).toBe(true);
+        expect(collared).toMatchObject({ ownerSupplied: true });
         expect(collared?.editions.native).toMatchObject({ path: 'editorial/garments/grey-floral-collared-shirt-owner-v1.png',
           sha256: 'dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10', width: 864, height: 1152 });
       }
@@ -1508,7 +1509,7 @@ describe('realistic garment-only product assets', () => {
       const records = [entry, cutout, outline];
       for (const [index, kind] of (['opaque', 'transparent', 'outlined'] as const).entries()) {
         const record = records[index], directory = directories[index];
-        expectProductRaster(new URL(record.path, directory), record, (!!solid || !!collared && !fixed) && kind !== 'opaque');
+        expectProductRaster(new URL(record.path, directory), record, (!!solid || !!collared) && kind !== 'opaque');
         if (solid) {
           const edition = solid.editions[kind === 'opaque' ? 'product' : kind];
           const path = `${solidRoot}/${edition.path}`;
@@ -1526,14 +1527,10 @@ describe('realistic garment-only product assets', () => {
           expectMappedSource(record, source, manifests[index].sources, directory);
           expect(editorialPath(alias)).toBe(product.editions[kind].path);
           expect(editorialRevision(alias)).toBe(record.sha256.slice(0, 12));
-          if (fixed) {
-            expect(product.editions[kind]).toEqual(source);
-            expect(record.fixedPhotograph).toBe(true);
-          }
         }
       }
-      if (collared && !fixed) {
-        expect(collared.editions.opaque.path).toBe(`editorial/garments/${piece.id}-ironed-20261225.webp`);
+      if (collared) {
+        if (piece.id !== floralCollaredShirtId) expect(collared.editions.opaque.path).toBe(`editorial/garments/${piece.id}-ironed-20261225.webp`);
         expect(collared.editions.transparent.path).not.toBe(collared.editions.outlined.path);
       }
       if (!product && !solid) {
@@ -1565,7 +1562,7 @@ describe('realistic garment-only product assets', () => {
         expect(piece.reference.kind).toBe(graphic.limits);
       } else if (collared) {
         expect(piece.reference.kind).toContain(collared.method);
-        expect(piece.reference.kind).toContain(fixed ? 'displayed unchanged. Not sizing, fabric or worn-fit evidence.'
+        expect(piece.reference.kind).toContain(piece.id === floralCollaredShirtId ? 'original opaque PNG remains unchanged'
           : 'Not a photograph of the actual owned garment');
       } else if (piece.id === oliveRibbedShacketId) {
         expect(piece.reference.kind).toBe(oliveRibbedProductLimits);
@@ -1580,8 +1577,12 @@ describe('realistic garment-only product assets', () => {
       editions: { product: { path: 'editorial/garments/ironed-graphic-v2/van-gogh-owner-approved-6803ca.png',
         sha256: 'fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd', width: 1536, height: 1024 } },
     });
-    for (const current of manifests) {
-      expect(current.historicalEditions.filter(entry => entry.id === floralCollaredShirtId)).toEqual([]);
+    expect(manifest.historicalEditions.filter(entry => entry.id === floralCollaredShirtId)).toEqual([]);
+    for (const current of [cutouts, outlined]) {
+      expect(current.historicalEditions.filter(entry => entry.id === floralCollaredShirtId)).toEqual([
+        expect.objectContaining({ path: '../grey-floral-collared-shirt-owner-v1.png',
+          sha256: 'dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10' }),
+      ]);
     }
     for (const id of [lightGreen, ...graphicTeesContract.garmentIds,
       ...collaredProducts.garments.map(garment => garment.id).filter(id => id !== floralCollaredShirtId)]) {

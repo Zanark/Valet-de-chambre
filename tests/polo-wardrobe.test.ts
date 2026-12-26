@@ -10,7 +10,7 @@ import { fashionReviewIfAvailable } from '../src/fashion-score';
 import { initialLife, rateOutfit, todayPickCandidates, validateLife } from '../src/life';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { outfitImageCoverage } from '../src/outfit-image-coverage';
-import { outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor } from '../src/outfit-template';
+import { outfitQuickLook, outfitPreviewNotes, photographicPreviewPending, photoTemplateFor } from '../src/outfit-template';
 import { poloItems, poloOverview, poloStyleId } from '../src/polo-data';
 import poloStickers from '../src/polo-sticker-products.json' with { type: 'json' };
 import { registeredShirtBases, registeredShirtPhotoTemplateFor } from '../src/registered-shirt-construction';
@@ -100,7 +100,7 @@ describe('Oversized Polo Shirts', () => {
           expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template', family,
             sourcePhoto: row.photo, sourceSHA256: row.sha256, masks: { bottom: row.masks.bottom }, generatedImageFiles: 0 });
           expect(outfitQuickLook(recipe)).toContain(`data-template-family="${family}"`);
-          expect(outfitTemplateNote(recipe)).toContain(row.limits);
+          expect(outfitPreviewNotes(recipe).join(' ')).toContain(row.limits);
         } else {
           expect(recipe.modelPreview).toMatchObject({ status: 'polo-product-only', sourcePhoto: null });
           expect(outfitQuickLook(recipe)).not.toMatch(/<canvas|<img|oversized-polos-golf/);

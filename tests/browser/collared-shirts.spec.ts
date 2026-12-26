@@ -6,7 +6,7 @@ import products from '../../src/collared-shirts-products.json' with { type: 'jso
 import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import { registeredShirtBases } from '../../src/registered-shirt-construction';
 import { getGarment } from '../../src/wardrobe';
-import { choosePieces, click, enter, openOptions, openStyle, openTools, tool } from './viewport-helpers';
+import { choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle, openTools, tool } from './viewport-helpers';
 
 function cutoutUrl(id: string): string {
   const { path, sha256 } = products.garments.find(product => product.id === id)!.editions.outlined;
@@ -46,9 +46,9 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
       await expect(page.locator('#look-photo canvas')).toHaveCount(0);
     }
     if (topId === floralCollaredShirtId) {
-      await expect(page.locator('#current-description')).toContainText('unrolled long sleeves');
+      await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'unrolled long sleeves');
       const raster = page.locator(`#selected-look [data-selected-piece="${topId}"] img`);
-      await expect(raster).toHaveAttribute('alt', /Owner-supplied garment image/);
+      await expect(raster).toHaveAttribute('alt', /Garment cutout from the supplied product image/);
       await expect.poll(() => raster.evaluate((image: HTMLImageElement) => [image.naturalWidth, image.naturalHeight])).toEqual([864, 1152]);
     }
     await click(page, page.locator('#look-rating button.personal-rating'));
@@ -84,7 +84,7 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     await expect(page.locator('#board-grid [data-open-board]')).toHaveCount(contract.bottomIdsAtReview.length);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     await click(page, page.locator(`[data-open-board="${topId}--deep-black-carpenter-jeans--tucked"]`));
-    await expect(page.locator('#board-detail')).toContainText(/full-button|button-through|press-stud/i);
+    await expectPreviewNotes(page, page.locator('#board-score button'), /full-button|button placket|press-stud/i);
     await expect(page.locator(`#board-detail [data-board-piece="${topId}"] img`))
       .toHaveAttribute('src', cutoutUrl(topId));
     const pendingRequest = page.waitForEvent('download');
@@ -100,7 +100,7 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
       limits: expect.stringContaining(tucked.limits), retainTopPhotograph: true, generatedImageFiles: 0 }) : null);
     expect(request.modelPreview.status).toBe(tucked ? 'ready-masked-photographic-template' : 'blocked-no-qualified-full-button-base');
     expect(request.selection.pieces[0].reference.kind)
-      .toContain(topId === floralCollaredShirtId ? 'Exact owner-supplied' : 'AI-generated ironed');
+      .toContain(topId === floralCollaredShirtId ? 'exact owner-supplied' : 'AI-generated ironed');
     const reference = new URL(request.selection.pieces[0].reference.url);
     expect(reference.pathname + reference.search).toBe(cutoutUrl(topId));
     await click(page, page.locator('#board-close'));
@@ -109,13 +109,17 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     await page.locator('#download-preferences').click();
     const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
     expect(handoff.inventory.find((garment: { id: string }) => garment.id === topId).model).toBe('collared-shirt');
+    const coverage = handoff.imageCoverage.combinations.filter((entry: { garmentIds: string[] }) => entry.garmentIds[0] === topId);
+    expect(coverage.every((entry: { board: { pieces: { image: { webPath: string; revision: string } }[] } }) => {
+      const image = entry.board.pieces[0].image;
+      return `/Valet-de-chambre/${image.webPath}?v=${image.revision}` === cutoutUrl(topId);
+    })).toBe(true);
     const choices = handoff.outfitChoices.filter((choice: { outfit: { topId: string } }) => choice.outfit.topId === topId);
     expect(choices).toHaveLength(expected.length);
     expect(choices.every((choice: { fashionAssessment: { edition: string } | null }) => topId === floralCollaredShirtId
       ? choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric
       : choice.fashionAssessment?.edition === collaredShirtsEdition)).toBe(true);
-    expect(handoff.imageCoverage.combinations.filter((entry: { garmentIds: string[] }) => entry.garmentIds[0] === topId))
-      .toHaveLength(expected.length);
+    expect(coverage).toHaveLength(expected.length);
   });
 }
 
@@ -140,7 +144,7 @@ test('full-button shirt cards in Tools Spending preserve each supplied image or 
         context.getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data[3],
       ];
     });
-    expect(alpha).toEqual(topId === floralCollaredShirtId ? [255, 255] : [0, 255]);
+    expect(alpha).toEqual([0, 255]);
   }
 });
 

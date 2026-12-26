@@ -1,0 +1,21 @@
+# Move outfit preview explanations into Fashion Score
+
+Status: DONE
+Milestone: Outfit previews stay concise; Fashion Score opens the explanation for the exact choice.
+Dependencies: Exact outfit and board recipe keys, existing photographic routes, and the authored Fashion Score rubric.
+Purpose: Keep outfit names, photos and boards easy to browse without losing styling rationale, construction notes or approximation disclosures.
+Tasks:
+- [x] Move preview and recommendation prose into a shared Fashion Score window.
+- [x] Keep valid pending assessments and board-only selections readable without inventing a score.
+- [x] Verify the reported graphic layer, exact hems/sleeves, keyboard focus and media failures on desktop and narrow screens.
+- [x] Qualify the source and record the release separately from local verification.
+Acceptance criteria:
+- Names, garment references, score values, personal ratings and failure notices remain visible where applicable.
+- Opening Fashion Score shows the selected composition's explanation without changing the active outfit or saving data.
+- A missing score is distinct from a missing photograph and from a board-only combination. Closing the dialog returns focus to its trigger.
+Completion evidence: The exact layered Graphic Tee, pending Polo's independent hems, checked shacket sleeve choice and board-only path were exercised in Edge. The score opens by keyboard, returns focus, and keeps Close visible while notes scroll. The frozen production build, 270 curated domain cases and 53 final targeted Edge cases passed. Existing scores, model images and ratings were not changed. Deployment receipt and live verification are separate.
+Completion log:
+- 2026-12-26 - Verified the layered caption contains the name only; exact preview notes and styling explanations are in the dialog. Retained editorial and template failures still appear at the preview.
+- 2026-12-26T21:35:07.560+05:30 - The owner asked to remove the explanation under outfit names and show it only when Fashion Score is opened.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/168

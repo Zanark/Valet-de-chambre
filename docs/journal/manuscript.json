@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v256-collection-quality-recovery",
+  "edition": "v258-fashion-score-and-floral-sticker",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T21:23:11.9022049+05:30",
-  "scopeNote": "Living source records the Collection chronology, thumbnail and worn-preview repair through integrated production browser checks. Older entries retain their evidence cutoffs. No new frozen PDF, owner appearance acceptance or public deployment is implied.",
+  "cutoff": "2026-12-26T22:37:31.5517907+05:30",
+  "scopeNote": "Living source records the Collection repair, the decision to move outfit explanations into Fashion Score, and the Grey floral sticker correction. Older entries retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "grey-floral-sticker",
+      "path": "TODO/170_GREY_FLORAL_STICKER.todo",
+      "description": "Grey Floral source preservation, native sticker review and exact Collection routes."
+    },
+    {
+      "id": "fashion-score-preview-details",
+      "path": "TODO/169_FASHION_SCORE_PREVIEW_DETAILS.todo",
+      "description": "Owner's preview-copy correction, exact variant routing and qualification evidence."
+    },
     {
       "id": "collection-quality-recovery",
       "path": "TODO/168_COLLECTION_QUALITY_RECOVERY.todo",
@@ -3248,6 +3258,34 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-grey-floral-sticker",
+      "when": "2026-12-26T22:07:15.105+05:30",
+      "heading": "The last rectangle was intentional until it wasn't",
+      "paragraphs": [
+        "The Grey floral shirt was still floating inside a pale rectangle. Early on, keeping the owner-supplied picture intact meant keeping its studio background too. The latest screenshot made the new choice clear: the Grey floral shirt should sit beside the other garments as a white-edged sticker.",
+        "The original high-resolution image still held what made the shirt recognizable: the upright flowers, fine fabric pattern, pointed collar and dark buttons. There was no need to repaint it. The new cutout removed the studio backdrop and floor shadow. The first outline crowded the narrow spaces where the sleeves almost meet the body, so the perimeter was tapered there before checking the actual product on light and dark.",
+        "The same shirt is still available with both hems and the same denim partners. It now has two product files for two jobs: the untouched original for reference, and the sticker the wardrobe displays. The change does not ask the score to judge a different shirt."
+      ],
+      "evidence": [{"sourceId": "grey-floral-sticker", "locator": "Owner correction, original PNG hash and exact native/card sticker review"}],
+      "capabilities": [
+        {"state": "verified", "text": "The native sticker passes the Collection raster gate. Interior RGB matches the source, both sleeve openings are transparent, and the original PNG remains unchanged."}
+      ]
+    },
+    {
+      "id": "vdc-fashion-score-preview-details",
+      "when": "2026-12-26T21:35:07.560+05:30",
+      "heading": "Let the outfit speak first",
+      "paragraphs": [
+        "The layered Berserk preview finally showed the red sleeves under the printed tee. Then the caption explained practically everything about the photograph: the base, the mask, the print transfer, the retained fabric and the rule for future artwork. The owner wanted to browse outfits, not read an explanation beneath each name.",
+        "The owner pointed to the place for that information: the Fashion Score window. Moving the words exposed a problem that simply hiding them wouldn't solve. Forest Polo could have a useful preview and no published assessment. A possible layer could have a board but no selectable outfit at all. Both needed a way to read the notes without presenting a number the app didn't have.",
+        "The preview now keeps its name, image and applicable buttons. Fashion Score opens the explanation for the exact choice, whether that is the untucked Polo on the right of Compare or a rolled shacket sleeve still being browsed in Styles. A photograph that doesn't load still says so in the preview; the notes aren't where someone should have to go to find out what broke."
+      ],
+      "evidence": [{"sourceId": "fashion-score-preview-details", "locator": "Owner's caption correction and exact-variant acceptance criteria"}],
+      "capabilities": [
+        {"state": "verified", "text": "Preview and styling notes are reachable through Fashion Score without adding artwork, authored scores or personal ratings. Exact pending-hem, sleeve and keyboard checks passed locally."}
+      ]
+    },
     {
       "id": "vdc-collection-quality-recovery",
       "when": "2026-12-26T19:29:42.234+05:30",

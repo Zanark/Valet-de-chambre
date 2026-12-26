@@ -112,6 +112,18 @@ the ordered pieces nor their rating key. The preference handoff records a draft
 under `session.wardrobe.styleLooks`; durable saves and ratings retain their
 original keys.
 
+The score window follows the choice where it was opened, not the outfit on
+The Look. A Styles draft passes its own outfit key and sleeve presentation.
+Compare and All outfits can also pass a board recipe key. The window looks
+up the authored score independently and can explain a preview when the
+assessment is pending. A prospective board has no selectable outfit key
+at all; it gets notes and no number. Neither path writes a saved outfit
+or a personal rating. [S275]
+
+**Changed condition:** Switch only the right Compare side to untucked and
+open its score. Expect the untucked details, even if the left side and
+The Look are still tucked. Escape returns focus to the right score button.
+
 **Worked example: Garuda.** Selecting it with no inner and Black cargo jeans
 has the key `garuda-graphic-tee--black-cargos`. Add the white crew and the key
 becomes `white-tee--black-cargos--owned-garuda-graphic-tee`. The same product

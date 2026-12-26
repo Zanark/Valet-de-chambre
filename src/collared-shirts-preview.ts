@@ -1,6 +1,7 @@
 import contract from './collared-shirts-contract.json' with { type: 'json' };
 import { collaredShirtIds, floralCollaredShirtId } from './collared-shirts-data';
 import { registeredShirtPhotoTemplateFor, type ShirtPreviewRecipe } from './registered-shirt-construction';
+import products from './collared-shirts-products.json' with { type: 'json' };
 
 export function fullButtonCollaredPreviewPending(recipe: ShirtPreviewRecipe): boolean {
   return !recipe.images && collaredShirtIds.includes(recipe.garmentIds[0]) && !registeredShirtPhotoTemplateFor(recipe);
@@ -26,8 +27,9 @@ export function fullButtonCollaredPreviewMetadata(recipe: ShirtPreviewRecipe) {
   } : null;
 }
 
+const floralProduct = products.garments.find(product => product.id === floralCollaredShirtId)!;
 export function collaredShirtProductReferenceKind(id: string): string {
   return id === floralCollaredShirtId
-    ? 'Exact owner-supplied garment-only product reference, displayed unchanged. Not sizing, fabric or worn-fit evidence.'
+    ? `${floralProduct.method}. ${floralProduct.limits}`
     : 'Copilot-reviewed AI-generated ironed garment-only product approximation; colour, collar, fabric and geometry remain approximate. Not a photograph of the actual owned garment or a worn-fit photograph.';
 }

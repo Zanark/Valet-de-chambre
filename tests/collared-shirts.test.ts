@@ -70,7 +70,7 @@ describe('full-button Business Casual integration', () => {
       expect(route).toBe(`garments/outlined/${product.id}`);
       expect(editorialPath(route)).toBe(outlined.path);
       expect(editorialRevision(route)).toBe(outlined.sha256.slice(0, 12));
-      const historical = `garments/${product.id}-${product.revision}`;
+      const historical = `garments/${opaque.path.split('/').at(-1)!.replace(/\.[^.]+$/, '')}`;
       expect(editorialPath(historical)).toBe(opaque.path);
       expect(editorialRevision(historical)).toBe(opaque.sha256.slice(0, 12));
       const source = editorialAsset(route);
@@ -100,7 +100,7 @@ describe('full-button Business Casual integration', () => {
         sourcePhoto: row.photo, sourceSHA256: row.sha256, masks: { bottom: row.masks.bottom }, generatedImageFiles: 0 }) : null);
       if (topId === floralCollaredShirtId) {
         expect(request.assessment).toEqual(fashionReviewIfAvailable(look));
-        expect(request.selection.pieces[0].reference.kind).toContain('Exact owner-supplied');
+        expect(request.selection.pieces[0].reference.kind).toContain('exact owner-supplied');
       } else {
         expect(request.assessment?.edition).toBe(collaredShirtsEdition);
         expect(request.selection.pieces[0].reference.kind).toContain('AI-generated ironed');

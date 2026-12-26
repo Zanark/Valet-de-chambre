@@ -1120,6 +1120,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVSmnU",
       "bodyHash": "43b92a351528aeea6e66db1e79c828f0e76faddcede56f2d9d55b32bfb14d91f",
       "status": "In Progress"
+    },
+    "169_FASHION_SCORE_PREVIEW_DETAILS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/168",
+      "number": 168,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVUC44",
+      "bodyHash": "5625a9909ae3e3ed33d3368f0eb3872a68e1c4dde844a07a8d1e37e38c1da9a2",
+      "status": "Done"
+    },
+    "170_GREY_FLORAL_STICKER.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/169",
+      "number": 169,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVUPJE",
+      "bodyHash": "51c572ed529db2086e61442b44ba1138fe91b1e9dd1b20ff15c4a62e7f589250",
+      "status": "Done"
     }
   },
   "project": {

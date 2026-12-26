@@ -45,7 +45,7 @@ test('legacy conflicting hem ratings remain reviewed and intact, and a board-onl
     await click(page, page.getByRole('button', { name: 'More combinations', exact: true }));
   }
   const card = page.locator('[data-combination="red-tee--white-half-sleeve--black-cargos"]');
-  await expect(card.locator('.combination-placeholder')).toContainText('Outfit image not created');
+  await expect(card.locator('.combination-placeholder')).toHaveText('Dedicated outfit image not created');
   await expect(card.locator('.outfit-board img')).toHaveCount(3);
   await select(page, card.locator('[name=rating]'), '4');
   await click(page, card.getByRole('button', { name: 'Save rating' }));

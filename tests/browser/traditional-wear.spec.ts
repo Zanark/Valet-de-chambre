@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { outfitCatalogue, type OutfitVariant } from '../../src/outfit-catalogue';
 import { photoTemplateFor, photographicPreviewPending } from '../../src/outfit-template';
 import { traditionalStyleId } from '../../src/traditional-wear-data';
-import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openStyle, screen, tool } from './viewport-helpers';
+import { boardCard, click, enter, expectedOutlinedProduct, expectPreviewNotes, openOptions, openStyle, screen, tool } from './viewport-helpers';
 
 const choices = [
   ['black-kurta', 'Black Kurta', ['black-kurta-pajama']],
@@ -156,7 +156,8 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
       await expectRenderedMasks(look.locator('[data-template-key]'), base);
     } else {
       await expect(look.locator('[data-board-piece]')).toHaveCount(2);
-      await expect(page.locator('#look-preview-context')).toContainText('No registered model preview for this exact pair');
+      await expect(look.getByRole('status')).toContainText('Model preview unavailable');
+      await expectPreviewNotes(page, page.locator('#look-rating button.fashion-score'), 'No registered model preview for this exact pair');
     }
     for (const pieceId of [id, bottoms[0]]) {
       const image = page.locator(`#selected-look [data-selected-piece="${pieceId}"] img`);
@@ -188,7 +189,7 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
       await page.getByRole('button', { name: 'Compare', exact: true }).click();
       await page.locator('#compare-left').selectOption(recipe.key);
       await expectPreview(page.locator('#compare-left-result'), recipe);
-      await expect(page.locator('#compare-left-copy')).toContainText(compareStyling[id]);
+      await expectPreviewNotes(page, page.locator('#compare-left-copy button'), compareStyling[id]);
       await page.locator('#compare-display').selectOption('board');
       await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
     });

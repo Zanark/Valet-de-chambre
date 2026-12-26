@@ -101,5 +101,9 @@ interiors; previous product files remain at their original URLs. The
 [source-bound candidate checks](../TODO/157_WHITE_STICKER_CORRECTIONS.todo)
 do not establish public delivery or owner appearance approval.
 
-The Grey floral collared shirt is separate: retain the exact owner-supplied
-opaque image, including its background. Do not cut it out or add an outline.
+The Grey floral collared shirt initially retained the opaque source. The
+owner later asked for the same transparent treatment as the other shirts.
+The active 864 × 1152 sticker removes the studio backdrop and shadow, preserves
+the source shirt's floral pixels and leaves real openings around the sleeves.
+The original PNG and URL remain unchanged. [TODO170](../TODO/170_GREY_FLORAL_STICKER.todo)
+records the exact review and routing. The existing worn templates are unchanged.

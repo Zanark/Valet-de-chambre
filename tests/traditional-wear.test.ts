@@ -9,7 +9,7 @@ import { fashionReviewIfAvailable } from '../src/fashion-score';
 import { assessPurchase, initialLife, rateOutfit, todayPickCandidates, validateLife } from '../src/life';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { outfitImageCoverage } from '../src/outfit-image-coverage';
-import { outfitQuickLook, outfitTemplateNote, photographicPreviewPending, photoTemplateFor } from '../src/outfit-template';
+import { outfitQuickLook, outfitPreviewNotes, photographicPreviewPending, photoTemplateFor } from '../src/outfit-template';
 import { preferenceExport } from '../src/preferences-export';
 import { initialPreferences } from '../src/storage';
 import { changeStyleLook, initialStyleLook, styleOptions } from '../src/style-selection';
@@ -105,7 +105,8 @@ describe('Indian Traditional Wear', () => {
       if (!hasTemplate(recipe.garmentIds)) {
         expect(recipe.modelPreview).toMatchObject({ status: 'traditional-product-only', sourcePhoto: null });
         expect(photographicPreviewPending(recipe)).toBe(true);
-        expect(art).toContain('No registered model preview for this exact pair');
+        expect(art).toContain('Model preview unavailable');
+        expect(outfitPreviewNotes(recipe).join(' ')).toContain('No registered model preview for this exact pair');
         expect(art).not.toContain('<canvas');
         expect(() => photoTemplateFor(recipe)).toThrow('No qualified worn traditional preview');
         continue;
@@ -131,8 +132,8 @@ describe('Indian Traditional Wear', () => {
       });
       expect(art).toContain(`<canvas width="${base.width}" height="${base.height}"`);
       expect(art).toContain('Photographic preview unavailable.');
-      expect(outfitTemplateNote(recipe)).toContain(styling.direction);
-      expect(outfitTemplateNote(recipe)).toMatch(/approximat/i);
+      expect(outfitPreviewNotes(recipe).join(' ')).toContain(styling.direction);
+      expect(outfitPreviewNotes(recipe).join(' ')).toMatch(/approximat/i);
       expect(() => photoTemplateFor({ ...recipe, hem: 'tucked' })).toThrow('No qualified worn traditional preview');
       expect(() => photoTemplateFor({ ...recipe, garmentIds: [...recipe.garmentIds].reverse() })).toThrow('No qualified worn traditional preview');
     }
