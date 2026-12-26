@@ -3,10 +3,23 @@ import { readFile } from 'node:fs/promises';
 import { wardrobe } from '../../src/wardrobe';
 import { initialLife } from '../../src/life';
 import { garmentCollectionType } from '../../src/collection-filters';
+import { publishedSpending } from '../../src/published-spending';
 import { bounds, click, enter, openOptions, openTools, screen, setTheme, tool } from './viewport-helpers';
 import { privateState, readStored, restorePrivate } from './private-fixtures';
 
+const toPaise = (amount: number) => Math.round(amount * 100);
+const formatCurrency = (paise: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(paise / 100);
+
 test('spending tags persist, distinguish zero and unknown, and disclose existing subcategory totals without shopping requests', async ({ page }) => {
+  const [first, second] = wardrobe.map(garment => garment.id);
+  const unknown = wardrobe.find(({ id }) => id !== first && id !== second && publishedSpending[id]?.amountInr === undefined)!;
+  const defaults = Object.values(publishedSpending).flatMap(tag => tag.amountInr === undefined ? [] : [tag.amountInr]);
+  const initialTotal = defaults.reduce((paise, amount) => paise + toPaise(amount), 0);
+  const initialCount = defaults.length;
+  const firstDefault = publishedSpending[first]?.amountInr;
+  const secondDefault = publishedSpending[second]?.amountInr;
+  const updatedTotal = initialTotal + 189050 - toPaise(firstDefault ?? 0) - toPaise(secondDefault ?? 0);
+  const updatedCount = initialCount + Number(firstDefault === undefined) + Number(secondDefault === undefined);
   const shoppingRequests: string[] = [];
   page.on('request', request => { if (request.url().includes('independent-shop.example')) shoppingRequests.push(request.url()); });
   await openTools(page);
@@ -15,25 +28,24 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   await tool(page, 'spending');
   await page.locator('#spending-owned').focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#spending-dialog')).toBeVisible();
-  await expect(page.locator('#spending-breakdown')).toContainText(`${wardrobe.length} unknown`);
+  await expect(page.locator('#spending-breakdown')).toContainText(`${wardrobe.length - initialCount} unknown`);
   await page.getByRole('button', { name: 'Tag garment spending', exact: true }).click();
   await expect(page.locator('#spending-amount')).toBeFocused();
   await page.locator('#spending-amount').fill('1890.50');
   await page.locator('#spending-url').fill('https://independent-shop.example/p?size=L&colour=black#info');
   await page.locator('#spending-save').click();
   await expect(page.locator('.tool-message')).toContainText('in this browser');
-  const first = wardrobe[0].id;
   expect((await privateState(page)).garmentSpending[first]).toEqual({
     amountInr: 1890.5, shoppingUrl: 'https://independent-shop.example/p?size=L&colour=black#info',
   });
   await expect(page.locator('#spending-save')).toBeFocused();
-  await click(page, page.locator(`[data-action=tag-spending][data-id="${wardrobe[1].id}"]`));
-  await expect(page.locator('#spending-amount')).toHaveValue('');
+  await click(page, page.locator(`[data-action=tag-spending][data-id="${second}"]`));
+  await expect(page.locator('#spending-amount')).toHaveValue(String(secondDefault ?? ''));
   await page.locator('#spending-amount').fill('0'); await page.locator('#spending-save').click();
-  await expect(page.locator('.spending-progress')).toContainText('2 of');
-  await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText('₹1,890.50');
+  await expect(page.locator('.spending-progress')).toContainText(`${updatedCount} of`);
+  await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText(formatCurrency(updatedTotal));
   await click(page, page.locator('#spending-overview'));
-  await expect(page.locator('#spending-breakdown')).toContainText('2 costs recorded');
+  await expect(page.locator('#spending-breakdown')).toContainText(`${updatedCount} costs recorded`);
   await expect(page.locator('#spending-breakdown [data-spending-category]')).toHaveCount(new Set(wardrobe.map(garmentCollectionType)).size);
   await page.keyboard.press('Escape');
   await expect(page.locator('#spending-overview')).toBeFocused();
@@ -44,11 +56,13 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   await click(page, page.locator('#spending-overview'));
   await page.getByRole('button', { name: 'Tag garment spending', exact: true }).click();
   await expect(page.locator('#spending-amount')).toHaveValue('1890.5');
-  await expect(page.locator(`[data-spending-piece="${wardrobe[1].id}"]`)).toContainText('₹0.00');
-  await expect(page.locator(`[data-spending-piece="${wardrobe[2].id}"]`)).toContainText('Cost unknown');
+  await expect(page.locator(`[data-spending-piece="${second}"]`)).toContainText(formatCurrency(0));
+  await expect(page.locator(`[data-spending-piece="${unknown.id}"]`)).toContainText('Cost unknown');
   await expect(page.locator(`[data-spending-piece="${first}"] a`)).toHaveAttribute('rel', 'noopener noreferrer');
   await page.locator('#spending-amount').fill(''); await page.locator('#spending-save').click();
-  await expect(page.locator('.spending-progress')).toContainText('1 of');
+  await expect(page.locator('.spending-progress')).toContainText(`${updatedCount - Number(firstDefault === undefined)} of`);
+  await expect(page.locator(`[data-spending-piece="${first}"]`))
+    .toContainText(firstDefault === undefined ? 'Cost unknown' : formatCurrency(toPaise(firstDefault)));
   expect((await privateState(page)).garmentSpending[first]).not.toHaveProperty('amountInr');
   await page.locator('#spending-url').fill(''); await page.locator('#spending-save').click();
   await expect.poll(async () => (await privateState(page)).garmentSpending[first]).toBeUndefined();
@@ -201,7 +215,10 @@ test('import prices and shopping links without replacing other private data', as
   await openTools(page);
   await tool(page, 'spending');
   await expect(page.locator('[data-spending-piece="sand-tee"] a')).toHaveAttribute('href', shoppingUrl);
-  await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText('₹25.00');
+  const untouchedDefaults = Object.entries(publishedSpending)
+    .filter(([id]) => !Object.hasOwn(after.garmentSpending, id))
+    .reduce((paise, [, tag]) => paise + toPaise(tag.amountInr ?? 0), 0);
+  await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText(formatCurrency(untouchedDefaults + 2500));
   expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toEqual(preferences);
   expect(requests).toEqual([]);
 });

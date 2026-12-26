@@ -116,16 +116,21 @@ test('failed comparison images stay explicit and garment boards remain available
 });
 
 test('two comparison columns and all controls remain reachable on narrow and short screens in both themes', async ({ page }) => {
+  const viewports = [{ width: 1440, height: 900 }, { width: 320, height: 568 }, { width: 844, height: 390 }];
+  await page.setViewportSize(viewports[0]);
   await page.goto('./'); await enter(page);
   await page.locator('button[data-panel=compare]').click();
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
-    await page.setViewportSize(viewport);
-    for (const theme of ['light', 'dark'] as const) {
-      await setTheme(page, theme);
+  // Settle each palette once, reusing the last viewport to start the next pass.
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
+    for (const viewport of theme === 'light' ? viewports : [...viewports].reverse()) {
+      const current = page.viewportSize();
+      if (current?.width !== viewport.width || current?.height !== viewport.height) await page.setViewportSize(viewport);
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       for (const display of ['preview', 'editorial', 'board']) {
         await page.locator('#compare-display').selectOption(display);
-        const left = (await page.locator('[data-compare-side=left]').boundingBox())!;
-        const right = (await page.locator('[data-compare-side=right]').boundingBox())!;
+        const [left, right] = await Promise.all(['left', 'right'].map(async side =>
+          (await page.locator(`[data-compare-side=${side}]`).boundingBox())!));
         expect(left.x + left.width).toBeLessThanOrEqual(right.x);
         expect(left.y).toBeCloseTo(right.y);
         expect(right.x + right.width).toBeLessThanOrEqual(viewport.width);

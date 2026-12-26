@@ -22,19 +22,35 @@ export function generatedEntriesSource(entries, previous) {
   if (!declaration || !ts.isArrayLiteralExpression(declaration.initializer)) {
     fail('Expected the generated inventory array; refusing to discard authored entries.');
   }
-  const elements = declaration.initializer.elements;
-  if (elements.some(node => !ts.isObjectLiteralExpression(node) && !ts.isSpreadElement(node))) {
-    fail('Unsupported generated inventory element; refusing to discard authored entries.');
+  const imports = source.statements.filter(ts.isImportDeclaration);
+  const localEntries = new Set(imports.flatMap(({ importClause, moduleSpecifier }) => {
+    const bindings = importClause?.namedBindings;
+    if (!bindings || importClause.isTypeOnly || !ts.isNamedImports(bindings)
+      || !ts.isStringLiteral(moduleSpecifier) || !moduleSpecifier.text.startsWith('./')
+      || moduleSpecifier.text.split(/[\\/]/).includes('..')) return [];
+    return bindings.elements.filter(binding => !binding.isTypeOnly).map(binding => binding.name.text);
+  }));
+  const rows = [];
+  let packageIndex;
+  for (const node of declaration.initializer.elements) {
+    if (ts.isObjectLiteralExpression(node)) {
+      packageIndex ??= rows.length;
+      continue;
+    }
+    const binding = ts.isSpreadElement(node) ? node.expression : node;
+    if (!ts.isIdentifier(binding) || !localEntries.has(binding.text)) {
+      fail('Unsupported generated inventory element; refusing to discard authored entries.');
+    }
+    rows.push(`  ${node.getText(source)}`);
   }
-  const imports = source.statements.filter(ts.isImportDeclaration).map(node => node.getText(source)).join('\n');
-  const authored = elements.filter(ts.isSpreadElement).map(node => `  ${node.getText(source)},\n`).join('');
   const projected = entries.map(({ garment, compositions }) => {
     const pendingRecommendations = Object.fromEntries(Object.entries(compositions)
       .filter(([, row]) => row.assessment === null).map(([key, row]) => [key, row.recommendation]));
     return { garment, compositions: Object.fromEntries(Object.entries(compositions).filter(([, row]) => row.assessment !== null)),
       ...(Object.keys(pendingRecommendations).length ? { pendingRecommendations } : {}) };
   });
-  return `${imports}\n\nexport const onboardedEntries: OnboardedEntry[] = [\n${authored}${JSON.stringify(projected, null, 2).slice(2, -2)}\n];\n`;
+  if (projected.length) rows.splice(packageIndex ?? rows.length, 0, JSON.stringify(projected, null, 2).slice(2, -2));
+  return `${imports.map(node => node.getText(source)).join('\n')}\n\nexport const onboardedEntries: OnboardedEntry[] = [\n${rows.map(row => `${row},\n`).join('')}];\n`;
 }
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hashPattern = /^[a-f0-9]{64}$/;

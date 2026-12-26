@@ -73,9 +73,18 @@ test('actual no-host browser collection keeps legacy registry goldens separate f
   assert.equal(collected.filter(spec => generic(spec) && matches(spec, legacy)).length, 2);
   assert.equal(collected.filter(spec => generic(spec) && ids.some(id => matches(spec, id))).length, 0);
   const dedicated = collected.filter(spec => !generic(spec) && ids.some(id => matches(spec, id)));
-  assert.equal(dedicated.length, 31);
-  assert.equal(dedicated.filter(spec => matches(spec, 'sand-cargo-joggers')).length, 4);
-  for (const id of ids) assert.ok(dedicated.some(spec => matches(spec, id)), `Missing dedicated ${id} browser cases.`);
+  assert.deepEqual(Object.fromEntries(ids.map(id => [id, dedicated.filter(spec => matches(spec, id)).length])), {
+    'deep-black-straight-jeans': 2,
+    'sand-cargo-joggers': 6,
+    'deep-black-carpenter-jeans': 4,
+    'black-white-checked-collared-shirt': 3,
+    'washed-blue-snap-collared-shirt': 3,
+    'berserk-red-graphic-tee': 3,
+    'chainsaw-white-graphic-tee': 3,
+    'berserk-monochrome-graphic-tee': 3,
+    'green-red-lineart-graphic-tee': 3,
+    'van-gogh-skull-graphic-tee': 3,
+  });
 });
 
 test('frozen site rejects changed bytes, missing files, wrong source, wrong scope and private output', () => {
@@ -119,9 +128,10 @@ test('test-only dispatch and shared job have no Pages, source-write, secrets or 
 });
 
 test('reviewed publication is explicit, serialized and uses the source-bound artifact without rebuilding or pushing', () => {
-  const value = readFileSync(join(process.cwd(), '.github', 'workflows', 'qualify-reviewed-additions.yml'), 'utf8');
+  const value = readFileSync(join(process.cwd(), '.github', 'workflows', 'qualify-reviewed-additions.yml'), 'utf8').replace(/\r\n/g, '\n');
   assert.match(value, /default: false/);
-  assert.match(value, /group: wardrobe-pages/);
+  assert.ok(value.includes("concurrency:\n  group: ${{ inputs.publish == true && 'wardrobe-pages' || format('reviewed-additions-{0}', github.run_id) }}\n  cancel-in-progress: false"),
+    'Only publishing requests may share the Pages group.');
   assert.match(value, /uses: \.\/\.github\/workflows\/garment-test-job\.yml/);
   assert.match(value, /needs: \[plan, qualify\]/);
   assert.match(value, /needs: \[plan, artifact\]/);

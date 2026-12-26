@@ -85,7 +85,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           & "$env:SystemRoot\System32\tar.exe" -xf "$env:RUNNER_TEMP\website-dist\artifact.tar" -C dist
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e -- --grep-invert '@local-visual-audit' --shard=${{ matrix.shard }}/8 --reporter=line,json
+      - run: npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit' --shard=${{ matrix.shard }}/8 --reporter=line,json
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/shard-${{ matrix.shard }}.json
       - name: Retain this shard's timings and failure evidence

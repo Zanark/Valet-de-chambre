@@ -874,11 +874,14 @@ for (const [index, viewport] of [
     expect([...seen]).toEqual(garmentIds);
     await page.locator('#garments .garment-card').last().scrollIntoViewIfNeeded();
     expect(await page.locator('#garments').evaluate(node => node.scrollTop)).toBeGreaterThan(0);
-    expect(await page.locator('.filters button').first().evaluate(node =>
-      Number.parseFloat(getComputedStyle(node).fontSize))).toBe(12);
+    const filters = page.getByRole('group', { name: 'Filter garments' }).getByRole('button');
+    await expect(filters).toHaveCount(4);
+    for (const filter of await filters.all()) {
+      await expect(filter).toHaveCSS('font-size', '12px');
+      expect((await filter.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    }
     expect(await page.locator('#search').evaluate(node =>
       Number.parseFloat(getComputedStyle(node).fontSize))).toBe(14);
-    expect((await page.locator('.filters button').first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
     expect((await page.locator('.wardrobe .search').boundingBox())!.height).toBeGreaterThanOrEqual(48);
   });
   }

@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: wardrobe-pages
+  group: ${{ (github.event_name == 'push' || inputs.publish == true) && 'wardrobe-pages' || format('clothing-qualification-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:

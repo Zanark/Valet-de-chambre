@@ -22,10 +22,11 @@ test('an added tool or unreviewed route cannot silently receive invented instruc
 });
 
 test('the separate Action prepares and tests a source-bound artifact without publication authority', () => {
-  const workflow = readFileSync(new URL('../.github/workflows/tutorial.yml', import.meta.url), 'utf8');
+  const workflow = readFileSync(new URL('../.github/workflows/tutorial.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   for (const command of ['npm run test:tutorial', 'npm run tutorial:prepare', 'npm run build', 'npm run test:e2e -- tutorial.spec.ts']) assert.ok(workflow.includes(command));
   assert.match(workflow, /contents: read/);
-  assert.match(workflow, /workflow_dispatch:/);
-  assert.match(workflow, /'src\/\*\*'/);
+  assert.match(workflow, /^on:\n  workflow_dispatch:\n\npermissions:/m);
+  assert.match(workflow, /if: always\(\) && steps\.guide\.outcome == 'success'/);
+  assert.match(workflow, /path: \|\n\s+\.local\/tutorial-package\/tutorial\.json\n\s+\.local\/tutorial-package\/tutorial\.html\n\s+test-results\n\s+include-hidden-files: true\n\s+if-no-files-found: error/);
   assert.doesNotMatch(workflow, /pull_request_target|contents: write|secrets\.|deploy-pages|git push|continue-on-error/);
 });

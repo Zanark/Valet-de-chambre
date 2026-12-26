@@ -64,9 +64,9 @@ Git blob map, exact authored composition maps from the closed installed modules
 all product edition paths/SHA-256 hashes. Git blob identities avoid treating
 Windows CRLF checkout conversion as a source change; staged, unstaged and
 untracked application inputs block the snapshot until its source is committed.
-Both shirts and Graphic Tees explicitly
-retain their unavailable photographic-preview status; boards and metadata do
-not invent qualified full-button or print-preserving models.
+The two collared shirts still have no qualified full-button photographic base.
+Graphic Tee previews use registered print-preserving templates on sources that
+contain them; historical packets retain the preview state they actually reviewed.
 
 After real native-product review, fill the actual preparing session UUID,
 each garment's `ownership.<id>.confirmed=true` and explicit `evidence`,
@@ -90,8 +90,11 @@ selected IDs, review-manifest SHA and the complete distribution hashes while
 verifies every file and the selected reviewed products **without rebuilding**.
 Remote main is checked at admission, before uploading the Pages artifact and
 immediately before deployment. Any drift blocks publication and requires
-qualification against the new source. The shared `wardrobe-pages` concurrency
-group preserves Website/onboarding publication serialization.
+qualification against the new source. Publishing runs use the shared
+`wardrobe-pages` concurrency group. Manual `publish=false` runs use their own
+run-ID groups so they neither wait behind nor replace a pending publisher.
+An older exact review packet can only qualify its unchanged source with
+`publish=false`; it is not review evidence for newer committed inputs.
 
 ### Dispatch and deferred checks
 
@@ -282,8 +285,10 @@ added; other tops/new joggers remain outside this first style edit, not declared
 universally incompatible. Products retain final2+1 cargo pockets and baggy
 ankles; the owner chose a normal standing preview instead of breakdance.
 
-Website updates and Add clothing are separately qualified workflows, but share
-the `wardrobe-pages` concurrency group to serialize publication/deployment.
+Website updates and Add clothing are separately qualified workflows. Clothing
+pushes, explicit publishing dispatches and recovery share `wardrobe-pages` with
+Website deployment. Manual Clothing runs with `publish=false` use their own
+run-ID groups.
 Website releases now exclude `@local-visual-audit`: two native wallpaper
 captures and one uniform-material styling check. Run `npm run test:visual`
 locally; default `npm run test:e2e` still includes them. All other release checks,
@@ -396,7 +401,8 @@ The workflow uses Node22, Python3.12 and pinned onboarding dependencies:
    after source publication. It does not rely on an Actions-token push to
    trigger another Pages workflow.
 
-All runs share noncancelling `wardrobe-pages` concurrency. Public-safe package,
+Publishing runs share `wardrobe-pages` without cancelling running jobs.
+GitHub can still replace a pending run in that group. Public-safe package,
 validation and publication artifacts retain seven days, including partial
 failure diagnostics where available. `.local` is never deployed. A stale
 main requires fresh planning/preparation/review/qualification; never force.

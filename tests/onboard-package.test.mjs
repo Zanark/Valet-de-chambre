@@ -192,20 +192,26 @@ test('owned inventory follows authored spreads and refreshes changed dependencie
   assert(current.some(item => item.model === 'sweatshirt'));
 });
 
-test('regenerating package inventory preserves authored imports and spreads without retaining stale package rows', () => {
+test('regenerating package inventory preserves authored imports, spreads and singletons but rejects unknown entries', () => {
   const previous = `import type { OnboardedEntry } from './garment-onboarding';
-import { namedEntries } from './named-data';
+import { namedEntries, namedEntry as authoredEntry } from './named-data';
 export const onboardedEntries: OnboardedEntry[] = [
   ...namedEntries,
-  { garment: { id: 'old-package' }, compositions: {} }
+  { garment: { id: 'old-package' }, compositions: {} },
+  authoredEntry,
 ];`;
   const result = generatedEntriesSource([{ garment: { id: 'new-package' }, compositions: {} }], previous);
-  assert.match(result, /import \{ namedEntries \} from '\.\/named-data';/);
-  assert.match(result, /\.\.\.namedEntries,/);
+  assert.match(result, /import \{ namedEntries, namedEntry as authoredEntry \} from '\.\/named-data';/);
+  assert.match(result, /^  \.\.\.namedEntries,/m);
   assert.match(result, /"id": "new-package"/);
+  assert.match(result, /\n  authoredEntry,\n\];/);
   assert.doesNotMatch(result, /old-package/);
   assert.throws(() => generatedEntriesSource([], 'export const onboardedEntries = loadEntries();'),
     /refusing to discard authored entries/);
+  for (const entry of ['...unknownEntries', '...namedEntries.slice()', '...OnboardedEntry', 'unknownEntry']) {
+    assert.throws(() => generatedEntriesSource([], previous.replace('...namedEntries', entry)),
+      /Unsupported generated inventory element; refusing to discard authored entries/, entry);
+  }
 });
 
 test('Hoodie Fever closes the eight-request dependency set and agrees on all sixteen exact pairs', () => {
@@ -242,8 +248,18 @@ test('a later manual hoodie neither expands the reviewed Actions batch nor disap
   assert.doesNotThrow(() => validateBatch(original, preHoodieInventory.filter(garment => garment.id !== manual.id)));
   const source = readFileSync(new URL('../src/onboarded-garments.generated.ts', import.meta.url), 'utf8');
   const regenerated = generatedEntriesSource([], source);
-  assert.match(regenerated, /import \{ darkBrownHoodieEntries \} from '\.\/dark-brown-hoodie-data';/);
-  assert.equal((regenerated.match(/\.\.\.darkBrownHoodieEntries/g) ?? []).length, 1);
+  const lines = regenerated.split('\n');
+  for (const [entry, module] of [
+    ['...darkBrownHoodieEntries', 'dark-brown-hoodie-data'],
+    ['...poloEntries', 'polo-data'],
+    ['...traditionalEntries', 'traditional-wear-data'],
+    ['...businessCasualBracesEntries', 'business-casual-braces-data'],
+    ['oliveRibbedShacketEntry', 'olive-ribbed-shacket-data'],
+  ]) {
+    const binding = entry.replace(/^\.\.\./, '');
+    assert(lines.includes(`import { ${binding} } from './${module}';`), binding);
+    assert.equal(lines.filter(line => line === `  ${entry},`).length, 1, entry);
+  }
 });
 
 test('Hoodie Fever rejects construction aliases, missing partners and invented colours without expanding legacy recipes', () => {
@@ -381,7 +397,9 @@ test('blue/ivory checked request binds one dual-role identity to six real jeans 
 
 test('cargo denim preserves its original admission scope and every original reverse recipe', () => {
   const value = JSON.parse(readFileSync(new URL('../onboarding/requests/indigo-cargo-jeans/manifest.json', import.meta.url), 'utf8'));
-  const current = inventory().filter(item => item.id !== value.garment.id && item.id !== 'black-corduroy-shacket' && item.id !== 'blue-ivory-checked-shacket');
+  // Later outer recipes are not part of the 184-look reviewed cargo denim packet.
+  const laterOuters = ['black-corduroy-shacket', 'blue-ivory-checked-shacket', 'olive-ribbed-shacket'];
+  const current = inventory().filter(item => item.id !== value.garment.id && !laterOuters.includes(item.id));
   if (!current.some(item => item.id === 'blue-denim-shacket')) {
     current.push(JSON.parse(readFileSync(new URL('../onboarding/requests/blue-denim-shacket/manifest.json', import.meta.url), 'utf8')).garment);
   }
@@ -401,6 +419,29 @@ test('cargo denim preserves its original admission scope and every original reve
   const missing = structuredClone(value);
   delete missing.compositions[expected[0].key];
   assert.throws(() => validateManifest(missing, current), /Missing exact/);
+});
+
+test('later olive ribbed shacket recipes stay exact outside the reviewed cargo denim packet', () => {
+  const current = inventory();
+  const bottomId = 'indigo-cargo-jeans';
+  const outerId = 'olive-ribbed-shacket';
+  const cargo = current.find(garment => garment.id === bottomId);
+  const outer = current.find(garment => garment.id === outerId);
+  assert(cargo && outer);
+  const expected = [
+    'charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee',
+    'light-blue-long-sleeve', 'baby-pink-long-sleeve', 'navy-blue-long-sleeve',
+  ].map(topId => ({
+    key: `${topId}--${bottomId}--outer-${outerId}`,
+    outfit: { topId, bottomId, outerId },
+    hem: null, template: 'shacket-cargo', garmentIds: [topId, outerId, bottomId], smoothHenley: false,
+  }));
+  const cargoLayers = rows => rows.filter(row => row.outfit.outerId === outerId && row.outfit.bottomId === bottomId)
+    .sort((a, b) => a.key.localeCompare(b.key));
+  assert.deepEqual(cargoLayers(recipes(outer, current)), cargoLayers(expected));
+  const reverse = current.filter(garment => garment.model === 'long-sleeve').flatMap(garment => recipes(garment, current));
+  assert.deepEqual(cargoLayers(reverse), cargoLayers(expected));
+  assert.deepEqual(cargoLayers(recipes(cargo, current)), []);
 });
 
 test('mixed new sleeve constructions fail before integration instead of omitting cross-layer reviews', () => {

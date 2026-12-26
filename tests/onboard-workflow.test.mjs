@@ -9,7 +9,7 @@ const workflow = readFileSync(new URL('../.github/workflows/onboard-garment.yml'
 test('website releases exclude explicit local visual audits and retain the other browser checks', () => {
   const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   assert.match(pages, /npm run build && npm test/);
-  assert.match(pages, /run: npm run test:e2e -- --grep-invert '@local-visual-audit'/);
+  assert.match(pages, /run: npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit'/);
   assert.doesNotMatch(pages, /run: npx playwright test/);
   const glass = readFileSync(new URL('./browser/glass.spec.ts', import.meta.url), 'utf8');
   assert.match(glass, /painted wallpaper stays continuous during outfit changes/);
@@ -50,7 +50,7 @@ test('Pages shards consume one exact build and every shard gates deployment', ()
   assert.match(browser, /uses: actions\/download-artifact@v4\n        with:\n          name: github-pages/);
   assert.match(browser, /& "\$env:SystemRoot\\System32\\tar\.exe" -xf "\$env:RUNNER_TEMP\\website-dist\\artifact\.tar" -C dist/);
   assert.match(browser, /name: Browser tests \(\$\{\{ matrix\.shard \}\}\/8\)/);
-  assert.match(browser, /npm run test:e2e -- --grep-invert '@local-visual-audit' --shard=\$\{\{ matrix\.shard \}\}\/8 --reporter=line,json/);
+  assert.match(browser, /npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit' --shard=\$\{\{ matrix\.shard \}\}\/8 --reporter=line,json/);
   assert.match(browser, /PLAYWRIGHT_JSON_OUTPUT_NAME: test-results\/shard-\$\{\{ matrix\.shard \}\}\.json/);
   assert.doesNotMatch(browser, /npm run build|continue-on-error|LIVE_URL|reuseExistingServer/);
   assert.match(browser, /if: always\(\)[\s\S]*name: browser-results-\$\{\{ matrix\.shard \}\}[\s\S]*path: test-results[\s\S]*retention-days: 7/);
@@ -73,7 +73,7 @@ test('full Website shards use checked sleeve source masks without rebuilding ret
   assert.doesNotMatch(blue, /\.local|golden/);
   assert.match(blue, /await expectPhotographicMasks\(template, photoTemplateFor\(variant, 'straight'\)\)/);
   assert.match(blue, /availableSleeves: \['straight', 'rolled'\]/);
-  assert.match(browser, /npm run test:e2e -- --grep-invert '@local-visual-audit' --shard=/);
+  assert.match(browser, /npm run test:e2e -- --max-failures=0 --grep-invert '@local-visual-audit' --shard=/);
   assert.doesNotMatch(browser, /prepare-garment-package|VALET_ONBOARDING_IDS|continue-on-error/);
 });
 
@@ -125,7 +125,8 @@ test('rehearsals and manual dry runs cannot upload Pages, push source or deploy'
   assert.match(job('deploy'), /needs: \[plan, publish, recover\]/);
   assert.match(job('deploy'), /needs\.publish\.result == 'success' && needs\.plan\.outputs\.rehearsal == 'false'/);
   assert.match(job('deploy'), /needs\.publish\.outputs\.source_sha != ''/);
-  assert.match(workflow, /concurrency:\n  group: wardrobe-pages\n  cancel-in-progress: false/);
+  assert.ok(workflow.includes("concurrency:\n  group: ${{ (github.event_name == 'push' || inputs.publish == true) && 'wardrobe-pages' || format('clothing-qualification-{0}', github.run_id) }}\n  cancel-in-progress: false"),
+    'Only potentially publishing runs may share the Pages group.');
 });
 
 test('publication restores the frozen qualified tree and deploys its dist without rebuilding', () => {

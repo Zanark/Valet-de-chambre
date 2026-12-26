@@ -224,7 +224,7 @@ for (const garmentId of ['black-henley', 'maroon-henley', 'green-henley', 'white
 }
 
 for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
-  test(`${garmentId} onboarding keeps sixty groups, both hems, layered templates and exact export at ${viewport.width}px`, async ({ page }) => {
+  test(`${garmentId} onboarding keeps all scoped groups, both hems, layered templates and exact export at ${viewport.width}px`, async ({ page }) => {
     test.setTimeout(90000);
     await page.setViewportSize(viewport);
     await page.goto('./'); await enter(page);
@@ -238,9 +238,26 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     await page.locator('#board-garment').selectOption(garmentId);
     await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.unrestrictedOuterGroups} of ${wardrobeCounts.groups} combinations`);
     await page.locator('#board-mode').selectOption('short');
-    await expect(page.locator('#board-grid .board-card')).toHaveCount(wardrobeCounts.ordinaryBottoms);
-    await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+    const expectedBoardKeys = wardrobe.filter(garment => garment.category === 'bottom'
+      && ['jeans', 'cargo', 'pleated-jogger', 'carpenter-jeans'].includes(garment.model))
+      .map(bottom => `${garmentId}--${bottom.id}--untucked`);
+    expect(expectedBoardKeys).toHaveLength(wardrobeCounts.ordinaryBottoms + wardrobeCounts.carpenters);
+    await expect(page.locator('#boards-count')).toHaveText(new RegExp(`^${expectedBoardKeys.length} of ${wardrobeCounts.groups} combinations\\.`));
     await page.locator('#board-hem').selectOption('untucked');
+    const pageSize = 12;
+    const pager = page.locator('#boards-page');
+    const boardPages = await pager.locator('option').evaluateAll(options =>
+      options.map(option => (option as HTMLOptionElement).value));
+    expect(boardPages).toEqual(Array.from({ length: Math.ceil(expectedBoardKeys.length / pageSize) }, (_, index) => String(index)));
+    const displayedKeys: string[] = [];
+    for (const [index, value] of boardPages.entries()) {
+      await pager.selectOption(value);
+      const cards = page.locator('#board-grid .board-card');
+      await expect(cards).toHaveCount(Math.min(pageSize, expectedBoardKeys.length - index * pageSize));
+      displayedKeys.push(...await cards.evaluateAll(buttons => buttons.map(button => button.getAttribute('data-open-board')!)));
+      await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+    }
+    expect(displayedKeys.sort()).toEqual(expectedBoardKeys.sort());
     await click(page, await boardCard(page, `${garmentId}--black-cargos--untucked`));
     const template = page.locator('#board-detail [data-template-key]');
     await expect(template).toHaveAttribute('data-template-ready', 'true');
