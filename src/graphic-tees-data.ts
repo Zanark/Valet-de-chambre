@@ -16,9 +16,9 @@ export const graphicTeesOverviewArt = {
 };
 const facts = [
   ['berserk-red-graphic-tee', 'Black / red Berserk graphic tee', '#202124', 'black', 'Red / black rectangular Berserk chest print, white lettering and red sleeve emblem · Large distinct red / black / white back print'],
-  ['chainsaw-white-graphic-tee', 'White Chainsaw graphic tee', '#eeeeec', 'white', 'Small red / black character chest print · Large distinct red / black / pale character back print and red lettering'],
+  ['chainsaw-white-graphic-tee', 'White Chainsaw Man graphic tee', '#eeeeec', 'white', 'Small red / black character chest print · Large distinct red / black / pale character back print and red lettering'],
   ['berserk-monochrome-graphic-tee', 'Black / white Berserk graphic tee', '#202124', 'black', 'Small white front symbol · Distinct white back collage with face panel, lettering, skull and symbols'],
-  ['green-red-lineart-graphic-tee', 'Black green / red line-art graphic tee', '#202124', 'black', 'Tiny green front lettering · Distinct large red back headline above white line-art'],
+  ['green-red-lineart-graphic-tee', 'Berserk White outline and red text', '#202124', 'black', 'Tiny green front lettering · Distinct large red back headline above white line-art'],
   ['van-gogh-skull-graphic-tee', 'Black Van Gogh skull graphic tee', '#202124', 'black', 'White Vincent van Gogh front lettering · Distinct cream text arch, skull and blue flowers with white back lettering'],
 ] as const;
 const reviewedProducts: GraphicTeeGarment[] = facts.map(([id, name, color, family, print]) => ({
