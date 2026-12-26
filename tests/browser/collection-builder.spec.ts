@@ -4,6 +4,7 @@ import { garmentLooks } from '../../src/collection-builder';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photographicPreviewPending } from '../../src/outfit-template';
 import { oliveRibbedShacketId } from '../../src/olive-ribbed-shacket-data';
+import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
 import { poloProductFor } from '../../src/polo-data';
 import { isSuppliedTraditionalReference, silverGreyLinenTrousersId } from '../../src/traditional-wear-data';
 import { businessCasualBracesRole } from '../../src/business-casual-braces-data';
@@ -353,10 +354,10 @@ test('Collection shows garments without models while outfit editorials keep thei
       : id === 'mint-dress-shirt' ? /^Pressed garment approximation based on the supplied product: /
         : id === 'gold-accents-kurta' ? /^Pressed Gold Accents garment approximation; floral detail may differ: /
         : id === silverGreyLinenTrousersId ? /^Pressed relaxed-fit linen trouser approximation: /
-        : businessCasualBracesRole(id) || poloProductFor(id) ? `Garment cutout from the supplied product image: ${name}`
+        : businessCasualBracesRole(id) || poloProductFor(id) || id === oliveRibbedShacketId ? `Garment cutout from the supplied product image: ${name}`
           : collared && 'ownerSupplied' in collared && collared.ownerSupplied ? `Garment cutout from the supplied product image: ${name}`
             : isSuppliedTraditionalReference(id) ? /^Supplied traditional garment reference: /
-              : id === oliveRibbedShacketId ? /^Pressed garment approximation with reconstructed sleeve ends: /
+              : id === brownStraightJeansId ? `Recoloured plain straight-leg denim product approximation: ${name}`
                 : /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;

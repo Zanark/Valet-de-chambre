@@ -9,7 +9,7 @@ import { generatedEntriesSource, inventory, qualificationArgs, recipes, request,
 
 const manifest = JSON.parse(readFileSync(new URL('../onboarding/requests/deep-black-oversized-tee/manifest.json', import.meta.url), 'utf8'));
 const registered = new Set(JSON.parse(readFileSync(new URL('../onboarding/registry.json', import.meta.url), 'utf8')).entries.map(entry => entry.garment.id));
-const newDenimIds = ['deep-black-straight-jeans', 'deep-black-carpenter-jeans'];
+const newDenimIds = ['deep-black-straight-jeans', 'deep-black-carpenter-jeans', 'brown-straight-fit-jeans'];
 // Historical request fixtures retain their original denim scope, not a new qualification.
 const preNewDenimInventory = () => inventory().filter(item => !newDenimIds.includes(item.id));
 const owned = preNewDenimInventory().filter(item => !registered.has(item.id) && item.id !== manifest.garment.id);
@@ -107,7 +107,7 @@ test('historical collared assessments cannot qualify newly installed denim witho
   assert.deepEqual(additions.map(recipe => recipe.key).sort(), newDenimIds.flatMap(id => [
     `${value.garment.id}--${id}`, `${value.garment.id}--${id}--untucked`,
   ]).sort());
-  assert.equal(current.filter(item => newDenimIds.includes(item.id)).length, 2);
+  assert.equal(current.filter(item => newDenimIds.includes(item.id)).length, 3);
   assert.throws(() => validateManifest(value, current), /Missing exact hem\/inner\/outer\/bottom assessments/);
 });
 

@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { fashionDirections } from '../../src/fashion';
 import { initialLife } from '../../src/life';
 import { outfitKey, wardrobe } from '../../src/wardrobe';
+import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { bounds, click, enter, expectPreviewNotes, openOptions, openStyle, screen, seedPrivateWardrobe, select, tool } from './viewport-helpers';
@@ -349,9 +350,17 @@ test('owned half-sleeve handoffs preserve legacy records and reload each saved h
   expect(reviewed).toHaveLength(4);
   expect(reviewed.every((look: { mode: string; fashionAssessment: { reference: boolean } }) =>
     look.mode === 'short' && !look.fashionAssessment.reference)).toBe(true);
-  expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)).toHaveLength(supportedChoices - 4);
-  expect(owned.filter((look: { artworkAvailable: boolean }) => !look.artworkAvailable)
-    .every((look: { fashionAssessment: { reference: boolean } }) => look.fashionAssessment?.reference === false)).toBe(true);
+  type UnpicturedChoice = { key: string; outfit: { bottomId: string }; artworkAvailable: boolean; fashionAssessment: { reference: boolean } | null };
+  const unpictured: UnpicturedChoice[] = owned.filter((look: UnpicturedChoice) => !look.artworkAvailable);
+  expect(unpictured).toHaveLength(supportedChoices - 4);
+  const unscored = unpictured.filter(look => look.outfit.bottomId === brownStraightJeansId);
+  expect(unscored.map(look => look.key).sort()).toEqual([
+    outfitKey({ ...untucked, bottomId: brownStraightJeansId }),
+    outfitKey({ ...tucked, bottomId: brownStraightJeansId }),
+  ].sort());
+  expect(unscored.every(look => look.fashionAssessment === null)).toBe(true);
+  expect(unpictured.filter(look => look.outfit.bottomId !== brownStraightJeansId)
+    .every(look => look.fashionAssessment?.reference === false)).toBe(true);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();
   await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();
   for (const [savedKey, rating] of [[key, '5/5'], [tuckedKey!, '1/5'], [legacyKey, '2/5']]) {

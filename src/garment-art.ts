@@ -14,7 +14,7 @@ const ownerImages = new Set(collaredProducts.garments
   .map(product => product.id));
 
 export function garmentPhotoDescription(id: string): string {
-  if (id === oliveRibbedShacketId) return 'Pressed garment approximation with reconstructed sleeve ends';
+  if (id === oliveRibbedShacketId) return 'Garment cutout from the supplied product image';
   if (id === 'gold-accents-kurta') return 'Pressed Gold Accents garment approximation; floral detail may differ';
   if (id === silverGreyLinenTrousersId) return 'Pressed relaxed-fit linen trouser approximation';
   if (id === brownStraightJeansId) return 'Recoloured plain straight-leg denim product approximation';

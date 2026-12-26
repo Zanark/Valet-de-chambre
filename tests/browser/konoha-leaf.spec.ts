@@ -6,10 +6,14 @@ import { blueIvoryCheckId } from '../../src/blue-ivory-check';
 import oliveCheck from '../../src/olive-check-style.json' with { type: 'json' };
 import { shacketCombinations } from '../../src/wardrobe';
 import { oliveRibbedShacketId } from '../../src/olive-ribbed-shacket-data';
+import { wardrobeCounts } from '../wardrobe-counts';
 import { boardCard, bounds, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 const laterOuters = new Set([blueIvoryCheckId, oliveCheck.garment.id, oliveRibbedShacketId]);
 const additionalLooks = shacketCombinations().filter(look => look.topId === id && laterOuters.has(look.outerId ?? ''));
+// Each ordinary bottom has one standalone board with both hems and five original shacket boards.
+const originalBoards = wardrobeCounts.ordinaryBottoms * (1 + 5);
+const originalChoices = wardrobeCounts.ordinaryBottoms * (2 + 5);
 
 test('konoha-leaf-long-sleeve onboarding retains multicolour panels across all nine routes, selectors, saved hems and exports', async ({ page }) => {
   test.setTimeout(90000);
@@ -33,7 +37,7 @@ test('konoha-leaf-long-sleeve onboarding retains multicolour panels across all n
   await expect(shacket.locator(`[data-gallery-top=autumn-shacket] option[value="${id}"]`)).toHaveCount(1);
   await page.getByRole('button', { name: 'All outfits', exact: true }).click();
   await page.locator('#board-garment').selectOption(id);
-  await expect(page.locator('#boards-count')).toContainText(`${78 + additionalLooks.length} of`);
+  await expect(page.locator('#boards-count')).toContainText(`${originalBoards + additionalLooks.length} of`);
   await expect(page.locator('#board-grid canvas')).toHaveCount(0);
   for (const [bottom, suffix] of [['blue-jeans', 'jeans'], ['black-cargos', 'cargo'], ['grey-pleated-joggers', 'pleated']]) {
     for (const hem of ['tucked', 'untucked', 'shacket']) {
@@ -101,7 +105,7 @@ test('konoha-leaf-long-sleeve onboarding retains multicolour panels across all n
   await page.locator('#download-preferences').click();
   const handoff = JSON.parse(await readFile((await (await downloading).path())!, 'utf8'));
   const choices = handoff.outfitChoices.filter((choice: { outfit: { topId: string } }) => choice.outfit.topId === id);
-  expect(choices.filter((choice: { outfit: { outerId?: string } }) => !laterOuters.has(choice.outfit.outerId ?? ''))).toHaveLength(91);
+  expect(choices.filter((choice: { outfit: { outerId?: string } }) => !laterOuters.has(choice.outfit.outerId ?? ''))).toHaveLength(originalChoices);
   expect(choices.filter((choice: { outfit: { outerId?: string } }) => laterOuters.has(choice.outfit.outerId ?? ''))).toHaveLength(additionalLooks.length);
   expect(handoff.preferences.saved.some((look: { id: string }) => look.id === `${id}--black-cargos--untucked`)).toBe(true);
   await page.keyboard.press('Escape');

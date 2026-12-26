@@ -6,9 +6,10 @@ import products from '../../src/collared-shirts-products.json' with { type: 'jso
 import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import { registeredShirtBases } from '../../src/registered-shirt-construction';
 import { getGarment } from '../../src/wardrobe';
+import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
 import { choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle, openTools, tool } from './viewport-helpers';
 
-const currentBottoms = [...contract.bottomIdsAtReview, 'brown-straight-fit-jeans'];
+const currentBottoms = [...contract.bottomIdsAtReview, brownStraightJeansId];
 
 function cutoutUrl(id: string): string {
   const { path, sha256 } = products.garments.find(product => product.id === id)!.editions.outlined;
@@ -62,7 +63,7 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
     await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
     const expected = currentBottoms.flatMap(bottom =>
-      [`${topId}--${bottom}--tucked`, `${topId}--${bottom}--untucked`]);
+      [`${topId}--${bottom}`, `${topId}--${bottom}--untucked`]);
     const keys = await page.locator('#compare-left option').evaluateAll((options, id) =>
       options.map(option => (option as HTMLOptionElement).value).filter(value => value.startsWith(`${id}--`)), topId);
     expect(keys.sort()).toEqual(currentBottoms.map(bottom => `${topId}--${bottom}--tucked`).sort());
@@ -116,11 +117,15 @@ for (const topId of collaredShirtIds) for (const width of [1440, 390]) {
       const image = entry.board.pieces[0].image;
       return `/Valet-de-chambre/${image.webPath}?v=${image.revision}` === cutoutUrl(topId);
     })).toBe(true);
-    const choices = handoff.outfitChoices.filter((choice: { outfit: { topId: string } }) => choice.outfit.topId === topId);
-    expect(choices).toHaveLength(expected.length);
-    expect(choices.every((choice: { fashionAssessment: { edition: string } | null }) => topId === floralCollaredShirtId
-      ? choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric
-      : choice.fashionAssessment?.edition === collaredShirtsEdition)).toBe(true);
+    type ExportedChoice = { key: string; outfit: { topId: string; bottomId: string }; fashionAssessment: { edition: string } | null };
+    const choices: ExportedChoice[] = handoff.outfitChoices.filter((choice: ExportedChoice) => choice.outfit.topId === topId);
+    expect(choices.map(choice => choice.key).sort()).toEqual(expected.sort());
+    for (const { key, outfit, fashionAssessment } of choices) {
+      if (outfit.bottomId === brownStraightJeansId) expect(fashionAssessment, key).toBeNull();
+      else if (topId === floralCollaredShirtId) {
+        expect(fashionAssessment === null || fashionAssessment.edition === fashionAutomationRubric, key).toBe(true);
+      } else expect(fashionAssessment?.edition, key).toBe(collaredShirtsEdition);
+    }
     expect(coverage).toHaveLength(expected.length);
   });
 }

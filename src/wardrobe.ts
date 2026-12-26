@@ -76,7 +76,7 @@ export const wardrobe: Garment[] = [
     ...(garment.id === oliveMandarinColour.garmentId ? { color: oliveMandarinColour.color, detail: oliveMandarinColour.detail }
       : { detail: detailCorrections[garment.id] ?? garment.detail }),
   })),
-  { id: brownStraightJeansId, name: 'Brown straight-fit jeans', category: 'bottom', color: '#76543d', family: 'brown',
+  { id: 'brown-straight-fit-jeans', name: 'Brown straight-fit jeans', category: 'bottom', color: '#76543d', family: 'brown',
     detail: 'Brown plain denim · Owner-confirmed same straight fit as the washed blue and light-grey jeans · Approximate colour; size, fibre and measurements unknown',
     size: null, model: 'jeans', texture: 'denim' },
 ];
