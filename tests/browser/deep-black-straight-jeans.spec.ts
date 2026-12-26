@@ -55,8 +55,17 @@ for (const width of [1440, 390]) test(`deep-black-straight-jeans onboarding plai
   for (const recipe of recipes.filter(photographicPreviewPending)) {
     await selectComparisonVariant(page, recipe);
     await expect(result).toHaveAttribute('data-recipe', recipe.key);
-    await expect(result.locator('.style-preview-pending')).toContainText(/model preview (unavailable|not available)/i);
-    await expect(result.locator('canvas,[data-editorial-key]')).toHaveCount(0);
+    const preview = recipe.modelPreview;
+    if (preview?.status === 'polo-product-only' || preview?.status === 'traditional-product-only') {
+      const board = result.locator('[data-board-recipe]');
+      await expect(board).toHaveAttribute('data-board-recipe', recipe.key);
+      expect(await board.locator('[data-board-piece]').evaluateAll(pieces =>
+        pieces.map(piece => piece.getAttribute('data-board-piece')))).toEqual(recipe.garmentIds);
+      await expect(page.locator('#compare-left-copy .compare-kind')).toHaveText('Garment board / model editorial not created');
+    } else {
+      await expect(result.locator('.style-preview-pending')).toContainText(/model preview (unavailable|not available)/i);
+    }
+    await expect(result.locator('canvas,[data-editorial-key],[data-supplied-worn-key]')).toHaveCount(0);
   }
   if (width === 1440) {
     const selected = new Map<string, OutfitVariant>();
