@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { enter, screen } from './viewport-helpers';
+import { enter, openTools, screen, tool } from './viewport-helpers';
 
 const garmentUrl = (path: string) => `/Valet-de-chambre/editorial/garments/${path}`;
 const stickers = [
@@ -94,3 +94,54 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     expect(sha256).toBe(floralSha);
   });
 }
+
+test('the Olive ribbed shacket fills its product card comparably to the olive checked shacket', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openTools(page);
+  await tool(page, 'spending');
+  await page.locator('#spending-category').selectOption('shackets');
+
+  for (const surface of ['spending', 'collection']) {
+    if (surface === 'collection') {
+      await page.locator('.tabs [data-nav=studio]').click();
+      await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+      await page.locator('#collection-type-picker>summary').click();
+      await page.locator('[data-collection-type=shackets]').click();
+    }
+    const metrics = [];
+    for (const id of ['olive-black-checked-shacket', 'olive-ribbed-shacket']) {
+      const image = surface === 'spending' ? page.locator(`[data-spending-piece="${id}"] img`)
+        : await screen(page, page.locator(`#garments [data-garment="${id}"] img`));
+      await image.scrollIntoViewIfNeeded();
+      metrics.push(await image.evaluate(async (element: HTMLImageElement) => {
+        await element.decode();
+        const response = await fetch(element.currentSrc);
+        if (!response.ok) throw new Error(`Product image failed: ${response.status}`);
+        const bitmap = await createImageBitmap(await response.blob());
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        const context = canvas.getContext('2d')!;
+        context.drawImage(bitmap, 0, 0);
+        bitmap.close();
+        const { width, height } = element.getBoundingClientRect();
+        const scale = Math.min(width / canvas.width, height / canvas.height);
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        let firstRow = canvas.height, lastRow = -1, area = 0;
+        for (let alpha = 3; alpha < pixels.length; alpha += 4) {
+          if (pixels[alpha] < 128) continue;
+          const row = Math.floor((alpha >> 2) / canvas.width);
+          firstRow = Math.min(firstRow, row);
+          lastRow = Math.max(lastRow, row);
+          area++;
+        }
+        return { height: (lastRow - firstRow + 1) * scale, area: area * scale ** 2 };
+      }));
+    }
+    const [checked, ribbed] = metrics;
+    expect(ribbed.height / checked.height, `${surface} silhouette height`).toBeGreaterThanOrEqual(.95);
+    expect(ribbed.height / checked.height, `${surface} silhouette height`).toBeLessThanOrEqual(1.05);
+    expect(ribbed.area / checked.area, `${surface} silhouette coverage`).toBeGreaterThanOrEqual(.9);
+    expect(ribbed.area / checked.area, `${surface} silhouette coverage`).toBeLessThanOrEqual(1.1);
+  }
+});

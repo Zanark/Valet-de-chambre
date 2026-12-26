@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "olive-ribbed-shacket",
+  "revision": "footprint-20261227-v1",
+  "layout": "front-only",
+  "sourceEdition": {
+    "path": "editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226-transparent.webp",
+    "sha256": "fcdd0e4b8216c3c64cfc7f3a769aaf265e49f7c0c18eed2ee12356e140572b11",
+    "width": 600,
+    "height": 800,
+    "method": "Previously published pressed garment-only cutout; direct pixel source."
+  },
+  "method": "Local silhouette normalization of the existing pressed reference: centered enlargement, smoothly lowered full sleeves and a regenerated white sticker contour. Fabric is resampled from the same muted olive ribbed product. The checked shacket sets a thumbnail scale benchmark only; none of its image pixels are used.",
+  "limits": "Pressed garment approximation based on the original product reference. The source cropped the sleeve ends; exact cuff construction, colour, fibre and fit are not established. The normalized front-only thumbnail is an approximation, not a photograph of the physical garment or a sizing comparison.",
+  "editions": {
+    "opaque": {
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-footprint-20261227-v1.webp",
+      "sha256": "25a486d268886524bf1e066cb49ba2ce4f21459f829539bf2277213e2268345e",
+      "width": 600,
+      "height": 800
+    },
+    "transparent": {
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-footprint-20261227-v1-transparent.webp",
+      "sha256": "cac4cf4249dcc0926b12b82031e38c5c594cf8489123dbd2cc7a00e7486df861",
+      "width": 600,
+      "height": 800
+    },
+    "outlined": {
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-footprint-20261227-v1-outlined.webp",
+      "sha256": "f26ed8af9cb060d7e53d5ca5ef480c0e33d17b0e0f8d46d1d716b6602fc7ef01",
+      "width": 600,
+      "height": 800
+    }
+  }
+}

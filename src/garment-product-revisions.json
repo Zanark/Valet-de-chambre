@@ -673,16 +673,16 @@
       "sha256": "487841bf154bf921d8a93eb67b35a4d8141d132fbeecb54e8752b434890f3598"
     },
     "garments/olive-ribbed-shacket": {
-      "path": "editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226.webp",
-      "sha256": "bdcc80239a72f9d804c418ac7d549ff9f04cfda8677aa368bcfc6aabcbd3201d"
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-footprint-20261227-v1.webp",
+      "sha256": "25a486d268886524bf1e066cb49ba2ce4f21459f829539bf2277213e2268345e"
     },
     "garments/transparent/olive-ribbed-shacket": {
-      "path": "editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226-transparent.webp",
-      "sha256": "fcdd0e4b8216c3c64cfc7f3a769aaf265e49f7c0c18eed2ee12356e140572b11"
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-footprint-20261227-v1-transparent.webp",
+      "sha256": "cac4cf4249dcc0926b12b82031e38c5c594cf8489123dbd2cc7a00e7486df861"
     },
     "garments/outlined/olive-ribbed-shacket": {
-      "path": "editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226-outlined.webp",
-      "sha256": "30dd666760046ebacbcab5302f44f98794f8b50ca459c85b781cceab12afce87"
+      "path": "editorial/garments/revisions/olive-ribbed-shacket-footprint-20261227-v1-outlined.webp",
+      "sha256": "f26ed8af9cb060d7e53d5ca5ef480c0e33d17b0e0f8d46d1d716b6602fc7ef01"
     },
     "garments/forest-polo": {
       "path": "editorial/garments/polos-v1/forest-polo.png",
@@ -970,6 +970,7 @@
     "public/editorial/garments/solid-oversized-v1/manifest.json",
     "public/editorial/garments/sources/olive-ribbed-shacket-v1.json",
     "public/editorial/garments/sources/olive-ribbed-shacket-pressed-20261226.json",
+    "public/editorial/garments/sources/olive-ribbed-shacket-footprint-20261227-v1.json",
     "src/polo-items/forest-polo.json",
     "src/polo-items/golf-green-polo.json",
     "src/polo-items/ivory-cyan-polo.json",

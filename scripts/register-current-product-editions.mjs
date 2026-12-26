@@ -126,7 +126,7 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const polo = fixedPoloProducts(root);
   const traditional = read(resolve('src', 'traditional-wear-products.json')).garments;
   const businessCasual = read(resolve('src', 'business-casual-braces-products.json')).garments;
-  const shacket = read(resolve('public', 'editorial', 'garments', 'sources', 'olive-ribbed-shacket-pressed-20261226.json'));
+  const shacket = read(resolve('public', 'editorial', 'garments', 'sources', 'olive-ribbed-shacket-footprint-20261227-v1.json'));
   const all = [...graphic.garments, ...collared.garments, ...activeSolid, ...polo, ...traditional, ...businessCasual, shacket];
   const ids = target && !activate ? new Set(target.slice('--only='.length).split(',')) : undefined;
   const garments = activate ? activeSolid : ids ? all.filter(garment => ids.has(garment.id)) : all;

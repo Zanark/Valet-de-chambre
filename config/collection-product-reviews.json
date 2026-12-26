@@ -375,10 +375,10 @@
     },
     {
       "garmentId": "olive-ribbed-shacket",
-      "path": "public/editorial/garments/revisions/olive-ribbed-shacket-pressed-20261226-outlined.webp",
-      "sha256": "30dd666760046ebacbcab5302f44f98794f8b50ca459c85b781cceab12afce87",
+    "path": "public/editorial/garments/revisions/olive-ribbed-shacket-footprint-20261227-v1-outlined.webp",
+    "sha256": "f26ed8af9cb060d7e53d5ca5ef480c0e33d17b0e0f8d46d1d716b6602fc7ef01",
       "reviewer": "GitHub Copilot",
-      "reviewedAt": "2026-12-26T20:18:08.065+05:30",
+    "reviewedAt": "2026-12-26T20:22:19.555Z",
       "criteria": {
         "garmentOnly": true,
         "wellPressed": true,

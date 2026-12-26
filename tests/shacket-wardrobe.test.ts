@@ -61,7 +61,7 @@ import { photoTemplateFor } from '../src/outfit-template';
 import { editorialPath } from '../src/editorial-assets';
 import { garmentImageName } from '../src/garment-art';
 import ribbedMasks from '../src/olive-ribbed-shacket-masks.json' with { type: 'json' };
-import pressedShacket from '../public/editorial/garments/sources/olive-ribbed-shacket-pressed-20261226.json' with { type: 'json' };
+import ribbedShacketProduct from '../public/editorial/garments/sources/olive-ribbed-shacket-footprint-20261227-v1.json' with { type: 'json' };
 
 const look: Outfit = { topId: 'white-tee', bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' };
 
@@ -159,7 +159,7 @@ describe('owned full-sleeve outerwear domain', () => {
       template: { limits: expect.stringContaining(oliveRibbedPreviewLimits), generatedImageFiles: 0 } });
     const request = combinationRequest(garmentIds, 'https://example.com/Valet-de-chambre/', undefined, outfit);
     const name = garmentImageName(id);
-    const { path, sha256 } = pressedShacket.editions.outlined;
+    const { path, sha256 } = ribbedShacketProduct.editions.outlined;
     expect(editorialPath(name)).toBe(path);
     expect(createHash('sha256').update(readFileSync(`public/${path}`)).digest('hex')).toBe(sha256);
     expect(request.selection).toMatchObject({ garmentIds, requestedOutfitKey: key, outerId: id });

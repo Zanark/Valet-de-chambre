@@ -56,7 +56,7 @@ import { isTraditionalTop, traditionalStyleName } from '../src/traditional-wear-
 import traditionalProducts from '../src/traditional-wear-products.json' with { type: 'json' };
 import businessCasualBracesProducts from '../src/business-casual-braces-products.json' with { type: 'json' };
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
-import pressedShacket from '../public/editorial/garments/sources/olive-ribbed-shacket-pressed-20261226.json' with { type: 'json' };
+import ribbedShacketProduct from '../public/editorial/garments/sources/olive-ribbed-shacket-footprint-20261227-v1.json' with { type: 'json' };
 import solidTeeProducts from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
 import { collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
@@ -1462,7 +1462,7 @@ describe('realistic garment-only product assets', () => {
       const scopedProduct = traditionalProducts.garments.find(item => item.id === piece.id)
         ?? businessCasualBracesProducts.garments.find(item => item.id === piece.id)
         ?? (polo && sticker ? { editions: { opaque: polo, ...sticker.editions } } : undefined)
-        ?? (piece.id === oliveRibbedShacketId ? pressedShacket : undefined);
+        ?? (piece.id === oliveRibbedShacketId ? ribbedShacketProduct : undefined);
       if (scopedProduct) {
         const source = ('sourceEdition' in scopedProduct ? scopedProduct.sourceEdition : undefined) ?? scopedProduct.editions.opaque;
         for (const [directory, current, edition] of [[root, manifest, scopedProduct.editions.opaque],

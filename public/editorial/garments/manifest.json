@@ -1000,6 +1000,13 @@
       "width": 600,
       "height": 800,
       "method": "Transparent Aqua-Mint garment cutout from the owner's split product reference; immediate input of the pressed derivative."
+    },
+    {
+      "path": "revisions/olive-ribbed-shacket-pressed-20261226-transparent.webp",
+      "sha256": "fcdd0e4b8216c3c64cfc7f3a769aaf265e49f7c0c18eed2ee12356e140572b11",
+      "width": 600,
+      "height": 800,
+      "method": "Previously published pressed garment-only cutout; direct pixel source."
     }
   ],
   "garments": [
@@ -2671,16 +2678,16 @@
     {
       "schemaVersion": 1,
       "id": "olive-ribbed-shacket",
-      "revision": "pressed-20261226",
+      "revision": "footprint-20261227-v1",
       "layout": "front-only",
-      "method": "A pressed studio approximation generated from the existing garment-only product reference. Local silhouette extraction, smooth white contour and lossless WebP derivatives retain the garment appearance without blurring out its vertical ribs.",
-      "limits": "Muted olive, full sleeves, spread collar, yoke, twin flap pockets, light full-front buttons and curved hem were visually reviewed. The source cropped the sleeve ends; depicted cuffs, button spacing, exact colour, fibre and fit remain approximate. This is not a photograph of the physical garment.",
-      "path": "revisions/olive-ribbed-shacket-pressed-20261226.webp",
-      "sha256": "bdcc80239a72f9d804c418ac7d549ff9f04cfda8677aa368bcfc6aabcbd3201d",
+      "method": "Local silhouette normalization of the existing pressed reference: centered enlargement, smoothly lowered full sleeves and a regenerated white sticker contour. Fabric is resampled from the same muted olive ribbed product. The checked shacket sets a thumbnail scale benchmark only; none of its image pixels are used.",
+      "limits": "Pressed garment approximation based on the original product reference. The source cropped the sleeve ends; exact cuff construction, colour, fibre and fit are not established. The normalized front-only thumbnail is an approximation, not a photograph of the physical garment or a sizing comparison.",
+      "path": "revisions/olive-ribbed-shacket-footprint-20261227-v1.webp",
+      "sha256": "25a486d268886524bf1e066cb49ba2ce4f21459f829539bf2277213e2268345e",
       "width": 600,
       "height": 800,
-      "source": "olive-ribbed-shacket.webp",
-      "sourceSHA256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a"
+      "source": "revisions/olive-ribbed-shacket-pressed-20261226-transparent.webp",
+      "sourceSHA256": "fcdd0e4b8216c3c64cfc7f3a769aaf265e49f7c0c18eed2ee12356e140572b11"
     },
     {
       "id": "forest-polo",
@@ -3779,6 +3786,20 @@
       "width": 600,
       "height": 800,
       "source": "traditional-split-v3/cyan-silver-dupatta-kurta-opaque.webp"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "olive-ribbed-shacket",
+      "revision": "pressed-20261226",
+      "layout": "front-only",
+      "method": "A pressed studio approximation generated from the existing garment-only product reference. Local silhouette extraction, smooth white contour and lossless WebP derivatives retain the garment appearance without blurring out its vertical ribs.",
+      "limits": "Muted olive, full sleeves, spread collar, yoke, twin flap pockets, light full-front buttons and curved hem were visually reviewed. The source cropped the sleeve ends; depicted cuffs, button spacing, exact colour, fibre and fit remain approximate. This is not a photograph of the physical garment.",
+      "path": "revisions/olive-ribbed-shacket-pressed-20261226.webp",
+      "sha256": "bdcc80239a72f9d804c418ac7d549ff9f04cfda8677aa368bcfc6aabcbd3201d",
+      "width": 600,
+      "height": 800,
+      "source": "olive-ribbed-shacket.webp",
+      "sourceSHA256": "f43f025c5f724a8654f088d9e42aa4cdd3937849d8a0455f14ab785d32b4d99a"
     }
   ]
 }
