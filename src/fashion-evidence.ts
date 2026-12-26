@@ -1,4 +1,4 @@
-import { businessCasualBraces, businessCasualBracesRole, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
+import { businessCasualBraces, businessCasualBracesRole, businessCasualSuspendersId, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 import { floralCollaredShirtId, floralSourceDescription, floralStickerDescription } from './collared-shirts-data';
 import { traditionalAccessory } from './traditional-wear-data';
 import {
@@ -73,7 +73,15 @@ const evidenceNameAliases = new Map([
 ]);
 
 export function fashionEvidenceRevision(evidence: FashionEvidence): string {
+  // The exact Business Casual rename changes only the wording of three evidence fields.
+  const suspendersRename = evidence.styling === businessCasualBraces.styling
+    && evidence.key === outfitKey(businessCasualBraces.outfit)
+    && evidence.garments.some(garment => garment.id === businessCasualSuspendersId
+      && garment.name === 'Black Clip-on Suspenders' && garment.role === 'suspenders');
   const garments = evidence.garments.map(garment => {
+    if (suspendersRename && garment.id === businessCasualSuspendersId) {
+      return { ...garment, name: 'Black Clip-on Braces', role: 'braces' };
+    }
     // The sticker changes display provenance, not the evidence about the shirt.
     if (garment.id === floralCollaredShirtId && garment.detail.includes(floralStickerDescription)) {
       return { ...garment, detail: garment.detail.replace(floralStickerDescription, floralSourceDescription) };
@@ -81,5 +89,7 @@ export function fashionEvidenceRevision(evidence: FashionEvidence): string {
     const alias = evidenceNameAliases.get(garment.id);
     return alias && garment.name === alias.current ? { ...garment, name: alias.baseline } : garment;
   });
-  return evidenceRevision(JSON.stringify({ ...evidence, garments }));
+  const styling = suspendersRename
+    ? evidence.styling.replace('black clip-on suspenders', 'black clip-on braces') : evidence.styling;
+  return evidenceRevision(JSON.stringify({ ...evidence, garments, styling }));
 }

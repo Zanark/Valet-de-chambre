@@ -3404,6 +3404,18 @@
       ]
     },
     {
+      "id": "vdc-suspenders-display-name",
+      "when": "2026-12-26T23:29:02.333+05:30",
+      "heading": "Call them suspenders",
+      "paragraphs": [
+        "The owner corrected the label on the black clip-on accessory: suspenders. The Collection card, board, outfit title and exports all needed to use the same word. Nothing about the four-piece look had changed, so its original saved key still had to resolve to the same garments and photograph."
+      ],
+      "evidence": [{"sourceId": "business-casual-tie-and-braces", "locator": "Owner terminology correction in the existing four-piece workstream"}],
+      "capabilities": [
+        {"state": "implemented", "text": "Updated display and export labels retain the exact garment, photograph and assessment identities. Public verification belongs to the separate Suspenders release."}
+      ]
+    },
+    {
       "id": "vdc-grey-floral-sticker",
       "when": "2026-12-26T22:07:15.105+05:30",
       "heading": "The last rectangle was intentional until it wasn't",

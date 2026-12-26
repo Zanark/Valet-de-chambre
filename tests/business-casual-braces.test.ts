@@ -5,15 +5,16 @@ import { businessCasualBraces } from '../src/business-casual-braces-data';
 import { combinationRequest, garmentLooks, matchCollection } from '../src/collection-builder';
 import { garmentCollectionType, matchesCollection } from '../src/collection-filters';
 import { editorialPath, editorialRevision } from '../src/editorial-assets';
-import { fashionEvidence } from '../src/fashion-evidence';
+import { fashionEvidence, fashionEvidenceRevision } from '../src/fashion-evidence';
 import { initialLife, rateCombination, rateOutfit, todayPickCandidates, validateLife } from '../src/life';
 import { boardForOutfit, outfitBoard } from '../src/outfit-boards';
 import { garmentCombinationKey } from '../src/outfit-catalogue';
+import { outfitImageCoverage } from '../src/outfit-image-coverage';
 import { outfitPreviewFor } from '../src/outfit-preview';
 import { outfitQuickLook, photoTemplateFor } from '../src/outfit-template';
 import { preferenceExport } from '../src/preferences-export';
 import { initialPreferences } from '../src/storage';
-import { getGarment, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, validOutfit } from '../src/wardrobe';
+import { getGarment, hasOutfitArtwork, outfitCombinations, outfitEditorialTitle, outfitGarmentIds, outfitKey, outfitTuck, validOutfit } from '../src/wardrobe';
 import products from '../src/business-casual-braces-products.json' with { type: 'json' };
 
 const ids = ['mint-dress-shirt', 'teal-checked-necktie', 'black-clip-on-braces', 'charcoal-tailored-trousers'];
@@ -24,7 +25,7 @@ const recipe = boardForOutfit(look)!;
 const sha = (path: string) => createHash('sha256').update(readFileSync(`public/${path}`)).digest('hex');
 const photo = 'editorial/styling/business-casual-braces-v1.png';
 
-describe('Business Casual tie-and-braces set', () => {
+describe('Business Casual tie-and-suspenders set', () => {
   it('enumerates one exact tucked outfit, requires all four pieces and inventories the accessories separately', () => {
     expect(outfitCombinations().filter(outfit => outfitGarmentIds(outfit).some(id => ids.includes(id))).map(outfitKey))
       .toEqual([key]);
@@ -45,7 +46,18 @@ describe('Business Casual tie-and-braces set', () => {
       expect(matchesCollection(accessory, 'top', 'all')).toBe(false);
     }
     expect(garmentCollectionType(getGarment(ids[3]))).toBe('tailored-trousers');
-    expect(fashionEvidence(look).garments.map(piece => piece.role)).toEqual(['top', 'necktie', 'braces', 'bottom']);
+    expect(outfitEditorialTitle(look)).toBe('Mint Shirt, Tie and Suspenders');
+  });
+
+  it('keeps the published evidence fingerprint for the rename, not for changes to garment facts or styling', () => {
+    const evidence = fashionEvidence(look);
+    expect(evidence.garments.map(piece => piece.role)).toEqual(['top', 'necktie', 'suspenders', 'bottom']);
+    expect(evidence.garments[2]).toMatchObject({ id: ids[2], name: 'Black Clip-on Suspenders' });
+    const revision = fashionEvidenceRevision(evidence);
+    expect(revision).toBe('c0e5f0a58fd01ba1');
+    const differentColour = evidence.garments.map(piece => piece.id === ids[2] ? { ...piece, color: '#663346' } : piece);
+    expect(fashionEvidenceRevision({ ...evidence, garments: differentColour })).not.toBe(revision);
+    expect(fashionEvidenceRevision({ ...evidence, styling: `${evidence.styling} The tie is removed.` })).not.toBe(revision);
   });
 
   it('routes the unchanged source photo and separate product crops without counting the photo as a new editorial', () => {
@@ -66,7 +78,7 @@ describe('Business Casual tie-and-braces set', () => {
     const board = outfitBoard(recipe, id => id === ids[1] ? 'data:image/jpeg;base64,AAAA' : undefined);
     expect(board).toContain('data:image/jpeg;base64,AAAA');
     expect(board).toContain('>Necktie<');
-    expect(board).toContain('>Braces<');
+    expect(board).toContain('>Suspenders<');
     expect(board).not.toContain(photo);
   });
 
@@ -87,14 +99,29 @@ describe('Business Casual tie-and-braces set', () => {
       modelPreview: { status: 'owner-supplied-worn-reference', sourcePhoto: photo },
     });
     expect(request.selection.pieces.map(piece => piece.id)).toEqual(ids);
+    expect(request.selection.pieces[2].name).toBe('Black Clip-on Suspenders');
     expect(request.selection.pieces.map(piece => piece.reference.url)).toEqual(ids.map(id => {
       const asset = products.garments.find(product => product.id === id)!.editions.outlined;
       return `${base}${asset.path}?v=${asset.sha256.slice(0, 12)}`;
     }));
-    const handoff = preferenceExport({ preferences: initialPreferences(), privateData: restored, session: {}, storageWarnings: [] });
+    const preferences = initialPreferences();
+    preferences.saved.push({ ...look, id: 'existing-business-casual' });
+    const handoff = preferenceExport({ preferences, privateData: restored, session: {}, storageWarnings: [] });
+    expect(handoff.preferences.saved).toEqual(preferences.saved);
+    expect(handoff.inventory.find(piece => piece.id === ids[2])?.name).toBe('Black Clip-on Suspenders');
     expect(handoff.outfitChoices.find(choice => choice.key === key)).toMatchObject({
-      garmentIds: ids, personalRating: 4, effectivePersonalRating: 5, artworkAvailable: false,
+      garmentIds: ids, saved: true, personalRating: 4, effectivePersonalRating: 5, artworkAvailable: false,
+      label: expect.stringContaining('Black Clip-on Suspenders'),
+      recommendation: { title: 'Mint Shirt, Tie and Suspenders' },
       template: null, modelPreview: request.modelPreview,
+    });
+    const coverage = outfitImageCoverage();
+    expect(coverage.combinations.find(choice => choice.key === `${groupKey}--tucked`)).toMatchObject({
+      name: 'Mint Shirt, Tie and Suspenders',
+      styling: expect.stringContaining('black clip-on suspenders'),
+      garmentIds: ids, privateOutfitKeys: [key],
+      garments: expect.arrayContaining([{ id: ids[2], name: 'Black Clip-on Suspenders' }]),
+      modelPreview: { sourcePhoto: photo, sourceSHA256: businessCasualBraces.photo.sha256 },
     });
   });
 });

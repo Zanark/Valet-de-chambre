@@ -550,7 +550,7 @@ function renderUncataloguedSelection(): void {
   document.querySelector('#combination-empty-message')!.textContent = complete
     ? unsupportedPolo ? 'Choose one oversized polo with straight-fit jeans or pleated joggers, tucked or untucked. Cargo, carpenter jeans and layers are outside this style.'
     : unsupportedTraditional ? 'Choose a traditional top and its specified bottom. The Silver-Gray Dupatta is optional with kurtas only.'
-    : incompleteBracesSet ? 'For this Business Casual look, choose all four pieces: the mint shirt, checked tie, black braces and charcoal tailored trousers.'
+    : incompleteBracesSet ? 'For this Business Casual look, choose all four pieces: the mint shirt, checked tie, black suspenders and charcoal tailored trousers.'
     : unsupportedJoggers ? 'These cargo joggers support Hoodie Fever or Sweatshirts, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
     : recipe ? 'No dedicated editorial preview for this exact selection.' : 'No compatible colour template exists for these pieces.'
     : 'Open Collection and choose the pieces you want together. Existing combinations will show their model image here.';

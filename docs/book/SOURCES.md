@@ -1,5 +1,11 @@
 # Source and claim register
 
+S283 records the owner's Suspenders terminology correction.
+`src/business-casual-braces-data.ts` supplies the garment name, outfit title
+and board role. `src/fashion-evidence.ts` retains the assessment fingerprint
+for the exact renamed look. `tests/business-casual-braces.test.ts` checks that
+the label changes without changing the saved identity, photo or export keys.
+
 S282 records [Website run 52008005964](https://github.com/Zanark/Valet-de-chambre/actions/runs/52008005964)
 and the targeted corrections in `tests/browser/spending.spec.ts`,
 `src/saved-outfits.css`, `tests/browser/saved-outfits.spec.ts` and

@@ -43,9 +43,10 @@ test('mint-dress-shirt onboarding shows the four parts in Business Casual and ex
   const parts = family.getByRole('group', { name: 'Business Casual outfit pieces' });
   await expect(parts).toBeVisible();
   expect(await parts.locator('[data-board-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-board-piece')))).toEqual(ids);
-  await expect(parts.locator('.board-piece-role')).toHaveText(['Shirt', 'Necktie', 'Braces', 'Trousers']);
+  await expect(parts.locator('.board-piece-role')).toHaveText(['Shirt', 'Necktie', 'Suspenders', 'Trousers']);
   await click(page, family.locator('[data-use-style=colored-shirts]'));
   await page.locator('.panel-tabs [data-panel=preview]').click();
+  await expect(page.locator('#current-title')).toHaveText('Mint Shirt, Tie and Suspenders');
   await expect(page.locator('#look-rating [data-personal-rating]')).toHaveAttribute('data-personal-rating', key);
   const preview = await screen(page, page.locator('#look-photo .supplied-worn-preview img'));
   expect(await preview.evaluate(async (img: HTMLImageElement) => {
@@ -71,14 +72,30 @@ test('mint-dress-shirt onboarding shows the four parts in Business Casual and ex
     preview: { kind: 'owner-supplied-worn-reference', image: { webPath: photo }, sourceSHA256: photoHash },
     template: null,
   });
+  expect(request.selection.pieces[2]).toMatchObject({ id: ids[2], name: 'Black Clip-on Suspenders' });
   await page.getByRole('button', { name: 'View supplied styling photo' }).click();
   await expect(page.locator('#look-photo [data-supplied-worn-key]')).toHaveAttribute('data-supplied-worn-key', boardKey);
+  await click(page, page.locator('#save-look'));
   await openOptions(page); await page.locator('#export-data').click();
   const handoff = page.waitForEvent('download');
   await page.locator('#download-preferences').click();
   const data = JSON.parse(await readFile((await (await handoff).path())!, 'utf8'));
   expect(data.outfitChoices.find((choice: { key: string }) => choice.key === key)).toMatchObject({
-    garmentIds: ids, artworkAvailable: false, template: null, modelPreview: request.modelPreview,
+    garmentIds: ids, saved: true, artworkAvailable: false, template: null, modelPreview: request.modelPreview,
+    label: expect.stringContaining('Black Clip-on Suspenders'),
+  });
+
+  await page.getByRole('button', { name: 'Close export', exact: true }).click();
+  await click(page, page.locator('[data-nav="saved"]:visible').first());
+  const savedPending = page.waitForEvent('download');
+  await click(page, page.locator('#export-looks'));
+  const saved = JSON.parse(await readFile((await (await savedPending).path())!, 'utf8'));
+  expect(saved.outfits).toMatchObject([{
+    topId: ids[0], bottomId: ids[3], description: expect.stringContaining('Black Clip-on Suspenders'),
+  }]);
+  expect(saved.imageCoverage.combinations.find((choice: { key: string }) => choice.key === boardKey)).toMatchObject({
+    name: 'Mint Shirt, Tie and Suspenders', garmentIds: ids, privateOutfitKeys: [key],
+    modelPreview: { sourcePhoto: photo, sourceSHA256: photoHash },
   });
 });
 
@@ -91,6 +108,11 @@ for (const id of ids.slice(1, 3)) {
     await click(page, page.locator('[data-collection-type=business-casual-accessories]'));
     expect(await page.locator('#garments [data-garment]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
       .toEqual(ids.slice(1, 3).sort());
+    if (id === ids[2]) {
+      await page.locator('#search').fill('suspenders');
+      await expect(page.locator('#garments [data-garment]')).toHaveCount(1);
+      await expect(page.locator(`#garments [data-garment="${id}"] .garment-info`)).toHaveText('Black Clip-on Suspenders');
+    }
     await click(page, await verifyProduct(page, id));
     await openPanel(page, 'preview');
     await expect(page.locator('#selected-look [data-selected-piece]')).toHaveCount(1);

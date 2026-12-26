@@ -279,15 +279,17 @@ image can be registered without opening any new compatibility edges. [S277]
 
 The fixed Business Casual look saves one shirt-and-trouser key, as older
 outfits do. For this reserved pair, the lookup always returns four ordered
-pieces: shirt, tie, braces and tailored trousers. Collection must match all
+pieces: shirt, tie, suspenders and tailored trousers. Collection must match all
 four IDs, not just the two stored in the key. Neither an unselected accessory
 nor the watch and shoes in the owner's illustration is silently added. The
 board uses four product crops and the opened look uses the original supplied
 photo. That photo does not become an AI editorial or a recolouring base. [S271]
 
-**Changed-condition retry:** remove the braces. The three remaining pieces
+**Changed-condition retry:** remove the suspenders. The three remaining pieces
 stay selected, but no longer match the four-piece look or its worn photo.
-Re-add the braces to recover the same rating identity, not a second outfit.
+Re-add the suspenders to recover the same rating identity, not a second outfit.
+The display-name correction leaves the original saved accessory ID,
+photograph URLs and assessment fingerprint intact. [S283]
 
 ### Colour similarity does not make two garments interchangeable
 

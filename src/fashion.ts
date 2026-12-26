@@ -277,7 +277,7 @@ export function fashionOutfit(variant: FashionVariant, untucked: boolean, outer:
   if (variant.id === businessCasualBraces.id) {
     const outfit = { topId: shirtId ?? variant.outfit.topId, bottomId };
     if (!isBusinessCasualBracesOutfit(outfit) || !validOutfit(outfit)) {
-      throw new Error('Keep the mint shirt, checked tie, braces and tailored trousers together.');
+      throw new Error('Keep the mint shirt, checked tie, suspenders and tailored trousers together.');
     }
     return outfit;
   }

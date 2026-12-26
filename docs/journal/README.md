@@ -42,6 +42,12 @@ black now have the owner's exact photographs. The garments and their
 ratings stayed put; the worn preview changed. The owner kept automated
 Fashion Scoring for a separate manual run. See `vdc-traditional-owner-photos`.
 
+## 26 December 2026 - Call them suspenders
+
+The owner corrected the name of the black clip-on accessory. The wardrobe
+and four-piece look use Suspenders without changing their saved identities.
+See `vdc-suspenders-display-name`.
+
 ## 26 December 2026 - The last rectangle was intentional until it wasn't
 
 The Grey floral source had been kept opaque at the owner's earlier request.

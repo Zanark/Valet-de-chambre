@@ -230,13 +230,15 @@ overview only. The boards and exports keep the actual product references
 and distinct footwear and hairstyle directions, without presenting the
 overview as a worn photo for any pair.
 
-**Business Casual: Mint Shirt, Tie and Braces** has one exact tucked look.
-The mint shirt, teal checked tie, black clip-on braces and charcoal tailored
+**Business Casual: Mint Shirt, Tie and Suspenders** has one exact tucked look.
+The mint shirt, teal checked tie, black clip-on suspenders and charcoal tailored
 trousers each have a separate product crop. The pictured shoes and watch
 are not inventory. This look uses the owner-supplied worn photograph
 unchanged, with no mask, recolouring or replacement when it fails. It is
 not counted as a generated clean/cover editorial and is not reused for
-other combinations. The office-party overview and denim choices stay unchanged.
+other combinations. The display name does not change `black-clip-on-braces`,
+its media paths or the outfit's saved identity. The office-party overview and
+denim choices stay unchanged.
 
 The Grey floral collared shirt has a separate 864 × 1152 product sticker,
 derived from its retained owner-supplied PNG. Collection, selected pieces,
