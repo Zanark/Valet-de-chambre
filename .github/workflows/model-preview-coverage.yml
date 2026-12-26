@@ -1,0 +1,62 @@
+name: "Coverage | Audit Every Model Preview"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/editorial/**'
+      - 'scripts/check-model-preview-coverage.mjs'
+      - 'scripts/inspect-preview-rasters.py'
+      - 'scripts/read-owned-inventory.mjs'
+      - 'scripts/requirements-onboarding.txt'
+      - 'tests/model-preview-coverage.test.mjs'
+      - 'package-lock.json'
+      - '.github/workflows/model-preview-coverage.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COVERAGE_REPORT: model-preview-coverage-report
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-fund --no-audit
+      - run: python -m pip install -r scripts/requirements-onboarding.txt
+      - run: node --test tests/model-preview-coverage.test.mjs
+      - name: Scan all current owned recipes and rasters
+        run: node scripts/check-model-preview-coverage.mjs scan "$COVERAGE_REPORT"
+      - name: Summarize missing model previews
+        if: ${{ !cancelled() }}
+        run: |
+          if [[ -s "$COVERAGE_REPORT/job-summary.md" ]]; then
+            cat "$COVERAGE_REPORT/job-summary.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '## Model preview coverage\n\nThe audit did not produce a report. See the failed step above.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload the full coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-preview-coverage-${{ github.sha }}
+          path: ${{ env.COVERAGE_REPORT }}
+          if-no-files-found: error
+      - name: Require full coverage after publishing the report
+        if: ${{ !cancelled() }}
+        run: node scripts/check-model-preview-coverage.mjs gate "$COVERAGE_REPORT"

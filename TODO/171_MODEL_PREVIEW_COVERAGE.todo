@@ -1,0 +1,19 @@
+# Audit and complete every model preview
+
+Status: IN_PROGRESS
+Milestone: A hosted exact-source audit reports all preview gaps, then passes on full current owned catalogue coverage.
+Dependencies: Exact outfit catalogue routes, public model photos and masks, reviewed Graphic Tees front artwork and Traditional Wear construction templates.
+Purpose: Make missing model previews visible in Actions and use the complete report to fix gaps without confusing garment boards, masked previews and dedicated editorials.
+Tasks:
+- [x] Audit every current owned recipe and its registered media, publishing diagnostics before the coverage gate.
+- [ ] Capture the first hosted report and complete its missing preview routes.
+- [ ] Run the audit on the repaired source and verify zero missing variants.
+Acceptance criteria:
+- Include both hems, current preview-only boards and registered sleeve presentations. Do not count a product thumbnail or placeholder as a worn preview.
+- Continue through all coverage gaps, publish exact keys and reasons in a downloadable report, and fail the final gate alone if coverage is incomplete.
+- Preserve existing editorial priority, source images, product photos, exact keys, private ratings and the dedicated-editorial rating gate.
+Completion evidence: The initial local scan found 9,710 of 9,879 variants across 9,239 ordered combinations; the 169 actual gaps were 168 Eepy variants and one Full Size Sherwani. It reported all affected variants after decoding 383 unique assets. Four focused scanner/workflow tests passed.
+Completion log:
+- 2026-12-26T22:48:47.315+05:30 - The owner asked for an Action that reports all missing previews at the end, followed by repair and rerun to full coverage.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/170
