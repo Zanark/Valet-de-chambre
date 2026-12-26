@@ -48,8 +48,10 @@ import { mauveJoggerEdition, mauveJoggerEntries, mauveJoggerId } from '../src/ma
 import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
 import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-straight-jeans-data';
 import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
-import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import { collaredShirtEntries, collaredShirtIds, floralCollaredShirtId } from '../src/collared-shirts-data';
+import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
+import graphicProducts from '../src/graphic-tees-sticker-products.json' with { type: 'json' };
+import collaredProducts from '../src/collared-shirts-products.json' with { type: 'json' };
 
 function expectGraphicPreview(recipe: ReturnType<typeof outfitBoardRecipes>[number]) {
   const layered = recipe.garmentIds.length === 3;
@@ -1113,11 +1115,56 @@ describe('one garment combination with hem variants', () => {
   });
 });
 
+type ProductRaster = { path: string; sha256: string; width?: number; height?: number };
+type ProductManifestEntry = ProductRaster & {
+  id: string;
+  source?: string;
+  sourceSHA256?: string;
+  opaqueSourceSHA256?: string;
+  revision?: string;
+  fixedPhotograph?: boolean;
+};
+type ProductManifest = {
+  garments: ProductManifestEntry[];
+  historicalEditions: ProductManifestEntry[];
+  sources: ProductRaster[];
+  schemaVersion?: number;
+  method?: string;
+  limits?: string;
+};
+
+function expectProductRaster(url: URL, { sha256, width, height }: ProductRaster, requireWebPAlpha = false) {
+  const bytes = readFileSync(url);
+  if (requireWebPAlpha) expect(url.pathname).toMatch(/\.webp$/);
+  if (url.pathname.endsWith('.png')) {
+    expect(bytes.subarray(0, 16).toString('hex'), url.pathname).toBe('89504e470d0a1a0a0000000d49484452');
+    if (width !== undefined && height !== undefined) {
+      expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], url.pathname).toEqual([width, height]);
+    }
+  } else {
+    expect(url.pathname).toMatch(/\.webp$/);
+    expect(bytes.toString('latin1', 0, 4), url.pathname).toBe('RIFF');
+    expect(bytes.toString('latin1', 8, 12), url.pathname).toBe('WEBP');
+    expect(bytes.readUInt32LE(4) + 8, url.pathname).toBe(bytes.length);
+    if (requireWebPAlpha) {
+      // VP8L stores the alpha-used bit in its image header; VP8X uses a container feature flag.
+      const chunk = bytes.toString('latin1', 12, 16);
+      const alpha = chunk === 'VP8L' && bytes[20] === 0x2f && (bytes[24] & 0x10) !== 0
+        || chunk === 'VP8X' && (bytes[20] & 0x10) !== 0;
+      expect(alpha, url.pathname).toBe(true);
+    }
+  }
+  expect(createHash('sha256').update(bytes).digest('hex'), url.pathname).toBe(sha256);
+}
+
 describe('complete reusable photographic outfit boards', () => {
   it('covers every styled owned recipe with exact ordered product assets without increasing editorial coverage', () => {
     const coverage = outfitImageCoverage(), recipes = outfitBoardRecipes();
     expect(recipes).toHaveLength(wardrobeCounts.variants);
     expect(new Set(recipes.map(recipe => recipe.key)).size).toBe(wardrobeCounts.variants);
+    const root = new URL('../public/editorial/garments/outlined/', import.meta.url);
+    const manifest = JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8')) as ProductManifest;
+    const outlined = new Map(manifest.garments.map(entry => [entry.id, entry]));
     const paths = new Set<string>();
     for (const recipe of recipes) {
       expect(recipe.board.pieces.map(piece => piece.garmentId)).toEqual(recipe.garmentIds);
@@ -1125,15 +1172,21 @@ describe('complete reusable photographic outfit boards', () => {
       expect((html.match(/<img /g) ?? []).length).toBe(recipe.garmentIds.length);
       expect(html).not.toMatch(/<svg|<canvas|<video/);
       for (const piece of recipe.board.pieces) {
+        expect(html).toContain(`data-board-piece="${piece.garmentId}"`);
+        const current = outlined.get(piece.garmentId)!;
+        expect(piece.image.revision).toBe(current.sha256.slice(0, 12));
         if (!paths.has(piece.image.repositoryPath)) {
-          const bytes = readFileSync(new URL(`../${piece.image.repositoryPath}`, import.meta.url));
-          if (piece.garmentId === floralCollaredShirtId) {
+          const url = new URL(current.path, root);
+          expect(new URL(`../${piece.image.repositoryPath}`, import.meta.url).href).toBe(url.href);
+          if (piece.garmentId === 'van-gogh-skull-graphic-tee') {
+            expect(piece.image.repositoryPath).toBe('public/editorial/garments/graphic-stickers-v1/van-gogh-skull-graphic-tee-sticker.webp');
+          } else if (piece.garmentId === floralCollaredShirtId) {
             expect(piece.image.repositoryPath).toBe('public/editorial/garments/grey-floral-collared-shirt-owner-v1.png');
-            expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
-          } else expect(bytes.subarray(8, 12).toString()).toBe('WEBP');
+          }
+          expectProductRaster(url, current);
+          expect(current.sha256.slice(0, 12)).toBe(editorialRevision(garmentImageName(piece.garmentId)));
           paths.add(piece.image.repositoryPath);
         }
-        expect(html).toContain(`data-board-piece="${piece.garmentId}"`);
       }
     }
     expect(paths.size).toBe(wardrobeCounts.garments);
@@ -1331,75 +1384,163 @@ describe('looks containing an owned garment', () => {
 describe('realistic garment-only product assets', () => {
   it('exports a complete hash-bound photographic reference for every owned garment', () => {
     const root = new URL('../public/editorial/garments/', import.meta.url);
-    const manifest = JSON.parse(readFileSync(new URL('manifest.json', root), 'utf8'));
-    const cutouts = JSON.parse(readFileSync(new URL('transparent/manifest.json', root), 'utf8'));
-    const outlined = JSON.parse(readFileSync(new URL('outlined/manifest.json', root), 'utf8'));
+    const directories = [root, new URL('transparent/', root), new URL('outlined/', root)] as const;
+    const manifests = directories.map(directory =>
+      JSON.parse(readFileSync(new URL('manifest.json', directory), 'utf8')) as ProductManifest);
+    const [manifest, cutouts, outlined] = manifests;
+    const lightGreen = 'light-green-sweatshirt';
+    const expectMappedEdition = (record: ProductRaster, edition: ProductRaster, directory: URL) => {
+      expect(record).toMatchObject({ sha256: edition.sha256, width: edition.width, height: edition.height });
+      expect(new URL(record.path, directory).href).toBe(new URL(`../public/${edition.path}`, import.meta.url).href);
+    };
+    const expectMappedSource = (record: ProductManifestEntry, edition: ProductRaster,
+      sources: ProductRaster[], directory: URL) => {
+      const source = sources.find(item => item.path === record.source)!;
+      expect(record.sourceSHA256).toBe(edition.sha256);
+      expectMappedEdition(source, edition, directory);
+      expectProductRaster(new URL(source.path, directory), source);
+    };
     expect(manifest.schemaVersion).toBe(1);
     expect(manifest.method).toBeTruthy();
     expect(manifest.limits).toBeTruthy();
-    expect(manifest.garments.map((entry: { id: string }) => entry.id).sort()).toEqual(wardrobe.map(garment => garment.id).sort());
-    const request = combinationRequest(wardrobe.map(garment => garment.id), 'https://example.com/Valet-de-chambre/');
+    const ids = wardrobe.map(garment => garment.id);
+    const request = combinationRequest(ids, 'https://example.com/Valet-de-chambre/');
+    const sortedIds = [...ids].sort();
+    for (const current of manifests) {
+      expect(current.garments.map(entry => entry.id).sort()).toEqual(sortedIds);
+    }
+    expect(request.selection.pieces.map(piece => piece.id).sort()).toEqual(sortedIds);
     for (const piece of request.selection.pieces) {
-      const entry = manifest.garments.find((image: { id: string }) => image.id === piece.id);
+      const entry = manifest.garments.find(image => image.id === piece.id)!;
+      const cutout = cutouts.garments.find(image => image.id === piece.id)!;
+      const outline = outlined.garments.find(image => image.id === piece.id)!;
+      const graphic = graphicProducts.garments.find(garment => garment.id === piece.id);
+      const collared = collaredProducts.garments.find(garment => garment.id === piece.id);
+      const product = graphic ?? collared;
+      const fixed = collared && 'fixedPhotograph' in collared && collared.fixedPhotograph;
       if (piece.id === floralCollaredShirtId) {
-        const path = 'grey-floral-collared-shirt-owner-v1.png';
-        const bytes = readFileSync(new URL(path, root));
-        expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
-        const hash = createHash('sha256').update(bytes).digest('hex');
-        expect(hash).toBe('dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10');
-        for (const [index, prefix] of [[manifest, ''], [cutouts, '../'], [outlined, '../']] as const) {
-          expect(index.garments.find((image: { id: string }) => image.id === piece.id)).toMatchObject({
-            path: prefix + path, source: prefix + path, sha256: hash, sourceSHA256: hash,
-            width: 864, height: 1152, fixedPhotograph: true,
-          });
-        }
-        expect(piece.reference).toMatchObject({
-          repositoryPath: `public/editorial/garments/${path}`,
-          revision: hash.slice(0, 12),
-          url: `https://example.com/Valet-de-chambre/editorial/garments/${path}?v=${hash.slice(0, 12)}`,
-          kind: expect.stringContaining('Exact owner-supplied'),
-        });
-        continue;
+        expect(fixed).toBe(true);
+        expect(collared?.editions.native).toMatchObject({ path: 'editorial/garments/grey-floral-collared-shirt-owner-v1.png',
+          sha256: 'dc97351b6222f2b43a73a26920efab9a47c1805343d8f1d87a6418c4ae7fac10', width: 864, height: 1152 });
       }
-      expect(entry.path).toBe(piece.id === 'reddish-brown-carpenter-jeans' ? `revisions/${piece.id}-relaxed-v2.webp`
-        : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(piece.id) ? `revisions/${piece.id}-oversized-open-v3.webp`
-        : piece.id === 'olive-green-mandarin-collar-shirt' ? `revisions/${piece.id}-full-button-v3.webp`
-        : piece.id === 'pink-clay-sweatshirt' ? `revisions/${piece.id}-light-v3.webp`
+      const revisionStem = piece.id === 'reddish-brown-carpenter-jeans' ? `revisions/${piece.id}-relaxed-v2`
+        : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(piece.id) ? `revisions/${piece.id}-oversized-open-v3`
+        : piece.id === 'olive-green-mandarin-collar-shirt' ? `revisions/${piece.id}-full-button-v3`
+        : piece.id === 'pink-clay-sweatshirt' ? `revisions/${piece.id}-light-v3`
+        : piece.id === lightGreen ? `revisions/${piece.id}-reference-v2`
         : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',
           'pink-oversized-hoodie', 'green-oversized-hoodie', 'light-blue-oversized-hoodie'].includes(piece.id)
-          ? `revisions/${piece.id}-clean-v2.webp` : `${piece.id}.webp`);
-      expect([entry.width, entry.height]).toEqual([600, 800]);
-      const bytes = readFileSync(new URL(entry.path, root));
-      expect(bytes.toString('ascii', 0, 4)).toBe('RIFF');
-      expect(bytes.toString('ascii', 8, 12)).toBe('WEBP');
-      expect(createHash('sha256').update(bytes).digest('hex')).toBe(entry.sha256);
-      const cutout = cutouts.garments.find((image: { id: string }) => image.id === piece.id);
-      const cutoutBytes = readFileSync(new URL(`transparent/${cutout.path}`, root));
-      expect(createHash('sha256').update(cutoutBytes).digest('hex')).toBe(cutout.sha256);
-      expect(cutout.opaqueSourceSHA256).toBe(entry.sha256);
-      const outline = outlined.garments.find((image: { id: string }) => image.id === piece.id);
-      expect(outline.sourceSHA256).toBe(cutout.sha256);
-      const outlineBytes = readFileSync(new URL(`outlined/${outline.path}`, root));
-      expect(createHash('sha256').update(outlineBytes).digest('hex')).toBe(outline.sha256);
+          ? `revisions/${piece.id}-clean-v2` : null;
+      const records = [entry, cutout, outline];
+      for (const [index, kind] of (['opaque', 'transparent', 'outlined'] as const).entries()) {
+        const record = records[index], directory = directories[index];
+        expectProductRaster(new URL(record.path, directory), record, !!collared && !fixed && kind !== 'opaque');
+        if (product) {
+          const aliasDirectory = kind === 'opaque' ? '' : `${kind}/`;
+          const alias = `garments/${aliasDirectory}${piece.id}`;
+          const source = collared?.editions.native ?? product.editions.opaque;
+          expectMappedEdition(record, product.editions[kind], directory);
+          expectMappedSource(record, source, manifests[index].sources, directory);
+          expect(editorialPath(alias)).toBe(product.editions[kind].path);
+          expect(editorialRevision(alias)).toBe(record.sha256.slice(0, 12));
+          if (fixed) {
+            expect(product.editions[kind]).toEqual(source);
+            expect(record.fixedPhotograph).toBe(true);
+          }
+        }
+      }
+      if (collared && !fixed) {
+        expect(collared.editions.opaque.path).toBe(`editorial/garments/${piece.id}-ironed-20261225.webp`);
+        expect(collared.editions.transparent.path).not.toBe(collared.editions.outlined.path);
+      }
+      if (!product) {
+        expect(entry.path).toBe(`${revisionStem ?? piece.id}.webp`);
+        expect([entry.width, entry.height]).toEqual([600, 800]);
+        expect(cutout.opaqueSourceSHA256).toBe(entry.sha256);
+        expect(outline.sourceSHA256).toBe(cutout.sha256);
+      }
+      if (piece.id === lightGreen) {
+        expect(entry.source).toBe(`transparent/${lightGreen}.webp`);
+        expect(cutout.path).toBe(`../${revisionStem}-transparent.webp`);
+        expect(new URL(outline.source!, directories[2]).href).toBe(new URL(cutout.path, directories[1]).href);
+        for (const [kind, suffix, record] of [['', '', entry], ['transparent/', '-transparent', cutout]] as const) {
+          expect(editorialPath(`garments/${kind}${lightGreen}`)).toBe(`editorial/garments/${revisionStem}${suffix}.webp`);
+          expect(editorialRevision(`garments/${kind}${lightGreen}`)).toBe(record.sha256.slice(0, 12));
+        }
+      } else {
+        expect(manifest.sources.some(source => source.path === entry.source)).toBe(true);
+      }
       expect(editorialRevision(garmentImageName(piece.id))).toBe(outline.sha256.slice(0, 12));
-      expect(manifest.sources.some((source: { path: string }) => source.path === entry.source)).toBe(true);
-      const productPath = piece.id === 'reddish-brown-carpenter-jeans' ? `editorial/garments/revisions/${piece.id}-relaxed-v2-outlined.webp`
-        : ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'].includes(piece.id) ? `editorial/garments/revisions/${piece.id}-oversized-open-v3-outlined.webp`
-        : piece.id === 'olive-green-mandarin-collar-shirt' ? `editorial/garments/revisions/${piece.id}-full-button-v3-outlined.webp`
-        : piece.id === 'pink-clay-sweatshirt' ? `editorial/garments/revisions/${piece.id}-light-v3-outlined.webp`
-        : ['beige-cargo-joggers', 'grey-cargo-joggers', 'brown-cargo-joggers', 'black-oversized-hoodie',
-          'pink-oversized-hoodie', 'green-oversized-hoodie', 'light-blue-oversized-hoodie'].includes(piece.id)
-          ? `editorial/garments/revisions/${piece.id}-clean-v2-outlined.webp`
-          : `editorial/garments/outlined/${piece.id}.webp`;
+      const productPath = product?.editions.outlined.path
+        ?? `editorial/garments/${revisionStem ? `${revisionStem}-outlined` : `outlined/${piece.id}`}.webp`;
+      expect(new URL(outline.path, directories[2]).href).toBe(new URL(`../public/${productPath}`, import.meta.url).href);
       expect(piece.reference.repositoryPath).toBe(`public/${productPath}`);
       expect(piece.reference.revision).toBe(outline.sha256.slice(0, 12));
       expect(piece.reference.url).toBe(`https://example.com/Valet-de-chambre/${productPath}?v=${outline.sha256.slice(0, 12)}`);
-      if (graphicTeeIds.has(piece.id)) {
-        expect(piece.reference.kind).toBe(`${graphicTeesContract.product.method} ${graphicTeesContract.product.limits}`);
-      } else expect(piece.reference.kind).toContain(getGarment(piece.id).model === 'collared-shirt' ? 'extraction' : 'not an actual garment photograph');
+      if (graphic) {
+        expect(piece.reference.kind).toBe(graphic.limits);
+      } else if (collared) {
+        expect(piece.reference.kind).toContain(collared.method);
+        expect(piece.reference.kind).toContain(fixed ? 'displayed unchanged. Not sizing, fabric or worn-fit evidence.'
+          : 'Not a photograph of the actual owned garment');
+      } else expect(piece.reference.kind).toContain('not an actual garment photograph');
+    }
+    const ironed = JSON.parse(readFileSync(new URL('../src/graphic-tees-ironed-products.json', import.meta.url), 'utf8')) as {
+      garments: { id: string; revision: string; fixedPhotograph?: boolean; generatedBlank?: ProductRaster;
+        editions: { product: ProductRaster } }[];
+    };
+    expect(ironed.garments.find(garment => garment.id === 'van-gogh-skull-graphic-tee')).toMatchObject({
+      fixedPhotograph: true,
+      editions: { product: { path: 'editorial/garments/ironed-graphic-v2/van-gogh-owner-approved-6803ca.png',
+        sha256: 'fce35982e086261c5eb86d08c1655b65ea0996039fa3c9af5b8ee10a3ba6aefd', width: 1536, height: 1024 } },
+    });
+    for (const current of manifests) {
+      expect(current.historicalEditions.filter(entry => entry.id === floralCollaredShirtId)).toEqual([]);
+    }
+    for (const id of [lightGreen, ...graphicTeesContract.garmentIds,
+      ...collaredProducts.garments.map(garment => garment.id).filter(id => id !== floralCollaredShirtId)]) {
+      const histories = manifests.map(current => current.historicalEditions.filter(entry => entry.id === id));
+      const graphic = ironed.garments.find(garment => garment.id === id);
+      const collared = collaredProducts.garments.find(garment => garment.id === id);
+      const [opaque, cutout, outline] = histories.map(rows => {
+        const original = rows.filter(entry => entry.path === `${id}.webp`);
+        expect(original).toHaveLength(1);
+        return original[0];
+      });
+      expect(opaque).toMatchObject({ path: `${id}.webp`, width: 600, height: 800 });
+      expect(cutout).toMatchObject({ path: `${id}.webp`, opaqueSourceSHA256: opaque.sha256 });
+      expect(outline).toMatchObject({ path: `${id}.webp`, sourceSHA256: cutout.sha256 });
+      expect(new URL(outline.source!, directories[2]).href).toBe(new URL(cutout.path, directories[1]).href);
+      if (id !== lightGreen) expect(opaque.sourceSHA256).toBe(cutout.sha256);
+      if (collared) {
+        const cleanV3 = `${id}-ironed-20261225-clean-v3.webp`;
+        const previousCutout = histories[1].find(entry => entry.path === cleanV3)!;
+        const previousOutline = histories[2].find(entry => entry.path === `../transparent/${cleanV3}`)!;
+        expect(previousCutout.sha256).toBe(previousOutline.sha256);
+        expectMappedSource(previousCutout, collared.editions.native, cutouts.sources, directories[1]);
+        expectMappedSource(previousOutline, collared.editions.native, outlined.sources, directories[2]);
+      }
+      for (const [index, rows] of histories.entries()) {
+        const directory = directories[index];
+        expect(new Set(rows.map(entry => new URL(entry.path, directory).href)).size).toBe(rows.length);
+        for (const entry of rows) expectProductRaster(new URL(entry.path, directory), entry);
+        if (graphic) {
+          const historical = rows.filter(entry => entry.revision === graphic.revision);
+          expect(historical).toHaveLength(1);
+          const [entry] = historical;
+          expectMappedEdition(entry, graphic.editions.product, directory);
+          expectMappedSource(entry, graphic.generatedBlank ?? graphic.editions.product, manifests[index].sources, directory);
+          if (graphic.fixedPhotograph) expect(entry.fixedPhotograph).toBe(true);
+        } else if (collared && index === 2) {
+          const priorOpaque = new URL(`../public/${collared.editions.opaque.path}`, import.meta.url).href;
+          const entry = rows.find(entry => new URL(entry.path, directory).href === priorOpaque)!;
+          expectMappedEdition(entry, collared.editions.opaque, directory);
+          expectMappedSource(entry, collared.editions.native, manifests[index].sources, directory);
+        }
+      }
     }
     for (const source of manifest.sources) {
-      expect(createHash('sha256').update(readFileSync(new URL(source.path, root))).digest('hex')).toBe(source.sha256);
+      expectProductRaster(new URL(source.path, root), source);
     }
   });
 });

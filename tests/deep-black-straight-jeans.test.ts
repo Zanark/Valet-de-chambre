@@ -6,7 +6,7 @@ import { deepBlackJeansEntries, deepBlackJeansId, deepBlackJeansEdition } from '
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { fashionReview } from '../src/fashion-score';
 import { matchCollection, combinationRequest } from '../src/collection-builder';
-import { photoTemplateFor } from '../src/outfit-template';
+import { outfitTemplate, photoTemplateFor } from '../src/outfit-template';
 import { editorialPath, editorialRevision } from '../src/editorial-assets';
 import { garmentImageName } from '../src/garment-art';
 import { trouserColours } from '../src/fashion';
@@ -52,9 +52,27 @@ describe('deep-black plain relaxed straight jeans', () => {
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId));
     for (const recipe of groups.flatMap(group => group.variants).filter(recipe => recipe.supportedByApp)) {
       expect(recipe.images).toBeNull();
-      if (collaredShirtIds.includes(recipe.garmentIds[0]) || recipe.garmentIds.some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee'))) {
+      if (collaredShirtIds.includes(recipe.garmentIds[0])) {
         expect(photographicPreviewPending(recipe)).toBe(true);
-        expect(recipe.modelPreview?.status).toMatch(/^blocked-no-qualified-/);
+        expect(recipe.modelPreview).toMatchObject({ status: 'blocked-no-qualified-full-button-base',
+          family: null, sourcePhoto: null, generatedImageFiles: 0 });
+        expect(() => photoTemplateFor(recipe)).toThrow(/qualified/);
+        expect(outfitTemplate(recipe)).toContain('Model preview unavailable');
+        const request = combinationRequest(recipe.garmentIds, 'https://example.com/Valet-de-chambre/', undefined, recipe.outfit!);
+        expect(request.template).toBeNull();
+        continue;
+      }
+      if (recipe.garmentIds.some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee'))) {
+        expect(photographicPreviewPending(recipe)).toBe(false);
+        const family = recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+        const template = photoTemplateFor(recipe);
+        expect(template.family).toBe(family);
+        expect(template.fixedPhotograph ?? false).toBe(false);
+        expect(template.masks.bottom).toBeTruthy();
+        expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
+          family, graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
+        expect(template.limits).toContain('Retained cargo-denim pockets, cut and straight legs');
+        expect(outfitTemplate(recipe)).toContain('Print-preserving photographic template');
         continue;
       }
       const template = photoTemplateFor(recipe);

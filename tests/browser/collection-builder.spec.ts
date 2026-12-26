@@ -1,5 +1,10 @@
 import { wardrobeCounts } from '../wardrobe-counts';
-import { hasOutfitArtwork, wardrobe } from '../../src/wardrobe';
+import { hasOutfitArtwork, outfitKey, wardrobe } from '../../src/wardrobe';
+import { garmentLooks } from '../../src/collection-builder';
+import { boardForOutfit } from '../../src/outfit-boards';
+import { photographicPreviewPending } from '../../src/outfit-template';
+import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
+import stickerProducts from '../../src/graphic-tees-sticker-products.json' with { type: 'json' };
 import { fashionDirections } from '../../src/fashion';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
@@ -227,20 +232,57 @@ test('garment look rail browses independently and opens an exact layered outfit 
 });
 
 test('the garment rail includes unpictured combinations and keeps the selected exact hem in the agent request', { tag: '@onboarding-inventory' }, async ({ page }) => {
+  const bottomId = 'deep-charcoal-cargos';
+  const expected = garmentLooks(bottomId).map(outfit => {
+    const key = outfitKey(outfit);
+    const recipe = boardForOutfit(outfit);
+    if (!recipe?.supportedByApp || recipe.images) throw new Error(`Expected an unpictured supported recipe for ${key}`);
+    return { key, recipe, unavailable: photographicPreviewPending(recipe) };
+  });
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=preview]').click();
-  await explorePiece(page, 'deep-charcoal-cargos');
+  await explorePiece(page, bottomId);
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.trouserLooks);
+  const rows = list.locator('[data-garment-look]');
+  await expect(rows).toHaveCount(wardrobeCounts.trouserLooks);
+  expect(await rows.evaluateAll(buttons => buttons.map(button => ({
+    key: button.getAttribute('data-garment-look'),
+    templateKeys: [...button.querySelectorAll('[data-template-key]')].map(template => template.getAttribute('data-template-key')),
+    pendingCount: button.querySelectorAll('.style-preview-pending[role=status]').length,
+  })))).toEqual(expected.map(({ key, recipe, unavailable }) => ({
+    key, templateKeys: unavailable ? [] : [recipe.key], pendingCount: unavailable ? 1 : 0,
+  })));
   for (const top of wardrobe.filter(garment => garment.model === 'sweatshirt')) {
     await expect(list.locator(`[data-garment-look="${top.id}--deep-charcoal-cargos"]`)).toHaveCount(1);
   }
-  await expect(list.locator('[data-template-key]')).toHaveCount(wardrobeCounts.trouserLooks);
   await expect(list.locator('[data-garment-look="spider-man-stitched-top--deep-charcoal-cargos--tucked"]')).toHaveCount(0);
   await expect(list.locator('[data-template-key]').first()).toHaveAttribute('data-template-ready', 'true');
   await expect(list.locator('.outfit-board')).toHaveCount(0);
   await expect(list.locator('img:not([src*="/garments/"])')).toHaveCount(0);
   await expect(page.locator('#garment-looks-count')).toContainText(`${wardrobeCounts.trouserLooks} looks / 0 with editorials`);
+
+  const unavailable = expected.filter(look => look.unavailable);
+  for (const { key } of unavailable) {
+    const row = list.locator(`[data-garment-look="${key}"]`);
+    const notice = row.locator('.style-preview-pending[role=status]');
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText('Model preview unavailable.');
+    await expect(row.locator('canvas,img')).toHaveCount(0);
+  }
+  const pendingLook = unavailable.find(({ recipe }) => recipe.hem === 'untucked');
+  if (!pendingLook) throw new Error('Expected an untucked look with an unavailable model preview.');
+  const pendingRow = list.locator(`[data-garment-look="${pendingLook.key}"]`);
+  await pendingRow.scrollIntoViewIfNeeded();
+  await pendingRow.focus(); await page.keyboard.press('Enter');
+  await expect(pendingRow).toBeFocused();
+  await expect(list.locator('[data-garment-look][aria-pressed=true]')).toHaveAttribute('data-garment-look', pendingLook.key);
+  expect(await page.locator('#selected-look [data-selected-piece]').evaluateAll(pieces =>
+    pieces.map(piece => piece.getAttribute('data-selected-piece')))).toEqual(pendingLook.recipe.garmentIds);
+  await expect(page.locator('#look-rating .personal-rating')).toHaveAttribute('data-personal-rating', pendingLook.key);
+  await expect(page.locator('#look-photo .style-preview-pending[role=status]')).toBeVisible();
+  await expect(page.locator('#look-photo')).toContainText('Model preview unavailable.');
+  await expect(page.locator('#look-photo canvas,#look-photo img')).toHaveCount(0);
+
   const look = list.locator('[data-garment-look="brown-waffle--deep-charcoal-cargos--untucked"]');
   await look.scrollIntoViewIfNeeded(); await look.click();
   await expect(look).toHaveAttribute('aria-pressed', 'true');
@@ -295,13 +337,23 @@ test('Collection shows garments without models while outfit editorials keep thei
   const garments = page.locator('#garments .garment-card img');
   await expect(garments).toHaveCount(wardrobeCounts.garments);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
-  for (const image of await garments.all()) {
-    await expect(image).toHaveAttribute('src', /\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|reddish-brown-carpenter-jeans-relaxed-v2|olive-green-mandarin-collar-shirt-full-button-v3|(?:blue-ivory|olive-black)-checked-shacket-oversized-open-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
-    await expect(image).toHaveAttribute('alt', /^Generated (?:realistic garment-only product image|product approximation): /);
+  for (const { id, name } of wardrobe) {
+    const image = page.locator(`#garments [data-garment="${id}"] img`);
+    const collared = collaredProducts.garments.find(product => product.id === id);
+    const graphic = stickerProducts.garments.find(product => product.id === id);
+    const edition = (collared ?? graphic)?.editions.outlined;
+    await expect(image).toHaveAttribute('src', edition
+      ? `/Valet-de-chambre/${edition.path}?v=${edition.sha256.slice(0, 12)}`
+      : /\/editorial\/garments\/(?:outlined\/[a-z0-9-]+|revisions\/(?:(?:(?:beige|grey|brown)-cargo-joggers|(?:black|pink|green|light-blue)-oversized-hoodie)-clean-v2|pink-clay-sweatshirt-light-v3|light-green-sweatshirt-reference-v2|reddish-brown-carpenter-jeans-relaxed-v2|olive-green-mandarin-collar-shirt-full-button-v3|(?:blue-ivory|olive-black)-checked-shacket-oversized-open-v3)-outlined)\.webp\?v=[a-f0-9]{12}$/);
+    await expect(image).toHaveAttribute('alt', graphic
+      ? /realistic garment-only (?:front left and back right|front above back), showing both distinct prints on one tee/
+      : collared && 'fixedPhotograph' in collared && collared.fixedPhotograph
+        ? `Owner-supplied garment image: ${name}`
+        : /^Generated (?:realistic garment-only product image|product approximation): /);
     await expect.poll(() => image.evaluate(node => {
       const photo = node as HTMLImageElement;
       return [photo.naturalWidth, photo.naturalHeight];
-    })).toEqual([600, 800]);
+    })).toEqual(edition ? [edition.width, edition.height] : [600, 800]);
   }
   await choosePieces(page, 'grey-ribbed', 'black-cargos');
   await expect(page.locator('#selected-look img')).toHaveCount(2);

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { garmentCollectionType } from '../src/collection-filters';
 import { describeOutfit, getGarment, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitUsesReference, shacketOuters, sweatshirtCombinations, validOutfit, type Outfit } from '../src/wardrobe';
-import { fashionReview } from '../src/fashion-score';
+import { fashionReview, fashionReviewIfAvailable } from '../src/fashion-score';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { outfitTemplate, photoTemplateFor, photographicPreviewPending } from '../src/outfit-template';
 import { fashionDirections, fashionOutfit } from '../src/fashion';
@@ -37,8 +37,11 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
   const legacyKeySet = new Set(legacyKeys);
   const legacyIds = new Set(legacyKeys.flatMap(key => key.split('--').map(id => id.replace(/^(outer-|owned-)/, ''))));
   const currentEntries = [...collaredShirtEntries, ...graphicTeeEntries];
-  const currentKeys = currentEntries.flatMap(entry => Object.keys(entry.compositions))
-    .filter(key => key.split('--')[1] === bottomId);
+  const currentAuthored = new Map(currentEntries.flatMap(entry => Object.entries(entry.compositions))
+    .filter(([key]) => key.split('--')[1] === bottomId));
+  const currentPending = new Map(currentEntries.flatMap(entry => Object.entries(entry.pendingRecommendations ?? {}))
+    .filter(([key]) => key.split('--')[1] === bottomId));
+  const currentKeys = [...currentAuthored.keys(), ...currentPending.keys()];
   it('covers exactly every supported owned recipe without promoting historical references, joggers or old scores', () => {
     expect(entry!.garment).toMatchObject({ category: 'bottom', model: 'cargo', texture: 'denim', family: 'denim', size: null });
     expect(garmentCollectionType(entry!.garment)).toBe('cargo-jeans');
@@ -52,12 +55,20 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     expect(endpoint.map(outfitKey).sort()).toEqual([...legacyKeys, ...currentKeys].sort());
     expect(new Set(endpoint.map(outfitKey)).size).toBe(endpoint.length);
     for (const look of endpoint.filter(look => !legacyKeySet.has(outfitKey(look)))) {
-      const authored = currentEntries.find(entry => entry.compositions[outfitKey(look)])!.compositions[outfitKey(look)];
+      const key = outfitKey(look);
+      const authored = currentAuthored.get(key);
       expect(validOutfit(look)).toBe(true);
       expect(outfitUsesReference(look)).toBe(false);
-      expect(describeOutfit(look)).toMatchObject(authored.recommendation);
-      expect(fashionReview(look)).toMatchObject({ edition: authored.assessment.version,
-        points: authored.assessment.points, reference: false });
+      if (authored) {
+        expect(describeOutfit(look)).toMatchObject(authored.recommendation);
+        expect(fashionReviewIfAvailable(look, false)).toMatchObject({ edition: authored.assessment.version,
+          points: authored.assessment.points, reference: false });
+      } else {
+        const pending = currentPending.get(key);
+        if (!pending) throw new Error(`Missing installed recommendation for ${key}`);
+        expect(fashionReviewIfAvailable(look, false)).toBeNull();
+        expect(describeOutfit(look)).toMatchObject(pending);
+      }
       expect(hasOutfitArtwork(look)).toBe(false);
     }
     for (const look of looks.filter(look => look.topId !== konohaLeafId)) {
@@ -98,12 +109,32 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     for (const variant of additions) {
       expect(variant.supportedByApp).toBe(true);
       expect(variant.images).toBeNull();
-      expect(photographicPreviewPending(variant)).toBe(true);
-      expect(() => photoTemplateFor(variant)).toThrow(/qualified/);
-      expect(outfitTemplate(variant)).toContain('Model preview unavailable');
       const request = combinationRequest(variant.garmentIds, 'https://example.com/Valet-de-chambre/', undefined, variant.outfit!);
-      expect(request.template).toBeNull();
-      expect(request.modelPreview).toMatchObject({ family: null, sourcePhoto: null, generatedImageFiles: 0 });
+      expect(request.selection).toMatchObject({ garmentIds: variant.garmentIds, requestedHem: variant.hem,
+        matchedOutfitKey: outfitKey(variant.outfit!), layerOrder: variant.garmentIds.slice(0, -1), status: 'catalogued' });
+      if (variant.garmentIds.some(id => graphicTeeIds.has(id))) {
+        const family = variant.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+        const base = photoTemplateFor(variant);
+        expect(photographicPreviewPending(variant)).toBe(false);
+        expect(base.family).toBe(family);
+        expect(base.fixedPhotograph ?? false).toBe(false);
+        expect(variant.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
+          family, printPreserving: true, graphicTeeHem: 'untucked',
+          innerHem: variant.garmentIds.length === 3 ? 'tucked' : null, generatedImageFiles: 0 });
+        expect(outfitTemplate(variant)).toContain('Print-preserving photographic template');
+        expect(outfitTemplate(variant)).not.toContain('Model preview unavailable');
+        expect(request.template).toMatchObject({ style: family, garmentIds: variant.garmentIds, hem: variant.hem,
+          sourcePhoto: base.photo, masks: base.masks, generatedImageFiles: 0 });
+        expect(request.modelPreview).toEqual(variant.modelPreview);
+      } else {
+        expect(collaredShirtIds).toContain(variant.garmentIds[0]);
+        expect(photographicPreviewPending(variant)).toBe(true);
+        expect(() => photoTemplateFor(variant)).toThrow(/qualified/);
+        expect(outfitTemplate(variant)).toContain('Model preview unavailable');
+        expect(request.template).toBeNull();
+        expect(request.modelPreview).toMatchObject({ status: 'blocked-no-qualified-full-button-base', family: null,
+          sourcePhoto: null, garmentIds: variant.garmentIds, hem: variant.hem, generatedImageFiles: 0 });
+      }
       expect(variant.garmentIds.some(id => graphicTeeIds.has(id) || collaredShirtIds.includes(id))).toBe(true);
     }
     for (const variant of variants) {

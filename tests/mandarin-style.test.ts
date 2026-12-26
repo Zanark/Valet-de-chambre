@@ -124,12 +124,12 @@ describe('Action-installed mandarin construction', () => {
       expect(recipe.supportedByApp).toBe(true);
       expect(recipe.hem).toBe('untucked');
       expect(recipe.privateOutfitKeys).toEqual([recipe.garmentIds.join('--')]);
-      const construction = style.garments.find(garment => garment.id === recipe.garmentIds[0])!.construction;
       const kind = domain.getGarment(recipe.garmentIds[1]).model === 'pleated-jogger' ? 'pleated' : 'jeans';
       const descriptor = style.garments.find(garment => garment.id === recipe.garmentIds[0])!;
-      expect(photoTemplateFor(recipe).family).toBe(`mandarin-${construction}${descriptor.fixedTop ? `-${kind}` : ''}`);
+      const template = photoTemplateFor(recipe);
+      expect(template.family).toBe(`mandarin-${descriptor.construction}${descriptor.fixedTop ? `-${kind}` : ''}`);
       if (descriptor.previewLimits) {
-        expect(photoTemplateFor(recipe).limits).toContain(descriptor.previewLimits);
+        expect(template.limits).toContain(descriptor.previewLimits);
         expect(outfitTemplateNote(recipe)).toContain(descriptor.previewLimits);
       }
     }
@@ -138,22 +138,25 @@ describe('Action-installed mandarin construction', () => {
     expect(wardrobeCounts.groups).toBe(catalogue.length);
   });
 
-  it.each([
-    ['brown-mandarin-collar-shirt', 'mandarin-brown-private-v1'],
-    ['black-mandarin-collar-shirt', 'valet-fashion-mandarin-black-v2-button-through'],
-    ['dark-maroon-mandarin-collar-shirt', 'valet-fashion-dark-maroon-mandarin-v1'],
-    ['light-brown-slub-mandarin-shirt', 'light-brown-ivory-slub-v1'],
-    ['navy-striped-mandarin-shirt', 'navy-grouped-stripe-mandarin-v1'],
-    ['baby-pink-textured-mandarin-shirt', 'valet-fashion-baby-pink-basketweave-v1'],
-    ['mint-mandarin-popover-shirt', 'valet-fashion-v48-mint-mandarin-popover'],
-  ])('does not mislabel the new exact %s review as predating cargo denim', async (topId, version) => {
-    await installMockEntries({ [topId]: version });
+  it('does not mislabel any new exact Mandarin review as predating cargo denim', async () => {
+    const versions = {
+      'brown-mandarin-collar-shirt': 'mandarin-brown-private-v1',
+      'black-mandarin-collar-shirt': 'valet-fashion-mandarin-black-v2-button-through',
+      'dark-maroon-mandarin-collar-shirt': 'valet-fashion-dark-maroon-mandarin-v1',
+      'light-brown-slub-mandarin-shirt': 'light-brown-ivory-slub-v1',
+      'navy-striped-mandarin-shirt': 'navy-grouped-stripe-mandarin-v1',
+      'baby-pink-textured-mandarin-shirt': 'valet-fashion-baby-pink-basketweave-v1',
+      'mint-mandarin-popover-shirt': 'valet-fashion-v48-mint-mandarin-popover',
+    };
+    await installMockEntries(versions);
     const { fashionReview } = await import('../src/fashion-score');
-    const review = fashionReview({ topId, bottomId: 'black-cargos' });
-    expect(review.edition).toBe(version);
-    expect(review.points).toEqual([24, 15, 16, 12, 12]);
-    expect(review.basis).toBe('Owned pairing / AI editorial');
-    expect(review.scope).not.toContain('pre-correction snapshot');
+    for (const [topId, version] of Object.entries(versions)) {
+      const review = fashionReview({ topId, bottomId: 'black-cargos' });
+      expect(review.edition, topId).toBe(version);
+      expect(review.points, topId).toEqual([24, 15, 16, 12, 12]);
+      expect(review.basis, topId).toBe('Owned pairing / AI editorial');
+      expect(review.scope, topId).not.toContain('pre-correction snapshot');
+    }
     expect(fashionReview({ topId: 'black-henley', bottomId: 'black-cargos' }).basis)
       .toBe('Owned pairing / denim reassessment pending');
   });
@@ -171,20 +174,23 @@ describe('Action-installed mandarin construction', () => {
     const looks = domain.mandarinCombinations().filter(look => look.topId === oliveColour.garmentId
       && look.bottomId in oliveColour.reviews);
     expect(looks.map(look => look.bottomId).sort()).toEqual(Object.keys(oliveColour.reviews).sort());
+    const recipes = outfitCatalogue().flatMap(group => group.variants);
     for (const look of looks) {
-      expect(domain.outfitKey(look)).toBe(`${oliveColour.garmentId}--${look.bottomId}`);
+      const key = domain.outfitKey(look);
+      expect(key).toBe(`${oliveColour.garmentId}--${look.bottomId}`);
       const review = fashionReview(look);
       expect(review.edition).toBe(oliveColour.edition.version);
       expect(review.total).toBe(review.points.reduce((sum, point) => sum + point, 0));
       expect(review.scope).not.toContain('pre-correction snapshot');
-      expect(domain.describeOutfit(look).status).toBe(original.compositions[domain.outfitKey(look)].recommendation.status);
-      expect(domain.describeOutfit(look).score).toBe(original.compositions[domain.outfitKey(look)].recommendation.score);
-      expect(domain.describeOutfit(look).focalPoint).toContain('full line of light buttons');
-      const recipe = outfitCatalogue().flatMap(group => group.variants)
-        .find(recipe => recipe.garmentIds.join('--') === domain.outfitKey(look))!;
+      const recommendation = domain.describeOutfit(look);
+      expect(recommendation.status).toBe(original.compositions[key].recommendation.status);
+      expect(recommendation.score).toBe(original.compositions[key].recommendation.score);
+      expect(recommendation.focalPoint).toContain('full line of light buttons');
+      const recipe = recipes.find(recipe => recipe.garmentIds.join('--') === key)!;
       const kind = domain.getGarment(look.bottomId).model === 'pleated-jogger' ? 'pleated' : 'jeans';
-      expect(photoTemplateFor(recipe).photo).toBe(`editorial/templates/mandarin/olive-full-button-${kind}-v3.webp`);
-      expect(photoTemplateFor(recipe).family).toBe('mandarin-button-through');
+      const template = photoTemplateFor(recipe);
+      expect(template.photo).toBe(`editorial/templates/mandarin/olive-full-button-${kind}-v3.webp`);
+      expect(template.family).toBe('mandarin-button-through');
     }
     expect(domain.getGarment('mint-mandarin-popover-shirt').color)
       .toBe(style.garments.find(garment => garment.id === 'mint-mandarin-popover-shirt')!.color);

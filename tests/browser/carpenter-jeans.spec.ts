@@ -3,9 +3,12 @@ import { expect, test } from '@playwright/test';
 import { carpenterJeansProducts } from '../../src/carpenter-jeans-data';
 import { outfitCombinations, outfitKey, wardrobe } from '../../src/wardrobe';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
+import { boardForOutfit } from '../../src/outfit-boards';
+import { photographicPreviewPending, photoTemplateFor } from '../../src/outfit-template';
 import { editorialPath, editorialRevision } from '../../src/editorial-assets';
 import { garmentImageName } from '../../src/garment-art';
-import { fashionReview } from '../../src/fashion-score';
+import { fashionReviewIfAvailable } from '../../src/fashion-score';
+import type { preferenceExport } from '../../src/preferences-export';
 import { boardCard, bounds, click, enter, openOptions, openStyle, screen } from './viewport-helpers';
 
 for (const garment of carpenterJeansProducts) {
@@ -100,7 +103,8 @@ for (const garment of carpenterJeansProducts) {
     const pending = page.waitForEvent('download');
     await click(page, page.locator('#board-export'));
     const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
-    expect(request.selection).toMatchObject({ garmentIds: ['white-half-sleeve', garment.id], requestedHem: 'untucked', layerOrder: ['white-half-sleeve'], status: 'catalogued' });
+    expect(request.selection).toMatchObject({ garmentIds: ['white-half-sleeve', garment.id], requestedHem: 'untucked',
+      layerOrder: ['white-half-sleeve'], status: 'catalogued', matchedOutfitKey: key });
     expect(request.assessment.edition).toBe('valet-fashion-v38-carpenter-jeans');
     expect(request.template).toMatchObject({ style: `carpenter-${garment.construction}-half-untucked`, approximate: true, generatedImageFiles: 0 });
     expect(request.imageGeneration).toMatchObject({ personalRating: null, eligible: false, automaticGeneration: false, status: 'rate-first' });
@@ -113,6 +117,7 @@ for (const garment of carpenterJeansProducts) {
     await page.locator('.panel-tabs [data-panel=preview]').click();
     const rating = page.locator('#look-rating button.personal-rating');
     await click(page, rating);
+    await expect(page.locator('#personal-rating-dialog')).toHaveAttribute('data-outfit', key);
     await page.locator('#personal-rating-dialog input[value="4"]').check();
     await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
     await click(page, page.locator('#save-look'));
@@ -120,6 +125,9 @@ for (const garment of carpenterJeansProducts) {
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(rating).toContainText('4/5');
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    const options = await page.locator('#compare-left option').evaluateAll((items, bottomId) => items
+      .map(option => (option as HTMLOptionElement).value).filter(value => value.split('--').includes(bottomId)), garment.id);
+    expect(options.sort()).toEqual(groups.map(group => (group.variants.find(recipe => recipe.images) ?? group.variants[0]).key).sort());
     await page.locator('#compare-left').selectOption(`${key}--untucked`);
     await expect(page.locator('#compare-left-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
     await page.locator('#compare-left-hem').selectOption(`${key}--tucked`);
@@ -129,16 +137,31 @@ for (const garment of carpenterJeansProducts) {
     await openOptions(page); await page.locator('#export-data').click();
     const handoffPending = page.waitForEvent('download');
     await page.locator('#download-preferences').click();
-    const handoff = JSON.parse(await readFile((await (await handoffPending).path())!, 'utf8'));
-    const choices = handoff.outfitChoices.filter((look: { outfit: { bottomId: string } }) => look.outfit.bottomId === garment.id);
-    expect(choices.map((look: { key: string }) => look.key).sort()).toEqual(
+    const handoff = JSON.parse(await readFile((await (await handoffPending).path())!, 'utf8')) as ReturnType<typeof preferenceExport>;
+    const choices = handoff.outfitChoices.filter(look => look.outfit.bottomId === garment.id);
+    expect(choices.map(look => look.key).sort()).toEqual(
       outfitCombinations().filter(outfit => outfit.bottomId === garment.id).map(outfitKey).sort());
     for (const look of choices) {
-      expect(look.fashionAssessment).toEqual(fashionReview(look.outfit));
-      expect(look.template.approximate).toBe(true);
+      expect(look.fashionAssessment).toEqual(fashionReviewIfAvailable(look.outfit));
+      const recipe = boardForOutfit(look.outfit);
+      if (!recipe) throw new Error(`Missing catalogue recipe for ${look.key}`);
+      expect(recipe.privateOutfitKeys).toContain(look.key);
+      expect(look.garmentIds).toEqual(recipe.garmentIds);
+      expect(look.combinationKey).toBe(recipe.garmentIds.join('--'));
+      expect(look.modelPreview).toEqual(recipe.modelPreview);
+      expect(look.artworkAvailable).toBe(Boolean(recipe.images));
+      if (recipe.images || photographicPreviewPending(recipe)) {
+        expect(look.template).toBeNull();
+      } else {
+        const base = photoTemplateFor(recipe);
+        expect(look.template).toMatchObject({ approximate: true, sourcePhoto: base.photo, style: base.family, masks: base.masks,
+          garmentIds: recipe.garmentIds, hem: recipe.hem, generatedImageFiles: 0 });
+      }
     }
-    expect(handoff.preferences.saved.some((look: { id: string }) => look.id === key)).toBe(true);
-    expect(handoff.privateTools.combinationRatings[`white-half-sleeve--${garment.id}`] ?? handoff.privateTools.ratings[key]).toBe(4);
+    expect(handoff.preferences.saved.some(look => look.id === key)).toBe(true);
+    expect(handoff.privateTools.ratings[key]).toBe(4);
+    expect(choices.find(choice => choice.key === key)).toMatchObject({ saved: true, personalRating: 4 });
+    expect(choices.find(choice => choice.key === `${key}--tucked`)).toMatchObject({ saved: false, personalRating: null });
     await page.keyboard.press('Escape');
     await page.setViewportSize({ width: 390, height: 844 });
     await bounds(page);
