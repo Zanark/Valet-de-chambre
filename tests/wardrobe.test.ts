@@ -50,8 +50,6 @@ import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-strai
 import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
 import graphicTeesContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import collaredShirtsContract from '../src/collared-shirts-contract.json' with { type: 'json' };
-import graphicProducts from '../src/graphic-tees-sticker-products.json' with { type: 'json' };
-import collaredProducts from '../src/collared-shirts-products.json' with { type: 'json' };
 
 function expectGraphicPreview(recipe: ReturnType<typeof outfitBoardRecipes>[number]) {
   const layered = recipe.garmentIds.length === 3;
