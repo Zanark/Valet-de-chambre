@@ -25,11 +25,20 @@ const garments = [
     detail: 'The supplied pink upper ensemble: a patterned sleeveless buttoned vest over a plain full-sleeved long kurta. Kept together as one top selection; no claim that the layers are sewn together or available separately. Size, fibre and fit are unknown.' },
   { id: 'pink-sherwani-trousers', name: 'Matching Pink Trousers', category: 'bottom', model: 'traditional-bottom', color: '#ebbbb3', family: 'pink', size: null,
     detail: 'Pink trousers belonging to the Vest Jacket Sherwani set. The supplied reference shows belt loops, a plain front and narrow open hems. Size, fibre and fit are unknown.' },
+  { id: 'gold-accents-kurta', name: 'Gold Accents', category: 'top', model: 'kurta', neckline: 'mandarin', color: '#e8dfcd', family: 'white', size: null,
+    detail: 'Ivory full-sleeved kurta with warm gold floral motifs, a stand collar, a short button placket and side vents. The supplied front view does not identify the pattern technique. Keep with its pictured ivory trousers. Size, fibre and fit are unknown.' },
+  { id: 'gold-accents-trousers', name: 'Matching Ivory Trousers', category: 'bottom', model: 'traditional-bottom', color: '#e4dac7', family: 'white', size: null,
+    detail: 'Plain warm ivory trousers from the pictured Gold Accents set, with a flat front waistband, a visible fly and narrow open hems. Size, fibre and fit are unknown.' },
+  { id: 'cyan-silver-dupatta-kurta', name: 'Cyan with a Silver Dupatta', category: 'top', model: 'kurta', neckline: 'mandarin', color: '#76bdc1', family: 'blue', size: null,
+    detail: 'Light cyan kurta with a stand collar, short button placket and sleeves shown rolled. The pictured silver dupatta and its drop fringe stay with the upper as one styling selection, not a removable layer. Keep with its pictured silver-grey trousers. Size, fibre and fit are unknown.' },
+  { id: 'cyan-silver-dupatta-trousers', name: 'Matching Silver-Grey Trousers', category: 'bottom', model: 'traditional-bottom', color: '#d4d0ca', family: 'grey', size: null,
+    detail: 'Plain pale silver-grey trousers from the pictured cyan set. The front reference shows a flat waistband, a visible fly and narrow open hems. Size, fibre and fit are unknown.' },
 ] satisfies Garment[];
 
 export const traditionalEntries: OnboardedEntry[] = garments.map(garment => ({ garment, compositions: {} }));
 const suppliedReferences = new Set(['mehendi-kurta', 'full-size-sherwani', 'burgundy-sherwani-trousers',
-  'vest-jacket-sherwani', 'pink-sherwani-trousers']);
+  'vest-jacket-sherwani', 'pink-sherwani-trousers', 'gold-accents-kurta', 'gold-accents-trousers',
+  'cyan-silver-dupatta-kurta', 'cyan-silver-dupatta-trousers']);
 export const isSuppliedTraditionalReference = (id: string) => suppliedReferences.has(id);
 
 export const traditionalRecipes = [
@@ -39,6 +48,8 @@ export const traditionalRecipes = [
   { id: 'mehendi-kurta-beige', topId: 'mehendi-kurta', bottomId: 'beige-pleated-joggers', direction: 'Tan jutti and loose side-swept waves.' },
   { id: 'full-size-sherwani-set', topId: 'full-size-sherwani', bottomId: 'burgundy-sherwani-trousers', direction: 'Dark burgundy mojari and polished combed-back hair.' },
   { id: 'vest-jacket-sherwani-set', topId: 'vest-jacket-sherwani', bottomId: 'pink-sherwani-trousers', direction: 'Ivory jutti and soft brushed-back waves.' },
+  { id: 'gold-accents-set', topId: 'gold-accents-kurta', bottomId: 'gold-accents-trousers', direction: 'Warm tan mojari and a softly combed side part.' },
+  { id: 'cyan-silver-dupatta-set', topId: 'cyan-silver-dupatta-kurta', bottomId: 'cyan-silver-dupatta-trousers', direction: 'Pewter-grey jutti and short swept-back waves.' },
 ] as const;
 
 export const traditionalRecipeFor = (topId: unknown, bottomId: unknown) =>

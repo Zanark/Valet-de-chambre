@@ -9,7 +9,15 @@ const choices = [
   ['mehendi-kurta', 'Mehendi Kurta', ['black-pleated-joggers', 'beige-pleated-joggers']],
   ['full-size-sherwani', 'Full Size Sherwani', ['burgundy-sherwani-trousers']],
   ['vest-jacket-sherwani', 'Vest Jacket Sherwani', ['pink-sherwani-trousers']],
+  ['gold-accents-kurta', 'Gold Accents', ['gold-accents-trousers']],
+  ['cyan-silver-dupatta-kurta', 'Cyan with a Silver Dupatta', ['cyan-silver-dupatta-trousers']],
 ] as const;
+
+const compareStyling: Record<string, string> = {
+  'mehendi-kurta': 'Black jutti',
+  'gold-accents-kurta': 'Warm tan mojari',
+  'cyan-silver-dupatta-kurta': 'Pewter-grey jutti',
+};
 
 for (const [index, [id, name, bottoms]] of choices.entries()) {
   test(`${id} onboarding retains the authorized set, garment references and exact rating identity`, async ({ page }) => {
@@ -46,7 +54,7 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
     const title = tile.locator('.style-info > strong');
     await expect(title).toContainText(name);
     await expect(title).toBeVisible();
-    if (index === 2) {
+    if (bottoms.length > 1) {
       await bottom.selectOption(bottoms[1]!);
       await expect(tile).toHaveAttribute('data-outfit-key', `${id}--${bottoms[1]}`);
       await bottom.selectOption(bottoms[0]);
@@ -76,7 +84,8 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
     await click(page, await boardCard(page, `${key}--untucked`));
     await expect(page.locator('#board-preview-label')).toContainText('NOT A WORN PHOTO');
     await expect(page.locator('#board-detail [data-board-piece]')).toHaveCount(2);
-    if (index === 2) {
+    const footwear = compareStyling[id];
+    if (footwear) {
       const pending = page.waitForEvent('download');
       await click(page, page.locator('#board-export'));
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
@@ -89,13 +98,14 @@ for (const [index, [id, name, bottoms]] of choices.entries()) {
       await page.getByRole('button', { name: 'Compare', exact: true }).click();
       await page.locator('#compare-left').selectOption(`${key}--untucked`);
       await expect(page.locator('#compare-left-result [data-board-piece]')).toHaveCount(2);
-      await expect(page.locator('#compare-left-copy')).toContainText('Black jutti');
+      await expect(page.locator('#compare-left-copy')).toContainText(footwear);
       await openOptions(page); await page.locator('#export-data').click();
       const handoff = page.waitForEvent('download');
       await page.locator('#download-preferences').click();
       const data = JSON.parse(await readFile((await (await handoff).path())!, 'utf8'));
       const exported = data.outfitChoices.filter((choice: { mode: string }) => choice.mode === 'traditional');
-      expect(exported).toHaveLength(6);
+      expect(exported.map((choice: { key: string }) => choice.key).sort())
+        .toEqual(choices.flatMap(([topId, , bottomIds]) => bottomIds.map(bottomId => `${topId}--${bottomId}`)).sort());
       expect(exported.every((choice: { template: unknown; modelPreview: { status: string } }) =>
         !choice.template && choice.modelPreview.status === 'traditional-product-only')).toBe(true);
     }

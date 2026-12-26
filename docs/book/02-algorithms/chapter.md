@@ -249,13 +249,16 @@ the current hem can stay selected. Neither change alters the product image.
 
 Indian Traditional Wear uses the same Bottom picker for both flexible and
 fixed looks. The Black Kurta links to its Pajama; the two sherwanis link to
-their matching trousers. Only Mehendi has two bottom choices. In total the
-five named looks produce six exact untucked keys. The pictured vest and
-kurta are kept as one upper selection without treating the layers as
-physically attached. The matched bottom is still a separate inventory item.
+their matching trousers. Only Mehendi has two bottom choices. The original
+five named looks produced six exact untucked keys. Gold Accents and
+Cyan with a Silver Dupatta add one edge each, not a cross-product of the new
+tops and bottoms. The pink vest over its kurta and the cyan kurta with its
+dupatta each stay together as one upper selection, without treating the
+pictured components as physically attached. The matched bottom is still a
+separate inventory item.
 The validator checks both ends before applying general compatibility rules.
 Otherwise a casual top could still pick a reserved sherwani trouser even
-when the sherwani's own choices were correct. [S269]
+when the sherwani's own choices were correct. [S269] [S270]
 
 **Changed-condition retry:** change from Mehendi with black pleated joggers
 to Yellow Kurta. Black is not a valid bottom for Yellow, so the picker falls

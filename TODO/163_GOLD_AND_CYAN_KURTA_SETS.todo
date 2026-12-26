@@ -1,0 +1,20 @@
+# Add Gold Accents and Cyan with a Silver Dupatta
+
+Status: DONE
+Milestone: Extend Indian Traditional Wear by two fixed kurta sets while keeping the existing Diwali overview.
+Dependencies: The two supplied front product sheets, the traditional set allowlist and the product image registry.
+Purpose: Keep the two matching pairs selectable, rateable and exportable without turning their styling into mix-and-match layers.
+Tasks:
+- [x] Qualify the two top crops and the two matching trouser crops.
+- [x] Add one untucked outfit identity per set under the existing style.
+- [x] Qualify the exact candidate for the main-branch Snapshot trigger. Snapshot status and public verification are outside this workstream.
+Acceptance criteria:
+- Gold Accents uses only its pictured ivory trousers. Cyan with a Silver Dupatta uses only its pictured silver-grey trousers. Neither bottom enters another style or pairs with the other top.
+- Keep the silver dupatta and its fringe with the cyan upper in the supplied crop. Do not make it an independent clothing or layering selection.
+- Preserve the original Indian Traditional Wear pairings and style thumbnail. Keep the two new sets as garment references, not worn photos.
+Completion evidence: All four supplied crop references passed visual and decoded-pixel review. The exact comparison adds two untucked keys and four garment records, preserving 9,196 prior private keys, all 57 editorials and the Diwali overview. The production build, all 261 domain checks and all 30 scoped Edge checks passed. The independent Scoring lane and the saved-rating gate for any future dedicated editorials are separate.
+Completion log:
+- 2026-12-26T09:58:09.084+05:30 - The owner requests Gold Accents and Cyan with a Silver Dupatta, with one supplied two-panel product sheet for each.
+- 2026-12-26T10:13:50.088+05:30 - The staged-source onboarding lane passes one storage/raster case, 26 inventory and exact-look cases, and three fresh Tools cases.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/162

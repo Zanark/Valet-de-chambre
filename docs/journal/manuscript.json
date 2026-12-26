@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v250-indian-traditional-wear",
+  "edition": "v251-gold-and-cyan-sets",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-26T09:50:18.736+05:30",
-  "scopeNote": "Living source records the Indian Traditional Wear request, integration and local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
+  "cutoff": "2026-12-26T10:13:50.088+05:30",
+  "scopeNote": "Living source records the two supplied kurta sets and their local qualification. Older entries retain their evidence cutoffs. No public verification, owner appearance acceptance or new frozen PDF is implied.",
   "sources": [
+    {
+      "id": "gold-and-cyan-kurta-sets",
+      "path": "TODO/163_GOLD_AND_CYAN_KURTA_SETS.todo",
+      "description": "Two finished product sheets, fixed pairing rules, the retained dupatta and the actual qualification scope."
+    },
     {
       "id": "indian-traditional-wear",
       "path": "TODO/162_INDIAN_TRADITIONAL_WEAR.todo",
@@ -1186,6 +1191,12 @@
     }
   ],
   "coverage": [
+    {
+      "entryIds": ["vdc-gold-and-cyan-kurta-sets"],
+      "locator": "Matched trouser and fixed upper acceptance criteria",
+      "note": "The supplied crops preserve the visible design. The outfits do not add a removable dupatta or a new worn photograph.",
+      "sourceId": "gold-and-cyan-kurta-sets"
+    },
     {
       "entryIds": ["vdc-indian-traditional-wear"],
       "locator": "Owner's pairings, product references and completion evidence",
@@ -3194,6 +3205,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-gold-and-cyan-kurta-sets",
+      "when": "2026-12-26T09:58:09.084+05:30",
+      "heading": "The dupatta stays with the kurta",
+      "paragraphs": [
+        "Two finished product sheets arrived after the Diwali style was in place. The first paired an ivory kurta with warm gold motifs and plain ivory trousers. The second showed a lighter cyan kurta with a silver dupatta draped over both shoulders, beside its own pale grey trousers. Four product crops could preserve the cuffs, hems and fringe without inventing fabric or redrawing either picture.",
+        "The important line was between presentation and construction. The dupatta stays in the cyan upper photograph, without becoming a selectable outer or implying it is attached. Each upper gets one untucked pairing with its pictured trousers. The Diwali scene remains the invitation to the style rather than a stand-in for either new look."
+      ],
+      "evidence": [{"sourceId": "gold-and-cyan-kurta-sets", "locator": "Matched trouser and fixed upper acceptance criteria"}],
+      "capabilities": [
+        {"state": "verified", "text": "Four fixed product crops add two exact outfits without changing any prior private key or editorial."},
+        {"state": "verified", "text": "One production-build qualification passed 261 domain and 30 scoped Edge checks, including both new exact outfit journeys."},
+        {"state": "limited", "text": "Supplied product references are not worn photographs or evidence of actual fit."}
+      ]
+    },
     {
       "id": "vdc-indian-traditional-wear",
       "when": "2026-12-26T09:08:57.194+05:30",

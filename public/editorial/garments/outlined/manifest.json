@@ -1572,6 +1572,86 @@
       "width": 576,
       "height": 864,
       "source": "../traditional-v1/pink-sherwani-trousers.png"
+    },
+    {
+      "id": "gold-accents-kurta",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
+      "crop": {
+        "left": 66,
+        "top": 0,
+        "right": 606,
+        "bottom": 864
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front view of the ivory kurta with warm gold floral motifs, a standing collar, a short placket, full cuffs and side vents. The pattern technique, actual textile, size and fit are not established.",
+      "path": "../traditional-v1/gold-accents-kurta.png",
+      "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
+      "width": 540,
+      "height": 864,
+      "source": "../traditional-v1/gold-accents-kurta.png"
+    },
+    {
+      "id": "gold-accents-trousers",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
+      "crop": {
+        "left": 691,
+        "top": 0,
+        "right": 1005,
+        "bottom": 864
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front view of the matching ivory trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
+      "path": "../traditional-v1/gold-accents-trousers.png",
+      "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
+      "width": 314,
+      "height": 864,
+      "source": "../traditional-v1/gold-accents-trousers.png"
+    },
+    {
+      "id": "cyan-silver-dupatta-kurta",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+      "crop": {
+        "left": 72,
+        "top": 48,
+        "right": 632,
+        "bottom": 848
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front view of the cyan kurta with turned cuffs and complete silver dupatta fringe. Treat the pictured drape as fixed in the upper reference, not a separately selectable item. Fibre, unrolled sleeve length, size and fit are unknown.",
+      "path": "../traditional-v1/cyan-silver-dupatta-kurta.png",
+      "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+      "width": 560,
+      "height": 800,
+      "source": "../traditional-v1/cyan-silver-dupatta-kurta.png"
+    },
+    {
+      "id": "cyan-silver-dupatta-trousers",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
+      "crop": {
+        "left": 680,
+        "top": 48,
+        "right": 1002,
+        "bottom": 848
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front view of the matching pale silver-grey trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
+      "path": "../traditional-v1/cyan-silver-dupatta-trousers.png",
+      "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
+      "width": 322,
+      "height": 800,
+      "source": "../traditional-v1/cyan-silver-dupatta-trousers.png"
     }
   ],
   "review": {
@@ -1787,6 +1867,34 @@
       "sha256": "5747528a828b8aa20ec35655b2657af2d0bc82e0199e18b60b8c7db1ff38a17b",
       "width": 576,
       "height": 864,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/gold-accents-kurta.png",
+      "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
+      "width": 540,
+      "height": 864,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/gold-accents-trousers.png",
+      "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
+      "width": 314,
+      "height": 864,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/cyan-silver-dupatta-kurta.png",
+      "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+      "width": 560,
+      "height": 800,
+      "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
+    },
+    {
+      "path": "../traditional-v1/cyan-silver-dupatta-trousers.png",
+      "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
+      "width": 322,
+      "height": 800,
       "method": "Unchanged owner-approved supplied garment-only image; no photography or fit claim"
     }
   ],

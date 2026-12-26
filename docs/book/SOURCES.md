@@ -1031,6 +1031,14 @@ keys and reserved bottoms; `tests/browser/traditional-wear.spec.ts` checks
 the picker, references, Compare and the downloads. See
 `TODO/162_INDIAN_TRADITIONAL_WEAR.todo` for the qualification scope.
 
+**S270 - Two more fixed kurta sets (26 December 2026).**
+`src/traditional-wear-data.ts` adds one untucked edge each for Gold Accents
+and Cyan with a Silver Dupatta. The supplied upper and trousers crops keep
+the pictured colour, motifs and fringe without creating a removable dupatta
+or changing the Yellow Kurta overview. `tests/traditional-wear.test.ts`
+and `tests/browser/traditional-wear.spec.ts` check the exact pair identities
+and exports. See `TODO/163_GOLD_AND_CYAN_KURTA_SETS.todo` for the evidence.
+
 ## Glossary
 
 **Mesh:** vertices and triangles forming a surface.

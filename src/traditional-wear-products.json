@@ -252,6 +252,146 @@
           "height": 864
         }
       }
+    },
+    {
+      "id": "gold-accents-kurta",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "b49799585d83bb8ea21d7cf9077498729cb1923303f3fb615f97c257a562e640",
+      "crop": {
+        "left": 66,
+        "top": 0,
+        "right": 606,
+        "bottom": 864
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front view of the ivory kurta with warm gold floral motifs, a standing collar, a short placket, full cuffs and side vents. The pattern technique, actual textile, size and fit are not established.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
+          "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
+          "width": 540,
+          "height": 864
+        },
+        "transparent": {
+          "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
+          "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
+          "width": 540,
+          "height": 864
+        },
+        "outlined": {
+          "path": "editorial/garments/traditional-v1/gold-accents-kurta.png",
+          "sha256": "441a1efc5aa976d9f29775e00171885073cccd749fadf99ebb24d1a3396a92dd",
+          "width": 540,
+          "height": 864
+        }
+      }
+    },
+    {
+      "id": "gold-accents-trousers",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "b49799585d83bb8ea21d7cf9077498729cb1923303f3fb615f97c257a562e640",
+      "crop": {
+        "left": 691,
+        "top": 0,
+        "right": 1005,
+        "bottom": 864
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front view of the matching ivory trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/traditional-v1/gold-accents-trousers.png",
+          "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
+          "width": 314,
+          "height": 864
+        },
+        "transparent": {
+          "path": "editorial/garments/traditional-v1/gold-accents-trousers.png",
+          "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
+          "width": 314,
+          "height": 864
+        },
+        "outlined": {
+          "path": "editorial/garments/traditional-v1/gold-accents-trousers.png",
+          "sha256": "cf308e22fa78f4f8a2ed7b787f253abb1439c37d669e939c88e779b3fb33749b",
+          "width": 314,
+          "height": 864
+        }
+      }
+    },
+    {
+      "id": "cyan-silver-dupatta-kurta",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "474f645d5944e368daf6a4fd178a59039abdfd5b9973fb949de19e299a6f4cbf",
+      "crop": {
+        "left": 72,
+        "top": 48,
+        "right": 632,
+        "bottom": 848
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front view of the cyan kurta with turned cuffs and complete silver dupatta fringe. Treat the pictured drape as fixed in the upper reference, not a separately selectable item. Fibre, unrolled sleeve length, size and fit are unknown.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
+          "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+          "width": 560,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
+          "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+          "width": 560,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-kurta.png",
+          "sha256": "73661e7beb1796572b22943ab955d34b6cce9cd981b6baa91466bc383112d38c",
+          "width": 560,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "cyan-silver-dupatta-trousers",
+      "revision": "traditional-v1",
+      "fixedPhotograph": true,
+      "layout": "front-only",
+      "sourceSHA256": "474f645d5944e368daf6a4fd178a59039abdfd5b9973fb949de19e299a6f4cbf",
+      "crop": {
+        "left": 680,
+        "top": 48,
+        "right": 1002,
+        "bottom": 848
+      },
+      "method": "Lossless native-resolution crop of the supplied matching set. Product colours and visible garment pixels were not changed.",
+      "limits": "Front view of the matching pale silver-grey trousers only. The pictured waistband, fly and complete hems are retained. The source does not establish fibre, size or fit.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
+          "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
+          "width": 322,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
+          "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
+          "width": 322,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/traditional-v1/cyan-silver-dupatta-trousers.png",
+          "sha256": "a762b9f2816a3fb5415d18d6834acb3d7005abe06c981a485de713aa069678da",
+          "width": 322,
+          "height": 800
+        }
+      }
     }
   ]
 }

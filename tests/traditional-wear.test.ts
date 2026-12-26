@@ -21,6 +21,7 @@ const pairs = [
   ['black-kurta', 'black-kurta-pajama'], ['yellow-kurta', 'beige-pleated-joggers'],
   ['mehendi-kurta', 'black-pleated-joggers'], ['mehendi-kurta', 'beige-pleated-joggers'],
   ['full-size-sherwani', 'burgundy-sherwani-trousers'], ['vest-jacket-sherwani', 'pink-sherwani-trousers'],
+  ['gold-accents-kurta', 'gold-accents-trousers'], ['cyan-silver-dupatta-kurta', 'cyan-silver-dupatta-trousers'],
 ];
 const tops = [...new Set(pairs.map(([top]) => top))];
 const expected = pairs.map(pair => pair.join('--')).sort();
@@ -29,7 +30,7 @@ const keys = outfitCombinations().filter(look => tops.includes(look.topId)).map(
 const digest = (path: string) => createHash('sha256').update(readFileSync(`public/${path}`)).digest('hex');
 
 describe('Indian Traditional Wear', () => {
-  it('accepts precisely the six untucked pairings without admitting traditional bottoms to other styles', () => {
+  it('accepts precisely the eight untucked pairings without admitting traditional bottoms to other styles', () => {
     expect(keys.sort()).toEqual(expected);
     expect(catalogue.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expected);
     for (const topId of tops) {
@@ -60,7 +61,7 @@ describe('Indian Traditional Wear', () => {
     expect(assessPurchase('top', '#e5ad27', 'kurta').partners).toEqual([]);
   });
 
-  it('keeps the approved six choices in one style and the Diwali scene in the overview only', () => {
+  it('keeps the approved choices in one style and the Diwali scene in the overview only', () => {
     const style = fashionDirections.find(item => item.id === traditionalStyleId)!;
     const initial = initialStyleLook(traditionalStyleId, { topId: 'white-tee', bottomId: 'black-cargos' });
     expect(style.name).toBe('Indian Traditional Wear');
@@ -73,6 +74,10 @@ describe('Indian Traditional Wear', () => {
     expect(styleOptions(traditionalStyleId, mehendi, 'bottom')).toEqual(['black-pleated-joggers', 'beige-pleated-joggers']);
     const sherwani = changeStyleLook(traditionalStyleId, mehendi, 'top', 'vest-jacket-sherwani');
     expect(sherwani.pieces.bottom).toBe('pink-sherwani-trousers');
+    const gold = changeStyleLook(traditionalStyleId, sherwani, 'top', 'gold-accents-kurta');
+    const cyan = changeStyleLook(traditionalStyleId, gold, 'top', 'cyan-silver-dupatta-kurta');
+    expect(gold.pieces).toEqual({ top: 'gold-accents-kurta', bottom: 'gold-accents-trousers', outer: '', hem: 'untucked' });
+    expect(cyan.pieces).toEqual({ top: 'cyan-silver-dupatta-kurta', bottom: 'cyan-silver-dupatta-trousers', outer: '', hem: 'untucked' });
     expect(() => fashionOutfit(style.variants[0], true, 'charcoal', 'blue-jeans')).toThrow('specified bottom');
     const overview = outfitImageCoverage().styleOverviewImages.find(row => row.styleId === traditionalStyleId)!;
     expect(overview.coverageKey).toBe('yellow-kurta--beige-pleated-joggers--untucked');
@@ -93,25 +98,36 @@ describe('Indian Traditional Wear', () => {
     }
   });
 
-  it('exports distinct Mehendi ratings and directions through both files without a model substitution', () => {
+  it('exports distinct Mehendi choices and both new fixed sets without merging ratings or replacing a product reference', () => {
     const black = { topId: 'mehendi-kurta', bottomId: 'black-pleated-joggers' };
     const beige = { ...black, bottomId: 'beige-pleated-joggers' };
+    const gold = { topId: 'gold-accents-kurta', bottomId: 'gold-accents-trousers' };
+    const cyan = { topId: 'cyan-silver-dupatta-kurta', bottomId: 'cyan-silver-dupatta-trousers' };
+    const looks = [[black, 2, 'Black jutti'], [beige, 4, 'Tan jutti'], [gold, 3, 'Warm tan mojari'], [cyan, 5, 'Pewter-grey jutti']] as const;
     const data = initialLife();
-    rateOutfit(data, black, 2);
-    rateOutfit(data, beige, 4);
+    for (const [outfit, rating] of looks) rateOutfit(data, outfit, rating);
     expect(validateLife(JSON.parse(JSON.stringify(data))).ratings).toEqual({
       'mehendi-kurta--black-pleated-joggers': 2, 'mehendi-kurta--beige-pleated-joggers': 4,
+      'gold-accents-kurta--gold-accents-trousers': 3, 'cyan-silver-dupatta-kurta--cyan-silver-dupatta-trousers': 5,
     });
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData: data, session: {}, storageWarnings: [] });
-    for (const [outfit, rating, footwear] of [[black, 2, 'Black jutti'], [beige, 4, 'Tan jutti']] as const) {
+    for (const [outfit, rating, footwear] of looks) {
       const ids = outfitGarmentIds(outfit), key = outfitKey(outfit);
       const request = combinationRequest(ids, 'https://example.com/Valet-de-chambre/', undefined, outfit);
       expect(request).toMatchObject({
-        selection: { garmentIds: ids, matchedOutfitKey: key, requestedHem: 'untucked', layerOrder: ['mehendi-kurta'] },
+        selection: { garmentIds: ids, matchedOutfitKey: key, requestedHem: 'untucked', layerOrder: [outfit.topId] },
         assessment: fashionReviewIfAvailable(outfit), template: null,
         modelPreview: { status: 'traditional-product-only', sourcePhoto: null, stylingDirection: expect.stringContaining(footwear) },
       });
-      expect(request.selection.pieces[0].reference.url).toMatch(/\/mehendi-kurta\.png\?v=6f732fe78c78$/);
+      if (outfit.topId === 'mehendi-kurta') {
+        expect(request.selection.pieces[0].reference.url).toMatch(/\/mehendi-kurta\.png\?v=6f732fe78c78$/);
+      } else {
+        for (const [index, id] of ids.entries()) {
+          const asset = products.garments.find(product => product.id === id)!.editions.outlined;
+          expect(request.selection.pieces[index].reference.url)
+            .toBe(`https://example.com/Valet-de-chambre/editorial/garments/traditional-v1/${id}.png?v=${asset.sha256.slice(0, 12)}`);
+        }
+      }
       expect(handoff.outfitChoices.find(row => row.key === key)).toMatchObject({
         personalRating: rating, artworkAvailable: false, template: null, modelPreview: request.modelPreview,
       });

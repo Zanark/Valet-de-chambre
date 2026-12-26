@@ -1078,6 +1078,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVLq-o",
       "bodyHash": "8ba5c4b8339e8650dd71104e73a8481bb7d0a84f129a38148809e070a9870b70",
       "status": "Done"
+    },
+    "163_GOLD_AND_CYAN_KURTA_SETS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/162",
+      "number": 162,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVMM_k",
+      "bodyHash": "f7729a57412cab246b4437a6dba4f9326fc69c0f713b83f2770ebe7151376c29",
+      "status": "Done"
     }
   },
   "project": {

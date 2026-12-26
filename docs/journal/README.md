@@ -1,5 +1,12 @@
 # A wardrobe, not a shopping list
 
+## 26 December 2026 - The dupatta stays with the kurta
+
+The two finished product sheets gave the new kurtas their matching trousers.
+Gold Accents keeps its ivory pair; the cyan look keeps its silver-grey pair
+and the full drape of its dupatta. The Diwali photograph still introduces
+the style, not either new outfit. See `vdc-gold-and-cyan-kurta-sets`.
+
 ## 26 December 2026 - A Diwali invitation, not a mix-and-match rack
 
 The owner asked for Yellow Kurta with a box of kaju katli and diyas in the
