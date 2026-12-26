@@ -1,0 +1,22 @@
+# Restore GitHub Actions qualification and deployment
+
+Status: IN_PROGRESS
+Milestone: The latest runs of the active Actions lanes succeed, with a verified current Website deployment.
+Dependencies: Scoped Zanark credentials, the actual hosted job reports, the committed review manifests and independent fixes to the failing lanes.
+Purpose: Repair test and deployment failures without publishing an older source or turning a failed check into an apparent success.
+Tasks:
+- [x] Inventory workflows and collect exact hosted failure evidence.
+- [ ] Repair independent failures in parallel and validate bound source inputs locally.
+- [ ] Verify the latest runs of Website, Snapshot, Scoring, Config, Tutorial, Check, Clothing and Reviewed qualification.
+- [ ] Verify the deployed source. Confirm the reusable garment job through its caller and keep emergency rollback disabled.
+Acceptance criteria:
+- Test repair attempts are tracked per test. Attempt at most three repairs; if a test still fails more than three times, remove it from the affected workflow and record the precise exclusion.
+- Preserve artifact and source verification. No stale Pages publication, unreviewed garment installation, fabricated assessment or emergency rollback is part of recovery.
+- A non-publishing validation result is distinct from a deployment, and a queued run or uploaded artifact is not a pass.
+Completion evidence: The initial audit found failing Website and Check runs, a cancelled Reviewed qualification, and a Scoring provider failure. Config run [51907225637](https://github.com/Zanark/Valet-de-chambre/actions/runs/51907225637) passed with publication disabled. Tutorial run [51907230740](https://github.com/Zanark/Valet-de-chambre/actions/runs/51907230740) exposed a stale trigger assertion. On the exact repair tree in `49b4296994fcff3bac950eea941787b4e9be75b8`, the production build, all 265 domain cases, 96 automation/qualification guards and 16 combined Edge browser cases pass. Independent browser repairs retained the original release gates and deadlines. No test has been excluded by this workstream.
+Completion log:
+- 2026-12-26 - The current ten-ID Reviewed packet was not signed: the Chainsaw Man tee's transparent, front and back product editions have visible cutout defects. The separate outlined gallery edition does not qualify those files. Current-source review of an independently valid subset does not clear the original ten-ID scope.
+- 2026-12-26 - The six repair lanes separated stale test expectations, a genuine mobile typography regression, browser test timing, publication queues and the Copilot quota/rate-limit diagnostic. The failed historical review packet remains immutable; a fresh packet needs actual product and source review.
+- 2026-12-26T11:35:49.110+05:30 - The owner requests all Actions failures fixed, parallel work, and a three-attempt repair limit per failing test.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/166
