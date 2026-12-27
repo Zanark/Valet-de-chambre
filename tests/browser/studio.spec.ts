@@ -887,7 +887,7 @@ for (const [index, viewport] of [
     await page.locator('#garments .garment-card').last().scrollIntoViewIfNeeded();
     expect(await page.locator('#garments').evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     const filters = page.getByRole('group', { name: 'Filter garments' }).getByRole('button');
-    await expect(filters).toHaveCount(5);
+    await expect(filters).toHaveCount(6);
     for (const filter of await filters.all()) {
       await expect(filter).toHaveCSS('font-size', '12px');
       expect((await filter.boundingBox())!.height).toBeGreaterThanOrEqual(44);

@@ -2,6 +2,7 @@ import publishedCoverTitles from './editorial-cover-catalogue.json' with { type:
 import { onboardedEntries } from './onboarded-garments.generated';
 import garmentDetailCorrections from './garment-detail-corrections.json' with { type: 'json' };
 import ownedGarmentQuantities from './owned-garment-quantities.json' with { type: 'json' };
+import { isInventoryOnlyCategory, type InventoryOnlyCategory } from './inventory-category';
 import oliveMandarinColour from './olive-mandarin-colour.json' with { type: 'json' };
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import blueIvoryStyle from './blue-ivory-check-style.json' with { type: 'json' };
@@ -37,7 +38,7 @@ const detailCorrections: Record<string, string> = garmentDetailCorrections;
 const quantities = new Map(Object.entries(ownedGarmentQuantities));
 export const garmentQuantity = (id: string): number => quantities.get(id) ?? 1;
 
-export type Category = 'top' | 'bottom' | 'outerwear' | 'accessory' | 'other';
+export type Category = 'top' | 'bottom' | 'outerwear' | 'accessory' | InventoryOnlyCategory;
 export type Garment = {
   id: string;
   name: string;
@@ -46,7 +47,7 @@ export type Garment = {
   family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green' | 'yellow' | 'orange';
   detail: string;
   size: string | null;
-  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest';
+  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest' | 'boxer-shorts' | 'swimming-trunks' | 'swimming-cap' | 'swimming-goggles' | 'cycling-shorts' | 'bandana' | 'arm-sleeves';
   texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim' | 'slub' | 'grouped-stripes' | 'basketweave';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread' | 'mandarin';
 };
@@ -87,14 +88,22 @@ export const wardrobe: Garment[] = [
   { id: 'mint-sleeveless-vest', name: 'Light blue sleeveless vest', category: 'other', color: '#acd7d2', family: 'blue', detail: 'Light blue with an aqua cast in the supplied reference · Plain crew-neck cotton vest, per owner · Shared fit; exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
   { id: 'navy-sleeveless-vest', name: 'Navy blue sleeveless vest', category: 'other', color: '#1f293f', family: 'navy', detail: 'Plain crew-neck cotton vest, per owner · Same fit across the five colours · Exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
   { id: 'black-sleeveless-vest', name: 'Black sleeveless vest', category: 'other', color: '#1d1d1f', family: 'black', detail: 'Plain crew-neck cotton vest, per owner · Same fit across the five colours · Exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
+  { id: 'maroon-sleeveless-vest', name: 'Maroon sleeveless vest', category: 'other', color: '#510a10', family: 'maroon', detail: 'Deep maroon crew-neck cotton vest, per owner · Exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
   { id: 'black-jersey-vest', name: 'Black jersey vest', category: 'other', color: '#202124', family: 'black', detail: 'Sleeveless crew-neck jersey vest · Fibre, size and measurements unknown', size: null, model: 'jersey-vest', neckline: 'crew' },
   { id: 'red-striped-jersey-vest', name: 'Red striped jersey vest', category: 'other', color: '#a22631', family: 'red', detail: 'Red sleeveless crew-neck jersey vest with two dark chest stripes · Fibre, size and measurements unknown', size: null, model: 'jersey-vest', neckline: 'crew' },
   { id: 'light-grey-jersey-vest', name: 'Light grey jersey vest', category: 'other', color: '#d4dde2', family: 'grey', detail: 'Pale cool-grey sleeveless crew-neck jersey vest with a small two-stroke chest mark · Fibre, size and measurements unknown', size: null, model: 'jersey-vest', neckline: 'crew' },
   { id: 'olive-jersey-vest', name: 'Olive jersey vest', category: 'other', color: '#4e503c', family: 'olive', detail: 'Dark olive sleeveless crew-neck jersey vest · Fibre, size and measurements unknown', size: null, model: 'jersey-vest', neckline: 'crew' },
+  { id: 'checked-boxer-shorts', name: 'Checked boxer shorts', category: 'other', color: '#303239', family: 'charcoal', detail: 'Charcoal boxer shorts with fine white and pale blue checks, an elastic waist and a pale fly button · Fibre, size and measurements unknown', size: null, model: 'boxer-shorts', texture: 'checks' },
+  { id: 'black-swimming-trunks', name: 'Black swimming trunks', category: 'athletic', color: '#242528', family: 'black', detail: "Men's black swimming shorts · Garment-only reference · Exact cut, brand, materials and size unknown", size: null, model: 'swimming-trunks' },
+  { id: 'black-swimming-cap', name: 'Black swimming cap', category: 'athletic', color: '#252628', family: 'black', detail: 'Black swimming cap · Exact brand, material and size unknown', size: null, model: 'swimming-cap' },
+  { id: 'green-accent-swimming-goggles', name: 'Clear swimming goggles with green accents', category: 'athletic', color: '#4c8a47', family: 'green', detail: 'Transparent swimming goggles with green accents · Brand, lens specification and fit unknown', size: null, model: 'swimming-goggles' },
+  { id: 'black-padded-cycling-shorts', name: 'Black padded cycling shorts', category: 'athletic', color: '#242427', family: 'black', detail: 'Black cycling shorts with a blue interior pad shown in the reference · Brand, materials, size and fit unknown', size: null, model: 'cycling-shorts' },
+  { id: 'black-bandana', name: 'Black bandana', category: 'athletic', color: '#252426', family: 'black', detail: 'Black tubular bandana / neck gaiter · Brand, material and dimensions unknown', size: null, model: 'bandana' },
+  { id: 'black-arm-sleeves', name: 'Black arm sleeves (pair)', category: 'athletic', color: '#232225', family: 'black', detail: 'Pair of black arm sleeves with thumb openings · Each owned unit is one pair · Brand, material and size unknown', size: null, model: 'arm-sleeves' },
 ];
 
-export type OutfitGarment = Garment & { category: Exclude<Category, 'other'> };
-export const isOutfitGarment = (item: Garment): item is OutfitGarment => item.category !== 'other';
+export type OutfitGarment = Garment & { category: Exclude<Category, InventoryOnlyCategory> };
+export const isOutfitGarment = (item: Garment): item is OutfitGarment => !isInventoryOnlyCategory(item.category);
 export const outfitWardrobe = wardrobe.filter(isOutfitGarment);
 const inventoryOnlyIds = new Set(wardrobe.filter(item => !isOutfitGarment(item)).map(item => item.id));
 const isInventoryOnlyId = (id: unknown) => typeof id === 'string' && inventoryOnlyIds.has(id);

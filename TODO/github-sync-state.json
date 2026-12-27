@@ -1321,8 +1321,29 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/190",
       "number": 190,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVaHwg",
-      "bodyHash": "b8296f4b10c3f00205d4f6c60cd1b37afcf2106120158308bd185ffb7c0bb957",
-      "status": "In Progress"
+      "bodyHash": "3003948a0e6eee78992b5021f7df696a1a694463948fdeae3a2a01f9e4e9c211",
+      "status": "Done"
+    },
+    "192_ATHLETIC_INVENTORY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/191",
+      "number": 191,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVabPE",
+      "bodyHash": "211670d4bf85041e254ea7911951f196197e5ffeda350f78882816901150cc75",
+      "status": "Done"
+    },
+    "193_CHECKED_BOXER_SHORTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/192",
+      "number": 192,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVabSI",
+      "bodyHash": "6e1edb2f23a237a9f0c4e5ce10f64eb48905ea40fbb1709e30e479b94428942d",
+      "status": "Done"
+    },
+    "194_MAROON_COTTON_VEST.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/193",
+      "number": 193,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVai_4",
+      "bodyHash": "18c81c0c21279294717325d285a712410ea05c3a497ec2f4e26c9659b6aafc7d",
+      "status": "Done"
     }
   },
   "project": {

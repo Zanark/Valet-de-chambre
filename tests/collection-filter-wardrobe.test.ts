@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { collectionTypes, garmentCollectionType, matchesCollection } from '../src/collection-filters';
-import { getGarment, wardrobe } from '../src/wardrobe';
+import { getGarment, isOutfitGarment, wardrobe } from '../src/wardrobe';
 import { collectionAddedDates, sortCollection } from '../src/collection-sort';
 
 describe('Collection browsing categories', () => {
@@ -120,7 +120,7 @@ describe('Collection browsing categories', () => {
   it('partitions every owned garment once and intersects the parent with the type', () => {
     for (const garment of wardrobe) {
       expect(collectionTypes.filter(type => matchesCollection(garment, type.category, type.id))).toHaveLength(1);
-      expect(matchesCollection(garment, 'all', 'all')).toBe(garment.category !== 'other');
+      expect(matchesCollection(garment, 'all', 'all')).toBe(isOutfitGarment(garment));
     }
     expect(matchesCollection(getGarment('white-tee'), 'bottom', 'oversized-full-sleeves')).toBe(false);
   });

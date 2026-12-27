@@ -318,6 +318,308 @@
           "height": 800
         }
       }
+    },
+    {
+      "id": "black-swimming-trunks",
+      "revision": "athletic-v1",
+      "layout": "front-only",
+      "depiction": "Plain black swim shorts with two short legs, an elastic waist, and subtle drawcord and hem stitching.",
+      "sourceSHA256": "7be494908721a0ba196067928e2832a5eb368e12c9df5cb3a75f3485f3cc238b",
+      "provenance": {
+        "type": "original-ai-generated-product-reference",
+        "source": "Original photographic approximation generated from generic product construction, not a photograph of the owner's item.",
+        "thirdPartyPhotoReused": false,
+        "thirdPartyLicense": null
+      },
+      "method": "Locally matted on true alpha, with an opaque studio edition and a separate presentation outline from the repository's smoothed white-contour renderer. Foreground edge colours are extended before smoothing to avoid matte speckles. Lossless still WebP.",
+      "limits": "Representative colour, shape and finish only; the owned item's exact construction, brand, model, material, size and fit are not established.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-v1/black-swimming-trunks-opaque.webp",
+          "sha256": "955dddef713befb47a72b4ae980231d9e6b0c61cc1641c17d282e1a1cc824ded",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-v1/black-swimming-trunks-transparent.webp",
+          "sha256": "f3c179267bc7527953c2d6ac3a249e295cc83bf44c4a31b6bcf4c6850cd296bc",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-v1/black-swimming-trunks-outlined.webp",
+          "sha256": "4d9b34e5612331d2de4ec162a47f9f948a3e390c8dda286daf2c10d95da49a4c",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "black-swimming-cap",
+      "revision": "athletic-v1",
+      "layout": "side-profile",
+      "depiction": "Plain black swimming cap shown unworn, with a smooth dome and a curved lower rim.",
+      "sourceSHA256": "5ffec47c6ef359159bfdbf5f44d99b40b5e90b2de35fddc66af4448b916cdd7f",
+      "provenance": {
+        "type": "original-ai-generated-product-reference",
+        "source": "Original photographic approximation generated from generic product construction, not a photograph of the owner's item.",
+        "thirdPartyPhotoReused": false,
+        "thirdPartyLicense": null
+      },
+      "method": "Locally matted on true alpha, with an opaque studio edition and a separate presentation outline from the repository's smoothed white-contour renderer. Foreground edge colours are extended before smoothing to avoid matte speckles. Lossless still WebP.",
+      "limits": "Representative colour, shape and finish only; the owned item's exact construction, brand, model, material, size and fit are not established.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-v1/black-swimming-cap-opaque.webp",
+          "sha256": "94250dc57e0bbc5563a2be870b888dc4f81678291d6b20ce634fc67794fe6358",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-v1/black-swimming-cap-transparent.webp",
+          "sha256": "526f924df39fd0c5d1dde3463b8971aa64132e93d552aced7b0317e9c44ac178",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-v1/black-swimming-cap-outlined.webp",
+          "sha256": "f78460eb6c96d3d9080879453039d1074d3af7dc6c0b026812cb2809286f47e2",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "checked-boxer-shorts",
+      "revision": "boxer-shorts-v1",
+      "layout": "front-only",
+      "sourceSHA256": "c30e7a65d2f6ace8f84e516a291c831bc59d73cd18bf43405db17e1db59a2ee6",
+      "crop": {
+        "left": 136,
+        "top": 83,
+        "right": 1401,
+        "bottom": 943
+      },
+      "method": "Original text-only generated unbranded front flat lay; isolated from its generated alpha, proportionally framed, and encoded as lossless WebPs. The opaque edition uses a neutral studio backing; the outlined edition adds the standard smooth white product contour and soft presentation shadow.",
+      "limits": "Garment-only photographic approximation, not a photograph of the owned shorts. The charcoal ground, fine white and pale blue checks, gathered waistband, pale fly button and two full hems follow the written brief. Size, fibre, exact dimensions, colour and fit are not verified.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/boxer-shorts-v1/checked-boxer-shorts-opaque.webp",
+          "sha256": "c9b7d8c2f70b9a6fa63e6561249367b7a6eb0e38e0b780b192bbdbdda09f059e",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/boxer-shorts-v1/checked-boxer-shorts-transparent.webp",
+          "sha256": "c622d140ae350f6e55fc8913d1a1a60b5632323635b15a39b13ac38c8ffefc4d",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/boxer-shorts-v1/checked-boxer-shorts-outlined.webp",
+          "sha256": "a3271a27f390dc21df17a87c3d4db6bcd2bccf8ef20bef4eb8b73968732865e7",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "black-padded-cycling-shorts",
+      "revision": "supplied-v2",
+      "layout": "inside-out",
+      "inputReference": {
+        "kind": "Owner-supplied garment-only image",
+        "sha256": "75f2d76bfa2b20e320357baabd0c9801f154e9533821a89f39c883436a15d338"
+      },
+      "method": "Local cutout of the supplied shorts photograph at native size, with the retail tag removed using nearby cloth from the same photo.",
+      "limits": "Original depicted blue interior pad, mesh and silhouette. The photo does not establish size, material specification or actual fit.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-cycling-v1/black-padded-cycling-shorts-supplied-v2-opaque.webp",
+          "sha256": "8654024638e71fb535585d3803295f9a9268b00c95bfa57531c5bb0cdb05e042",
+          "width": 864,
+          "height": 1152
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-cycling-v1/black-padded-cycling-shorts-supplied-v2-transparent.webp",
+          "sha256": "58c9222de3276015ba9497c32836be2279443297bafd16543d012be1f6003bfe",
+          "width": 864,
+          "height": 1152
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-cycling-v1/black-padded-cycling-shorts-supplied-v2-outlined.webp",
+          "sha256": "e2915bf69dc9bd5bfcc3d0cbf175d42c22034acf9ee45ab1846f7c0a48da52bf",
+          "width": 864,
+          "height": 1152
+        }
+      }
+    },
+    {
+      "id": "black-bandana",
+      "revision": "athletic-supplied-gear-v1",
+      "layout": "front-only",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied two-panel reference",
+        "panel": "left",
+        "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2",
+        "width": 1152,
+        "height": 864
+      },
+      "method": "Local cutout of the visible source fabric. Keeps the photographed drape and stitched hems; removes the mannequin, original backdrop and text. The 3:4 editions use proportional resampling, with a neutral opaque backing or a white contour added only to their respective editions.",
+      "limits": "Only the visible fabric from one reference view is shown. Not evidence of size, material or fit.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-supplied-gear-v1/black-bandana.webp",
+          "sha256": "c9ce087e8510b2ba2a51fd3d6b3bc15728542531b290d22d86bc24f3130b504b",
+          "width": 600,
+          "height": 800,
+          "sourceReference": {
+            "panel": "left",
+            "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2"
+          }
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-supplied-gear-v1/black-bandana-transparent.webp",
+          "sha256": "0b57137e6f90c58dff4ba0c92f3871929142ebb4cfec211fcd8cb7f8f850e54a",
+          "width": 600,
+          "height": 800,
+          "sourceReference": {
+            "panel": "left",
+            "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2"
+          }
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-supplied-gear-v1/black-bandana-outlined.webp",
+          "sha256": "ac1f2aaea9bcf1a2fc2c777caac10fa953f01d3f97044296358b33eefd154059",
+          "width": 600,
+          "height": 800,
+          "sourceReference": {
+            "panel": "left",
+            "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2"
+          }
+        }
+      }
+    },
+    {
+      "id": "black-arm-sleeves",
+      "revision": "athletic-supplied-gear-v1",
+      "layout": "paired",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied two-panel reference",
+        "panel": "right",
+        "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2",
+        "width": 1152,
+        "height": 864
+      },
+      "method": "Local cutout of both visible sleeves. Keeps the photographed seams, cuffs and open thumb-hole shape; removes both hands, both thumbs, the original backdrop and text. The 3:4 editions use proportional resampling, with a neutral opaque backing or a white contour added only to their respective editions.",
+      "limits": "Shows one pair. Fabric hidden by an overlapping thumb is not reconstructed. Not evidence of size, material, fit or performance.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-supplied-gear-v1/black-arm-sleeves.webp",
+          "sha256": "ae1ee642b6d69ee20d2b81292c7d84ee848db32b65d9f2dd05be97106289d60d",
+          "width": 600,
+          "height": 800,
+          "sourceReference": {
+            "panel": "right",
+            "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2"
+          }
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-supplied-gear-v1/black-arm-sleeves-transparent.webp",
+          "sha256": "44013963025f38affbe5f34729bec3ee486492d62d31e7631648e35456192f45",
+          "width": 600,
+          "height": 800,
+          "sourceReference": {
+            "panel": "right",
+            "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2"
+          }
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-supplied-gear-v1/black-arm-sleeves-outlined.webp",
+          "sha256": "50b2010b5d3180f2cef8390e311f2d6276930800c71a29b38b4002d220fb3c16",
+          "width": 600,
+          "height": 800,
+          "sourceReference": {
+            "panel": "right",
+            "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2"
+          }
+        }
+      }
+    },
+    {
+      "id": "green-accent-swimming-goggles",
+      "revision": "athletic-v2",
+      "layout": "front-three-quarter",
+      "depiction": "Clear swimming goggles with colorless lenses, a translucent clear frame, bridge and strap, and green rim and slider accents. No black or smoked components are depicted.",
+      "sourceSHA256": "054af6fd3549a2b94a06b6fb6f9c896e659efa7309e7ffb20e4140b3aa9e063f",
+      "provenance": {
+        "type": "original-ai-generated-product-reference",
+        "source": "Original photographic approximation generated from the owner's corrected description, not a photograph of the owner's item.",
+        "thirdPartyPhotoReused": false,
+        "thirdPartyLicense": null
+      },
+      "method": "Magenta-key studio matte with neutral translucent optics and true open strap apertures. The outline is an exterior white contour that does not fill the lenses, frame or strap with white. Lossless still WebP.",
+      "limits": "Representative colour, shape and finish only; the owned item's exact construction, brand, model, material, size and fit are not established.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-v2/green-accent-swimming-goggles-opaque.webp",
+          "sha256": "b896181e8832a4af1a8a6069635bc676e36121456d21293a96f0a104cd0b6dff",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-v2/green-accent-swimming-goggles-transparent.webp",
+          "sha256": "ce583143d96b6d98aa32dac4785a67df82d8df8ac0ace7096efb4b2626b1c548",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-v2/green-accent-swimming-goggles-outlined.webp",
+          "sha256": "eddcad4d04c3142cf4a1ef515e62adc339b6df4ae9333a45bcdd92931486526f",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "maroon-sleeveless-vest",
+      "revision": "sleeveless-vests-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Original generated garment-only master without people",
+        "sha256": "3901ef059e20c59e62f253cd5a962483e3cbaa277c390c688d332c698bf8f659"
+      },
+      "sourceEdition": {
+        "path": "editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest-transparent.webp",
+        "sha256": "d0a0bc76a1918db6fce587937bf9da0a1110c2699806e45ca58b083d662abbfa",
+        "width": 600,
+        "height": 800,
+        "method": "Normalized lossless cutout colour derivative of the shared generated vest master."
+      },
+      "method": "Maroon colour derivative of the same pressed garment-only synthetic master, using only cloth colour measurements from the supplied worn reference. No pixels from the worn photo were used. True alpha and smoothed white sticker contour.",
+      "limits": "Garment-only approximation of the owner's sleeveless vest. The common fit is owner-reported; colour, fibre, size and measurements are not established by this image.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest.webp",
+          "sha256": "bab6ae3fcd2c508e938fd4f09071f6664f075b03367ca70a606941f20ebfae2d",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest-transparent.webp",
+          "sha256": "d0a0bc76a1918db6fce587937bf9da0a1110c2699806e45ca58b083d662abbfa",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest-outlined.webp",
+          "sha256": "885d7573535056a4e22c0633cdf812278e0a5ca150e6ca0a2d272d48aaa0b1e0",
+          "width": 600,
+          "height": 800
+        }
+      }
     }
   ]
 }

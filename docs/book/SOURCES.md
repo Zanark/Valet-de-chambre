@@ -1,5 +1,16 @@
 # Source and claim register
 
+S287 records Athletic and checked boxer shorts. `src/inventory-category.ts`
+and `src/collection-filters.ts` share the read-only tab boundary with
+`isOutfitGarment` in `src/wardrobe.ts`; `src/owned-garment-quantities.json`
+counts sleeve pairs and boxer copies without duplicating products. The
+inventory-only domain and browser tests cover active product routes, the
+absence of outfit eligibility and missing costs. See TODO192 and TODO193
+for source-bound visual evidence and the distinct localhost and push gates.
+`src/editorial-ui.css` and `tests/browser/collection-filters.spec.ts` keep the
+six category controls visible in one desktop row and two phone rows while
+retaining the existing compact header and minimum touch-target sizes.
+
 S286 records inventory-only Others and owned copy counts. `src/wardrobe.ts`,
 `src/owned-garment-quantities.json`, `src/collection-filters.ts` and
 `src/collection-builder.ts` keep nine distinct vests and eighteen physical

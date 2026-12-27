@@ -28,7 +28,7 @@ import { compositionIdentity, wardrobeInsights } from '../src/wardrobe-insights'
 import { onboardedEntries } from '../src/onboarded-garments.generated';
 import { checkedColour } from '../src/checked-pattern';
 import cosplay from '../src/cosplay-style.json' with { type: 'json' };
-import { cosplayCombinations, isCosplayOutfit } from '../src/wardrobe';
+import { cosplayCombinations, isCosplayOutfit, isOutfitGarment } from '../src/wardrobe';
 import raimon from '../src/raimon-style.json' with { type: 'json' };
 import naruto from '../src/naruto-style.json' with { type: 'json' };
 import kakashi from '../src/kakashi-style.json' with { type: 'json' };
@@ -1465,7 +1465,7 @@ describe('realistic garment-only product assets', () => {
     expect(manifest.method).toBeTruthy();
     expect(manifest.limits).toBeTruthy();
     const ids = wardrobe.map(garment => garment.id);
-    const outfitIds = wardrobe.filter(garment => garment.category !== 'other').map(garment => garment.id);
+    const outfitIds = wardrobe.filter(isOutfitGarment).map(garment => garment.id);
     const request = combinationRequest(outfitIds, 'https://example.com/Valet-de-chambre/');
     const sortedIds = [...ids].sort();
     for (const current of manifests) {
@@ -1814,6 +1814,13 @@ describe('preference handoff', () => {
     expect(result.session).toEqual(session);
     expect(result.storageWarnings).toEqual(['Visit-only fixture']);
     expect(result.imageCoverage).toEqual(outfitImageCoverage());
+    expect(result.imageCoverage.inventory).toMatchObject({
+      garments: wardrobeCounts.garments, others: wardrobeCounts.others, athletic: wardrobeCounts.athletic,
+    });
+    expect(result.inventory).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: 'checked-boxer-shorts', category: 'other', quantity: 10 }),
+      expect.objectContaining({ id: 'black-arm-sleeves', category: 'athletic', quantity: 2 }),
+    ]));
     const a = result.outfitChoices.find(outfit => outfit.key === outfitKey(unknown))!;
     const b = result.outfitChoices.find(outfit => outfit.key === outfitKey(charcoal))!;
     expect(a).toMatchObject({ personalRating: 1, saved: false, blocked: true, favoriteWearEntryIds: ['wear-1'] });

@@ -9,9 +9,12 @@ import { brownStraightJeansId } from './brown-straight-fit-jeans';
 export const goldAccentsProductLimits = 'Pressed garment approximation based on the supplied ivory-and-gold reference. Individual floral placement and details differ; not a photograph of the actual garment or evidence of fit.';
 export const silverGreyLinenProductLimits = 'Pressed garment-only approximation derived from the supplied silver-grey trouser reference, with fuller legs to represent the owner-confirmed relaxed linen cut. Not an actual garment photograph or evidence of linen weave, size or personal fit.';
 
-const ownerImages = new Set(collaredProducts.garments
-  .filter(product => 'ownerSupplied' in product && product.ownerSupplied)
-  .map(product => product.id));
+const ownerImages = new Set([
+  ...collaredProducts.garments
+    .filter(product => 'ownerSupplied' in product && product.ownerSupplied)
+    .map(product => product.id),
+  'black-padded-cycling-shorts', 'black-bandana', 'black-arm-sleeves',
+]);
 
 export function garmentPhotoDescription(id: string): string {
   if (id === oliveRibbedShacketId) return 'Garment cutout from the supplied product image';

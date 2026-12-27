@@ -3,12 +3,27 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v268-inventory-only-vests",
+  "edition": "v269-inventory-only-athletic",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T05:53:16.223+05:30",
-  "scopeNote": "Living source records inventory-only Others, the supplied Olive ribbed product, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-27T06:47:56.7267588+05:30",
+  "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-maroon-cotton-vest",
+      "path": "TODO/194_MAROON_COTTON_VEST.todo",
+      "description": "Maroon colour reference, garment-only derivative, one owned unit and no new price default."
+    },
+    {
+      "id": "owned-athletic-gear",
+      "path": "TODO/192_ATHLETIC_INVENTORY.todo",
+      "description": "Athletic inventory boundary, split cycling units, corrected product references and the localhost handoff."
+    },
+    {
+      "id": "owned-checked-boxer-shorts",
+      "path": "TODO/193_CHECKED_BOXER_SHORTS.todo",
+      "description": "Four views of one design, three actual copies, no known cost, exact product and preview evidence."
+    },
     {
       "id": "owned-vests-others",
       "path": "TODO/191_INVENTORY_ONLY_OTHERS_AND_VESTS.todo",
@@ -3338,6 +3353,57 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-count-changes-not-photo-changes",
+      "when": "2026-12-27T06:47:56.7267588+05:30",
+      "heading": "Changing a count did not mean making another card",
+      "paragraphs": [
+        "The owner sent a two-panel image for the bandana and sleeves. The cutouts kept the fabric in the pictures, not the mannequin or the hands. The Athletic shelf showed one bandana card with a 4 and one card for the sleeves with a 2 for pairs. The clear goggles stayed clear even on a dark background, which had been the point of replacing the earlier draft.",
+        "Then pink went from two to three and the checked boxer count went from three to ten. Neither change needed a new thumbnail. Sorted by Number of pieces, the boxers moved to the front of Others, and the bandana led Athletic. A small badge could change the order without changing a selection or creating another outfit."
+      ],
+      "evidence": [
+        {"sourceId": "owned-vests-others", "locator": "Follow-up pink quantity correction to three"},
+        {"sourceId": "owned-checked-boxer-shorts", "locator": "Revised ten-copy badge and descending quantity check"},
+        {"sourceId": "owned-athletic-gear", "locator": "Final supplied cutouts, pair counts and desktop/phone preview checks"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The existing localhost shows Athletic and Others at desktop and phone sizes with the corrected quantities and exact product assets."}
+      ]
+    },
+    {
+      "id": "vdc-one-maroon-vest",
+      "when": "2026-12-27T06:38:13.4073470+05:30",
+      "heading": "A new colour, not another outfit",
+      "paragraphs": [
+        "The owner asked for one maroon cotton vest while the Athletics pictures were being corrected. The reference showed it on a person, which was useful for matching the deep red but not what belonged on the shelf. The card used the same pressed vest image as the other colours, recoloured from a local cloth sample rather than cutting a figure out of the picture.",
+        "One new colour meant one new card and no corner number. It did not mean another outfit or permission to copy the earlier purchase price. The local browser confirmed that the vest and the supplied cycling-shorts cutout reached the existing preview; they did not need a new address."
+      ],
+      "evidence": [
+        {"sourceId": "owned-maroon-cotton-vest", "locator": "Locally verified thumbnail, single owned copy and original Spending boundary"},
+        {"sourceId": "owned-athletic-gear", "locator": "Same-address cycling-shorts check and pending supplied gear cuts"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The maroon thumbnail and supplied cycling-shorts cutout decoded at the existing localhost and matched their reviewed bytes."}
+      ]
+    },
+    {
+      "id": "vdc-inventory-only-athletic",
+      "when": "2026-12-27T06:28:23.6606021+05:30",
+      "heading": "The missing tab was in a different checkout",
+      "paragraphs": [
+        "The vests had barely moved to their own shelf when the owner asked for another: swimming and cycling gear, with no attempt to make an outfit out of any of it. Two cycling bundles became two bandanas and two pairs of arm sleeves. The four views of checked boxer shorts went the other way: one design, one card in Others, and a 3 in the corner.",
+        "Athletic was under construction, but the owner could not see it. The live preview was still reading the checkout that only knew about Others. The fix was to put the reviewed items into the checkout the browser was already using. The first two swim cards and the checked boxer could be seen at the same address without restarting the preview.",
+        "The remaining pictures needed more than that wiring fix. The owner clarified that the goggles were transparent with green accents, not black. Then they sent the exact cycling-shorts image to use, showing the black mesh and blue pad from the inside. Neither earlier draft belonged on the public shelf simply because it passed a pixel check."
+      ],
+      "evidence": [
+        {"sourceId": "owned-athletic-gear", "locator": "Locally verified Athletic tab, corrected transparent goggles and latest supplied cycling image"},
+        {"sourceId": "owned-checked-boxer-shorts", "locator": "Owner's quantity and same-address preview checks"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The existing local preview shows the Athletic tab with the first two swim cards and the checked boxer shorts with its quantity badge."},
+        {"state": "implemented", "text": "Athletic and Others are inventory-only, with separate pair and copy counts and no outfit selection."}
+      ]
+    },
     {
       "id": "vdc-inventory-only-vests",
       "when": "2026-12-27T05:53:16.223+05:30",

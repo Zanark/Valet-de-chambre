@@ -1,0 +1,21 @@
+# Add one maroon cotton sleeveless vest to Others
+
+Status: DONE
+Milestone: The maroon cotton vest has its own garment-only card and counts as one owned item.
+Dependencies: TODO191 inventory-only Collection and the reviewed pressed cotton vest master.
+Purpose: Record the new colour without adding an outfit, a price, or a duplicate-count badge.
+Tasks:
+- [x] Record one maroon sleeveless vest under Others > Sleeveless vests.
+- [x] Match the supplied maroon colour with a reviewed garment-only derivative of the existing pressed vest master.
+- [x] Verify the exact local card, its absence from outfit routes, and the unchanged known Spending subtotal.
+- [x] Prepare the qualified result for the authorized trigger-only push.
+Acceptance criteria:
+- One maroon card appears under Others with no number badge.
+- The thumbnail has true transparency and a smooth white edge; no pixels or person from the worn reference appear in it.
+- The garment remains absent from All pieces, outfit selection, model previews, ratings and Fashion Scoring.
+- No price or link is inferred for the new item. With the separately confirmed increase to pink, Spending counts fourteen owned cotton vests, thirteen recorded prices and one unknown.
+Completion evidence: The outlined raster is a dark maroon recolour of the same pressed garment-only master, visually reviewed on light and dark at native and card scale. Its exact bytes decoded on the existing localhost, with no count badge. The joined build, domain and Edge checks verify its styling exclusion and that only confirmed copies contribute to the recorded subtotal. No hosted result is claimed.
+Completion log:
+- 2026-12-27 - The owner supplied a maroon worn reference and asked for one more cotton vest. The image was sampled locally for colour only.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/193

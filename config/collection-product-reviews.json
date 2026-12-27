@@ -636,6 +636,102 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "black-swimming-trunks",
+      "path": "public/editorial/garments/athletic-v1/black-swimming-trunks-outlined.webp",
+      "sha256": "4d9b34e5612331d2de4ec162a47f9f948a3e390c8dda286daf2c10d95da49a4c",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T06:10:28.807+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-swimming-cap",
+      "path": "public/editorial/garments/athletic-v1/black-swimming-cap-outlined.webp",
+      "sha256": "f78460eb6c96d3d9080879453039d1074d3af7dc6c0b026812cb2809286f47e2",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T06:10:28.807+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "checked-boxer-shorts",
+      "path": "public/editorial/garments/boxer-shorts-v1/checked-boxer-shorts-outlined.webp",
+      "sha256": "a3271a27f390dc21df17a87c3d4db6bcd2bccf8ef20bef4eb8b73968732865e7",
+      "reviewer": "GitHub Copilot (asset preparation agent)",
+      "reviewedAt": "2026-12-27T06:18:43.773+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-padded-cycling-shorts",
+      "path": "public/editorial/garments/athletic-cycling-v1/black-padded-cycling-shorts-supplied-v2-outlined.webp",
+      "sha256": "e2915bf69dc9bd5bfcc3d0cbf175d42c22034acf9ee45ab1846f7c0a48da52bf",
+      "reviewer": "GitHub Copilot (agent visual review)",
+      "reviewedAt": "2026-12-27T06:33:28.435+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-bandana",
+      "path": "public/editorial/garments/athletic-supplied-gear-v1/black-bandana-outlined.webp",
+      "sha256": "ac1f2aaea9bcf1a2fc2c777caac10fa953f01d3f97044296358b33eefd154059",
+      "reviewer": "Copilot (local garment cutout review)",
+      "reviewedAt": "2026-12-27T01:12:12Z",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-arm-sleeves",
+      "path": "public/editorial/garments/athletic-supplied-gear-v1/black-arm-sleeves-outlined.webp",
+      "sha256": "50b2010b5d3180f2cef8390e311f2d6276930800c71a29b38b4002d220fb3c16",
+      "reviewer": "Copilot (local garment cutout review)",
+      "reviewedAt": "2026-12-27T01:12:12Z",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "green-accent-swimming-goggles",
+      "path": "public/editorial/garments/athletic-v2/green-accent-swimming-goggles-outlined.webp",
+      "sha256": "eddcad4d04c3142cf4a1ef515e62adc339b6df4ae9333a45bcdd92931486526f",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T06:24:10.418+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "maroon-sleeveless-vest",
+      "path": "public/editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest-outlined.webp",
+      "sha256": "885d7573535056a4e22c0633cdf812278e0a5ca150e6ca0a2d272d48aaa0b1e0",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T06:36:36.434+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

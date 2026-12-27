@@ -1,5 +1,5 @@
 import { wardrobeCounts } from '../wardrobe-counts';
-import { hasOutfitArtwork, outfitKey, wardrobe } from '../../src/wardrobe';
+import { hasOutfitArtwork, isOutfitGarment, outfitKey, wardrobe } from '../../src/wardrobe';
 import { garmentLooks } from '../../src/collection-builder';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photographicPreviewPending } from '../../src/outfit-template';
@@ -341,7 +341,7 @@ test('Collection shows garments without models while outfit editorials keep thei
   const garments = page.locator('#garments .garment-card img');
   await expect(garments).toHaveCount(wardrobeCounts.outfitPieces);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
-  for (const { id, name } of wardrobe.filter(item => item.category !== 'other')) {
+  for (const { id, name } of wardrobe.filter(isOutfitGarment)) {
     const image = page.locator(`#garments [data-garment="${id}"] img`);
     const collared = collaredProducts.garments.find(product => product.id === id);
     const graphic = stickerProducts.garments.find(product => product.id === id);

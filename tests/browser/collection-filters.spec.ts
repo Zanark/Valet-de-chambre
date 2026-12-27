@@ -1,8 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { collectionTypes, matchesCollection } from '../../src/collection-filters';
-import { wardrobe } from '../../src/wardrobe';
+import { collectionCategories, collectionTypes, matchesCollection } from '../../src/collection-filters';
+import { isInventoryOnlyCategory } from '../../src/inventory-category';
+import { outfitWardrobe, wardrobe } from '../../src/wardrobe';
 import { collectionAddedDates, sortCollection } from '../../src/collection-sort';
 import { enter, openOptions, openPanel, setTheme } from './viewport-helpers';
+
+const outfitTypes = collectionTypes.filter(type => !isInventoryOnlyCategory(type.category));
 
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
   test(`Collection types wrap and filter within the selected parent at ${viewport.width}x${viewport.height}`, { tag: '@onboarding-inventory' }, async ({ page }, testInfo) => {
@@ -16,13 +19,20 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     const collapsedHeader = await page.locator('.wardrobe').evaluate(panel =>
       panel.querySelector('#garments')!.getBoundingClientRect().top - panel.getBoundingClientRect().top);
     expect(collapsedHeader).toBeLessThanOrEqual(420);
+    const filterGroup = page.getByRole('group', { name: 'Filter garments' });
+    const filters = await filterGroup.getByRole('button').evaluateAll(nodes => nodes.map(node => {
+      const { top, width, height, left, right } = node.getBoundingClientRect();
+      return { top, width, height, left, right };
+    }));
+    expect(filters).toHaveLength(collectionCategories.length);
+    const bounds = (await filterGroup.boundingBox())!;
+    expect(filters.every(filter => filter.width >= 44 && filter.height >= 44
+      && filter.left >= bounds.x - 1 && filter.right <= bounds.x + bounds.width + 1)).toBe(true);
+    const rows = [...new Set(filters.map(filter => filter.top))];
     if (viewport.width <= 600) {
-      const filters = await page.locator('.wardrobe .filters button').evaluateAll(nodes => nodes.map(node => {
-        const { top, width, height } = node.getBoundingClientRect();
-        return { top, width, height };
-      }));
-      expect(filters).toHaveLength(4);
-      expect(filters.every(filter => filter.width >= 44 && filter.height >= 44 && filter.top === filters[0].top)).toBe(true);
+      expect(rows.map(y => filters.filter(filter => filter.top === y).length)).toEqual([3, 3]);
+    } else {
+      expect(rows).toHaveLength(1);
     }
     expect(await page.locator('.wardrobe .section-number').evaluate(element => getComputedStyle(element).fontSize))
       .toBe(viewport.width <= 360 ? '80px' : '96px');
@@ -52,10 +62,10 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     const cards = page.locator('#garments [data-garment]');
     expect(await cards.locator('.garment-info').evaluateAll(nodes => nodes.map(node => ({
       text: node.textContent, children: node.children.length, name: node.querySelector('strong')?.textContent,
-    })))).toEqual(sortCollection(wardrobe, 'added', 'desc').map(item => ({ text: item.name, children: 1, name: item.name })));
+    })))).toEqual(sortCollection(outfitWardrobe, 'added', 'desc').map(item => ({ text: item.name, children: 1, name: item.name })));
     await expect(cards.locator('.garment-number,.selected-check')).toHaveCount(0);
     const selection = await page.locator('[data-selected-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-selected-piece')));
-    await expect(buttons).toHaveCount(collectionTypes.length + 1);
+    await expect(buttons).toHaveCount(outfitTypes.length + 1);
     for (const theme of ['light', 'dark'] as const) {
       await setTheme(page, theme);
       await page.locator('#search').focus();
@@ -133,10 +143,10 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
       .toEqual(['black-kurta', 'cyan-silver-dupatta-kurta', 'full-size-sherwani', 'gold-accents-kurta', 'mehendi-kurta', 'vest-jacket-sherwani', 'yellow-kurta']);
     await page.locator('[data-category=all]').click();
-    await expect(buttons).toHaveCount(collectionTypes.length + 1);
-    await expect(cards).toHaveCount(wardrobe.length);
+    await expect(buttons).toHaveCount(outfitTypes.length + 1);
+    await expect(cards).toHaveCount(outfitWardrobe.length);
     expect(await page.locator('[data-selected-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-selected-piece')))).toEqual(selection);
-    const empty = collectionTypes.find(type => !wardrobe.some(item => matchesCollection(item, 'all', type.id)));
+    const empty = outfitTypes.find(type => !wardrobe.some(item => matchesCollection(item, 'all', type.id)));
     if (empty) {
       await page.locator(`[data-collection-type="${empty.id}"]`).click();
       await expect(cards).toHaveCount(0);
@@ -162,7 +172,7 @@ for (const width of [2457, 1440, 390, 320]) {
     const selection = await page.locator('[data-selected-piece]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-selected-piece')));
     await expect(label).toHaveText('Sort: Date added online');
     await expect(direction).toHaveAttribute('data-direction', 'desc');
-    expect(await ids()).toEqual(sortCollection(wardrobe, 'added', 'desc').map(item => item.id));
+    expect(await ids()).toEqual(sortCollection(outfitWardrobe, 'added', 'desc').map(item => item.id));
     const recentlyVerified = [
       'warm-brown-solid-oversized-tee', 'black-solid-oversized-tee', 'mint-dress-shirt',
       'teal-checked-necktie', 'black-clip-on-braces', 'charcoal-tailored-trousers',
@@ -174,13 +184,13 @@ for (const width of [2457, 1440, 390, 320]) {
     await direction.focus(); await page.keyboard.press('Enter');
     await expect(picker).not.toHaveAttribute('open');
     await expect(direction).toHaveAttribute('aria-label', 'Sort descending');
-    expect(await ids()).toEqual(sortCollection(wardrobe, 'added', 'asc').map(item => item.id));
+    expect(await ids()).toEqual(sortCollection(outfitWardrobe, 'added', 'asc').map(item => item.id));
     await label.focus(); await page.keyboard.press('Enter');
     await expect(picker).toHaveAttribute('open');
     await page.locator('[data-collection-sort=name]').focus(); await page.keyboard.press('Enter');
     await expect(label).toBeFocused();
     await expect(picker).not.toHaveAttribute('open');
-    expect(await ids()).toEqual(sortCollection(wardrobe, 'name', 'asc').map(item => item.id));
+    expect(await ids()).toEqual(sortCollection(outfitWardrobe, 'name', 'asc').map(item => item.id));
     await page.locator('[data-category=top]').click();
     await page.locator('#search').fill('shirt');
     const filtered = wardrobe.filter(item => matchesCollection(item, 'top', 'all') && `${item.name} ${item.detail}`.toLowerCase().includes('shirt'));

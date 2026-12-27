@@ -1,0 +1,20 @@
+# Record the checked boxer shorts in Others
+
+Status: DONE
+Milestone: One checked boxer shorts card accounts for ten identical owned copies.
+Dependencies: TODO191 inventory-only Collection and product review.
+Purpose: Record the boxer shorts without introducing a style, a combination or a known cost.
+Tasks:
+- [x] Add one Others record for the four views of the same item and keep its corrected quantity of ten.
+- [x] Review the photographic product approximation and verify the image and badge on the existing localhost.
+- [x] Prepare the localized, qualified result for the authorized trigger-only push.
+Acceptance criteria:
+- The card shows the checked boxer shorts and a top-right 10, not ten separate cards.
+- The copies remain absent from All pieces, styling, previews, ratings and Fashion Scoring.
+- Spending counts ten unknown costs under Boxer shorts; no price or shopping link is inferred.
+Completion evidence: The exact 600 x 800 outline does not change with copy count. Disposable Edge verified the revised ten-copy badge at both 1440 and 320 pixels and that the card leads descending quantity order in Others.
+Completion log:
+- 2026-12-27 - The owner corrected the boxer count to ten. The record and thumbnail stayed the same.
+- 2026-12-27 - Four views established one garment design, not four records. The owner confirmed three copies and supplied neither price nor link.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/192

@@ -1067,6 +1067,102 @@
     "garments/outlined/olive-jersey-vest": {
       "path": "editorial/garments/jersey-vests-v1/olive-jersey-vest-outlined.webp",
       "sha256": "18ce73a82580c5665bf0738c95f26e790ab5409814bc0985e1ad59078c61b560"
+    },
+    "garments/black-swimming-trunks": {
+      "path": "editorial/garments/athletic-v1/black-swimming-trunks-opaque.webp",
+      "sha256": "955dddef713befb47a72b4ae980231d9e6b0c61cc1641c17d282e1a1cc824ded"
+    },
+    "garments/transparent/black-swimming-trunks": {
+      "path": "editorial/garments/athletic-v1/black-swimming-trunks-transparent.webp",
+      "sha256": "f3c179267bc7527953c2d6ac3a249e295cc83bf44c4a31b6bcf4c6850cd296bc"
+    },
+    "garments/outlined/black-swimming-trunks": {
+      "path": "editorial/garments/athletic-v1/black-swimming-trunks-outlined.webp",
+      "sha256": "4d9b34e5612331d2de4ec162a47f9f948a3e390c8dda286daf2c10d95da49a4c"
+    },
+    "garments/black-swimming-cap": {
+      "path": "editorial/garments/athletic-v1/black-swimming-cap-opaque.webp",
+      "sha256": "94250dc57e0bbc5563a2be870b888dc4f81678291d6b20ce634fc67794fe6358"
+    },
+    "garments/transparent/black-swimming-cap": {
+      "path": "editorial/garments/athletic-v1/black-swimming-cap-transparent.webp",
+      "sha256": "526f924df39fd0c5d1dde3463b8971aa64132e93d552aced7b0317e9c44ac178"
+    },
+    "garments/outlined/black-swimming-cap": {
+      "path": "editorial/garments/athletic-v1/black-swimming-cap-outlined.webp",
+      "sha256": "f78460eb6c96d3d9080879453039d1074d3af7dc6c0b026812cb2809286f47e2"
+    },
+    "garments/checked-boxer-shorts": {
+      "path": "editorial/garments/boxer-shorts-v1/checked-boxer-shorts-opaque.webp",
+      "sha256": "c9b7d8c2f70b9a6fa63e6561249367b7a6eb0e38e0b780b192bbdbdda09f059e"
+    },
+    "garments/transparent/checked-boxer-shorts": {
+      "path": "editorial/garments/boxer-shorts-v1/checked-boxer-shorts-transparent.webp",
+      "sha256": "c622d140ae350f6e55fc8913d1a1a60b5632323635b15a39b13ac38c8ffefc4d"
+    },
+    "garments/outlined/checked-boxer-shorts": {
+      "path": "editorial/garments/boxer-shorts-v1/checked-boxer-shorts-outlined.webp",
+      "sha256": "a3271a27f390dc21df17a87c3d4db6bcd2bccf8ef20bef4eb8b73968732865e7"
+    },
+    "garments/black-padded-cycling-shorts": {
+      "path": "editorial/garments/athletic-cycling-v1/black-padded-cycling-shorts-supplied-v2-opaque.webp",
+      "sha256": "8654024638e71fb535585d3803295f9a9268b00c95bfa57531c5bb0cdb05e042"
+    },
+    "garments/transparent/black-padded-cycling-shorts": {
+      "path": "editorial/garments/athletic-cycling-v1/black-padded-cycling-shorts-supplied-v2-transparent.webp",
+      "sha256": "58c9222de3276015ba9497c32836be2279443297bafd16543d012be1f6003bfe"
+    },
+    "garments/outlined/black-padded-cycling-shorts": {
+      "path": "editorial/garments/athletic-cycling-v1/black-padded-cycling-shorts-supplied-v2-outlined.webp",
+      "sha256": "e2915bf69dc9bd5bfcc3d0cbf175d42c22034acf9ee45ab1846f7c0a48da52bf"
+    },
+    "garments/black-bandana": {
+      "path": "editorial/garments/athletic-supplied-gear-v1/black-bandana.webp",
+      "sha256": "c9ce087e8510b2ba2a51fd3d6b3bc15728542531b290d22d86bc24f3130b504b"
+    },
+    "garments/transparent/black-bandana": {
+      "path": "editorial/garments/athletic-supplied-gear-v1/black-bandana-transparent.webp",
+      "sha256": "0b57137e6f90c58dff4ba0c92f3871929142ebb4cfec211fcd8cb7f8f850e54a"
+    },
+    "garments/outlined/black-bandana": {
+      "path": "editorial/garments/athletic-supplied-gear-v1/black-bandana-outlined.webp",
+      "sha256": "ac1f2aaea9bcf1a2fc2c777caac10fa953f01d3f97044296358b33eefd154059"
+    },
+    "garments/black-arm-sleeves": {
+      "path": "editorial/garments/athletic-supplied-gear-v1/black-arm-sleeves.webp",
+      "sha256": "ae1ee642b6d69ee20d2b81292c7d84ee848db32b65d9f2dd05be97106289d60d"
+    },
+    "garments/transparent/black-arm-sleeves": {
+      "path": "editorial/garments/athletic-supplied-gear-v1/black-arm-sleeves-transparent.webp",
+      "sha256": "44013963025f38affbe5f34729bec3ee486492d62d31e7631648e35456192f45"
+    },
+    "garments/outlined/black-arm-sleeves": {
+      "path": "editorial/garments/athletic-supplied-gear-v1/black-arm-sleeves-outlined.webp",
+      "sha256": "50b2010b5d3180f2cef8390e311f2d6276930800c71a29b38b4002d220fb3c16"
+    },
+    "garments/green-accent-swimming-goggles": {
+      "path": "editorial/garments/athletic-v2/green-accent-swimming-goggles-opaque.webp",
+      "sha256": "b896181e8832a4af1a8a6069635bc676e36121456d21293a96f0a104cd0b6dff"
+    },
+    "garments/transparent/green-accent-swimming-goggles": {
+      "path": "editorial/garments/athletic-v2/green-accent-swimming-goggles-transparent.webp",
+      "sha256": "ce583143d96b6d98aa32dac4785a67df82d8df8ac0ace7096efb4b2626b1c548"
+    },
+    "garments/outlined/green-accent-swimming-goggles": {
+      "path": "editorial/garments/athletic-v2/green-accent-swimming-goggles-outlined.webp",
+      "sha256": "eddcad4d04c3142cf4a1ef515e62adc339b6df4ae9333a45bcdd92931486526f"
+    },
+    "garments/maroon-sleeveless-vest": {
+      "path": "editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest.webp",
+      "sha256": "bab6ae3fcd2c508e938fd4f09071f6664f075b03367ca70a606941f20ebfae2d"
+    },
+    "garments/outlined/maroon-sleeveless-vest": {
+      "path": "editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest-outlined.webp",
+      "sha256": "885d7573535056a4e22c0633cdf812278e0a5ca150e6ca0a2d272d48aaa0b1e0"
+    },
+    "garments/transparent/maroon-sleeveless-vest": {
+      "path": "editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest-transparent.webp",
+      "sha256": "d0a0bc76a1918db6fce587937bf9da0a1110c2699806e45ca58b083d662abbfa"
     }
   },
   "receipts": [

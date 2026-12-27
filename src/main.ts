@@ -18,6 +18,7 @@ import { ScreenPager } from './screen-pager';
 import { setupPreferenceExport } from './preferences-export';
 import { combinationRequest, garmentLooks, matchCollection, ownedPieces, selectedGarments } from './collection-builder';
 import { collectionCategories, collectionTypes, matchesCollection, type CollectionCategory, type CollectionType } from './collection-filters';
+import { isInventoryOnlyCategory } from './inventory-category';
 import { collectionSortMethods, collectionDateState, sortCollection, type CollectionSort, type CollectionSortDirection } from './collection-sort';
 import { downloadJson } from './private-store';
 import './viewport.css';
@@ -368,14 +369,14 @@ function persist(): boolean {
 
 let renderedGarments: { id: string; photo: string | undefined }[] = [];
 function collectionTypeButtons(): string {
-  const types = collectionTypes.filter(type => category === 'all' ? type.category !== 'other' : type.category === category);
+  const types = collectionTypes.filter(type => category === 'all' ? !isInventoryOnlyCategory(type.category) : type.category === category);
   return `<button data-collection-type="all" aria-pressed="true">All types <span>${wardrobe.filter(item => matchesCollection(item, category, 'all')).length}</span></button>`
     + types.map(type => `<button data-collection-type="${type.id}" aria-pressed="false">${type.label} <span>${wardrobe.filter(item => matchesCollection(item, category, type.id)).length}</span></button>`).join('');
 }
 
 function renderGarments(resetScroll = false): void {
   const gallery = document.querySelector<HTMLElement>('#garments')!;
-  const inventoryOnly = category === 'other';
+  const inventoryOnly = isInventoryOnlyCategory(category);
   gallery.closest<HTMLElement>('.workspace')!.toggleAttribute('data-inventory-only', inventoryOnly);
   document.querySelector<HTMLElement>('#collection-status')!.hidden = inventoryOnly;
   const items = sortCollection(wardrobe.filter((item) => matchesCollection(item, category, collectionType)
@@ -397,7 +398,8 @@ function renderGarments(resetScroll = false): void {
     ? (document.activeElement as HTMLElement).closest<HTMLButtonElement>('[data-garment]')?.dataset.garment : undefined;
   document.querySelector('#garments')!.innerHTML = items.length ? items.map(item => {
     const quantity = garmentQuantity(item.id);
-    const badge = quantity > 1 ? `<span class="garment-quantity" role="img" aria-label="${quantity} owned copies">${quantity}</span>` : '';
+    const unit = item.model === 'arm-sleeves' ? 'pairs' : 'copies';
+    const badge = quantity > 1 ? `<span class="garment-quantity" role="img" aria-label="${quantity} owned ${unit}">${quantity}</span>` : '';
     const body = `<span class="garment-art">${garmentPhoto(item.id)}${badge}</span><span class="garment-info"><strong>${item.name}</strong></span>`;
     if (!isOutfitGarment(item)) return `<article class="garment-card" data-garment-record="${item.id}">${body}</article>`;
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);

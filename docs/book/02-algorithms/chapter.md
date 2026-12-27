@@ -512,8 +512,8 @@ new score or approval of fit. [S284]
 
 ## A selection is not necessarily an outfit
 
-An owned item is not necessarily available for styling. The Others category
-is present in Collection and Spending but absent from All pieces and the
+An owned item is not necessarily available for styling. Others and Athletic
+are present in Collection and Spending but absent from All pieces and the
 outfit matcher. For example, three navy cotton vests share one record and one
 thumbnail with a quantity of three. At INR 233 per item they contribute INR
 699 to Spending, but create no outfit or rating identities. Keeping the stock
@@ -521,6 +521,13 @@ count separate from the recipe set avoids treating identical copies as
 different looks. Number of pieces sorts numerically by that same count,
 descending when you want the largest stacks first. Equal stacks retain
 Collection order. [S286]
+
+Changing the tab does not change that boundary. Ten identical checked
+boxer shorts are one card in Others. Two pairs of arm sleeves are one card
+in Athletic, with two pairs rather than four individual sleeves as the
+quantity. Their missing prices still count as unknown, not as purchases at
+zero cost. Neither record enters the ordered catalogue, even if an old
+bookmark or an export request tries to use its ID as a layer. [S287]
 
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?

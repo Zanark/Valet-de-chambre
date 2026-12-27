@@ -1,6 +1,6 @@
 # Add the owned vests to a non-styling Others tab
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Nine garment records account for eighteen owned vests in Collection and Spending without adding outfits.
 Dependencies: Collection category and product gates, public Spending defaults, and the owned-versus-outfit identity boundary.
 Purpose: Keep a record and garment thumbnail for owned pieces that never participate in styling, previews or ratings.
@@ -10,7 +10,7 @@ Tasks:
 - [x] Prepare and review five sleeveless and four jersey raster stickers, with private original references and exact public edition hashes.
 - [x] Record the owner's unit prices and public links, and multiply by the confirmed quantities in Spending.
 - [x] Qualify the exact built source and verify the persistent localhost preview.
-- [ ] Push the qualified source to trigger Snapshot without checking Actions.
+- [x] Push the qualified source to trigger Snapshot without checking Actions.
 Acceptance criteria:
 - Others contains white (1), pink (2), light blue (3), navy blue (3) and black (3) cotton sleeveless vests. Each costs INR 233.
 - Others also contains black (2), red with dark stripes (1), light grey with its small chest accent (2) and olive (1) jersey vests. Each costs INR 167.
@@ -19,6 +19,8 @@ Acceptance criteria:
 - Others is inventory only; no old or new outfit keys, assessments, preview recipes, recommendations or private ratings are created for these garments.
 Completion evidence: The combined source Collection gate passed nine new reviewed outlines with true transparency and smooth white edges. Both original model-photo source batches remain private. Thumbnails are realistic photographic approximations, not measurements or photographs of the owner's garments.
 Completion log:
+- 2026-12-27 - Follow-up to the original release: the owner increased pink from two to three. The original batch totals above describe `1097385`; the additional known cotton copy adds INR 233.
+- 2026-12-27 - GitHub main readback matched `1097385be747373fda63b33c980d9bb4f3b1a2b6`, triggering Snapshot. No Actions results were checked. Boxer shorts are tracked separately in TODO193.
 - 2026-12-27 - The owner requested smaller desktop cards and a quantity sort. Verified six columns at 2508 and 1440 pixels, two at 320 pixels, and numeric sort in both directions on the persistent localhost preview. The full domain suite passed 282 cases; compiled Edge, image and Action guards passed. No hosted results were checked.
 - 2026-12-27 - The owner corrected the duplicate treatment: one card per identical item and a top-right count only for multiple copies. The two repeated jersey references became quantities rather than additional IDs. The owner then updated navy blue and black cotton vests to three each.
 - 2026-12-27 - Prepared the Jersey thumbnails independently while implementing the shared Others tab, inventory exclusions and cotton product routes.

@@ -1,5 +1,24 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Changing a count did not mean making another card
+
+The bandana and sleeve cutouts kept the fabric, not the mannequin or hands.
+Four bandanas lead Athletic; the checked boxers lead Others when the owner
+changes their total to ten. See `vdc-count-changes-not-photo-changes`.
+
+## 27 December 2026 - A new colour, not another outfit
+
+The maroon worn reference supplied a colour, not the picture for the card.
+The same pressed cotton vest shape gained one new shade and one new record,
+without a duplicate badge or a copied price. See `vdc-one-maroon-vest`.
+
+## 27 December 2026 - The missing tab was in a different checkout
+
+The new shelf was invisible until the reviewed cards reached the checkout
+serving the live preview. The owner corrected the goggles to clear with green
+accents and sent the exact cycling-shorts picture. Three checked boxers stayed
+one card in Others. See `vdc-inventory-only-athletic`.
+
 ## 27 December 2026 - Count the copies, not new outfits
 
 Some clothes just needed a place in the wardrobe. The owner asked for an

@@ -1,6 +1,7 @@
 import type { Garment } from './wardrobe';
 import { cosplayGarmentIds } from './cosplay-data';
 import { brownStraightJeansId } from './brown-straight-fit-jeans';
+import { isInventoryOnlyCategory } from './inventory-category';
 
 export const collectionCategories = [
   { id: 'all', label: 'All pieces' },
@@ -8,6 +9,7 @@ export const collectionCategories = [
   { id: 'bottom', label: 'Bottoms' },
   { id: 'accessory', label: 'Accessories' },
   { id: 'other', label: 'Others' },
+  { id: 'athletic', label: 'Athletic' },
 ] as const;
 export type CollectionCategory = typeof collectionCategories[number]['id'];
 export const collectionTypes = [
@@ -41,6 +43,13 @@ export const collectionTypes = [
   { id: 'dupatta', label: 'Dupatta', category: 'accessory' },
   { id: 'sleeveless-vests', label: 'Sleeveless vests', category: 'other' },
   { id: 'jersey-vests', label: 'Jersey vests', category: 'other' },
+  { id: 'boxer-shorts', label: 'Boxer shorts', category: 'other' },
+  { id: 'swimming-trunks', label: 'Swimming trunks', category: 'athletic' },
+  { id: 'swimming-caps', label: 'Swimming caps', category: 'athletic' },
+  { id: 'swimming-goggles', label: 'Swimming goggles', category: 'athletic' },
+  { id: 'cycling-shorts', label: 'Cycling shorts', category: 'athletic' },
+  { id: 'bandanas', label: 'Bandanas', category: 'athletic' },
+  { id: 'arm-sleeves', label: 'Arm sleeves', category: 'athletic' },
 ] as const;
 export type CollectionType = typeof collectionTypes[number]['id'];
 
@@ -63,6 +72,13 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'dupatta': return 'dupatta';
     case 'sleeveless-vest': return 'sleeveless-vests';
     case 'jersey-vest': return 'jersey-vests';
+    case 'boxer-shorts': return 'boxer-shorts';
+    case 'swimming-trunks': return 'swimming-trunks';
+    case 'swimming-cap': return 'swimming-caps';
+    case 'swimming-goggles': return 'swimming-goggles';
+    case 'cycling-shorts': return 'cycling-shorts';
+    case 'bandana': return 'bandanas';
+    case 'arm-sleeves': return 'arm-sleeves';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';
@@ -80,6 +96,6 @@ export function garmentCollectionType(garment: Garment): CollectionType {
 
 export function matchesCollection(garment: Garment, category: CollectionCategory, type: CollectionType | 'all'): boolean {
   const section = garment.category === 'outerwear' ? 'top' : garment.category;
-  return (section === category || category === 'all' && section !== 'other')
+  return (section === category || category === 'all' && !isInventoryOnlyCategory(section))
     && (type === 'all' || garmentCollectionType(garment) === type);
 }

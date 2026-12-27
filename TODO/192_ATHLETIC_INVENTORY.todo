@@ -1,0 +1,26 @@
+# Record swimming and cycling gear in an inventory-only Athletic tab
+
+Status: DONE
+Milestone: Six Athletic cards record eleven owned units, with one pair of arm sleeves counted as one unit.
+Dependencies: TODO191 inventory-only Collection, exact product review and the persistent localhost preview.
+Purpose: Keep swimming and cycling gear visible as owned items without using them to build or judge outfits.
+Tasks:
+- [x] Add an Athletic tab next to Others and share the inventory-only exclusions.
+- [x] Keep separate records for the black swimming trunks, black cap and clear swimming goggles with green accents.
+- [x] Record two black padded cycling shorts, four black bandanas and two pairs of black arm sleeves as separate records.
+- [x] Qualify the supplied cycling-shorts, bandana and sleeves cutouts and the full six-card set, then verify the existing localhost URL.
+- [x] Prepare the verified inventory for the authorized trigger-only push; hosted outcomes are outside this workstream.
+Acceptance criteria:
+- Athletic contains six passive product cards. The bandana shows 4 and ranks first when sorting Number of pieces descending. Cycling shorts and arm sleeves show 2; the sleeves label says 2 owned pairs.
+- The cycling shorts show the supplied inside-out photo with its blue pad. The bandana and sleeves are separate garment-only cutouts from the latest supplied two-panel reference. The goggles are clear with green accents. Superseded drafts are not public assets.
+- Cards use reviewed raster products on transparent backgrounds with smooth white edges. No price, material specification, size or product link is inferred.
+- All pieces, outfit selection, suggestions, models, ratings and Fashion Scoring remain unchanged.
+Completion evidence: All six reviewed outlines decoded on the existing localhost at 1440 and 320 pixels and returned the exact reviewed bytes. The bandana sorts first by quantity and the sleeves expose the pair count. Build, 283 domain cases and 41 compiled Edge cases passed after the Collection layout repair. Snapshot is trigger-only.
+Completion log:
+- 2026-12-27 - The compiled Collection regression caught Athletic wrapping at desktop width and stale four-tab fixtures. The compact layout keeps all six on one desktop row and puts three on each phone row, without shrinking the 44-pixel targets or relaxing the header-height limit.
+- 2026-12-27 - On the original preview, verified all six cards, clear goggles, the exact supplied shorts and the two garment-only panel cutouts, with no mannequin or hands. The bandana is four and the two sleeve pairs stay separate.
+- 2026-12-27 - The owner supplied a new two-panel reference for the bandana and sleeves and amended the bandana total to four. Sleeves stayed at two pairs.
+- 2026-12-27 - The owner corrected the goggles to clear with green accents, and supplied a new exact photograph for the black padded cycling shorts. Neither the dark goggles nor the generated cycling shorts was promoted to the active preview.
+- 2026-12-27 - Athletic was missing from the preview because it was in a separate checkout. The first two reviewed swimming cards were promoted to the existing localhost without restarting it.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/191

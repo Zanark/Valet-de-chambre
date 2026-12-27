@@ -89,6 +89,20 @@ white contour, and not dark background pixels, extends past the garment.
 A proportional resize keeps the checked and ribbed card heights comparable
 without changing either garment's identity or worn previews.
 
+For TODO192, the current cycling-shorts editions use the owner's supplied
+inside-out view. Local retouch removes the retail tag without changing the
+protected blue pad or mesh pixels. The clear goggle outlines keep optical
+transmission through the lenses; the exterior contour must not make those
+regions opaque. The bandana and sleeves use the left and right panels of
+the owner's supplied reference, respectively. Their cutouts exclude the
+mannequin, hands and backdrop, retain visible drape, cuffs and thumb openings,
+and do not reconstruct hidden cloth. The earlier dark-goggle and generated
+cycling-gear drafts are not published product editions.
+
+For TODO194, the maroon vest samples colour from the supplied worn reference
+but recolours the same reviewed pressed, garment-only master as the other
+cotton vests. No model pixels are copied into the product or its outline.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

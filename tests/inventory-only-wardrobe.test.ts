@@ -9,66 +9,94 @@ import { publishedSpending } from '../src/published-spending';
 import { spendingSummary } from '../src/spending';
 import { garmentQuantity, getGarment, outfitCombinations, outfitGarmentIds, validOutfit, wardrobe } from '../src/wardrobe';
 
-const sleeveless = [
-  ['white-sleeveless-vest', 1], ['pink-sleeveless-vest', 2], ['mint-sleeveless-vest', 3],
+const pricedSleeveless = [
+  ['white-sleeveless-vest', 1], ['pink-sleeveless-vest', 3], ['mint-sleeveless-vest', 3],
   ['navy-sleeveless-vest', 3], ['black-sleeveless-vest', 3],
 ] as const;
+const sleeveless = [...pricedSleeveless, ['maroon-sleeveless-vest', 1] as const];
 const jersey = [
   ['black-jersey-vest', 2], ['red-striped-jersey-vest', 1],
   ['light-grey-jersey-vest', 2], ['olive-jersey-vest', 1],
 ] as const;
-const expected = [...sleeveless, ...jersey];
-const ids = new Set<string>(expected.map(([id]) => id));
+const athletic = [
+  ['black-swimming-trunks', 'swimming-trunks', 1],
+  ['black-swimming-cap', 'swimming-caps', 1],
+  ['green-accent-swimming-goggles', 'swimming-goggles', 1],
+  ['black-padded-cycling-shorts', 'cycling-shorts', 2],
+  ['black-bandana', 'bandanas', 4],
+  ['black-arm-sleeves', 'arm-sleeves', 2],
+] as const;
+const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const];
+const inventoryIds = [...expected, ...athletic].map(([id]) => id);
+const ids = new Set<string>(inventoryIds);
 
-describe('Inventory-only Others', () => {
+describe('Inventory-only Collection', () => {
   it('records a single item per reference with the confirmed copy counts and separates the gallery tabs', () => {
     const others = wardrobe.filter(g => matchesCollection(g, 'other', 'all'));
     expect(others.map(g => [g.id, garmentQuantity(g.id)])).toEqual(expected);
-    expect(collectionCategories.slice(-2).map(tab => tab.label)).toEqual(['Accessories', 'Others']);
+    expect(collectionCategories.slice(-3).map(tab => tab.label)).toEqual(['Accessories', 'Others', 'Athletic']);
     for (const [id] of expected) {
       const item = getGarment(id);
-      for (const tab of ['all', 'top', 'bottom', 'accessory'] as const) {
+      for (const tab of ['all', 'top', 'bottom', 'accessory', 'athletic'] as const) {
         expect(matchesCollection(item, tab, 'all')).toBe(false);
       }
     }
-    expect(sleeveless.map(([id]) => garmentCollectionType(getGarment(id)))).toEqual(Array(5).fill('sleeveless-vests'));
+    expect(sleeveless.map(([id]) => garmentCollectionType(getGarment(id)))).toEqual(Array(6).fill('sleeveless-vests'));
     expect(jersey.map(([id]) => garmentCollectionType(getGarment(id)))).toEqual(Array(4).fill('jersey-vests'));
+    expect(garmentCollectionType(getGarment('checked-boxer-shorts'))).toBe('boxer-shorts');
+  });
+
+  it('records swim and cycling gear only in Athletic and counts each pair of sleeves as one unit', () => {
+    const gear = wardrobe.filter(g => matchesCollection(g, 'athletic', 'all'));
+    expect(gear.map(g => [g.id, garmentCollectionType(g), garmentQuantity(g.id)])).toEqual(athletic);
+    for (const item of gear) {
+      for (const tab of ['all', 'top', 'bottom', 'accessory', 'other'] as const) {
+        expect(matchesCollection(item, tab, 'all')).toBe(false);
+      }
+      expect(publishedSpending[item.id]).toBeUndefined();
+    }
+    const groups = spendingSummary(publishedSpending).groups.filter(group => ['bandanas', 'arm-sleeves'].includes(group.id));
+    expect(groups).toMatchObject([
+      { id: 'bandanas', owned: 4, recorded: 0, unknown: 4, totalPaise: 0 },
+      { id: 'arm-sleeves', owned: 2, recorded: 0, unknown: 2, totalPaise: 0 },
+    ]);
   });
 
   it('never promotes an inventory-only item to a selectable, rated, scored or prospective outfit', () => {
     const catalogue = outfitCatalogue().flatMap(group => group.variants);
     expect(catalogue.some(variant => variant.garmentIds.some(id => ids.has(id)))).toBe(false);
     expect(outfitCombinations(true).some(outfit => outfitGarmentIds(outfit).some(id => ids.has(id)))).toBe(false);
-    for (const [id] of expected) {
+    for (const id of inventoryIds) {
       const pieces = [id, 'white-tee', 'black-cargos'];
       expect(garmentLooks(id)).toEqual([]);
       expect(matchCollection(pieces)).toBeUndefined();
       expect(() => selectedGarments(pieces)).toThrow('Inventory-only');
       expect(() => combinationRequest(pieces, 'https://example.test/')).toThrow('Inventory-only');
     }
-    const id = 'light-grey-jersey-vest';
     const ordinary = { topId: 'white-tee', bottomId: 'black-cargos' };
-    for (const outfit of [
-      { ...ordinary, topId: id }, { ...ordinary, bottomId: id }, { ...ordinary, outerId: id },
-      { ...ordinary, accessoryId: id }, { ...ordinary, layered: true, shortSleeveColor: `owned-${id}` },
-    ]) expect(validOutfit(outfit)).toBe(false);
-    expect(() => rateOutfit(initialLife(), { ...ordinary, topId: id }, 4)).toThrow('supported outfit');
-    expect(() => fashionReviewIfAvailable({ ...ordinary, outerId: id })).toThrow('valid wardrobe composition');
+    for (const id of ['light-grey-jersey-vest', 'black-swimming-trunks']) {
+      for (const outfit of [
+        { ...ordinary, topId: id }, { ...ordinary, bottomId: id }, { ...ordinary, outerId: id },
+        { ...ordinary, accessoryId: id }, { ...ordinary, layered: true, shortSleeveColor: `owned-${id}` },
+      ]) expect(validOutfit(outfit)).toBe(false);
+      expect(() => rateOutfit(initialLife(), { ...ordinary, topId: id }, 4)).toThrow('supported outfit');
+      expect(() => fashionReviewIfAvailable({ ...ordinary, outerId: id })).toThrow('valid wardrobe composition');
+    }
   });
 
   it('sorts by physical copies in both directions and keeps equal quantities in collection order', () => {
     const items = ['white-sleeveless-vest', 'navy-sleeveless-vest', 'pink-sleeveless-vest',
       'mint-sleeveless-vest', 'olive-jersey-vest', 'black-sleeveless-vest'].map(getGarment);
     expect(sortCollection(items, 'quantity', 'desc').map(item => item.id))
-      .toEqual(['navy-sleeveless-vest', 'mint-sleeveless-vest', 'black-sleeveless-vest',
-        'pink-sleeveless-vest', 'white-sleeveless-vest', 'olive-jersey-vest']);
+      .toEqual(['navy-sleeveless-vest', 'pink-sleeveless-vest', 'mint-sleeveless-vest',
+        'black-sleeveless-vest', 'white-sleeveless-vest', 'olive-jersey-vest']);
     expect(sortCollection(items, 'quantity', 'asc').map(item => item.id))
-      .toEqual(['white-sleeveless-vest', 'olive-jersey-vest', 'pink-sleeveless-vest',
-        'navy-sleeveless-vest', 'mint-sleeveless-vest', 'black-sleeveless-vest']);
+      .toEqual(['white-sleeveless-vest', 'olive-jersey-vest', 'navy-sleeveless-vest',
+        'pink-sleeveless-vest', 'mint-sleeveless-vest', 'black-sleeveless-vest']);
   });
 
-  it('keeps the approved unit prices and counts all eighteen copies in Spending', () => {
-    for (const [id] of sleeveless) expect(publishedSpending[id]).toEqual({
+  it('keeps the approved unit prices and counts each owned copy in Spending', () => {
+    for (const [id] of pricedSleeveless) expect(publishedSpending[id]).toEqual({
       amountInr: 233, shoppingUrl: 'https://www.amazon.in/dp/B0GS6JZXY9',
     });
     for (const [id] of jersey) expect(publishedSpending[id]).toEqual({
@@ -77,8 +105,11 @@ describe('Inventory-only Others', () => {
     const summary = spendingSummary(publishedSpending);
     const groups = summary.groups.filter(group => ['sleeveless-vests', 'jersey-vests'].includes(group.id));
     expect(groups).toMatchObject([
-      { id: 'sleeveless-vests', owned: 12, recorded: 12, unknown: 0, totalPaise: 279600 },
+      { id: 'sleeveless-vests', owned: 14, recorded: 13, unknown: 1, totalPaise: 302900 },
       { id: 'jersey-vests', owned: 6, recorded: 6, unknown: 0, totalPaise: 100200 },
     ]);
+    expect(publishedSpending['maroon-sleeveless-vest']).toBeUndefined();
+    expect(summary.groups.find(group => group.id === 'boxer-shorts'))
+      .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
   });
 });

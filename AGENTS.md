@@ -39,14 +39,15 @@ Normal Collection gallery cards show only the garment image and name.
 Construction, fabric and size descriptions belong in Tools Inventory, not
 gallery paragraphs, numbered labels or text badges. Preserve accessible
 selection state, description-based search and visible image failures.
-Others is an owned, inventory-only tab next to Accessories and is excluded
-from Collection's All pieces, outfit selection, model previews, ratings and
+Others and Athletic are owned, inventory-only tabs next to Accessories.
+Neither appears in All pieces, outfit selection, model previews, ratings or
 Fashion Scoring. Identical owned copies share one garment ID and card. Show
 the owner's total as a top-right badge only for quantities greater than one;
 this is the sole quantity exception to image-and-name cards. Spending prices
 are per item, and totals include all copies. Wide inventory-only galleries
 use six cards per row; narrower screens remain responsive. Number of pieces
-sorts by the owned quantity, not outfit coverage or price.
+sorts by the owned quantity, not outfit coverage or price. Each owned pair
+of arm sleeves counts as one unit.
 
 Styles overview cards stay concise and consistent: name, short description
 and View variants. Keep construction/support/approximation explanations in
