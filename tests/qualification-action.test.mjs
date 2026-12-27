@@ -75,15 +75,15 @@ test('actual no-host browser collection keeps legacy registry goldens separate f
   const dedicated = collected.filter(spec => !generic(spec) && ids.some(id => matches(spec, id)));
   assert.deepEqual(Object.fromEntries(ids.map(id => [id, dedicated.filter(spec => matches(spec, id)).length])), {
     'deep-black-straight-jeans': 2,
-    'sand-cargo-joggers': 6,
+    'sand-cargo-joggers': 14,
     'deep-black-carpenter-jeans': 4,
     'black-white-checked-collared-shirt': 3,
     'washed-blue-snap-collared-shirt': 3,
-    'berserk-red-graphic-tee': 3,
-    'chainsaw-white-graphic-tee': 3,
-    'berserk-monochrome-graphic-tee': 3,
-    'green-red-lineart-graphic-tee': 3,
-    'van-gogh-skull-graphic-tee': 3,
+    'berserk-red-graphic-tee': 5,
+    'chainsaw-white-graphic-tee': 5,
+    'berserk-monochrome-graphic-tee': 5,
+    'green-red-lineart-graphic-tee': 5,
+    'van-gogh-skull-graphic-tee': 5,
   });
 });
 
