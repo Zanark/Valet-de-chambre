@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v267-olive-ribbed-supplied-front",
+  "edition": "v268-inventory-only-vests",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T04:42:39.719+05:30",
-  "scopeNote": "Living source records the supplied Olive ribbed product, restart audit, Website failure, Kurta panel products, Brown straight denim and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-27T05:53:16.223+05:30",
+  "scopeNote": "Living source records inventory-only Others, the supplied Olive ribbed product, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-vests-others",
+      "path": "TODO/191_INVENTORY_ONLY_OTHERS_AND_VESTS.todo",
+      "description": "Explicit inventory-only scope, both vest batches, corrected duplicate counts, unit prices and product attestations."
+    },
     {
       "id": "olive-ribbed-supplied-front",
       "path": "TODO/190_REPLACE_OLIVE_RIBBED_SHACKET_PRODUCT.todo",
@@ -3333,6 +3338,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-inventory-only-vests",
+      "when": "2026-12-27T05:53:16.223+05:30",
+      "heading": "Count the copies, not new outfits",
+      "paragraphs": [
+        "Not every piece in the wardrobe needed to be styled. The owner wanted the vests recorded as possessions but kept away from All pieces, model previews and ratings. That meant separating ownership from outfit eligibility instead of calling every sleeveless garment a Top.",
+        "The Jersey references repeated black and light grey. Two cards would have turned the extra copies into apparent new products. The owner corrected that: use one card and put the number in its top-right corner only when it represents more than one. The final cotton counts include three light blue, three navy and three black vests.",
+        "The two families account for eighteen physical vests across nine thumbnails. A navy cotton vest still costs INR 233 per item, so three contribute INR 699 to the Spending total. None of those copies creates another outfit, star rating or model photograph."
+      ],
+      "evidence": [{"sourceId": "owned-vests-others", "locator": "Owner's Others direction, explicit copy-count corrections and per-item Spending rules"}],
+      "capabilities": [
+        {"state": "implemented", "text": "Inventory-only vest cards, quantity badges and per-unit spending are separate from all outfit choices."},
+        {"state": "verified", "text": "Nine photographic product approximations received exact native, card-scale and pixel checks."}
+      ]
+    },
     {
       "id": "vdc-olive-ribbed-supplied-front",
       "when": "2026-12-27T04:42:39.719+05:30",

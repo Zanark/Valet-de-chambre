@@ -1,4 +1,4 @@
-import { hasOutfitArtwork, isCosplayOutfit, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, retiredCheckedOutfit, validOutfit, wardrobe, type Garment, type Outfit } from './wardrobe';
+import { hasOutfitArtwork, isCosplayOutfit, isOutfitGarment, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, outfitWardrobe, retiredCheckedOutfit, validOutfit, wardrobe, type Garment, type Outfit, type OutfitGarment } from './wardrobe';
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { garmentImageName, goldAccentsProductLimits, silverGreyLinenProductLimits } from './garment-art';
 import { fashionReviewIfAvailable } from './fashion-score';
@@ -37,27 +37,32 @@ for (const outfit of ownedLooks) {
   matchableSets.set(key, group);
 }
 
-export function selectedGarments(ids: readonly string[]): Garment[] {
+function ownedCollectionPieces(ids: readonly string[]): Garment[] {
   const unique = new Set(ids);
   if (unique.size !== ids.length) throw new Error('A garment can only be selected once.');
   return ids.map(id => {
     const garment = wardrobe.find(item => item.id === id);
     if (!garment) throw new Error(`Not an owned collection piece: ${id}`);
     return garment;
-  }).sort((a, b) => {
+  });
+}
+
+export function selectedGarments(ids: readonly string[]): OutfitGarment[] {
+  const pieces = ownedCollectionPieces(ids);
+  if (!pieces.every(isOutfitGarment)) throw new Error('Inventory-only garments cannot be selected for an outfit.');
+  return pieces.sort((a, b) => {
     const order = { top: 0, outerwear: 1, accessory: 2, bottom: 3 };
     return order[a.category] - order[b.category] || Number(a.model === 'suspenders') - Number(b.model === 'suspenders');
   });
 }
 
 export function ownedPieces(outfit: Outfit): string[] {
-  return outfitGarmentIds(outfit).filter(id => wardrobe.some(item => item.id === id));
+  return outfitGarmentIds(outfit).filter(id => outfitWardrobe.some(item => item.id === id));
 }
 
 export function garmentLooks(selection: string | readonly string[]): Outfit[] {
   const ids = typeof selection === 'string' ? [selection] : selection;
-  selectedGarments(ids);
-  if (!ids.length) return [];
+  if (!ownedCollectionPieces(ids).every(isOutfitGarment) || !ids.length) return [];
   const cached = ids.length === 1 ? singleGarmentLooks.get(ids[0]) : undefined;
   if (cached) return cached.map(outfit => ({ ...outfit }));
   const looks = ownedLooks.filter(outfit => {
@@ -71,8 +76,8 @@ export function garmentLooks(selection: string | readonly string[]): Outfit[] {
 }
 
 export function matchCollection(ids: readonly string[], current?: Outfit): Outfit | undefined {
-  const pieces = selectedGarments(ids);
-  if (pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
+  const pieces = ownedCollectionPieces(ids);
+  if (!pieces.every(isOutfitGarment) || pieces.length < 2 || pieces.filter(item => item.category === 'bottom').length !== 1) return undefined;
   if (current && retiredCheckedOutfit(current) && validOutfit(current)
     && outfitGarmentIds(current).sort().join('|') === [...ids].sort().join('|')) return { ...current };
   const matches = matchableSets.get([...ids].sort().join('|')) ?? [];

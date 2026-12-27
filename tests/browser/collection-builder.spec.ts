@@ -339,9 +339,9 @@ for (const width of [390, 700]) {
 test('Collection shows garments without models while outfit editorials keep their model photographs', async ({ page }) => {
   await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
   const garments = page.locator('#garments .garment-card img');
-  await expect(garments).toHaveCount(wardrobeCounts.garments);
+  await expect(garments).toHaveCount(wardrobeCounts.outfitPieces);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
-  for (const { id, name } of wardrobe) {
+  for (const { id, name } of wardrobe.filter(item => item.category !== 'other')) {
     const image = page.locator(`#garments [data-garment="${id}"] img`);
     const collared = collaredProducts.garments.find(product => product.id === id);
     const graphic = stickerProducts.garments.find(product => product.id === id);

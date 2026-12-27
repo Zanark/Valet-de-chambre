@@ -1316,6 +1316,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVZQh8",
       "bodyHash": "658dcca61d8e8fbb9097dc7d558418ec11c093f6ee91b8bf9ddbfb2ae35b0581",
       "status": "In Progress"
+    },
+    "191_INVENTORY_ONLY_OTHERS_AND_VESTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/190",
+      "number": 190,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVaHwg",
+      "bodyHash": "48ae7dee6b7a288b4e5b88b62d9c64fc0a1524ee8dcd46f4e0c99ec6b75553e1",
+      "status": "In Progress"
     }
   },
   "project": {

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { wardrobe } from '../../src/wardrobe';
+import { garmentQuantity, wardrobe } from '../../src/wardrobe';
 import { initialLife } from '../../src/life';
 import { garmentCollectionType } from '../../src/collection-filters';
 import { publishedSpending } from '../../src/published-spending';
@@ -15,16 +15,17 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   const fixture = await spendingDefaultsWithUnknownCosts(page, [second, unknown]);
   const defaults = wardrobe.flatMap(({ id }) => {
     const amount = fixture[id]?.amountInr;
-    return amount === undefined ? [] : [amount];
+    return amount === undefined ? [] : [{ amount, quantity: garmentQuantity(id) }];
   });
-  const initialTotal = defaults.reduce((paise, amount) => paise + toPaise(amount), 0);
-  const initialCount = defaults.length;
+  const owned = wardrobe.reduce((sum, { id }) => sum + garmentQuantity(id), 0);
+  const initialTotal = defaults.reduce((paise, { amount, quantity }) => paise + toPaise(amount) * quantity, 0);
+  const initialCount = defaults.reduce((sum, { quantity }) => sum + quantity, 0);
   const firstDefault = fixture[first]?.amountInr;
   if (firstDefault === undefined || toPaise(firstDefault) === 189050) {
     throw new Error('The initially selected garment needs a published cost distinct from the override.');
   }
-  const updatedTotal = initialTotal + 189050 - toPaise(firstDefault);
-  const updatedCount = initialCount + 1;
+  const updatedTotal = initialTotal + (189050 - toPaise(firstDefault)) * garmentQuantity(first);
+  const updatedCount = initialCount + garmentQuantity(second);
   const shoppingRequests: string[] = [];
   page.on('request', request => { if (request.url().includes('independent-shop.example')) shoppingRequests.push(request.url()); });
   await openTools(page);
@@ -33,7 +34,7 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   await tool(page, 'spending');
   await page.locator('#spending-owned').focus(); await page.keyboard.press('Enter');
   await expect(page.locator('#spending-dialog')).toBeVisible();
-  await expect(page.locator('#spending-breakdown')).toContainText(`${wardrobe.length - initialCount} unknown`);
+  await expect(page.locator('#spending-breakdown')).toContainText(`${owned - initialCount} unknown`);
   await page.getByRole('button', { name: 'Tag garment spending', exact: true }).click();
   await expect(page.locator('#spending-amount')).toBeFocused();
   await expect(page.locator('#spending-amount')).toHaveValue(String(firstDefault));
@@ -52,7 +53,7 @@ test('spending tags persist, distinguish zero and unknown, and disclose existing
   await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText(formatCurrency(updatedTotal));
   await click(page, page.locator('#spending-overview'));
   await expect(page.locator('#spending-breakdown')).toContainText(
-    `${updatedCount} costs recorded · ${wardrobe.length - updatedCount} unknown. A known zero counts as recorded.`,
+    `${updatedCount} costs recorded · ${owned - updatedCount} unknown. A known zero counts as recorded.`,
   );
   await expect(page.locator('#spending-breakdown [data-spending-category]')).toHaveCount(new Set(wardrobe.map(garmentCollectionType)).size);
   await page.keyboard.press('Escape');

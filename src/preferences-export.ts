@@ -3,7 +3,7 @@ import { validateLife, type LifeState } from './life';
 import { downloadJson } from './private-store';
 import type { Preferences } from './storage';
 import { catalogueImageCoverage, combinationRating, combinationRatingKey, explicitCombinationRating, garmentCombinationKey, legacyCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
-import { describeOutfit, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
+import { describeOutfit, garmentQuantity, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 import { missingOliveCheckTemplate, nativePhotoTemplateMetadata, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
 
@@ -118,6 +118,7 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
       'Tool forms contain current or last-seen values, not proof of submission or approval. Pending file contents are not included.',
       'Tools > Backup & restore can import garment prices and shopping links from this handoff. Keep the separate private tools backup for full private-tools restore.',
       'Optional garmentSpending contains locally entered INR amounts and HTTP(S) shopping links. Missing amount means unknown; zero is recorded. Links are not fetched. These private costs are not a valuation or an automatic shopping history.',
+      'Others stay in owned inventory but have no outfit choices, model previews, personal ratings or fashion assessments.',
       'Garment combinations count once; tucked and untucked are variants. Explicit combination ratings take priority on both hems without replacing original exact variant ratings. Artwork availability and reviewed status are independent.',
       'Personal ratings (1-5), authored fashion scores (0-100) and authored ranks (0-12) remain separate. Automatic tools use owned clothes and ratings; shared-piece inference is tentative, not a predicted rating. Today’s Pick excludes personal 1-2-star looks, favours likes among equally fresh choices and uses issued-suggestion history, never inferred actual wear. Legacy diary, laundry, blocks and plans are preserved but do not guide automatic suggestions.',
     ],
@@ -125,7 +126,10 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     preferences,
     privateTools: privateData,
     session: structuredClone(input.session),
-    inventory: structuredClone(wardrobe),
+    inventory: structuredClone(wardrobe).map(garment => {
+      const quantity = garmentQuantity(garment.id);
+      return quantity > 1 ? { ...garment, quantity } : garment;
+    }),
     assessmentEdition: structuredClone(scoreEdition),
     assessmentRubric: structuredClone(scoreRubric),
     imageCoverage: catalogue.imageCoverage,

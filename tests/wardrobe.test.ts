@@ -1249,7 +1249,7 @@ describe('complete reusable photographic outfit boards', () => {
         }
       }
     }
-    expect(paths.size).toBe(wardrobeCounts.garments);
+    expect(paths.size).toBe(wardrobeCounts.outfitPieces);
     expect(coverage.boardCoverage).toMatchObject({ availableBoards: wardrobeCounts.groups, stylingVariants: wardrobeCounts.variants, missingBoards: 0, generatedImagesPerBoard: 0, storedRasterFilesPerBoard: 0 });
     expect(coverage.summary).toMatchObject({ availablePhotos: 57, missingPhotos: wardrobeCounts.missingPhotos, requiresAppSupport: wardrobeCounts.prospective });
   });
@@ -1465,12 +1465,13 @@ describe('realistic garment-only product assets', () => {
     expect(manifest.method).toBeTruthy();
     expect(manifest.limits).toBeTruthy();
     const ids = wardrobe.map(garment => garment.id);
-    const request = combinationRequest(ids, 'https://example.com/Valet-de-chambre/');
+    const outfitIds = wardrobe.filter(garment => garment.category !== 'other').map(garment => garment.id);
+    const request = combinationRequest(outfitIds, 'https://example.com/Valet-de-chambre/');
     const sortedIds = [...ids].sort();
     for (const current of manifests) {
       expect(current.garments.map(entry => entry.id).sort()).toEqual(sortedIds);
     }
-    expect(request.selection.pieces.map(piece => piece.id).sort()).toEqual(sortedIds);
+    expect(request.selection.pieces.map(piece => piece.id).sort()).toEqual(outfitIds.sort());
     for (const piece of request.selection.pieces) {
       const polo = poloProductFor(piece.id);
       const sticker = poloStickers.garments.find(item => item.id === piece.id);

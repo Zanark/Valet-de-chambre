@@ -1,4 +1,4 @@
-import { getGarment, outfitLabel, wardrobe, type Outfit, type Recommendation } from './wardrobe';
+import { getGarment, outfitLabel, outfitWardrobe, wardrobe, type Outfit, type Recommendation } from './wardrobe';
 import { scoreBadge, scoreDetailsButton } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
 import { initialLife, outfitKey, pickForToday, rateCombination, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife, type LifeState } from './life';
@@ -105,7 +105,7 @@ export class WardrobeTools {
         this.colourContext = input.value as ColourContext; this.render();
       } else if (input.id === 'combination-filter' || input.id === 'combination-garment') {
         if (input.id === 'combination-filter') this.combinationFilter = input.value;
-        else this.combinationGarment = input.value;
+        else this.combinationGarment = outfitWardrobe.some(g => g.id === input.value) ? input.value : '';
         this.page = 0; this.resetScroll = true; this.render();
       } else if (input.dataset.combinationHem) {
         this.combinationHems.set(input.dataset.combinationHem, input.value); this.render();
@@ -272,7 +272,7 @@ export class WardrobeTools {
     return `${this.intro('Every combination. One outfit.', 'Browse your owned pieces, then rate the combination. Tucked and untucked are toggleable styling variants, never two outfits. Model artwork and personal ratings are independent; missing artwork does not mean unrated.')}
       <p id="combination-count" role="status">${catalogue.length} combinations / ${remaining === undefined ? 'rating status unavailable' : `${remaining} not yet rated`} / ${filtered.length} shown. Page ${this.page + 1} of ${pages}.</p>
       ${unread ? '<p class="tool-callout">Saved ratings could not be read safely. All combinations remain browsable; rating is paused. Reload or restore a private backup.</p>' : ''}
-      <div class="combination-filters"><label>Show<select id="combination-filter"><option value="unrated"${this.combinationFilter === 'unrated' ? ' selected' : ''}>Not yet rated</option><option value="all"${this.combinationFilter === 'all' ? ' selected' : ''}>All combinations</option></select></label><label>Include a garment<select id="combination-garment"><option value="">All owned garments</option>${wardrobe.map(g => `<option value="${g.id}"${this.combinationGarment === g.id ? ' selected' : ''}>${escape(g.name)}</option>`).join('')}</select></label></div>
+      <div class="combination-filters"><label>Show<select id="combination-filter"><option value="unrated"${this.combinationFilter === 'unrated' ? ' selected' : ''}>Not yet rated</option><option value="all"${this.combinationFilter === 'all' ? ' selected' : ''}>All combinations</option></select></label><label>Include a garment<select id="combination-garment"><option value="">All outfit garments</option>${outfitWardrobe.map(g => `<option value="${g.id}"${this.combinationGarment === g.id ? ' selected' : ''}>${escape(g.name)}</option>`).join('')}</select></label></div>
       <div class="tool-card-grid combination-grid">${filtered.slice(this.page * 6, this.page * 6 + 6).map(group => {
         const recipe = group.variants.find(variant => variant.key === this.combinationHems.get(group.key))
           ?? group.variants.find(variant => variant.images) ?? group.variants[0];

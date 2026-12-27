@@ -1,4 +1,4 @@
-import { historicalGarments, wardrobe } from './wardrobe';
+import { garmentQuantity, historicalGarments, wardrobe, type Garment } from './wardrobe';
 import { collectionTypes, garmentCollectionType } from './collection-filters';
 
 export type GarmentSpending = { amountInr?: number; shoppingUrl?: string };
@@ -76,14 +76,15 @@ export function tagSpending(spending: Spending, id: string, entry: GarmentSpendi
 }
 
 export function spendingSummary(spending: Spending) {
+  const count = (garments: readonly Garment[]) => garments.reduce((sum, item) => sum + garmentQuantity(item.id), 0);
   const groups = collectionTypes.map(type => {
     const garments = wardrobe.filter(garment => garmentCollectionType(garment) === type.id);
-    const recorded = garments.filter(garment => spending[garment.id]?.amountInr !== undefined);
-    return { id: type.id, label: type.label, owned: garments.length, recorded: recorded.length,
-      unknown: garments.length - recorded.length,
-      totalPaise: recorded.reduce((sum, garment) => sum + Math.round(spending[garment.id].amountInr! * 100), 0) };
+    const priced = garments.filter(garment => spending[garment.id]?.amountInr !== undefined);
+    const owned = count(garments), recorded = count(priced);
+    return { id: type.id, label: type.label, owned, recorded, unknown: owned - recorded,
+      totalPaise: priced.reduce((sum, garment) => sum + Math.round(spending[garment.id].amountInr! * 100) * garmentQuantity(garment.id), 0) };
   }).filter(group => group.owned > 0);
-  return { owned: wardrobe.length, recorded: groups.reduce((sum, group) => sum + group.recorded, 0),
+  return { owned: count(wardrobe), recorded: groups.reduce((sum, group) => sum + group.recorded, 0),
     unknown: groups.reduce((sum, group) => sum + group.unknown, 0),
     totalPaise: groups.reduce((sum, group) => sum + group.totalPaise, 0), groups };
 }

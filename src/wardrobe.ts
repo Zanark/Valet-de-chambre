@@ -1,6 +1,7 @@
 import publishedCoverTitles from './editorial-cover-catalogue.json' with { type: 'json' };
 import { onboardedEntries } from './onboarded-garments.generated';
 import garmentDetailCorrections from './garment-detail-corrections.json' with { type: 'json' };
+import ownedGarmentQuantities from './owned-garment-quantities.json' with { type: 'json' };
 import oliveMandarinColour from './olive-mandarin-colour.json' with { type: 'json' };
 import shacketStyle from './shacket-style.json' with { type: 'json' };
 import blueIvoryStyle from './blue-ivory-check-style.json' with { type: 'json' };
@@ -33,8 +34,10 @@ import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-c
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const oliveMandarinReviews: Record<string, { note: string }> = oliveMandarinColour.reviews;
 const detailCorrections: Record<string, string> = garmentDetailCorrections;
+const quantities = new Map(Object.entries(ownedGarmentQuantities));
+export const garmentQuantity = (id: string): number => quantities.get(id) ?? 1;
 
-export type Category = 'top' | 'bottom' | 'outerwear' | 'accessory';
+export type Category = 'top' | 'bottom' | 'outerwear' | 'accessory' | 'other';
 export type Garment = {
   id: string;
   name: string;
@@ -43,7 +46,7 @@ export type Garment = {
   family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green' | 'yellow' | 'orange';
   detail: string;
   size: string | null;
-  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket';
+  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest';
   texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim' | 'slub' | 'grouped-stripes' | 'basketweave';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread' | 'mandarin';
 };
@@ -79,7 +82,22 @@ export const wardrobe: Garment[] = [
   { id: 'brown-straight-fit-jeans', name: 'Brown straight-fit jeans', category: 'bottom', color: '#76543d', family: 'brown',
     detail: 'Brown plain denim · Owner-confirmed same straight fit as the washed blue and light-grey jeans · Approximate colour; size, fibre and measurements unknown',
     size: null, model: 'jeans', texture: 'denim' },
+  { id: 'white-sleeveless-vest', name: 'White sleeveless vest', category: 'other', color: '#f0eff2', family: 'white', detail: 'Plain crew-neck cotton vest, per owner · Same fit across the five colours · Exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
+  { id: 'pink-sleeveless-vest', name: 'Pink sleeveless vest', category: 'other', color: '#d6acc2', family: 'pink', detail: 'Plain crew-neck cotton vest, per owner · Same fit across the five colours · Exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
+  { id: 'mint-sleeveless-vest', name: 'Light blue sleeveless vest', category: 'other', color: '#acd7d2', family: 'blue', detail: 'Light blue with an aqua cast in the supplied reference · Plain crew-neck cotton vest, per owner · Shared fit; exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
+  { id: 'navy-sleeveless-vest', name: 'Navy blue sleeveless vest', category: 'other', color: '#1f293f', family: 'navy', detail: 'Plain crew-neck cotton vest, per owner · Same fit across the five colours · Exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
+  { id: 'black-sleeveless-vest', name: 'Black sleeveless vest', category: 'other', color: '#1d1d1f', family: 'black', detail: 'Plain crew-neck cotton vest, per owner · Same fit across the five colours · Exact fibre blend, size and measurements unknown', size: null, model: 'sleeveless-vest', neckline: 'crew' },
+  { id: 'black-jersey-vest', name: 'Black jersey vest', category: 'other', color: '#202124', family: 'black', detail: 'Sleeveless crew-neck jersey vest · Fibre, size and measurements unknown', size: null, model: 'jersey-vest', neckline: 'crew' },
+  { id: 'red-striped-jersey-vest', name: 'Red striped jersey vest', category: 'other', color: '#a22631', family: 'red', detail: 'Red sleeveless crew-neck jersey vest with two dark chest stripes · Fibre, size and measurements unknown', size: null, model: 'jersey-vest', neckline: 'crew' },
+  { id: 'light-grey-jersey-vest', name: 'Light grey jersey vest', category: 'other', color: '#d4dde2', family: 'grey', detail: 'Pale cool-grey sleeveless crew-neck jersey vest with a small two-stroke chest mark · Fibre, size and measurements unknown', size: null, model: 'jersey-vest', neckline: 'crew' },
+  { id: 'olive-jersey-vest', name: 'Olive jersey vest', category: 'other', color: '#4e503c', family: 'olive', detail: 'Dark olive sleeveless crew-neck jersey vest · Fibre, size and measurements unknown', size: null, model: 'jersey-vest', neckline: 'crew' },
 ];
+
+export type OutfitGarment = Garment & { category: Exclude<Category, 'other'> };
+export const isOutfitGarment = (item: Garment): item is OutfitGarment => item.category !== 'other';
+export const outfitWardrobe = wardrobe.filter(isOutfitGarment);
+const inventoryOnlyIds = new Set(wardrobe.filter(item => !isOutfitGarment(item)).map(item => item.id));
+const isInventoryOnlyId = (id: unknown) => typeof id === 'string' && inventoryOnlyIds.has(id);
 
 // Decode old private records without continuing to assert withdrawn ownership.
 export const historicalGarments: Garment[] = [
@@ -391,6 +409,10 @@ export function isCosplayOutfit(outfit: Outfit): boolean {
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
+  if (isInventoryOnlyId(outfit.topId) || isInventoryOnlyId(outfit.bottomId)
+    || isInventoryOnlyId(outfit.outerId) || isInventoryOnlyId(outfit.accessoryId)
+    || typeof outfit.shortSleeveColor === 'string' && outfit.shortSleeveColor.startsWith('owned-')
+    && isInventoryOnlyId(outfit.shortSleeveColor.slice('owned-'.length))) return false;
   const top = typeof outfit.topId === 'string' ? ownedGarmentsById.get(outfit.topId) : undefined;
   const bottom = typeof outfit.bottomId === 'string' ? ownedGarmentsById.get(outfit.bottomId) : undefined;
   if (outfit.accessoryId !== undefined && (top?.model !== 'kurta'

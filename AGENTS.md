@@ -39,6 +39,12 @@ Normal Collection gallery cards show only the garment image and name.
 Construction, fabric and size descriptions belong in Tools Inventory, not
 gallery paragraphs, numbered labels or text badges. Preserve accessible
 selection state, description-based search and visible image failures.
+Others is an owned, inventory-only tab next to Accessories and is excluded
+from Collection's All pieces, outfit selection, model previews, ratings and
+Fashion Scoring. Identical owned copies share one garment ID and card. Show
+the owner's total as a top-right badge only for quantities greater than one;
+this is the sole quantity exception to image-and-name cards. Spending prices
+are per item, and totals include all copies.
 
 Styles overview cards stay concise and consistent: name, short description
 and View variants. Keep construction/support/approximation explanations in

@@ -528,6 +528,114 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "white-sleeveless-vest",
+      "path": "public/editorial/garments/sleeveless-vests-v1/white-sleeveless-vest-outlined.webp",
+      "sha256": "2a7f9a76a3d6321f3ffb815b49ed1ce2015aad0358c13d2956f21a00c3b2cdd8",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T05:42:34.901+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "pink-sleeveless-vest",
+      "path": "public/editorial/garments/sleeveless-vests-v1/pink-sleeveless-vest-outlined.webp",
+      "sha256": "2ac03428687b2c2a073b7109b87b11aa5d592d5c7baf8b6f4bfcbadf3a26c154",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T05:42:34.901+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "mint-sleeveless-vest",
+      "path": "public/editorial/garments/sleeveless-vests-v1/mint-sleeveless-vest-outlined.webp",
+      "sha256": "740803ea316f2a2264f28eb4e4f0f379e35347d8c35c69ec653db532dde29a14",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T05:42:34.901+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "navy-sleeveless-vest",
+      "path": "public/editorial/garments/sleeveless-vests-v1/navy-sleeveless-vest-outlined.webp",
+      "sha256": "7e5c2123dfe369295f11c348e07614289a84721c52509c0811fc748ebd0f156e",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T05:42:34.901+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-sleeveless-vest",
+      "path": "public/editorial/garments/sleeveless-vests-v1/black-sleeveless-vest-outlined.webp",
+      "sha256": "0f473378935cc7e2e1df3c7113274c644d9241850dc9a73acce04a860211b42e",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T05:42:34.901+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-jersey-vest",
+      "path": "public/editorial/garments/jersey-vests-v1/black-jersey-vest-outlined.webp",
+      "sha256": "2f57af0c64249f3f95ac8fd8f5d91d3d445801b39d8691cd8e965a92babeb18f",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T05:49:25.370+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "red-striped-jersey-vest",
+      "path": "public/editorial/garments/jersey-vests-v1/red-striped-jersey-vest-outlined.webp",
+      "sha256": "0a1685c69ade8936a75346c5700d8c12104b78395ccd14abb0ba4c82b2b32053",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T05:49:25.370+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "light-grey-jersey-vest",
+      "path": "public/editorial/garments/jersey-vests-v1/light-grey-jersey-vest-outlined.webp",
+      "sha256": "5a65d5f342ee19f9b2143d20dc99e401d63e75301b02d7f2e6414e456de619a0",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T05:49:25.370+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "olive-jersey-vest",
+      "path": "public/editorial/garments/jersey-vests-v1/olive-jersey-vest-outlined.webp",
+      "sha256": "18ce73a82580c5665bf0738c95f26e790ab5409814bc0985e1ad59078c61b560",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T05:49:25.370+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

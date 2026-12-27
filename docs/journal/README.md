@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Count the copies, not new outfits
+
+Some clothes just needed a place in the wardrobe. The owner asked for an
+Others tab and then corrected the duplicate treatment: one card, a small
+number for multiples, and the right unit price. See `vdc-inventory-only-vests`.
+
 ## 27 December 2026 - Keep the shacket, lose the backdrop
 
 The owner sent a new Olive ribbed shacket image with both cuffs visible.

@@ -1,4 +1,4 @@
-import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
+import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, outfitWardrobe, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
 import { businessCasualBracesRole } from './business-casual-braces-data';
 export { outfitKey } from './wardrobe';
 import { wardrobeInsights } from './wardrobe-insights';
@@ -229,11 +229,11 @@ type CapsuleOptions = { days: number; limit: number; topWears: number; bottomWea
 export function buildCapsule(state: LifeState, options: CapsuleOptions): { garments: string[]; outfits: Outfit[]; possible: number; requested: number } {
   const { days, limit, topWears, bottomWears, repeat, mood } = options;
   if (![days, limit, topWears, bottomWears].every(Number.isInteger) || days < 1 || days > 14
-    || limit < 2 || limit > wardrobe.length || topWears < 1 || topWears > 14 || bottomWears < 1 || bottomWears > 14) {
-    throw new Error(`Use 1-14 days/wears and a garment limit of 2-${wardrobe.length}.`);
+    || limit < 2 || limit > outfitWardrobe.length || topWears < 1 || topWears > 14 || bottomWears < 1 || bottomWears > 14) {
+    throw new Error(`Use 1-14 days/wears and a garment limit of 2-${outfitWardrobe.length}.`);
   }
   const looks = available(state, mood);
-  const candidates = wardrobe.filter(g => looks.some(look => look.topId === g.id || look.bottomId === g.id));
+  const candidates = outfitWardrobe.filter(g => looks.some(look => look.topId === g.id || look.bottomId === g.id));
   let best = { garments: [] as string[], outfits: [] as Outfit[], possible: 0, requested: days };
   for (let mask = 1; mask < 1 << candidates.length; mask++) {
     const garments = candidates.filter((_, i) => mask & (1 << i)).map(g => g.id);
@@ -241,10 +241,10 @@ export function buildCapsule(state: LifeState, options: CapsuleOptions): { garme
     const choices = looks.filter(l => garments.includes(l.topId) && garments.includes(l.bottomId));
     if (!choices.length) continue;
     // This tiny bipartite flow respects both per-garment wear budgets, even with banned pairings.
-    const n = wardrobe.length + 2, sink = n - 1;
+    const n = outfitWardrobe.length + 2, sink = n - 1;
     const capacity = Array.from({ length: n }, () => Array<number>(n).fill(0));
-    const node = (id: string): number => wardrobe.findIndex(g => g.id === id) + 1;
-    for (const g of wardrobe.filter(g => garments.includes(g.id))) {
+    const node = (id: string): number => outfitWardrobe.findIndex(g => g.id === id) + 1;
+    for (const g of outfitWardrobe.filter(g => garments.includes(g.id))) {
       if (g.category === 'top') capacity[0][node(g.id)] = topWears;
       else capacity[node(g.id)][sink] = bottomWears;
     }

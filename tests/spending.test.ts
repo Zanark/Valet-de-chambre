@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { initialLife, validateLife } from '../src/life';
-import { historicalGarments, wardrobe } from '../src/wardrobe';
+import { garmentQuantity, historicalGarments, wardrobe } from '../src/wardrobe';
 import { garmentCollectionType } from '../src/collection-filters';
 import { mergeSpending, spendingEntry, spendingFromExport, spendingSummary, tagSpending, validShoppingUrl } from '../src/spending';
 import { preferenceExport } from '../src/preferences-export';
@@ -11,9 +11,10 @@ describe('optional private garment spending', () => {
     const state = initialLife(), id = wardrobe[0].id;
     tagSpending(state.garmentSpending, id, spendingEntry('', ' https://any-shop.example/p?size=L&color=black#details '));
     expect(state.garmentSpending[id]).toEqual({ shoppingUrl: 'https://any-shop.example/p?size=L&color=black#details' });
-    expect(spendingSummary(state.garmentSpending)).toMatchObject({ recorded: 0, unknown: wardrobe.length, totalPaise: 0 });
+    const owned = wardrobe.reduce((total, { id }) => total + garmentQuantity(id), 0);
+    expect(spendingSummary(state.garmentSpending)).toMatchObject({ recorded: 0, unknown: owned, totalPaise: 0 });
     tagSpending(state.garmentSpending, id, spendingEntry('0', ''));
-    expect(spendingSummary(state.garmentSpending)).toMatchObject({ recorded: 1, unknown: wardrobe.length - 1, totalPaise: 0 });
+    expect(spendingSummary(state.garmentSpending)).toMatchObject({ recorded: 1, unknown: owned - 1, totalPaise: 0 });
     tagSpending(state.garmentSpending, id, spendingEntry('', ''));
     expect(state.garmentSpending).toEqual({});
     expect(() => tagSpending(state.garmentSpending, 'not-owned', {})).toThrow('owned');
@@ -22,11 +23,13 @@ describe('optional private garment spending', () => {
   it('sums integer paise by existing Collection subcategory, counting each owned piece once', () => {
     const spending = { [wardrobe[0].id]: spendingEntry('0.10', ''), [wardrobe[1].id]: spendingEntry('0.20', '') };
     const summary = spendingSummary(spending);
+    const owned = wardrobe.reduce((total, { id }) => total + garmentQuantity(id), 0);
     expect(summary.totalPaise).toBe(30);
-    expect(summary.owned).toBe(wardrobe.length);
-    expect(summary.groups.reduce((sum, group) => sum + group.owned, 0)).toBe(wardrobe.length);
+    expect(summary.owned).toBe(owned);
+    expect(summary.groups.reduce((sum, group) => sum + group.owned, 0)).toBe(owned);
     for (const group of summary.groups) {
-      expect(group.owned).toBe(wardrobe.filter(garment => garmentCollectionType(garment) === group.id).length);
+      expect(group.owned).toBe(wardrobe.filter(garment => garmentCollectionType(garment) === group.id)
+        .reduce((sum, { id }) => sum + garmentQuantity(id), 0));
       expect(group.recorded + group.unknown).toBe(group.owned);
     }
   });

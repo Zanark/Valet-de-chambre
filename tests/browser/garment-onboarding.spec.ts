@@ -87,13 +87,13 @@ async function expectSmoothHenley(template: Locator, garmentId: string): Promise
   expect(result.shades).toBeGreaterThan(15);
 }
 
-test('all owned default garment references preserve original contours and current product editions', { tag: '@onboarding-inventory' }, async ({ page }) => {
+test('all default outfit garment references preserve original contours and current product editions', { tag: '@onboarding-inventory' }, async ({ page }) => {
   test.setTimeout(90000);
   await page.goto('./'); await enter(page);
   const references = await page.locator('#garments [data-garment] img').evaluateAll(images =>
     images.map(image => ({ id: image.closest<HTMLElement>('[data-garment]')!.dataset.garment!,
       src: (image as HTMLImageElement).src })));
-  expect(references).toHaveLength(wardrobeCounts.garments);
+  expect(references).toHaveLength(wardrobeCounts.outfitPieces);
   for (const { id, src } of references) {
     const { image: edition, url } = expectedOutlinedProduct(id, page.url());
     expect(src).toBe(url);

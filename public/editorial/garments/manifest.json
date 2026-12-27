@@ -1014,6 +1014,69 @@
       "width": 600,
       "height": 800,
       "method": "Normalized transparent cutout from the supplied image; the original background and cast shadows are not retained."
+    },
+    {
+      "path": "sleeveless-vests-v1/white-sleeveless-vest-transparent.webp",
+      "sha256": "3b152ac075468929c686096a079fc97ec6ae17d2696673399c74e3a90fd7809f",
+      "width": 600,
+      "height": 800,
+      "method": "Normalized lossless cutout colour derivative of the shared generated vest master."
+    },
+    {
+      "path": "sleeveless-vests-v1/pink-sleeveless-vest-transparent.webp",
+      "sha256": "7633f85cac49922e5fb6b0ca6a5e78c81a737a26c6de0be87856446a611a12d4",
+      "width": 600,
+      "height": 800,
+      "method": "Normalized lossless cutout colour derivative of the shared generated vest master."
+    },
+    {
+      "path": "sleeveless-vests-v1/mint-sleeveless-vest-transparent.webp",
+      "sha256": "50593dcbec96007c75cde24679fabd15a326a645a8cccbfe93a95486cfbce55a",
+      "width": 600,
+      "height": 800,
+      "method": "Normalized lossless cutout colour derivative of the shared generated vest master."
+    },
+    {
+      "path": "sleeveless-vests-v1/navy-sleeveless-vest-transparent.webp",
+      "sha256": "ffcee96fb18a19ad425780c99a05eef9907ac5846e3dc87b1e9768bd7495119c",
+      "width": 600,
+      "height": 800,
+      "method": "Normalized lossless cutout colour derivative of the shared generated vest master."
+    },
+    {
+      "path": "sleeveless-vests-v1/black-sleeveless-vest-transparent.webp",
+      "sha256": "440db8201dab38c65faaa9a3bbe732b4e327b35195bb435c267a147569e03d2d",
+      "width": 600,
+      "height": 800,
+      "method": "Normalized lossless cutout colour derivative of the shared generated vest master."
+    },
+    {
+      "path": "jersey-vests-v1/black-jersey-vest-opaque.webp",
+      "sha256": "904db1a2af27cc4e1cca2d47adf8f7e7eefc900c4d722a002d63873c8ce655a2",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "jersey-vests-v1/red-striped-jersey-vest-opaque.webp",
+      "sha256": "2b29765756c806998f27477147741c981671a2428fd7257d5e70c68de0c3231d",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "jersey-vests-v1/light-grey-jersey-vest-opaque.webp",
+      "sha256": "964f017de18ca1a99a9f008d3ac63615bd3de749ca6bff63774e6238feb3dafa",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "jersey-vests-v1/olive-jersey-vest-opaque.webp",
+      "sha256": "ce05be7ea9f6f65a25bc7a3579ed044911ec265b319b40af0a6906093960487b",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
     }
   ],
   "garments": [
@@ -3075,6 +3138,163 @@
       "width": 600,
       "height": 800,
       "source": "traditional-split-v3/silver-gray-dupatta-opaque.webp"
+    },
+    {
+      "id": "white-sleeveless-vest",
+      "revision": "sleeveless-vests-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Original generated garment-only master without people",
+        "sha256": "3901ef059e20c59e62f253cd5a962483e3cbaa277c390c688d332c698bf8f659"
+      },
+      "method": "One original pressed garment-only photo approximation with local colour derivatives, true alpha, and a smoothed white sticker contour.",
+      "limits": "Garment-only approximation of the owner's sleeveless vest. The common fit is owner-reported; colour, fibre, size and measurements are not established by this image.",
+      "path": "sleeveless-vests-v1/white-sleeveless-vest.webp",
+      "sha256": "b5ad8d5f2c13f0e8cb5fb815bee3b16edc0c0af7bc6dd0e1e994ae1497f05d37",
+      "width": 600,
+      "height": 800,
+      "source": "sleeveless-vests-v1/white-sleeveless-vest-transparent.webp",
+      "sourceSHA256": "3b152ac075468929c686096a079fc97ec6ae17d2696673399c74e3a90fd7809f"
+    },
+    {
+      "id": "pink-sleeveless-vest",
+      "revision": "sleeveless-vests-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Original generated garment-only master without people",
+        "sha256": "3901ef059e20c59e62f253cd5a962483e3cbaa277c390c688d332c698bf8f659"
+      },
+      "method": "One original pressed garment-only photo approximation with local colour derivatives, true alpha, and a smoothed white sticker contour.",
+      "limits": "Garment-only approximation of the owner's sleeveless vest. The common fit is owner-reported; colour, fibre, size and measurements are not established by this image.",
+      "path": "sleeveless-vests-v1/pink-sleeveless-vest.webp",
+      "sha256": "f37e5e0ad224b405c2acf626e4d919167f0107eedc668650df1c32c2e2779a29",
+      "width": 600,
+      "height": 800,
+      "source": "sleeveless-vests-v1/pink-sleeveless-vest-transparent.webp",
+      "sourceSHA256": "7633f85cac49922e5fb6b0ca6a5e78c81a737a26c6de0be87856446a611a12d4"
+    },
+    {
+      "id": "mint-sleeveless-vest",
+      "revision": "sleeveless-vests-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Original generated garment-only master without people",
+        "sha256": "3901ef059e20c59e62f253cd5a962483e3cbaa277c390c688d332c698bf8f659"
+      },
+      "method": "One original pressed garment-only photo approximation with local colour derivatives, true alpha, and a smoothed white sticker contour.",
+      "limits": "Garment-only approximation of the owner's sleeveless vest. The common fit is owner-reported; colour, fibre, size and measurements are not established by this image.",
+      "path": "sleeveless-vests-v1/mint-sleeveless-vest.webp",
+      "sha256": "ba4465ba465c0282434b1870418ad3c1d51d21066451c886b3afe31f67144149",
+      "width": 600,
+      "height": 800,
+      "source": "sleeveless-vests-v1/mint-sleeveless-vest-transparent.webp",
+      "sourceSHA256": "50593dcbec96007c75cde24679fabd15a326a645a8cccbfe93a95486cfbce55a"
+    },
+    {
+      "id": "navy-sleeveless-vest",
+      "revision": "sleeveless-vests-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Original generated garment-only master without people",
+        "sha256": "3901ef059e20c59e62f253cd5a962483e3cbaa277c390c688d332c698bf8f659"
+      },
+      "method": "One original pressed garment-only photo approximation with local colour derivatives, true alpha, and a smoothed white sticker contour.",
+      "limits": "Garment-only approximation of the owner's sleeveless vest. The common fit is owner-reported; colour, fibre, size and measurements are not established by this image.",
+      "path": "sleeveless-vests-v1/navy-sleeveless-vest.webp",
+      "sha256": "a75bfaddbbbe42272ae17d98c75fbaf9e76c7a420867cf039e5fcde0dd756ef9",
+      "width": 600,
+      "height": 800,
+      "source": "sleeveless-vests-v1/navy-sleeveless-vest-transparent.webp",
+      "sourceSHA256": "ffcee96fb18a19ad425780c99a05eef9907ac5846e3dc87b1e9768bd7495119c"
+    },
+    {
+      "id": "black-sleeveless-vest",
+      "revision": "sleeveless-vests-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Original generated garment-only master without people",
+        "sha256": "3901ef059e20c59e62f253cd5a962483e3cbaa277c390c688d332c698bf8f659"
+      },
+      "method": "One original pressed garment-only photo approximation with local colour derivatives, true alpha, and a smoothed white sticker contour.",
+      "limits": "Garment-only approximation of the owner's sleeveless vest. The common fit is owner-reported; colour, fibre, size and measurements are not established by this image.",
+      "path": "sleeveless-vests-v1/black-sleeveless-vest.webp",
+      "sha256": "ea423c715ae08a60162c4bae6becd99d60b10b0529853d6436666b6ca9f72a8e",
+      "width": 600,
+      "height": 800,
+      "source": "sleeveless-vests-v1/black-sleeveless-vest-transparent.webp",
+      "sourceSHA256": "440db8201dab38c65faaa9a3bbe732b4e327b35195bb435c267a147569e03d2d"
+    },
+    {
+      "id": "black-jersey-vest",
+      "revision": "jersey-vests-v1",
+      "layout": "front-only",
+      "generatedMaster": {
+        "sha256": "9d947eb1a1a99f1eecca2d77e5505399cbb756eec230f20369a44248a524bc08",
+        "width": 1086,
+        "height": 1448
+      },
+      "method": "Original unbranded image-model garment-only master from a text-only generic construction brief; chroma-keyed and colour-graded locally with the same master-image shading and jersey texture. The white contour is a display treatment, not a garment trim.",
+      "limits": "Front-only synthetic product approximation, not a photo of the physical owned vest. Exact cut, dye, fabric composition, size and fit are not established.",
+      "path": "jersey-vests-v1/black-jersey-vest-opaque.webp",
+      "sha256": "904db1a2af27cc4e1cca2d47adf8f7e7eefc900c4d722a002d63873c8ce655a2",
+      "width": 600,
+      "height": 800,
+      "source": "jersey-vests-v1/black-jersey-vest-opaque.webp",
+      "sourceSHA256": "904db1a2af27cc4e1cca2d47adf8f7e7eefc900c4d722a002d63873c8ce655a2"
+    },
+    {
+      "id": "red-striped-jersey-vest",
+      "revision": "jersey-vests-v1",
+      "layout": "front-only",
+      "generatedMaster": {
+        "sha256": "9d947eb1a1a99f1eecca2d77e5505399cbb756eec230f20369a44248a524bc08",
+        "width": 1086,
+        "height": 1448
+      },
+      "method": "Original unbranded image-model garment-only master from a text-only generic construction brief; chroma-keyed and colour-graded locally with the same master-image shading and jersey texture. The white contour is a display treatment, not a garment trim. Two independently drawn, cloth-shaded dark horizontal chest bands.",
+      "limits": "Front-only synthetic product approximation, not a photo of the physical owned vest. Exact cut, dye, fabric composition, size and fit are not established.",
+      "path": "jersey-vests-v1/red-striped-jersey-vest-opaque.webp",
+      "sha256": "2b29765756c806998f27477147741c981671a2428fd7257d5e70c68de0c3231d",
+      "width": 600,
+      "height": 800,
+      "source": "jersey-vests-v1/red-striped-jersey-vest-opaque.webp",
+      "sourceSHA256": "2b29765756c806998f27477147741c981671a2428fd7257d5e70c68de0c3231d"
+    },
+    {
+      "id": "light-grey-jersey-vest",
+      "revision": "jersey-vests-v1",
+      "layout": "front-only",
+      "generatedMaster": {
+        "sha256": "9d947eb1a1a99f1eecca2d77e5505399cbb756eec230f20369a44248a524bc08",
+        "width": 1086,
+        "height": 1448
+      },
+      "method": "Original unbranded image-model garment-only master from a text-only generic construction brief; chroma-keyed and colour-graded locally with the same master-image shading and jersey texture. The white contour is a display treatment, not a garment trim. A locally drawn, non-branded chest accent of two rounded unequal strokes.",
+      "limits": "Front-only synthetic product approximation, not a photo of the physical owned vest. Exact cut, dye, fabric composition, size and fit are not established.",
+      "path": "jersey-vests-v1/light-grey-jersey-vest-opaque.webp",
+      "sha256": "964f017de18ca1a99a9f008d3ac63615bd3de749ca6bff63774e6238feb3dafa",
+      "width": 600,
+      "height": 800,
+      "source": "jersey-vests-v1/light-grey-jersey-vest-opaque.webp",
+      "sourceSHA256": "964f017de18ca1a99a9f008d3ac63615bd3de749ca6bff63774e6238feb3dafa"
+    },
+    {
+      "id": "olive-jersey-vest",
+      "revision": "jersey-vests-v1",
+      "layout": "front-only",
+      "generatedMaster": {
+        "sha256": "9d947eb1a1a99f1eecca2d77e5505399cbb756eec230f20369a44248a524bc08",
+        "width": 1086,
+        "height": 1448
+      },
+      "method": "Original unbranded image-model garment-only master from a text-only generic construction brief; chroma-keyed and colour-graded locally with the same master-image shading and jersey texture. The white contour is a display treatment, not a garment trim.",
+      "limits": "Front-only synthetic product approximation, not a photo of the physical owned vest. Exact cut, dye, fabric composition, size and fit are not established.",
+      "path": "jersey-vests-v1/olive-jersey-vest-opaque.webp",
+      "sha256": "ce05be7ea9f6f65a25bc7a3579ed044911ec265b319b40af0a6906093960487b",
+      "width": 600,
+      "height": 800,
+      "source": "jersey-vests-v1/olive-jersey-vest-opaque.webp",
+      "sourceSHA256": "ce05be7ea9f6f65a25bc7a3579ed044911ec265b319b40af0a6906093960487b"
     }
   ],
   "visualReview": {

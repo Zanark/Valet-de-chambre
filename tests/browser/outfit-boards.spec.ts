@@ -57,7 +57,7 @@ test('every outfit board decodes exactly its registered reusable garment rasters
     }
   }
   expect(failures.slice(0, 10)).toEqual([]);
-  expect(keys.size).toBe(wardrobeCounts.groups); expect(resources.size).toBe(wardrobeCounts.garments);
+  expect(keys.size).toBe(wardrobeCounts.groups); expect(resources.size).toBe(wardrobeCounts.outfitPieces);
   await page.locator('#board-editorial').selectOption('available');
   await expect(page.locator('#boards-count')).toContainText(`${outfitCatalogue().filter(group => group.variants.some(variant => variant.images)).length} of ${wardrobeCounts.groups}`);
   await page.locator('#board-editorial').selectOption('missing');

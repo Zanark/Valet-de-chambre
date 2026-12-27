@@ -1,5 +1,5 @@
 import './style.css';
-import { wardrobe, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, garmentQuantity, isOutfitGarment, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
 import { blueIvoryCheckId } from './blue-ivory-check';
 import { poloStyleId } from './polo-data';
 import { isTraditionalTop, silverGrayDupattaId, traditionalStyleId } from './traditional-wear-data';
@@ -17,7 +17,7 @@ import { WardrobeTools } from './tools';
 import { ScreenPager } from './screen-pager';
 import { setupPreferenceExport } from './preferences-export';
 import { combinationRequest, garmentLooks, matchCollection, ownedPieces, selectedGarments } from './collection-builder';
-import { collectionTypes, matchesCollection, type CollectionCategory, type CollectionType } from './collection-filters';
+import { collectionCategories, collectionTypes, matchesCollection, type CollectionCategory, type CollectionType } from './collection-filters';
 import { collectionSortMethods, collectionDateState, sortCollection, type CollectionSort, type CollectionSortDirection } from './collection-sort';
 import { downloadJson } from './private-store';
 import './viewport.css';
@@ -58,7 +58,6 @@ const scores = (look: Outfit, rationale = false): string =>
   `<div class="score-pair">${scoreBadge(look, true, { rationale })}${personalBadge(look)}</div>`;
 const topCount = wardrobe.filter(item => item.category === 'top').length;
 const bottomCount = wardrobe.filter(item => item.category === 'bottom').length;
-const accessoryCount = wardrobe.filter(item => item.category === 'accessory').length;
 const outerwear = wardrobe.filter(item => item.model === 'shacket' || cosplayStyle.looks.some(recipe => recipe.outerId === item.id));
 const pairingCount = recommendations().length;
 const photograph = (name: string, alt: string, options = '', sources = '', className = ''): string =>
@@ -199,7 +198,8 @@ app.innerHTML = `
           <section class="wardrobe" id="wardrobe" tabindex="-1" aria-labelledby="wardrobe-title">
             <div class="section-heading"><div><h2 id="wardrobe-title">Your <em>wardrobe.</em></h2></div><span class="section-number">${String(wardrobe.length).padStart(2, '0')}</span></div>
             <label class="search"><svg class="search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><input id="search" type="search" placeholder="Find a piece..." aria-label="Search wardrobe"></label>
-            <div class="filters" role="group" aria-label="Filter garments"><button data-category="all" aria-pressed="true">All pieces <span>${wardrobe.length}</span></button><button data-category="top" aria-pressed="false">Tops <span>${wardrobe.length - bottomCount - accessoryCount}</span></button><button data-category="bottom" aria-pressed="false">Bottoms <span>${bottomCount}</span></button><button data-category="accessory" aria-pressed="false">Accessories <span>${accessoryCount}</span></button></div>
+            <div class="filters" role="group" aria-label="Filter garments">${collectionCategories.map(({ id, label }) =>
+              `<button data-category="${id}" aria-pressed="${id === category}">${label} <span>${wardrobe.filter(item => matchesCollection(item, id, 'all')).length}</span></button>`).join('')}</div>
             <div class="collection-browse-controls">
               <details id="collection-type-picker" class="collection-type-picker">
                 <summary>Garment types <span id="collection-type-label" hidden>All types</span></summary>
@@ -368,13 +368,16 @@ function persist(): boolean {
 
 let renderedGarments: { id: string; photo: string | undefined }[] = [];
 function collectionTypeButtons(): string {
-  const types = collectionTypes.filter(type => category === 'all' || type.category === category);
+  const types = collectionTypes.filter(type => category === 'all' ? type.category !== 'other' : type.category === category);
   return `<button data-collection-type="all" aria-pressed="true">All types <span>${wardrobe.filter(item => matchesCollection(item, category, 'all')).length}</span></button>`
     + types.map(type => `<button data-collection-type="${type.id}" aria-pressed="false">${type.label} <span>${wardrobe.filter(item => matchesCollection(item, category, type.id)).length}</span></button>`).join('');
 }
 
 function renderGarments(resetScroll = false): void {
   const gallery = document.querySelector<HTMLElement>('#garments')!;
+  const inventoryOnly = category === 'other';
+  gallery.closest<HTMLElement>('.workspace')!.toggleAttribute('data-inventory-only', inventoryOnly);
+  document.querySelector<HTMLElement>('#collection-status')!.hidden = inventoryOnly;
   const items = sortCollection(wardrobe.filter((item) => matchesCollection(item, category, collectionType)
     && `${item.name} ${item.detail}`.toLowerCase().includes(search.toLowerCase())), collectionSort, collectionSortDirection);
   const next = items.map(item => ({ id: item.id, photo: tools?.photoFor(item.id) }));
@@ -393,8 +396,12 @@ function renderGarments(resetScroll = false): void {
   const focused = gallery.contains(document.activeElement)
     ? (document.activeElement as HTMLElement).closest<HTMLButtonElement>('[data-garment]')?.dataset.garment : undefined;
   document.querySelector('#garments')!.innerHTML = items.length ? items.map(item => {
+    const quantity = garmentQuantity(item.id);
+    const badge = quantity > 1 ? `<span class="garment-quantity" role="img" aria-label="${quantity} owned copies">${quantity}</span>` : '';
+    const body = `<span class="garment-art">${garmentPhoto(item.id)}${badge}</span><span class="garment-info"><strong>${item.name}</strong></span>`;
+    if (!isOutfitGarment(item)) return `<article class="garment-card" data-garment-record="${item.id}">${body}</article>`;
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
-    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"><span class="garment-art">${garmentPhoto(item.id)}</span><span class="garment-info"><strong>${item.name}</strong></span></button>`;
+    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}">${body}</button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
   renderedGarments = next;
   gallery.scrollTop = scrollTop;

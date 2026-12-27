@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-27 - TODO191: the owner distinguished a garment they own from a garment they want to style. Others bypasses All pieces and all outfit, preview, rating and scoring routes. Five cotton and four jersey product references represent eighteen physical copies. The repeat entries became a quantity badge and per-unit Spending math, not duplicate cards or new outfit IDs.
+
 - 2026-12-27 - Website follow-through exposed Brown-denim assumptions from the earlier combined release. A nonliteral static inventory ID blocked the strict package reader, and archived package fixtures and browser assertions still described the earlier wardrobe. Repairs preserved strict admission, both hems and the separate pending-score states. All 45 Action tests, 13 onboarding tests, 14 automation/date cases and seven reproduced browser cases passed locally without deleting tests. The Olive outline bytes are identical to the already-triggered Snapshot.
 
 - 2026-12-27 - TODO190: the owner supplied a different front image for the Olive ribbed shacket and confirmed the transparent background and white sticker edge. The first silhouette passed a coarse pixel check but retained shadow between the cuffs and body. The corrected matte leaves those gaps clear and its outline measures 664 pixels against 663 for the unchanged checked shacket. This is a product-image change, not a worn-template or inventory change.

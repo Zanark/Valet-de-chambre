@@ -512,6 +512,14 @@ new score or approval of fit. [S284]
 
 ## A selection is not necessarily an outfit
 
+An owned item is not necessarily available for styling. The Others category
+is present in Collection and Spending but absent from All pieces and the
+outfit matcher. For example, three navy cotton vests share one record and one
+thumbnail with a quantity of three. At INR 233 per item they contribute INR
+699 to Spending, but create no outfit or rating identities. Keeping the stock
+count separate from the recipe set avoids treating identical copies as
+different looks. [S286]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

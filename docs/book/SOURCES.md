@@ -1,5 +1,15 @@
 # Source and claim register
 
+S286 records inventory-only Others and owned copy counts. `src/wardrobe.ts`,
+`src/owned-garment-quantities.json`, `src/collection-filters.ts` and
+`src/collection-builder.ts` keep nine distinct vests and eighteen physical
+copies separate from outfit keys, ratings, scores and model coverage.
+`src/spending.ts` applies the quantity to per-item costs in integer paise.
+`src/inventory-only-products.json` and the Collection reviews identify nine
+approved local garment-only approximations; they do not prove physical fit
+or owner acceptance. `tests/inventory-only-wardrobe.test.ts` and
+`tests/browser/others-inventory.spec.ts` exercise the two boundaries.
+
 S285 records the new supplied Olive ribbed shacket product in
 `public/editorial/garments/sources/olive-ribbed-shacket-supplied-20261227-v1.json`
 and its exact outline review in `config/collection-product-reviews.json`.

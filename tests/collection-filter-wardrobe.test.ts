@@ -120,7 +120,7 @@ describe('Collection browsing categories', () => {
   it('partitions every owned garment once and intersects the parent with the type', () => {
     for (const garment of wardrobe) {
       expect(collectionTypes.filter(type => matchesCollection(garment, type.category, type.id))).toHaveLength(1);
-      expect(matchesCollection(garment, 'all', 'all')).toBe(true);
+      expect(matchesCollection(garment, 'all', 'all')).toBe(garment.category !== 'other');
     }
     expect(matchesCollection(getGarment('white-tee'), 'bottom', 'oversized-full-sleeves')).toBe(false);
   });

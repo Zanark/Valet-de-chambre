@@ -1,4 +1,4 @@
-import { wardrobe } from './wardrobe';
+import { garmentQuantity, wardrobe } from './wardrobe';
 import { collectionTypes, garmentCollectionType } from './collection-filters';
 import { editorialAsset } from './editorial-assets';
 import { garmentImageName, garmentPhotoDescription } from './garment-art';
@@ -13,6 +13,7 @@ export function spendingView(spending: Spending, selected: string, category: str
   const summary = spendingSummary(spending);
   const garment = wardrobe.find(item => item.id === selected) ?? wardrobe[0];
   const entry = spending[garment.id] ?? {};
+  const multiple = garmentQuantity(garment.id) > 1;
   const garments = wardrobe.filter(item => (!category || garmentCollectionType(item) === category)
     && (filter === 'all' || (filter === 'unknown' ? spending[item.id]?.amountInr === undefined
       : spending[item.id]?.amountInr !== undefined)));
@@ -35,20 +36,20 @@ export function spendingView(spending: Spending, selected: string, category: str
     <div class="tool-actions"><button type="button" class="secondary-button" data-open-backup="spending">Import from a Valet export</button></div>
     <form id="spending-form" class="spending-editor" aria-label="Tag garment spending">
       <h4>Tag ${escape(garment.name)}</h4><input type="hidden" name="garment" value="${escape(garment.id)}">
-      <label>Amount paid (INR, optional)<input id="spending-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Unknown — leave blank" value="${entry.amountInr ?? ''}" ${readable ? '' : 'disabled'}></label>
+      <label>${multiple ? 'Amount per item' : 'Amount paid'} (INR, optional)<input id="spending-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Unknown — leave blank" value="${entry.amountInr ?? ''}" ${readable ? '' : 'disabled'}></label>
       <label>Shopping URL (optional)<input id="spending-url" name="url" type="url" maxlength="8192" placeholder="https://any-shop.example/item" value="${escape(entry.shoppingUrl ?? '')}" ${readable ? '' : 'disabled'}></label>
       <button id="spending-save" class="primary-button" ${readable ? '' : 'disabled'}>Keep garment tag</button>
       <p>Clear either field and save to remove your local override. An available published value will show again. Your edits are private to this browser.</p>
     </form>
     <div class="spending-filters"><label>Garment subcategory<select id="spending-category"><option value="">All owned pieces</option>${collectionTypes.filter(type => summary.groups.some(group => group.id === type.id)).map(type => `<option value="${type.id}"${category === type.id ? ' selected' : ''}>${escape(type.label)}</option>`).join('')}</select></label>
       <label>Costs<select id="spending-filter">${[['all', 'All pieces'], ['unknown', 'Unknown costs'], ['recorded', 'Recorded costs']].map(([id, label]) => `<option value="${id}"${filter === id ? ' selected' : ''}>${label}</option>`).join('')}</select></label></div>
-    <p>${garments.length} owned pieces in this view. Select a piece to tag it.</p>
+    <p>${garments.length} garment records in this view. Totals include each owned copy.</p>
     <div class="spending-pieces">${garments.map(item => {
       const tag = spending[item.id], local = photoFor(item.id);
       return `<article class="spending-piece" data-spending-piece="${item.id}">
         <button type="button" data-action="tag-spending" data-id="${item.id}" aria-pressed="${item.id === garment.id}">
           <span class="spending-photo image-frame"><img src="${escape(local ?? editorialAsset(garmentImageName(item.id)))}" alt="${local ? 'Your local garment photograph' : garmentPhotoDescription(item.id)}: ${escape(item.name)}" loading="lazy" decoding="async" width="600" height="800"><span class="image-failure" hidden>Image unavailable: ${escape(item.name)}. No substitute used.</span></span>
-          <strong>${escape(item.name)}</strong><span>${!readable ? 'Cost unavailable' : tag?.amountInr === undefined ? 'Cost unknown' : formatInr(Math.round(tag.amountInr * 100))}</span><span>${item.id === garment.id ? 'Selected · edit above' : 'Tag this piece'}</span>
+          <strong>${escape(item.name)}</strong><span>${!readable ? 'Cost unavailable' : tag?.amountInr === undefined ? 'Cost unknown' : `${formatInr(Math.round(tag.amountInr * 100))}${garmentQuantity(item.id) > 1 ? ' each' : ''}`}</span><span>${item.id === garment.id ? 'Selected · edit above' : 'Tag this piece'}</span>
         </button>${readable && tag?.shoppingUrl ? `<a href="${escape(tag.shoppingUrl)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Shopping link for ${escape(item.name)} (new tab)</a>` : ''}
       </article>`;
     }).join('') || '<p>No pieces match. Try another cost filter or subcategory.</p>'}</div>

@@ -1,6 +1,6 @@
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
-import { hasOutfitArtwork, outfitCombinations, outfitKey, wardrobe } from '../../src/wardrobe';
+import { hasOutfitArtwork, outfitCombinations, outfitKey, outfitWardrobe, wardrobe } from '../../src/wardrobe';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
 import { fashionDirections } from '../../src/fashion';
@@ -833,8 +833,8 @@ test('cover foreground protects the head and bow tie while revealing the L besid
   }
 });
 
-const collectionBatches = Array.from({ length: Math.ceil(wardrobe.length / 24) }, (_, index) =>
-  wardrobe.slice(index * 24, (index + 1) * 24).map(garment => garment.id));
+const collectionBatches = Array.from({ length: Math.ceil(outfitWardrobe.length / 24) }, (_, index) =>
+  outfitWardrobe.slice(index * 24, (index + 1) * 24).map(garment => garment.id));
 
 for (const [index, viewport] of [
     { width: 1440, height: 1100 }, { width: 2560, height: 1350 },
@@ -842,7 +842,7 @@ for (const [index, viewport] of [
     { width: 320, height: 640 }, { width: 844, height: 390 },
   ].entries()) {
   for (const [batch, garmentIds] of collectionBatches.entries()) {
-  test(`collection scrolls through every garment with complete aligned labels and uniform 3:4 showcases at ${viewport.width}x${viewport.height} batch ${batch + 1}/${collectionBatches.length}`, async ({ page }) => {
+  test(`Collection All pieces scrolls through each outfit garment with aligned 3:4 showcases at ${viewport.width}x${viewport.height} batch ${batch + 1}/${collectionBatches.length}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('./'); await enter(page);
     await page.locator('button[data-panel=wardrobe]').click();
@@ -852,7 +852,7 @@ for (const [index, viewport] of [
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     const seen = new Set<string>();
     await expect(page.locator('#inventory-pages')).toHaveCount(0);
-    await expect(page.locator('.garment-card')).toHaveCount(wardrobeCounts.garments);
+    await expect(page.locator('.garment-card')).toHaveCount(wardrobeCounts.outfitPieces);
     const dimensions = await page.locator('.garment-card .garment-art').first().evaluate(art => {
       const { width, height } = art.getBoundingClientRect();
       return { width, height };
@@ -887,7 +887,7 @@ for (const [index, viewport] of [
     await page.locator('#garments .garment-card').last().scrollIntoViewIfNeeded();
     expect(await page.locator('#garments').evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     const filters = page.getByRole('group', { name: 'Filter garments' }).getByRole('button');
-    await expect(filters).toHaveCount(4);
+    await expect(filters).toHaveCount(5);
     for (const filter of await filters.all()) {
       await expect(filter).toHaveCSS('font-size', '12px');
       expect((await filter.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -903,7 +903,7 @@ for (const [index, viewport] of [
     await page.goto('./'); await enter(page);
     await page.locator('button[data-panel=wardrobe]').click();
     await setTheme(page, index >= 1 && index <= 3 ? 'dark' : 'light');
-    await expect(page.locator('.garment-card')).toHaveCount(wardrobeCounts.garments);
+    await expect(page.locator('.garment-card')).toHaveCount(wardrobeCounts.outfitPieces);
     const last = page.locator('.garment-card').last();
     await last.scrollIntoViewIfNeeded();
     const gallery = page.locator('#garments');

@@ -2,7 +2,14 @@ import type { Garment } from './wardrobe';
 import { cosplayGarmentIds } from './cosplay-data';
 import { brownStraightJeansId } from './brown-straight-fit-jeans';
 
-export type CollectionCategory = 'all' | 'top' | 'bottom' | 'accessory';
+export const collectionCategories = [
+  { id: 'all', label: 'All pieces' },
+  { id: 'top', label: 'Tops' },
+  { id: 'bottom', label: 'Bottoms' },
+  { id: 'accessory', label: 'Accessories' },
+  { id: 'other', label: 'Others' },
+] as const;
+export type CollectionCategory = typeof collectionCategories[number]['id'];
 export const collectionTypes = [
   { id: 'oversized-full-sleeves', label: 'Oversized full sleeves', category: 'top' },
   { id: 'ribbed-full-sleeves', label: 'Ribbed full sleeves', category: 'top' },
@@ -32,6 +39,8 @@ export const collectionTypes = [
   { id: 'tailored-trousers', label: 'Tailored trousers', category: 'bottom' },
   { id: 'business-casual-accessories', label: 'Business Casual accessories', category: 'accessory' },
   { id: 'dupatta', label: 'Dupatta', category: 'accessory' },
+  { id: 'sleeveless-vests', label: 'Sleeveless vests', category: 'other' },
+  { id: 'jersey-vests', label: 'Jersey vests', category: 'other' },
 ] as const;
 export type CollectionType = typeof collectionTypes[number]['id'];
 
@@ -52,6 +61,8 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'necktie':
     case 'suspenders': return 'business-casual-accessories';
     case 'dupatta': return 'dupatta';
+    case 'sleeveless-vest': return 'sleeveless-vests';
+    case 'jersey-vest': return 'jersey-vests';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';
@@ -69,5 +80,6 @@ export function garmentCollectionType(garment: Garment): CollectionType {
 
 export function matchesCollection(garment: Garment, category: CollectionCategory, type: CollectionType | 'all'): boolean {
   const section = garment.category === 'outerwear' ? 'top' : garment.category;
-  return (category === 'all' || section === category) && (type === 'all' || garmentCollectionType(garment) === type);
+  return (section === category || category === 'all' && section !== 'other')
+    && (type === 'all' || garmentCollectionType(garment) === type);
 }

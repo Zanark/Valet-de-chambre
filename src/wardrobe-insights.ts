@@ -1,4 +1,4 @@
-import { describeOutfit, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, wardrobe, type Outfit } from './wardrobe';
+import { describeOutfit, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, outfitWardrobe, type Outfit } from './wardrobe';
 
 export type WardrobeInsight = {
   look: Outfit;
@@ -11,7 +11,7 @@ export type WardrobeInsight = {
   editorialRank: number;
 };
 
-const ownedIds = new Set(wardrobe.map(garment => garment.id));
+const ownedIds = new Set(outfitWardrobe.map(garment => garment.id));
 export const compositionIdentity = (look: Outfit): string =>
   `${outfitGarmentIds(look).join('--')}--${outfitTuck(look) ?? 'layered'}`;
 
