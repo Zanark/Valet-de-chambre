@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Black did not make it the same pair
+
+The black high-tops got their own Footwear card. The pale toe caps and
+contrast stitches stayed intact, and no new outfit choices were added.
+See `vdc-not-the-other-black-sneaker`.
+
 ## 27 December 2026 - Three in the drawer, one card on screen
 
 The Warm sand half sleeve now counts three physical copies at one unit

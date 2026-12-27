@@ -1608,6 +1608,18 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "black-high-top-sneakers",
+      "path": "public/editorial/garments/black-high-top-sneakers-v1/black-high-top-sneakers-outlined.webp",
+      "sha256": "e8658dfb6b26d20037fe64891ff0f00e04868b253a371c4e46bbf4ff977844e6",
+      "reviewer": "GitHub Copilot (visual footwear review)",
+      "reviewedAt": "2026-12-27T12:02:03.374+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

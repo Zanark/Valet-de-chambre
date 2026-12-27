@@ -1,0 +1,19 @@
+# Add the black high-top sneakers to Footwear
+
+Status: DONE
+Milestone: One black high-top pair under Footwear > Sneakers.
+Dependencies: The exact supplied product image, TODO218 and the Collection product review gate.
+Purpose: Record a separate owned high-top design rather than reusing the black low-top or chunky sneaker identities.
+Tasks:
+- [x] Record one distinct pair with its exact construction described.
+- [x] Integrate the reviewed garment-only editions.
+- [x] Verify desktop and phone localhost readback and outfit exclusion.
+Acceptance criteria:
+- One new sneaker card with no count badge, no inferred brand, size, materials, price or shopping link.
+- Both shoes retain the white laces, metal eyelets, contrast stitching, pale toe caps and sole geometry.
+- No outfit key, model preview, rating, score or recommendation changes.
+Completion evidence: Three exact lossless editions passed the built-product gate and actual native and card review. Seven focused domain and three compiled Edge checks passed. Both regular localhost widths loaded the exact outlined hash. The 10,735 active and 10,745 with-retired styled tuples and synthetic export choice hashes match the baseline. This does not resolve TODO226.
+Completion log:
+- 2026-12-27 - The owner supplied a new pair for Footwear.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/229

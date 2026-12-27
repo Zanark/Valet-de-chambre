@@ -1,5 +1,10 @@
 # Source and claim register
 
+S312 records the black high-tops in TODO241. `src/wardrobe.ts` records one
+distinct Footwear pair and the three hash-bound product editions retain the
+supplied contrasting cuffs, laces, toe caps and structure. The outfit
+identity set and the unresolved White mid-top request are unchanged.
+
 S311 records the explicit Warm sand count of three (TODO231).
 `src/owned-garment-quantities.json` changes the stock quantity for
 `sand-half-sleeve`. The collection badge, exact garment selection and

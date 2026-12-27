@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v285-black-swordsman-and-warm-sand",
+  "edition": "v286-black-high-tops",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T11:16:38.5300832+05:30",
+  "cutoff": "2026-12-27T12:06:49.801+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-black-high-top-sneakers",
+      "path": "TODO/241_BLACK_HIGH_TOP_SNEAKERS.todo",
+      "description": "The distinct black high-top pair, exact garment-only product and Footwear boundary."
+    },
     {
       "id": "owned-warm-sand-quantity",
       "path": "TODO/231_WARM_SAND_HALF_SLEEVE_QUANTITY.todo",
@@ -1421,6 +1426,13 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "owned-black-high-top-sneakers",
+      "locator": "Separate owned material facts and styled-key comparison",
+      "entryIds": [
+        "vdc-not-the-other-black-sneaker"
+      ]
+    },
     {
       "sourceId": "owned-warm-sand-quantity",
       "locator": "One garment record, three styled copies and their effect on Spending",
@@ -3703,6 +3715,27 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-not-the-other-black-sneaker",
+      "when": "2026-12-27T12:06:49.801+05:30",
+      "heading": "Black did not make it the same pair",
+      "paragraphs": [
+        "The owner sent another pair of black sneakers, but this time the laces ran up a higher collar with pale stitching and metal eyelets. Both toe caps and the thin dark sole stripes stayed visible. The new card belonged in Footwear next to, not on top of, the black low-tops and chunky shoes.",
+        "A pure white product background makes a pale toe cap deceptively easy to lose. The local cutout kept that source boundary and removed the cast shadow behind the soles. Counting one pair and leaving the brand, size and materials unconfirmed changed the inventory, not the outfit list. This was not a replacement for the missing white mid-top picture."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-black-high-top-sneakers",
+          "locator": "Distinct high top construction and exact source-bound product editions"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The exact stock census preserves all 10,735 previous active outfit choices while adding one Footwear pair."
+        }
+      ]
+    },
     {
       "id": "vdc-warm-sand-three-copies",
       "when": "2026-12-27T10:50:01.457+05:30",

@@ -1340,6 +1340,13 @@
       "width": 450,
       "height": 600,
       "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../black-high-top-sneakers-v1/black-high-top-sneakers-opaque.webp",
+      "sha256": "c4e9c1bbf75a34dc867168ea814999f03a0b09baac07b28890a3c68f1b3a16d7",
+      "width": 1920,
+      "height": 1320,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
     }
   ],
   "garments": [
@@ -1350,7 +1357,10 @@
       "width": 600,
       "height": 800,
       "revision": "black-swordsman-reference-v1",
-      "sourceReference": { "sha256": "fac30977f15f6e4e3a06f2e70cd997ee9911e7963f7741a6d8302d7623ea7b25", "panel": "front" }
+      "sourceReference": {
+        "sha256": "fac30977f15f6e4e3a06f2e70cd997ee9911e7963f7741a6d8302d7623ea7b25",
+        "panel": "front"
+      }
     },
     {
       "id": "charcoal-tee",
@@ -5912,6 +5922,33 @@
       "height": 600,
       "source": "../beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-opaque.webp",
       "sourceSHA256": "80d43cbc980f8c6b3059b9dfa4ef365e7493f1574f3bac14b1cf1731a2a13bb7"
+    },
+    {
+      "id": "black-high-top-sneakers",
+      "name": "Black high-top sneakers",
+      "revision": "black-high-top-sneakers-v1",
+      "layout": "One pair in the supplied overlapping front three-quarter view",
+      "depiction": "One distinct pair for Footwear > Sneakers: both black high-top uppers with pale laces and contrasting stitching, round metal eyelets, pale toe caps and the visible textured soles and dark sole edges.",
+      "crop": {
+        "left": 50,
+        "top": 667,
+        "right": 1970,
+        "bottom": 1987
+      },
+      "inputReference": {
+        "kind": "Owner-supplied footwear product reference PNG, processed locally",
+        "sha256": "88a308f8d1332f584e44f29ab1d0e1caf8297d66ee4bdcc22527199038e08473",
+        "width": 2000,
+        "height": 2000
+      },
+      "method": "Native 1:1 crop, with a locally traced alpha matte along the pale toes and outsole contact and background spill removed only on the partially covered edge. Fully opaque product RGB matches the supplied source. The cast shadow is removed; opaque uses a flat neutral matte, transparent has real alpha, and outlined adds a smooth white exterior rim without a new shadow. All three are still lossless WebPs. Exact decoded editions were visually reviewed at native size and in 240 x 320 Collection-style card frames on light and dark backings. The outlined edition passed scripts/check-collection-product-raster.py at its recorded dimensions.",
+      "limits": "This is one photographed view, not a reconstruction; the overlap and hidden areas remain as supplied. No recolouring, generative imagery, brand attribution, size, fibre or fit inference. The white rim is presentation only. The wellPressed criterion refers to clean structured footwear presentation, not literal pressing or owner approval. Isolated draft assets only; no registry integration or publication.",
+      "path": "../black-high-top-sneakers-v1/black-high-top-sneakers-transparent.webp",
+      "sha256": "23160468e7e6ae04067b7fc04bc0028adda98d0ec91e2e023c5337f56ea0fc63",
+      "width": 1920,
+      "height": 1320,
+      "source": "../black-high-top-sneakers-v1/black-high-top-sneakers-opaque.webp",
+      "sourceSHA256": "c4e9c1bbf75a34dc867168ea814999f03a0b09baac07b28890a3c68f1b3a16d7"
     }
   ],
   "visualReview": {

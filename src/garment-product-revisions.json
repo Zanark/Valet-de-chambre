@@ -2043,6 +2043,18 @@
     "garments/outlined/beige-leaf-green-mid-top-sneakers": {
       "path": "editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-outlined.webp",
       "sha256": "cd3e5f11cf5920272459c14b8ebe7f43969818e56e14a06f1a8caa35c7460fbb"
+    },
+    "garments/black-high-top-sneakers": {
+      "path": "editorial/garments/black-high-top-sneakers-v1/black-high-top-sneakers-opaque.webp",
+      "sha256": "c4e9c1bbf75a34dc867168ea814999f03a0b09baac07b28890a3c68f1b3a16d7"
+    },
+    "garments/transparent/black-high-top-sneakers": {
+      "path": "editorial/garments/black-high-top-sneakers-v1/black-high-top-sneakers-transparent.webp",
+      "sha256": "23160468e7e6ae04067b7fc04bc0028adda98d0ec91e2e023c5337f56ea0fc63"
+    },
+    "garments/outlined/black-high-top-sneakers": {
+      "path": "editorial/garments/black-high-top-sneakers-v1/black-high-top-sneakers-outlined.webp",
+      "sha256": "e8658dfb6b26d20037fe64891ff0f00e04868b253a371c4e46bbf4ff977844e6"
     }
   },
   "receipts": [

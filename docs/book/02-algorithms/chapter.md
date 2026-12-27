@@ -601,6 +601,11 @@ to Beige chunky. The request remains tracked without a misleading card.
 The same predicate excludes the published Footwear IDs from both the
 active outfit catalogue and older combination decoding. [S310]
 
+The separately supplied black high-tops raise Footwear to eleven pairs,
+with nine sneakers. Their pale toe caps and higher laced collar do not
+make them a second copy of the black low-tops or the reference for the
+unmatched White mid-top design. [S312]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

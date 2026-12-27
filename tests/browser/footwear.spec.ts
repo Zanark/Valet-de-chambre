@@ -3,7 +3,8 @@ import { click, enter, expectedOutlinedProduct, openPanel, tool } from './viewpo
 
 const footwear = {
   sneakers: ['brown-sneakers', 'black-sneakers', 'dark-grey-sneakers', 'white-sneakers',
-    'white-grey-mid-top-sneakers', 'black-chunky-sneakers', 'beige-chunky-sneakers', 'beige-leaf-green-mid-top-sneakers'],
+    'white-grey-mid-top-sneakers', 'black-chunky-sneakers', 'beige-chunky-sneakers', 'beige-leaf-green-mid-top-sneakers',
+    'black-high-top-sneakers'],
   mojari: ['black-glitter-mojari', 'beige-glitter-mojari'],
 } as const;
 const ids = new Set<string>(Object.values(footwear).flat());
@@ -62,7 +63,7 @@ test('Footwear stays out of selectors and counts Spending by pair', { tag: '@onb
   await tool(page, 'combinations');
   expect((await options('#combination-garment')).some(id => ids.has(id))).toBe(false);
   await tool(page, 'spending');
-  await expect(page.locator('[data-spending-category=sneakers]')).toContainText('8 unknown');
+  await expect(page.locator('[data-spending-category=sneakers]')).toContainText('9 unknown');
   await expect(page.locator('[data-spending-category=mojari]')).toContainText('2 unknown');
   await page.locator('#spending-category').selectOption('sneakers');
   const shoe = page.locator('[data-spending-piece=white-sneakers]');

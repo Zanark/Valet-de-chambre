@@ -35,6 +35,7 @@ const ownerImages = new Set([
   'brown-sneakers', 'black-sneakers', 'dark-grey-sneakers', 'white-sneakers',
   'white-grey-mid-top-sneakers', 'beige-chunky-sneakers', 'black-glitter-mojari', 'beige-glitter-mojari',
   'beige-leaf-green-mid-top-sneakers',
+  'black-high-top-sneakers',
   blackSwordsmanGraphicTeeId,
 ]);
 

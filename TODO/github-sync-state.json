@@ -1589,6 +1589,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdNhc",
       "bodyHash": "83fd8b83ae9fe00ddc6816f23b60370b72cb946655a95632bd3ba6a6716b62ee",
       "status": "Done"
+    },
+    "241_BLACK_HIGH_TOP_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/229",
+      "number": 229,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdZdA",
+      "bodyHash": "3c7510649f2a377e9395e5a40d50e442a350de258814c39cf7b05ac1ca80e9c3",
+      "status": "Done"
     }
   },
   "project": {

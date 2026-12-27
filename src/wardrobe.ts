@@ -173,6 +173,7 @@ export const wardrobe: Garment[] = [
   { id: 'black-glitter-mojari', name: 'Black glitter mojari', category: 'footwear', color: '#29272a', family: 'black', detail: 'Traditional black slip-ons with tonal glitter stitching, tan lining and a dark heel · One pair shown by one source shoe · Size and materials unknown', size: null, model: 'mojari' },
   { id: 'beige-glitter-mojari', name: 'Beige glitter mojari', category: 'footwear', color: '#dec5a6', family: 'sand', detail: 'Traditional beige slip-ons with glitter accents, patterned stitching, tan lining and a dark sole · One pair shown by one source shoe · Size and materials unknown', size: null, model: 'mojari' },
   { id: 'beige-leaf-green-mid-top-sneakers', name: 'Beige and leaf green mid-top sneakers', category: 'footwear', color: '#b5aa89', family: 'sand', detail: 'Beige and leaf green lace-up mid tops with brown side panels and cream laces and soles · One pair · Size and materials unknown', size: null, model: 'sneakers' },
+  { id: 'black-high-top-sneakers', name: 'Black high-top sneakers', category: 'footwear', color: '#202022', family: 'black', detail: 'Black high tops with contrast stitching, pale flat laces, metal eyelets and pale toe caps and soles · One pair · Brand, size and materials unconfirmed', size: null, model: 'sneakers' },
 ];
 
 export type OutfitGarment = Garment & { category: Exclude<Category, InventoryOnlyCategory> };

@@ -205,6 +205,10 @@ display box. Each glitter mojari uses the one supplied shoe to depict an
 owned pair without drawing or duplicating the other shoe. The unmatched
 White mid-top reference is recorded in TODO226, not reused from Beige chunky.
 
+For TODO241, the two black high tops share one pair card. Preserve the
+off-white toe caps and midsoles while removing the pure white set and real
+cast shadow. The reference does not establish a manufacturer or size.
+
 For TODO216, the front of the supplied Black Swordsman sheet is the
 reviewed Collection sticker. Local cutout and proportional resizing retain
 the chest print, washed surface, neckline and seams. The source front

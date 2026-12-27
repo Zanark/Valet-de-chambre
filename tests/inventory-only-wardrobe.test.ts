@@ -71,7 +71,8 @@ const athletic = [
 const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks, ...crewSocks,
   ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
 const sneakers = ['brown-sneakers', 'black-sneakers', 'dark-grey-sneakers', 'white-sneakers',
-  'white-grey-mid-top-sneakers', 'black-chunky-sneakers', 'beige-chunky-sneakers', 'beige-leaf-green-mid-top-sneakers'];
+  'white-grey-mid-top-sneakers', 'black-chunky-sneakers', 'beige-chunky-sneakers', 'beige-leaf-green-mid-top-sneakers',
+  'black-high-top-sneakers'];
 const mojari = ['black-glitter-mojari', 'beige-glitter-mojari'];
 const inventoryIds = [...[...expected, ...athletic].map(([id]) => id), ...sneakers, ...mojari];
 const ids = new Set<string>(inventoryIds);
@@ -124,7 +125,7 @@ describe('Inventory-only Collection', () => {
     for (const [type, group] of [['sneakers', sneakers], ['mojari', mojari]] as const) {
       expect(items.filter(g => matchesCollection(g, 'footwear', type)).map(g => g.id)).toEqual(group);
     }
-    expect(items).toHaveLength(10);
+    expect(items).toHaveLength(11);
     for (const item of items) {
       expect(garmentQuantity(item.id)).toBe(1);
       expect(item.size).toBeNull();
@@ -133,7 +134,7 @@ describe('Inventory-only Collection', () => {
         .toEqual(['footwear']);
     }
     const spending = spendingSummary(publishedSpending);
-    expect(spending.groups.find(group => group.id === 'sneakers')).toMatchObject({ owned: 8, recorded: 0, unknown: 8 });
+    expect(spending.groups.find(group => group.id === 'sneakers')).toMatchObject({ owned: 9, recorded: 0, unknown: 9 });
     expect(spending.groups.find(group => group.id === 'mojari')).toMatchObject({ owned: 2, recorded: 0, unknown: 2 });
   });
 
