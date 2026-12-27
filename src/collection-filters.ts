@@ -48,12 +48,14 @@ export const collectionTypes = [
   { id: 'ankle-socks', label: 'Ankle socks', category: 'other' },
   { id: 'full-length-socks', label: 'Full-length socks', category: 'other' },
   { id: 'headwear', label: 'Headwear', category: 'other' },
+  { id: 'belts', label: 'Belts', category: 'other' },
   { id: 'swimming-trunks', label: 'Swimming trunks', category: 'athletic' },
   { id: 'swimming-caps', label: 'Swimming caps', category: 'athletic' },
   { id: 'swimming-goggles', label: 'Swimming goggles', category: 'athletic' },
   { id: 'cycling-shorts', label: 'Cycling shorts', category: 'athletic' },
   { id: 'bandanas', label: 'Bandanas', category: 'athletic' },
   { id: 'arm-sleeves', label: 'Arm sleeves', category: 'athletic' },
+  { id: 'back-support', label: 'Back support', category: 'athletic' },
 ] as const;
 export type CollectionType = typeof collectionTypes[number]['id'];
 
@@ -81,12 +83,14 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'ankle-socks': return 'ankle-socks';
     case 'crew-socks': return 'full-length-socks';
     case 'headwear': return 'headwear';
+    case 'belt': return 'belts';
     case 'swimming-trunks': return 'swimming-trunks';
     case 'swimming-cap': return 'swimming-caps';
     case 'swimming-goggles': return 'swimming-goggles';
     case 'cycling-shorts': return 'cycling-shorts';
     case 'bandana': return 'bandanas';
     case 'arm-sleeves': return 'arm-sleeves';
+    case 'back-support': return 'back-support';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';

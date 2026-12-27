@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { click, enter, expectedOutlinedProduct, openPanel, tool } from './viewport-helpers';
 
 const vests = [
-  ['white-sleeveless-vest', 1], ['pink-sleeveless-vest', 3], ['mint-sleeveless-vest', 3],
+  ['white-sleeveless-vest', 2], ['pink-sleeveless-vest', 3], ['mint-sleeveless-vest', 3],
   ['navy-sleeveless-vest', 3], ['black-sleeveless-vest', 3], ['maroon-sleeveless-vest', 1], ['black-jersey-vest', 2],
   ['red-striped-jersey-vest', 1], ['light-grey-jersey-vest', 2], ['olive-jersey-vest', 1],
 ] as const;
@@ -19,8 +19,11 @@ const crewSocks = [
   ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
 ] as const;
 const sockIds = new Set<string>([...socks, ...crewSocks].map(([id]) => id));
+const headwear = ['konoha-head-band', 'white-ediko-cap', 'black-ediko-cap'] as const;
+const belts = ['hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt',
+  'glossy-buckle-leather-belt', 'shirt-tucker-belt'] as const;
 const others = [...vests, ['checked-boxer-shorts', 10] as const, ...shorts.map(id => [id, 1] as const), ...socks,
-  ...crewSocks, ['konoha-head-band', 1] as const];
+  ...crewSocks, ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
@@ -29,8 +32,10 @@ const athletic = [
   ['black-bandana', 'bandanas', 5],
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2, 'pairs'],
+  ['back-support-belt', 'back-support', 1],
 ] as const;
-const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', 3], ['bandanas', 2], ['ankle-socks', 8], ['full-length-socks', 14]]);
+const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', 3], ['bandanas', 2], ['ankle-socks', 8],
+  ['full-length-socks', 14], ['headwear', 3], ['belts', 6]]);
 const ids = new Set<string>([...others, ...athletic].map(([id]) => id));
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
@@ -59,7 +64,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
     });
     expect(firstRow).toBe(viewport.width === 1440 ? 6 : 2);
     await expect(page.locator('#garments button')).toHaveCount(0);
-    await expect(page.locator('#garments .garment-quantity')).toHaveCount(10);
+    await expect(page.locator('#garments .garment-quantity')).toHaveCount(11);
     for (const [id, quantity] of others) {
       const card = page.locator(`[data-garment-record="${id}"]`);
       const image = card.locator('img');
@@ -92,8 +97,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
         'checked-boxer-shorts', 'pink-sleeveless-vest', 'mint-sleeveless-vest', 'navy-sleeveless-vest', 'black-sleeveless-vest',
       ]);
       await page.getByRole('button', { name: 'Sort ascending', exact: true }).click();
-      expect((await cardIds()).slice(0, 4)).toEqual([
-        'white-sleeveless-vest', 'maroon-sleeveless-vest', 'red-striped-jersey-vest', 'olive-jersey-vest',
+      expect((await cardIds()).slice(0, 3)).toEqual([
+        'maroon-sleeveless-vest', 'red-striped-jersey-vest', 'olive-jersey-vest',
       ]);
     }
     await page.getByRole('button', { name: /^All pieces\b/ }).click();
@@ -110,7 +115,8 @@ for (const [id, type, tab, quantity, unit] of [
   ...shorts.map(id => [id, 'casual-shorts', 'Others', 1, 'copies'] as const),
   ...socks.map(([id, quantity]) => [id, 'ankle-socks', 'Others', quantity, 'pairs'] as const),
   ...crewSocks.map(([id, quantity]) => [id, 'full-length-socks', 'Others', quantity, 'pairs'] as const),
-  ['konoha-head-band', 'headwear', 'Others', 1, 'copies'],
+  ...headwear.map(id => [id, 'headwear', 'Others', 1, 'copies'] as const),
+  ...belts.map(id => [id, 'belts', 'Others', 1, 'copies'] as const),
 ] as const) {
   test(`${id} onboarding shows the reviewed product only in ${tab}`, async ({ page }) => {
     await page.goto('./'); await enter(page);
@@ -184,10 +190,18 @@ test('Inventory-only records cannot be chosen for boards or ratings and Spending
   await click(page, grey.locator('button'));
   await expect(page.getByLabel('Amount per item (INR, optional)')).toHaveValue('167');
   await click(page, page.locator('#spending-overview'));
-  await expect(page.locator('[data-spending-category=sleeveless-vests]')).toContainText(`14 owned · ${currency.format(3029)} recorded`);
+  await expect(page.locator('[data-spending-category=sleeveless-vests]')).toContainText(`15 owned · ${currency.format(3262)} recorded`);
   await expect(page.locator('[data-spending-category=boxer-shorts]')).toContainText('10 unknown');
   await expect(page.locator('[data-spending-category=ankle-socks]')).toContainText('10 unknown');
   await expect(page.locator('[data-spending-category=full-length-socks]')).toContainText('16 unknown');
+  await expect(page.locator('[data-spending-category=belts]')).toContainText(`6 owned · ${currency.format(1914)} recorded`);
+  await expect(page.locator('[data-spending-category=back-support]')).toContainText(`1 owned · ${currency.format(299)} recorded`);
+  await page.keyboard.press('Escape');
+  await page.locator('#spending-category').selectOption('belts');
+  const nylon = page.locator('[data-spending-piece=nylon-belt]');
+  await expect(nylon).toContainText(currency.format(189));
+  await expect(nylon.locator('a')).toHaveCount(0);
+  await expect(page.locator('[data-spending-piece=hook-belt] a')).toHaveAttribute('href', 'https://www.amazon.in/dp/B0H3BZDTXR');
   await expect(page.locator('[data-spending-category=jersey-vests]')).toContainText(`6 owned · ${currency.format(1002)} recorded`);
   expect(shoppingRequests).toEqual([]);
 });

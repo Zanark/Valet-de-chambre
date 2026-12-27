@@ -1,0 +1,23 @@
+# Add six Others belts and one Athletic back support belt
+
+Status: DONE
+Milestone: Seven non-styling products and seven owner-supplied prices are recorded; six have supplied shopping URLs.
+Dependencies: The inventory-only Collection and Spending rules, and exact product review for all seven items.
+Purpose: Keep the six belts in Others and the back support in Athletic without creating any outfit accessory choices or performance claims.
+Tasks:
+- [x] Record six Others belts and the Athletic back support with their own product IDs.
+- [x] Enter owner-supplied prices and actual links. Leave the nylon shopping link blank.
+- [x] Prepare five supplied cutouts and two realistic garment-only approximations for the worn-only support references.
+- [x] Complete local qualification and verify the same regular preview before the trigger-only source push.
+Acceptance criteria:
+- The hook belt is one owned and priced pair, with both pieces on one card. Its INR 249 is not charged twice.
+- The Others belt prices total INR 1,914: hook 249, nylon 189, matte buckle leather 189, stretch 189, glossy buckle leather 699, shirt tucker 399. Athletic back support adds INR 299.
+- Nylon keeps its price without an inferred link. Shopping links use supplied addresses and never fetch automatically while browsing.
+- The five exact supplied cutouts retain their distinct hardware. Shirt tucker and back support use visibly garment-only photographic approximations, not the body, brand claims or graphic effects from the references.
+- No outfit, model preview, rating or score is added, and the unapproved layout stays out of the release.
+Completion evidence: The five exact primary cutouts and two final photographic approximations have path/hash-bound native and card reviews. All seven decoded on the existing regular preview at desktop and phone width. Production build, built product gate and 17 scoped Edge cases passed; three updated cases additionally verify the white vest count correction.
+Completion log:
+- 2026-12-27 - The owner supplied seven items and prices. The purported nylon link was a duplicate image with no URL. The hook pair remains a single unit.
+- 2026-12-27 - Rejected first schematic reconstructions of the shirt tucker and back support. The final images show the three clips and continuous crossed-strap back panel, without the worn source's person or arrows.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/199

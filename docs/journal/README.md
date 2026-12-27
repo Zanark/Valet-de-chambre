@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - A photograph could not be a shopping link
+
+The nylon belt got its price but no invented URL. Matte and glossy buckles
+stayed distinct, and the two Ediko caps kept their supplied patch pixels.
+See `vdc-belts-caps-and-missing-link`.
+
 ## 27 December 2026 - Two pictures were still one pair
 
 The owner corrected olive to one pair and black and grey Jockey to two

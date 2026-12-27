@@ -10,7 +10,7 @@ import { spendingSummary } from '../src/spending';
 import { garmentQuantity, getGarment, outfitCombinations, outfitGarmentIds, validOutfit, wardrobe } from '../src/wardrobe';
 
 const pricedSleeveless = [
-  ['white-sleeveless-vest', 1], ['pink-sleeveless-vest', 3], ['mint-sleeveless-vest', 3],
+  ['white-sleeveless-vest', 2], ['pink-sleeveless-vest', 3], ['mint-sleeveless-vest', 3],
   ['navy-sleeveless-vest', 3], ['black-sleeveless-vest', 3],
 ] as const;
 const sleeveless = [...pricedSleeveless, ['maroon-sleeveless-vest', 1] as const];
@@ -32,6 +32,9 @@ const crewSocks = [
   ['navy-adidas-crew-socks', 1], ['off-white-adidas-crew-socks', 1], ['black-adidas-crew-socks', 1], ['brown-adidas-crew-socks', 1],
   ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
 ] as const;
+const headwear = ['konoha-head-band', 'white-ediko-cap', 'black-ediko-cap'] as const;
+const belts = ['hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt',
+  'glossy-buckle-leather-belt', 'shirt-tucker-belt'] as const;
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
@@ -40,9 +43,10 @@ const athletic = [
   ['black-bandana', 'bandanas', 5],
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2],
+  ['back-support-belt', 'back-support', 1],
 ] as const;
 const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks, ...crewSocks,
-  ['konoha-head-band', 1] as const];
+  ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
 const inventoryIds = [...expected, ...athletic].map(([id]) => id);
 const ids = new Set<string>(inventoryIds);
 
@@ -67,7 +71,9 @@ describe('Inventory-only Collection', () => {
     expect(others.filter(item => matchesCollection(item, 'other', 'full-length-socks')).map(item => item.id))
       .toEqual(crewSocks.map(([id]) => id));
     expect(others.filter(item => matchesCollection(item, 'other', 'headwear')).map(item => item.id))
-      .toEqual(['konoha-head-band']);
+      .toEqual(headwear);
+    expect(others.filter(item => matchesCollection(item, 'other', 'belts')).map(item => item.id))
+      .toEqual(belts);
   });
 
   it('records swim and cycling gear only in Athletic and counts each pair of sleeves as one unit', () => {
@@ -77,13 +83,29 @@ describe('Inventory-only Collection', () => {
       for (const tab of ['all', 'top', 'bottom', 'accessory', 'other'] as const) {
         expect(matchesCollection(item, tab, 'all')).toBe(false);
       }
-      expect(publishedSpending[item.id]).toBeUndefined();
+      if (item.id !== 'back-support-belt') expect(publishedSpending[item.id]).toBeUndefined();
     }
     const groups = spendingSummary(publishedSpending).groups.filter(group => ['bandanas', 'arm-sleeves'].includes(group.id));
     expect(groups).toMatchObject([
       { id: 'bandanas', owned: 8, recorded: 0, unknown: 8, totalPaise: 0 },
       { id: 'arm-sleeves', owned: 2, recorded: 0, unknown: 2, totalPaise: 0 },
     ]);
+  });
+
+  it('records the supplied belt prices once per owned unit and leaves the nylon link empty', () => {
+    expect(publishedSpending['hook-belt']).toEqual({ amountInr: 249, shoppingUrl: 'https://www.amazon.in/dp/B0H3BZDTXR' });
+    expect(publishedSpending['nylon-belt']).toEqual({ amountInr: 189 });
+    expect(publishedSpending['matte-black-leather-belt']).toEqual({ amountInr: 189, shoppingUrl: 'https://www.amazon.in/dp/B0854J6N67' });
+    expect(publishedSpending['stretch-belt']).toEqual({ amountInr: 189, shoppingUrl: 'https://www.amazon.in/dp/B07H8162RL' });
+    expect(publishedSpending['glossy-buckle-leather-belt']).toEqual({ amountInr: 699, shoppingUrl: 'https://www.amazon.in/dp/B0CNKKXNC5' });
+    expect(publishedSpending['shirt-tucker-belt']).toEqual({ amountInr: 399, shoppingUrl: 'https://amzn.in/d/0eC0Ou3J' });
+    expect(publishedSpending['back-support-belt']).toEqual({ amountInr: 299, shoppingUrl: 'https://www.amazon.in/dp/B0CBMTNKPZ' });
+    expect(spendingSummary(publishedSpending).groups.filter(group => ['belts', 'back-support'].includes(group.id)))
+      .toMatchObject([
+        { id: 'belts', owned: 6, recorded: 6, unknown: 0, totalPaise: 191400 },
+        { id: 'back-support', owned: 1, recorded: 1, unknown: 0, totalPaise: 29900 },
+      ]);
+    for (const id of headwear) expect(publishedSpending[id]).toBeUndefined();
   });
 
   it('never promotes an inventory-only item to a selectable, rated, scored or prospective outfit', () => {
@@ -115,7 +137,7 @@ describe('Inventory-only Collection', () => {
       .toEqual(['navy-sleeveless-vest', 'pink-sleeveless-vest', 'mint-sleeveless-vest',
         'black-sleeveless-vest', 'white-sleeveless-vest', 'olive-jersey-vest']);
     expect(sortCollection(items, 'quantity', 'asc').map(item => item.id))
-      .toEqual(['white-sleeveless-vest', 'olive-jersey-vest', 'navy-sleeveless-vest',
+      .toEqual(['olive-jersey-vest', 'white-sleeveless-vest', 'navy-sleeveless-vest',
         'pink-sleeveless-vest', 'mint-sleeveless-vest', 'black-sleeveless-vest']);
   });
 
@@ -129,7 +151,7 @@ describe('Inventory-only Collection', () => {
     const summary = spendingSummary(publishedSpending);
     const groups = summary.groups.filter(group => ['sleeveless-vests', 'jersey-vests'].includes(group.id));
     expect(groups).toMatchObject([
-      { id: 'sleeveless-vests', owned: 14, recorded: 13, unknown: 1, totalPaise: 302900 },
+      { id: 'sleeveless-vests', owned: 15, recorded: 14, unknown: 1, totalPaise: 326200 },
       { id: 'jersey-vests', owned: 6, recorded: 6, unknown: 0, totalPaise: 100200 },
     ]);
     expect(publishedSpending['maroon-sleeveless-vest']).toBeUndefined();

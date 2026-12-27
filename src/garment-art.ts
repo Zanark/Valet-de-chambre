@@ -20,12 +20,14 @@ const ownerImages = new Set([
   'grey-striped-crew-socks', 'white-crew-socks', 'navy-ribbed-crew-socks', 'cream-ribbed-crew-socks', 'olive-ribbed-crew-socks',
   'black-jockey-crew-socks', 'navy-jockey-crew-socks', 'grey-jockey-crew-socks', 'navy-adidas-crew-socks', 'off-white-adidas-crew-socks',
   'black-adidas-crew-socks', 'brown-adidas-crew-socks', 'charcoal-ribbed-crew-socks', 'beige-ribbed-crew-socks',
-  'konoha-head-band',
+  'konoha-head-band', 'white-ediko-cap', 'black-ediko-cap',
+  'hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt', 'glossy-buckle-leather-belt',
 ]);
 
 export function garmentPhotoDescription(id: string): string {
   if (id === oliveRibbedShacketId) return 'Garment cutout from the supplied product image';
   if (id === 'yellow-floral-bandana') return 'Floral material preview on the black bandana drape';
+  if (id === 'shirt-tucker-belt' || id === 'back-support-belt') return 'Garment-only product approximation';
   if (id === 'gold-accents-kurta') return 'Pressed Gold Accents garment approximation; floral detail may differ';
   if (id === silverGreyLinenTrousersId) return 'Pressed relaxed-fit linen trouser approximation';
   if (id === brownStraightJeansId) return 'Recoloured plain straight-leg denim product approximation';

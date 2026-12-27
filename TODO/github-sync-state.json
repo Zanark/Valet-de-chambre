@@ -1321,7 +1321,7 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/190",
       "number": 190,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVaHwg",
-      "bodyHash": "3003948a0e6eee78992b5021f7df696a1a694463948fdeae3a2a01f9e4e9c211",
+      "bodyHash": "d2868a654ad57e692e3024576e077e11cfc2f2e9e998e1bac147ff99767f4aa1",
       "status": "Done"
     },
     "192_ATHLETIC_INVENTORY.todo": {
@@ -1342,7 +1342,7 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/193",
       "number": 193,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVai_4",
-      "bodyHash": "18c81c0c21279294717325d285a712410ea05c3a497ec2f4e26c9659b6aafc7d",
+      "bodyHash": "49945c070b580734f6411e7a1ff48d2772245ba605ffa76682a6be27661db4fc",
       "status": "Done"
     },
     "195_OTHERS_CASUAL_SHORTS.todo": {
@@ -1378,6 +1378,20 @@
       "number": 198,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVbePM",
       "bodyHash": "7cd4cfe96128812a3cd4110cbc50da25ef36f77c18704c04c4514611146c175f",
+      "status": "Done"
+    },
+    "200_INVENTORY_BELTS_AND_SUPPORT.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/199",
+      "number": 199,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVbn2o",
+      "bodyHash": "1fb02d55e5b7e7e27c1eca82ff35cdbe7c876dbee579d39cb0dc47b4377a4f8a",
+      "status": "Done"
+    },
+    "202_EDIKO_CAPS_IN_OTHERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/200",
+      "number": 200,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVbn50",
+      "bodyHash": "a3f1e414d441a3b135a7325103389289aab286ba296c788474d8427b3b2c225f",
       "status": "Done"
     }
   },

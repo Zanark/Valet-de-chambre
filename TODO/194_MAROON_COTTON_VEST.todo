@@ -13,7 +13,7 @@ Acceptance criteria:
 - One maroon card appears under Others with no number badge.
 - The thumbnail has true transparency and a smooth white edge; no pixels or person from the worn reference appear in it.
 - The garment remains absent from All pieces, outfit selection, model previews, ratings and Fashion Scoring.
-- No price or link is inferred for the new item. With the separately confirmed increase to pink, Spending counts fourteen owned cotton vests, thirteen recorded prices and one unknown.
+- No price or link is inferred for the new item. With the separate pink and white increases, Spending counts fifteen owned cotton vests, fourteen recorded prices and one unknown.
 Completion evidence: The outlined raster is a dark maroon recolour of the same pressed garment-only master, visually reviewed on light and dark at native and card scale. Its exact bytes decoded on the existing localhost, with no count badge. The joined build, domain and Edge checks verify its styling exclusion and that only confirmed copies contribute to the recorded subtotal. No hosted result is claimed.
 Completion log:
 - 2026-12-27 - The owner supplied a maroon worn reference and asked for one more cotton vest. The image was sampled locally for colour only.

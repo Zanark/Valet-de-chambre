@@ -1,0 +1,19 @@
+# Add the two Ediko caps to Others
+
+Status: DONE
+Milestone: One White Ediko cap and one Black Ediko cap in Others > Headwear.
+Dependencies: The supplied two-panel reference and the Collection product quality gate.
+Purpose: Record the two separately owned caps without adding them to styling or introducing prices.
+Tasks:
+- [x] Add one owned record per visible cap colour.
+- [x] Preserve each brim, seam, button, eyelet and tan patch in its reviewed garment-only sticker.
+- [x] Verify both exact routes on the existing regular localhost and prepare the trigger-only source push.
+Acceptance criteria:
+- The white and black caps each show one card and no count badge. The Konoha Head Band remains a separate Headwear record.
+- Both final product images have true alpha and the smooth white contour. The backdrop, shadows, captions and raw sheet stay out of public assets.
+- Neither item appears in outfit choices, model previews, ratings or Fashion Scoring. No cost or link is inferred.
+Completion evidence: The left and right cutouts received exact native/card review on light and dark. Protected patch pixels remain unchanged. Both exact card routes decoded on the existing regular localhost at 1440 and 320 pixels and passed compiled Edge checks.
+Completion log:
+- 2026-12-27 - The owner requested both colours from the supplied cap sheet, explicitly in Others.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/200

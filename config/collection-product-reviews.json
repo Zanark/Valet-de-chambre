@@ -1056,6 +1056,114 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "hook-belt",
+      "path": "public/editorial/garments/inventory-belts-v1/hook-belt-outlined.webp",
+      "sha256": "1faf1987e65acaff24d957e353ea887a215048c296c773f6320fb1beea8f0cb1",
+      "reviewer": "GitHub Copilot (local belt product review)",
+      "reviewedAt": "2026-12-27T08:06:53+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "nylon-belt",
+      "path": "public/editorial/garments/inventory-belts-v1/nylon-belt-outlined.webp",
+      "sha256": "8e247bd3df870874fa517a757094c61a4222471890f5be6ab41e83b7363da74b",
+      "reviewer": "GitHub Copilot (local belt product review)",
+      "reviewedAt": "2026-12-27T08:06:53+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "matte-black-leather-belt",
+      "path": "public/editorial/garments/inventory-belts-v1/matte-black-leather-belt-outlined.webp",
+      "sha256": "504c740971a00d1d85db00aa7c53bc435971f73358379a36ed306b17b72318cd",
+      "reviewer": "GitHub Copilot (local belt product review)",
+      "reviewedAt": "2026-12-27T08:06:53+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "stretch-belt",
+      "path": "public/editorial/garments/inventory-belts-v1/stretch-belt-outlined.webp",
+      "sha256": "7e9952effe94a095609b0fa04ef8aba0c86bbae66e336413fc5877a4c0cbd088",
+      "reviewer": "GitHub Copilot (local belt product review)",
+      "reviewedAt": "2026-12-27T08:06:53+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "glossy-buckle-leather-belt",
+      "path": "public/editorial/garments/inventory-belts-v1/glossy-buckle-leather-belt-outlined.webp",
+      "sha256": "bc8256cf8b7efcd6b706e0a7b59aad069fda794b702610b75e231b905dfe7d92",
+      "reviewer": "GitHub Copilot (local belt product review)",
+      "reviewedAt": "2026-12-27T08:06:53+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "white-ediko-cap",
+      "path": "public/editorial/garments/ediko-caps-v1/white-ediko-cap-outlined.webp",
+      "sha256": "56cffd258b20dd83fde84bf707e5a042b4c0eec1076ac0d6be7d215cb6a41410",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T08:13:45+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-ediko-cap",
+      "path": "public/editorial/garments/ediko-caps-v1/black-ediko-cap-outlined.webp",
+      "sha256": "3843c2aa8e55cad998ebbc2905b7c88bb9dfd77d2117d4138433c7cecc7a428c",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T08:13:45+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "path": "public/editorial/garments/support-belts-v1/shirt-tucker-belt-outlined.webp",
+      "sha256": "ba58e5ae61a03c13b6397ca0a601a50bdeb15b992e407d532fcabe93a1b4e45b",
+      "reviewer": "GitHub Copilot (agent visual review)",
+      "reviewedAt": "2026-12-27T08:13:20+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      },
+      "garmentId": "shirt-tucker-belt"
+    },
+    {
+      "path": "public/editorial/garments/support-belts-v1/back-support-belt-outlined.webp",
+      "sha256": "b8189d9b97d63259af694e328bf1967ae8127fcb13ae01a53d57b45f90817732",
+      "reviewer": "GitHub Copilot (agent visual review)",
+      "reviewedAt": "2026-12-27T08:13:20+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      },
+      "garmentId": "back-support-belt"
     }
   ]
 }

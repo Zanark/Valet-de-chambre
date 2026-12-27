@@ -547,6 +547,11 @@ The number of reference images does not establish how many pairs are
 owned: olive appeared in two references, but the owner confirmed one
 pair. Black and grey Jockey each have two pairs on their own card. [S291]
 
+The hook belt is another grouped unit: two pictured pieces share one
+card and one supplied price of INR 249 for the pair. A photo can identify
+the nylon belt without identifying its shopping address; that record
+keeps its known price and leaves the link blank. [S294]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

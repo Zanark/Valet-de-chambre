@@ -1,5 +1,12 @@
 # Source and claim register
 
+S294 records the belt and cap additions in TODO200 and TODO202.
+`src/wardrobe.ts` and `src/collection-filters.ts` keep them out of styling
+while `config/garment-spending.json` records seven belt prices and six
+supplied links. A hook-belt pair has one price and one product card. Nylon
+has no link; a photograph does not establish a product URL. The exact
+review ledger distinguishes supplied cuts from generated approximations.
+
 S293 records the standalone Konoha Head Band in TODO201. `src/wardrobe.ts`
 and `src/collection-filters.ts` place the physical headwear in Others rather
 than introducing a costume accessory. The exact product receipt binds the

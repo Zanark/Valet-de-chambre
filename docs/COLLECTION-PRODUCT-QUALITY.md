@@ -129,6 +129,12 @@ new proportional crop retains its plate, rivets and emblem, and adds a
 separate presentation contour without redrawing the emblem. It remains
 an inventory-only headwear item, not an outfit accessory.
 
+For TODO200 and TODO202, the five belt cutouts and two Ediko caps retain
+the pictured construction and surface details, including the caps' tan
+patches and the belt openings. The shirt tucker and back support are
+separate garment-only photographic approximations; the worn references
+and rejected schematic drafts are not public product editions.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

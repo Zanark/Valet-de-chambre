@@ -3127,6 +3127,252 @@
       "height": 304,
       "source": "../full-length-socks-extra-v1/beige-ribbed-crew-socks-pair-v1-transparent.webp",
       "sourceSHA256": "adfd1105b826a7ecdcc5b953c67a559f5f0f7e6e6fd8845b686fcb908d3ee0c6"
+    },
+    {
+      "id": "hook-belt",
+      "name": "Hook belt",
+      "revision": "inventory-belts-v1",
+      "layout": "upright-and-coiled-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied local garment reference",
+        "sha256": "d370a5a20b9016eba7c782c468cc8e5759f624c1f2e1dafe6bcec3dd4bf0b533",
+        "width": 314,
+        "height": 521
+      },
+      "observedDetails": "Black woven straps, stitched end tab, tall U-shaped metal hook and the separately coiled form with visible side hardware. The two forms show one owned pair.",
+      "method": "Local 1:1 photographic cutout with a colour-cleaned antialiased edge; captions, backdrop and cast shadow removed. The opaque edition uses a flat warm-neutral backing. The outlined edition adds a smoothed white exterior rim without filling genuine holes. No generated art or remote image.",
+      "limits": "Reference-derived product art; pictured colour and construction are illustrative. No independent fibre, finish, measurements or fit verification.",
+      "path": "../inventory-belts-v1/hook-belt-outlined.webp",
+      "sha256": "1faf1987e65acaff24d957e353ea887a215048c296c773f6320fb1beea8f0cb1",
+      "width": 384,
+      "height": 512,
+      "source": "../inventory-belts-v1/hook-belt-opaque.webp",
+      "sourceSHA256": "57767962018ae9a351a98763c8007e0979d7651db2b7b9318e2df0c4f3c5bf9a"
+    },
+    {
+      "id": "nylon-belt",
+      "name": "Nylon belt",
+      "revision": "inventory-belts-v1",
+      "layout": "coiled-product",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied local garment reference",
+        "sha256": "a304904fd3a93a6873efa18e8bd367c0c1c3ab4eb98a9bdb5dd8590555369cd3",
+        "width": 679,
+        "height": 566
+      },
+      "observedDetails": "Black ribbed nylon webbing, keeper, stitched edges and a textured dark clasp face with recessed side hardware.",
+      "method": "Local 1:1 photographic cutout with a colour-cleaned antialiased edge; captions, backdrop and cast shadow removed. The opaque edition uses a flat warm-neutral backing. The outlined edition adds a smoothed white exterior rim without filling genuine holes. No generated art or remote image.",
+      "limits": "Reference-derived product art; pictured colour and construction are illustrative. No independent fibre, finish, measurements or fit verification.",
+      "path": "../inventory-belts-v1/nylon-belt-outlined.webp",
+      "sha256": "8e247bd3df870874fa517a757094c61a4222471890f5be6ab41e83b7363da74b",
+      "width": 432,
+      "height": 576,
+      "source": "../inventory-belts-v1/nylon-belt-opaque.webp",
+      "sourceSHA256": "d35410b1f43af7449ace1b0c5edd4f9a48f355e7fce9dae298899f36cc08bdb5"
+    },
+    {
+      "id": "matte-black-leather-belt",
+      "name": "Matte black leather belt",
+      "revision": "inventory-belts-v1",
+      "layout": "coiled-product",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied local garment reference",
+        "sha256": "6272cf7e7ec0c226b23c84353afc17e8e3bc4feddf570dcd17a97897c3c161a3",
+        "width": 679,
+        "height": 566
+      },
+      "observedDetails": "Pebbled black leather, broad matte buckle face, side release and a visible inner ratchet track.",
+      "method": "Local 1:1 photographic cutout with a colour-cleaned antialiased edge; captions, backdrop and cast shadow removed. The opaque edition uses a flat warm-neutral backing. The outlined edition adds a smoothed white exterior rim without filling genuine holes. No generated art or remote image.",
+      "limits": "Reference-derived product art; pictured colour and construction are illustrative. No independent fibre, finish, measurements or fit verification.",
+      "path": "../inventory-belts-v1/matte-black-leather-belt-outlined.webp",
+      "sha256": "504c740971a00d1d85db00aa7c53bc435971f73358379a36ed306b17b72318cd",
+      "width": 432,
+      "height": 576,
+      "source": "../inventory-belts-v1/matte-black-leather-belt-opaque.webp",
+      "sourceSHA256": "776b86ecc3574877354f4f364f431bd5e911f8ca47973c5110d8281a16f4caa4"
+    },
+    {
+      "id": "stretch-belt",
+      "name": "Stretch belt",
+      "revision": "inventory-belts-v1",
+      "layout": "laid-open-product",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied local garment reference",
+        "sha256": "992be18ab44d6a902695ff6567057af4e471945cd49a624d26e774d642327e21",
+        "width": 623,
+        "height": 378
+      },
+      "observedDetails": "Black stretch webbing, stitched end tabs, two gold-tone snap faces, an exposed snap socket and gold-tone adjuster hardware.",
+      "method": "Local 1:1 photographic cutout with a colour-cleaned antialiased edge; captions, backdrop and cast shadow removed. The opaque edition uses a flat warm-neutral backing. The outlined edition adds a smoothed white exterior rim without filling genuine holes. No generated art or remote image.",
+      "limits": "Reference-derived product art; pictured colour and construction are illustrative. No independent fibre, finish, measurements or fit verification.",
+      "path": "../inventory-belts-v1/stretch-belt-outlined.webp",
+      "sha256": "7e9952effe94a095609b0fa04ef8aba0c86bbae66e336413fc5877a4c0cbd088",
+      "width": 600,
+      "height": 800,
+      "source": "../inventory-belts-v1/stretch-belt-opaque.webp",
+      "sourceSHA256": "4370cf1463e340be811e006cb9d830d5ba65e0344067c730dfbdd6eb8d804717"
+    },
+    {
+      "id": "glossy-buckle-leather-belt",
+      "name": "Glossy-buckle leather belt",
+      "revision": "inventory-belts-v1",
+      "layout": "coiled-product",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied local garment reference",
+        "sha256": "242cffc80b79495cfc0f0176b305dbb5e840940947d78e0721ca6f1bae48742a",
+        "width": 679,
+        "height": 566
+      },
+      "observedDetails": "Smooth dark leather strap, visible edge stitching and a glossy faceted black buckle with side hardware.",
+      "method": "Local 1:1 photographic cutout with a colour-cleaned antialiased edge; captions, backdrop and cast shadow removed. The opaque edition uses a flat warm-neutral backing. The outlined edition adds a smoothed white exterior rim without filling genuine holes. No generated art or remote image.",
+      "limits": "Reference-derived product art; pictured colour and construction are illustrative. No independent fibre, finish, measurements or fit verification.",
+      "path": "../inventory-belts-v1/glossy-buckle-leather-belt-outlined.webp",
+      "sha256": "bc8256cf8b7efcd6b706e0a7b59aad069fda794b702610b75e231b905dfe7d92",
+      "width": 432,
+      "height": 576,
+      "source": "../inventory-belts-v1/glossy-buckle-leather-belt-opaque.webp",
+      "sourceSHA256": "8f40fbbc774cf686600f99294bb7e4658245b744ed575a4540373700f415c431"
+    },
+    {
+      "id": "white-ediko-cap",
+      "name": "White Ediko cap",
+      "picturedQuantity": 1,
+      "revision": "ediko-caps-v1",
+      "layout": "single-three-quarter-view",
+      "inputReference": {
+        "kind": "Exact owner-supplied two-panel cap reference",
+        "sha256": "64a432c53008c0d5243d9ae993e284ac7f55f1eefcacba6dc7a6e9eb1a86a878",
+        "width": 1344,
+        "height": 756,
+        "panel": "left",
+        "panelBox": [
+          0,
+          0,
+          672,
+          756
+        ],
+        "panelRgbSHA256": "fd00bc708079917ef20b91306f9d15b0f0166f66ef33b6ef2df77ae8806b022d",
+        "workingCropBox": [
+          68,
+          148,
+          654,
+          619
+        ],
+        "workingCropRgbSHA256": "47ae83c64c39aac879cc1bd13ce196e580095bde8e884edcd303f4f60b1381d4",
+        "garmentBoxInSource": [
+          90,
+          170,
+          634,
+          592
+        ],
+        "protectedPatchBoxInSource": [
+          265,
+          285,
+          351,
+          396
+        ],
+        "protectedPatchRgbSHA256": "63561d23e25d42c72de02427ad946b85eff86542693b6c540f5f2a54cda2f1c1"
+      },
+      "sourceToOutputOffset": [
+        -62,
+        19
+      ],
+      "observedDetails": "Ivory-white paneled crown, stitched eyelets and curved multi-row stitched brim, top button, and the original tan Ediko patch.",
+      "method": "Native 1:1 local contour extraction; removed surrounding backdrop, captions, sparkle and cast shadows. Interior RGB, including the original patch, seams and eyelets, is byte-exact. Cleaning is confined to the antialiased edge and adjacent pixels carrying background or shadow spill. The pictured brim curvature is retained. Flat neutral backing for opaque; true alpha for transparent; smooth white rim over alpha for outlined. Lossless WebP, no stock, model or fabric resizing.",
+      "limits": "Garment-only excerpt of the supplied panel. Colour and construction as pictured; no verified dye, material, size or fit. The sticker rim is presentation, not trim.",
+      "path": "../ediko-caps-v1/white-ediko-cap-outlined.webp",
+      "sha256": "56cffd258b20dd83fde84bf707e5a042b4c0eec1076ac0d6be7d215cb6a41410",
+      "width": 600,
+      "height": 800,
+      "source": "../ediko-caps-v1/white-ediko-cap-opaque.webp",
+      "sourceSHA256": "ec2dc74bd3a5082658c9af5e4f7c85e4896c5e666a0fd55a161ffc9f4d19d73d"
+    },
+    {
+      "id": "black-ediko-cap",
+      "name": "Black Ediko cap",
+      "picturedQuantity": 1,
+      "revision": "ediko-caps-v1",
+      "layout": "single-three-quarter-view",
+      "inputReference": {
+        "kind": "Exact owner-supplied two-panel cap reference",
+        "sha256": "64a432c53008c0d5243d9ae993e284ac7f55f1eefcacba6dc7a6e9eb1a86a878",
+        "width": 1344,
+        "height": 756,
+        "panel": "right",
+        "panelBox": [
+          672,
+          0,
+          1344,
+          756
+        ],
+        "panelRgbSHA256": "89d7816fd1510ea062afad9cd14c55e1e14f12ae45f20ff8b81faaa388e27fd3",
+        "workingCropBox": [
+          686,
+          148,
+          1275,
+          619
+        ],
+        "workingCropRgbSHA256": "7d331483ea9b7212d6b1e98c720390dd68ffcd6836e6384a7e8e83fe2385bccd",
+        "garmentBoxInSource": [
+          708,
+          170,
+          1253,
+          593
+        ],
+        "protectedPatchBoxInSource": [
+          881,
+          285,
+          970,
+          395
+        ],
+        "protectedPatchRgbSHA256": "0d73d00b08c48843e8b387bb80be3b1776b21ba39336310a2aa31815b9e1ed0c"
+      },
+      "sourceToOutputOffset": [
+        -681,
+        18
+      ],
+      "observedDetails": "Black paneled crown, stitched eyelets and curved multi-row stitched brim, top button, and the original tan Ediko patch.",
+      "method": "Native 1:1 local contour extraction; removed surrounding backdrop, captions, sparkle and cast shadows. Interior RGB, including the original patch, seams and eyelets, is byte-exact. Cleaning is confined to the antialiased edge and adjacent pixels carrying background or shadow spill. The pictured brim curvature is retained. Flat neutral backing for opaque; true alpha for transparent; smooth white rim over alpha for outlined. Lossless WebP, no stock, model or fabric resizing.",
+      "limits": "Garment-only excerpt of the supplied panel. Colour and construction as pictured; no verified dye, material, size or fit. The sticker rim is presentation, not trim.",
+      "path": "../ediko-caps-v1/black-ediko-cap-outlined.webp",
+      "sha256": "3843c2aa8e55cad998ebbc2905b7c88bb9dfd77d2117d4138433c7cecc7a428c",
+      "width": 600,
+      "height": 800,
+      "source": "../ediko-caps-v1/black-ediko-cap-opaque.webp",
+      "sourceSHA256": "9e71db82f48da71558a63483bebc18b1cb2c6bb384bfae3e727d1bcb6d116fef"
+    },
+    {
+      "id": "shirt-tucker-belt",
+      "revision": "support-belts-v1",
+      "layout": "garment-only",
+      "generatedSourceSHA256": "ddd21480f91a45d07c5d0f1e8b51936002ea340c65597d0d02e9183301c7611c",
+      "method": "Original generated garment-only photographic approximation from a generic written construction brief, then locally isolated and outlined. No supplied worn photograph was used as an image input.",
+      "limits": "Illustrates one black thigh band, three adjustable black straps and three silver spring shirt clips. This is not a photograph of the owned belt; exact clip geometry, closures, material and dimensions are not established.",
+      "path": "../support-belts-v1/shirt-tucker-belt-outlined.webp",
+      "sha256": "ba58e5ae61a03c13b6397ca0a601a50bdeb15b992e407d532fcabe93a1b4e45b",
+      "width": 1152,
+      "height": 1536,
+      "source": "../support-belts-v1/shirt-tucker-belt-opaque.webp",
+      "sourceSHA256": "0cc0304f313073075266a6e28d70111f3962906f72e2e4a6919b24de16bdb44a"
+    },
+    {
+      "id": "back-support-belt",
+      "revision": "support-belts-v1",
+      "layout": "garment-only",
+      "generatedSourceSHA256": "7c0bde8aa114ac20e2715605042ab306ea1f5dd71edbc849b6803d9d3e5f30e2",
+      "method": "Original generated garment-only photographic approximation from a generic written construction brief, then locally isolated and outlined. No supplied worn photograph was used as an image input.",
+      "limits": "Illustrates a continuous black vest-like rear panel, two overlapping diagonal straps and a broad waistband. This is not a photograph of the owned support belt; materials, dimensions and unseen construction are not established.",
+      "path": "../support-belts-v1/back-support-belt-outlined.webp",
+      "sha256": "b8189d9b97d63259af694e328bf1967ae8127fcb13ae01a53d57b45f90817732",
+      "width": 1152,
+      "height": 1536,
+      "source": "../support-belts-v1/back-support-belt-opaque.webp",
+      "sourceSHA256": "7a76ad18ac73213bfac506fd75944d04f6ba8c27e5ed9dbf101710961e030265"
     }
   ],
   "review": {
@@ -3742,6 +3988,69 @@
       "width": 228,
       "height": 304,
       "method": "True-alpha side-by-side repeat of one photographed sock, with exact source pixels for each copy."
+    },
+    {
+      "path": "../inventory-belts-v1/hook-belt-opaque.webp",
+      "sha256": "57767962018ae9a351a98763c8007e0979d7651db2b7b9318e2df0c4f3c5bf9a",
+      "width": 384,
+      "height": 512,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../inventory-belts-v1/nylon-belt-opaque.webp",
+      "sha256": "d35410b1f43af7449ace1b0c5edd4f9a48f355e7fce9dae298899f36cc08bdb5",
+      "width": 432,
+      "height": 576,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../inventory-belts-v1/matte-black-leather-belt-opaque.webp",
+      "sha256": "776b86ecc3574877354f4f364f431bd5e911f8ca47973c5110d8281a16f4caa4",
+      "width": 432,
+      "height": 576,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../inventory-belts-v1/stretch-belt-opaque.webp",
+      "sha256": "4370cf1463e340be811e006cb9d830d5ba65e0344067c730dfbdd6eb8d804717",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../inventory-belts-v1/glossy-buckle-leather-belt-opaque.webp",
+      "sha256": "8f40fbbc774cf686600f99294bb7e4658245b744ed575a4540373700f415c431",
+      "width": 432,
+      "height": 576,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ediko-caps-v1/white-ediko-cap-opaque.webp",
+      "sha256": "ec2dc74bd3a5082658c9af5e4f7c85e4896c5e666a0fd55a161ffc9f4d19d73d",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ediko-caps-v1/black-ediko-cap-opaque.webp",
+      "sha256": "9e71db82f48da71558a63483bebc18b1cb2c6bb384bfae3e727d1bcb6d116fef",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../support-belts-v1/shirt-tucker-belt-opaque.webp",
+      "sha256": "0cc0304f313073075266a6e28d70111f3962906f72e2e4a6919b24de16bdb44a",
+      "width": 1152,
+      "height": 1536,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../support-belts-v1/back-support-belt-opaque.webp",
+      "sha256": "7a76ad18ac73213bfac506fd75944d04f6ba8c27e5ed9dbf101710961e030265",
+      "width": 1152,
+      "height": 1536,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
     }
   ],
   "historicalEditions": [

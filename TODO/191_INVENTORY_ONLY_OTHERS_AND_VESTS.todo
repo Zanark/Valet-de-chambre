@@ -19,6 +19,7 @@ Acceptance criteria:
 - Others is inventory only; no old or new outfit keys, assessments, preview recipes, recommendations or private ratings are created for these garments.
 Completion evidence: The combined source Collection gate passed nine new reviewed outlines with true transparency and smooth white edges. Both original model-photo source batches remain private. Thumbnails are realistic photographic approximations, not measurements or photographs of the owner's garments.
 Completion log:
+- 2026-12-27 - Follow-up: increase white cotton sleeveless from one to two. The garment and INR 233 unit price are unchanged.
 - 2026-12-27 - Follow-up to the original release: the owner increased pink from two to three. The original batch totals above describe `1097385`; the additional known cotton copy adds INR 233.
 - 2026-12-27 - GitHub main readback matched `1097385be747373fda63b33c980d9bb4f3b1a2b6`, triggering Snapshot. No Actions results were checked. Boxer shorts are tracked separately in TODO193.
 - 2026-12-27 - The owner requested smaller desktop cards and a quantity sort. Verified six columns at 2508 and 1440 pixels, two at 320 pixels, and numeric sort in both directions on the persistent localhost preview. The full domain suite passed 282 cases; compiled Edge, image and Action guards passed. No hosted results were checked.

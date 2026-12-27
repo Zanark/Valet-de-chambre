@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v275-crew-sock-count-correction",
+  "edition": "v276-inventory-belts-and-caps",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T08:14:09.1974093+05:30",
+  "cutoff": "2026-12-27T08:20:18.9069874+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-inventory-belts",
+      "path": "TODO/200_INVENTORY_BELTS_AND_SUPPORT.todo",
+      "description": "Owned belt and back-support records, exact prices, supplied shopping links and garment-only artwork review."
+    },
+    {
+      "id": "owned-ediko-caps",
+      "path": "TODO/202_EDIKO_CAPS_IN_OTHERS.todo",
+      "description": "Two supplied cap colours, exact panel identity and separate product review."
+    },
     {
       "id": "owned-crew-sock-pairs",
       "path": "TODO/199_FULL_LENGTH_SOCKS_IN_OTHERS.todo",
@@ -3378,6 +3388,22 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-belts-caps-and-missing-link",
+      "when": "2026-12-27T08:20:18.9069874+05:30",
+      "heading": "A photograph could not be a shopping link",
+      "paragraphs": [
+        "The owner sent six belts for Others and a back support for Athletic. The hook belt came as a pair and had one price. The nylon line was different: the attachment in the link field was the same product photo, so the record could keep its INR 189 without claiming a shop address.",
+        "The matte leather and glossy leather needed separate pictures, not one black belt with two labels. The clips and support shown on people needed a different treatment: early drawings missed visible construction and were set aside. Garment-only photographic approximations gave the tucker its three clips and the support its continuous crossed-strap panel. The two Ediko caps could keep the real supplied brims and tan patches as separate cards."
+      ],
+      "evidence": [
+        {"sourceId": "owned-inventory-belts", "locator": "Matched owner prices and explicit no-URL fallback for the nylon belt"},
+        {"sourceId": "owned-ediko-caps", "locator": "Exact two-panel cutouts and the protected patch pixels"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The intended product rasters passed native and card review. Ownership and the display references are separate from clothing combinations."}
+      ]
+    },
     {
       "id": "vdc-counts-beat-photo-counts",
       "when": "2026-12-27T08:14:09.1974093+05:30",
