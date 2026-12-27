@@ -1,5 +1,12 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The clothes had not changed; the count had
+
+Three existing designs now represent six garments. One price per garment
+still works, as long as the total counts both copies. The new README puts
+those three designs beside a separate Black Kurta and Silver-Gray Dupatta
+feature. See `vdc-three-more-copies-in-rotation`.
+
 ## 27 December 2026 - The last browser shard was not the last check
 
 When Website finally passed, the same source still had to turn up on Pages.

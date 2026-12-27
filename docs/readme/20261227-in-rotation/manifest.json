@@ -1,0 +1,100 @@
+{
+  "edition": "In Rotation",
+  "source": "88a2508badafd11aa035fea6a1788353a06635d4",
+  "browser": "Microsoft Edge 159.0.4402.78",
+  "inputs": {
+    "docs/readme/20261227-in-rotation/issue.html": {
+      "bytes": 11260,
+      "sha256": "d3c65f215b048e60f0b91fdb487b17514ed0a1448e18e8be6f1ae48d7b3688e6"
+    },
+    "public/editorial/styling/gold-accents-ivory-trousers-owner-6f6b1896588f.png": {
+      "bytes": 1812881,
+      "sha256": "6f6b1896588f1ebd514b4457db85681ec11fbd86e12daa7323a7ff248b56a9ed"
+    },
+    "public/editorial/garments/solid-oversized-v1/outlined/anthracite-grey-solid-oversized-tee.webp": {
+      "bytes": 78560,
+      "sha256": "ae72112d8155df17e7d41f4207b490bda2380182682a7b6098bfaedd1b6fd8c1"
+    },
+    "public/editorial/garments/revisions/beige-cargo-joggers-clean-v2-outlined.webp": {
+      "bytes": 226360,
+      "sha256": "e0ef8cb757d84fcd131e0e1e1e3eb9fc06409ea1ff446ccc709bfe57afccc7e2"
+    },
+    "public/editorial/garments/outlined/black-cargo-joggers.webp": {
+      "bytes": 188750,
+      "sha256": "221e29efb21d4c27e2d7b1182de451ba365add9303e0db54333ad86e47d6ac14"
+    },
+    "public/editorial/styling/black-kurta-black-pajama-silver-dupatta-owner-18f8b39c5fc3.png": {
+      "bytes": 1894851,
+      "sha256": "18f8b39c5fc39126b5bec429a4eba5f3b4d80f386832ded8ae4d06ba417e8b4e"
+    },
+    "public/editorial/garments/traditional-sticker-v4/black-kurta-outlined.webp": {
+      "bytes": 198238,
+      "sha256": "6bf5562000582088cf1252b3bec1b2aabf23655f5278ff233df8b17cf1404225"
+    },
+    "public/editorial/garments/traditional-sticker-v2/black-kurta-pajama-outlined.webp": {
+      "bytes": 180082,
+      "sha256": "56879ec5f41c6c3a9a05a172cecf7e0293e1c1a7aa3374bdc6647318d9b3e88b"
+    },
+    "public/editorial/garments/traditional-sticker-v3/silver-gray-dupatta-outlined.webp": {
+      "bytes": 102424,
+      "sha256": "5a08b4835bce6d1b1862f3b12656c357694f2c8d9b27ad966f453950a076f5b7"
+    },
+    "public/fonts/bodoni-moda-normal.woff2": {
+      "bytes": 14216,
+      "sha256": "e787779966ad37532cc74490619a19b6416f1ce5306a338b7e798e29f5c2817f"
+    },
+    "public/fonts/bodoni-moda-italic.woff2": {
+      "bytes": 16376,
+      "sha256": "588d4add1fa0a183f65966015f364f4a7f42c1f9fbcc8bfb244097e8db7f64e3"
+    },
+    "docs/readme/20261227-in-rotation/captures/cargo-phone.webp": {
+      "bytes": 14826,
+      "sha256": "94217bf58c75345c1d8cf198119caea3c25c80e8a7b836cd4ec18e94866de8be"
+    },
+    "docs/readme/20261227-in-rotation/captures/spending.webp": {
+      "bytes": 40820,
+      "sha256": "3b9749e45aaec26629e36c9d24e5189f7804ee289ec6d09e6833171698bbb2a2"
+    },
+    "docs/readme/20261227-in-rotation/captures/board.webp": {
+      "bytes": 136436,
+      "sha256": "d59afb1c8cc0bd25aa92cbcfcd5c0561013756a89675354fe4d047a8e4238e7e"
+    }
+  },
+  "outputs": [
+    {
+      "path": "docs/assets/readme/20261227-rotation-01-cover.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 149638,
+      "sha256": "7b6dcdf114b4033e692d95e9747c76a97e1ff4e045a0b3751a6bf1bad535110a"
+    },
+    {
+      "path": "docs/assets/readme/20261227-rotation-02-on-repeat.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 66486,
+      "sha256": "8bfee72e8291138a78fafcd4c755ac0df2225c937d96149a3b513e7459dc301f"
+    },
+    {
+      "path": "docs/assets/readme/20261227-rotation-03-after-dark.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 161660,
+      "sha256": "9bf7375e9636b75d73c5a538f057c719838b74520d6a04bf4af6f2c60a4a5c06"
+    },
+    {
+      "path": "docs/assets/readme/20261227-rotation-04-cyan-on-olive.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 85400,
+      "sha256": "015a35c376c816a33aaabf21ca9903e4d098f5d208f0e88a02caa89f5a485971"
+    },
+    {
+      "path": "docs/assets/readme/20261227-rotation-05-the-count.webp",
+      "width": 900,
+      "height": 1350,
+      "bytes": 93544,
+      "sha256": "6a1917f3638b8b9f9d8598b3e4cd5d8d1a4b66ef187204f6b7102ba2fa707867"
+    }
+  ]
+}

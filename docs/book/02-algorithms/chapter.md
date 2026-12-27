@@ -533,6 +533,14 @@ different looks. Number of pieces sorts numerically by that same count,
 descending when you want the largest stacks first. Equal stacks retain
 Collection order. [S286]
 
+This also applies to selectable garments. For the Anthracite grey solid tee
+and the Beige and Black cargo joggers, the quantity map changes from one
+to two on each existing ID. At the same published unit prices (INR 449, 999
+and 1,199), the three lines go from INR 2,647 to INR 5,294 combined. The
+Collection and the Spending summary read the count, while outfit matching
+still reads the garment IDs. There is no second copy of any recipe or rating.
+[S316]
+
 Changing the tab does not change that boundary. Ten identical checked
 boxer shorts are one card in Others. Two pairs of arm sleeves are one card
 in Athletic, with two pairs rather than four individual sleeves as the

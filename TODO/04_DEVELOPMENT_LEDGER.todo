@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-27 - TODO244/245: Set the Anthracite grey solid tee and the Beige and Black cargo joggers to two each on their existing IDs. Build, 309 domain tests and five scoped Edge cases passed. The existing unit prices now contribute INR 5,294 from the six copies instead of INR 2,647 from three. Five new README pages passed native and contact-sheet review; the Black Kurta and Silver-Gray Dupatta retain their exact existing reference. GitHub and Pages verification are separate.
+
 - 2026-12-27 - TODO183 delivered: Website 52091278277 and Pages deployment 8879294930 succeeded for `05ea4ee11b149dee88542205698234cf5af922ed`. All 306 domain and 624 functional Chromium cases passed across the eight exact reports, including the five restored sweatshirt cases. Public receipt and site bundles match the build, public desktop and 320px workflows verified the ten-copy Spending rule, and all 1,843 rasters match with CORS. Re-pruned only the isolated checkout; protected dist and the two existing localhost listeners stayed intact. Two native optical audits remain non-passing and separate.
 
 - 2026-12-27 - TODO183 Compare follow-up: Website 52086996176 passed validation, build, 306 domain tests and seven browser shards. One all-viewport Compare journey hit its 90-second deadline on shard 4; deployment was skipped. The same checks now run in seven viewport cases, each covering both themes, fixed pictures, scrollable controls and exact board geometry. All seven passed locally with the unchanged limit. No runtime behaviour changed in this follow-up.

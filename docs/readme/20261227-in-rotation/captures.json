@@ -1,0 +1,80 @@
+{
+  "baseSource": "88a2508badafd11aa035fea6a1788353a06635d4",
+  "capturedAt": "2026-12-27T13:01:20.432Z",
+  "source": "Isolated compiled candidate; no user browser state or private inputs.",
+  "browser": "Microsoft Edge 159.0.4402.78",
+  "canonicalInputSha256": {
+    "src/owned-garment-quantities.json": "ee1d8a0a2abc13b5ae7328138030322755bfc54a0ebd3ad4c94728695f62272d",
+    "config/garment-spending.json": "5577189dbb58434f910094266b506405597b616bea4bf0c55727613e87d95825"
+  },
+  "build": {
+    "index.html": {
+      "bytes": 1055,
+      "sha256": "2cb60c1ff84816a3b9333ed070310fe71131311b03f5009d9f9df8b3e2e34c51"
+    },
+    "assets/index-Cg1rmdFT.js": {
+      "bytes": 12116511,
+      "sha256": "2ad5c4c6c2b0e44417499a9d342301533dd0ed8984499a2074174fe982fd958b"
+    },
+    "assets/index-D9rud32U.css": {
+      "bytes": 189150,
+      "sha256": "83a5412c057af513a101daa876ed3f61bdff5068b67698545a0143ba5846b55a"
+    }
+  },
+  "captures": [
+    {
+      "path": "docs/readme/20261227-in-rotation/captures/board.webp",
+      "width": 1400,
+      "height": 1124,
+      "bytes": 136436,
+      "sha256": "d59afb1c8cc0bd25aa92cbcfcd5c0561013756a89675354fe4d047a8e4238e7e",
+      "subject": "Exact untucked Microsoft Hackathon Graphic Tee and Olive wide-leg sweatpants board; no model preview.",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 2,
+      "state": {
+        "key": "microsoft-hackathon-graphic-tee--olive-wide-leg-sweatpants--untucked",
+        "pieces": [
+          "microsoft-hackathon-graphic-tee",
+          "olive-wide-leg-sweatpants"
+        ]
+      }
+    },
+    {
+      "path": "docs/readme/20261227-in-rotation/captures/spending.webp",
+      "width": 1186,
+      "height": 530,
+      "bytes": 40820,
+      "sha256": "3b9749e45aaec26629e36c9d24e5189f7804ee289ec6d09e6833171698bbb2a2",
+      "subject": "Spending overview with only published prices and the three copy-count corrections.",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 2,
+      "state": {
+        "owned": "276",
+        "recorded": "₹1,26,801.00"
+      }
+    },
+    {
+      "path": "docs/readme/20261227-in-rotation/captures/cargo-phone.webp",
+      "width": 294,
+      "height": 560,
+      "bytes": 14826,
+      "sha256": "94217bf58c75345c1d8cf198119caea3c25c80e8a7b836cd4ec18e94866de8be",
+      "subject": "Phone-sized Collection card for Black cargo joggers with the real quantity badge.",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 2,
+      "state": {
+        "garment": "black-cargo-joggers",
+        "quantity": 2
+      }
+    }
+  ]
+}

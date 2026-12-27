@@ -1673,6 +1673,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVd7T4",
       "bodyHash": "34b95f7b2679526b4bda8e2f6558b9be03dc47c25f9245030afae52a4ba68794",
       "status": "Done"
+    },
+    "244_OWNED_TEE_AND_JOGGER_QUANTITIES.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/242",
+      "number": 242,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVhpv8",
+      "bodyHash": "911165dd8d0ef3f673e145f6f5cd5ffe1b88a9e3e1d9e4fa6afab5b3a3608a15",
+      "status": "In Progress"
+    },
+    "245_WARDROBE_IN_ROTATION_README.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/243",
+      "number": 243,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVhp0c",
+      "bodyHash": "ba904e31cad3d535ac7de7df1045b4a52e647cc954d2f6cb447825662b4c8f98",
+      "status": "In Progress"
     }
   },
   "project": {

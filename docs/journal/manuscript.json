@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v293-website-proves-live-source",
+  "edition": "v294-three-more-copies-in-rotation",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T16:10:16+05:30",
-  "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-27T18:32:20+05:30",
+  "scopeNote": "Living source records the three quantity corrections and In Rotation README, the inventory-only shelves, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-anthracite-beige-black-copies",
+      "path": "TODO/244_OWNED_TEE_AND_JOGGER_QUANTITIES.todo",
+      "description": "Owner quantities, unchanged garment identities and independently tested Spending."
+    },
+    {
+      "id": "readme-in-rotation",
+      "path": "docs/readme/20261227-in-rotation/REVIEW.md",
+      "description": "Five new showcase pages with the original Black Kurta and Silver-Gray Dupatta photo and fresh app captures."
+    },
     {
       "id": "owned-wide-leg-sweatpants",
       "path": "TODO/235_SWEATPANTS_CATEGORY.todo",
@@ -1481,6 +1491,18 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "owned-anthracite-beige-black-copies",
+      "locator": "The three stock adjustments and unchanged unit prices",
+      "entryIds": ["vdc-three-more-copies-in-rotation"],
+      "note": "Include one selectable card per design, two copies each and the real difference in recorded Spending."
+    },
+    {
+      "sourceId": "readme-in-rotation",
+      "locator": "Native image review and capture source",
+      "entryIds": ["vdc-three-more-copies-in-rotation"],
+      "note": "Report new layouts and captures separately from unchanged source outfit photography."
+    },
     {
       "sourceId": "owned-wide-leg-sweatpants",
       "locator": "Explicit no-Styles rule and product-only preview dependency",
@@ -3847,6 +3869,22 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-three-more-copies-in-rotation",
+      "when": "2026-12-27T18:32:20+05:30",
+      "heading": "The clothes had not changed; the count had",
+      "paragraphs": [
+        "The owner put the Anthracite solid tee, Beige cargo joggers and Black cargo joggers at two copies apiece. It would have been wrong to add three new garments to the catalogue. He could still build the same outfits and rate the same combinations; each card only needed to show that there was a spare. In Spending, the same three unit prices now count six costs instead of three.",
+        "The README had a different job: it needed to look new. In Rotation used a different cover and gave the Black Kurta and the flowing silver dupatta an inside spread with the three pieces alongside it. The phone capture found no joggers under the shortened caption; the Collection card uses the longer Black heavy-duty baggy cargo joggers name. A fresh capture used that real label and showed the two-copy badge. The sharper second render made it easier to read without replacing the original clothing pictures."
+      ],
+      "evidence": [
+        {"sourceId": "owned-anthracite-beige-black-copies", "locator": "Exact quantity data and the compiled Edge and Spending checks"},
+        {"sourceId": "readme-in-rotation", "locator": "Native output review and distinct capture and source artwork receipts"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The three existing cards show two copies each in the compiled build, and each recorded unit price contributes twice."}
+      ]
+    },
     {
       "id": "vdc-website-proves-live-source",
       "when": "2026-12-27T16:10:16+05:30",

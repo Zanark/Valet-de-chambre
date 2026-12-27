@@ -1,0 +1,16 @@
+# Set the Anthracite tee and two cargo joggers to two copies each
+
+Status: IN_PROGRESS
+Milestone: One existing card and two owned copies for each of three designs.
+Dependencies: The existing garment records, quantity map, and published per-item prices.
+Purpose: Correct the number of garments owned without adding outfit or rating identities.
+Tasks:
+- [x] Set the Anthracite grey solid oversized tee, Pale beige cargo joggers and Black cargo joggers to exactly two.
+- [x] Check the one-card badges and per-item price labels in a disposable browser.
+- [ ] Verify the three counts and Spending on the deployed Website release.
+Acceptance criteria: Each design has one card with two copies; all existing prices, product images, garment IDs and outfit keys remain unchanged. The second copies add INR 2,647 to recorded Spending at the current unit prices.
+Completion evidence: The production build, 309 domain tests and five scoped Edge cases passed. The exact three badges and unit-price labels are verified, each synthetic tag independently counts both copies, and the Spending import still checks the ten-copy total. The public price configuration and all existing site image paths are unchanged.
+Completion log:
+- 2026-12-27 - The owner asked for two total copies of the solid Anthracite tee and each of the Beige and Black cargo joggers, plus publication and deployment.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/242

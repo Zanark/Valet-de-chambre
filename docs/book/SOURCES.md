@@ -1,5 +1,12 @@
 # Source and claim register
 
+S316 records TODO244 and TODO245. `src/owned-garment-quantities.json`
+identifies the three corrected quantities. `garmentQuantity` in
+`src/wardrobe.ts` supplies Collection and `spendingSummary` in
+`src/spending.ts`; the latter counts costs in integer paise. The separate
+In Rotation review binds the documentary captures and five README images
+without claiming a new photographic asset or testing personal fit.
+
 S315 records TODO230 and TODO240. Heather grey waffle is two copies on
 one selectable product card. Black Acid Wash is one separately supplied
 plain oversized tee, not FAAAAAAH without lettering. The assessed choices

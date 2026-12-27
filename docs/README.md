@@ -1,5 +1,12 @@
 # Inside the wardrobe
 
+The current [image-only README](../README.md) is **In Rotation**. The Gold
+Accents reference opens the issue; Black Kurta, Black Pajama and Silver-Gray
+Dupatta feature on their own spread. The remaining pages show the three
+two-copy designs, an exact cyan-and-olive garment board, and the Collection
+and Spending views. The [edition review](readme/20261227-in-rotation/REVIEW.md)
+identifies the old photographic inputs and the newly captured build.
+
 New private [198-page engineering-book review](book/REVIEW-20261223-KONOHA-ALIEN.md)
 and [509-page/205-scene diary review](journal/REVIEW-20261223-KONOHA-ALIEN.md)
 record native/offline and actual visual checks, exact hashes and frozen

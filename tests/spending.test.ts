@@ -39,6 +39,16 @@ describe('optional private garment spending', () => {
     expect(summary).toMatchObject({ recorded: 3, totalPaise: 3702 });
   });
 
+  it.each([
+    'anthracite-grey-solid-oversized-tee',
+    'beige-cargo-joggers',
+    'black-cargo-joggers',
+  ])('counts both owned copies of %s from one Spending tag', id => {
+    const summary = spendingSummary({ [id]: spendingEntry('12.34', '') });
+    expect(wardrobe.filter(garment => garment.id === id)).toHaveLength(1);
+    expect(summary).toMatchObject({ recorded: 2, totalPaise: 2468 });
+  });
+
   it('accepts arbitrary HTTP(S) hosts and rejects unsafe protocols, invalid money and malformed backups', () => {
     for (const url of ['https://independent-shop.example/path?q=a&x=1#size', 'http://shop.example:8080/a']) {
       expect(validShoppingUrl(url)).toBe(true);

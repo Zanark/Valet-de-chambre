@@ -440,3 +440,27 @@ test('three Warm sand copies share one selectable Collection card and one per-it
   await expect(page.getByLabel('Amount per item (INR, optional)')).toHaveValue(String(amount));
   await expect(record).toContainText(`${formatCurrency(toPaise(amount))} each`);
 });
+
+test('the Anthracite solid tee and both cargo joggers show two copies and per-item prices', async ({ page }) => {
+  const ids = ['anthracite-grey-solid-oversized-tee', 'beige-cargo-joggers', 'black-cargo-joggers'];
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  for (const id of ids) {
+    const garment = wardrobe.find(item => item.id === id)!;
+    await page.locator('#search').fill(garment.name);
+    const card = page.locator(`[data-garment="${id}"]`);
+    await expect(card).toHaveCount(1);
+    await expect(card.getByRole('img', { name: '2 owned copies', exact: true })).toBeVisible();
+  }
+
+  await page.locator('.topbar [data-nav=tools]').click();
+  await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
+  await tool(page, 'spending');
+  for (const id of ids) {
+    const record = page.locator(`[data-spending-piece="${id}"]`);
+    const amount = publishedSpending[id].amountInr!;
+    await click(page, record.getByRole('button'));
+    await expect(record).toContainText(`${formatCurrency(toPaise(amount))} each`);
+    await expect(page.getByLabel('Amount per item (INR, optional)')).toHaveValue(String(amount));
+  }
+});

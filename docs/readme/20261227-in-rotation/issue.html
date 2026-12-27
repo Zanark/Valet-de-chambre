@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>VALET de CHAMBRE - In Rotation</title>
+  <style>
+    @font-face { font-family: Bodoni; src: url("../../../public/fonts/bodoni-moda-normal.woff2"); font-weight: 400 900; }
+    @font-face { font-family: Bodoni; src: url("../../../public/fonts/bodoni-moda-italic.woff2"); font-style: italic; font-weight: 400 900; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #131614; color: #f7ecda; font: 23px/1.45 Georgia, serif; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font: 520 85px/.97 Bodoni, Georgia, serif; letter-spacing: -.058em; }
+    img { display: block; }
+    .page { --accent: #c8c4a3; position: relative; width: 900px; height: 1350px; overflow: hidden; background: #151e1b; }
+    .eyebrow, .folio, .tag { font: 650 14px/1.4 Arial, sans-serif; text-transform: uppercase; letter-spacing: .18em; color: var(--accent); }
+    .bar, .folio { position: absolute; left: 52px; right: 52px; display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 1px solid #faeed447; }
+    .bar { top: 36px; }
+    .folio { bottom: 32px; }
+    .brand { font: 620 23px/1 Bodoni, Georgia, serif; color: #f7ecda; }
+    .heading { position: absolute; top: 111px; left: 52px; right: 52px; }
+    .heading p { margin-top: 19px; color: #d8d4c8; }
+    .copy { color: #d8d4c8; }
+
+    .cover { background: #231b12; --accent: #faead4; }
+    .cover .hero { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .cover .shade { position: absolute; inset: 0; background: linear-gradient(180deg, #120b08e0, transparent 21%),
+      radial-gradient(ellipse at 0 78%, #160e08e8 0%, #160e088c 25%, transparent 52%), linear-gradient(0deg, #120b087a, transparent 13%); }
+    .masthead { position: absolute; top: 49px; left: 30px; right: 30px; display: flex; justify-content: center; align-items: baseline; gap: 13px;
+      font: 650 100px/.95 Bodoni, Georgia, serif; letter-spacing: -.073em; color: #ffeed7; white-space: nowrap; }
+    .masthead i { font-size: 39px; font-weight: 520; letter-spacing: -.05em; }
+    .cover .date { position: absolute; right: 39px; top: 21px; }
+    .cover .headline { position: absolute; left: 44px; top: 806px; text-shadow: 0 2px 14px #211308; }
+    .cover h1 { font-size: 94px; line-height: .94; letter-spacing: -.077em; }
+    .cover h1 i { font-size: 86px; }
+    .cover .headline p { width: 232px; border-top: 1px solid #f4ead8a0; margin-top: 21px; padding-top: 12px; font-size: 20px; }
+
+    .inventory { --accent: #dbb58b; background: #211c1a; }
+    .inventory .products { position: absolute; inset: 298px 52px auto; height: 803px; display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); grid-template-rows: 358px 1fr; }
+    .product { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 36%, #4c423c, #2a2422 76%); border: 1px solid #faeed42f; }
+    .product img { width: 100%; height: 100%; object-fit: contain; min-height: 0; padding: 10px; }
+    .product figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 13px 14px; border-top: 1px solid #faeed438; background: #221c1d; font: 530 26px/1.08 Bodoni, Georgia, serif; }
+    .product figcaption .tag { white-space: nowrap; }
+    .product.lead { grid-column: span 2; }
+    .product.lead img { width: 420px; justify-self: center; transform: scale(1.4); clip-path: inset(14.3% 0); }
+    .inventory .copy { position: absolute; top: 1141px; left: 52px; right: 52px; }
+
+    .traditional { --accent: #d9bbbd; background: #241c26; }
+    .traditional .layout { position: absolute; inset: 293px 52px auto; display: grid; gap: 20px; grid-template-columns: 554px 1fr; align-items: start; }
+    .traditional .worn { width: 100%; height: auto; border: 1px solid #faeed459; }
+    .traditional .swatches { display: grid; gap: 12px; }
+    .traditional .product { height: 237px; background: radial-gradient(ellipse at 50% 40%, #534352, #2e252f 78%); }
+    .traditional .product figcaption { font-size: 21px; padding: 9px 10px; }
+    .traditional .copy { position: absolute; top: 1090px; left: 52px; right: 52px; }
+
+    .pairing { --accent: #b6cd9c; background: #151e19; }
+    .pairing .board { position: absolute; inset: 313px 52px auto; }
+    .pairing .screen { width: 100%; height: 700px; object-fit: contain; background: #1a211a; border: 1px solid #faeed43b; }
+    .pairing figcaption { padding-top: 13px; }
+    .pairing .copy { position: absolute; top: 1103px; left: 52px; right: 52px; }
+
+    .counts { --accent: #b7cbd5; background: #192229; }
+    .counts .layout { position: absolute; inset: 355px 52px auto; display: grid; grid-template-columns: 449px 1fr; gap: 27px; align-items: start; }
+    .counts figure > .tag { display: block; margin-bottom: 11px; }
+    .counts .screen { width: 100%; height: auto; border: 1px solid #faeed459; border-radius: 8px; }
+    .counts .desk h3 { margin: 36px 0 13px; font-size: 53px; }
+    .counts .desk .copy { max-width: 375px; }
+    .counts .phone figcaption { padding-top: 13px; color: #d8d4c8; font-size: 19px; }
+    .counts .note { position: absolute; inset: 1140px 52px auto; }
+  </style>
+</head>
+<body>
+  <section class="page cover" data-page="01-cover" aria-label="In Rotation">
+    <img class="hero" src="../../../public/editorial/styling/gold-accents-ivory-trousers-owner-6f6b1896588f.png"
+      alt="Full-length reference of the ivory Gold Accents kurta and matching trousers in a sunlit courtyard.">
+    <div class="shade"></div>
+    <p class="date eyebrow">27 December 2026</p>
+    <div class="masthead"><span>VALET</span> <i>de</i> <span>CHAMBRE</span></div>
+    <div class="headline">
+      <h1>In<br><i>Rotation</i></h1>
+      <p>Gold Accents<br>and matching ivory trousers</p>
+    </div>
+  </section>
+
+  <section class="page inventory" data-page="02-on-repeat" aria-label="On Repeat">
+    <div class="bar"><span class="eyebrow">Collection / Owned copies</span><span class="brand">VALET <i>de</i> CHAMBRE</span></div>
+    <div class="heading"><h2>On <i>repeat.</i></h2><p>Three designs. Six pieces.</p></div>
+    <div class="products">
+      <figure class="product lead">
+        <img src="../../../public/editorial/garments/solid-oversized-v1/outlined/anthracite-grey-solid-oversized-tee.webp" alt="Solid anthracite grey oversized T-shirt.">
+        <figcaption>Anthracite grey solid tee <span class="tag">2 owned</span></figcaption>
+      </figure>
+      <figure class="product">
+        <img src="../../../public/editorial/garments/revisions/beige-cargo-joggers-clean-v2-outlined.webp" alt="Pale beige cargo joggers with ankle cuffs.">
+        <figcaption>Beige cargo joggers <span class="tag">2 owned</span></figcaption>
+      </figure>
+      <figure class="product">
+        <img src="../../../public/editorial/garments/outlined/black-cargo-joggers.webp" alt="Black cargo joggers with side pockets and ankle cuffs.">
+        <figcaption>Black cargo joggers <span class="tag">2 owned</span></figcaption>
+      </figure>
+    </div>
+    <p class="copy">Identical copies stay on one card. The count changes, not the outfits you can make with the garment.</p>
+    <div class="folio"><span>One card per design</span><span>02</span></div>
+  </section>
+
+  <section class="page traditional" data-page="03-after-dark" aria-label="After Dark">
+    <div class="bar"><span class="eyebrow">Traditional Wear / Black &amp; Silver</span><span class="brand">VALET <i>de</i> CHAMBRE</span></div>
+    <div class="heading"><h2>After <i>dark.</i></h2><p>Black Kurta, Black Pajama and Silver-Gray Dupatta.</p></div>
+    <div class="layout">
+      <img class="worn" src="../../../public/editorial/styling/black-kurta-black-pajama-silver-dupatta-owner-18f8b39c5fc3.png"
+        alt="Black Kurta and Black Pajama on the model with a flowing Silver-Gray Dupatta, face and shoes in frame.">
+      <div class="swatches">
+        <figure class="product"><img src="../../../public/editorial/garments/traditional-sticker-v4/black-kurta-outlined.webp" alt="Black Kurta product cutout."><figcaption>Black Kurta</figcaption></figure>
+        <figure class="product"><img src="../../../public/editorial/garments/traditional-sticker-v2/black-kurta-pajama-outlined.webp" alt="Black Pajama product cutout."><figcaption>Black Pajama</figcaption></figure>
+        <figure class="product"><img src="../../../public/editorial/garments/traditional-sticker-v3/silver-gray-dupatta-outlined.webp" alt="Silver-Gray Dupatta product cutout."><figcaption>Silver-Gray Dupatta</figcaption></figure>
+      </div>
+    </div>
+    <p class="copy">The existing styling photograph shows the drape in motion. The three product cutouts show exactly which pieces are in the look.</p>
+    <div class="folio"><span>Styling reference / Not a try-on</span><span>03</span></div>
+  </section>
+
+  <section class="page pairing" data-page="04-cyan-on-olive" aria-label="Cyan on Olive">
+    <div class="bar"><span class="eyebrow">All outfits / Manual pairing</span><span class="brand">VALET <i>de</i> CHAMBRE</span></div>
+    <div class="heading"><h2>Cyan on <i>olive.</i></h2><p>Microsoft Hackathon Graphic Tee with Olive wide-leg sweatpants.</p></div>
+    <figure class="board">
+      <img class="screen" src="captures/board.webp" alt="All outfits garment board showing the cyan graphic tee and olive sweatpants side by side.">
+      <figcaption class="tag">Exact two-piece board</figcaption>
+    </figure>
+    <p class="copy">The printed tee stays untucked. The board shows the chosen garments; it does not substitute a worn preview from another trouser type.</p>
+    <div class="folio"><span>Garment arrangement / Worn preview unavailable</span><span>04</span></div>
+  </section>
+
+  <section class="page counts" data-page="05-the-count" aria-label="The count is in the details">
+    <div class="bar"><span class="eyebrow">Tools / Spending</span><span class="brand">VALET <i>de</i> CHAMBRE</span></div>
+    <div class="heading"><h2>The count is<br><i>in the details.</i></h2><p>One unit price. Every owned copy counted.</p></div>
+    <div class="layout">
+      <figure class="desk">
+        <span class="tag">Desktop / Spending overview</span><img class="screen" src="captures/spending.webp" alt="Spending overview with number of owned pieces and recorded INR calculated from published defaults.">
+        <h3>Price each.<br><i>Count both.</i></h3>
+        <p class="copy">The overview multiplies the recorded unit price by the number owned. Unknown costs stay unknown.</p>
+      </figure>
+      <figure class="phone">
+        <span class="tag">Phone / Collection</span><img class="screen" src="captures/cargo-phone.webp" alt="Phone Collection showing the Black cargo joggers card with a two-copy badge.">
+        <figcaption>Two Black cargo joggers, one selectable card.</figcaption>
+      </figure>
+    </div>
+    <p class="copy note">Captured with published defaults in clean browser storage. No personal ratings, saved looks or local photos.</p>
+    <div class="folio"><span>Collection / Spending / Documentation</span><span>05</span></div>
+  </section>
+</body>
+</html>
