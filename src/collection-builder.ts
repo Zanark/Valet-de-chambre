@@ -1,4 +1,4 @@
-import { hasOutfitArtwork, isCosplayOutfit, isOutfitGarment, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, outfitWardrobe, retiredCheckedOutfit, validOutfit, wardrobe, type Garment, type Outfit, type OutfitGarment } from './wardrobe';
+import { hasOutfitArtwork, isCosplayOutfit, isOutfitGarment, outfitCombinations, outfitGarmentIds, outfitHasSweatpants, outfitImage, outfitKey, outfitTuck, outfitUsesReference, outfitWardrobe, retiredCheckedOutfit, validOutfit, wardrobe, type Garment, type Outfit, type OutfitGarment } from './wardrobe';
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { garmentBackReferenceName, garmentImageName, goldAccentsProductLimits, silverGreyLinenProductLimits } from './garment-art';
 import { fashionReviewIfAvailable } from './fashion-score';
@@ -19,6 +19,7 @@ import { oliveRibbedProductLimits, oliveRibbedShacketId } from './olive-ribbed-s
 import { poloProductFor } from './polo-data';
 import { isLegacyAquaPair, isSuppliedTraditionalReference, isTraditionalTop, silverGreyLinenTrousersId, traditionalAccessory } from './traditional-wear-data';
 import { businessCasualBracesRole } from './business-casual-braces-data';
+import { isSweatpant } from './sweatpants-data';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
@@ -26,7 +27,7 @@ const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.var
 const matchableSets = new Map<string, Outfit[]>();
 const singleGarmentLooks = new Map<string, Outfit[]>();
 for (const outfit of ownedLooks) {
-  if (!(hasOutfitArtwork(outfit) || isGraphicTeeSelection(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
+  if (!(outfitHasSweatpants(outfit) || hasOutfitArtwork(outfit) || isGraphicTeeSelection(outfit) || isCosplayOutfit(outfit) || outfit.outerId || outfit.topId === blueIvoryCheckId
     || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
     || outfit.bottomId === deepBlackJeansId || outfit.bottomId === brownStraightJeansId
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
@@ -81,6 +82,10 @@ export function matchCollection(ids: readonly string[], current?: Outfit): Outfi
   if (current && retiredCheckedOutfit(current) && validOutfit(current)
     && outfitGarmentIds(current).sort().join('|') === [...ids].sort().join('|')) return { ...current };
   const matches = matchableSets.get([...ids].sort().join('|')) ?? [];
+  if (pieces.some(isSweatpant)) {
+    return current && validOutfit(current) && matches.some(outfit => outfitKey(outfit) === outfitKey(current))
+      ? { ...current } : matches[0];
+  }
   if (current) {
     if (matches.some(outfit => outfitKey(outfit) === outfitKey(current)) && validOutfit(current)) return { ...current };
     return matches.find(outfit => outfitKey(outfit) === outfitKey(current))
@@ -103,6 +108,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
   const match = matchCollection(orderedIds, styling);
   const exact = styling ?? match;
   const recipe = exact ? recipesByPrivateKey.get(outfitKey(exact)) : undefined;
+  const sweatpants = pieces.some(isSweatpant);
   const accessoryId = exact && traditionalAccessory(exact);
   const supplied = suppliedWornPreview(recipe);
   const template = recipe && !recipe.images && !supplied && !photographicPreviewPending(recipe) ? photoTemplateFor(recipe) : undefined;
@@ -173,6 +179,7 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
       'Use every selected garment ID; do not silently drop, replace or add owned pieces. If the selection cannot be worn together, explain that before proposing alternatives.',
       supplied ? `Preserve the ordered pieces and ${supplied.hem ?? 'layered'} styling. ${supplied.limits} Do not generate a substitute.`
         : styling ? `Preserve the explicitly requested hem and inner-to-outer layer order.${recipe?.images ? ' Use the existing exact editorial.' : ' No exact editorial is registered for this choice.'}`
+        : sweatpants ? 'Sweatpants require one standalone owned graphic tee or an eligible oversized half sleeve, with no other pieces. Do not propose layers or tuck a graphic tee.'
         : 'Propose layering and tucked/untucked styling explicitly; neither layer order nor hem has been chosen in this request.',
       'Assess the exact combination using the existing fashion rubric. Keep an authored assessment separate from personal ratings and recommendation eligibility.',
       'Create fictional adult model illustrations only when image generation is explicitly authorized. Preserve garment colour, texture and neckline details; do not claim exact fabric, fit or personal likeness.',

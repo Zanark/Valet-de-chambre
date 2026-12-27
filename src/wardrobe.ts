@@ -31,6 +31,7 @@ import { oliveRibbedShacket, oliveRibbedShacketRecommendation } from './olive-ri
 import { poloBottomAllowed, poloProductFor, poloRecommendation } from './polo-data';
 import { isLegacyAquaPair, isTraditionalTop, silverGrayDupattaId, traditionalAccessory, traditionalRecipeFor, traditionalRecipes, traditionalRecommendation } from './traditional-wear-data';
 import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
+import { isSweatpant, sweatpantTopHems } from './sweatpants-data';
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const oliveMandarinReviews: Record<string, { note: string }> = oliveMandarinColour.reviews;
@@ -48,9 +49,10 @@ export type Garment = {
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest' | 'boxer-shorts' | 'casual-shorts' | 'ankle-socks' | 'crew-socks' | 'headwear' | 'belt' | 'swimming-trunks' | 'swimming-cap' | 'swimming-goggles' | 'cycling-shorts' | 'bandana' | 'arm-sleeves' | 'back-support' | 'knee-sleeves' | 'fitness-gloves' | 'wrist-support' | 'quarter-zip-jersey' | 'athletic-short-sleeve' | 'athletic-joggers'
-    | 'sneakers' | 'mojari';
+    | 'sneakers' | 'mojari' | 'sweatpants';
   texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim' | 'slub' | 'grouped-stripes' | 'basketweave';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread' | 'mandarin';
+  oversizedCut?: true;
 };
 
 // Only the garments identified by the owner are inventory, not the models' accessories.
@@ -495,12 +497,31 @@ export function isCosplayOutfit(outfit: Outfit): boolean {
   return cosplayLookFor(outfit.outerId) !== undefined || standaloneCosplayFor(outfit.topId) !== undefined;
 }
 
+export const outfitHasSweatpants = (outfit: Pick<Outfit, 'bottomId'>): boolean =>
+  isSweatpant(ownedGarmentsById.get(outfit.bottomId));
+
+export const sweatpantTops = (): Garment[] => wardrobe.filter(top => sweatpantTopHems(top).length);
+
+export function sweatpantCombinations(bottomId?: string): Outfit[] {
+  const bottoms = wardrobe.filter(g => isSweatpant(g) && (bottomId === undefined || bottomId === g.id));
+  if (!bottoms.length) return [];
+  const tops = sweatpantTops();
+  return bottoms.flatMap(bottom => tops.flatMap(top => sweatpantTopHems(top).map(hem => ({
+    topId: top.id, bottomId: bottom.id, ...(hem === 'tucked' ? { tuck: hem } : {}),
+  }))));
+}
+
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
   if (outfitUsesInventoryOnlyPiece(outfit)) return false;
   const top = typeof outfit.topId === 'string' ? ownedGarmentsById.get(outfit.topId) : undefined;
   const bottom = typeof outfit.bottomId === 'string' ? ownedGarmentsById.get(outfit.bottomId) : undefined;
+  if (isSweatpant(bottom)) {
+    return outfit.outerId === undefined && outfit.accessoryId === undefined && outfit.layered === undefined
+      && outfit.shortSleeveColor === undefined
+      && sweatpantTopHems(top).some(hem => hem === (outfit.tuck === undefined ? 'untucked' : outfit.tuck));
+  }
   if (outfit.accessoryId !== undefined && (top?.model !== 'kurta'
     || (outfit.accessoryId === null ? !bottom || !isLegacyAquaPair({ topId: top.id, bottomId: bottom.id })
       : outfit.accessoryId !== silverGrayDupattaId || !ownedGarmentsById.has(silverGrayDupattaId)))) return false;
@@ -647,7 +668,8 @@ export function validOutfit(value: unknown): value is Outfit {
 }
 
 export function outfitMode(outfit: Outfit): OutfitMode {
-  if (graphicTeeIds.has(outfit.topId)) return 'graphic-tees';
+  if (graphicTeeIds.has(outfit.topId)
+    || outfitHasSweatpants(outfit) && ownedGarmentsById.get(outfit.topId)?.model === 'graphic-tee') return 'graphic-tees';
   if (isTraditionalTop(outfit.topId)) return 'traditional';
   if (getGarment(outfit.topId).model === 'polo-shirt') return 'polo';
   if (['collared-popover-shirt', 'collared-shirt'].includes(getGarment(outfit.topId).model)) return 'colored-shirts';
@@ -687,6 +709,7 @@ export function outfitGarmentIds(outfit: Outfit): string[] {
 }
 
 export function outfitTuck(outfit: Outfit): 'tucked' | 'untucked' | null {
+  if (outfitHasSweatpants(outfit)) return outfit.tuck === 'tucked' ? 'tucked' : 'untucked';
   if (isGraphicTeeSelection(outfit)) return graphicTeeIds.has(outfit.topId) ? 'untucked' : 'tucked';
   const standalone = standaloneCosplayFor(outfit.topId);
   if (standalone) return outfit.tuck === 'tucked' && standaloneStoredHems(standalone).includes('tucked') ? 'tucked' : 'untucked';
@@ -702,6 +725,7 @@ export function outfitTuck(outfit: Outfit): 'tucked' | 'untucked' | null {
 }
 
 export function outfitKey(outfit: Outfit): string {
+  if (outfitHasSweatpants(outfit)) return `${outfit.topId}--${outfit.bottomId}${outfit.tuck === 'tucked' ? '--tucked' : ''}`;
   if (isGraphicTeeSelection(outfit)) return graphicTeeKey(outfit);
   if (['polo', 'colored-shirts'].includes(outfitMode(outfit))) return `${outfit.topId}--${outfit.bottomId}${outfit.tuck === 'untucked' ? '--untucked' : ''}`;
   const base = `${outfit.topId}--${outfit.bottomId}`;
@@ -760,7 +784,7 @@ export function reviewedTrouser(bottomId: string): 'black' | 'denim' | undefined
 }
 
 export function hasOutfitArtwork(outfit: Outfit): boolean {
-  if (outfitUsesInventoryOnlyPiece(outfit)) return false;
+  if (outfitUsesInventoryOnlyPiece(outfit) || outfitHasSweatpants(outfit) && !validOutfit(outfit)) return false;
   return outfitUsesReference(outfit) ? reviewedTrouser(outfit.bottomId) !== undefined : Boolean(coverTitles[outfitImage(outfit)]);
 }
 
@@ -769,7 +793,7 @@ export function outfitEditorialTitle(outfit: Outfit): string {
 }
 
 export function outfitCombinations(includeRetired = false): Outfit[] {
-  return [...wardrobe.filter(g => g.category === 'bottom' && !['cargo-jogger', 'pleated-jogger', 'carpenter-jeans', 'traditional-bottom', 'tailored-trousers'].includes(g.model)).flatMap<Outfit>(bottom => [
+  return [...wardrobe.filter(g => g.category === 'bottom' && !isSweatpant(g) && !['cargo-jogger', 'pleated-jogger', 'carpenter-jeans', 'traditional-bottom', 'tailored-trousers'].includes(g.model)).flatMap<Outfit>(bottom => [
     ...[...wardrobe, ...historicalGarments].filter(g => g.model === 'long-sleeve').flatMap(top => [
       { topId: top.id, bottomId: bottom.id },
       { topId: top.id, bottomId: bottom.id, layered: true as const },
@@ -800,7 +824,7 @@ export function outfitCombinations(includeRetired = false): Outfit[] {
     ...(bottom.model === 'jeans' || bottom.id === cargoDenim.id ? [{ topId: 'lilac-tee', bottomId: bottom.id, layered: true as const, shortSleeveColor: 'cloud-white' as const }] : []),
   ]), ...wardrobe.filter(top => includeRetired && top.id === blueIvoryCheckId).flatMap(top =>
     wardrobe.filter(bottom => blueIvoryBottom(bottom) && bottom.id !== deepBlackJeansId).map(bottom => ({ topId: top.id, bottomId: bottom.id }))),
-  ...graphicTeeCombinations(), ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...oliveCheckClosedCombinations(includeRetired), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...[businessCasualBraces.outfit].filter(validOutfit), ...cosplayCombinations(includeRetired), ...poloCombinations(), ...traditionalCombinations()].filter(look =>
+  ...graphicTeeCombinations(), ...carpenterCombinations(), ...pleatedJoggerCombinations(), ...shacketCombinations(), ...oliveCheckClosedCombinations(includeRetired), ...hoodieCombinations(), ...sweatshirtCombinations(), ...mandarinCombinations(), ...coloredShirtCombinations(), ...[businessCasualBraces.outfit].filter(validOutfit), ...cosplayCombinations(includeRetired), ...poloCombinations(), ...traditionalCombinations(), ...sweatpantCombinations()].filter(look =>
     look.bottomId !== cargoDenim.id && look.bottomId !== deepBlackJeansId
       && look.bottomId !== brownStraightJeansId && look.topId !== konohaLeafId || validOutfit(look));
 }
@@ -847,13 +871,13 @@ export function recommendations(mood: Mood = 'all', locked?: { category: Categor
 }
 
 function ownedCombinationCandidates(): Outfit[] {
-  const bottoms = wardrobe.filter(g => g.category === 'bottom');
+  const bottoms = wardrobe.filter(g => g.category === 'bottom' && !isSweatpant(g));
   return wardrobe.filter(g => g.category === 'top' || standaloneCosplayFor(g.id)).flatMap(top =>
     bottoms.map(bottom => ({ topId: top.id, bottomId: bottom.id })));
 }
 
 export function ownedCombinations(): Outfit[] {
-  return ownedCombinationCandidates().filter(validOutfit);
+  return [...ownedCombinationCandidates().filter(validOutfit), ...sweatpantCombinations().filter(outfit => outfit.tuck === undefined)];
 }
 
 export function randomRecommendation(previous?: Outfit, random = Math.random): Recommendation {
@@ -878,6 +902,15 @@ export function describeOutfit(outfit: Outfit): Recommendation {
         focalPoint: 'The dark olive-green shirt and full line of light buttons' };
     }
     return { ...outfit, ...composition.recommendation };
+  }
+  if (outfitHasSweatpants(outfit)) {
+    return {
+      ...outfit, title: `${getGarment(outfit.topId).name} / ${getGarment(outfit.bottomId).name}`,
+      mood: 'everyday', score: 0, status: 'held',
+      principle: 'Standalone tee with the selected owned sweatpants',
+      focalPoint: 'The exact selected pieces',
+      reason: `Two owned pieces, tee ${outfitTuck(outfit)}. Independent fashion assessment pending; a garment board does not show worn drape or fit.`,
+    };
   }
   const matchingEntries = onboardedEntries.filter(({ garment: { id } }) =>
     id === outfit.bottomId || id === outfit.outerId || id === outfit.topId || `owned-${id}` === outfit.shortSleeveColor);

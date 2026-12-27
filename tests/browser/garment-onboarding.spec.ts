@@ -233,15 +233,19 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     await expect(page.getByRole('combobox', { name: 'Explore a garment' })).toHaveCount(0);
     await explorePiece(page, garmentId);
     await expect(page.locator(`#selected-look [data-selected-piece="${garmentId}"]`)).toHaveCount(1);
-    await expect(page.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterLooks);
+    await expect(page.locator('[data-garment-look]')).toHaveCount(
+      wardrobeCounts.unrestrictedOuterLooks + wardrobeCounts.sweatpantLooksWith(garmentId),
+    );
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(garmentId);
-    await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.unrestrictedOuterGroups} of ${wardrobeCounts.groups} combinations`);
+    const sweatpantGroups = wardrobeCounts.sweatpantGroupsWith(garmentId);
+    await expect(page.locator('#boards-count')).toContainText(`${wardrobeCounts.unrestrictedOuterGroups + sweatpantGroups} of ${wardrobeCounts.groups} combinations`);
     await page.locator('#board-mode').selectOption('short');
     const expectedBoardKeys = wardrobe.filter(garment => garment.category === 'bottom'
-      && ['jeans', 'cargo', 'pleated-jogger', 'carpenter-jeans'].includes(garment.model))
+      && (['jeans', 'cargo', 'pleated-jogger', 'carpenter-jeans'].includes(garment.model)
+        || sweatpantGroups > 0 && garment.model === 'sweatpants'))
       .map(bottom => `${garmentId}--${bottom.id}--untucked`);
-    expect(expectedBoardKeys).toHaveLength(wardrobeCounts.ordinaryBottoms + wardrobeCounts.carpenters);
+    expect(expectedBoardKeys).toHaveLength(wardrobeCounts.ordinaryBottoms + wardrobeCounts.carpenters + sweatpantGroups);
     await expect(page.locator('#boards-count')).toHaveText(new RegExp(`^${expectedBoardKeys.length} of ${wardrobeCounts.groups} combinations\\.`));
     await page.locator('#board-hem').selectOption('untucked');
     const pageSize = 12;

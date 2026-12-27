@@ -23,8 +23,10 @@ import { oliveRibbedShacketEntry } from './olive-ribbed-shacket-data';
 import { poloEntries } from './polo-data';
 import { traditionalEntries } from './traditional-wear-data';
 import { businessCasualBracesEntries } from './business-casual-braces-data';
+import { sweatpantEntries } from './sweatpants-data';
 
 export const onboardedEntries: OnboardedEntry[] = [
+  ...sweatpantEntries,
   ...graphicTeeEntries,
   ...solidOversizedEntries,
   ...poloEntries,

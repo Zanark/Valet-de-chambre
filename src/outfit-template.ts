@@ -27,6 +27,7 @@ import ribbedShacketMasks from './olive-ribbed-shacket-masks.json' with { type: 
 import { suppliedWornReferenceFor } from './supplied-worn-photos';
 import { traditionalPhotoTemplateFor } from './traditional-wear-templates';
 import { registeredShirtPhotoTemplateFor } from './registered-shirt-construction';
+import { isSweatpant, sweatpantPreviewLimits } from './sweatpants-data';
 
 type ContrastTrim = { role: 'top' | 'outer'; path: string; sha256: string; color: string };
 export type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
@@ -71,6 +72,7 @@ export function photographicPreviewPending(recipe: OutfitVariant): boolean {
 
 export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): PhotoBase {
   if (suppliedWornPreview(recipe)) throw new Error('The supplied worn reference does not use a recoloured template.');
+  if (isSweatpant(getGarment(recipe.garmentIds[recipe.garmentIds.length - 1]))) throw new Error(sweatpantPreviewLimits);
   const resolved = resolvedPhotoTemplateFor(recipe, sleeves);
   const base = recipe.garmentIds.includes(brownStraightJeansId)
     ? { ...resolved, limits: `${resolved.limits} ${brownStraightJeansPreviewLimits}` }
@@ -322,6 +324,9 @@ export function missingOliveCheckTemplate(recipe: OutfitVariant): string | undef
 
 export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'rolled'): string {
   const product = garmentOnlyPreview(recipe);
+  if (product?.status === 'sweatpants-board-only') {
+    return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${product.limits}</small></span>`;
+  }
   if (product) return '<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>Garment references only.</small></span>';
   if (graphicTeePreviewPending(recipe)) {
     return `<span class="style-preview-pending" role="status"><strong>Model preview unavailable.</strong><small>${graphicTeePreviewIssue(recipe)}</small></span>`;

@@ -11,7 +11,8 @@ export type OutfitCombination = { key: string; variants: OutfitVariant[] };
 export function garmentOnlyPreview(recipe?: OutfitVariant) {
   if (recipe?.images) return undefined;
   const preview = recipe?.modelPreview;
-  return preview?.status === 'polo-product-only' || preview?.status === 'traditional-product-only' ? preview : undefined;
+  return preview?.status === 'polo-product-only' || preview?.status === 'traditional-product-only'
+    || preview?.status === 'sweatpants-board-only' ? preview : undefined;
 }
 export function suppliedWornPreview(recipe?: OutfitVariant) {
   const preview = recipe?.modelPreview;

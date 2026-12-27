@@ -1438,3 +1438,11 @@ The original front/back references of both existing Berserk tees and their
 current product masters were compared. No artwork was moved onto a model.
 `TODO/216_BLACK_SWORDSMAN_GRAPHIC_TEE.todo` keeps the exact local checks,
 publication boundary and appearance acceptance separate from frozen editions.
+
+**EXT-20261227-SWEATPANTS.** `src/sweatpants-data.ts`, `src/wardrobe.ts`,
+`src/outfit-image-coverage.ts`, `src/style-selection.ts` and
+`tests/sweatpants.test.ts`; isolated source based on `4d56eba`, 27 December.
+Separates the Bottoms filter, scoped recipe join, exact hem keys and
+board-only preview. Product fixtures establish supported behavior without
+establishing real ownership, worn fit, an authored apparel assessment or a
+new frozen book edition.

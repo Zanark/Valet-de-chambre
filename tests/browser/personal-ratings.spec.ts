@@ -3,6 +3,7 @@ import { fashionDirections } from '../../src/fashion';
 import { initialLife } from '../../src/life';
 import { outfitKey, wardrobe } from '../../src/wardrobe';
 import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
+import { isSweatpant } from '../../src/sweatpants-data';
 import { wardrobeCounts } from '../wardrobe-counts';
 import { readFile } from 'node:fs/promises';
 import { bounds, click, enter, expectPreviewNotes, openOptions, openStyle, screen, seedPrivateWardrobe, select, tool } from './viewport-helpers';
@@ -344,7 +345,8 @@ test('owned half-sleeve handoffs preserve legacy records and reload each saved h
     wardrobe.filter(item => item.model === 'short-sleeve').map(item =>
       expect.objectContaining({ id: item.id, size: null })));
   const owned = result.outfitChoices.filter((look: { outfit: { topId: string } }) => look.outfit.topId === 'charcoal-half-sleeve');
-  const supportedChoices = (wardrobeCounts.ordinaryBottoms + wardrobeCounts.carpenters) * 2;
+  const supportedChoices = (wardrobeCounts.ordinaryBottoms + wardrobeCounts.carpenters) * 2
+    + wardrobeCounts.sweatpantLooksWith('charcoal-half-sleeve');
   expect(owned).toHaveLength(supportedChoices);
   const reviewed = owned.filter((look: { outfit: { bottomId: string } }) => ['black-cargos', 'blue-jeans'].includes(look.outfit.bottomId));
   expect(reviewed).toHaveLength(4);
@@ -359,7 +361,15 @@ test('owned half-sleeve handoffs preserve legacy records and reload each saved h
     outfitKey({ ...tucked, bottomId: brownStraightJeansId }),
   ].sort());
   expect(unscored.every(look => look.fashionAssessment === null)).toBe(true);
-  expect(unpictured.filter(look => look.outfit.bottomId !== brownStraightJeansId)
+  const sweatpants = wardrobe.filter(isSweatpant).map(bottom => bottom.id);
+  const boardOnly = unpictured.filter(look => sweatpants.includes(look.outfit.bottomId));
+  expect(boardOnly.map(look => look.key).sort()).toEqual(sweatpants.flatMap(bottomId => [
+    outfitKey({ ...untucked, bottomId }), outfitKey({ ...tucked, bottomId }),
+  ]).sort());
+  for (const look of boardOnly) expect(look).toMatchObject({
+    template: null, modelPreview: { status: 'sweatpants-board-only' },
+  });
+  expect(unpictured.filter(look => look.outfit.bottomId !== brownStraightJeansId && !sweatpants.includes(look.outfit.bottomId))
     .every(look => look.fashionAssessment?.reference === false)).toBe(true);
   await page.getByRole('button', { name: 'Close export', exact: true }).click();
   await page.reload(); await enter(page); await page.locator('[data-nav=saved]').click();

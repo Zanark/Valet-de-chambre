@@ -134,15 +134,16 @@ if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {
   const traditional = read(resolve('src', 'traditional-wear-products.json')).garments;
   const businessCasual = read(resolve('src', 'business-casual-braces-products.json')).garments;
   const inventoryOnly = read(resolve('src', 'inventory-only-products.json')).garments;
+  const sweatpants = read(resolve('src', 'sweatpants-products.json')).garments;
   const shacket = read(resolve('public', 'editorial', 'garments', 'sources', 'olive-ribbed-shacket-supplied-20261227-v1.json'));
-  const all = [...graphic.garments, ...collared.garments, ...activeSolid, ...polo, ...traditional, ...businessCasual, shacket, ...inventoryOnly];
+  const all = [...graphic.garments, ...collared.garments, ...activeSolid, ...polo, ...traditional, ...businessCasual, shacket, ...inventoryOnly, ...sweatpants];
   const ids = target && !activate ? new Set(target.slice('--only='.length).split(',')) : undefined;
   const garments = activate ? activeSolid : ids ? all.filter(garment => ids.has(garment.id)) : all;
   if (!garments.length || ids && garments.length !== ids.size) throw new Error(`Unknown current garment: ${target}`);
   const files = registerCurrentProducts(root, garments, revisions.assets,
     new Set([...graphic.additions, ...(collared.additions ?? []), ...activeSolid.map(garment => garment.id),
       ...polo.map(garment => garment.id), ...traditional.map(garment => garment.id), ...businessCasual.map(garment => garment.id),
-      ...inventoryOnly.map(garment => garment.id)]));
+      ...inventoryOnly.map(garment => garment.id), ...sweatpants.map(garment => garment.id)]));
   if (activate) {
     const ending = revisionText.includes('\r\n') ? '\r\n' : '\n';
     writeFileSync(revisionPath, (JSON.stringify(revisions, null, 2) + '\n').replace(/\n/g, ending));

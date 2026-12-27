@@ -19,7 +19,7 @@ import { isLegacyAquaPair, isTraditionalTop, traditionalOverview, traditionalRec
 import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 
 export type GalleryOuter = 'charcoal' | 'light-olive' | 'cloud-white' | 'warm-sand' | 'navy-blue' | `owned-${string}`;
-export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers';
+export type TrouserKind = 'cargo' | 'jeans' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'sweatpants';
 
 export function isGalleryOuter(value: unknown): value is GalleryOuter {
   return typeof value === 'string' && (['charcoal', 'light-olive', 'cloud-white', 'warm-sand', 'navy-blue'].includes(value)
@@ -28,7 +28,7 @@ export function isGalleryOuter(value: unknown): value is GalleryOuter {
 
 export function trouserKind(bottomId: string): TrouserKind {
   const garment = getGarment(bottomId);
-  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger', 'pleated-jogger', 'carpenter-jeans', 'traditional-bottom', 'tailored-trousers'].includes(garment.model)) {
+  if (garment.category !== 'bottom' || !['cargo', 'jeans', 'cargo-jogger', 'pleated-jogger', 'carpenter-jeans', 'traditional-bottom', 'tailored-trousers', 'sweatpants'].includes(garment.model)) {
     throw new Error('Choose a known trouser type.');
   }
   return garment.model as TrouserKind;
@@ -76,6 +76,7 @@ export function fashionShirts(style: FashionDirection) {
 }
 
 export function fashionTrouserColours(style: FashionDirection, kind: TrouserKind) {
+  if (kind === 'sweatpants') return [];
   if (style.id === 'graphic-tees') return wardrobe.filter(g => g.model === kind && graphicTeeBottomAllowed(g));
   if (style.id === poloStyleId) return poloBottoms().filter(bottom => bottom.model === kind);
   if (style.id === traditionalStyleId) return wardrobe.filter(bottom => bottom.model === kind

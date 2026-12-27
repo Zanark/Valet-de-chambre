@@ -1,0 +1,19 @@
+# Add the navy wide-leg sweatpants
+
+Status: DONE
+Milestone: One navy wide-leg sweatpants record under Bottoms > Sweatpants.
+Dependencies: The exact supplied front reference, TODO235, and approved product and outfit assessment records.
+Purpose: Preserve the owner-chosen pair and make it combinable with a single eligible top, without inventing a Style preset.
+Tasks:
+- [x] Record one distinct cloth design and register the three hash-bound product rasters.
+- [x] Author the exact graphic-tee and ordinary oversized short-sleeve outfit scores, with no arbitrary fallback.
+- [x] Qualify the current product, board, and exact preview behavior on localhost.
+Acceptance criteria:
+- One owned card, no quantity badge, no inferred size, fibre, price, or back view.
+- The cutout retains the gathered waist, tipped drawcord and angled pockets; the backdrop, caption and cast shadow are absent.
+- One standalone graphic tee (untucked) or one eligible oversized half-sleeve tee (both hems). No layers, other top types, footwear, ratings assigned by AI, substitute model image or named Styles preset.
+Completion evidence: Both localhost widths verified the exact outlined hash. The current reviewed score and UI checks preserve the eligible ordered combinations and show no substitute worn image.
+Completion log:
+- 2026-12-27 - The owner supplied and separately requested this wide-leg drawstring pair.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/235

@@ -1,5 +1,6 @@
 import './style.css';
-import { wardrobe, garmentQuantity, isOutfitGarment, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { wardrobe, garmentQuantity, isOutfitGarment, getGarment, recommendations, describeOutfit, hasOutfitArtwork, outfitImage, outfitEditorialTitle, outfitKey, outfitLabel, outfitMode, outfitTuck, outfitUsesReference, outfitGarmentIds, outfitHasSweatpants, retiredCheckedOutfit, validOutfit, shortSleeveReference, type Category, type Mood, type Outfit } from './wardrobe';
+import { isSweatpant, sweatpantTopHems } from './sweatpants-data';
 import { blueIvoryCheckId } from './blue-ivory-check';
 import { poloStyleId } from './polo-data';
 import { isTraditionalTop, silverGrayDupattaId, traditionalStyleId } from './traditional-wear-data';
@@ -114,6 +115,7 @@ const hasSleeveOptions = (outfit: Outfit): outfit is Outfit & { outerId: string 
   outfit.outerId === blueIvoryCheckId || outfit.outerId === oliveCheckStyle.garment.id;
 
 function styleMatchesOutfit(style: FashionDirection, outfit: Outfit): boolean {
+  if (outfitHasSweatpants(outfit)) return false;
   if (style.id === 'graphic-tees') return isGraphicTeeSelection(outfit);
   if (graphicTeeIds.has(outfit.topId)) return false;
   const standalone = standaloneCosplayFor(outfit.topId);
@@ -227,7 +229,8 @@ app.innerHTML = `
               <aside class="selection-rail" aria-labelledby="selection-title"><header><p class="eyebrow" id="selection-label">ON THE MODEL</p><h3 id="selection-title" tabindex="-1">The pieces.</h3><p id="selection-count"></p></header><div class="selected-look" id="selected-look" role="region" aria-label="Selected garment gallery" tabindex="0"></div><div class="selection-actions"><button id="selection-clear" class="secondary-button">Clear all</button><button id="selection-restore" class="secondary-button" hidden>Back to look</button></div></aside>
               <div class="cover-sheet">
                 <div class="studio-scene" id="look-scene">${studioLayers}<div class="look-photo" id="look-photo"></div><div class="combination-empty" id="combination-empty" hidden><div><p class="eyebrow">YOUR NEXT COMBINATION</p><div id="selection-board" class="selection-board"></div><h3 id="combination-empty-title"></h3><p id="combination-empty-message"></p><p id="combination-rating-status" hidden></p><div class="combination-review-actions"><button id="review-combination" class="secondary-button" hidden>Rate this combination</button><button id="export-combination" class="primary-button" hidden>Export combination request &darr;</button></div><p class="combination-export-note" id="combination-export-note" hidden>Piece details and this combination's rating for an agent, not automatic image generation. Nothing is uploaded.</p><p id="combination-export-status" role="status" hidden></p></div></div></div>
-                <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2></div><button id="save-look" class="save-heart" type="button" aria-label="Save outfit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.7 12.4C-1 7.6 5.7 1.1 10.1 5.5L12 7.4l1.9-1.9c4.4-4.4 11.1 2.1 6.4 6.9Z"/></svg><span>Save</span></button><div id="combine-cosplay-hem-control" class="preview-hem-control" hidden><select id="combine-cosplay-hem" aria-label="Outfit hem"><option value="untucked">Untucked</option><option value="tucked">Tucked (optional)</option></select></div></div>
+                <div class="outfit-caption" role="group" aria-label="Outfit scores and caption"><div id="look-rating"></div><div class="cover-caption"><h2 id="current-title"></h2></div><button id="save-look" class="save-heart" type="button" aria-label="Save outfit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5 3.7 12.4C-1 7.6 5.7 1.1 10.1 5.5L12 7.4l1.9-1.9c4.4-4.4 11.1 2.1 6.4 6.9Z"/></svg><span>Save</span></button><div id="combine-cosplay-hem-control" class="preview-hem-control" hidden><select id="combine-cosplay-hem" aria-label="Outfit hem"><option value="untucked">Untucked</option><option value="tucked">Tucked (optional)</option></select></div>
+                <div id="combine-sweatpants-hem-control" class="preview-hem-control" hidden><select id="combine-sweatpants-hem" aria-label="Outfit hem"><option value="untucked">Untucked</option><option value="tucked">Tucked</option></select></div></div>
               </div>
               <aside class="garment-looks" aria-labelledby="garment-looks-title">
                 <header><p class="eyebrow">YOUR PIECES, EVERY POSSIBILITY</p><h3 id="garment-looks-title">Looks with this piece.</h3>
@@ -431,7 +434,7 @@ function renderGarments(resetScroll = false): void {
 
 function matchingSelection(ids: string[], look: Outfit, exact = false): Outfit | undefined {
   const match = matchCollection(ids, look);
-  return exact && match && outfitKey(match) !== outfitKey(look) ? undefined : match;
+  return exact && match && (!validOutfit(look) || outfitKey(match) !== outfitKey(look)) ? undefined : match;
 }
 
 function currentCollectionMatch(): Outfit | undefined {
@@ -460,7 +463,7 @@ function renderSelectedPieces(): void {
   }).join('') : '<p class="selection-empty">Your chosen pieces will appear here.</p>';
   gallery.scrollTop = scrollTop;
   document.querySelector('#selection-label')!.textContent = collectionSelection === undefined
-    ? ['polo', 'traditional'].includes(outfitMode(look)) && !hasOutfitArtwork(look) ? 'GARMENT REFERENCES' : 'ON THE MODEL'
+    ? (outfitHasSweatpants(look) || ['polo', 'traditional'].includes(outfitMode(look))) && !hasOutfitArtwork(look) ? 'GARMENT REFERENCES' : 'ON THE MODEL'
     : 'YOUR SELECTION';
   document.querySelector('#selection-count')!.textContent = `${ids.length} ${ids.length === 1 ? 'piece' : 'pieces'}`;
   document.querySelector<HTMLButtonElement>('#selection-clear')!.disabled = ids.length === 0;
@@ -474,6 +477,7 @@ function garmentLookConstraints(): string[] {
   return exploredGarment ? [exploredGarment] : ids;
 }
 
+let garmentLookBoardPhotos = new Map<string, string | undefined>();
 function renderGarmentLooks(): void {
   const gallery = document.querySelector<HTMLElement>('#garment-looks-list')!;
   const ids = garmentLookConstraints();
@@ -485,24 +489,34 @@ function renderGarmentLooks(): void {
     ? `All looks containing ${getGarment(exploredGarment).name}`
     : 'All looks containing every selected owned piece');
   gallery.dataset.exploredGarment = exploredGarment;
-  if (gallery.dataset.constraintKey !== constraintKey) {
+  const photoChanged = [...garmentLookBoardPhotos].some(([id, photo]) => tools?.photoFor(id) !== photo);
+  if (gallery.dataset.constraintKey !== constraintKey || photoChanged) {
     const looks = garmentLooks(ids);
+    garmentLookBoardPhotos = new Map();
     count.textContent = ids.length
       ? `${looks.length} looks / ${looks.filter(hasOutfitArtwork).length} with editorials · ${exploredGarment ? `Focused on ${getGarment(exploredGarment).name}` : `All ${ids.length} owned ${ids.length === 1 ? 'piece' : 'pieces'}`}`
       : 'No owned pieces selected. Add a garment from Collection to see its looks.';
     gallery.innerHTML = looks.length ? looks.map(look => {
-      const style = fashionDirections.find(style => styleMatchesOutfit(style, look))!;
+      const sweatpants = outfitHasSweatpants(look);
+      const style = sweatpants ? undefined : fashionDirections.find(style => styleMatchesOutfit(style, look));
+      const editorial = hasOutfitArtwork(look);
+      const recipe = editorial ? undefined : boardForOutfit(look)!;
+      const picture = editorial
+        ? photograph(outfitImage(look), `Fictional outfit: ${outfitLabel(look)}`, 'loading="lazy" width="600" height="800"')
+        : sweatpants ? outfitBoard(recipe!, id => {
+          const photo = tools?.photoFor(id);
+          garmentLookBoardPhotos.set(id, photo);
+          return photo;
+        }, true) : outfitQuickLook(recipe!);
       return `<div class="garment-look-entry"><button class="garment-look" data-garment-look="${outfitKey(look)}" data-look-image="${outfitImage(look)}" aria-pressed="false">
-        <span class="garment-look-art">${hasOutfitArtwork(look)
-          ? photograph(outfitImage(look), `Fictional outfit: ${outfitLabel(look)}`, 'loading="lazy" width="600" height="800"')
-          : outfitQuickLook(boardForOutfit(look)!)}</span>
-        <span class="garment-look-copy"><small>${style.name}</small><strong>${outfitEditorialTitle(look)}</strong><span>${outfitLabel(look)}</span><em>View look &rarr;</em></span>
+        <span class="garment-look-art">${picture}</span>
+        <span class="garment-look-copy"><small>${sweatpants ? 'Manual combination' : style?.name ?? 'Owned combination'}</small><strong>${outfitEditorialTitle(look)}</strong><span>${outfitLabel(look)}</span><em>View look &rarr;</em></span>
       </button>${scoreDetailsButton(look)}</div>`;
     }).join('') : `<p class="selection-empty">${ids.length
       ? 'No supported looks contain all these pieces together. Click one listed piece to explore it, or remove a piece to broaden the results.'
       : 'Choose owned garments in Collection. Their supported looks will appear here automatically.'}</p>`;
+    if (gallery.dataset.constraintKey !== constraintKey) gallery.scrollTop = 0;
     gallery.dataset.constraintKey = constraintKey;
-    gallery.scrollTop = 0;
   }
   const active = requestedLook ?? (collectionSelection === undefined || currentCollectionMatch()
     ? preferences.outfit : undefined);
@@ -544,6 +558,7 @@ function renderUncataloguedSelection(): void {
   const complete = count >= 2;
   const recipe = requestedLook ? boardForOutfit(requestedLook) : outfitBoardRecipes().find(recipe =>
     recipe.garmentIds.length === count && recipe.garmentIds.every(id => collectionSelection!.includes(id)));
+  const unsupportedSweatpants = !recipe && collectionSelection!.some(id => isSweatpant(getGarment(id)));
   const unsupportedJoggers = !recipe && collectionSelection!.some(id => getGarment(id).model === 'cargo-jogger');
   const unsupportedPolo = !recipe && collectionSelection!.some(id => getGarment(id).model === 'polo-shirt');
   const unsupportedTraditional = !recipe && collectionSelection!.some(id => isTraditionalTop(id) || getGarment(id).model === 'traditional-bottom' || id === silverGrayDupattaId);
@@ -574,19 +589,23 @@ function renderUncataloguedSelection(): void {
   document.querySelector<HTMLButtonElement>('#save-look')!.disabled = true;
   document.querySelector<HTMLElement>('#save-look')!.hidden = true;
   document.querySelector<HTMLElement>('#combination-empty')!.hidden = false;
-  document.querySelector('#combination-empty-title')!.textContent = complete ? 'Not in the catalogue. Yet.' : count ? 'Add another piece.' : 'Start with a piece.';
-  document.querySelector('#combination-empty-message')!.textContent = complete
+  document.querySelector('#combination-empty-title')!.textContent = complete
+    ? unsupportedSweatpants ? 'Not a supported combination.' : 'Not in the catalogue. Yet.'
+    : count ? 'Add another piece.' : 'Start with a piece.';
+  document.querySelector('#combination-empty-message')!.textContent = unsupportedSweatpants
+    ? 'Choose one standalone graphic tee or an eligible oversized half-sleeve tee with these sweatpants. Remove any extra pieces; layers and accessories are not supported.'
+    : complete
     ? unsupportedPolo ? 'Choose one oversized polo with straight-fit jeans or pleated joggers, tucked or untucked. Cargo, carpenter jeans and layers are outside this style.'
     : unsupportedTraditional ? 'Choose a traditional top and its specified bottom. The Silver-Gray Dupatta is optional with kurtas only.'
     : incompleteBracesSet ? 'For this Business Casual look, choose all four pieces: the mint shirt, checked tie, black suspenders and charcoal tailored trousers.'
     : unsupportedJoggers ? 'These cargo joggers support Hoodie Fever or Sweatshirts, untucked and without layers. Other tops are outside the supported styles: no template or assessment is invented. Your selected pieces and older private outfits are preserved; export a request to propose another style.'
     : recipe ? 'No dedicated editorial preview for this exact selection.' : 'No compatible colour template exists for these pieces.'
     : 'Open Collection and choose the pieces you want together. Existing combinations will show their model image here.';
-  document.querySelector<HTMLElement>('#export-combination')!.hidden = !complete;
-  document.querySelector<HTMLElement>('#combination-export-note')!.hidden = !complete;
+  document.querySelector<HTMLElement>('#export-combination')!.hidden = !complete || unsupportedSweatpants;
+  document.querySelector<HTMLElement>('#combination-export-note')!.hidden = !complete || unsupportedSweatpants;
   renderOutfitTemplates(document.querySelector('#selection-board')!);
   document.querySelector('#collection-status')!.textContent = complete
-    ? `${count} pieces selected. No exact catalogue combination yet. Export the request from The look.`
+    ? `${count} pieces selected. ${unsupportedSweatpants ? 'No supported sweatpants combination.' : 'No exact catalogue combination yet. Export the request from The look.'}`
     : `${count} ${count === 1 ? 'piece' : 'pieces'} selected. Choose more pieces; select again to remove.`;
 }
 
@@ -610,7 +629,7 @@ function renderRecommendation(): void {
 function renderOutfit(): void {
   if (collectionSelection === undefined && !hasOutfitArtwork(preferences.outfit) && !preferences.outfit.outerId
     && !['hoodie', 'sweatshirt', 'mandarin', 'colored-shirts', 'polo', 'traditional'].includes(outfitMode(preferences.outfit)) && preferences.outfit.bottomId !== cargoDenim.id
-    && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(preferences.outfit.bottomId).model)) {
+    && !outfitHasSweatpants(preferences.outfit) && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(preferences.outfit.bottomId).model)) {
     collectionSelection = ownedPieces(preferences.outfit);
     requestedLook = preferences.outfit;
   }
@@ -618,6 +637,7 @@ function renderOutfit(): void {
   document.querySelector<HTMLElement>('#combination-export-status')!.hidden = true;
   document.querySelector<HTMLElement>('#save-look')!.hidden = false;
   document.querySelector<HTMLElement>('#combine-cosplay-hem-control')!.hidden = true;
+  document.querySelector<HTMLElement>('#combine-sweatpants-hem-control')!.hidden = true;
   renderSelectedPieces();
   if (collectionSelection !== undefined && !currentCollectionMatch()) {
     renderUncataloguedSelection();
@@ -632,6 +652,10 @@ function renderOutfit(): void {
   const hemRecipe = cosplayLookFor(look.outerId);
   document.querySelector<HTMLElement>('#combine-cosplay-hem-control')!.hidden = !hemRecipe || cosplayHems(hemRecipe).length < 2;
   document.querySelector<HTMLSelectElement>('#combine-cosplay-hem')!.value = outfitTuck(look) ?? 'untucked';
+  if (outfitHasSweatpants(look) && sweatpantTopHems(getGarment(look.topId)).length > 1) {
+    document.querySelector<HTMLElement>('#combine-sweatpants-hem-control')!.hidden = false;
+    document.querySelector<HTMLSelectElement>('#combine-sweatpants-hem')!.value = outfitTuck(look)!;
+  }
   const mode = outfitMode(look);
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = look.topId === shortSleeveReference.id;
   document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
@@ -669,7 +693,7 @@ function renderOutfit(): void {
 const bottomGroupNames: Record<TrouserKind, string> = {
   cargo: 'Cargo jeans', jeans: 'Plain denim', 'cargo-jogger': 'Cargo joggers',
   'pleated-jogger': 'Pleated joggers', 'carpenter-jeans': 'Carpenter jeans', 'traditional-bottom': 'Traditional bottoms',
-  'tailored-trousers': 'Tailored trousers',
+  'tailored-trousers': 'Tailored trousers', sweatpants: 'Sweatpants',
 };
 
 function renderStyle(style: FashionDirection, active: Outfit | undefined): void {
@@ -814,7 +838,8 @@ function renderSaved(): void {
     const look = variants.find(variant => variant.id === savedVariants.get(key)) ?? variants[0];
     const recipe = boardForOutfit(look);
     const picture = hasOutfitArtwork(look) ? photograph(outfitImage(look), outfitLabel(look), 'loading="lazy"')
-      : recipe ? outfitQuickLook(recipe) : '<span class="style-preview-pending">Editorial preview not created</span>';
+      : recipe ? outfitHasSweatpants(look) ? outfitBoard(recipe, id => tools?.photoFor(id), true) : outfitQuickLook(recipe)
+      : '<span class="style-preview-pending">Editorial preview not created</span>';
     const title = describeOutfit(look).title.replace(/[&<>"]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]!);
     const variant = variants.length > 1 ? `<select class="saved-variant" data-saved-variant="${key}" aria-label="Saved styling variant">${variants.map(option => {
       const hem = outfitTuck(option);
@@ -1005,6 +1030,13 @@ app.addEventListener('change', event => {
     const outfit = { ...(requestedLook ?? preferences.outfit), tuck: select.value };
     if (!validOutfit(outfit)) throw new Error('Choose an allowed hem for the selected named cosplay.');
     wear(outfit);
+    return;
+  }
+  if (select.id === 'combine-sweatpants-hem') {
+    const outfit = { ...(requestedLook ?? preferences.outfit), tuck: select.value };
+    if (!outfitHasSweatpants(outfit) || !validOutfit(outfit)) throw new Error('Choose an allowed hem for this sweatpants combination.');
+    if (collectionSelection) selectCollection(collectionSelection, outfit);
+    else wear(outfit);
     return;
   }
   if (select.dataset.savedVariant) {

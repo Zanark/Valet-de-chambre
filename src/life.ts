@@ -1,4 +1,4 @@
-import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfitCombinations, outfitGarmentIds, outfitKey, outfitMode, outfitTuck, outfitUsesReference, outfitWardrobe, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
+import { describeOutfit, getGarment, hasOutfitArtwork, historicalGarments, outfitCombinations, outfitGarmentIds, outfitHasSweatpants, outfitKey, outfitMode, outfitTuck, outfitUsesReference, outfitWardrobe, recommendations, validOutfit, wardrobe, type Garment, type Mood, type Outfit, type Recommendation } from './wardrobe';
 import { businessCasualBracesRole } from './business-casual-braces-data';
 export { outfitKey } from './wardrobe';
 import { wardrobeInsights } from './wardrobe-insights';
@@ -117,7 +117,7 @@ export function rateOutfit(state: LifeState, outfit: Outfit, rating?: number): v
 }
 
 const pickIdentity = (look: Outfit): string => [...outfitGarmentIds(look), outfitTuck(look) ?? 'layered'].join('--');
-const ownedPickSupported = (look: Outfit) => !outfitUsesReference(look)
+const ownedPickSupported = (look: Outfit) => !outfitUsesReference(look) && !outfitHasSweatpants(look)
   && (hasOutfitArtwork(look) || ((getGarment(look.bottomId).model === 'carpenter-jeans'
     || getGarment(look.topId).model === 'graphic-tee'
     || wardrobe.some(g => g.model === 'graphic-tee' && look.shortSleeveColor === `owned-${g.id}`)

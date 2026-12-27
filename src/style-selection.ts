@@ -4,7 +4,7 @@ import { outfitCatalogue } from './outfit-catalogue';
 import { standaloneCosplayFor } from './standalone-cosplay';
 import { poloStyleId } from './polo-data';
 import { traditionalAccessory, traditionalStyleId } from './traditional-wear-data';
-import { getGarment, isCosplayOutfit, outfitKey, outfitMode, validOutfit, type Outfit } from './wardrobe';
+import { getGarment, isCosplayOutfit, outfitHasSweatpants, outfitKey, outfitMode, validOutfit, type Outfit } from './wardrobe';
 
 export const styleFamilies = fashionDirections.filter(style => !style.familyId);
 export type StyleField = 'top' | 'outer' | 'bottom' | 'hem' | 'accessory';
@@ -13,6 +13,7 @@ export type StyleLook = { outfit: Outfit; pieces: StylePieces };
 type Choice = StyleLook & { keys: readonly string[] };
 
 function styleIds(outfit: Outfit): string[] {
+  if (outfitHasSweatpants(outfit)) return [];
   const top = getGarment(outfit.topId);
   const bottom = getGarment(outfit.bottomId);
   const standalone = standaloneCosplayFor(outfit.topId);

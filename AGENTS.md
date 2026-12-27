@@ -51,6 +51,12 @@ of arm sleeves, knee sleeves, fitness gloves, socks or footwear counts as one un
 Footwear prices are per pair. A reference model's shoes do not establish ownership.
 Do not assign another design's picture to a claimed pair.
 
+Sweatpants are selectable Bottoms, not an inventory-only tab or a Styles
+preset. Combine one pair with one owned graphic tee (untucked) or one
+eligible oversized half-sleeve tee (both hems). No layers or accessories.
+Use exact product boards and clearly disclose missing construction-matched
+worn imagery. Do not substitute denim, cargo or pintuck trouser previews.
+
 Styles overview cards stay concise and consistent: name, short description
 and View variants. Keep construction/support/approximation explanations in
 the expanded options or relevant detail view, not long overview paragraphs.

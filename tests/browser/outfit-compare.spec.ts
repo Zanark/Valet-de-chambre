@@ -2,6 +2,8 @@ import { wardrobeCounts } from '../wardrobe-counts';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { wardrobe } from '../../src/wardrobe';
+import { graphicTeeBottomIds } from '../../src/graphic-tees-data';
+import { isSweatpant, sweatpantTopHems } from '../../src/sweatpants-data';
 import { bounds, click, enter, screen, select, setTheme, tool } from './viewport-helpers';
 
 for (const width of [1440, 390]) test(`Compare includes every Graphic Tee group and preserves honest unavailable previews at ${width}px`,
@@ -11,9 +13,10 @@ for (const width of [1440, 390]) test(`Compare includes every Graphic Tee group 
     await page.goto('./'); await enter(page);
     const previous = await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'));
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    const sweatpants = wardrobe.filter(isSweatpant).map(bottom => bottom.id);
     const expected = wardrobe.filter(garment => garment.model === 'graphic-tee').flatMap(top =>
-      wardrobe.filter(garment => garment.category === 'bottom' && !['traditional-bottom', 'tailored-trousers'].includes(garment.model))
-        .map(bottom => `${top.id}--${bottom.id}--untucked`));
+      [...graphicTeeBottomIds, ...(sweatpantTopHems(top).length ? sweatpants : [])]
+        .map(bottomId => `${top.id}--${bottomId}--untucked`));
     expect(await page.locator('#compare-left optgroup[label="Graphic Tees"] option').evaluateAll(options =>
       options.map(option => (option as HTMLOptionElement).value).sort())).toEqual(expected.sort());
     await expect(page.locator('#compare-left option')).toHaveCount(wardrobeCounts.groups);

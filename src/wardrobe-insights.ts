@@ -1,4 +1,4 @@
-import { describeOutfit, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, outfitUsesReference, outfitWardrobe, type Outfit } from './wardrobe';
+import { describeOutfit, outfitCombinations, outfitGarmentIds, outfitHasSweatpants, outfitKey, outfitTuck, outfitUsesReference, outfitWardrobe, type Outfit } from './wardrobe';
 
 export type WardrobeInsight = {
   look: Outfit;
@@ -10,6 +10,9 @@ export type WardrobeInsight = {
   affinity: number;
   editorialRank: number;
 };
+
+export const isAutomaticSuggestion = (entry: WardrobeInsight): boolean =>
+  !entry.excluded && !outfitHasSweatpants(entry.look);
 
 const ownedIds = new Set(outfitWardrobe.map(garment => garment.id));
 export const compositionIdentity = (look: Outfit): string =>
@@ -84,7 +87,7 @@ export function suggestedRotation(entries: readonly WardrobeInsight[], date: str
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(start.valueOf()) || start.toISOString().slice(0, 10) !== date) {
     throw new Error('Cannot prepare a rotation without a valid local date.');
   }
-  const remaining = entries.filter(entry => !entry.excluded);
+  const remaining = entries.filter(isAutomaticSuggestion);
   const deck: WardrobeInsight[] = [], recentTops: string[] = [];
   while (remaining.length) {
     const next = remaining.findIndex(candidate => !recentTops.slice(-2).includes(candidate.garmentIds[0]));
@@ -105,7 +108,7 @@ export function suggestedRotation(entries: readonly WardrobeInsight[], date: str
 }
 
 export function automaticCapsule(entries: readonly WardrobeInsight[]) {
-  const eligible = entries.filter(entry => !entry.excluded);
+  const eligible = entries.filter(isAutomaticSuggestion);
   const garments = new Set(eligible[0]?.garmentIds ?? []);
   const covered = (ids: ReadonlySet<string>) => eligible.filter(entry => entry.garmentIds.every(id => ids.has(id)));
   const combinations = (choices: readonly WardrobeInsight[]) => new Set(choices.map(entry => entry.garmentIds.join('--'))).size;

@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Wide legs, but not a new Style
+
+The four new sweatpants admit only the declared two-piece tee combinations.
+The exact garment board remains available without substituting a worn
+cargo or pintuck look. See `vdc-four-wide-legs-outside-styles`.
+
 ## 27 December 2026 - The four prints stayed on their own shirts
 
 The Unreal Engine, Lavender Chill Out, FAAAAAAH and Microsoft Hackathon

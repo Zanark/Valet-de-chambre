@@ -2044,6 +2044,54 @@
       "path": "editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-outlined.webp",
       "sha256": "cd3e5f11cf5920272459c14b8ebe7f43969818e56e14a06f1a8caa35c7460fbb"
     },
+    "garments/navy-wide-leg-sweatpants": {
+      "path": "editorial/garments/navy-wide-leg-sweatpants-v1/navy-wide-leg-sweatpants-opaque.webp",
+      "sha256": "a0d200b80eb75d36e0036dfd3adb177cd630b016a8706c949249d3744edd9f4e"
+    },
+    "garments/transparent/navy-wide-leg-sweatpants": {
+      "path": "editorial/garments/navy-wide-leg-sweatpants-v1/navy-wide-leg-sweatpants-transparent.webp",
+      "sha256": "fab90e5078b55701038eb527a487ec2b00092905c72296c5e61355aa157ef8ee"
+    },
+    "garments/outlined/navy-wide-leg-sweatpants": {
+      "path": "editorial/garments/navy-wide-leg-sweatpants-v1/navy-wide-leg-sweatpants-outlined.webp",
+      "sha256": "9f8416b946d57fe68c8a43341c8a309219bacde567e41e3c79d625284763ac05"
+    },
+    "garments/black-wide-leg-sweatpants": {
+      "path": "editorial/garments/black-wide-leg-sweatpants-v1/black-wide-leg-sweatpants-opaque.webp",
+      "sha256": "edf2bc515a47ac92586e2a7b6737a00080ebe426c24cf4a307dc980a34ab7309"
+    },
+    "garments/transparent/black-wide-leg-sweatpants": {
+      "path": "editorial/garments/black-wide-leg-sweatpants-v1/black-wide-leg-sweatpants-transparent.webp",
+      "sha256": "bf9ead2028ad5fedc065119b796d366dfe80f2fcbe2939b6b87e6e2619fc4ae8"
+    },
+    "garments/outlined/black-wide-leg-sweatpants": {
+      "path": "editorial/garments/black-wide-leg-sweatpants-v1/black-wide-leg-sweatpants-outlined.webp",
+      "sha256": "a18412fcf0696c5888370b1f1031a83142a666fff59d01c7116b438c4884a3f3"
+    },
+    "garments/light-grey-wide-leg-sweatpants": {
+      "path": "editorial/garments/light-grey-wide-leg-sweatpants-v1/light-grey-wide-leg-sweatpants-opaque.webp",
+      "sha256": "a0b049d74b19fe13a1b7cac7baace1e40d70b244e175f8972849077d537bdd61"
+    },
+    "garments/transparent/light-grey-wide-leg-sweatpants": {
+      "path": "editorial/garments/light-grey-wide-leg-sweatpants-v1/light-grey-wide-leg-sweatpants-transparent.webp",
+      "sha256": "b465e2d60414094b5b341f1008d0d9d4bc1d79c468cf48084dc6e6ec540aeb41"
+    },
+    "garments/outlined/light-grey-wide-leg-sweatpants": {
+      "path": "editorial/garments/light-grey-wide-leg-sweatpants-v1/light-grey-wide-leg-sweatpants-outlined.webp",
+      "sha256": "a1af31c0b24ac3abf7787c2a1a167bc367242d5ceb6b87e964e579f87575ae00"
+    },
+    "garments/olive-wide-leg-sweatpants": {
+      "path": "editorial/garments/olive-wide-leg-sweatpants-v1/olive-wide-leg-sweatpants-opaque.webp",
+      "sha256": "32094e2f19fe42cae63b8164ef3ca2b09e0636c0e90c2880daed92472efc0f89"
+    },
+    "garments/transparent/olive-wide-leg-sweatpants": {
+      "path": "editorial/garments/olive-wide-leg-sweatpants-v1/olive-wide-leg-sweatpants-transparent.webp",
+      "sha256": "02709e8e47df6f6337b54ad504f210118bb3388a0b5919c0710fbe9958b461d2"
+    },
+    "garments/outlined/olive-wide-leg-sweatpants": {
+      "path": "editorial/garments/olive-wide-leg-sweatpants-v1/olive-wide-leg-sweatpants-outlined.webp",
+      "sha256": "c5e0a8cbfa06cc86de16c5bbd3929fcc3199bfeb34745df858eacfa49b334433"
+    },
     "garments/black-high-top-sneakers": {
       "path": "editorial/garments/black-high-top-sneakers-v1/black-high-top-sneakers-opaque.webp",
       "sha256": "c4e9c1bbf75a34dc867168ea814999f03a0b09baac07b28890a3c68f1b3a16d7"

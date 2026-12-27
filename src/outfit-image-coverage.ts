@@ -3,7 +3,7 @@ import brandEdition from './editorial-brand.json' with { type: 'json' };
 import { editorialPath, editorialRevision } from './editorial-assets';
 import { fashionDirections, fashionOutfit } from './fashion';
 import { garmentImageName } from './garment-art';
-import { carpenterCombinations, coloredShirtCombinations, coloredShirtTops, cosplayCombinations, isCosplayOutfit, mandarinCombinations, mandarinTops, oliveCheckClosedCombinations, outfitEditorialTitle, poloCombinations, poloTops, traditionalCombinations } from './wardrobe';
+import { carpenterCombinations, coloredShirtCombinations, coloredShirtTops, cosplayCombinations, isCosplayOutfit, mandarinCombinations, mandarinTops, oliveCheckClosedCombinations, outfitEditorialTitle, poloCombinations, poloTops, sweatpantCombinations, traditionalCombinations } from './wardrobe';
 import oliveCheckStyle from './olive-check-style.json' with { type: 'json' };
 import { cosplayGarmentIds, cosplayLookFor } from './cosplay-data';
 import { standaloneCosplayFor, standaloneHems } from './standalone-cosplay';
@@ -20,6 +20,7 @@ import { traditionalPreviewMetadata } from './traditional-wear-templates';
 import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 import { suppliedWornReferenceFor } from './supplied-worn-photos';
 import { registeredShirtPreviewMetadata } from './registered-shirt-construction';
+import { isSweatpant, sweatpantPreviewLimits } from './sweatpants-data';
 import { getGarment, hasOutfitArtwork, hoodieCombinations, hoodieTops, outfitCombinations, outfitCoverImage, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, outfitWardrobe, shacketCombinations, sweatshirtCombinations, sweatshirtTops, wardrobe, type Outfit } from './wardrobe';
 
 type Hem = 'tucked' | 'untucked' | null;
@@ -53,6 +54,7 @@ export function outfitImageCoverage(includeRetired = false) {
     const braces = !!match && isBusinessCasualBracesOutfit(match.outfit);
     const supplied = !available && match ? suppliedWornReferenceFor(key) : undefined;
     const polo = garmentIds.length === 2 && poloProductFor(garmentIds[0]);
+    const sweatpants = isSweatpant(getGarment(garmentIds[garmentIds.length - 1]));
     const accessory = traditional && match && traditionalAccessory(match.outfit);
     const model = getGarment(garmentIds[0]).model;
     const construction: { outerId?: string; styling?: string } = standalone
@@ -67,6 +69,7 @@ export function outfitImageCoverage(includeRetired = false) {
       ? { styling: `Historical closed checked shirt / ${hem}; retired from current choices. Rejected model preview withdrawn; private records preserved.` }
       : braces ? { styling: businessCasualBraces.styling }
       : polo ? { styling: `Standalone oversized polo / ${hem}` }
+      : sweatpants ? { styling: `Standalone tee / ${hem}; sweatpants, no other pieces` }
       : traditional ? { styling: `Untucked traditional top with its specified bottom${accessory ? ' and Silver-Gray Dupatta' : ''}` }
       : garmentIds.length === 3 && getGarment(garmentIds[1]!).model === 'shacket'
       ? { outerId: garmentIds[1]!, styling: solidOversizedTee(garmentIds[0])
@@ -99,6 +102,10 @@ export function outfitImageCoverage(includeRetired = false) {
         width: supplied.photo.width, height: supplied.photo.height,
         image: imageReference(supplied.photo.name), garmentIds, hem,
         generatedImageFiles: 0, limits: supplied.limits,
+      } : sweatpants && !available ? {
+        status: 'sweatpants-board-only' as const, garmentIds, hem,
+        sourcePhoto: null, sourceSHA256: null, family: null,
+        generatedImageFiles: 0, limits: sweatpantPreviewLimits,
       } : graphicTeePreviewMetadata({ garmentIds, hem, images: available ? true : null })
         ?? registeredShirtPreviewMetadata({ garmentIds, hem, outfit: match?.outfit, images: available })
         ?? fullButtonCollaredPreviewMetadata({ garmentIds, hem, outfit: match?.outfit, images: available })
@@ -118,7 +125,7 @@ export function outfitImageCoverage(includeRetired = false) {
   };
   const tops = wardrobe.filter(g => g.category === 'top');
   const allBottoms = wardrobe.filter(g => g.category === 'bottom');
-  const bottoms = allBottoms.filter(g => !['cargo-jogger', 'carpenter-jeans', 'traditional-bottom', 'tailored-trousers'].includes(g.model));
+  const bottoms = allBottoms.filter(g => !isSweatpant(g) && !['cargo-jogger', 'carpenter-jeans', 'traditional-bottom', 'tailored-trousers'].includes(g.model));
   const longSleeves = tops.filter(g => g.model === 'long-sleeve');
   const halfSleeves = tops.filter(g => g.model === 'short-sleeve' && !cosplayGarmentIds.has(g.id));
   const combinations = [
@@ -142,6 +149,7 @@ export function outfitImageCoverage(includeRetired = false) {
       .map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...poloCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
     ...traditionalCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
+    ...sweatpantCombinations().map(outfit => entry(outfitGarmentIds(outfit), outfitTuck(outfit))),
   ];
   const covered = combinations.filter(item => item.images !== null);
   const groupedVariants = new Map<string, string[]>();
@@ -164,6 +172,7 @@ export function outfitImageCoverage(includeRetired = false) {
       'The ten smooth oversized tees may also be the tucked inner of an ordinary open shacket. The blue/ivory and olive/black checked shackets keep their separate full-sleeve inner rules, and no existing bottom scope changes.',
       'Installed mandarin-collar shirts have one standalone untucked variant per owned plain-denim, true cargo-denim, carpenter-jeans or pleated-jogger bottom; no cargo joggers, tucked versions or layers. Brown, black and dark-maroon button-through shirts and the olive popover use distinct honest construction bases. Registry descriptors alone do not install garments.',
       'Oversized Polo Shirts have tucked and untucked standalone variants with straight-fit jeans or pleated joggers only. Registered per-shirt and hem quick looks, supplied products and the golf style thumbnail are distinct references.',
+      'Sweatpants are a selectable Bottoms subtype, outside named Styles. Owned graphic tees stay untucked; eligible explicitly oversized half sleeves have both hems. Only the exact two-piece set is supported. Garment boards do not establish worn fit or replace a missing construction-matched model preview.',
       'Full-button Colored Shirts use their exact ordered denim and carpenter options and both hems. A registered shirt/hem template changes bottom colour only, and does not count as exact editorial coverage.',
       'Indian Traditional Wear uses specified untucked kurta and sherwani pairings. The Silver-Gray Dupatta is optional with kurtas only. Registered owner-supplied worn photos are unchanged and apply only to their exact ordered outfit. Other photographic bases, masks and accessory composites are approximate. The pink upper ensemble is one fixed selection. The Diwali thumbnail and garment boards are separate.',
       'Prospective owned layerings are included even when the current app cannot select them; this ledger does not add runtime support or recommend those combinations.',

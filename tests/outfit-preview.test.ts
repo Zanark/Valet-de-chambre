@@ -43,6 +43,13 @@ describe('main photographic preview selection', () => {
         expect(outfitQuickLook(recipe)).not.toContain('<canvas');
         continue;
       }
+      if (recipe.modelPreview?.status === 'sweatpants-board-only') {
+        expect(preview).toEqual({ kind: 'garment-board', recipe });
+        expect(photographicPreviewPending(recipe)).toBe(true);
+        expect(outfitQuickLook(recipe)).not.toContain('<canvas');
+        expect(() => photoTemplateFor(recipe)).toThrow('No construction-matched worn preview');
+        continue;
+      }
       expect(preview.kind, recipe.key).toBe('template');
       if (preview.kind !== 'template') throw new Error(recipe.key);
       expect(preview.recipe.key).toBe(recipe.key);

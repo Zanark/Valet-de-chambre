@@ -1,0 +1,20 @@
+# Add the Sweatpants pairing boundary
+
+Status: DONE
+Milestone: Sweatpants are selectable Bottoms for exact manual two-piece combinations, outside named Styles.
+Dependencies: Four separately reviewed product workstreams, exact tee compatibility and authored assessments.
+Purpose: Keep collection type, outfit eligibility, private key, product board and worn preview availability independent.
+Tasks:
+- [x] Add the dedicated Bottoms subtype and one two-piece recipe classifier for validation, Collection, boards and exports.
+- [x] Keep graphic tees untucked and ordinary oversized half sleeves in both hems, defaulting to untucked.
+- [x] Preserve old keys, hide these bottoms from Styles presets and show a product board rather than a different model outfit.
+- [x] Verify the actual four pants, the full admitted score set and regular preview readback.
+Acceptance criteria:
+- Only one confirmed graphic tee or an eligible explicitly oversized half sleeve may be worn with one pair.
+- Layers and accessories are rejected, with no invented dedicated editorial or automatic suggestion.
+- The inventory cards use four exact reviewed product assets. Other garment choices, old private ratings and outfit identities remain valid.
+Completion evidence: Final integrated localhost verified all four exact product cards; the catalogue has 204 added variants from 32 compatible tops. Old active/retired keys remain unchanged.
+Completion log:
+- 2026-12-27 - The owner requested one category task and four independent product tasks. The category belongs within Bottoms, not Athletic or a Style preset.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/234

@@ -1624,6 +1624,41 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdwro",
       "bodyHash": "c5c69d66133a4491b0f285e1a229989b414df315491f9b85f267ab01a93df99f",
       "status": "Done"
+    },
+    "235_SWEATPANTS_CATEGORY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/234",
+      "number": 234,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdxxE",
+      "bodyHash": "f724cfd4b0aca70675f112a99245b2d92cb511adc1b27a5cde4d1d19c1d13ff7",
+      "status": "Done"
+    },
+    "236_NAVY_WIDE_LEG_SWEATPANTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/235",
+      "number": 235,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdx0g",
+      "bodyHash": "339729ff90786190899aa92a785447b2e1dd05c45ba17fb0e7914cf1fb7c9eaf",
+      "status": "Done"
+    },
+    "237_BLACK_WIDE_LEG_SWEATPANTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/236",
+      "number": 236,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdx5A",
+      "bodyHash": "d98d702873ba1cf8a712daecac3b94fe9b36b1dcf2c0df90e99233e1f3a8eaf9",
+      "status": "Done"
+    },
+    "238_LIGHT_GREY_WIDE_LEG_SWEATPANTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/237",
+      "number": 237,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdx9I",
+      "bodyHash": "6a4e3294f8cc53a7525d71b56b2f7c8621b8dda6d4bf17940e7e200c96618913",
+      "status": "Done"
+    },
+    "239_OLIVE_WIDE_LEG_SWEATPANTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/238",
+      "number": 238,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdyA4",
+      "bodyHash": "d56b2b82dd3abde298e752f400174d986211c06f613f476d388768d8c83661b8",
+      "status": "Done"
     }
   },
   "project": {

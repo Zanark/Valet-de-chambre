@@ -1360,6 +1360,34 @@
       "width": 600,
       "height": 800,
       "sha256": "57469427febd8cf9e7c4c71df80a647da5a6054ab5ede71ce1bb52f104540e71"
+    },
+    {
+      "path": "../navy-wide-leg-sweatpants-v1/navy-wide-leg-sweatpants-transparent.webp",
+      "sha256": "fab90e5078b55701038eb527a487ec2b00092905c72296c5e61355aa157ef8ee",
+      "width": 960,
+      "height": 1280,
+      "method": "Lossless garment-only raster cutout derived locally from the supplied image; original source remains private."
+    },
+    {
+      "path": "../black-wide-leg-sweatpants-v1/black-wide-leg-sweatpants-transparent.webp",
+      "sha256": "bf9ead2028ad5fedc065119b796d366dfe80f2fcbe2939b6b87e6e2619fc4ae8",
+      "width": 1024,
+      "height": 1536,
+      "method": "Lossless garment-only raster cutout derived locally from the supplied image; original source remains private."
+    },
+    {
+      "path": "../light-grey-wide-leg-sweatpants-v1/light-grey-wide-leg-sweatpants-transparent.webp",
+      "sha256": "b465e2d60414094b5b341f1008d0d9d4bc1d79c468cf48084dc6e6ec540aeb41",
+      "width": 960,
+      "height": 1280,
+      "method": "Lossless garment-only raster cutout derived locally from the supplied image; original source remains private."
+    },
+    {
+      "path": "../olive-wide-leg-sweatpants-v1/olive-wide-leg-sweatpants-transparent.webp",
+      "sha256": "02709e8e47df6f6337b54ad504f210118bb3388a0b5919c0710fbe9958b461d2",
+      "width": 960,
+      "height": 1280,
+      "method": "Lossless garment-only raster cutout derived locally from the supplied image; original source remains private."
     }
   ],
   "garments": [
@@ -6035,6 +6063,106 @@
         "sha256": "d59fec636dfe673fd85ef66a2012359ef7c04f7e497d722e9206d90825bb5d3f",
         "panel": "front"
       }
+    },
+    {
+      "id": "navy-wide-leg-sweatpants",
+      "name": "Navy wide-leg sweatpants",
+      "revision": "navy-wide-leg-sweatpants-v1",
+      "layout": "front-only",
+      "ownerSupplied": true,
+      "sourceSHA256": "fab90e5078b55701038eb527a487ec2b00092905c72296c5e61355aa157ef8ee",
+      "inputReference": {
+        "sha256": "48b5085c64a88faf77011dcd24536d5384aa5817b1f76ed51ab60c4690c1c252",
+        "width": 1024,
+        "height": 1536,
+        "kind": "Owner-supplied front garment reference; original remains private"
+      },
+      "crop": {
+        "left": 32,
+        "top": 95,
+        "right": 992,
+        "bottom": 1375
+      },
+      "method": "Direct native-pixel cutout of the supplied front image, without resizing, recolouring or generation. Local edge matting and hem chroma separation remove the background and contact shadow; solid garment RGB is unchanged. Opaque is the cutout on flat #f3f2ef. Outlined adds only an antialiased white contour underneath, tapered inside the open leg gap. All three are single-frame, lossless WebP.",
+      "visibleMetadata": {
+        "colour": "Deep navy; approximate source swatch #1a243a, not a calibrated dye match.",
+        "cut": "Wide legs with open, uncuffed, double-stitched hems.",
+        "waistband": "Gathered elastic-style waistband and a tied matching drawcord with light metal-looking tips.",
+        "pocketOpenings": "Two slanted front pocket openings.",
+        "fabricAppearance": "Matte knit appearance with natural drape and gathering.",
+        "size": null,
+        "fibreComposition": null,
+        "limitations": "Front view only. Rear construction, sizing, fibre and worn fit are not established."
+      },
+      "limits": "Front garment reference only. Size, fibre, actual fit and the unseen back are unknown.",
+      "path": "../navy-wide-leg-sweatpants-v1/navy-wide-leg-sweatpants-transparent.webp",
+      "sha256": "fab90e5078b55701038eb527a487ec2b00092905c72296c5e61355aa157ef8ee",
+      "width": 960,
+      "height": 1280,
+      "source": "../navy-wide-leg-sweatpants-v1/navy-wide-leg-sweatpants-transparent.webp"
+    },
+    {
+      "id": "black-wide-leg-sweatpants",
+      "revision": "black-wide-leg-sweatpants-v1",
+      "layout": "front-only",
+      "sourceSHA256": "bf9ead2028ad5fedc065119b796d366dfe80f2fcbe2939b6b87e6e2619fc4ae8",
+      "inputReference": {
+        "sha256": "8a7dbeea77c7b2a1787a76713a087557420ada13cd288a58a43888965ad1d4b1",
+        "width": 1024,
+        "height": 1536,
+        "kind": "Owner-supplied front garment reference; original remains private"
+      },
+      "method": "Native-size local matte of the exact supplied front raster; no resizing, regeneration or recolouring. The original backdrop, caption and cast shadow are removed. A clean white field supplies the opaque edition; the alpha cutout and shadow-free white sticker share the same garment pixels. The wide open stitched hems, elastic waist, pale-tipped drawcord, dark fabric texture and open leg gap are retained.",
+      "limits": "Front-only reference from the supplied image. The white edge is a presentation treatment, not piping. Fibre, size and fit are not established. Visual review of this edition is not owner approval.",
+      "path": "../black-wide-leg-sweatpants-v1/black-wide-leg-sweatpants-transparent.webp",
+      "sha256": "bf9ead2028ad5fedc065119b796d366dfe80f2fcbe2939b6b87e6e2619fc4ae8",
+      "width": 1024,
+      "height": 1536,
+      "source": "../black-wide-leg-sweatpants-v1/black-wide-leg-sweatpants-transparent.webp"
+    },
+    {
+      "id": "light-grey-wide-leg-sweatpants",
+      "revision": "light-grey-wide-leg-sweatpants-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied front product raster; original kept private",
+        "sha256": "c1ee6ce6faac657cb33581c994899d5c7ddb3e9581b8b8d3dca9d3c05ba913fd",
+        "width": 1024,
+        "height": 1536,
+        "workingCropPx": {
+          "left": 32,
+          "top": 91,
+          "rightExclusive": 992,
+          "bottomExclusive": 1371
+        }
+      },
+      "method": "Native 1:1 local extraction. Warm-backdrop chroma and localized luminance edges resolve the pale heather silhouette and exclude the caption, backdrop and cast shadow. The open leg gap, elastic waist, tied drawcord and both full stitched hems are retained. Only fractional edge samples are decontaminated; opaque garment RGB is unchanged. The opaque edition is composited on flat #f3f2ef. The outlined edition adds a separate feathered white contour, tapered at the crotch, without a drop shadow. All three are still lossless WebPs.",
+      "limits": "Supplied front reference only; rear construction, fibre, size, actual fit and calibrated colour are not established. The white rim is display styling, not fabric or trim. Public paths describe a candidate revision; no public files were written.",
+      "path": "../light-grey-wide-leg-sweatpants-v1/light-grey-wide-leg-sweatpants-transparent.webp",
+      "sha256": "b465e2d60414094b5b341f1008d0d9d4bc1d79c468cf48084dc6e6ec540aeb41",
+      "width": 960,
+      "height": 1280,
+      "source": "../light-grey-wide-leg-sweatpants-v1/light-grey-wide-leg-sweatpants-transparent.webp",
+      "sourceSHA256": "b465e2d60414094b5b341f1008d0d9d4bc1d79c468cf48084dc6e6ec540aeb41"
+    },
+    {
+      "id": "olive-wide-leg-sweatpants",
+      "revision": "olive-wide-leg-sweatpants-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied front garment reference",
+        "sha256": "30f6668cd031931d6e5a60528e4bc65ef3cf759c010376a3e6edf69d50076a76",
+        "width": 1024,
+        "height": 1536
+      },
+      "method": "Local 1:1 extraction from the supplied reference. Fully opaque fabric pixels are unchanged. Boundary-only matte recovery removes the caption, backdrop and cast shadow; the opaque edition uses a new uniform warm-neutral background. The smooth shadow-free sticker border follows the outside silhouette and tapers at the narrow leg opening. All three are still lossless WebPs.",
+      "limits": "Front-only reference. Size, fibre, actual fit and rear construction are not established. The white rim is a display treatment, not garment trim. Agent visual review does not imply owner approval.",
+      "path": "../olive-wide-leg-sweatpants-v1/olive-wide-leg-sweatpants-transparent.webp",
+      "sha256": "02709e8e47df6f6337b54ad504f210118bb3388a0b5919c0710fbe9958b461d2",
+      "width": 960,
+      "height": 1280,
+      "source": "../olive-wide-leg-sweatpants-v1/olive-wide-leg-sweatpants-transparent.webp",
+      "sourceSHA256": "02709e8e47df6f6337b54ad504f210118bb3388a0b5919c0710fbe9958b461d2"
     }
   ],
   "visualReview": {

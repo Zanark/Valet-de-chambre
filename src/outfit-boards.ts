@@ -1,7 +1,7 @@
 import { editorialAsset } from './editorial-assets';
 import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
-import { getGarment, outfitGarmentIds, outfitTuck, outfitUsesInventoryOnlyPiece, validOutfit, type Outfit } from './wardrobe';
+import { getGarment, outfitGarmentIds, outfitHasSweatpants, outfitTuck, outfitUsesInventoryOnlyPiece, validOutfit, type Outfit } from './wardrobe';
 import { catalogueImageCoverage, garmentOnlyPreview, outfitCatalogue, outfitComposition, suppliedWornPreview } from './outfit-catalogue';
 import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 import { businessCasualBracesRole } from './business-casual-braces-data';
@@ -15,7 +15,7 @@ let historicalRecipesByKey: Map<string, OutfitBoardRecipe> | undefined;
 export function outfitBoardRecipes(): OutfitBoardRecipe[] { return recipes; }
 
 export function boardForOutfit(outfit: Outfit): OutfitBoardRecipe | undefined {
-  if (outfitUsesInventoryOnlyPiece(outfit)) return undefined;
+  if (outfitUsesInventoryOnlyPiece(outfit) || outfitHasSweatpants(outfit) && !validOutfit(outfit)) return undefined;
   const ids = outfitGarmentIds(outfit);
   const key = `${ids.join('--')}--${outfitTuck(outfit) ?? 'layered'}`;
   const recipe = recipesByKey.get(key) ?? (historicalRecipesByKey ??=
@@ -142,7 +142,7 @@ export class OutfitBoards {
     const product = garmentOnlyPreview(this.selected);
     const supplied = suppliedWornPreview(this.selected);
     this.root.querySelector('#board-score')!.innerHTML = scoreDetailsButton(this.selected.outfit, { recipeKey: this.selected.key, boardOnly: Boolean(product) });
-    this.root.querySelector('#board-detail')!.innerHTML = product ? outfitBoard(this.selected, this.photoFor)
+    this.root.querySelector('#board-detail')!.innerHTML = product ? `${outfitBoard(this.selected, this.photoFor)}${product.status === 'sweatpants-board-only' ? '<p role="status">Model preview unavailable.</p>' : ''}`
       : `<div class="combination-visuals">${outfitQuickLook(this.selected)}<div>${outfitBoard(this.selected, this.photoFor)}</div></div>`;
     this.root.querySelector('#board-preview-label')!.textContent = this.selected.images
       ? 'MODEL EDITORIAL + GARMENT REFERENCES / NOT A TRY-ON'

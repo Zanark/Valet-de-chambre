@@ -8,7 +8,7 @@ import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } f
 import { captureFormDrafts } from './preferences-export';
 import { colourContexts, colourGuideView, type ColourContext } from './colour-guide';
 import { boardForOutfit, outfitBoard } from './outfit-boards';
-import { automaticCapsule, compositionIdentity, suggestedRotation, wardrobeInsights, type WardrobeInsight } from './wardrobe-insights';
+import { automaticCapsule, compositionIdentity, isAutomaticSuggestion, suggestedRotation, wardrobeInsights, type WardrobeInsight } from './wardrobe-insights';
 import './tools.css';
 import { mergeSpending, spendingEntry, spendingFromExport, tagSpending } from './spending';
 import { spendingView } from './spending-ui';
@@ -335,7 +335,7 @@ export class WardrobeTools {
     if (this.tab === 'combinations') return this.combinations();
     if (this.tab === 'board') return `${this.intro('Your current outfit, clearly.', 'A photographic arrangement of the selected owned pieces, including every layer. This is not an on-body try-on. Browse or rate looks; no board names or logging required.')}<section class="automatic-board">${this.look(this.current())}</section>`;
     if (!this.ratingsReadable) return `${this.intro('Your saved ratings need attention.', 'Personalised suggestions are paused because your ratings could not be read safely. Reload or use Backup & restore; existing records have not been replaced.')}`;
-    const entries = wardrobeInsights(this.effectiveRatings()), eligible = entries.filter(entry => !entry.excluded);
+    const entries = wardrobeInsights(this.effectiveRatings()), eligible = entries.filter(isAutomaticSuggestion);
     const rated = entries.filter(entry => entry.rating !== undefined);
     if (this.tab === 'daily') return `${this.intro('Good outfits. No homework.', `Ready from your owned clothes${rated.length ? ` and ${rated.length} rated styling combinations` : ', even before your first rating'}. Your 4-5-star looks lead; 3-star looks remain eligible, followed by tentative discoveries. Rate an outfit whenever you feel like it. No weather, wear or laundry forms.`)}
       <section class="tool-results" aria-label="For you results">${this.cards(eligible)}</section>`;

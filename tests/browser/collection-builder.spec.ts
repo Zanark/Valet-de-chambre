@@ -217,7 +217,9 @@ test('garment look rail browses independently and opens an exact layered outfit 
   await expect(page.locator('#look-photo img')).toHaveAttribute('src', image!);
   await explorePiece(page, 'charcoal-half-sleeve');
   const list = page.locator('#garment-looks-list');
-  await expect(list.locator('[data-garment-look]')).toHaveCount(wardrobeCounts.unrestrictedOuterLooks);
+  await expect(list.locator('[data-garment-look]')).toHaveCount(
+    wardrobeCounts.unrestrictedOuterLooks + wardrobeCounts.sweatpantLooksWith('charcoal-half-sleeve'),
+  );
   await expect(list.locator('[data-garment-look="charcoal-half-sleeve--olive-cargos--tucked"]')).toHaveCount(1);
   const layered = list.locator('[data-garment-look="sand-tee--black-cargos--charcoal"]');
   await layered.scrollIntoViewIfNeeded();

@@ -761,6 +761,21 @@ can keep the suggestion request running.
 the contributor change rather than trusting the existing black/denim branch?
 [Attempt, then compare.](#ch02-a02)
 
+## Extend a catalogue without widening a cross-product
+
+A selectable bottom does not automatically pair with all tops. For
+Sweatpants, validation checks the owned bottom model before the generic
+branches. A single eligibility helper then admits an owned graphic tee for
+untucked only, or an explicitly oversized half sleeve for either hem. Both
+the private identity list and the board list add that finite scope separately.
+One graphic and two eligible ordinary tees therefore give three groups and
+five variants for one sweatpant, regardless of how many long sleeves are
+owned. No prospective layered row should appear. A tucked variant changes
+the styling key, not the garment group. A missing worn photograph changes
+neither; both hems can use the same two garment-only pictures. See
+[the integration contract](../../OUTFIT-COLOUR-TEMPLATES.md#sweatpants-exact-pieces-without-a-borrowed-model)
+and source `EXT-20261227-SWEATPANTS`.
+
 ## Answers and design principles
 
 <a id="ch02-a01"></a>

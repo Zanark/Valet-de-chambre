@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v287-four-graphic-tee-fronts",
+  "edition": "v288-sweatpants-manual-choice",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T12:09:44.512+05:30",
+  "cutoff": "2026-12-27T12:23:15+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-wide-leg-sweatpants",
+      "path": "TODO/235_SWEATPANTS_CATEGORY.todo",
+      "description": "The owned navy, black, light grey and olive pairs and the exact two-piece compatibility boundary."
+    },
     {
       "id": "owned-black-high-top-sneakers",
       "path": "TODO/241_BLACK_HIGH_TOP_SNEAKERS.todo",
@@ -1446,6 +1451,13 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "owned-wide-leg-sweatpants",
+      "locator": "Explicit no-Styles rule and product-only preview dependency",
+      "entryIds": [
+        "vdc-four-wide-legs-outside-styles"
+      ]
+    },
     {
       "sourceId": "owned-black-high-top-sneakers",
       "locator": "Separate owned material facts and styled-key comparison",
@@ -3763,6 +3775,27 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-four-wide-legs-outside-styles",
+      "when": "2026-12-27T12:23:15+05:30",
+      "heading": "Wide legs, but not a new Style",
+      "paragraphs": [
+        "The owner brought four wide-leg pairs and made one rule more important than their colours: choose a graphic tee or an oversized half sleeve, not a Style preset. Starting from the ordinary bottoms generator would have pulled in full sleeves, open jackets and layers. Taking only the declared two-piece set made the restrictions apply to selection, boards, private saves and exported requests as well as the visible picker.",
+        "Each supplied product kept its own waist, drawcord, legs and hems. Colour did not prove fit. For the actual new outfit, the garment board gives both exact products and supports separate hem keys. No existing photographic base was a construction match for these pants, so the preview states the limit instead of colouring a photographed cargo or pintuck trouser."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-wide-leg-sweatpants",
+          "locator": "Distinct products, only licensed two-piece combinations and unchanged historical identities"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "Four exact product registrations and the base set of 188 assessed tee-and-sweatpants variants passed compiled local scope checks."
+        }
+      ]
+    },
     {
       "id": "vdc-unreal-engine-front-reference",
       "when": "2026-12-27T12:09:44.512+05:30",

@@ -71,7 +71,8 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean, required: boolean) 
   const correctedReviews: Record<string, { points: number[]; note: string }> = oliveMandarinColourReview.reviews;
   const corrected = outfit.topId === oliveMandarinColourReview.garmentId && ![deepBlackJeansId, 'deep-black-carpenter-jeans'].includes(outfit.bottomId) ? correctedReviews[outfit.bottomId] : undefined;
   const authored = corrected ? { ...oliveMandarinColourReview.edition, ...corrected } : onboarded?.compositions[key]?.assessment;
-  if ((onboarded || outfit.outerId !== undefined || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) {
+  if ((onboarded || getGarment(outfit.bottomId).model === 'sweatpants' || outfit.outerId !== undefined
+    || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) {
     if (required) throw new Error('The onboarded garment needs an exact authored assessment.');
     return null;
   }

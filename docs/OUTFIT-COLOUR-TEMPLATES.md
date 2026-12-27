@@ -275,6 +275,52 @@ reported visibly without replacing garment photographs with drawings.
 `scripts/prepare-photo-templates.py` prepares only approved public-source
 mask derivatives and the source registry.
 
+## Sweatpants: exact pieces without a borrowed model
+
+**Collection > Bottoms > Sweatpants** is an owned, selectable subtype. Clear
+the current draft if needed and select one sweatpant and one qualifying tee.
+The look defaults to untucked when first assembled. Only an eligible ordinary
+oversized half sleeve offers a tucked choice in The look; a graphic tee
+always stays untucked. These are styling instructions, not simulated drape.
+Opening a board or using Compare preserves the exact ordered tee and bottom.
+There is no Sweatpants preset and no addition to any existing Styles picker.
+
+The pinned category source has the charcoal, olive, white, warm sand and
+dusky blue half sleeves, the Deep-black waffle and Maroon smooth additions,
+and the 12 solid/ringer registry entries. These 19 products have explicit
+oversized half-sleeve descriptions. A general short-sleeve model, a name,
+the print alone, a size or a visual impression is not evidence of an oversized
+cut. New ordinary `top` / `short-sleeve` entries opt in with `oversizedCut: true`
+only when their reviewed facts establish that cut. Owned `top` / `graphic-tee`
+entries qualify independently of whether size or oversizing is known. Named
+costume tees, historical references, full sleeves, Athletic, Footwear, Others,
+extra tops, outers and accessories are excluded.
+
+For each registered `bottom` / `sweatpants` entry, `sweatpantCombinations(id)`
+gives the exact assessment keys via `outfitKey`. `top--bottom` is untucked
+(`tuck: 'untucked'` is equivalent); `top--bottom--tucked` is the optional second
+variant. Both belong to the same ordered garment group. The derived counts per
+bottom are `graphic + oversized` groups and `graphic + 2 × oversized`
+styling variants. No preset, historical alias or prospective layer is added.
+Black Swordsman is a separate owned graphic tee on later source; it adds one
+untucked identity per installed sweatpant without changing its original recipes.
+
+Register each reviewed product as a `SweatpantEntry` in `src/sweatpants-data.ts`
+(the existing `onboardedEntries` spread owns installation). Attach finite
+`OnboardedEntry['compositions']` by that exact key to the bottom entry; use a
+held rank and use the apparel facts and actual hem, not a copied top assessment.
+The live board and both exports reuse the garment image path/revision, with
+private photo overrides remaining local. Missing scores remain pending.
+
+No registered base matches the sweatpants construction: generic half-sleeve
+templates have denim/cargo geometry; the ringer path and Graphic Tees
+photographs retain other trouser bases; Hoodie Fever and the Pleated Joggers
+also have different silhouettes. No such picture is substituted. Until an
+exact image or a separately qualified construction-specific base exists, the
+preview status is `sweatpants-board-only` with no template source or model
+bytes. The same saved personal-rating and separate production-authority gate
+still applies to any future dedicated editorial.
+
 ## Keep export and the prospective3/5 gate
 
 Cosplay adds four fixed-graphic named bases rather than recolouring one
