@@ -1678,15 +1678,15 @@
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/242",
       "number": 242,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVhpv8",
-      "bodyHash": "911165dd8d0ef3f673e145f6f5cd5ffe1b88a9e3e1d9e4fa6afab5b3a3608a15",
-      "status": "In Progress"
+      "bodyHash": "4f1e1a56ec70048fd55b2ad5e23c8cede046d7bedae629fe4b4bb51e963a5789",
+      "status": "Done"
     },
     "245_WARDROBE_IN_ROTATION_README.todo": {
       "issue": "https://github.com/Zanark/Valet-de-chambre/issues/243",
       "number": 243,
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVhp0c",
-      "bodyHash": "ba904e31cad3d535ac7de7df1045b4a52e647cc954d2f6cb447825662b4c8f98",
-      "status": "In Progress"
+      "bodyHash": "b23e6745e092d16d53a1c67b2ed7477dcc0d5b8b7fe5cee21acd7e37db59a26b",
+      "status": "Done"
     }
   },
   "project": {

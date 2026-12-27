@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v294-three-more-copies-in-rotation",
+  "edition": "v295-in-rotation-reaches-pages",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T18:32:20+05:30",
+  "cutoff": "2026-12-27T19:44:48+05:30",
   "scopeNote": "Living source records the three quantity corrections and In Rotation README, the inventory-only shelves, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "in-rotation-full-website",
+      "path": "docs/CURRENT-RELEASE.md",
+      "description": "Exact release failure and follow-up, successful Pages deployment and live count readback."
+    },
     {
       "id": "owned-anthracite-beige-black-copies",
       "path": "TODO/244_OWNED_TEE_AND_JOGGER_QUANTITIES.todo",
@@ -1491,6 +1496,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "in-rotation-full-website",
+      "locator": "27 December: the three corrected quantities reached Pages",
+      "entryIds": ["vdc-in-rotation-reaches-pages"],
+      "note": "Include the earlier Tools timeout, unchanged scope of the separated tests, successful deployment, and verification of what the public site actually shows."
+    },
     {
       "sourceId": "owned-anthracite-beige-black-copies",
       "locator": "The three stock adjustments and unchanged unit prices",
@@ -3869,6 +3880,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-in-rotation-reaches-pages",
+      "when": "2026-12-27T19:44:48+05:30",
+      "heading": "Three screens were sharing one clock",
+      "paragraphs": [
+        "The fresh README was on GitHub and both copies were visible on each corrected card, but the first full Website run stopped before its deployment. One test visited three small screen sizes and both themes in thirty seconds. It had finished just under the limit before; this time the clock ran out while it was reaching Colour guide.",
+        "Giving each screen size its own case kept the image, keyboard and layout checks instead of dropping one to make the run green. The next run counted 627 passing browser cases. On the resulting public site, desktop and phone could still see the same three cards, now backed by the full release. The unit prices had not moved; counting the extra copies added INR 2,647."
+      ],
+      "evidence": [
+        {"sourceId": "in-rotation-full-website", "locator": "First Website timeout, exact test reports, Pages deployment 8882397849 and live Spending readback"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The full-suite Pages release verifies the corrected copies and weights all three prices by their owned quantities."}
+      ]
+    },
     {
       "id": "vdc-three-more-copies-in-rotation",
       "when": "2026-12-27T18:32:20+05:30",

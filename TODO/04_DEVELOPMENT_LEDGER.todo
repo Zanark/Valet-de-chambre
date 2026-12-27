@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-27 - TODO244/245 delivered: Website 52117431341 passed 309 domain and all 627 functional Chromium cases. Pages deployment 8882397849 and full-suite source `acbc3a3` were verified live at desktop and phone sizes. All three two-copy badges and per-item prices were visible, with INR 126,801.00 recorded. The five reviewed README images and README match GitHub. All 1,843 release-worktree image copies were re-pruned, with four immutable fallback routes confirmed and the two existing previews unchanged.
+
 - 2026-12-27 - TODO244 Website follow-up: run 52112723120 at `c1d9b03` passed build, validation, 309 domain tests and 624 of 625 hosted browser cases. The unchanged automatic Tools case grouped three viewport sizes and both themes in one 30-second deadline; the prior release finished it in 27.7 seconds, this run timed out, and the isolated retry took 26.9 seconds. Split by viewport, preserving both themes, image decodes, disclosures, keyboard checks and the existing per-case limit. The three quantity changes and reviewed README bytes are unchanged.
 
 - 2026-12-27 - TODO244/245: Set the Anthracite grey solid tee and the Beige and Black cargo joggers to two each on their existing IDs. Build, 309 domain tests and five scoped Edge cases passed. The existing unit prices now contribute INR 5,294 from the six copies instead of INR 2,647 from three. Five new README pages passed native and contact-sheet review; the Black Kurta and Silver-Gray Dupatta retain their exact existing reference. GitHub and Pages verification are separate.

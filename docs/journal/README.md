@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Three screens were sharing one clock
+
+The first Website run ran out of time in Tools. The second gave each
+viewport its own case with the same checks, then verifiably delivered the
+new counts. See `vdc-in-rotation-reaches-pages`.
+
 ## 27 December 2026 - The clothes had not changed; the count had
 
 Three existing designs now represent six garments. One price per garment

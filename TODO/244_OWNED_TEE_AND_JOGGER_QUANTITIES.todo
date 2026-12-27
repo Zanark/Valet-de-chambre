@@ -1,16 +1,19 @@
 # Set the Anthracite tee and two cargo joggers to two copies each
 
-Status: IN_PROGRESS
-Milestone: One existing card and two owned copies for each of three designs.
+Status: DONE
+Milestone: Three one-card/two-copy updates verified on the full Website deployment.
 Dependencies: The existing garment records, quantity map, and published per-item prices.
 Purpose: Correct the number of garments owned without adding outfit or rating identities.
 Tasks:
 - [x] Set the Anthracite grey solid oversized tee, Pale beige cargo joggers and Black cargo joggers to exactly two.
 - [x] Check the one-card badges and per-item price labels in a disposable browser.
-- [ ] Verify the three counts and Spending on the deployed Website release.
+- [x] Verify the three counts and Spending on the deployed site.
+- [x] Verify the full Website follow-through and final image custody.
 Acceptance criteria: Each design has one card with two copies; all existing prices, product images, garment IDs and outfit keys remain unchanged. The second copies add INR 2,647 to recorded Spending at the current unit prices.
-Completion evidence: The production build, 309 domain tests and five scoped Edge cases passed. The exact three badges and unit-price labels are verified, each synthetic tag independently counts both copies, and the Spending import still checks the ten-copy total. The public price configuration and all existing site image paths are unchanged.
+Completion evidence: The production build, 309 domain tests and five scoped Edge cases passed. Each synthetic tag independently counts both copies, and the Spending import still checks the ten-copy total. Website 52117431341 passed 309 domain and all 627 browser cases, then deployed exact source `acbc3a305bcb13b2724687f64848fe5e64b032fb`. Live desktop and phone checked the three two-copy badges, unchanged unit prices and INR 126,801.00. All 1,843 published raster mirrors were verified and re-pruned only in the isolated checkout. The [release record](../docs/CURRENT-RELEASE.md) preserves the initial Tools timeout and successful follow-up.
 Completion log:
+- 2026-12-27 - Pages deployment 8882397849 succeeded. The actual full-suite site and all three counts agree with the qualified build; both pre-existing preview listeners stay up.
+- 2026-12-27 - Compared the exact deployed `c1d9b03` site and its bundled app. Both viewports showed two copies for each design. The first full Website run stopped at the existing small-screen Tools deadline; all three split viewport checks passed locally without a longer deadline. The follow-up contains no change to the wardrobe or README images.
 - 2026-12-27 - The owner asked for two total copies of the solid Anthracite tee and each of the Beige and Black cargo joggers, plus publication and deployment.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/242

@@ -1,15 +1,16 @@
 # Refresh the README with the In Rotation issue
 
-Status: IN_PROGRESS
+Status: DONE
 Milestone: Five newly composed dark magazine pages, including the Black Kurta and Silver-Gray Dupatta.
 Dependencies: Existing public Traditional Wear photographs, exact Collection rasters, and a disposable capture of the corrected wardrobe build.
 Purpose: Show the current wardrobe, its garment boards, and its copy-aware inventory without implying a personal fit or exposing browser data.
 Tasks:
 - [x] Render and review all five new pages and record exact input and output hashes.
-- [ ] Publish the image-only README and verify the actual GitHub image bytes.
+- [x] Publish the image-only README and verify the actual GitHub image bytes.
 Acceptance criteria: Five distinct new images, the exact Black Kurta and Silver-Gray Dupatta reference, readable captions, complete faces and shoes in both reference photographs, and no captured private data.
-Completion evidence: The final 556,728 bytes in five 900 by 1350 WebP images were reviewed at native and contact-sheet scale. The [review and manifests](../docs/readme/20261227-in-rotation/REVIEW.md) record the exact hashes, unchanged reference photography, and privacy-safe captures. GitHub publication is tracked separately.
+Completion evidence: The final 556,728 bytes in five 900 by 1350 WebP images were reviewed at native and contact-sheet scale. The [review and manifests](../docs/readme/20261227-in-rotation/REVIEW.md) record the exact hashes, unchanged reference photography, and privacy-safe captures. The public README and all five image responses match commit `c1d9b0308c2c0bc37fc25b56fd8638d46601e95e` byte for byte.
 Completion log:
+- 2026-12-27 - Pushed In Rotation to main. The served cover, four inside spreads and README matched the reviewed commit.
 - 2026-12-27 - The owner requested fresh README images and a push. The prior Black Kurta with dupatta requirement is retained.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/243

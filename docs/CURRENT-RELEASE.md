@@ -1,5 +1,33 @@
 # Current release and historical README qualification
 
+## 27 December: the three corrected quantities reached Pages
+
+The public release receipt names `acbc3a305bcb13b2724687f64848fe5e64b032fb`
+at `full-suite`. [Website 52117431341](https://github.com/Zanark/Valet-de-chambre/actions/runs/52117431341)
+passed validation, build, 309 domain tests and all 627 functional Chromium
+cases in eight independently checked reports, with no skips, retries or
+failures. Its [Pages deployment](https://github.com/Zanark/Valet-de-chambre/actions/runs/52117431341/job/161166088444)
+completed successfully as deployment 8882397849 at 14:14:48 UTC.
+
+Disposable desktop and phone Edge checked that the existing Anthracite
+tee, Beige cargo joggers and Black cargo joggers each show two copies.
+The unchanged unit prices now contribute INR 2,647 more, bringing
+Spending to 276 owned pieces, 168 recorded costs and INR 126,801.00 in
+clean storage. Public JS and CSS match the isolated build exactly; the
+entry differs only by line endings. All 1,843 public rasters matched
+Git and CORS on the same source's first live receipt. After the final
+local checks, those exact working copies were absent in the isolated
+release checkout and four immutable redirect chains passed. No existing
+owner preview was changed.
+
+The earlier minimal deployment at `c1d9b03` carried the same app and README.
+Its [Website run 52112723120](https://github.com/Zanark/Valet-de-chambre/actions/runs/52112723120)
+passed 309 domain tests and 624 of 625 functional browser cases, but the
+original Tools journey hit its 30-second limit and that run did not deploy.
+All three viewport cases in the follow-up keep both themes, the original
+assertions and the same per-case deadline. The [In Rotation README](readme/20261227-in-rotation/REVIEW.md)
+and its five new images match their GitHub source.
+
 ## 27 December: the expanded wardrobe passed Website and deployed
 
 **https://zanark.github.io/Valet-de-chambre/** serves the `full-suite`
