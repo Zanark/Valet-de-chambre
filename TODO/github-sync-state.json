@@ -1400,6 +1400,34 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVbtVU",
       "bodyHash": "53f864b8a5aa9477700e271ce09ffc5198096a64ec87258c132f1bd1257fa430",
       "status": "Done"
+    },
+    "204_FOUR_ADDITIONAL_OTHERS_SHORTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/202",
+      "number": 202,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVb3Yo",
+      "bodyHash": "c780bd264df15aadb992c1c239732a4cfd7c62c1b5e8dcfe37d382251b6ae818",
+      "status": "Done"
+    },
+    "205_ATHLETIC_QUARTER_ZIP_JERSEYS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/203",
+      "number": 203,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVb3eo",
+      "bodyHash": "a16eee9ac609a0784aa34f879290b2aefe70873a441edc3b887ccd0eb1a3a6af",
+      "status": "Done"
+    },
+    "206_BEWAKOOF_ATHLETIC_JOGGERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/204",
+      "number": 204,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVb3ic",
+      "bodyHash": "2f7ba835c507743d98a8d9671c150feae2d4f3d3e6d9dc47b5226e8e7be3bd22",
+      "status": "Done"
+    },
+    "208_NEON_GREEN_ATHLETIC_JERSEY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/206",
+      "number": 206,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVcBZc",
+      "bodyHash": "da655b223125437eb92577013698f312f8c6504ead05b1b0146819efdc51b5fc",
+      "status": "Done"
     }
   },
   "project": {

@@ -1,0 +1,19 @@
+# Add the two Bewakoof joggers to Athletic
+
+Status: DONE
+Milestone: The brown and blue Bewakoof joggers are separate inventory-only designs under Athletic.
+Dependencies: The two supplied worn references, garment-only product review and the Athletic inventory boundary.
+Purpose: Record the two joggers without changing the existing styled cargo joggers, trousers or saved outfit keys.
+Tasks:
+- [x] Add one owned record per named colour under Athletic > Joggers.
+- [x] Integrate two independently reviewed garment-only stickers made from the supplied references.
+- [x] Verify both exact routes on the regular localhost before the trigger-only source push.
+Acceptance criteria:
+- The brown and blue joggers each appear once, with no count badge, price or shopping link.
+- The product image shows the joggers only. The pictured pockets, cuffs and drawstrings remain recognizable without people, footwear or scenery.
+- Existing cargo and pleated joggers remain unchanged. The two Athletic records do not enter All pieces, outfit selection, previews, ratings or Fashion Scoring.
+Completion evidence: Both 600 x 800 product stickers and their source editions were hash-verified and registered. Native and card reviews confirm the visible construction without hands or shoes. The receipts distinguish bounded same-photo hip and cuff repairs from photographed fabric. Both card routes pass on the compiled build and regular preview without changing existing outfit keys.
+Completion log:
+- 2026-12-27 - The owner supplied separate Bewakoof brown and blue references and explicitly placed both in Athletic.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/204

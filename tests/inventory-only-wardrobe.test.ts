@@ -20,6 +20,7 @@ const jersey = [
 ] as const;
 const shorts = [
   ['navy-adidas-shorts', 1], ['lilac-relaxed-shorts', 1], ['white-waffle-texture-shorts', 1],
+  ['white-athletic-shorts', 1], ['black-active-shorts', 1], ['navy-jersey-shorts', 1], ['heather-grey-shorts', 1],
 ] as const;
 const socks = [
   ['grey-striped-ankle-socks', 1], ['navy-blue-ankle-socks', 1], ['black-adidas-ankle-socks', 3],
@@ -47,6 +48,11 @@ const athletic = [
   ['black-knee-sleeves', 'knee-sleeves', 1],
   ['blue-black-fitness-gloves', 'fitness-gloves', 1],
   ['green-emblem-wrist-support-band', 'wrist-support', 1],
+  ['grey-melange-quarter-zip-jersey', 'quarter-zip-jerseys', 1],
+  ['ochre-yellow-quarter-zip-jersey', 'quarter-zip-jerseys', 1],
+  ['bewakoof-brown-athletic-joggers', 'athletic-joggers', 1],
+  ['bewakoof-blue-athletic-joggers', 'athletic-joggers', 1],
+  ['neon-green-athletic-jersey', 'athletic-short-sleeves', 1],
 ] as const;
 const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks, ...crewSocks,
   ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
@@ -82,6 +88,7 @@ describe('Inventory-only Collection', () => {
   it('records sport gear only in Athletic and counts each pictured pair as one unit', () => {
     const gear = wardrobe.filter(g => matchesCollection(g, 'athletic', 'all'));
     expect(gear.map(g => [g.id, garmentCollectionType(g), garmentQuantity(g.id)])).toEqual(athletic);
+    expect(matchesCollection(getGarment('brown-cargo-joggers'), 'bottom', 'cargo-joggers')).toBe(true);
     for (const item of gear) {
       for (const tab of ['all', 'top', 'bottom', 'accessory', 'other'] as const) {
         expect(matchesCollection(item, tab, 'all')).toBe(false);
@@ -161,7 +168,7 @@ describe('Inventory-only Collection', () => {
     expect(summary.groups.find(group => group.id === 'boxer-shorts'))
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'casual-shorts'))
-      .toMatchObject({ owned: 3, recorded: 0, unknown: 3, totalPaise: 0 });
+      .toMatchObject({ owned: 7, recorded: 0, unknown: 7, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'ankle-socks'))
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'full-length-socks'))

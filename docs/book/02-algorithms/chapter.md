@@ -558,6 +558,13 @@ wrap are views of one item, not three or four new purchases. The product
 receipt explains what was visible, while the inventory records the count
 and does not guess any price. [S295]
 
+Garment descriptions do not choose the tab. The four additional shorts are
+in Others, even the design labelled athletic; the two Bewakoof joggers are
+in Athletic, not among styled cargo joggers. The quarter-zips and neon tee
+also stay in Athletic. Their type controls help you find them without
+introducing a recipe. A label shown in the neon jersey photo remains image
+detail unless the owner confirms the actual size. [S296, S297, S298, S300]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

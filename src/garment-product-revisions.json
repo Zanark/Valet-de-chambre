@@ -1631,6 +1631,114 @@
     "garments/outlined/green-emblem-wrist-support-band": {
       "path": "editorial/garments/athletic-wrist-band-v1/green-emblem-wrist-support-band-outlined.webp",
       "sha256": "d47be12ad01f87f2bb794260a30439712a7d5773c04c52c7e7a204b9fa79ddea"
+    },
+    "garments/white-athletic-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/white-athletic-shorts-opaque.webp",
+      "sha256": "bceb95b1753071f55032302b83800216b0f8a86906c5b4eeb914f28300bfd474"
+    },
+    "garments/transparent/white-athletic-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/white-athletic-shorts-transparent.webp",
+      "sha256": "5b5a71454054e712a76122dba57e509a2e25195b723144b2f4fbc7f81e045e72"
+    },
+    "garments/outlined/white-athletic-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/white-athletic-shorts-outlined.webp",
+      "sha256": "da953c7fe6342907d78586450b91d1ea7682d56274f5ab4942393453172a7546"
+    },
+    "garments/black-active-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/black-active-shorts-opaque.webp",
+      "sha256": "1dc2cc17724cd19840f854bfb91a6549e0cc77cd2c2bc5426685fa971325e97b"
+    },
+    "garments/transparent/black-active-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/black-active-shorts-transparent.webp",
+      "sha256": "e423ef48d7cf07397f7103460e1689017626012415fa350ef7db8bf010662e7d"
+    },
+    "garments/outlined/black-active-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/black-active-shorts-outlined.webp",
+      "sha256": "ca93836540c8c1ebbc6f8a5b4296c4782e5e3eca389556a4c2e0953ecf9781de"
+    },
+    "garments/navy-jersey-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/navy-jersey-shorts-opaque.webp",
+      "sha256": "ccce47d914903daf349de71a79ab7e853cf1642036006aa8183a437ed6b78fe7"
+    },
+    "garments/transparent/navy-jersey-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/navy-jersey-shorts-transparent.webp",
+      "sha256": "d1908581d1685ed22ca7d88753b464b5c4af22dc4917b52f6b2766ea47ac5669"
+    },
+    "garments/outlined/navy-jersey-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/navy-jersey-shorts-outlined.webp",
+      "sha256": "b01e1d22dcdba0509fc6ce1b907bc163b0d41718428a1f2425519700c3a73aaf"
+    },
+    "garments/heather-grey-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/heather-grey-shorts-opaque.webp",
+      "sha256": "bacd1e14d71facc26cc531fb3763f2c07353dacfc01e16e23d854d861be34aef"
+    },
+    "garments/transparent/heather-grey-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/heather-grey-shorts-transparent.webp",
+      "sha256": "d66882d8d8a83269522cf4bc5990ceca7769b36a34c1d3297e7f7addcfce3298"
+    },
+    "garments/outlined/heather-grey-shorts": {
+      "path": "editorial/garments/additional-shorts-v1/heather-grey-shorts-outlined.webp",
+      "sha256": "d15e23cc3e0c2d5a81cfc6a00ec1352cabab37caa45f6404a08d86d8f3aafc63"
+    },
+    "garments/grey-melange-quarter-zip-jersey": {
+      "path": "editorial/garments/athletic-quarter-zip-jerseys-v1/grey-melange-quarter-zip-jersey-opaque.webp",
+      "sha256": "67e6867281c0991a5dad32d28322c8efd2e61269ea01538c3d91299734c8bf85"
+    },
+    "garments/transparent/grey-melange-quarter-zip-jersey": {
+      "path": "editorial/garments/athletic-quarter-zip-jerseys-v1/grey-melange-quarter-zip-jersey-transparent.webp",
+      "sha256": "0bb6ba4010e224df6271b47df4003f98aaf4a1dcd2d7c88b82261958fb6e2bcd"
+    },
+    "garments/outlined/grey-melange-quarter-zip-jersey": {
+      "path": "editorial/garments/athletic-quarter-zip-jerseys-v1/grey-melange-quarter-zip-jersey-outlined.webp",
+      "sha256": "633b186049fd0dc10fa49573a9ed00666c95fef53c0a0a64d750001df4fc54d3"
+    },
+    "garments/ochre-yellow-quarter-zip-jersey": {
+      "path": "editorial/garments/athletic-quarter-zip-jerseys-v1/ochre-yellow-quarter-zip-jersey-opaque.webp",
+      "sha256": "35eeb74db5450c6b18b5840310537127312a71826b0acc96d9758f9c0792ac7a"
+    },
+    "garments/transparent/ochre-yellow-quarter-zip-jersey": {
+      "path": "editorial/garments/athletic-quarter-zip-jerseys-v1/ochre-yellow-quarter-zip-jersey-transparent.webp",
+      "sha256": "35482832320d43d29dc07f2c8fabbacc009566c4cf861f0ce27c1eba967d84e0"
+    },
+    "garments/outlined/ochre-yellow-quarter-zip-jersey": {
+      "path": "editorial/garments/athletic-quarter-zip-jerseys-v1/ochre-yellow-quarter-zip-jersey-outlined.webp",
+      "sha256": "70c96391f96c6b6e42b13aa63ec3117a7db2c9e5cbf11503512513c84a501180"
+    },
+    "garments/bewakoof-brown-athletic-joggers": {
+      "path": "editorial/garments/bewakoof-athletic-joggers-v1/bewakoof-brown-athletic-joggers.webp",
+      "sha256": "a18591869f3a4a0e39939fcf74492f1260a3af008d87b183ca21fbe38e15c523"
+    },
+    "garments/transparent/bewakoof-brown-athletic-joggers": {
+      "path": "editorial/garments/bewakoof-athletic-joggers-v1/bewakoof-brown-athletic-joggers-transparent.webp",
+      "sha256": "12729569ac5ad740622228d791249e83ba9bf35bfa52119bdc4d9087bd7e89e1"
+    },
+    "garments/outlined/bewakoof-brown-athletic-joggers": {
+      "path": "editorial/garments/bewakoof-athletic-joggers-v1/bewakoof-brown-athletic-joggers-outlined.webp",
+      "sha256": "ee165c127d6eae5213e560e14e03c9117e50799c72c81254da511b6a34543aae"
+    },
+    "garments/bewakoof-blue-athletic-joggers": {
+      "path": "editorial/garments/bewakoof-athletic-joggers-v1/bewakoof-blue-athletic-joggers.webp",
+      "sha256": "984252dd751bf23d024cc8298759f8b4699a24b568388f95b2db6ff85c7c54e5"
+    },
+    "garments/transparent/bewakoof-blue-athletic-joggers": {
+      "path": "editorial/garments/bewakoof-athletic-joggers-v1/bewakoof-blue-athletic-joggers-transparent.webp",
+      "sha256": "93a5191398ec76c2bcac011a7927bffa283576ad2f61c22a5217cb2a96a26dce"
+    },
+    "garments/outlined/bewakoof-blue-athletic-joggers": {
+      "path": "editorial/garments/bewakoof-athletic-joggers-v1/bewakoof-blue-athletic-joggers-outlined.webp",
+      "sha256": "576973c00e0d67a935e825bb7a2a9231612cf1065398f70d2129b73e3380ce96"
+    },
+    "garments/neon-green-athletic-jersey": {
+      "path": "editorial/garments/neon-athletic-jersey-v1/neon-green-athletic-jersey-opaque.webp",
+      "sha256": "2f34c81c227d313832900ec169189eb65b7ab9caba81d179921e590074b23ea5"
+    },
+    "garments/transparent/neon-green-athletic-jersey": {
+      "path": "editorial/garments/neon-athletic-jersey-v1/neon-green-athletic-jersey-transparent.webp",
+      "sha256": "c72ebd179d10a699bfb3d99d89fb922591005dbb45b2df58fdb133667bfdce06"
+    },
+    "garments/outlined/neon-green-athletic-jersey": {
+      "path": "editorial/garments/neon-athletic-jersey-v1/neon-green-athletic-jersey-outlined.webp",
+      "sha256": "6eb71500cce33c8b90cf6eef65da30ade6f6b5cd53955dbae07a4c654bddff23"
     }
   },
   "receipts": [

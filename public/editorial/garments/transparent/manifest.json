@@ -1109,6 +1109,69 @@
       "width": 600,
       "height": 800,
       "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../additional-shorts-v1/white-athletic-shorts-opaque.webp",
+      "sha256": "bceb95b1753071f55032302b83800216b0f8a86906c5b4eeb914f28300bfd474",
+      "width": 450,
+      "height": 600,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../additional-shorts-v1/black-active-shorts-opaque.webp",
+      "sha256": "1dc2cc17724cd19840f854bfb91a6549e0cc77cd2c2bc5426685fa971325e97b",
+      "width": 450,
+      "height": 600,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../additional-shorts-v1/navy-jersey-shorts-opaque.webp",
+      "sha256": "ccce47d914903daf349de71a79ab7e853cf1642036006aa8183a437ed6b78fe7",
+      "width": 450,
+      "height": 600,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../additional-shorts-v1/heather-grey-shorts-opaque.webp",
+      "sha256": "bacd1e14d71facc26cc531fb3763f2c07353dacfc01e16e23d854d861be34aef",
+      "width": 450,
+      "height": 600,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../athletic-quarter-zip-jerseys-v1/grey-melange-quarter-zip-jersey-opaque.webp",
+      "sha256": "67e6867281c0991a5dad32d28322c8efd2e61269ea01538c3d91299734c8bf85",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../athletic-quarter-zip-jerseys-v1/ochre-yellow-quarter-zip-jersey-opaque.webp",
+      "sha256": "35eeb74db5450c6b18b5840310537127312a71826b0acc96d9758f9c0792ac7a",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../bewakoof-athletic-joggers-v1/bewakoof-brown-athletic-joggers-transparent.webp",
+      "sha256": "12729569ac5ad740622228d791249e83ba9bf35bfa52119bdc4d9087bd7e89e1",
+      "width": 600,
+      "height": 800,
+      "method": "Source textile isolated with a local matte and bounded same-photo reconstruction."
+    },
+    {
+      "path": "../bewakoof-athletic-joggers-v1/bewakoof-blue-athletic-joggers-transparent.webp",
+      "sha256": "93a5191398ec76c2bcac011a7927bffa283576ad2f61c22a5217cb2a96a26dce",
+      "width": 600,
+      "height": 800,
+      "method": "Source textile isolated with a local matte and bounded same-photo reconstruction."
+    },
+    {
+      "path": "../neon-athletic-jersey-v1/neon-green-athletic-jersey-opaque.webp",
+      "sha256": "2f34c81c227d313832900ec169189eb65b7ab9caba81d179921e590074b23ea5",
+      "width": 1080,
+      "height": 1440,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
     }
   ],
   "garments": [
@@ -4777,6 +4840,251 @@
       "height": 800,
       "source": "../athletic-wrist-band-v1/green-emblem-wrist-support-band-opaque.webp",
       "sourceSHA256": "5aaac72cf66c543a024b21d146b84ad57a0f7bb107ff46d36cac70d6842d6f78"
+    },
+    {
+      "id": "white-athletic-shorts",
+      "name": "White athletic shorts",
+      "revision": "additional-shorts-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied four-panel garment reference",
+        "sha256": "31defd2053f6d6ee81a89b5cae0814a4422199987f714d0354a80c735157582a",
+        "width": 1344,
+        "height": 756,
+        "panel": 1,
+        "panelBox": [
+          30,
+          235,
+          340,
+          527
+        ],
+        "panelRgbSHA256": "4d701c6b375675072d4c72616b3db98bbb7eeba3b3efb4b5d88d0ee631a146ad",
+        "garmentBoxInSource": [
+          38,
+          248,
+          328,
+          507
+        ]
+      },
+      "method": "Local silhouette isolation with traced leg gaps, edge colour cleanup, proportional framing and lossless WebP encoding; fresh neutral opaque matte, true alpha, and a shadow-free white sticker edition. Subtle local fold-contrast reduction outside seams and marks. No new or substituted artwork.",
+      "visibleDetails": "White body, deep navy side panels, gathered waist, and the original lower-leg mark.",
+      "limits": "Garment-only front reference. Exact size, fibre, measurements, fit and calibrated colour are unverified. Framing resampling does not add source detail. The white rim is presentation, not garment trim.",
+      "path": "../additional-shorts-v1/white-athletic-shorts-transparent.webp",
+      "sha256": "5b5a71454054e712a76122dba57e509a2e25195b723144b2f4fbc7f81e045e72",
+      "width": 450,
+      "height": 600,
+      "source": "../additional-shorts-v1/white-athletic-shorts-opaque.webp",
+      "sourceSHA256": "bceb95b1753071f55032302b83800216b0f8a86906c5b4eeb914f28300bfd474"
+    },
+    {
+      "id": "black-active-shorts",
+      "name": "Black active shorts",
+      "revision": "additional-shorts-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied four-panel garment reference",
+        "sha256": "31defd2053f6d6ee81a89b5cae0814a4422199987f714d0354a80c735157582a",
+        "width": 1344,
+        "height": 756,
+        "panel": 2,
+        "panelBox": [
+          350,
+          235,
+          666,
+          527
+        ],
+        "panelRgbSHA256": "df8f95b2e4f3612d78fc6d55895542c46deea99c67cb53b1cf69b8853403cf80",
+        "garmentBoxInSource": [
+          365,
+          248,
+          654,
+          512
+        ]
+      },
+      "method": "Local silhouette isolation with traced leg gaps, edge colour cleanup, proportional framing and lossless WebP encoding; fresh neutral opaque matte, true alpha, and a shadow-free white sticker edition. Subtle local fold-contrast reduction outside seams and marks. No new or substituted artwork.",
+      "visibleDetails": "Black body with light piping and the original green waistband label and white lower-leg mark.",
+      "limits": "Garment-only front reference. Exact size, fibre, measurements, fit and calibrated colour are unverified. Framing resampling does not add source detail. The white rim is presentation, not garment trim.",
+      "path": "../additional-shorts-v1/black-active-shorts-transparent.webp",
+      "sha256": "e423ef48d7cf07397f7103460e1689017626012415fa350ef7db8bf010662e7d",
+      "width": 450,
+      "height": 600,
+      "source": "../additional-shorts-v1/black-active-shorts-opaque.webp",
+      "sourceSHA256": "1dc2cc17724cd19840f854bfb91a6549e0cc77cd2c2bc5426685fa971325e97b"
+    },
+    {
+      "id": "navy-jersey-shorts",
+      "name": "Navy jersey shorts",
+      "revision": "additional-shorts-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied four-panel garment reference",
+        "sha256": "31defd2053f6d6ee81a89b5cae0814a4422199987f714d0354a80c735157582a",
+        "width": 1344,
+        "height": 756,
+        "panel": 3,
+        "panelBox": [
+          680,
+          235,
+          994,
+          527
+        ],
+        "panelRgbSHA256": "46975211173895e93a2c8c925a11197f327ad00e659a7eb1c375b13f291666cc",
+        "garmentBoxInSource": [
+          692,
+          248,
+          979,
+          513
+        ]
+      },
+      "method": "Local silhouette isolation with traced leg gaps, edge colour cleanup, proportional framing and lossless WebP encoding; fresh neutral opaque matte, true alpha, and a shadow-free white sticker edition. No new or substituted artwork.",
+      "visibleDetails": "Dark navy jersey-look body with its original flecked drawstrings and small orange lower-leg mark.",
+      "limits": "Garment-only front reference. Exact size, fibre, measurements, fit and calibrated colour are unverified. Framing resampling does not add source detail. The white rim is presentation, not garment trim.",
+      "path": "../additional-shorts-v1/navy-jersey-shorts-transparent.webp",
+      "sha256": "d1908581d1685ed22ca7d88753b464b5c4af22dc4917b52f6b2766ea47ac5669",
+      "width": 450,
+      "height": 600,
+      "source": "../additional-shorts-v1/navy-jersey-shorts-opaque.webp",
+      "sourceSHA256": "ccce47d914903daf349de71a79ab7e853cf1642036006aa8183a437ed6b78fe7"
+    },
+    {
+      "id": "heather-grey-shorts",
+      "name": "Heather grey shorts",
+      "revision": "additional-shorts-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied four-panel garment reference",
+        "sha256": "31defd2053f6d6ee81a89b5cae0814a4422199987f714d0354a80c735157582a",
+        "width": 1344,
+        "height": 756,
+        "panel": 4,
+        "panelBox": [
+          1007,
+          235,
+          1316,
+          527
+        ],
+        "panelRgbSHA256": "51e3cafb3a9e698350c3dfc8a3b7ef38b64606b9fe0e2bf3b8c0cc82101cff8a",
+        "garmentBoxInSource": [
+          1018,
+          249,
+          1305,
+          512
+        ]
+      },
+      "method": "Local silhouette isolation with traced leg gaps, edge colour cleanup, proportional framing and lossless WebP encoding; fresh neutral opaque matte, true alpha, and a shadow-free white sticker edition. No new or substituted artwork.",
+      "visibleDetails": "Heather grey body with orange pocket trim and the original orange-and-white lower-leg mark.",
+      "limits": "Garment-only front reference. Exact size, fibre, measurements, fit and calibrated colour are unverified. Framing resampling does not add source detail. The white rim is presentation, not garment trim.",
+      "path": "../additional-shorts-v1/heather-grey-shorts-transparent.webp",
+      "sha256": "d66882d8d8a83269522cf4bc5990ceca7769b36a34c1d3297e7f7addcfce3298",
+      "width": 450,
+      "height": 600,
+      "source": "../additional-shorts-v1/heather-grey-shorts-opaque.webp",
+      "sourceSHA256": "bacd1e14d71facc26cc531fb3763f2c07353dacfc01e16e23d854d861be34aef"
+    },
+    {
+      "id": "grey-melange-quarter-zip-jersey",
+      "name": "Grey melange quarter-zip jersey",
+      "revision": "athletic-quarter-zip-jerseys-v1",
+      "layout": "single front view",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied two-panel, garment-only reference image",
+        "panel": "left",
+        "sha256": "e30f128b83a1c2ba440e181805ddc5f074abc89e5ef4d98c5b4ce43272764764",
+        "width": 1344,
+        "height": 756
+      },
+      "method": "Local native-scale isolation; off-photo captions, backdrop and cast shadow excluded. Retains the photographed mark, melange, black full sleeves, shoulder piping, standing collar, quarter zip, hems and thumb-opening rims. Three still lossless WebPs: solid neutral backing, true alpha and a shadow-free white sticker edge. Thumb apertures stay open.",
+      "limits": "One owned unit in Athletic, for inventory only. No price or link supplied. The reference does not establish fibre, size, fit or exact colour. No model upload or logo redraw.",
+      "path": "../athletic-quarter-zip-jerseys-v1/grey-melange-quarter-zip-jersey-transparent.webp",
+      "sha256": "0bb6ba4010e224df6271b47df4003f98aaf4a1dcd2d7c88b82261958fb6e2bcd",
+      "width": 600,
+      "height": 800,
+      "source": "../athletic-quarter-zip-jerseys-v1/grey-melange-quarter-zip-jersey-opaque.webp",
+      "sourceSHA256": "67e6867281c0991a5dad32d28322c8efd2e61269ea01538c3d91299734c8bf85"
+    },
+    {
+      "id": "ochre-yellow-quarter-zip-jersey",
+      "name": "Ochre yellow quarter-zip jersey",
+      "revision": "athletic-quarter-zip-jerseys-v1",
+      "layout": "single front view",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied two-panel, garment-only reference image",
+        "panel": "right",
+        "sha256": "e30f128b83a1c2ba440e181805ddc5f074abc89e5ef4d98c5b4ce43272764764",
+        "width": 1344,
+        "height": 756
+      },
+      "method": "Local native-scale isolation; off-photo captions, backdrop and cast shadow excluded. Retains the photographed mark, melange, black full sleeves, shoulder piping, standing collar, quarter zip, hems and thumb-opening rims. Three still lossless WebPs: solid neutral backing, true alpha and a shadow-free white sticker edge. Thumb apertures stay open. The right cuff sparkle was removed using bounded adjacent same-photo fabric. Its photographed contour is retained; the patched area is not unedited source fabric.",
+      "limits": "One owned unit in Athletic, for inventory only. No price or link supplied. The reference does not establish fibre, size, fit or exact colour. No model upload or logo redraw.",
+      "path": "../athletic-quarter-zip-jerseys-v1/ochre-yellow-quarter-zip-jersey-transparent.webp",
+      "sha256": "35482832320d43d29dc07f2c8fabbacc009566c4cf861f0ce27c1eba967d84e0",
+      "width": 600,
+      "height": 800,
+      "source": "../athletic-quarter-zip-jerseys-v1/ochre-yellow-quarter-zip-jersey-opaque.webp",
+      "sourceSHA256": "35eeb74db5450c6b18b5840310537127312a71826b0acc96d9758f9c0792ac7a"
+    },
+    {
+      "id": "bewakoof-brown-athletic-joggers",
+      "revision": "bewakoof-athletic-joggers-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied worn reference processed offline; original not included.",
+        "sha256": "de6564971d13da8180e2d4b38ef8a03881e9df0a86c4c2cfecd3cd3f28697df0",
+        "width": 698,
+        "height": 1350
+      },
+      "method": "Garment-only photographic derivative from the supplied image. Same-photo hip-panel strips where both hands covered the outside edges, and same-cuff ribbing only where the two shoe tongues covered the hems. Bounded tonal reduction of compression shadows near the left hip and lower legs.",
+      "observed": "Dark brown; two broad angled snapped flaps, visible pocket and panel seams, drawcord, elastic cuffs.",
+      "limits": "Reconstructed areas are not photographs of hidden fabric. Colour is source-dependent; fibre, size and fit are unknown. No added logos or stock material. The white edge is a presentation treatment, not piping.",
+      "path": "../bewakoof-athletic-joggers-v1/bewakoof-brown-athletic-joggers-transparent.webp",
+      "sha256": "12729569ac5ad740622228d791249e83ba9bf35bfa52119bdc4d9087bd7e89e1",
+      "width": 600,
+      "height": 800,
+      "source": "../bewakoof-athletic-joggers-v1/bewakoof-brown-athletic-joggers-transparent.webp",
+      "sourceSHA256": "12729569ac5ad740622228d791249e83ba9bf35bfa52119bdc4d9087bd7e89e1"
+    },
+    {
+      "id": "bewakoof-blue-athletic-joggers",
+      "revision": "bewakoof-athletic-joggers-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied worn reference processed offline; original not included.",
+        "sha256": "efc7e727f92f1d8573d1db87a521e9ddaf4d5f209862c8df34e45c22fb7ff6ff",
+        "width": 540,
+        "height": 675
+      },
+      "method": "Garment-only photographic derivative from the supplied image. Same-photo textile adjacent to the hand at the side opening and at the upper waistband corners obscured by the tee. The visible cuff ribbing and cord were not rebuilt. Bounded tonal reduction of compression shadows away from the pocket and cuff details.",
+      "observed": "Deep blue; angled side-pocket flap with its visible snap, stitched pocket, tipped drawcord and ribbed cuffs.",
+      "limits": "Reconstructed areas are not photographs of hidden fabric. Colour is source-dependent; fibre, size and fit are unknown. No added logos or stock material. The white edge is a presentation treatment, not piping. The smaller angled reference was resampled without adding detail.",
+      "path": "../bewakoof-athletic-joggers-v1/bewakoof-blue-athletic-joggers-transparent.webp",
+      "sha256": "93a5191398ec76c2bcac011a7927bffa283576ad2f61c22a5217cb2a96a26dce",
+      "width": 600,
+      "height": 800,
+      "source": "../bewakoof-athletic-joggers-v1/bewakoof-blue-athletic-joggers-transparent.webp",
+      "sourceSHA256": "93a5191398ec76c2bcac011a7927bffa283576ad2f61c22a5217cb2a96a26dce"
+    },
+    {
+      "id": "neon-green-athletic-jersey",
+      "name": "Neon green athletic jersey",
+      "revision": "neon-athletic-jersey-v1",
+      "layout": "single front view",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied front garment photograph; local cutout only",
+        "sha256": "2a45cba7eb434f976803768b1cb488f01ecca1b52b56b9c4d72443387d69aadb",
+        "width": 1145,
+        "height": 1374
+      },
+      "method": "Full-scale local silhouette extraction, with original knit, collar, seams and photographed chest, sleeve and hem marks retained. Only the fractional matte boundary is decontaminated. The opaque edition uses a new flat neutral field; transparent and sticker editions have true alpha and no cast shadow.",
+      "limits": "One owned Athletic short-sleeve garment, inventory only. Owned size, fibre and fit are not established by the pictured reference. No recreation of markings, modelling, price or link.",
+      "path": "../neon-athletic-jersey-v1/neon-green-athletic-jersey-transparent.webp",
+      "sha256": "c72ebd179d10a699bfb3d99d89fb922591005dbb45b2df58fdb133667bfdce06",
+      "width": 1080,
+      "height": 1440,
+      "source": "../neon-athletic-jersey-v1/neon-green-athletic-jersey-opaque.webp",
+      "sourceSHA256": "2f34c81c227d313832900ec169189eb65b7ab9caba81d179921e590074b23ea5"
     }
   ],
   "visualReview": {

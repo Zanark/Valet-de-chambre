@@ -1,0 +1,19 @@
+# Add four more shorts to Others
+
+Status: DONE
+Milestone: Four one-copy designs join the existing Others > Shorts gallery.
+Dependencies: The supplied four-panel product reference and the inventory-only Shorts subtype.
+Purpose: Record these owned designs in Others, including the athletic-looking ones, without adding outfit options.
+Tasks:
+- [x] Add one White athletic, Black active, Navy jersey and Heather grey shorts record under Others.
+- [x] Integrate four independently reviewed garment-only sticker products.
+- [x] Verify the exact cards and inventory-only exclusions on the regular localhost before the trigger-only source push.
+Acceptance criteria:
+- Others > Shorts shows the four new designs alongside the previous three. Each new design has one card and no quantity badge.
+- The white shorts' navy side panels, black shorts' white piping, navy drawstrings and heather grey orange trim remain visible. Captions, shadows and the reference backdrop are not part of the stickers. The raw sheet stays private.
+- No price, link, outfit choice, model preview, rating or Fashion Score is added.
+Completion evidence: All four supplied panels, review paths and twelve lossless WebPs were hash-verified and registered. Native and card review over light and dark retains the leg gaps and distinct trim. The regular preview decoded all four images at desktop and phone width; each card remains under Others > Shorts.
+Completion log:
+- 2026-12-27 - The owner supplied four additional shorts and explicitly confirmed Others as their destination.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/202

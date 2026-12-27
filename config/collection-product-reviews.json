@@ -1200,6 +1200,114 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "white-athletic-shorts",
+      "path": "public/editorial/garments/additional-shorts-v1/white-athletic-shorts-outlined.webp",
+      "sha256": "da953c7fe6342907d78586450b91d1ea7682d56274f5ab4942393453172a7546",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T08:53:26.009+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-active-shorts",
+      "path": "public/editorial/garments/additional-shorts-v1/black-active-shorts-outlined.webp",
+      "sha256": "ca93836540c8c1ebbc6f8a5b4296c4782e5e3eca389556a4c2e0953ecf9781de",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T08:53:26.009+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "navy-jersey-shorts",
+      "path": "public/editorial/garments/additional-shorts-v1/navy-jersey-shorts-outlined.webp",
+      "sha256": "b01e1d22dcdba0509fc6ce1b907bc163b0d41718428a1f2425519700c3a73aaf",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T08:53:26.009+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "heather-grey-shorts",
+      "path": "public/editorial/garments/additional-shorts-v1/heather-grey-shorts-outlined.webp",
+      "sha256": "d15e23cc3e0c2d5a81cfc6a00ec1352cabab37caa45f6404a08d86d8f3aafc63",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T08:53:26.009+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "grey-melange-quarter-zip-jersey",
+      "path": "public/editorial/garments/athletic-quarter-zip-jerseys-v1/grey-melange-quarter-zip-jersey-outlined.webp",
+      "sha256": "633b186049fd0dc10fa49573a9ed00666c95fef53c0a0a64d750001df4fc54d3",
+      "reviewer": "GitHub Copilot (local visual reviewer)",
+      "reviewedAt": "2026-12-27T03:24:45.771Z",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "ochre-yellow-quarter-zip-jersey",
+      "path": "public/editorial/garments/athletic-quarter-zip-jerseys-v1/ochre-yellow-quarter-zip-jersey-outlined.webp",
+      "sha256": "70c96391f96c6b6e42b13aa63ec3117a7db2c9e5cbf11503512513c84a501180",
+      "reviewer": "GitHub Copilot (local visual reviewer)",
+      "reviewedAt": "2026-12-27T03:24:45.771Z",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "bewakoof-brown-athletic-joggers",
+      "path": "public/editorial/garments/bewakoof-athletic-joggers-v1/bewakoof-brown-athletic-joggers-outlined.webp",
+      "sha256": "ee165c127d6eae5213e560e14e03c9117e50799c72c81254da511b6a34543aae",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T08:59:18+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "bewakoof-blue-athletic-joggers",
+      "path": "public/editorial/garments/bewakoof-athletic-joggers-v1/bewakoof-blue-athletic-joggers-outlined.webp",
+      "sha256": "576973c00e0d67a935e825bb7a2a9231612cf1065398f70d2129b73e3380ce96",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T08:59:18+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "neon-green-athletic-jersey",
+      "path": "public/editorial/garments/neon-athletic-jersey-v1/neon-green-athletic-jersey-outlined.webp",
+      "sha256": "6eb71500cce33c8b90cf6eef65da30ade6f6b5cd53955dbae07a4c654bddff23",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T09:03:41.021+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

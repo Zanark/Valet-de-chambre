@@ -142,6 +142,23 @@ Minimal same-photo fabric at the wrist wrap's clipped ends closes the
 display crop without establishing its length. None of the worn photos,
 annotations, backgrounds or equipment becomes a product asset.
 
+For TODO204 and TODO205, the four shorts and two quarter-zip jerseys use
+their separate supplied panels. The cutouts retain the shorts' leg gaps
+and the jerseys' thumb openings, seams and original fabric marks. The
+ochre cuff uses a bounded same-photo repair where a decorative sparkle
+covered the fabric; the repair does not alter the cuff's silhouette.
+
+For TODO206, the Bewakoof joggers come from two worn references. The
+standalone products keep the visible pockets, drawstrings and cuffs;
+limited patches use fabric from the same reference where a hand, shirt or
+shoe hid an edge. Those patches do not establish the actual hidden
+construction or fit.
+
+For TODO208, the neon jersey uses the supplied front without replacing
+or recolouring its markings. The clean matte leaves both underarm notches
+open, even where the sleeve prints reach the silhouette. The cutout keeps
+the pictured neck label as image detail, not as confirmed inventory sizing.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

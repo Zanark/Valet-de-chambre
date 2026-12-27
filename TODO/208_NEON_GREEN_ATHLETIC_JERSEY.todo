@@ -1,0 +1,19 @@
+# Add the neon green jersey to Athletic
+
+Status: DONE
+Milestone: One neon green jersey card under Athletic > Short-sleeve tops.
+Dependencies: The supplied front reference and the inventory-only Athletic product gate.
+Purpose: Record the jersey as owned without adding a styling choice or guessing size, price or shopping link.
+Tasks:
+- [x] Add one Neon green jersey record under Athletic.
+- [x] Integrate the reviewed garment-only sticker.
+- [x] Verify the exact card on the regular preview before the trigger-only source push.
+Acceptance criteria:
+- One product card with no count badge, no model preview and no outfit selection.
+- The sticker retains the neon lime colour, the original chest patch and sleeve prints, and the complete collar and hem. Captions, background and cast shadows are omitted.
+- The reference's pictured size label is not used as a confirmed size for the owned garment.
+Completion evidence: Three 1080 x 1440 lossless editions match the reviewed asset and unchanged supplied reference. Both underarms remain fully open; native review confirms the original print and no colour replacement. The compiled Edge journey and both regular localhost widths verify one unbadged Athletic card.
+Completion log:
+- 2026-12-27 - The owner supplied a neon green short-sleeve jersey as a separate Athletic addition.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/206

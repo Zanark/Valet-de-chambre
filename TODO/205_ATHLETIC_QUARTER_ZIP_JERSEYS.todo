@@ -1,0 +1,19 @@
+# Add the two full-sleeve quarter-zip jerseys to Athletic
+
+Status: DONE
+Milestone: The grey melange and ochre yellow jerseys are separate Athletic inventory records.
+Dependencies: The supplied two-panel product reference and the inventory-only Athletic category.
+Purpose: Record the two full-sleeve jerseys without adding styling, worn previews, prices or inferred sizes.
+Tasks:
+- [x] Record one grey melange and one ochre yellow quarter-zip jersey under Athletic.
+- [x] Integrate the separately reviewed transparent product cutouts.
+- [x] Verify both card routes on the regular localhost before the trigger-only source push.
+Acceptance criteria:
+- Athletic > Quarter-zip jerseys shows two cards, one per colour, without count badges.
+- The product stickers retain each colour, black sleeves, standing collar, quarter zip and visible thumb openings. The backdrop, captions and decorative mark are omitted.
+- No price, link, outfit choice, model preview, rating or Fashion Score is added.
+Completion evidence: The six lossless product editions match the supplied panels and the two exact sticker reviews. Both thumb openings on each top stay open. The ochre cuff's decoration was removed with adjacent fabric from the same reference. Both regular localhost widths and the compiled Edge journeys verified the exact cards.
+Completion log:
+- 2026-12-27 - The owner supplied two full-sleeve jersey designs and explicitly placed them in Athletic.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/203

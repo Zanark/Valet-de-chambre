@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The labels on the sheet did not choose the shelf
+
+Four shorts went in Others. The quarter-zips, Bewakoof joggers and neon
+jersey went in Athletic without becoming outfit choices. See
+`vdc-sportswear-not-styling`.
+
 ## 27 December 2026 - Four photos, one wrist wrap
 
 The wrist wrap, gloves and knee sleeves became three Athletic cards. The

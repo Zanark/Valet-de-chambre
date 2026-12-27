@@ -15,6 +15,7 @@ const ownerImages = new Set([
     .map(product => product.id),
   'black-padded-cycling-shorts', 'black-bandana', 'black-arm-sleeves',
   'navy-adidas-shorts', 'lilac-relaxed-shorts', 'white-waffle-texture-shorts',
+  'white-athletic-shorts', 'black-active-shorts', 'navy-jersey-shorts', 'heather-grey-shorts',
   'grey-striped-ankle-socks', 'navy-blue-ankle-socks', 'black-adidas-ankle-socks', 'black-striped-ankle-socks',
   'dark-grey-artengo-ankle-socks', 'heather-grey-ankle-socks', 'white-grey-ankle-socks', 'orange-grip-ankle-socks',
   'grey-striped-crew-socks', 'white-crew-socks', 'navy-ribbed-crew-socks', 'cream-ribbed-crew-socks', 'olive-ribbed-crew-socks',
@@ -23,12 +24,16 @@ const ownerImages = new Set([
   'konoha-head-band', 'white-ediko-cap', 'black-ediko-cap',
   'hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt', 'glossy-buckle-leather-belt',
   'black-knee-sleeves', 'blue-black-fitness-gloves', 'green-emblem-wrist-support-band',
+  'grey-melange-quarter-zip-jersey', 'ochre-yellow-quarter-zip-jersey',
+  'neon-green-athletic-jersey',
 ]);
 
 export function garmentPhotoDescription(id: string): string {
   if (id === oliveRibbedShacketId) return 'Garment cutout from the supplied product image';
   if (id === 'yellow-floral-bandana') return 'Floral material preview on the black bandana drape';
   if (id === 'shirt-tucker-belt' || id === 'back-support-belt') return 'Garment-only product approximation';
+  if (id === 'bewakoof-brown-athletic-joggers' || id === 'bewakoof-blue-athletic-joggers')
+    return 'Garment-only product reference derived from the supplied image';
   if (id === 'gold-accents-kurta') return 'Pressed Gold Accents garment approximation; floral detail may differ';
   if (id === silverGreyLinenTrousersId) return 'Pressed relaxed-fit linen trouser approximation';
   if (id === brownStraightJeansId) return 'Recoloured plain straight-leg denim product approximation';

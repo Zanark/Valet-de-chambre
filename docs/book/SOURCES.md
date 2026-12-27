@@ -1,5 +1,24 @@
 # Source and claim register
 
+S300 records the separate neon green jersey in TODO208. `src/wardrobe.ts`
+and `src/collection-filters.ts` place it under Athletic short-sleeve tops,
+outside outfit matching. Its product retains the supplied chest and
+sleeve prints; the pictured neck label is not a confirmed owned size.
+
+S298 records the two Bewakoof joggers in TODO206. The catalogue keeps
+these separate inventory-only designs under Athletic > Joggers, without
+changing the existing styling-eligible cargo and pleated joggers. The
+product receipt distinguishes photographed fabric from restored edges.
+
+S297 records the two full-sleeve quarter-zip jerseys in TODO205. Separate
+colour IDs share the Athletic quarter-zip filter, not regular Tops or the
+sleeveless vests in Others. The inventory and browser tests verify both.
+
+S296 records four additional Others shorts in TODO204. Their names describe
+the pictured construction, but the owner's classification keeps them in
+Others. The inventory tests keep seven shorts records separate from styled
+bottoms and boxer shorts.
+
 S295 records the three Athletic training products in TODO203. Their
 pair or single-item identities in `src/wardrobe.ts` and subcategories
 in `src/collection-filters.ts` do not admit them into any styling route.

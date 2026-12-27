@@ -3,12 +3,32 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v277-athletic-training-gear",
+  "edition": "v278-athletic-sportswear-inventory",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T08:30:53.424+05:30",
+  "cutoff": "2026-12-27T09:03:41.021+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-additional-others-shorts",
+      "path": "TODO/204_FOUR_ADDITIONAL_OTHERS_SHORTS.todo",
+      "description": "Four new one-copy shorts and their explicit placement in Others."
+    },
+    {
+      "id": "owned-athletic-quarter-zips",
+      "path": "TODO/205_ATHLETIC_QUARTER_ZIP_JERSEYS.todo",
+      "description": "The grey melange and ochre yellow quarter-zips, including the localized ochre cuff repair."
+    },
+    {
+      "id": "owned-bewakoof-athletic-joggers",
+      "path": "TODO/206_BEWAKOOF_ATHLETIC_JOGGERS.todo",
+      "description": "Independent brown and blue jogger records and their place in Athletic rather than styling Bottoms."
+    },
+    {
+      "id": "owned-neon-athletic-jersey",
+      "path": "TODO/208_NEON_GREEN_ATHLETIC_JERSEY.todo",
+      "description": "The separately supplied neon green jersey and its unknown owned size."
+    },
     {
       "id": "owned-athletic-training-gear",
       "path": "TODO/203_ATHLETIC_TRAINING_GEAR.todo",
@@ -3393,6 +3413,24 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-sportswear-not-styling",
+      "when": "2026-12-27T09:03:41.021+05:30",
+      "heading": "The labels on the sheet did not choose the shelf",
+      "paragraphs": [
+        "One of the four new shorts was labelled athletic, but the owner filed all four in Others. The quarter-zips and Bewakoof joggers really did go in Athletic. Those joggers were still not substitutes for the brown cargo joggers already used in outfits. Parts hidden by hands or footwear in the references needed small same-photo repairs before the standalone silhouettes could be reviewed.",
+        "The neon green jersey brought a different edge problem. The black and multicolour sleeve ink reached the outline, so the background could not be separated using the lime fabric alone. The finished cutout keeps the source print and clear underarms. The pictured neck label is image detail, not evidence that the owner's garment has that size."
+      ],
+      "evidence": [
+        {"sourceId": "owned-additional-others-shorts", "locator": "Owner's clarification that all four designs are in Others"},
+        {"sourceId": "owned-athletic-quarter-zips", "locator": "Separate product panels and Athletic subtype"},
+        {"sourceId": "owned-bewakoof-athletic-joggers", "locator": "Distinct cargo-pocket constructions and provenance of reconstructed edges"},
+        {"sourceId": "owned-neon-athletic-jersey", "locator": "Exact printed cutout with owned size left unknown"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The exact garment-only product editions passed their light and dark visual reviews and were registered independently of the unreviewed drafts."}
+      ]
+    },
     {
       "id": "vdc-three-training-gear-records",
       "when": "2026-12-27T08:30:53.424+05:30",
