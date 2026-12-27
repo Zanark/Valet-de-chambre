@@ -53,9 +53,9 @@ test(`Tools give bounded controls and visual results distinct space rather than 
 }
 }
 
-test('automatic Tools preserve complete imagery, disclosure navigation and uncramped visual cards on small screens', async ({ page }) => {
-  await openTools(page);
-  for (const size of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+for (const size of [{ width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
+  test(`automatic Tools preserve complete imagery, disclosure navigation and uncramped visual cards at ${size.width}x${size.height}`, async ({ page }) => {
+    await openTools(page);
     await page.setViewportSize(size);
     for (const theme of ['dark', 'light'] as const) {
       await setTheme(page, theme);
@@ -101,5 +101,5 @@ test('automatic Tools preserve complete imagery, disclosure navigation and uncra
       await expect(page.locator('#restore-form')).toBeVisible();
       await bounds(page);
     }
-  }
-});
+  });
+}
