@@ -21,14 +21,15 @@ const ownerImages = new Set([
   'grey-striped-crew-socks', 'white-crew-socks', 'navy-ribbed-crew-socks', 'cream-ribbed-crew-socks', 'olive-ribbed-crew-socks',
   'black-jockey-crew-socks', 'navy-jockey-crew-socks', 'grey-jockey-crew-socks', 'navy-adidas-crew-socks', 'off-white-adidas-crew-socks',
   'black-adidas-crew-socks', 'brown-adidas-crew-socks', 'charcoal-ribbed-crew-socks', 'beige-ribbed-crew-socks',
+  'white-crocodile-crew-socks', 'black-ribbed-crew-socks',
   'konoha-head-band', 'white-ediko-cap', 'black-ediko-cap',
   'hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt', 'glossy-buckle-leather-belt',
   'black-knee-sleeves', 'blue-black-fitness-gloves', 'green-emblem-wrist-support-band',
   'grey-melange-quarter-zip-jersey', 'ochre-yellow-quarter-zip-jersey',
   'black-performance-tee', 'navy-blue-panel-jersey', 'turquoise-navy-jersey',
   'neon-green-athletic-jersey', 'red-adidas-cotton-athletic-jersey',
-  'red-adidas-three-stripe-athletic-jersey', 'orange-adidas-training-jersey',
-  'black-cuffed-athletic-joggers', 'black-active-joggers', 'black-lounge-joggers',
+  'red-adidas-three-stripe-athletic-jersey', 'orange-adidas-training-jersey', 'black-batman-athletic-tee',
+  'black-cuffed-athletic-joggers', 'black-active-joggers', 'black-lounge-joggers', 'black-side-stripe-athletic-joggers',
 ]);
 
 export function garmentPhotoDescription(id: string): string {

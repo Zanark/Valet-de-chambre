@@ -1,5 +1,21 @@
 # Source and claim register
 
+S309 ties the plain Black ribbed crew pair to TODO217. Two actual socks
+were extracted from a dark background with their folded cuffs and knit
+left intact. The dark source does not establish fibre, size or brand.
+
+S308 records the black side-stripe joggers in TODO215. Exact product
+editions keep the broad pale panels and dark piping as photographed.
+`src/wardrobe.ts` keeps them separate from the paisley and other black joggers.
+
+S307 records the owner's Athletic category for the black Batman tee in
+TODO214. The front artwork is preserved as supplied pixels; the record
+does not add an ordinary graphic-tee styling route.
+
+S306 records the white Crocodile pair in TODO213. Owned quantity is one
+pair. Both pictured socks carry the same printed brand and two black cuff
+stripes; they are not the plain white or grey Crocodile product.
+
 S305 records the owner's increase to two pairs of plain White crew socks
 in TODO199. `src/owned-garment-quantities.json` changes the owned unit count
 without changing `white-crew-socks`, its outlined product or its wardrobe role.

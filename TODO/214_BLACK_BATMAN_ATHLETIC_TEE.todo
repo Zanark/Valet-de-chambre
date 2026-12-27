@@ -1,0 +1,19 @@
+# Add the black Batman tee to Athletic
+
+Status: DONE
+Milestone: One Black Batman tee under Athletic > Short-sleeve tops.
+Dependencies: The supplied front reference and the inventory-only Athletic product gate.
+Purpose: Record the owner's chosen Athletic item rather than introducing a styled graphic tee.
+Tasks:
+- [x] Create a distinct inventory-only record.
+- [x] Preserve the supplied print on the garment-only product without redrawing it.
+- [x] Verify exact localhost behavior at desktop and phone widths.
+Acceptance criteria:
+- One new Athletic card with no count badge, no price or inferred size or fibre.
+- The white chest emblem and wordmark remain intact; no model, caption or backdrop is in the cutout.
+- The item does not appear in All pieces, graphic outfits, styling previews, ratings or scoring.
+Completion evidence: The exact 1080 x 1440 outline and two companion WebPs passed visual and raster review. The supplied chest print is intact. Compiled Edge and regular localhost desktop and phone verified the inventory-only card and exact outline hash.
+Completion log:
+- 2026-12-27 - The owner explicitly chose the Athletic section for this black printed tee.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/212

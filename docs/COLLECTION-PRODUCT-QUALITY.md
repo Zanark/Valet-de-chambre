@@ -183,6 +183,17 @@ products the interiors remain native-scale; only the edges are matted.
 Neither the blank neck label nor the training-tee caption supplies size
 or fibre evidence.
 
+The two standalone crew-sock references in TODO213 and TODO217 each
+already show both socks. Trace the two separate silhouettes rather than
+duplicating one, and keep enough clearance at their nearest points that
+the white rim does not join them. The dark pair retains its original
+folded cuffs, grain and toe seams.
+
+The Batman tee in TODO214 keeps its exact supplied chest print. The pale
+panels on the joggers in TODO215 are fabric bounded by dark outer piping,
+not holes for the background. Their opaque companion composites the
+same cutout over a neutral ground rather than keeping the studio shadow.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

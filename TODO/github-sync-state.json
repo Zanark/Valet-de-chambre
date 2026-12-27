@@ -1463,6 +1463,34 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVcV7A",
       "bodyHash": "ac594106d806a2164c6ce8786df3b37935ace3387cc511929d465cdb3f5d2fd0",
       "status": "Done"
+    },
+    "213_WHITE_CROCODILE_CREW_SOCKS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/211",
+      "number": 211,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVcwY0",
+      "bodyHash": "6b272073afd446805bc482c31fa63533224072ca810f39bc33dc4351963b86e0",
+      "status": "Done"
+    },
+    "214_BLACK_BATMAN_ATHLETIC_TEE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/212",
+      "number": 212,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVcwcA",
+      "bodyHash": "a66b249496d86ec9efcf3da0be11c53ffae4e04ec7813311cf489c63825b7e7b",
+      "status": "Done"
+    },
+    "215_BLACK_SIDE_STRIPE_ATHLETIC_JOGGERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/213",
+      "number": 213,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVcwgo",
+      "bodyHash": "5519d07690070342e4534263dbcb19759758628a35b0fb70d5d1025fcd2b12f1",
+      "status": "Done"
+    },
+    "217_BLACK_RIBBED_CREW_SOCKS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/214",
+      "number": 214,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVcwkE",
+      "bodyHash": "60ad4d9a6a740a1895fd1bf79c39b803c3d11b68e29dae44b17dbb6e3a4058ae",
+      "status": "Done"
     }
   },
   "project": {

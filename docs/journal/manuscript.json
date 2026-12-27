@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v279-athletic-jerseys-and-white-crew",
+  "edition": "v280-socks-and-athletic-graphics",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T09:56:26.585+05:30",
+  "cutoff": "2026-12-27T10:27:10.912+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -53,6 +53,26 @@
       "id": "owned-orange-adidas-training-jersey",
       "path": "TODO/212_ORANGE_ADIDAS_TRAINING_JERSEY.todo",
       "description": "The orange raglan training tee, its one-sided sleeve marks and reviewed product edges."
+    },
+    {
+      "id": "owned-white-crocodile-crew-socks",
+      "path": "TODO/213_WHITE_CROCODILE_CREW_SOCKS.todo",
+      "description": "An independent pair with black cuff stripes and lettering on both original socks."
+    },
+    {
+      "id": "owned-black-ribbed-crew-socks",
+      "path": "TODO/217_BLACK_RIBBED_CREW_SOCKS.todo",
+      "description": "A distinct plain black pair with folded cuffs and a reviewed two-sock cutout."
+    },
+    {
+      "id": "owned-athletic-batman-tee",
+      "path": "TODO/214_BLACK_BATMAN_ATHLETIC_TEE.todo",
+      "description": "An explicitly Athletic graphic tee, with its exact supplied chest print."
+    },
+    {
+      "id": "owned-athletic-side-stripe-joggers",
+      "path": "TODO/215_BLACK_SIDE_STRIPE_ATHLETIC_JOGGERS.todo",
+      "description": "The distinct white-panel joggers with original hems and dark piping retained."
     },
     {
       "id": "owned-athletic-training-gear",
@@ -1376,6 +1396,26 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "owned-white-crocodile-crew-socks",
+      "locator": "One white striped pair, separate from the plain White crew badge",
+      "entryIds": ["vdc-two-socks-and-a-bat"]
+    },
+    {
+      "sourceId": "owned-black-ribbed-crew-socks",
+      "locator": "Two dark source silhouettes retained without joining their sticker rims",
+      "entryIds": ["vdc-two-socks-and-a-bat"]
+    },
+    {
+      "sourceId": "owned-athletic-batman-tee",
+      "locator": "Owner's Athletic category choice and unchanged chest artwork",
+      "entryIds": ["vdc-two-socks-and-a-bat"]
+    },
+    {
+      "sourceId": "owned-athletic-side-stripe-joggers",
+      "locator": "Wide pale side panels and dark piping retained as garment construction",
+      "entryIds": ["vdc-two-socks-and-a-bat"]
+    },
     {
       "sourceId": "owned-red-adidas-three-stripe-jersey",
       "locator": "Distinct red design and preserved white shoulder stripes",
@@ -3453,6 +3493,24 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-two-socks-and-a-bat",
+      "when": "2026-12-27T10:27:10.912+05:30",
+      "heading": "The bat went on the Athletic shelf",
+      "paragraphs": [
+        "A white bat emblem makes the black tee a graphic garment. It did not make it an outfit ingredient: the owner asked for this particular tee in Athletic. The cutout keeps the source chest print and stitched front rather than rebuilding the artwork. The black track joggers also got their own card; broad white side panels run to the hems, unlike the patterned stripes on the paisley pair.",
+        "The two sock additions showed why the product matte matters. The white Crocodile pair already showed both striped socks, and the plain black pair already showed both dark knit socks. There was no need to copy a mate. For the black pair the thin white display edge had to preserve the gap as well as reveal the garment against a dark card. Those two new cards left the plain White crew's separate two-pair badge alone."
+      ],
+      "evidence": [
+        {"sourceId": "owned-white-crocodile-crew-socks", "locator": "Distinct white striped front pair"},
+        {"sourceId": "owned-black-ribbed-crew-socks", "locator": "Visible ribs, folded cuffs and open gap on dark and light"},
+        {"sourceId": "owned-athletic-batman-tee", "locator": "Owner's section choice and exact chest print"},
+        {"sourceId": "owned-athletic-side-stripe-joggers", "locator": "Pale side panels, piping and fully matted outline"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Both sock pairs and the two Athletic designs are independent records in the staged source. All active and retired styled outfit tuples still match the baseline exactly."}
+      ]
+    },
     {
       "id": "vdc-three-adidas-jerseys",
       "when": "2026-12-27T09:56:26.585+05:30",

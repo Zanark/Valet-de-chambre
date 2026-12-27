@@ -20,6 +20,7 @@ const crewSocks = [
   ['olive-ribbed-crew-socks', 1], ['black-jockey-crew-socks', 2], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 2],
   ['navy-adidas-crew-socks', 1], ['off-white-adidas-crew-socks', 1], ['black-adidas-crew-socks', 1], ['brown-adidas-crew-socks', 1],
   ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
+  ['white-crocodile-crew-socks', 1], ['black-ribbed-crew-socks', 1],
 ] as const;
 const sockIds = new Set<string>([...socks, ...crewSocks].map(([id]) => id));
 const headwear = ['konoha-head-band', 'white-ediko-cap', 'black-ediko-cap'] as const;
@@ -50,14 +51,16 @@ const athletic = [
   ['red-adidas-cotton-athletic-jersey', 'athletic-short-sleeves', 1],
   ['red-adidas-three-stripe-athletic-jersey', 'athletic-short-sleeves', 1],
   ['orange-adidas-training-jersey', 'athletic-short-sleeves', 1],
+  ['black-batman-athletic-tee', 'athletic-short-sleeves', 1],
   ['black-cuffed-athletic-joggers', 'athletic-joggers', 1],
   ['black-active-joggers', 'athletic-joggers', 1],
   ['black-lounge-joggers', 'athletic-joggers', 1],
   ['black-paisley-athletic-joggers', 'athletic-joggers', 1],
+  ['black-side-stripe-athletic-joggers', 'athletic-joggers', 1],
 ] as const;
 const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', shorts.length], ['bandanas', 2], ['ankle-socks', 8],
-  ['full-length-socks', 14], ['headwear', 3], ['belts', 6], ['quarter-zip-jerseys', 2],
-  ['athletic-short-sleeves', 7], ['athletic-joggers', 6]]);
+  ['full-length-socks', crewSocks.length], ['headwear', 3], ['belts', 6], ['quarter-zip-jerseys', 2],
+  ['athletic-short-sleeves', 8], ['athletic-joggers', 7]]);
 const ids = new Set<string>([...others, ...athletic].map(([id]) => id));
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
@@ -217,10 +220,10 @@ test('Inventory-only records cannot be chosen for boards or ratings and Spending
   await expect(page.locator('[data-spending-category=boxer-shorts]')).toContainText('10 unknown');
   await expect(page.locator('[data-spending-category=casual-shorts]')).toContainText('7 unknown');
   await expect(page.locator('[data-spending-category=quarter-zip-jerseys]')).toContainText('2 unknown');
-  await expect(page.locator('[data-spending-category=athletic-short-sleeves]')).toContainText('7 unknown');
-  await expect(page.locator('[data-spending-category=athletic-joggers]')).toContainText('6 unknown');
+  await expect(page.locator('[data-spending-category=athletic-short-sleeves]')).toContainText('8 unknown');
+  await expect(page.locator('[data-spending-category=athletic-joggers]')).toContainText('7 unknown');
   await expect(page.locator('[data-spending-category=ankle-socks]')).toContainText('10 unknown');
-  await expect(page.locator('[data-spending-category=full-length-socks]')).toContainText('17 unknown');
+  await expect(page.locator('[data-spending-category=full-length-socks]')).toContainText('19 unknown');
   await expect(page.locator('[data-spending-category=belts]')).toContainText(`6 owned · ${currency.format(1914)} recorded`);
   await expect(page.locator('[data-spending-category=back-support]')).toContainText(`1 owned · ${currency.format(299)} recorded`);
   await page.keyboard.press('Escape');

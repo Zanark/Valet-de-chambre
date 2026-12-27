@@ -1,0 +1,18 @@
+# Add the black side-stripe joggers to Athletic
+
+Status: DONE
+Milestone: One Black side-stripe jogger card under Athletic > Joggers.
+Dependencies: The separate front reference and the inventory-only Athletic product gate.
+Purpose: Keep the wide solid white side panels distinct from the paisley stripes and the other black joggers.
+Tasks:
+- [x] Record one distinct pair with no inferred price, size or fibre.
+- [x] Review the exact product contour, open leg gap, drawcord, outer piping and full hems.
+- [x] Verify the exact Athletic Joggers card on localhost.
+Acceptance criteria:
+- One inventory-only card, no quantity badge and no new styled bottom or outfit key.
+- Both side panels reach the visible hems; no caption, studio backdrop or shadow remains in the sticker.
+Completion evidence: The 960 x 1280 transparent and outlined editions preserve the pale side panels and dark piping at native/card scale. The opaque companion uses the same cutout on a uniform neutral ground. The built sticker hash matched on desktop and phone localhost, with one card under Athletic > Joggers.
+Completion log:
+- 2026-12-27 - The owner supplied the Side-Stripe Track Pants reference and chose Athletic > Joggers.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/213

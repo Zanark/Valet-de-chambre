@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The bat went on the Athletic shelf
+
+The printed Batman tee and white-panel joggers went in Athletic. Both new
+sock designs kept their original pictured pair and left the plain White
+crew card alone. See `vdc-two-socks-and-a-bat`.
+
 ## 27 December 2026 - Another red tee was not another copy
 
 The red three-stripe and orange training tees became distinct from the

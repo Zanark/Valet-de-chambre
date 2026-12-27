@@ -580,6 +580,12 @@ the badge and the unknown-price total, not the image or design count.
 The plain white card and both Jockey cards now share a count of two;
 the quantity sort keeps their Collection order inside that tie. [S305]
 
+The White Crocodile and plain Black ribbed pairs are new sock designs.
+Each card uses both actual pictured socks and represents one pair. This
+leaves the plain White crew badge at two. A Batman print similarly does
+not make the owner's Athletic tee a styling top, and a wide white side
+panel is not a recolour of the paisley joggers. [S306, S307, S308, S309]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

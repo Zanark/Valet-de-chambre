@@ -1,0 +1,18 @@
+# Add the white Crocodile crew socks to Others
+
+Status: DONE
+Milestone: One White Crocodile crew sock pair under Others > Full-length socks.
+Dependencies: The paired ownership rule and the separately supplied two-sock reference.
+Purpose: Keep the white striped Crocodile pair distinct from the plain White crew and grey striped crew designs.
+Tasks:
+- [x] Record one pair as a new inventory-only ID.
+- [x] Review both original socks in the exact garment-only product, retaining stripes, lettering and the gap.
+- [x] Verify desktop and phone localhost readback.
+Acceptance criteria:
+- One new card with both actual socks and no quantity badge for one pair.
+- The plain White crew card retains its own image and quantity; no new price, sizing or style entry.
+Completion evidence: The lossless original-scale product passed the raster check and native/card review on light and dark. Both original socks are present; no copying or mirroring was needed. The compiled Edge and live desktop/phone routes verified the exact image and one unbadged pair.
+Completion log:
+- 2026-12-27 - The owner supplied a white Crocodile pair and placed it in Others, independent of the plain White crew count correction.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/211

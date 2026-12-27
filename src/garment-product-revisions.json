@@ -1859,6 +1859,54 @@
     "garments/outlined/orange-adidas-training-jersey": {
       "path": "editorial/garments/orange-adidas-training-jersey-v1/orange-adidas-training-jersey-outlined.webp",
       "sha256": "d23f4ea1af1e865a4c0b3bd705d32920c76087c23158a8e3a6a2af75d57976c6"
+    },
+    "garments/white-crocodile-crew-socks": {
+      "path": "editorial/garments/white-crocodile-crew-socks-v1/white-crocodile-crew-socks-opaque.webp",
+      "sha256": "bf7279d2de2722c7b24f45b4c0cf23e27e62fede20690a96ad54da62d7156c16"
+    },
+    "garments/transparent/white-crocodile-crew-socks": {
+      "path": "editorial/garments/white-crocodile-crew-socks-v1/white-crocodile-crew-socks-transparent.webp",
+      "sha256": "a0639d665df64bf5a231d3967caa42628159b81414883c7ff42bb47487e18a30"
+    },
+    "garments/outlined/white-crocodile-crew-socks": {
+      "path": "editorial/garments/white-crocodile-crew-socks-v1/white-crocodile-crew-socks-outlined.webp",
+      "sha256": "71635bd728c53583f8a8f267fa67cb335bc016bb8dbcbc0854e24a83ced00af5"
+    },
+    "garments/black-ribbed-crew-socks": {
+      "path": "editorial/garments/black-ribbed-crew-socks-v1/black-ribbed-crew-socks-opaque.webp",
+      "sha256": "fded8ce6ed957cd3f0efcb4479de412a31dd1dedeb6ddfa4558caa5e018b24c9"
+    },
+    "garments/transparent/black-ribbed-crew-socks": {
+      "path": "editorial/garments/black-ribbed-crew-socks-v1/black-ribbed-crew-socks-transparent.webp",
+      "sha256": "412f1a84bcd1405331a472bbe720f9eb98cc74a4e36e034785b1e2a4a37f78aa"
+    },
+    "garments/outlined/black-ribbed-crew-socks": {
+      "path": "editorial/garments/black-ribbed-crew-socks-v1/black-ribbed-crew-socks-outlined.webp",
+      "sha256": "60f919fb3ff256e5ab2ac823c9874941b4ff56ce7fb9e85578eddd6d2d7ab365"
+    },
+    "garments/black-batman-athletic-tee": {
+      "path": "editorial/garments/black-batman-athletic-tee-v1/black-batman-athletic-tee-opaque.webp",
+      "sha256": "47e9cebcadeac3cbc8f5972fb82edeb66bcb2a1df08b717d42a8382253d3ea34"
+    },
+    "garments/transparent/black-batman-athletic-tee": {
+      "path": "editorial/garments/black-batman-athletic-tee-v1/black-batman-athletic-tee-transparent.webp",
+      "sha256": "bbe13774b5f8cbb4315c856d41c3034c05438796da1519484d05de0316946747"
+    },
+    "garments/outlined/black-batman-athletic-tee": {
+      "path": "editorial/garments/black-batman-athletic-tee-v1/black-batman-athletic-tee-outlined.webp",
+      "sha256": "03de783b737be345a5a4d0038341584f9c2fd0b02992102da693e808e9d7648b"
+    },
+    "garments/black-side-stripe-athletic-joggers": {
+      "path": "editorial/garments/black-side-stripe-athletic-joggers-v1/black-side-stripe-athletic-joggers-opaque.webp",
+      "sha256": "5ace7c75e6415e03eeb5015ad71d4c7a1a4688d774d75739916fc6c0e046af5c"
+    },
+    "garments/transparent/black-side-stripe-athletic-joggers": {
+      "path": "editorial/garments/black-side-stripe-athletic-joggers-v1/black-side-stripe-athletic-joggers-transparent.webp",
+      "sha256": "08da3492474ba02210ffb44bae1cfba6361dc3a1ef88021dd1467973aa22e710"
+    },
+    "garments/outlined/black-side-stripe-athletic-joggers": {
+      "path": "editorial/garments/black-side-stripe-athletic-joggers-v1/black-side-stripe-athletic-joggers-outlined.webp",
+      "sha256": "be04632be1b1c06a71abb9803e7b46974e78041fc31b111b4b14bd26579b4cb1"
     }
   },
   "receipts": [

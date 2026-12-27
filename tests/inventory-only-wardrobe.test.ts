@@ -32,6 +32,7 @@ const crewSocks = [
   ['olive-ribbed-crew-socks', 1], ['black-jockey-crew-socks', 2], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 2],
   ['navy-adidas-crew-socks', 1], ['off-white-adidas-crew-socks', 1], ['black-adidas-crew-socks', 1], ['brown-adidas-crew-socks', 1],
   ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
+  ['white-crocodile-crew-socks', 1], ['black-ribbed-crew-socks', 1],
 ] as const;
 const headwear = ['konoha-head-band', 'white-ediko-cap', 'black-ediko-cap'] as const;
 const belts = ['hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt',
@@ -59,10 +60,12 @@ const athletic = [
   ['red-adidas-cotton-athletic-jersey', 'athletic-short-sleeves', 1],
   ['red-adidas-three-stripe-athletic-jersey', 'athletic-short-sleeves', 1],
   ['orange-adidas-training-jersey', 'athletic-short-sleeves', 1],
+  ['black-batman-athletic-tee', 'athletic-short-sleeves', 1],
   ['black-cuffed-athletic-joggers', 'athletic-joggers', 1],
   ['black-active-joggers', 'athletic-joggers', 1],
   ['black-lounge-joggers', 'athletic-joggers', 1],
   ['black-paisley-athletic-joggers', 'athletic-joggers', 1],
+  ['black-side-stripe-athletic-joggers', 'athletic-joggers', 1],
 ] as const;
 const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks, ...crewSocks,
   ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
@@ -182,6 +185,6 @@ describe('Inventory-only Collection', () => {
     expect(summary.groups.find(group => group.id === 'ankle-socks'))
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'full-length-socks'))
-      .toMatchObject({ owned: 17, recorded: 0, unknown: 17, totalPaise: 0 });
+      .toMatchObject({ owned: 19, recorded: 0, unknown: 19, totalPaise: 0 });
   });
 });

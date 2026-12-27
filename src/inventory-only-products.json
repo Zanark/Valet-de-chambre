@@ -3317,6 +3317,168 @@
           "height": 1360
         }
       }
+    },
+    {
+      "id": "white-crocodile-crew-socks",
+      "revision": "white-crocodile-crew-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied standalone front product image on black, showing one pair.",
+        "sha256": "7aea656fe6200523256b3b70a4bf6cc1ee1539229a568c274f5c14a13a791d1e",
+        "width": 1086,
+        "height": 1448
+      },
+      "sourceEdition": {
+        "path": "editorial/garments/white-crocodile-crew-socks-v1/white-crocodile-crew-socks-transparent.webp",
+        "sha256": "a0639d665df64bf5a231d3967caa42628159b81414883c7ff42bb47487e18a30",
+        "width": 1086,
+        "height": 1448,
+        "method": "Lossless native-resolution foreground extraction of both independently pictured socks; original relative positions, frame, interior knit and printed marks retained."
+      },
+      "method": "Local two-component matte extraction on the original canvas, with black-matte edge decontamination. The opaque WebP composites against #eeece7. The outlined WebP adds a smooth white anti-aliased sticker rim, tapered between the socks to preserve the natural gap. No generated or redrawn content.",
+      "limits": "One pair as pictured from the supplied front. Fibre, size, unseen surfaces, actual fit and brand authenticity are not established. The white rim is presentation, not construction.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/white-crocodile-crew-socks-v1/white-crocodile-crew-socks-opaque.webp",
+          "sha256": "bf7279d2de2722c7b24f45b4c0cf23e27e62fede20690a96ad54da62d7156c16",
+          "width": 1086,
+          "height": 1448
+        },
+        "transparent": {
+          "path": "editorial/garments/white-crocodile-crew-socks-v1/white-crocodile-crew-socks-transparent.webp",
+          "sha256": "a0639d665df64bf5a231d3967caa42628159b81414883c7ff42bb47487e18a30",
+          "width": 1086,
+          "height": 1448
+        },
+        "outlined": {
+          "path": "editorial/garments/white-crocodile-crew-socks-v1/white-crocodile-crew-socks-outlined.webp",
+          "sha256": "71635bd728c53583f8a8f267fa67cb335bc016bb8dbcbc0854e24a83ced00af5",
+          "width": 1086,
+          "height": 1448
+        }
+      }
+    },
+    {
+      "id": "black-ribbed-crew-socks",
+      "name": "Black ribbed crew socks",
+      "revision": "black-ribbed-crew-socks-v1",
+      "picturedSockCount": 2,
+      "layout": "two-sock-pair",
+      "inputReference": {
+        "kind": "Owner-supplied standalone product image; original kept private",
+        "sha256": "875c6bb9ee5c31a46f2568850c40dbe699f154e52dbd8cb9edfecd5073fbffe4",
+        "width": 1086,
+        "height": 1448,
+        "panel": "Entire standalone two-sock reference, no panel crop",
+        "workingCropPx": {
+          "left": 0,
+          "top": 0,
+          "rightExclusive": 1086,
+          "bottomExclusive": 1448
+        }
+      },
+      "sourceEdition": {
+        "path": "editorial/garments/black-ribbed-crew-socks-v1/black-ribbed-crew-socks-transparent.webp",
+        "sha256": "412f1a84bcd1405331a472bbe720f9eb98cc74a4e36e034785b1e2a4a37f78aa",
+        "width": 1086,
+        "height": 1448,
+        "method": "True-alpha extraction of both original silhouettes at native 1:1 scale; lossless RGBA WebP."
+      },
+      "method": "Local closed silhouette extraction from the supplied two-sock reference, at its unchanged native scale and placement. Both original folded cuffs, ribs, heel shaping and toe seams retain their source colour and texture. The opaque WebP has a flat warm-neutral ground; the transparent and outlined WebPs have true alpha. The outlined edition adds a feathered white exterior rim without shadow.",
+      "limits": "Two pictured socks are one plain black pair, not a duplicated or recoloured alternative. Size, fibre, calibrated dye and actual fit are unknown. The rim is display styling, not sock construction.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/black-ribbed-crew-socks-v1/black-ribbed-crew-socks-opaque.webp",
+          "sha256": "fded8ce6ed957cd3f0efcb4479de412a31dd1dedeb6ddfa4558caa5e018b24c9",
+          "width": 1086,
+          "height": 1448
+        },
+        "transparent": {
+          "path": "editorial/garments/black-ribbed-crew-socks-v1/black-ribbed-crew-socks-transparent.webp",
+          "sha256": "412f1a84bcd1405331a472bbe720f9eb98cc74a4e36e034785b1e2a4a37f78aa",
+          "width": 1086,
+          "height": 1448
+        },
+        "outlined": {
+          "path": "editorial/garments/black-ribbed-crew-socks-v1/black-ribbed-crew-socks-outlined.webp",
+          "sha256": "60f919fb3ff256e5ab2ac823c9874941b4ff56ce7fb9e85578eddd6d2d7ab365",
+          "width": 1086,
+          "height": 1448
+        }
+      }
+    },
+    {
+      "id": "black-batman-athletic-tee",
+      "revision": "black-batman-athletic-tee-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied front garment reference",
+        "sha256": "d39390fd2033e33bb68b9062d38274251c5be7085cb9b62d957e0a4f480dd18a",
+        "width": 1145,
+        "height": 1374
+      },
+      "method": "Native 1:1 local extraction. Enclosed source pixels are preserved, including the original bat emblem, BATMAN letters, ribbed collar and stitches. The original caption, backdrop and cast shadow are removed; the opaque edition uses a new uniform warm-neutral background. Boundary-only matte recovery and subpixel white-contour smoothing preserve the open underarms. The cutout and sticker are shadow-free. All three are still lossless WebPs.",
+      "limits": "Front-only supplied reference, not independent evidence of physical appearance, size, fibre, fit or rear construction. The white rim is a display treatment, not trim.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/black-batman-athletic-tee-v1/black-batman-athletic-tee-opaque.webp",
+          "sha256": "47e9cebcadeac3cbc8f5972fb82edeb66bcb2a1df08b717d42a8382253d3ea34",
+          "width": 1080,
+          "height": 1440
+        },
+        "transparent": {
+          "path": "editorial/garments/black-batman-athletic-tee-v1/black-batman-athletic-tee-transparent.webp",
+          "sha256": "bbe13774b5f8cbb4315c856d41c3034c05438796da1519484d05de0316946747",
+          "width": 1080,
+          "height": 1440
+        },
+        "outlined": {
+          "path": "editorial/garments/black-batman-athletic-tee-v1/black-batman-athletic-tee-outlined.webp",
+          "sha256": "03de783b737be345a5a4d0038341584f9c2fd0b02992102da693e808e9d7648b",
+          "width": 1080,
+          "height": 1440
+        }
+      }
+    },
+    {
+      "id": "black-side-stripe-athletic-joggers",
+      "revision": "black-side-stripe-athletic-joggers-v1",
+      "layout": "front-only",
+      "crop": {
+        "left": 32,
+        "top": 106,
+        "right": 992,
+        "bottom": 1386
+      },
+      "method": "Local native crop of the supplied front product image; crop removes the caption. The transparent matte follows the thin dark outer piping and closes each pale hem along its visible light-to-shadow edge. The open leg gap is excluded. Fractional edges are decontaminated; a smoothed white contour tapered at the crotch is composited below the matte without recolouring opaque fabric. All editions are lossless WebP at source pixel scale. The opaque edition uses the same extracted garment on a uniform neutral ground.",
+      "limits": "Front product reference only. Size, fibre, actual fit, calibrated colour and rear construction are not established. Local extraction; no generated or reconstructed fabric.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/black-side-stripe-athletic-joggers-v1/black-side-stripe-athletic-joggers-opaque.webp",
+          "sha256": "5ace7c75e6415e03eeb5015ad71d4c7a1a4688d774d75739916fc6c0e046af5c",
+          "width": 960,
+          "height": 1280
+        },
+        "transparent": {
+          "path": "editorial/garments/black-side-stripe-athletic-joggers-v1/black-side-stripe-athletic-joggers-transparent.webp",
+          "sha256": "08da3492474ba02210ffb44bae1cfba6361dc3a1ef88021dd1467973aa22e710",
+          "width": 960,
+          "height": 1280
+        },
+        "outlined": {
+          "path": "editorial/garments/black-side-stripe-athletic-joggers-v1/black-side-stripe-athletic-joggers-outlined.webp",
+          "sha256": "be04632be1b1c06a71abb9803e7b46974e78041fc31b111b4b14bd26579b4cb1",
+          "width": 960,
+          "height": 1280
+        }
+      },
+      "inputReference": {
+        "kind": "Owner-supplied front garment reference",
+        "sha256": "3221d015b83a24634e803153ac4350be271feaee2af57911071064770ee7ba7c",
+        "width": 1024,
+        "height": 1536
+      }
     }
   ]
 }

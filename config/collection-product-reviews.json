@@ -1428,6 +1428,54 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "white-crocodile-crew-socks",
+      "path": "public/editorial/garments/white-crocodile-crew-socks-v1/white-crocodile-crew-socks-outlined.webp",
+      "sha256": "71635bd728c53583f8a8f267fa67cb335bc016bb8dbcbc0854e24a83ced00af5",
+      "reviewer": "GitHub Copilot (asset-slice visual review)",
+      "reviewedAt": "2026-12-27T09:58:33.169+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-ribbed-crew-socks",
+      "path": "public/editorial/garments/black-ribbed-crew-socks-v1/black-ribbed-crew-socks-outlined.webp",
+      "sha256": "60f919fb3ff256e5ab2ac823c9874941b4ff56ce7fb9e85578eddd6d2d7ab365",
+      "reviewer": "GitHub Copilot (visual review)",
+      "reviewedAt": "2026-12-27T10:02:03.466+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-batman-athletic-tee",
+      "path": "public/editorial/garments/black-batman-athletic-tee-v1/black-batman-athletic-tee-outlined.webp",
+      "sha256": "03de783b737be345a5a4d0038341584f9c2fd0b02992102da693e808e9d7648b",
+      "reviewer": "GitHub Copilot (Batman athletic tee visual review)",
+      "reviewedAt": "2026-12-27T10:00:51.625+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-side-stripe-athletic-joggers",
+      "path": "public/editorial/garments/black-side-stripe-athletic-joggers-v1/black-side-stripe-athletic-joggers-outlined.webp",
+      "sha256": "be04632be1b1c06a71abb9803e7b46974e78041fc31b111b4b14bd26579b4cb1",
+      "reviewer": "GitHub Copilot (visual asset review)",
+      "reviewedAt": "2026-12-27T10:03:20+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }
