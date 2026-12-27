@@ -47,7 +47,7 @@ export type Garment = {
   family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green' | 'yellow' | 'orange';
   detail: string;
   size: string | null;
-  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest' | 'boxer-shorts' | 'casual-shorts' | 'ankle-socks' | 'crew-socks' | 'headwear' | 'belt' | 'swimming-trunks' | 'swimming-cap' | 'swimming-goggles' | 'cycling-shorts' | 'bandana' | 'arm-sleeves' | 'back-support';
+  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest' | 'boxer-shorts' | 'casual-shorts' | 'ankle-socks' | 'crew-socks' | 'headwear' | 'belt' | 'swimming-trunks' | 'swimming-cap' | 'swimming-goggles' | 'cycling-shorts' | 'bandana' | 'arm-sleeves' | 'back-support' | 'knee-sleeves' | 'fitness-gloves' | 'wrist-support';
   texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim' | 'slub' | 'grouped-stripes' | 'basketweave';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread' | 'mandarin';
 };
@@ -136,6 +136,9 @@ export const wardrobe: Garment[] = [
   { id: 'glossy-buckle-leather-belt', name: 'Leather belt with glossy buckle', category: 'other', color: '#23242a', family: 'black', detail: 'Black leather belt with a glossy dark buckle and pictured stitched strap · Dimensions and leather grade unknown', size: null, model: 'belt' },
   { id: 'shirt-tucker-belt', name: 'Shirt Tucker Belt', category: 'other', color: '#242326', family: 'black', detail: 'Black thigh band with adjustable shirt-clip straps · Garment-only product approximation; exact hardware and dimensions unknown', size: null, model: 'belt' },
   { id: 'back-support-belt', name: 'Back support belt', category: 'athletic', color: '#242325', family: 'black', detail: 'Black shoulder-and-waist support with crossed straps · Garment-only product approximation; size and materials unknown', size: null, model: 'back-support' },
+  { id: 'black-knee-sleeves', name: 'Black knee sleeves (pair)', category: 'athletic', color: '#242324', family: 'black', detail: 'Pair of black knit knee sleeves with white Boldfit cuff marks · Size, material and compression rating unknown', size: null, model: 'knee-sleeves' },
+  { id: 'blue-black-fitness-gloves', name: 'Blue and black fitness gloves (pair)', category: 'athletic', color: '#2c73a8', family: 'blue', detail: 'Pair of fingerless fitness gloves with blue backs, black palms and wrist closures · The product reference shows the palm and back views · Size and material unknown', size: null, model: 'fitness-gloves' },
+  { id: 'green-emblem-wrist-support-band', name: 'Green-emblem wrist support band', category: 'athletic', color: '#487d52', family: 'green', detail: 'Black adjustable wrist wrap with a green emblem panel and thumb loop · Size and material unknown', size: null, model: 'wrist-support' },
 ];
 
 export type OutfitGarment = Garment & { category: Exclude<Category, InventoryOnlyCategory> };

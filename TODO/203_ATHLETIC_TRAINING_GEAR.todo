@@ -1,0 +1,22 @@
+# Add the knee sleeves, fitness gloves and wrist support band to Athletic
+
+Status: DONE
+Milestone: Three new Athletic inventory cards record two owned pairs and one single wrist band.
+Dependencies: The inventory-only Collection and exact local review of three garment-only products.
+Purpose: Record the owner's workout gear without adding any styling choices, model previews or health claims.
+Tasks:
+- [x] Record black knee sleeves and blue-black fingerless gloves as one pair each, and a single green-emblem wrist support band.
+- [x] Qualify the exact knee-sleeve cutout with both items in view and no surrounding shadow.
+- [x] Qualify the exact glove cutout, retaining the supplied palm/back arrangement and original details.
+- [x] Qualify the wrist-wrap cutout from the unworn reference, without the worn photos, annotations or dumbbell.
+- [x] Verify all three on the existing regular localhost and prepare the trigger-only source push.
+Acceptance criteria:
+- All three products appear only under Athletic, each in its own product subcategory. None has a multiple-quantity badge.
+- The knee sleeves and fitness gloves each show both items without creating two ownership records. The wrist wrap shows one product, not four views as four records.
+- All cards use reviewed garment-only rasters with real transparency and a smooth white sticker contour. Preserve shown garment details; unseen views and unsupported specifications stay unknown.
+- No price or link is inferred. No item enters All pieces, outfit selection, model previews, ratings or Fashion Scoring.
+Completion evidence: Nine lossless WebP editions were checked against their separate source receipts. All three outlines passed native and card review over light and dark. Invisible parts of the overlapping gloves were not reconstructed. The wrist-wrap crop ends were finished with a few adjacent fabric rows, not used as length evidence. Desktop and phone localhost verified each final card. The joined production build, built product gate, 284 domain tests and nine affected Edge cases passed.
+Completion log:
+- 2026-12-27 - The owner supplied three Athletic additions in parallel, including two extra unworn views of the same wrist band.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/201

@@ -22,6 +22,7 @@ const ownerImages = new Set([
   'black-adidas-crew-socks', 'brown-adidas-crew-socks', 'charcoal-ribbed-crew-socks', 'beige-ribbed-crew-socks',
   'konoha-head-band', 'white-ediko-cap', 'black-ediko-cap',
   'hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt', 'glossy-buckle-leather-belt',
+  'black-knee-sleeves', 'blue-black-fitness-gloves', 'green-emblem-wrist-support-band',
 ]);
 
 export function garmentPhotoDescription(id: string): string {

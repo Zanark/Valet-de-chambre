@@ -1164,6 +1164,42 @@
         "smoothWhiteStickerEdge": true
       },
       "garmentId": "back-support-belt"
+    },
+    {
+      "garmentId": "black-knee-sleeves",
+      "path": "public/editorial/garments/athletic-knee-sleeves-v1/black-knee-sleeves-outlined.webp",
+      "sha256": "d1ce229d7d59838333ba19afbe70d31655ff7e52d10708459d3229bbde127f12",
+      "reviewer": "Copilot (local garment cutout review)",
+      "reviewedAt": "2026-12-27T08:22:16+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "blue-black-fitness-gloves",
+      "path": "public/editorial/garments/athletic-fitness-gloves-v1/blue-black-fitness-gloves-outlined.webp",
+      "sha256": "0a186db23bafcd635882603db0add412f92921636bd155c87ad32d36a42db9a1",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T08:22:35.196+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "green-emblem-wrist-support-band",
+      "path": "public/editorial/garments/athletic-wrist-band-v1/green-emblem-wrist-support-band-outlined.webp",
+      "sha256": "d47be12ad01f87f2bb794260a30439712a7d5773c04c52c7e7a204b9fa79ddea",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T08:21:55.999+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

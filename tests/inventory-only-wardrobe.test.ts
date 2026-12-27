@@ -44,6 +44,9 @@ const athletic = [
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2],
   ['back-support-belt', 'back-support', 1],
+  ['black-knee-sleeves', 'knee-sleeves', 1],
+  ['blue-black-fitness-gloves', 'fitness-gloves', 1],
+  ['green-emblem-wrist-support-band', 'wrist-support', 1],
 ] as const;
 const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks, ...crewSocks,
   ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
@@ -76,7 +79,7 @@ describe('Inventory-only Collection', () => {
       .toEqual(belts);
   });
 
-  it('records swim and cycling gear only in Athletic and counts each pair of sleeves as one unit', () => {
+  it('records sport gear only in Athletic and counts each pictured pair as one unit', () => {
     const gear = wardrobe.filter(g => matchesCollection(g, 'athletic', 'all'));
     expect(gear.map(g => [g.id, garmentCollectionType(g), garmentQuantity(g.id)])).toEqual(athletic);
     for (const item of gear) {

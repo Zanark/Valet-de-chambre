@@ -1595,6 +1595,42 @@
     "garments/outlined/back-support-belt": {
       "path": "editorial/garments/support-belts-v1/back-support-belt-outlined.webp",
       "sha256": "b8189d9b97d63259af694e328bf1967ae8127fcb13ae01a53d57b45f90817732"
+    },
+    "garments/black-knee-sleeves": {
+      "path": "editorial/garments/athletic-knee-sleeves-v1/black-knee-sleeves-opaque.webp",
+      "sha256": "10d1f7b0d80f203ee3e88097f493fecf3c3ffbfed56ff733747fc8e0f9ab92b6"
+    },
+    "garments/transparent/black-knee-sleeves": {
+      "path": "editorial/garments/athletic-knee-sleeves-v1/black-knee-sleeves-transparent.webp",
+      "sha256": "ec968f18a15e4beea5f61f0a83d71b8f9967b830b9514e449cb55e94c83f7b02"
+    },
+    "garments/outlined/black-knee-sleeves": {
+      "path": "editorial/garments/athletic-knee-sleeves-v1/black-knee-sleeves-outlined.webp",
+      "sha256": "d1ce229d7d59838333ba19afbe70d31655ff7e52d10708459d3229bbde127f12"
+    },
+    "garments/blue-black-fitness-gloves": {
+      "path": "editorial/garments/athletic-fitness-gloves-v1/blue-black-fitness-gloves-opaque.webp",
+      "sha256": "627db34b138af9663b26bc843ae4f3b719cbf14c2a53ab90b38a9a0833bf0cab"
+    },
+    "garments/transparent/blue-black-fitness-gloves": {
+      "path": "editorial/garments/athletic-fitness-gloves-v1/blue-black-fitness-gloves-transparent.webp",
+      "sha256": "7a19cb9a572f131ece95f623edc946a72b81f3647e96a8a362861021c7c941af"
+    },
+    "garments/outlined/blue-black-fitness-gloves": {
+      "path": "editorial/garments/athletic-fitness-gloves-v1/blue-black-fitness-gloves-outlined.webp",
+      "sha256": "0a186db23bafcd635882603db0add412f92921636bd155c87ad32d36a42db9a1"
+    },
+    "garments/green-emblem-wrist-support-band": {
+      "path": "editorial/garments/athletic-wrist-band-v1/green-emblem-wrist-support-band-opaque.webp",
+      "sha256": "5aaac72cf66c543a024b21d146b84ad57a0f7bb107ff46d36cac70d6842d6f78"
+    },
+    "garments/transparent/green-emblem-wrist-support-band": {
+      "path": "editorial/garments/athletic-wrist-band-v1/green-emblem-wrist-support-band-transparent.webp",
+      "sha256": "abfebad99bbb0618ac1deeb5b7a2bfc975d0a3226ac82c3a1948aaa542f6e89a"
+    },
+    "garments/outlined/green-emblem-wrist-support-band": {
+      "path": "editorial/garments/athletic-wrist-band-v1/green-emblem-wrist-support-band-outlined.webp",
+      "sha256": "d47be12ad01f87f2bb794260a30439712a7d5773c04c52c7e7a204b9fa79ddea"
     }
   },
   "receipts": [

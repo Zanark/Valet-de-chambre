@@ -188,6 +188,7 @@ FILES.extend([
     "200_INVENTORY_BELTS_AND_SUPPORT.todo",
     "201_KONOHA_HEAD_BAND.todo",
     "202_EDIKO_CAPS_IN_OTHERS.todo",
+    "203_ATHLETIC_TRAINING_GEAR.todo",
 ])
 
 

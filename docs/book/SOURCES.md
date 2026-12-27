@@ -1,5 +1,12 @@
 # Source and claim register
 
+S295 records the three Athletic training products in TODO203. Their
+pair or single-item identities in `src/wardrobe.ts` and subcategories
+in `src/collection-filters.ts` do not admit them into any styling route.
+The inventory-only product registry distinguishes visible source details
+from hidden glove surfaces and the wrist wrap's minimally finished
+crop ends. The Collection checks bind each active outline to its review.
+
 S294 records the belt and cap additions in TODO200 and TODO202.
 `src/wardrobe.ts` and `src/collection-filters.ts` keep them out of styling
 while `config/garment-spending.json` records seven belt prices and six

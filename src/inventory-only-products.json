@@ -2471,6 +2471,108 @@
           "height": 1536
         }
       }
+    },
+    {
+      "id": "black-knee-sleeves",
+      "name": "Black knee sleeves (pair)",
+      "revision": "athletic-knee-sleeves-v1",
+      "layout": "paired",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied garment-only photograph",
+        "sha256": "c2a34e624b7a703d9b304058ac83478fb72a679c35b54929d97d6340fa175ec9",
+        "width": 284,
+        "height": 320
+      },
+      "method": "Local extraction of both photographed sleeves at source pixel scale. The original cuff marks, cloth texture and individual contours are retained; the original background and cast shadows, including beneath both ends, are removed. A solid neutral backing and a shadow-free white sticker edge are separate presentation editions.",
+      "limits": "Shows one owned pair for Athletic inventory only. The supplied photo limits visible detail and does not establish size, material specification or fit.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-knee-sleeves-v1/black-knee-sleeves-opaque.webp",
+          "sha256": "10d1f7b0d80f203ee3e88097f493fecf3c3ffbfed56ff733747fc8e0f9ab92b6",
+          "width": 336,
+          "height": 448
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-knee-sleeves-v1/black-knee-sleeves-transparent.webp",
+          "sha256": "ec968f18a15e4beea5f61f0a83d71b8f9967b830b9514e449cb55e94c83f7b02",
+          "width": 336,
+          "height": 448
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-knee-sleeves-v1/black-knee-sleeves-outlined.webp",
+          "sha256": "d1ce229d7d59838333ba19afbe70d31655ff7e52d10708459d3229bbde127f12",
+          "width": 336,
+          "height": 448
+        }
+      }
+    },
+    {
+      "id": "blue-black-fitness-gloves",
+      "revision": "athletic-fitness-gloves-v1",
+      "layout": "overlapped palm and back views",
+      "inputReference": {
+        "kind": "Owner-supplied garment-only reference image",
+        "sha256": "2711fd16c5eb1a3ee685e458d92bfb33ee2461bff3ce019457f5107c08e631fe",
+        "width": 503,
+        "height": 326
+      },
+      "method": "Local extraction from one supplied photograph using a source-specific backdrop matte. The native photo pixels preserve the pictured palm-left/back-right arrangement, black and blue fabric, visible seams, open fingers, pull loops and existing marks. The three still lossless WebPs add only a neutral backing, true transparency, or a white exterior sticker rim.",
+      "limits": "One owned pair. The blue glove's pictured thumb overlaps the black glove; the obscured area and other views were neither separated nor reconstructed. The source does not establish fibre, size, fit or exact colour. Existing marks are photographed evidence, not recreated artwork.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-fitness-gloves-v1/blue-black-fitness-gloves-opaque.webp",
+          "sha256": "627db34b138af9663b26bc843ae4f3b719cbf14c2a53ab90b38a9a0833bf0cab",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-fitness-gloves-v1/blue-black-fitness-gloves-transparent.webp",
+          "sha256": "7a19cb9a572f131ece95f623edc946a72b81f3647e96a8a362861021c7c941af",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-fitness-gloves-v1/blue-black-fitness-gloves-outlined.webp",
+          "sha256": "0a186db23bafcd635882603db0add412f92921636bd155c87ad32d36a42db9a1",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "id": "green-emblem-wrist-support-band",
+      "revision": "athletic-wrist-band-v1",
+      "layout": "single unworn flat view",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied unworn product reference",
+        "sha256": "b306ea0592e554e01d4abe604a99376ec91c19bda7c71364dc7afd9b341d803e",
+        "width": 425,
+        "height": 436
+      },
+      "method": "Local photographic cutout with edge cleanup and proportional framing. The original dark webbing, seams, printed green patch and open thumb loop remain visible. The three lossless WebPs share this view, with an opaque neutral backing, true transparency or a white exterior sticker rim that leaves the loop open.",
+      "limits": "The cropped upper and lower ends were conservatively finished using up to five and four adjacent same-photo fabric rows, respectively. These are display finishes, not evidence of the original end shapes or physical length. No second view or redrawn print.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/athletic-wrist-band-v1/green-emblem-wrist-support-band-opaque.webp",
+          "sha256": "5aaac72cf66c543a024b21d146b84ad57a0f7bb107ff46d36cac70d6842d6f78",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/athletic-wrist-band-v1/green-emblem-wrist-support-band-transparent.webp",
+          "sha256": "abfebad99bbb0618ac1deeb5b7a2bfc975d0a3226ac82c3a1948aaa542f6e89a",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/athletic-wrist-band-v1/green-emblem-wrist-support-band-outlined.webp",
+          "sha256": "d47be12ad01f87f2bb794260a30439712a7d5773c04c52c7e7a204b9fa79ddea",
+          "width": 600,
+          "height": 800
+        }
+      }
     }
   ]
 }

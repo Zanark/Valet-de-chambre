@@ -552,6 +552,12 @@ card and one supplied price of INR 249 for the pair. A photo can identify
 the nylon belt without identifying its shopping address; that record
 keeps its known price and leaves the link blank. [S294]
 
+Likewise, two knee sleeves or two workout gloves can be pictured on one
+card. The pair is one owned unit; separate photographs of the same wrist
+wrap are views of one item, not three or four new purchases. The product
+receipt explains what was visible, while the inventory records the count
+and does not guess any price. [S295]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

@@ -33,6 +33,9 @@ const athletic = [
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2, 'pairs'],
   ['back-support-belt', 'back-support', 1],
+  ['black-knee-sleeves', 'knee-sleeves', 1, 'pairs'],
+  ['blue-black-fitness-gloves', 'fitness-gloves', 1, 'pairs'],
+  ['green-emblem-wrist-support-band', 'wrist-support', 1],
 ] as const;
 const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', 3], ['bandanas', 2], ['ankle-socks', 8],
   ['full-length-socks', 14], ['headwear', 3], ['belts', 6]]);

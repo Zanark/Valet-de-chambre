@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Four photos, one wrist wrap
+
+The wrist wrap, gloves and knee sleeves became three Athletic cards. The
+white vest kept its image and gained a second owned copy.
+See `vdc-three-training-gear-records`.
+
 ## 27 December 2026 - A photograph could not be a shopping link
 
 The nylon belt got its price but no invented URL. Matte and glossy buckles

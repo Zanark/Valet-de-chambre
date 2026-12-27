@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v276-inventory-belts-and-caps",
+  "edition": "v277-athletic-training-gear",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T08:20:18.9069874+05:30",
+  "cutoff": "2026-12-27T08:30:53.424+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-athletic-training-gear",
+      "path": "TODO/203_ATHLETIC_TRAINING_GEAR.todo",
+      "description": "Three Athletic inventory records, separately reviewed product cutouts and the same-address preview."
+    },
     {
       "id": "owned-inventory-belts",
       "path": "TODO/200_INVENTORY_BELTS_AND_SUPPORT.todo",
@@ -3388,6 +3393,22 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-three-training-gear-records",
+      "when": "2026-12-27T08:30:53.424+05:30",
+      "heading": "Four photos, one wrist wrap",
+      "paragraphs": [
+        "The training gear joined Athletic in three separate records: one pair of black knee sleeves, one pair of blue-and-black gloves, and one green-emblem wrist wrap. The gloves stayed in their photographed palm-and-back arrangement, even where one glove overlaps the other. The wrist wrap had several photos, but only the unworn one supplied the product cutout. Its thumb loop stayed open without bringing along a hand or a dumbbell.",
+        "Meanwhile the owner counted another white cotton vest. The badge went to two and the price per vest stayed the same. Neither this extra copy nor the new gear changed which pieces could be put into an outfit. The regular preview showed the updates while the wider Pieces layout remained at its own local review address."
+      ],
+      "evidence": [
+        {"sourceId": "owned-athletic-training-gear", "locator": "Unworn product selection, exact sticker routes and live desktop and phone verification"},
+        {"sourceId": "owned-vests-others", "locator": "Owner's follow-up white quantity and unchanged unit price"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The regular preview shows the three new Athletic cards with the exact reviewed outlines and the second white cotton vest as a quantity change."}
+      ]
+    },
     {
       "id": "vdc-belts-caps-and-missing-link",
       "when": "2026-12-27T08:20:18.9069874+05:30",

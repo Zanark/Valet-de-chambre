@@ -135,6 +135,13 @@ patches and the belt openings. The shirt tucker and back support are
 separate garment-only photographic approximations; the worn references
 and rejected schematic drafts are not public product editions.
 
+For TODO203, the knee sleeves retain both cuffs, the fitness gloves retain
+the supplied palm-and-back arrangement, and the wrist wrap comes from the
+unworn product view. The open thumb loop and visible print stay intact.
+Minimal same-photo fabric at the wrist wrap's clipped ends closes the
+display crop without establishing its length. None of the worn photos,
+annotations, backgrounds or equipment becomes a product asset.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true
