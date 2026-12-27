@@ -26,12 +26,13 @@ number stays put when present, and that an explicit pending assessment
 stays pending when absent. Broader reporting revealed the mismatch
 without changing what the visitor can rate. [S263]
 
-The owner set a failure limit for this recovery. Five sweatshirt cases
+The owner set a failure limit for that recovery. Five sweatshirt cases
 exceeded it after the first correction exposed a separate carpenter
-assessment mismatch. Only those exact tests are excluded from Website;
-the rest of their file and their phone journeys still run. The release
-receipt discloses the omission. An exclusion is not a repaired or
-passed test.
+assessment mismatch. The earlier Website release excluded those five
+and disclosed the omission; their phone journeys still ran. On December 27
+the same desktop cases passed locally after checking the exact selected
+bottom's assessment. All five now gate Website again. An exclusion is
+not a repaired or passed test.
 
 Domain qualification also moved out of the build job. It uses the same
 suite and deadlines on one worker, while the build produces the one
@@ -89,6 +90,14 @@ not a list of stable card identities. The census still visits both populated
 and empty states in both themes. Each theme uses its own browser case and the
 same deadline, so neither starts with a partly used clock or state left by
 the other theme. [S282]
+
+The enlarged wardrobe exposed a similar confusion in the test data. A
+Collection search in All pieces should count selectable clothes, not the
+separate Footwear, Athletic and Others inventory. A Graphic Tee can have a
+normal photographic Style preview for one bottom and a manual garment board
+for Sweatpants. Its exported assessment must follow the exact ordered
+pair. The tests inspect both paths rather than requiring one preview or
+score edition for every outfit that contains the tee.
 
 ## A loaded garment photograph can still fail its job
 

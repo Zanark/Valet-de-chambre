@@ -22,11 +22,11 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     const filterGroup = page.getByRole('group', { name: 'Filter garments' });
     const filters = await filterGroup.getByRole('button').evaluateAll(nodes => nodes.map(node => {
       const { top, width, height, left, right } = node.getBoundingClientRect();
-      return { top, width, height, left, right };
+      return { top, width, height, left, right, clipped: node.scrollWidth > node.clientWidth + 1 };
     }));
     expect(filters).toHaveLength(collectionCategories.length);
     const bounds = (await filterGroup.boundingBox())!;
-    expect(filters.every(filter => filter.width >= 44 && filter.height >= 44
+    expect(filters.every(filter => !filter.clipped && filter.width >= 44 && filter.height >= 44
       && filter.left >= bounds.x - 1 && filter.right <= bounds.x + bounds.width + 1)).toBe(true);
     const rows = [...new Set(filters.map(filter => filter.top))];
     if (viewport.width <= 600) {

@@ -467,14 +467,14 @@ test('Pairings cycles only explained approved looks', async ({ page }) => {
   const recommendation = page.locator('#recommendation');
   const seen = new Set<string>();
   for (let i = 0; i < 10; i++) {
-    await tryLook.click();
+    await click(page, tryLook);
     await expect(page.locator('.outfit-desk')).toHaveAttribute('data-styling-status', 'recommended');
     await expect(recommendation).not.toContainText('Focal point:');
-    await recommendation.locator('button.fashion-score').click();
+    await click(page, recommendation.locator('button.fashion-score'));
     await expect(page.locator('#fashion-styling-reason')).toContainText('Focal point:');
     await page.keyboard.press('Escape');
     seen.add(await page.locator('#selected-look').evaluate(e => `${(e as HTMLElement).dataset.top}--${(e as HTMLElement).dataset.bottom}`));
-    await nextLook.click();
+    if (i < 9) await click(page, nextLook);
   }
   expect(seen.size).toBe(10);
   expect([...seen].some(key => key.startsWith('olive-ribbed'))).toBe(false);

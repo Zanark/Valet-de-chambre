@@ -3840,7 +3840,7 @@
       "when": "2026-12-27T14:11:39+05:30",
       "heading": "The full release had to catch up with the wardrobe",
       "paragraphs": [
-        "Adding a shoe shelf did not mean shoes should enter outfit search. The browser correctly kept them out, but some tests still counted the whole inventory. Another test was right to complain: on a 320-pixel screen, the word Accessories did not fit. Reducing the number of columns there let the controls keep their names and touch targets. The title below the preview needed a little more line height, not a smaller photograph.",
+        "Adding a shoe shelf did not mean shoes should enter outfit search. The browser correctly kept them out, but some tests still counted the whole inventory. Another test was right to complain: on a 320-pixel screen, the word Accessories did not fit. A third row made the header too tall, so the fix wraps long labels inside the original two rows, without shrinking their touch targets. The title below the preview needed a little more line height, not a smaller photograph.",
         "The five sweatshirt checks left out of an earlier Website run had expected the sweatshirt's review even when the bottom brought its own exact carpenter assessment. Once the tests asked for the right edition, all ten desktop cases passed locally. The growing handoff and long browser journeys also needed to be checked independently. None of that yet meant the full GitHub Pages deployment had succeeded."
       ],
       "evidence": [

@@ -612,8 +612,11 @@
   #app.editorial-ui .wardrobe .filters button { padding: 5px 0; }
 }
 @media (max-width: 360px) {
-  #app.editorial-ui .wardrobe .filters { grid-template-columns: repeat(3, minmax(44px, 1fr)); }
-  #app.editorial-ui .wardrobe .filters button { overflow-wrap: anywhere; }
+  #app.editorial-ui .wardrobe .filters button {
+    padding-block: 2px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
 }
 #app.editorial-ui .collection-type-picker { flex: 0 0 auto; min-width: 0; }
 #app.editorial-ui .wardrobe .collection-type-picker > summary {
