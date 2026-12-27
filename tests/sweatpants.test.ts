@@ -3,7 +3,7 @@ import { combinationRequest, garmentLooks, matchCollection } from '../src/collec
 import { matchesCollection } from '../src/collection-filters';
 import { fashionDirections, fashionTrouserColours, trouserKind } from '../src/fashion';
 import { fashionReviewIfAvailable } from '../src/fashion-score';
-import { initialLife, rateCombination, rateOutfit, todayPickCandidates, validateLife } from '../src/life';
+import { assessPurchase, initialLife, rateCombination, rateOutfit, todayPickCandidates, validateLife } from '../src/life';
 import { boardForOutfit, outfitBoard, outfitBoardRecipes } from '../src/outfit-boards';
 import { garmentOnlyPreview, outfitCatalogue } from '../src/outfit-catalogue';
 import { outfitPreviewFor } from '../src/outfit-preview';
@@ -179,5 +179,7 @@ describe('manually selectable sweatpants', () => {
     expect(todayPickCandidates(state).some(outfitHasSweatpants)).toBe(false);
     expect(suggestedRotation(insights, '2026-12-27')).toEqual([]);
     expect(automaticCapsule(insights).outfits).toEqual([]);
+    expect(assessPurchase('top', '#eef0ed', 'long-sleeve').partners.some(g => g.model === 'sweatpants')).toBe(false);
+    expect(assessPurchase('bottom', '#232426', 'sweatpants').partners).toEqual([]);
   });
 });

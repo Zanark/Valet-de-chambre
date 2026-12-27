@@ -30,6 +30,9 @@ const graphicKeysFor = (id: string, bottoms = currentBottoms) => bottoms.flatMap
   `${id}--${bottom}`, ...contract.innerIdsAtReview.map(inner => `${inner}--${bottom}--owned-${id}`),
 ]).sort();
 const expectedGojoKeys = graphicKeysFor(gojoGraphicTeeId);
+const styleLooks = (id: string) => garmentLooks(id).filter(isGraphicTeeSelection);
+const styleRecipes = (id: string) => outfitCatalogue().flatMap(group => group.variants)
+  .filter(recipe => recipe.garmentIds.includes(id) && recipe.outfit && isGraphicTeeSelection(recipe.outfit));
 
 describe('Graphic Tees shared integration', () => {
   it('preserves every authored exact identity and forbids tucking the printed outer', () => {
@@ -51,7 +54,7 @@ describe('Graphic Tees shared integration', () => {
 
   it('joins Black Swordsman to every legal ordered Graphic Tees pairing, with independent assessments and no print transfer', () => {
     const id = blackSwordsmanGraphicTeeId;
-    const looks = outfitCombinations().filter(look => outfitGarmentIds(look).includes(id));
+    const looks = styleLooks(id);
     const expected = graphicKeysFor(id);
     expect(wardrobe.filter(garment => garment.id === id)).toEqual([expect.objectContaining({
       model: 'graphic-tee', category: 'top', size: null,
@@ -60,8 +63,7 @@ describe('Graphic Tees shared integration', () => {
     expect(looks.filter(look => look.layered)).toHaveLength(150);
     expect(looks.map(outfitKey).sort()).toEqual(expected);
     expect(Object.keys(blackSwordsmanCompositions).sort()).toEqual(expected);
-    const recipes = new Map(outfitCatalogue().flatMap(group => group.variants)
-      .filter(recipe => recipe.garmentIds.includes(id)).map(recipe => [recipe.privateOutfitKeys[0], recipe]));
+    const recipes = new Map(styleRecipes(id).map(recipe => [recipe.privateOutfitKeys[0], recipe]));
     expect([...recipes.keys()].sort()).toEqual(expected);
     expect(new Set(looks.map(look => describeOutfit(look).title)).size).toBe(expected.length);
     for (const look of looks) {
@@ -133,7 +135,7 @@ describe('Graphic Tees shared integration', () => {
     expect(graphicTeeImageAlt(gojo.id)).toContain('front left and back right');
 
     const entry = graphicTeeEntries.find(item => item.garment.id === gojo.id)!;
-    const looks = garmentLooks(gojo.id);
+    const looks = styleLooks(gojo.id);
     expect(looks.filter(look => !look.layered)).toHaveLength(25);
     expect(looks.filter(look => look.layered)).toHaveLength(150);
     expect(looks.map(outfitKey).sort()).toEqual(expectedGojoKeys);
@@ -184,8 +186,8 @@ describe('Graphic Tees shared integration', () => {
     expect(garment.detail).toContain('feather prints across both sleeves');
     const expected = graphicKeysFor(id);
     const entry = graphicTeeEntries.find(item => item.garment.id === id)!;
-    const looks = garmentLooks(id);
-    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.includes(id));
+    const looks = styleLooks(id);
+    const recipes = styleRecipes(id);
     expect(looks.map(outfitKey).sort()).toEqual(expected);
     expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expected);
     expect(Object.keys(entry.pendingRecommendations!).sort()).toEqual(graphicKeysFor(id, contract.bottomIdsAtReview));
@@ -222,8 +224,8 @@ describe('Graphic Tees shared integration', () => {
     expect(Object.keys(product.editions).sort()).toEqual(['opaque', 'outlined', 'transparent']);
     expect(graphicTeeImageAlt(id)).toContain('No back print.');
     const expected = graphicKeysFor(id);
-    const looks = garmentLooks(id);
-    const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.includes(id));
+    const looks = styleLooks(id);
+    const recipes = styleRecipes(id);
     expect(looks.filter(look => !look.layered)).toHaveLength(25);
     expect(looks.filter(look => look.layered)).toHaveLength(150);
     expect(looks.map(outfitKey).sort()).toEqual(expected);
@@ -245,7 +247,7 @@ describe('Graphic Tees shared integration', () => {
     rateOutfit(privateData, standalone, 2);
     rateOutfit(privateData, layered, 4);
     const handoff = preferenceExport({ preferences: initialPreferences(), privateData, session: {}, storageWarnings: [] });
-    const choices = new Map(handoff.outfitChoices.filter(choice => choice.garmentIds.includes(id))
+    const choices = new Map(handoff.outfitChoices.filter(choice => choice.garmentIds.includes(id) && isGraphicTeeSelection(choice.outfit))
       .map(choice => [choice.key, choice]));
     expect([...choices.keys()].sort()).toEqual(expected);
     for (const look of looks) {
@@ -321,7 +323,8 @@ describe('Graphic Tees shared integration', () => {
     expect(loadPreferences({ getItem: () => JSON.stringify(preferences) })).toEqual(preferences);
     expect(validateLife(JSON.parse(JSON.stringify(privateData)))).toEqual(privateData);
     const handoff = preferenceExport({ preferences, privateData, session: {}, storageWarnings: [] }, true);
-    const keys = handoff.outfitChoices.filter(choice => choice.garmentIds.includes(gojoGraphicTeeId)).map(choice => choice.key);
+    const keys = handoff.outfitChoices.filter(choice => choice.garmentIds.includes(gojoGraphicTeeId)
+      && isGraphicTeeSelection(choice.outfit)).map(choice => choice.key);
     expect(keys.sort()).toEqual(expectedGojoKeys);
     expect(handoff.privateTools.photos[`garment:${gojoGraphicTeeId}`]).toBe(privateData.photos[`garment:${gojoGraphicTeeId}`]);
     [standalone, layered].forEach((look, index) => {

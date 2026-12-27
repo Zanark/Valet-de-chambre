@@ -288,6 +288,7 @@ export function assessPurchase(category: 'top' | 'bottom', color: string, model:
     duplicates,
     partners: wardrobe.filter(g => {
       if (!((category === 'top' && g.category === 'bottom') || (category === 'bottom' && g.category === 'top'))) return false;
+      if (g.model === 'sweatpants' || model === 'sweatpants') return false;
       if (businessCasualBracesRole(g.id) || fixedPairModels.includes(g.model) || fixedPairModels.includes(model)) return false;
       if (category === 'top' && ['collared-popover-shirt', 'collared-shirt'].includes(model)) return ['jeans', 'carpenter-jeans'].includes(g.model)
         || g.model === 'cargo' && g.texture === 'denim';

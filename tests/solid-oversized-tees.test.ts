@@ -13,7 +13,7 @@ import { photographicPreviewPending, photoTemplateFor } from '../src/outfit-temp
 import { preferenceExport } from '../src/preferences-export';
 import { publishedSpending, spendingWithPublishedDefaults } from '../src/published-spending';
 import { initialPreferences } from '../src/storage';
-import { getGarment, outfitCombinations, outfitGarmentIds, outfitKey, outfitTuck, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
+import { getGarment, outfitCombinations, outfitGarmentIds, outfitHasSweatpants, outfitKey, outfitTuck, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
 
 const midBlue = 'mid-blue-solid-oversized-tee';
 const skyBlue = 'sky-blue-solid-oversized-tee';
@@ -59,9 +59,10 @@ const expected = teeIds.flatMap(tee => [
     identity([tee, outer, bottom], null, `${tee}--${bottom}--outer-${outer}`))),
 ]);
 
-const looks = outfitCombinations().filter(look =>
-  isBatchTee(look.topId) || isBatchTee(look.outerId) || teeTokens.has(look.shortSleeveColor ?? ''));
-const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.some(isBatchTee));
+const looks = outfitCombinations().filter(look => !outfitHasSweatpants(look)
+  && (isBatchTee(look.topId) || isBatchTee(look.outerId) || teeTokens.has(look.shortSleeveColor ?? '')));
+const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.garmentIds.some(isBatchTee)
+  && !recipe.garmentIds.some(piece => getGarment(piece).model === 'sweatpants'));
 const productBase = 'editorial/garments/solid-oversized-v1';
 const hash = (path: string) => createHash('sha256').update(readFileSync(new URL(`../public/${path}`, import.meta.url))).digest('hex');
 
