@@ -1,5 +1,13 @@
 # Source and claim register
 
+S288 records the three one-copy Others shorts and the separate Yellow floral
+bandana in Athletic. `src/wardrobe.ts` and `src/collection-filters.ts` classify
+each item by the owner's requested role, not by whether it looks athletic.
+`src/inventory-only-products.json` binds the three individual source panels
+and the floral material transfer to their exact product editions. The black
+bandana appearance and four-copy count remain separate. See TODO195-196 and
+the inventory-only tests for the active routes, their counts and limits.
+
 S287 records Athletic and checked boxer shorts. `src/inventory-category.ts`
 and `src/collection-filters.ts` share the read-only tab boundary with
 `isOutfitGarment` in `src/wardrobe.ts`; `src/owned-garment-quantities.json`

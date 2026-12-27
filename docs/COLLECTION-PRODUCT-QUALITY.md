@@ -103,6 +103,14 @@ For TODO194, the maroon vest samples colour from the supplied worn reference
 but recolours the same reviewed pressed, garment-only master as the other
 cotton vests. No model pixels are copied into the product or its outline.
 
+For TODO195, the three shorts retain the visible fabric pixels from their
+individual supplied panels. The central lilac pair is attributed explicitly
+in the input receipt, not presented as a two-panel source. Only garment
+editions are public. For TODO196, the supplied yellow floral print is
+transferred locally onto the reviewed black bandana drape. Both yellow alpha
+masks match the corresponding black masks, but the product is a separate
+material approximation with its own immutable image and review.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

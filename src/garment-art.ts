@@ -14,10 +14,12 @@ const ownerImages = new Set([
     .filter(product => 'ownerSupplied' in product && product.ownerSupplied)
     .map(product => product.id),
   'black-padded-cycling-shorts', 'black-bandana', 'black-arm-sleeves',
+  'navy-adidas-shorts', 'lilac-relaxed-shorts', 'white-waffle-texture-shorts',
 ]);
 
 export function garmentPhotoDescription(id: string): string {
   if (id === oliveRibbedShacketId) return 'Garment cutout from the supplied product image';
+  if (id === 'yellow-floral-bandana') return 'Floral material preview on the black bandana drape';
   if (id === 'gold-accents-kurta') return 'Pressed Gold Accents garment approximation; floral detail may differ';
   if (id === silverGreyLinenTrousersId) return 'Pressed relaxed-fit linen trouser approximation';
   if (id === brownStraightJeansId) return 'Recoloured plain straight-leg denim product approximation';

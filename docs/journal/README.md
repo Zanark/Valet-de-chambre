@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Same shape, different bandana
+
+The three shorts each kept their own panel. The separate yellow bandana
+instead borrowed the black thumbnail's drape, not its colour or its count.
+See `vdc-shorts-and-floral-bandana`.
+
 ## 27 December 2026 - Changing a count did not mean making another card
 
 The bandana and sleeve cutouts kept the fabric, not the mannequin or hands.

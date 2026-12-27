@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v269-inventory-only-athletic",
+  "edition": "v270-inventory-only-shorts-and-floral",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T06:47:56.7267588+05:30",
+  "cutoff": "2026-12-27T07:10:21.7161983+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-others-casual-shorts",
+      "path": "TODO/195_OTHERS_CASUAL_SHORTS.todo",
+      "description": "Three owner-supplied shorts panels, garment-only cutouts and the explicit Others placement."
+    },
+    {
+      "id": "owned-yellow-floral-bandana",
+      "path": "TODO/196_YELLOW_FLORAL_BANDANA.todo",
+      "description": "Separate yellow bandana ownership, the owner's drape direction and exact material-transfer evidence."
+    },
     {
       "id": "owned-maroon-cotton-vest",
       "path": "TODO/194_MAROON_COTTON_VEST.todo",
@@ -3353,6 +3363,22 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-shorts-and-floral-bandana",
+      "when": "2026-12-27T07:10:21.7161983+05:30",
+      "heading": "Same shape, different bandana",
+      "paragraphs": [
+        "The owner sent a sheet with three kinds of shorts: dark navy Adidas, relaxed lilac and cream-white waffle. They all belonged in Others, including the athletic-looking pair. The pictures were separated at the garment itself so the navy stripes, lilac ties and light waffle texture survived without the original backdrop or labels.",
+        "The yellow floral bandana needed the reverse treatment. The new photo showed the cloth flat, but the owner liked the shape already used for the black bandana. The cutout kept that drape and carried the new yellow and pale floral pattern into its folds. No new garment had been photographed in that pose. Sharing the silhouette was only a presentation choice: yellow was still its own record with three copies, and black kept four."
+      ],
+      "evidence": [
+        {"sourceId": "owned-others-casual-shorts", "locator": "Three independently reviewed source panels and their separate inventory records"},
+        {"sourceId": "owned-yellow-floral-bandana", "locator": "Verified identical alpha masks and independent yellow and black product hashes"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The exact four garment-only thumbnails passed native and card review and decoded on the existing localhost. Drape reuse did not alter the original black product."}
+      ]
+    },
     {
       "id": "vdc-count-changes-not-photo-changes",
       "when": "2026-12-27T06:47:56.7267588+05:30",

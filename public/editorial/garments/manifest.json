@@ -1119,6 +1119,34 @@
       "width": 600,
       "height": 800,
       "method": "Normalized lossless cutout colour derivative of the shared generated vest master."
+    },
+    {
+      "path": "others-shorts-v1/navy-adidas-shorts-opaque.webp",
+      "sha256": "9585b569d47abe52ff645c1c858b0c5b8a7db84a84a9268a5aeee7af9d4ba990",
+      "width": 450,
+      "height": 600,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "others-shorts-v1/lilac-relaxed-shorts-opaque.webp",
+      "sha256": "682bd9ace0a674ef5f9dda7cb983d5993412d39b272f863c473b1dfd77735e5e",
+      "width": 450,
+      "height": 600,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "others-shorts-v1/white-waffle-texture-shorts-opaque.webp",
+      "sha256": "3d00ff8b9ce9bbdf79f09542a4f7089d629f8adf78a67f2c193f5aac3e105a61",
+      "width": 450,
+      "height": 600,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "athletic-floral-bandana-v1/yellow-floral-bandana.webp",
+      "sha256": "d116597b0d836b2519ee0a20df7186e49d47c456260ab20d44fca513e924f032",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
     }
   ],
   "garments": [
@@ -3496,6 +3524,133 @@
         "panel": "right",
         "sha256": "40ae52df8e0fa0734e6f97507d9424b9fca7cba4fd1e7fcb5fcfd61b591ab2c2"
       }
+    },
+    {
+      "id": "navy-adidas-shorts",
+      "revision": "others-shorts-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied three-panel garment reference",
+        "sha256": "0d7a98a5f0dcf116e3e87c150d066006a672f80b85fab5ed3a96c5b0c1fe68bf",
+        "width": 1344,
+        "height": 756,
+        "panel": "left",
+        "panelBox": [
+          0,
+          0,
+          443,
+          756
+        ],
+        "panelRgbSHA256": "393d00d551b6d68bda06fe0dcce0c839a12761ff528fb8b03de147b90915c13b",
+        "garmentBoxInSource": [
+          33,
+          196,
+          415,
+          563
+        ]
+      },
+      "method": "Local, native-scale silhouette extraction and lossless WebP encoding; no generative edits. Cloth interior RGB retained; only the silhouette edge and presentation backing change.",
+      "limits": "Garment-only front reference. Colour and construction as pictured; no verified dye, fibre, size, measurements or worn fit. The sticker rim is presentation, not trim.",
+      "path": "others-shorts-v1/navy-adidas-shorts-opaque.webp",
+      "sha256": "9585b569d47abe52ff645c1c858b0c5b8a7db84a84a9268a5aeee7af9d4ba990",
+      "width": 450,
+      "height": 600,
+      "source": "others-shorts-v1/navy-adidas-shorts-opaque.webp",
+      "sourceSHA256": "9585b569d47abe52ff645c1c858b0c5b8a7db84a84a9268a5aeee7af9d4ba990"
+    },
+    {
+      "id": "lilac-relaxed-shorts",
+      "revision": "others-shorts-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied three-panel garment reference",
+        "sha256": "0d7a98a5f0dcf116e3e87c150d066006a672f80b85fab5ed3a96c5b0c1fe68bf",
+        "width": 1344,
+        "height": 756,
+        "panel": "center",
+        "panelBox": [
+          451,
+          0,
+          892,
+          756
+        ],
+        "panelRgbSHA256": "d28b691258270d1d32632d99d277d08027fe828e266765458cca044edc16b8b8",
+        "garmentBoxInSource": [
+          479,
+          196,
+          866,
+          561
+        ]
+      },
+      "method": "Local, native-scale silhouette extraction and lossless WebP encoding; no generative edits. Cloth interior RGB retained; only the silhouette edge and presentation backing change.",
+      "limits": "Garment-only front reference. Colour and construction as pictured; no verified dye, fibre, size, measurements or worn fit. The sticker rim is presentation, not trim.",
+      "path": "others-shorts-v1/lilac-relaxed-shorts-opaque.webp",
+      "sha256": "682bd9ace0a674ef5f9dda7cb983d5993412d39b272f863c473b1dfd77735e5e",
+      "width": 450,
+      "height": 600,
+      "source": "others-shorts-v1/lilac-relaxed-shorts-opaque.webp",
+      "sourceSHA256": "682bd9ace0a674ef5f9dda7cb983d5993412d39b272f863c473b1dfd77735e5e"
+    },
+    {
+      "id": "white-waffle-texture-shorts",
+      "revision": "others-shorts-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied three-panel garment reference",
+        "sha256": "0d7a98a5f0dcf116e3e87c150d066006a672f80b85fab5ed3a96c5b0c1fe68bf",
+        "width": 1344,
+        "height": 756,
+        "panel": "right",
+        "panelBox": [
+          901,
+          0,
+          1344,
+          756
+        ],
+        "panelRgbSHA256": "4de0f9ea1a54a0d0d8c5923ad94da342b99e5dfd6e0cc3518409de1ad26c0072",
+        "garmentBoxInSource": [
+          929,
+          196,
+          1315,
+          561
+        ]
+      },
+      "method": "Local, native-scale silhouette extraction and lossless WebP encoding; no generative edits. Cloth interior RGB retained; only the silhouette edge and presentation backing change.",
+      "limits": "Garment-only front reference. Colour and construction as pictured; no verified dye, fibre, size, measurements or worn fit. The sticker rim is presentation, not trim.",
+      "path": "others-shorts-v1/white-waffle-texture-shorts-opaque.webp",
+      "sha256": "3d00ff8b9ce9bbdf79f09542a4f7089d629f8adf78a67f2c193f5aac3e105a61",
+      "width": 450,
+      "height": 600,
+      "source": "others-shorts-v1/white-waffle-texture-shorts-opaque.webp",
+      "sourceSHA256": "3d00ff8b9ce9bbdf79f09542a4f7089d629f8adf78a67f2c193f5aac3e105a61"
+    },
+    {
+      "id": "yellow-floral-bandana",
+      "name": "Yellow floral bandana",
+      "revision": "athletic-floral-bandana-v1",
+      "layout": "front-only",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied flat floral cloth photograph; interior colour and print only",
+        "sha256": "abe112314f1d846d2c0f35896183ba05dc4d8ac174c48ef4bab72b2a1c5cc460",
+        "width": 720,
+        "height": 1280
+      },
+      "drapeSource": {
+        "kind": "Reviewed black bandana transparent cutout; contour and fabric shading only",
+        "path": "editorial/garments/athletic-supplied-gear-v1/black-bandana-transparent.webp",
+        "sha256": "0b57137e6f90c58dff4ba0c92f3871929142ebb4cfec211fcd8cb7f8f850e54a",
+        "width": 600,
+        "height": 800
+      },
+      "method": "Local photographic material transfer: sample the yellow, ivory and dark floral print inside the cloth, normalize its lighting and map it onto the reviewed black drape's exact matte. Retain the drape, folds and seam shading. Use a neutral opaque backing or the same smooth white sticker contour in their respective editions.",
+      "limits": "Material-preview approximation, not a photograph of the yellow bandana in this drape. No reference backdrop, reverse or hidden views are shown. Print placement, colour, size and fit are not measured.",
+      "path": "athletic-floral-bandana-v1/yellow-floral-bandana.webp",
+      "sha256": "d116597b0d836b2519ee0a20df7186e49d47c456260ab20d44fca513e924f032",
+      "width": 600,
+      "height": 800,
+      "source": "athletic-floral-bandana-v1/yellow-floral-bandana.webp",
+      "sourceSHA256": "d116597b0d836b2519ee0a20df7186e49d47c456260ab20d44fca513e924f032"
     }
   ],
   "visualReview": {

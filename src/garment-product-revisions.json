@@ -1163,6 +1163,54 @@
     "garments/transparent/maroon-sleeveless-vest": {
       "path": "editorial/garments/sleeveless-vests-v1/maroon-sleeveless-vest-transparent.webp",
       "sha256": "d0a0bc76a1918db6fce587937bf9da0a1110c2699806e45ca58b083d662abbfa"
+    },
+    "garments/navy-adidas-shorts": {
+      "path": "editorial/garments/others-shorts-v1/navy-adidas-shorts-opaque.webp",
+      "sha256": "9585b569d47abe52ff645c1c858b0c5b8a7db84a84a9268a5aeee7af9d4ba990"
+    },
+    "garments/transparent/navy-adidas-shorts": {
+      "path": "editorial/garments/others-shorts-v1/navy-adidas-shorts-transparent.webp",
+      "sha256": "472bc06787be3ed5ed348319faad26d2d5f529c179ddfc5e15a2bb730b6775d9"
+    },
+    "garments/outlined/navy-adidas-shorts": {
+      "path": "editorial/garments/others-shorts-v1/navy-adidas-shorts-outlined.webp",
+      "sha256": "a1531a71f6bd9401eaf92aef900e90f9536a536ce8589b10e77225d5fc44112a"
+    },
+    "garments/lilac-relaxed-shorts": {
+      "path": "editorial/garments/others-shorts-v1/lilac-relaxed-shorts-opaque.webp",
+      "sha256": "682bd9ace0a674ef5f9dda7cb983d5993412d39b272f863c473b1dfd77735e5e"
+    },
+    "garments/transparent/lilac-relaxed-shorts": {
+      "path": "editorial/garments/others-shorts-v1/lilac-relaxed-shorts-transparent.webp",
+      "sha256": "accb39c030d158ec640d45038da1d196ec7092fd4d61cee4e684c415b604f6a1"
+    },
+    "garments/outlined/lilac-relaxed-shorts": {
+      "path": "editorial/garments/others-shorts-v1/lilac-relaxed-shorts-outlined.webp",
+      "sha256": "5eab49d8645d5dc91ee7b6925b7e74249afd219df2f0847664021ec4e89ef2af"
+    },
+    "garments/white-waffle-texture-shorts": {
+      "path": "editorial/garments/others-shorts-v1/white-waffle-texture-shorts-opaque.webp",
+      "sha256": "3d00ff8b9ce9bbdf79f09542a4f7089d629f8adf78a67f2c193f5aac3e105a61"
+    },
+    "garments/transparent/white-waffle-texture-shorts": {
+      "path": "editorial/garments/others-shorts-v1/white-waffle-texture-shorts-transparent.webp",
+      "sha256": "51c3a2f374d1e86824d0f7a3a6fb17c48785ad181ca488722a3f8dc35852ae70"
+    },
+    "garments/outlined/white-waffle-texture-shorts": {
+      "path": "editorial/garments/others-shorts-v1/white-waffle-texture-shorts-outlined.webp",
+      "sha256": "50f6c5d00bb380d3a0ab69507c1e7badd980563c18e3dfdf08f011e8824143b4"
+    },
+    "garments/yellow-floral-bandana": {
+      "path": "editorial/garments/athletic-floral-bandana-v1/yellow-floral-bandana.webp",
+      "sha256": "d116597b0d836b2519ee0a20df7186e49d47c456260ab20d44fca513e924f032"
+    },
+    "garments/transparent/yellow-floral-bandana": {
+      "path": "editorial/garments/athletic-floral-bandana-v1/yellow-floral-bandana-transparent.webp",
+      "sha256": "a9941311e5a7f9164ab167e908afda68bdb47b0864e924ef327bb4c5f7fa8861"
+    },
+    "garments/outlined/yellow-floral-bandana": {
+      "path": "editorial/garments/athletic-floral-bandana-v1/yellow-floral-bandana-outlined.webp",
+      "sha256": "b25706739268363fad620440f3f058c88729c89a5d788ac2ef8b962220c166fa"
     }
   },
   "receipts": [

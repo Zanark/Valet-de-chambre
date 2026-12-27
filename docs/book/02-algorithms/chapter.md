@@ -529,6 +529,12 @@ quantity. Their missing prices still count as unknown, not as purchases at
 zero cost. Neither record enters the ordered catalogue, even if an old
 bookmark or an export request tries to use its ID as a layer. [S287]
 
+The navy Adidas shorts illustrate why this is a role, not a guess about
+style: they look athletic, but the owner filed them alongside the lilac and
+waffle shorts in Others. The yellow floral and black bandanas, meanwhile,
+belong together in Athletic > Bandanas without sharing a product identity.
+Reusing a silhouette or a subcategory does not merge a count. [S288]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

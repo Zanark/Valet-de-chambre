@@ -1,0 +1,21 @@
+# Add the three supplied shorts to Others
+
+Status: DONE
+Milestone: Three distinct one-copy product cards in Others > Shorts.
+Dependencies: The inventory-only Collection boundary and exact product review.
+Purpose: Record the navy Adidas, lilac relaxed and white waffle texture shorts without creating outfits or prices.
+Tasks:
+- [x] Add the three owned records to Others under Shorts instead of the styling bottoms.
+- [x] Cut each garment from its own supplied panel, with no labels or backdrop in the product edition.
+- [x] Qualify the exact three cards on the existing localhost and prepare the trigger-only push.
+Acceptance criteria:
+- One card per item, with no quantity badge for any of the three.
+- Preserve the photographed navy stripes and mark, the lilac waist and ties, and the cream waffle texture, eyelets and braided drawstring.
+- Each card uses its own reviewed transparent product and white contour. Keep the uncut three-panel source private.
+- All three stay out of All pieces, outfit selection, model previews, ratings and Fashion Scoring. No cost or link is inferred.
+Completion evidence: The three 450 x 600 cutouts passed native and card review over light and dark. Their exact panel coordinates and image hashes are in the inventory-only product registry. At the existing localhost, all three returned their reviewed bytes at desktop width and decoded at phone width with no badges. Production build, built product gate and 23 focused Edge journeys passed.
+Completion log:
+- 2026-12-27 - The larger section count exposed a desktop tab wrap. Stacking the count beneath each category label keeps all six accessible without reducing the 44-pixel targets or the existing gallery-height coverage.
+- 2026-12-27 - The owner supplied three designs and assigned them to Others, including the athletic-looking navy Adidas pair.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/194

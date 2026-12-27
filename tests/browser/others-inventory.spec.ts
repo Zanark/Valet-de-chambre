@@ -6,15 +6,18 @@ const vests = [
   ['navy-sleeveless-vest', 3], ['black-sleeveless-vest', 3], ['maroon-sleeveless-vest', 1], ['black-jersey-vest', 2],
   ['red-striped-jersey-vest', 1], ['light-grey-jersey-vest', 2], ['olive-jersey-vest', 1],
 ] as const;
-const others = [...vests, ['checked-boxer-shorts', 10] as const];
+const shorts = ['navy-adidas-shorts', 'lilac-relaxed-shorts', 'white-waffle-texture-shorts'] as const;
+const others = [...vests, ['checked-boxer-shorts', 10] as const, ...shorts.map(id => [id, 1] as const)];
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
   ['green-accent-swimming-goggles', 'swimming-goggles', 1],
   ['black-padded-cycling-shorts', 'cycling-shorts', 2],
   ['black-bandana', 'bandanas', 4],
+  ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2, 'pairs'],
 ] as const;
+const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', 3], ['bandanas', 2]]);
 const ids = new Set<string>([...others, ...athletic].map(([id]) => id));
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
@@ -91,6 +94,7 @@ for (const [id, type, tab, quantity, unit] of [
   ...athletic.map(([id, type, quantity, unit = 'copies']) => [id, type, 'Athletic', quantity, unit] as const),
   ['checked-boxer-shorts', 'boxer-shorts', 'Others', 10, 'copies'],
   ['maroon-sleeveless-vest', 'sleeveless-vests', 'Others', 1, 'copies'],
+  ...shorts.map(id => [id, 'casual-shorts', 'Others', 1, 'copies'] as const),
 ] as const) {
   test(`${id} onboarding shows the reviewed product only in ${tab}`, async ({ page }) => {
     await page.goto('./'); await enter(page);
@@ -108,7 +112,10 @@ for (const [id, type, tab, quantity, unit] of [
       await expect(page.locator('#garments .garment-card').first()).toHaveAttribute('data-garment-record', id);
     }
     await click(page, page.locator(`[data-collection-type="${type}"]`));
-    await expect(page.locator('#garments .garment-card')).toHaveCount(id === 'maroon-sleeveless-vest' ? 6 : 1);
+    await expect(page.locator('#garments .garment-card')).toHaveCount(typeSizes.get(type) ?? 1);
+    if (id === 'yellow-floral-bandana') {
+      await expect(page.locator('[data-garment-record=black-bandana] .garment-quantity')).toHaveText('4');
+    }
     const image = card.locator('img');
     const product = expectedOutlinedProduct(id, page.url());
     const url = new URL(product.url);

@@ -1344,6 +1344,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVai_4",
       "bodyHash": "18c81c0c21279294717325d285a712410ea05c3a497ec2f4e26c9659b6aafc7d",
       "status": "Done"
+    },
+    "195_OTHERS_CASUAL_SHORTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/194",
+      "number": 194,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVa6iA",
+      "bodyHash": "3ae3a02dcf69dd780953380fbdba08e522018051bf12e06b3062e271e806496c",
+      "status": "Done"
+    },
+    "196_YELLOW_FLORAL_BANDANA.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/195",
+      "number": 195,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVa6lU",
+      "bodyHash": "dba9d7a7bd9d7ed30ac955baeb272735051aa11d47d35e2cca497e646e5f0984",
+      "status": "Done"
     }
   },
   "project": {

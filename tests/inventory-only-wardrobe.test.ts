@@ -18,15 +18,19 @@ const jersey = [
   ['black-jersey-vest', 2], ['red-striped-jersey-vest', 1],
   ['light-grey-jersey-vest', 2], ['olive-jersey-vest', 1],
 ] as const;
+const shorts = [
+  ['navy-adidas-shorts', 1], ['lilac-relaxed-shorts', 1], ['white-waffle-texture-shorts', 1],
+] as const;
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
   ['green-accent-swimming-goggles', 'swimming-goggles', 1],
   ['black-padded-cycling-shorts', 'cycling-shorts', 2],
   ['black-bandana', 'bandanas', 4],
+  ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2],
 ] as const;
-const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const];
+const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts];
 const inventoryIds = [...expected, ...athletic].map(([id]) => id);
 const ids = new Set<string>(inventoryIds);
 
@@ -44,6 +48,8 @@ describe('Inventory-only Collection', () => {
     expect(sleeveless.map(([id]) => garmentCollectionType(getGarment(id)))).toEqual(Array(6).fill('sleeveless-vests'));
     expect(jersey.map(([id]) => garmentCollectionType(getGarment(id)))).toEqual(Array(4).fill('jersey-vests'));
     expect(garmentCollectionType(getGarment('checked-boxer-shorts'))).toBe('boxer-shorts');
+    expect(others.filter(item => matchesCollection(item, 'other', 'casual-shorts')).map(item => item.id))
+      .toEqual(shorts.map(([id]) => id));
   });
 
   it('records swim and cycling gear only in Athletic and counts each pair of sleeves as one unit', () => {
@@ -57,7 +63,7 @@ describe('Inventory-only Collection', () => {
     }
     const groups = spendingSummary(publishedSpending).groups.filter(group => ['bandanas', 'arm-sleeves'].includes(group.id));
     expect(groups).toMatchObject([
-      { id: 'bandanas', owned: 4, recorded: 0, unknown: 4, totalPaise: 0 },
+      { id: 'bandanas', owned: 7, recorded: 0, unknown: 7, totalPaise: 0 },
       { id: 'arm-sleeves', owned: 2, recorded: 0, unknown: 2, totalPaise: 0 },
     ]);
   });
@@ -111,5 +117,7 @@ describe('Inventory-only Collection', () => {
     expect(publishedSpending['maroon-sleeveless-vest']).toBeUndefined();
     expect(summary.groups.find(group => group.id === 'boxer-shorts'))
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
+    expect(summary.groups.find(group => group.id === 'casual-shorts'))
+      .toMatchObject({ owned: 3, recorded: 0, unknown: 3, totalPaise: 0 });
   });
 });

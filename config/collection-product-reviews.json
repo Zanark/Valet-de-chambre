@@ -732,6 +732,54 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "navy-adidas-shorts",
+      "path": "public/editorial/garments/others-shorts-v1/navy-adidas-shorts-outlined.webp",
+      "sha256": "a1531a71f6bd9401eaf92aef900e90f9536a536ce8589b10e77225d5fc44112a",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:00:30.467+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "lilac-relaxed-shorts",
+      "path": "public/editorial/garments/others-shorts-v1/lilac-relaxed-shorts-outlined.webp",
+      "sha256": "5eab49d8645d5dc91ee7b6925b7e74249afd219df2f0847664021ec4e89ef2af",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:00:30.467+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "white-waffle-texture-shorts",
+      "path": "public/editorial/garments/others-shorts-v1/white-waffle-texture-shorts-outlined.webp",
+      "sha256": "50f6c5d00bb380d3a0ab69507c1e7badd980563c18e3dfdf08f011e8824143b4",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:00:30.467+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "yellow-floral-bandana",
+      "path": "public/editorial/garments/athletic-floral-bandana-v1/yellow-floral-bandana-outlined.webp",
+      "sha256": "b25706739268363fad620440f3f058c88729c89a5d788ac2ef8b962220c166fa",
+      "reviewer": "Copilot (local material-transfer review)",
+      "reviewedAt": "2026-12-27T07:00:39.401+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }
