@@ -535,6 +535,11 @@ waffle shorts in Others. The yellow floral and black bandanas, meanwhile,
 belong together in Athletic > Bandanas without sharing a product identity.
 Reusing a silhouette or a subcategory does not merge a count. [S288]
 
+A pair is the unit for ankle socks. The owner has three pairs of the Black
+Adidas design, so its single card has a badge of three, not six. One pair
+of each of seven other designs gives eight cards and ten pairs in total.
+None of those counts adds a layer, model preview or score. [S290]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

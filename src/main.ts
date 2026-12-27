@@ -398,7 +398,7 @@ function renderGarments(resetScroll = false): void {
     ? (document.activeElement as HTMLElement).closest<HTMLButtonElement>('[data-garment]')?.dataset.garment : undefined;
   document.querySelector('#garments')!.innerHTML = items.length ? items.map(item => {
     const quantity = garmentQuantity(item.id);
-    const unit = item.model === 'arm-sleeves' ? 'pairs' : 'copies';
+    const unit = item.model === 'arm-sleeves' || item.model === 'ankle-socks' ? 'pairs' : 'copies';
     const badge = quantity > 1 ? `<span class="garment-quantity" role="img" aria-label="${quantity} owned ${unit}">${quantity}</span>` : '';
     const body = `<span class="garment-art">${garmentPhoto(item.id)}${badge}</span><span class="garment-info"><strong>${item.name}</strong></span>`;
     if (!isOutfitGarment(item)) return `<article class="garment-card" data-garment-record="${item.id}">${body}</article>`;

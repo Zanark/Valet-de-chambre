@@ -1211,6 +1211,102 @@
     "garments/outlined/yellow-floral-bandana": {
       "path": "editorial/garments/athletic-floral-bandana-v1/yellow-floral-bandana-outlined.webp",
       "sha256": "b25706739268363fad620440f3f058c88729c89a5d788ac2ef8b962220c166fa"
+    },
+    "garments/grey-striped-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/grey-striped-ankle-socks-opaque.webp",
+      "sha256": "80752fc529ca7008227bb09eeeff4c0180ed9cfe4a47d5a30873ffbc030b7cb6"
+    },
+    "garments/transparent/grey-striped-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/grey-striped-ankle-socks-transparent.webp",
+      "sha256": "4eac6c7f0439c37318df0c578cac95afbff516687f899a8600b437dba719e89e"
+    },
+    "garments/outlined/grey-striped-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/grey-striped-ankle-socks-outlined.webp",
+      "sha256": "cfc89ccb812d52f3fc64b3c6fa9cf1b08489dff8c2b5174bb914dbbe565ff122"
+    },
+    "garments/navy-blue-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/navy-blue-ankle-socks-opaque.webp",
+      "sha256": "c11bc1d4a4a9d1e35efc9f3fdd9342f07c4b64dbe78e9f38d7e8e7b6057d3333"
+    },
+    "garments/transparent/navy-blue-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/navy-blue-ankle-socks-transparent.webp",
+      "sha256": "dc0099faf7df60d2f8229af15cdb5c7ba9f6102990337c0e72d6dc5ceffa77e8"
+    },
+    "garments/outlined/navy-blue-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/navy-blue-ankle-socks-outlined.webp",
+      "sha256": "1a456ef7936153977bf111b9b8f1952028583e2c1d17b96a934c4f6a20847e6f"
+    },
+    "garments/black-adidas-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/black-adidas-ankle-socks-opaque.webp",
+      "sha256": "4a6625e042e79f3d08a7ab5dc1577e758d14e2fbacf780c5dc28daab842a7f64"
+    },
+    "garments/transparent/black-adidas-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/black-adidas-ankle-socks-transparent.webp",
+      "sha256": "cbbca878755abaa5b2d146fe0eac7360db71425d32f1f7b9901854cba3b88f32"
+    },
+    "garments/outlined/black-adidas-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/black-adidas-ankle-socks-outlined.webp",
+      "sha256": "42ec2433329c1e472920a1574aef7dddd2ed4c3b4698f04f378a375dd9262393"
+    },
+    "garments/black-striped-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/black-striped-ankle-socks-opaque.webp",
+      "sha256": "b78c980a88ebdb1e5a6eb4549e450790b1199d6f7ca40b96adffe742ebcc4615"
+    },
+    "garments/transparent/black-striped-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/black-striped-ankle-socks-transparent.webp",
+      "sha256": "0c4fd7631f6a8508f965c226ebd15a90a89e82ac1fe322151697cda2302319b7"
+    },
+    "garments/outlined/black-striped-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/black-striped-ankle-socks-outlined.webp",
+      "sha256": "415b324e5937c06d3b610c3a9a3bbfce6dceb3aee467d9d71a23adde361f1ed9"
+    },
+    "garments/dark-grey-artengo-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/dark-grey-artengo-ankle-socks-opaque.webp",
+      "sha256": "0560fd28337eabd32578c116c2df321af29b421da54860dd7319745432cb754d"
+    },
+    "garments/transparent/dark-grey-artengo-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/dark-grey-artengo-ankle-socks-transparent.webp",
+      "sha256": "f648ea2d47c139d214a46a1cd97d10e1819be1a40177543a8943b72a6817c48e"
+    },
+    "garments/outlined/dark-grey-artengo-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/dark-grey-artengo-ankle-socks-outlined.webp",
+      "sha256": "76e5c2a0a72b24fef08bdbc585047847975d640e1c2be7de0e3222ff64cf28b9"
+    },
+    "garments/heather-grey-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/heather-grey-ankle-socks-opaque.webp",
+      "sha256": "8ee3b3c481f5496cd31b5a5352427a98608989593e83a773774a4ecb5bba02cd"
+    },
+    "garments/transparent/heather-grey-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/heather-grey-ankle-socks-transparent.webp",
+      "sha256": "866be58f2ba7900d032ef3ee441bdf73043081908dba36bfee70ad32feeddd96"
+    },
+    "garments/outlined/heather-grey-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/heather-grey-ankle-socks-outlined.webp",
+      "sha256": "785d176b79e2bf0ab64326989dfddd72a2f0cbe6420faa261daf6c292cd5ead2"
+    },
+    "garments/white-grey-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/white-grey-ankle-socks-opaque.webp",
+      "sha256": "a9584defdf7adee67938a8f13f9a3502e5842384fb8d66792ef82853a951ae35"
+    },
+    "garments/transparent/white-grey-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/white-grey-ankle-socks-transparent.webp",
+      "sha256": "d5735f04e0d5ecaccf535c025d160f5633420f58514e5aff7610543b3f85c1cc"
+    },
+    "garments/outlined/white-grey-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/white-grey-ankle-socks-outlined.webp",
+      "sha256": "767df45970d102e851c4981a4e80e1b8614c10e0d1e2ef52ee1bf13fe0b1ccf2"
+    },
+    "garments/orange-grip-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/orange-grip-ankle-socks-opaque.webp",
+      "sha256": "dc90978c684bd65de4b849de7692a750991e54b7ab42f6bc075dacf047c1d074"
+    },
+    "garments/transparent/orange-grip-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/orange-grip-ankle-socks-transparent.webp",
+      "sha256": "438923cbfa2ae8bb02a48f115988d4766d32b9dec0d6ce8cd53cafcd678c853e"
+    },
+    "garments/outlined/orange-grip-ankle-socks": {
+      "path": "editorial/garments/ankle-socks-v1/orange-grip-ankle-socks-outlined.webp",
+      "sha256": "94c158db26803eb835e265eb70559da45de0a1fc7401ccbf0b06ab442294f860"
     }
   },
   "receipts": [

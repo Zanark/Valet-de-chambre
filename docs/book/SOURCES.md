@@ -1,5 +1,11 @@
 # Source and claim register
 
+S290 records the ankle-sock pair counts in Others. `src/wardrobe.ts`,
+`src/owned-garment-quantities.json` and `src/main.ts` keep eight design IDs,
+ten physical pairs and one visible badge distinct. The sock cards and their
+prices are inventory data, not an outfit input. See TODO198 and the
+inventory-only tests.
+
 S288 records the three one-copy Others shorts and the separate Yellow floral
 bandana in Athletic. `src/wardrobe.ts` and `src/collection-filters.ts` classify
 each item by the owner's requested role, not by whether it looks athletic.

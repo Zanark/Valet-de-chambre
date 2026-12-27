@@ -864,6 +864,62 @@
       "width": 600,
       "height": 800,
       "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ankle-socks-v1/grey-striped-ankle-socks-opaque.webp",
+      "sha256": "80752fc529ca7008227bb09eeeff4c0180ed9cfe4a47d5a30873ffbc030b7cb6",
+      "width": 300,
+      "height": 400,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ankle-socks-v1/navy-blue-ankle-socks-opaque.webp",
+      "sha256": "c11bc1d4a4a9d1e35efc9f3fdd9342f07c4b64dbe78e9f38d7e8e7b6057d3333",
+      "width": 300,
+      "height": 400,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ankle-socks-v1/black-adidas-ankle-socks-opaque.webp",
+      "sha256": "4a6625e042e79f3d08a7ab5dc1577e758d14e2fbacf780c5dc28daab842a7f64",
+      "width": 300,
+      "height": 400,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ankle-socks-v1/black-striped-ankle-socks-opaque.webp",
+      "sha256": "b78c980a88ebdb1e5a6eb4549e450790b1199d6f7ca40b96adffe742ebcc4615",
+      "width": 300,
+      "height": 400,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ankle-socks-v1/dark-grey-artengo-ankle-socks-opaque.webp",
+      "sha256": "0560fd28337eabd32578c116c2df321af29b421da54860dd7319745432cb754d",
+      "width": 300,
+      "height": 400,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ankle-socks-v1/heather-grey-ankle-socks-opaque.webp",
+      "sha256": "8ee3b3c481f5496cd31b5a5352427a98608989593e83a773774a4ecb5bba02cd",
+      "width": 300,
+      "height": 400,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ankle-socks-v1/white-grey-ankle-socks-opaque.webp",
+      "sha256": "a9584defdf7adee67938a8f13f9a3502e5842384fb8d66792ef82853a951ae35",
+      "width": 300,
+      "height": 400,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../ankle-socks-v1/orange-grip-ankle-socks-opaque.webp",
+      "sha256": "dc90978c684bd65de4b849de7692a750991e54b7ab42f6bc075dacf047c1d074",
+      "width": 300,
+      "height": 400,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
     }
   ],
   "garments": [
@@ -3350,6 +3406,413 @@
       "height": 800,
       "source": "../athletic-floral-bandana-v1/yellow-floral-bandana.webp",
       "sourceSHA256": "d116597b0d836b2519ee0a20df7186e49d47c456260ab20d44fca513e924f032"
+    },
+    {
+      "id": "grey-striped-ankle-socks",
+      "name": "Grey striped ankle socks",
+      "revision": "ankle-socks-v1",
+      "layout": "side-by-side-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied four-column, two-row garment-only sheet",
+        "sha256": "41ae0a28fe80109295a75f566328f6f7af1e9405e048e22721563b77131c2f70",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 1
+        },
+        "panelBox": [
+          0,
+          0,
+          367,
+          378
+        ],
+        "panelRgbSHA256": "5318d6fe8212862e611586da56724f51200f53be543d86130d29bcfa08dd78c8",
+        "workingCropBox": [
+          70,
+          55,
+          354,
+          336
+        ],
+        "workingCropRgbSHA256": "a4993e1fde86cfddf8deb0f2c6b1e81605078ad369109936bfba5f7edc137f48",
+        "garmentBoxInSource": [
+          87,
+          70,
+          337,
+          324
+        ]
+      },
+      "sourceToOutputOffset": [
+        -62,
+        3
+      ],
+      "observedDetails": "Grey marl knit, dark and pale stripes, darker heels and closed toe seams.",
+      "method": "Locally isolated the two sock silhouettes in each panel at the sheet's 1:1 pixel scale. Removed captions, backdrop and cast shadows without redrawing the fabric or logos. Cleaned only the matte fringe and the indicated orange toe overlay. Encoded lossless WebPs: flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white rim over alpha for outlined. No drop shadow, resizing of textile pixels or generated art.",
+      "limits": "Garment-only excerpts of the supplied sheet. Construction and colour are as pictured. Actual dye, fibre, size and fit are not established by the sheet. The white rim is presentation.",
+      "path": "../ankle-socks-v1/grey-striped-ankle-socks-transparent.webp",
+      "sha256": "4eac6c7f0439c37318df0c578cac95afbff516687f899a8600b437dba719e89e",
+      "width": 300,
+      "height": 400,
+      "source": "../ankle-socks-v1/grey-striped-ankle-socks-opaque.webp",
+      "sourceSHA256": "80752fc529ca7008227bb09eeeff4c0180ed9cfe4a47d5a30873ffbc030b7cb6"
+    },
+    {
+      "id": "navy-blue-ankle-socks",
+      "name": "Navy blue ankle socks",
+      "revision": "ankle-socks-v1",
+      "layout": "side-by-side-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied four-column, two-row garment-only sheet",
+        "sha256": "41ae0a28fe80109295a75f566328f6f7af1e9405e048e22721563b77131c2f70",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 2
+        },
+        "panelBox": [
+          367,
+          0,
+          674,
+          378
+        ],
+        "panelRgbSHA256": "0c205c163c1ef77963d7955d43e570f45ad2ca1c8490c437364410e3c32b94ad",
+        "workingCropBox": [
+          377,
+          55,
+          658,
+          336
+        ],
+        "workingCropRgbSHA256": "f4682f7a642a9648f47cc260995c9ffc39ffbc5d3f69ee0f329dedf52ab96c55",
+        "garmentBoxInSource": [
+          393,
+          70,
+          645,
+          325
+        ]
+      },
+      "sourceToOutputOffset": [
+        -370,
+        3
+      ],
+      "observedDetails": "Navy knit, pale lengthwise stripes and ribbed cuff edges.",
+      "method": "Locally isolated the two sock silhouettes in each panel at the sheet's 1:1 pixel scale. Removed captions, backdrop and cast shadows without redrawing the fabric or logos. Cleaned only the matte fringe and the indicated orange toe overlay. Encoded lossless WebPs: flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white rim over alpha for outlined. No drop shadow, resizing of textile pixels or generated art.",
+      "limits": "Garment-only excerpts of the supplied sheet. Construction and colour are as pictured. Actual dye, fibre, size and fit are not established by the sheet. The white rim is presentation.",
+      "path": "../ankle-socks-v1/navy-blue-ankle-socks-transparent.webp",
+      "sha256": "dc0099faf7df60d2f8229af15cdb5c7ba9f6102990337c0e72d6dc5ceffa77e8",
+      "width": 300,
+      "height": 400,
+      "source": "../ankle-socks-v1/navy-blue-ankle-socks-opaque.webp",
+      "sourceSHA256": "c11bc1d4a4a9d1e35efc9f3fdd9342f07c4b64dbe78e9f38d7e8e7b6057d3333"
+    },
+    {
+      "id": "black-adidas-ankle-socks",
+      "name": "Black Adidas ankle socks",
+      "revision": "ankle-socks-v1",
+      "layout": "side-by-side-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied four-column, two-row garment-only sheet",
+        "sha256": "41ae0a28fe80109295a75f566328f6f7af1e9405e048e22721563b77131c2f70",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 3
+        },
+        "panelBox": [
+          674,
+          0,
+          982,
+          378
+        ],
+        "panelRgbSHA256": "cd677607ac5b6aad5dd523ae707bb2504060f80ab22fbb1a671a44f73e260988",
+        "workingCropBox": [
+          683,
+          55,
+          966,
+          336
+        ],
+        "workingCropRgbSHA256": "ee426c49ac0e5824ee4e2b2435f8451567486f81d60f12400ef465e4dbbfab21",
+        "garmentBoxInSource": [
+          700,
+          70,
+          953,
+          325
+        ]
+      },
+      "sourceToOutputOffset": [
+        -677,
+        3
+      ],
+      "observedDetails": "Black knit and the original pale Adidas cuff lettering on both socks.",
+      "method": "Locally isolated the two sock silhouettes in each panel at the sheet's 1:1 pixel scale. Removed captions, backdrop and cast shadows without redrawing the fabric or logos. Cleaned only the matte fringe and the indicated orange toe overlay. Encoded lossless WebPs: flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white rim over alpha for outlined. No drop shadow, resizing of textile pixels or generated art.",
+      "limits": "Garment-only excerpts of the supplied sheet. Construction and colour are as pictured. Actual dye, fibre, size and fit are not established by the sheet. The white rim is presentation.",
+      "path": "../ankle-socks-v1/black-adidas-ankle-socks-transparent.webp",
+      "sha256": "cbbca878755abaa5b2d146fe0eac7360db71425d32f1f7b9901854cba3b88f32",
+      "width": 300,
+      "height": 400,
+      "source": "../ankle-socks-v1/black-adidas-ankle-socks-opaque.webp",
+      "sourceSHA256": "4a6625e042e79f3d08a7ab5dc1577e758d14e2fbacf780c5dc28daab842a7f64"
+    },
+    {
+      "id": "black-striped-ankle-socks",
+      "name": "Black striped ankle socks",
+      "revision": "ankle-socks-v1",
+      "layout": "side-by-side-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied four-column, two-row garment-only sheet",
+        "sha256": "41ae0a28fe80109295a75f566328f6f7af1e9405e048e22721563b77131c2f70",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 4
+        },
+        "panelBox": [
+          982,
+          0,
+          1344,
+          378
+        ],
+        "panelRgbSHA256": "abf78afc8dfab929c4fbf9984b2179857522531cf0c4b436d7acd9f14ca59c55",
+        "workingCropBox": [
+          994,
+          55,
+          1272,
+          336
+        ],
+        "workingCropRgbSHA256": "6af10d7d865c92b28464dfc7483f5bdb5496b69e00da76fd0acd310f4ec91311",
+        "garmentBoxInSource": [
+          1008,
+          69,
+          1259,
+          325
+        ]
+      },
+      "sourceToOutputOffset": [
+        -984,
+        3
+      ],
+      "observedDetails": "Black knit, two pale cuff stripes on each sock and visible toe shaping.",
+      "method": "Locally isolated the two sock silhouettes in each panel at the sheet's 1:1 pixel scale. Removed captions, backdrop and cast shadows without redrawing the fabric or logos. Cleaned only the matte fringe and the indicated orange toe overlay. Encoded lossless WebPs: flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white rim over alpha for outlined. No drop shadow, resizing of textile pixels or generated art.",
+      "limits": "Garment-only excerpts of the supplied sheet. Construction and colour are as pictured. Actual dye, fibre, size and fit are not established by the sheet. The white rim is presentation.",
+      "path": "../ankle-socks-v1/black-striped-ankle-socks-transparent.webp",
+      "sha256": "0c4fd7631f6a8508f965c226ebd15a90a89e82ac1fe322151697cda2302319b7",
+      "width": 300,
+      "height": 400,
+      "source": "../ankle-socks-v1/black-striped-ankle-socks-opaque.webp",
+      "sourceSHA256": "b78c980a88ebdb1e5a6eb4549e450790b1199d6f7ca40b96adffe742ebcc4615"
+    },
+    {
+      "id": "dark-grey-artengo-ankle-socks",
+      "name": "Dark grey Artengo ankle socks",
+      "revision": "ankle-socks-v1",
+      "layout": "side-by-side-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied four-column, two-row garment-only sheet",
+        "sha256": "41ae0a28fe80109295a75f566328f6f7af1e9405e048e22721563b77131c2f70",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 1
+        },
+        "panelBox": [
+          0,
+          378,
+          367,
+          756
+        ],
+        "panelRgbSHA256": "9d03684e07ec4eaa9b585bf6c00714a5f17f0a7348d92aa1df07b289e0aac4df",
+        "workingCropBox": [
+          70,
+          393,
+          354,
+          676
+        ],
+        "workingCropRgbSHA256": "124830a7cf503424a5603e342806ee76054055a6b637eec2ac8838efdfb94087",
+        "garmentBoxInSource": [
+          86,
+          414,
+          337,
+          664
+        ]
+      },
+      "sourceToOutputOffset": [
+        -62,
+        -339
+      ],
+      "observedDetails": "Charcoal marl knit, ribbed midfoot and the original split Artengo lettering.",
+      "method": "Locally isolated the two sock silhouettes in each panel at the sheet's 1:1 pixel scale. Removed captions, backdrop and cast shadows without redrawing the fabric or logos. Cleaned only the matte fringe and the indicated orange toe overlay. Encoded lossless WebPs: flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white rim over alpha for outlined. No drop shadow, resizing of textile pixels or generated art.",
+      "limits": "Garment-only excerpts of the supplied sheet. Construction and colour are as pictured. Actual dye, fibre, size and fit are not established by the sheet. The white rim is presentation.",
+      "path": "../ankle-socks-v1/dark-grey-artengo-ankle-socks-transparent.webp",
+      "sha256": "f648ea2d47c139d214a46a1cd97d10e1819be1a40177543a8943b72a6817c48e",
+      "width": 300,
+      "height": 400,
+      "source": "../ankle-socks-v1/dark-grey-artengo-ankle-socks-opaque.webp",
+      "sourceSHA256": "0560fd28337eabd32578c116c2df321af29b421da54860dd7319745432cb754d"
+    },
+    {
+      "id": "heather-grey-ankle-socks",
+      "name": "Heather grey ankle socks",
+      "revision": "ankle-socks-v1",
+      "layout": "side-by-side-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied four-column, two-row garment-only sheet",
+        "sha256": "41ae0a28fe80109295a75f566328f6f7af1e9405e048e22721563b77131c2f70",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 2
+        },
+        "panelBox": [
+          367,
+          378,
+          674,
+          756
+        ],
+        "panelRgbSHA256": "3dece417ebc094499811137d423b1927e7bdc69d59384c88472a12a87cc149e4",
+        "workingCropBox": [
+          377,
+          393,
+          658,
+          676
+        ],
+        "workingCropRgbSHA256": "46a33c4fb0de6b08e62e2a44d009621dbc67a2b9515e192d7d0acefa4719e0ea",
+        "garmentBoxInSource": [
+          394,
+          408,
+          645,
+          666
+        ]
+      },
+      "sourceToOutputOffset": [
+        -370,
+        -338
+      ],
+      "observedDetails": "Heather grey yarn, wider ribbed cuffs, ribbed midfoot and toe seams.",
+      "method": "Locally isolated the two sock silhouettes in each panel at the sheet's 1:1 pixel scale. Removed captions, backdrop and cast shadows without redrawing the fabric or logos. Cleaned only the matte fringe and the indicated orange toe overlay. Encoded lossless WebPs: flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white rim over alpha for outlined. No drop shadow, resizing of textile pixels or generated art.",
+      "limits": "Garment-only excerpts of the supplied sheet. Construction and colour are as pictured. Actual dye, fibre, size and fit are not established by the sheet. The white rim is presentation.",
+      "path": "../ankle-socks-v1/heather-grey-ankle-socks-transparent.webp",
+      "sha256": "866be58f2ba7900d032ef3ee441bdf73043081908dba36bfee70ad32feeddd96",
+      "width": 300,
+      "height": 400,
+      "source": "../ankle-socks-v1/heather-grey-ankle-socks-opaque.webp",
+      "sourceSHA256": "8ee3b3c481f5496cd31b5a5352427a98608989593e83a773774a4ecb5bba02cd"
+    },
+    {
+      "id": "white-grey-ankle-socks",
+      "name": "White and grey ankle socks",
+      "revision": "ankle-socks-v1",
+      "layout": "side-by-side-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied four-column, two-row garment-only sheet",
+        "sha256": "41ae0a28fe80109295a75f566328f6f7af1e9405e048e22721563b77131c2f70",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 3
+        },
+        "panelBox": [
+          674,
+          378,
+          982,
+          756
+        ],
+        "panelRgbSHA256": "d83139f6d401503463cf1385156bebdb04eb8a6112579344847a2d235c8945e2",
+        "workingCropBox": [
+          683,
+          393,
+          966,
+          676
+        ],
+        "workingCropRgbSHA256": "414349dae29aa3287d091fb3797e3919ee598fb1acbdc8664c62a0a2aef8c783",
+        "garmentBoxInSource": [
+          700,
+          411,
+          953,
+          666
+        ]
+      },
+      "sourceToOutputOffset": [
+        -677,
+        -338
+      ],
+      "observedDetails": "White ribbed knit, grey cuffs, heel panels, toe caps and the rear cuff tab.",
+      "method": "Locally isolated the two sock silhouettes in each panel at the sheet's 1:1 pixel scale. Removed captions, backdrop and cast shadows without redrawing the fabric or logos. Cleaned only the matte fringe and the indicated orange toe overlay. Encoded lossless WebPs: flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white rim over alpha for outlined. No drop shadow, resizing of textile pixels or generated art.",
+      "limits": "Garment-only excerpts of the supplied sheet. Construction and colour are as pictured. Actual dye, fibre, size and fit are not established by the sheet. The white rim is presentation.",
+      "path": "../ankle-socks-v1/white-grey-ankle-socks-transparent.webp",
+      "sha256": "d5735f04e0d5ecaccf535c025d160f5633420f58514e5aff7610543b3f85c1cc",
+      "width": 300,
+      "height": 400,
+      "source": "../ankle-socks-v1/white-grey-ankle-socks-opaque.webp",
+      "sourceSHA256": "a9584defdf7adee67938a8f13f9a3502e5842384fb8d66792ef82853a951ae35"
+    },
+    {
+      "id": "orange-grip-ankle-socks",
+      "name": "Orange grip ankle socks",
+      "revision": "ankle-socks-v1",
+      "layout": "side-by-side-pair",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied four-column, two-row garment-only sheet",
+        "sha256": "41ae0a28fe80109295a75f566328f6f7af1e9405e048e22721563b77131c2f70",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 4
+        },
+        "panelBox": [
+          982,
+          378,
+          1344,
+          756
+        ],
+        "panelRgbSHA256": "051f47bc6eea691e490fdc9beb28d86fac9e1d29af1dfa79ab6301c2bdb4c859",
+        "workingCropBox": [
+          994,
+          393,
+          1272,
+          676
+        ],
+        "workingCropRgbSHA256": "41f1f0d10edd07f781cc8352381d920b5e7ca7da2b358d99762e2c28568d3386",
+        "garmentBoxInSource": [
+          1017,
+          408,
+          1250,
+          667
+        ],
+        "decorativePageMarkBoxInSource": [
+          1197,
+          611,
+          1251,
+          660
+        ]
+      },
+      "sourceToOutputOffset": [
+        -984,
+        -338
+      ],
+      "observedDetails": "Orange knit, raised grip blocks, mesh panels and the original SKY and cuff lettering.",
+      "localRetouch": "The translucent decorative page sparkle overlapped the right toe. Its approximate white overlay was locally deblended; the flattened sheet cannot establish the exact unmarked pixels. Grip blocks and both cuff and foot lettering were not redrawn.",
+      "method": "Locally isolated the two sock silhouettes in each panel at the sheet's 1:1 pixel scale. Removed captions, backdrop and cast shadows without redrawing the fabric or logos. Cleaned only the matte fringe and the indicated orange toe overlay. Encoded lossless WebPs: flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white rim over alpha for outlined. No drop shadow, resizing of textile pixels or generated art.",
+      "limits": "Garment-only excerpts of the supplied sheet. Construction and colour are as pictured. Actual dye, fibre, size and fit are not established by the sheet. The white rim is presentation.",
+      "path": "../ankle-socks-v1/orange-grip-ankle-socks-transparent.webp",
+      "sha256": "438923cbfa2ae8bb02a48f115988d4766d32b9dec0d6ce8cd53cafcd678c853e",
+      "width": 300,
+      "height": 400,
+      "source": "../ankle-socks-v1/orange-grip-ankle-socks-opaque.webp",
+      "sourceSHA256": "dc90978c684bd65de4b849de7692a750991e54b7ab42f6bc075dacf047c1d074"
     }
   ],
   "visualReview": {

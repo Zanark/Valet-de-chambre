@@ -111,6 +111,12 @@ transferred locally onto the reviewed black bandana drape. Both yellow alpha
 masks match the corresponding black masks, but the product is a separate
 material approximation with its own immutable image and review.
 
+For TODO198, the ankle-sock products use the two visible socks in each
+panel of the supplied sheet. Each transparent edition retains two separate
+sock silhouettes. The sheet, captions and backdrop are private; the
+presentation rims do not join the two socks. One photographed pair is
+enough to represent the three owned pairs of the Black Adidas design.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

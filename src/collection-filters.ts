@@ -45,6 +45,7 @@ export const collectionTypes = [
   { id: 'jersey-vests', label: 'Jersey vests', category: 'other' },
   { id: 'boxer-shorts', label: 'Boxer shorts', category: 'other' },
   { id: 'casual-shorts', label: 'Shorts', category: 'other' },
+  { id: 'ankle-socks', label: 'Ankle socks', category: 'other' },
   { id: 'swimming-trunks', label: 'Swimming trunks', category: 'athletic' },
   { id: 'swimming-caps', label: 'Swimming caps', category: 'athletic' },
   { id: 'swimming-goggles', label: 'Swimming goggles', category: 'athletic' },
@@ -75,6 +76,7 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'jersey-vest': return 'jersey-vests';
     case 'boxer-shorts': return 'boxer-shorts';
     case 'casual-shorts': return 'casual-shorts';
+    case 'ankle-socks': return 'ankle-socks';
     case 'swimming-trunks': return 'swimming-trunks';
     case 'swimming-cap': return 'swimming-caps';
     case 'swimming-goggles': return 'swimming-goggles';

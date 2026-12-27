@@ -21,6 +21,11 @@ const jersey = [
 const shorts = [
   ['navy-adidas-shorts', 1], ['lilac-relaxed-shorts', 1], ['white-waffle-texture-shorts', 1],
 ] as const;
+const socks = [
+  ['grey-striped-ankle-socks', 1], ['navy-blue-ankle-socks', 1], ['black-adidas-ankle-socks', 3],
+  ['black-striped-ankle-socks', 1], ['dark-grey-artengo-ankle-socks', 1], ['heather-grey-ankle-socks', 1],
+  ['white-grey-ankle-socks', 1], ['orange-grip-ankle-socks', 1],
+] as const;
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
@@ -30,7 +35,7 @@ const athletic = [
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2],
 ] as const;
-const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts];
+const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks];
 const inventoryIds = [...expected, ...athletic].map(([id]) => id);
 const ids = new Set<string>(inventoryIds);
 
@@ -50,6 +55,8 @@ describe('Inventory-only Collection', () => {
     expect(garmentCollectionType(getGarment('checked-boxer-shorts'))).toBe('boxer-shorts');
     expect(others.filter(item => matchesCollection(item, 'other', 'casual-shorts')).map(item => item.id))
       .toEqual(shorts.map(([id]) => id));
+    expect(others.filter(item => matchesCollection(item, 'other', 'ankle-socks')).map(item => item.id))
+      .toEqual(socks.map(([id]) => id));
   });
 
   it('records swim and cycling gear only in Athletic and counts each pair of sleeves as one unit', () => {
@@ -119,5 +126,7 @@ describe('Inventory-only Collection', () => {
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'casual-shorts'))
       .toMatchObject({ owned: 3, recorded: 0, unknown: 3, totalPaise: 0 });
+    expect(summary.groups.find(group => group.id === 'ankle-socks'))
+      .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
   });
 });

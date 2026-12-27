@@ -15,6 +15,8 @@ const ownerImages = new Set([
     .map(product => product.id),
   'black-padded-cycling-shorts', 'black-bandana', 'black-arm-sleeves',
   'navy-adidas-shorts', 'lilac-relaxed-shorts', 'white-waffle-texture-shorts',
+  'grey-striped-ankle-socks', 'navy-blue-ankle-socks', 'black-adidas-ankle-socks', 'black-striped-ankle-socks',
+  'dark-grey-artengo-ankle-socks', 'heather-grey-ankle-socks', 'white-grey-ankle-socks', 'orange-grip-ankle-socks',
 ]);
 
 export function garmentPhotoDescription(id: string): string {

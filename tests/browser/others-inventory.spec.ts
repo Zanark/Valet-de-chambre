@@ -7,7 +7,13 @@ const vests = [
   ['red-striped-jersey-vest', 1], ['light-grey-jersey-vest', 2], ['olive-jersey-vest', 1],
 ] as const;
 const shorts = ['navy-adidas-shorts', 'lilac-relaxed-shorts', 'white-waffle-texture-shorts'] as const;
-const others = [...vests, ['checked-boxer-shorts', 10] as const, ...shorts.map(id => [id, 1] as const)];
+const socks = [
+  ['grey-striped-ankle-socks', 1], ['navy-blue-ankle-socks', 1], ['black-adidas-ankle-socks', 3],
+  ['black-striped-ankle-socks', 1], ['dark-grey-artengo-ankle-socks', 1], ['heather-grey-ankle-socks', 1],
+  ['white-grey-ankle-socks', 1], ['orange-grip-ankle-socks', 1],
+] as const;
+const sockIds = new Set<string>(socks.map(([id]) => id));
+const others = [...vests, ['checked-boxer-shorts', 10] as const, ...shorts.map(id => [id, 1] as const), ...socks];
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
@@ -17,7 +23,7 @@ const athletic = [
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2, 'pairs'],
 ] as const;
-const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', 3], ['bandanas', 2]]);
+const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', 3], ['bandanas', 2], ['ankle-socks', 8]]);
 const ids = new Set<string>([...others, ...athletic].map(([id]) => id));
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
@@ -46,7 +52,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
     });
     expect(firstRow).toBe(viewport.width === 1440 ? 6 : 2);
     await expect(page.locator('#garments button')).toHaveCount(0);
-    await expect(page.locator('#garments .garment-quantity')).toHaveCount(7);
+    await expect(page.locator('#garments .garment-quantity')).toHaveCount(8);
     for (const [id, quantity] of others) {
       const card = page.locator(`[data-garment-record="${id}"]`);
       const image = card.locator('img');
@@ -55,7 +61,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
       const badge = card.locator('.garment-quantity');
       if (quantity > 1) {
         await expect(badge).toHaveText(String(quantity));
-        await expect(badge).toHaveAccessibleName(`${quantity} owned copies`);
+        await expect(badge).toHaveAccessibleName(`${quantity} owned ${sockIds.has(id) ? 'pairs' : 'copies'}`);
         const [label, frame] = await Promise.all([badge.boundingBox(), card.locator('.garment-art').boundingBox()]);
         expect(label!.x + label!.width).toBeLessThan(frame!.x + frame!.width);
         expect(frame!.x + frame!.width - label!.x - label!.width).toBeLessThan(12);
@@ -95,6 +101,7 @@ for (const [id, type, tab, quantity, unit] of [
   ['checked-boxer-shorts', 'boxer-shorts', 'Others', 10, 'copies'],
   ['maroon-sleeveless-vest', 'sleeveless-vests', 'Others', 1, 'copies'],
   ...shorts.map(id => [id, 'casual-shorts', 'Others', 1, 'copies'] as const),
+  ...socks.map(([id, quantity]) => [id, 'ankle-socks', 'Others', quantity, 'pairs'] as const),
 ] as const) {
   test(`${id} onboarding shows the reviewed product only in ${tab}`, async ({ page }) => {
     await page.goto('./'); await enter(page);
@@ -113,6 +120,11 @@ for (const [id, type, tab, quantity, unit] of [
     }
     await click(page, page.locator(`[data-collection-type="${type}"]`));
     await expect(page.locator('#garments .garment-card')).toHaveCount(typeSizes.get(type) ?? 1);
+    if (id === 'black-adidas-ankle-socks') {
+      await page.locator('#collection-sort-label').click();
+      await page.getByRole('button', { name: 'Number of pieces', exact: true }).click();
+      await expect(page.locator('#garments .garment-card').first()).toHaveAttribute('data-garment-record', id);
+    }
     if (id === 'yellow-floral-bandana') {
       await expect(page.locator('[data-garment-record=black-bandana] .garment-quantity')).toHaveText('5');
     }
@@ -162,6 +174,7 @@ test('Inventory-only records cannot be chosen for boards or ratings and Spending
   await click(page, page.locator('#spending-overview'));
   await expect(page.locator('[data-spending-category=sleeveless-vests]')).toContainText(`14 owned · ${currency.format(3029)} recorded`);
   await expect(page.locator('[data-spending-category=boxer-shorts]')).toContainText('10 unknown');
+  await expect(page.locator('[data-spending-category=ankle-socks]')).toContainText('10 unknown');
   await expect(page.locator('[data-spending-category=jersey-vests]')).toContainText(`6 owned · ${currency.format(1002)} recorded`);
   expect(shoppingRequests).toEqual([]);
 });

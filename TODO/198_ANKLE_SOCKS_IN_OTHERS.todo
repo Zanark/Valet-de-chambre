@@ -1,0 +1,22 @@
+# Record the eight ankle-sock designs in Others
+
+Status: DONE
+Milestone: Eight ankle-sock cards account for ten owned pairs; only Black Adidas shows a quantity badge.
+Dependencies: The existing inventory-only Collection and exact product review for each pair.
+Purpose: Record the socks the owner has without putting them into styling, previews or ratings.
+Tasks:
+- [x] Add eight distinct owned records to Others > Ankle socks.
+- [x] Record three Black Adidas pairs and one pair for each of the other seven designs.
+- [x] Qualify the exact eight product cutouts and verify the live inventory preview.
+- [x] Prepare the qualified inventory source for the separate trigger-only push. The local-only layout is excluded.
+Acceptance criteria:
+- Each card shows one pictured pair, and only Black Adidas carries a 3 badge with the accessible label "3 owned pairs."
+- Each design comes from the correct panel of the supplied sheet. Show the socks only with transparent surroundings and a smooth white contour. Keep the uncut sheet private.
+- All eight stay out of All pieces, outfit selection, model previews, ratings and Fashion Scoring. No prices or shopping links are inferred.
+- The unpublished Collection layout is not included in the inventory push.
+Completion evidence: The eight 300 x 400 product pairs were reviewed at native and card scale on both themes, and all eight outlines passed built-byte qualification. The same regular localhost decoded all eight at 1440 and 320 pixels. The scoped compiled browser run passed 12 cases, including all eight routes and the 3-pair Adidas badge. The affected domain run passed 168 cases.
+Completion log:
+- 2026-12-27 - The existing localhost shows eight designs and ten pairs. The prior All pieces search assertion was corrected to count only outfit-eligible inventory, retaining its original selection and wallpaper checks.
+- 2026-12-27 - The owner supplied eight ankle-sock designs, confirmed three Black Adidas pairs and asked for an Others inventory-only addition.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/196

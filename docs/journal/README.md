@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Eight pictures, ten pairs
+
+The sock sheet gave each design a photograph; the owner gave Black Adidas
+its count. Eight cards show ten pairs without adding outfits. See
+`vdc-count-sock-pairs`.
+
 ## 27 December 2026 - One more black bandana
 
 The black card went to five. Yellow stayed at three, and neither picture

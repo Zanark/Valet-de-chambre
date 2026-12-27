@@ -780,6 +780,102 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "grey-striped-ankle-socks",
+      "path": "public/editorial/garments/ankle-socks-v1/grey-striped-ankle-socks-outlined.webp",
+      "sha256": "cfc89ccb812d52f3fc64b3c6fa9cf1b08489dff8c2b5174bb914dbbe565ff122",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T07:42:28.037+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "navy-blue-ankle-socks",
+      "path": "public/editorial/garments/ankle-socks-v1/navy-blue-ankle-socks-outlined.webp",
+      "sha256": "1a456ef7936153977bf111b9b8f1952028583e2c1d17b96a934c4f6a20847e6f",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T07:42:28.037+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-adidas-ankle-socks",
+      "path": "public/editorial/garments/ankle-socks-v1/black-adidas-ankle-socks-outlined.webp",
+      "sha256": "42ec2433329c1e472920a1574aef7dddd2ed4c3b4698f04f378a375dd9262393",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T07:42:28.037+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-striped-ankle-socks",
+      "path": "public/editorial/garments/ankle-socks-v1/black-striped-ankle-socks-outlined.webp",
+      "sha256": "415b324e5937c06d3b610c3a9a3bbfce6dceb3aee467d9d71a23adde361f1ed9",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T07:42:28.037+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "dark-grey-artengo-ankle-socks",
+      "path": "public/editorial/garments/ankle-socks-v1/dark-grey-artengo-ankle-socks-outlined.webp",
+      "sha256": "76e5c2a0a72b24fef08bdbc585047847975d640e1c2be7de0e3222ff64cf28b9",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T07:42:28.037+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "heather-grey-ankle-socks",
+      "path": "public/editorial/garments/ankle-socks-v1/heather-grey-ankle-socks-outlined.webp",
+      "sha256": "785d176b79e2bf0ab64326989dfddd72a2f0cbe6420faa261daf6c292cd5ead2",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T07:42:28.037+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "white-grey-ankle-socks",
+      "path": "public/editorial/garments/ankle-socks-v1/white-grey-ankle-socks-outlined.webp",
+      "sha256": "767df45970d102e851c4981a4e80e1b8614c10e0d1e2ef52ee1bf13fe0b1ccf2",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T07:42:28.037+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "orange-grip-ankle-socks",
+      "path": "public/editorial/garments/ankle-socks-v1/orange-grip-ankle-socks-outlined.webp",
+      "sha256": "94c158db26803eb835e265eb70559da45de0a1fc7401ccbf0b06ab442294f860",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T07:42:28.037+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

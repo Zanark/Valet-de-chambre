@@ -1819,6 +1819,7 @@ describe('preference handoff', () => {
     });
     expect(result.inventory).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: 'checked-boxer-shorts', category: 'other', quantity: 10 }),
+      expect.objectContaining({ id: 'black-adidas-ankle-socks', category: 'other', quantity: 3 }),
       expect.objectContaining({ id: 'black-arm-sleeves', category: 'athletic', quantity: 2 }),
     ]));
     const a = result.outfitChoices.find(outfit => outfit.key === outfitKey(unknown))!;

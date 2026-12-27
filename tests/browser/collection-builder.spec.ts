@@ -36,7 +36,8 @@ test('selection preserves existing garment images and wallpaper windows while fi
       node === document.querySelector('#garments [data-garment=white-tee] .garment-wallpaper'))).toBe(true);
   }
   await page.locator('#search').fill('ribbed');
-  await expect(page.locator('#garments .garment-card')).toHaveCount(wardrobe.filter(item => `${item.name} ${item.detail}`.toLowerCase().includes('ribbed')).length);
+  await expect(page.locator('#garments .garment-card')).toHaveCount(wardrobe
+    .filter(item => isOutfitGarment(item) && `${item.name} ${item.detail}`.toLowerCase().includes('ribbed')).length);
   expect(await image.evaluate(node => node.isConnected)).toBe(false);
   await page.locator('#search').fill('');
   await expect(card).toBeVisible();

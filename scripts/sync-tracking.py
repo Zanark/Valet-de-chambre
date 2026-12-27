@@ -183,6 +183,7 @@ FILES.extend([
     "194_MAROON_COTTON_VEST.todo",
     "195_OTHERS_CASUAL_SHORTS.todo",
     "196_YELLOW_FLORAL_BANDANA.todo",
+    "198_ANKLE_SOCKS_IN_OTHERS.todo",
 ])
 
 

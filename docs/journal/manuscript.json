@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v271-bandana-count-followup",
+  "edition": "v273-ankle-sock-inventory",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T07:19:42.3514025+05:30",
+  "cutoff": "2026-12-27T07:49:39.4368070+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-ankle-sock-pairs",
+      "path": "TODO/198_ANKLE_SOCKS_IN_OTHERS.todo",
+      "description": "Eight exact sock panels, the owner's three-pair Adidas count and inventory-only preview checks."
+    },
     {
       "id": "owned-others-casual-shorts",
       "path": "TODO/195_OTHERS_CASUAL_SHORTS.todo",
@@ -3363,6 +3368,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-count-sock-pairs",
+      "when": "2026-12-27T07:49:39.4368070+05:30",
+      "heading": "Eight pictures, ten pairs",
+      "paragraphs": [
+        "The sock sheet showed eight designs, each as a pair. It could not show how many pairs were in the drawer. The owner supplied that missing detail: the Black Adidas pair stood for three. It gained a badge; the seven other designs kept one unnumbered card each.",
+        "The cards kept the socks and left the sheet behind. Separating the two shapes mattered as much as removing the backdrop: the gap between the socks needed to stay open on both themes. The usual localhost showed the new shelf, while the Collection layout review remained a separate, unpublished site."
+      ],
+      "evidence": [
+        {"sourceId": "owned-ankle-sock-pairs", "locator": "One pictured pair per design, exact product hashes and verified counts at both localhost widths"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The regular preview shows eight ankle-sock designs in Others and the distinct Black Adidas quantity of three pairs."}
+      ]
+    },
     {
       "id": "vdc-one-more-black-bandana",
       "when": "2026-12-27T07:19:42.3514025+05:30",
