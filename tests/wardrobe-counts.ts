@@ -74,8 +74,10 @@ const carpenterGroups = carpenters * carpenterOuters().length * (1 + carpenterIn
 const carpenterVariants = carpenters * carpenterOuters().length * (2 + carpenterInners().length);
 const longCount = 11 + long, halfCount = 5 + short, topCount = longCount + halfCount;
 const cargoLayers = longCount * (halfCount - 2) + 2;
-const newPlainDenimGroups = newPlainDenims * solidOversizedTees.length * (1 + longCount);
-const newPlainDenimVariants = newPlainDenims * solidOversizedTees.length * (2 + longCount);
+const newPlainDenimOversizedTees = solidOversizedTees.length
+  + Number(wardrobe.some(g => g.id === 'heather-grey-half-sleeve'));
+const newPlainDenimGroups = newPlainDenims * newPlainDenimOversizedTees * (1 + longCount);
+const newPlainDenimVariants = newPlainDenims * newPlainDenimOversizedTees * (2 + longCount);
 const groups = sweatpantGroups + bracesSet + traditionalLooks + poloGroups + graphicGroups + 355 + 144 * newPlainDenims + newPlainDenimGroups + blueClosed + shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (6 * long + 12 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayGroups
   + cargoDenim * (topCount + longCount * halfCount) + pleated * (topCount + longCount * halfCount) + carpenterGroups + mandarinLooks + coloredShirtGroups + closedCheckGroups;
 const variants = sweatpantVariants + bracesSet + traditionalLooks + poloLooks + graphicGroups + 435 + 169 * newPlainDenims + newPlainDenimVariants + blueClosed + 2 * shacketOnlyLong * (5 + cargoDenim + pleated) + 5 * (7 * long + 13 * short + long * short) + shacketLooks + hoodieLooks + sweatshirtLooks + cosplayLooks

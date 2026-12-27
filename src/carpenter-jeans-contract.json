@@ -99,7 +99,7 @@
     "regular": "Historical template token only, not a regular-fit claim. Reused brown photograph retains its photographed leg width, patch pockets and seams. Actual reddish-brown and blue-grey are relaxed / baggy straight, narrower than wide olive; blue-grey pocket layout and exact volume are not reconstructed.",
     "wide": "Reused wide olive photograph retains long panels, horizontal seams and broad hems. Selected construction, pocket placement, dye and exact volume remain approximate."
   },
-  "outerIds": ["charcoal-half-sleeve", "olive-half-sleeve", "white-half-sleeve", "sand-half-sleeve", "navy-half-sleeve", "deep-black-oversized-tee", "maroon-oversized-tee"],
+  "outerIds": ["charcoal-half-sleeve", "olive-half-sleeve", "white-half-sleeve", "sand-half-sleeve", "navy-half-sleeve", "deep-black-oversized-tee", "maroon-oversized-tee", "heather-grey-half-sleeve"],
   "innerIds": ["charcoal-tee", "white-tee", "sand-tee", "lilac-tee", "red-tee", "grey-ribbed", "light-blue-long-sleeve", "camel-ribbed", "charcoal-ribbed", "olive-green-ribbed", "baby-pink-long-sleeve", "navy-blue-long-sleeve"],
   "outerColours": {
     "charcoal-half-sleeve": "charcoal",
@@ -108,7 +108,8 @@
     "sand-half-sleeve": "warm-sand",
     "navy-half-sleeve": "navy-blue",
     "deep-black-oversized-tee": "owned-deep-black-oversized-tee",
-    "maroon-oversized-tee": "owned-maroon-oversized-tee"
+    "maroon-oversized-tee": "owned-maroon-oversized-tee",
+    "heather-grey-half-sleeve": "owned-heather-grey-half-sleeve"
   },
   "recipes": {
     "half": { "topIds": "outerIds", "hems": ["untucked", "tucked"], "layers": 1 },

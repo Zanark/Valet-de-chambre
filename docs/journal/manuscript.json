@@ -3,7 +3,7 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v288-sweatpants-manual-choice",
+  "edition": "v289-two-distinct-oversized-tees",
   "audience": "private-local",
   "displayOffset": "+05:30",
   "cutoff": "2026-12-27T12:23:15+05:30",
@@ -1448,6 +1448,16 @@
       "id": "owned-unreal-engine-graphic-tee",
       "path": "TODO/242_UNREAL_ENGINE_GRAPHIC_TEE.todo",
       "description": "Front-only local product, exact Graphic Tees routes and scope of the isolated candidate."
+    },
+    {
+      "id": "owned-heather-grey-waffle-tee",
+      "path": "TODO/230_HEATHER_GREY_WAFFLE_TEE.todo",
+      "description": "Two copies of the separate waffle crew, its isolated cutout review, outfit scope and unchanged previous identities."
+    },
+    {
+      "id": "owned-black-acid-wash-tee",
+      "path": "TODO/240_BLACK_ACID_WASH_OVERSIZED_TEE.todo",
+      "description": "Exact product cutout, ordinary tee scope and detached qualification."
     }
   ],
   "coverage": [
@@ -3772,6 +3782,20 @@
       "entryIds": [
         "vdc-unreal-engine-front-reference"
       ]
+    },
+    {
+      "sourceId": "owned-heather-grey-waffle-tee",
+      "locator": "One separate waffle design, two owned copies and a locally reviewed product cutout",
+      "entryIds": [
+        "vdc-heather-grey-waffle-two-copies"
+      ]
+    },
+    {
+      "sourceId": "owned-black-acid-wash-tee",
+      "locator": "One plain washed tee, 406 exact choices and the limit of reusing model photo masks",
+      "entryIds": [
+        "vdc-black-acid-wash-ordinary-tee"
+      ]
     }
   ],
   "entries": [
@@ -3839,6 +3863,28 @@
       ]
     },
     {
+      "id": "vdc-black-acid-wash-ordinary-tee",
+      "when": "2026-12-27T11:40:57.292+05:30",
+      "heading": "The wash belongs to the tee, not the template",
+      "paragraphs": [
+        "The owner sent one front view of a dropped-shoulder black tee. The faded grey marbling looked distinct from both the ordinary black tee and the waffle version. The caption and shadow belonged to the source sheet; the crew collar, sleeve seams and wash belonged to the image we wanted in Collection.",
+        "The same half-sleeve controls make room for the piece without adding a style card. They can tuck the tee, leave the hem free, put it over eligible long sleeves or tuck it beneath an open shacket. The model previews cannot make the wash appear by tinting the old fabric, so they say that plainly; the supplied product reference is still there beside the choice.",
+        "The phone check first tried to select a tucked look directly in Compare's set picker, then missed the hem filter in All outfits. The real controls separate the garment set from its hem. Using them correctly let the test reach the exact download without loosening a timeout. The candidate stayed off the regular preview and the public site."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-black-acid-wash-tee",
+          "locator": "Exact worktree, product review and supported-key counts"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The isolated source adds 406 exactly assessed ordinary-tee variants while preserving the previous active keys and existing model art."
+        }
+      ]
+    },
+    {
       "id": "vdc-chill-out-exact-front",
       "when": "2026-12-27T11:24:59.016+05:30",
       "heading": "The lettering stayed on its own tee",
@@ -3882,6 +3928,28 @@
         {
           "state": "implemented",
           "text": "The isolated source adds the native front and 175 exact authored choices without a model image or an invented back."
+        }
+      ]
+    },
+    {
+      "id": "vdc-heather-grey-waffle-two-copies",
+      "when": "2026-12-27T11:11:00+05:30",
+      "heading": "Two copies did not mean two tees to style",
+      "paragraphs": [
+        "There was already a light-grey smooth tee on the shelf. The new one looked close by colour but the waffle, the round collar and the V stitched below it told a different story. The owner confirmed the roomy short sleeves and two copies. One card could show both facts: a distinct product and a small 2 where two identical copies belong.",
+        "The first white outline left dark pinpoints in the little corners where the underarms turn into the side seams. Filling the colour just underneath the matte with neighbouring shirt pixels removed the pinpoints without ironing out the visible cloth. The exact final cutout kept the collar, stitching and edge label, while the source caption and studio background stayed out.",
+        "The fit question stayed open. A familiar model can show grey in the right place and whether the tee is tucked, but it does not gain this particular waffle weave by changing colour. The garment board carries the product; the reused model carries the styling idea. The candidate stays separate from the running site."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-heather-grey-waffle-tee",
+          "locator": "Owner's two-copy correction, exact product review and retained photograph limits"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "implemented",
+          "text": "The candidate keeps both hems and the supported half-over-full layers under a single new design. Neither personal fit nor a live release is established."
         }
       ]
     },

@@ -16,6 +16,7 @@ import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
 import { graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
 import { solidOversizedTee, solidOversizedTees } from '../src/solid-oversized-tees';
 import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
+import { heatherGreyWaffleEntry, heatherGreyWaffleId, heatherGreyWaffleIn } from '../src/heather-grey-waffle';
 
 describe('owned carpenter jeans bounded construction integration', () => {
   const deepBlackId = deepBlackCarpenterProduct.id;
@@ -31,10 +32,11 @@ describe('owned carpenter jeans bounded construction integration', () => {
       privateKey: `${innerId}--${bottomId}--owned-${teeId}`,
     })),
   ]);
-  const looks = carpenterCombinations().filter(look => originalIds.has(look.bottomId) && !hasSolidTee(outfitGarmentIds(look)));
+  const looks = carpenterCombinations().filter(look => originalIds.has(look.bottomId)
+    && !hasSolidTee(outfitGarmentIds(look)) && !heatherGreyWaffleIn(look));
   const legacyIds = new Set(carpenterJeansEntries.flatMap(entry => Object.keys(entry.compositions))
     .flatMap(key => key.split('--').map(id => id.replace(/^owned-/, ''))));
-  const currentEntries = [...collaredShirtEntries, ...graphicTeeEntries];
+  const currentEntries = [...collaredShirtEntries, ...graphicTeeEntries, heatherGreyWaffleEntry];
   const currentAuthored = new Map(currentEntries.flatMap(entry => Object.entries(entry.compositions))
     .filter(([key]) => testedIds.has(key.split('--')[1])));
   const currentPending = new Map(currentEntries.flatMap(entry => Object.entries(entry.pendingRecommendations ?? {}))
@@ -46,7 +48,9 @@ describe('owned carpenter jeans bounded construction integration', () => {
     ...currentKeys.filter(key => key.split('--')[1] === deepBlackId)];
 
   it('keeps exactly seven legacy oversized halves and twelve crew-inner roles, with no forbidden family leakage', () => {
-    expect(carpenterOuters().filter(outer => !solidTeeIds.has(outer.id))).toHaveLength(7);
+    const outers = carpenterOuters().map(outer => outer.id);
+    expect(outers.filter(id => !solidTeeIds.has(id) && id !== heatherGreyWaffleId)).toHaveLength(7);
+    expect(outers).toContain(heatherGreyWaffleId);
     expect(carpenterInners()).toHaveLength(12);
     expect(looks).toHaveLength(220);
     for (const product of carpenterJeansProducts) {
@@ -211,7 +215,12 @@ describe('owned carpenter jeans bounded construction integration', () => {
         expect(choice.recommendation).toMatchObject({ status: pending.status, rank: pending.score, reason: pending.reason });
       }
       expect(choice.artworkAvailable).toBe(false);
-      if (choice.garmentIds.some(id => graphicTeeIds.has(id))) {
+      if (choice.garmentIds.includes(heatherGreyWaffleId)) {
+        const cut = choice.outfit.bottomId === 'olive-green-carpenter-jeans' ? 'wide' : 'regular';
+        const style = choice.garmentIds.length === 3 ? 'skater' : `half-${outfitTuck(choice.outfit)}`;
+        expect(choice.template).toMatchObject({ style: `carpenter-${cut}-${style}`, garmentIds: choice.garmentIds,
+          generatedImageFiles: 0, limits: expect.stringContaining('does not reconstruct this tee’s exact heather grain') });
+      } else if (choice.garmentIds.some(id => graphicTeeIds.has(id))) {
         const family = choice.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
         if (choice.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
           expect(choice).toMatchObject({ template: null, modelPreview: { templateRoute: family, artwork: [] } });

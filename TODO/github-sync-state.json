@@ -1659,6 +1659,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdyA4",
       "bodyHash": "d56b2b82dd3abde298e752f400174d986211c06f613f476d388768d8c83661b8",
       "status": "Done"
+    },
+    "230_HEATHER_GREY_WAFFLE_TEE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/239",
+      "number": 239,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVd7PY",
+      "bodyHash": "3515f2e8f49f216bdd7b12303effed943de4a641e7bff0ee2157b414209c8562",
+      "status": "Done"
+    },
+    "240_BLACK_ACID_WASH_OVERSIZED_TEE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/240",
+      "number": 240,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVd7T4",
+      "bodyHash": "34b95f7b2679526b4bda8e2f6558b9be03dc47c25f9245030afae52a4ba68794",
+      "status": "Done"
     }
   },
   "project": {

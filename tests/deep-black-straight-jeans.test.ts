@@ -23,6 +23,7 @@ import { brownStraightJeansId } from '../src/brown-straight-fit-jeans';
 import { garmentCollectionType } from '../src/collection-filters';
 import { publishedSpending } from '../src/published-spending';
 import { initialLife, validateLife } from '../src/life';
+import { heatherGreyScoreVersion, heatherGreyWaffleEntry, heatherGreyWaffleId, heatherGreyWaffleIn } from '../src/heather-grey-waffle';
 
 describe('deep-black plain relaxed straight jeans', () => {
   const bottomId = deepBlackJeansId;
@@ -37,7 +38,7 @@ describe('deep-black plain relaxed straight jeans', () => {
 
   it('joins exact owned hems/layers without borrowing cargo identities, reviews or historical references', () => {
     const allLooks = outfitCombinations().filter(look => look.bottomId === deepBlackJeansId);
-    const earlierNonGraphic = allLooks.filter(look => !solidOversizedTeeIn(look) && look.outerId !== oliveRibbedShacketId && !poloProductFor(look.topId)
+    const earlierNonGraphic = allLooks.filter(look => !solidOversizedTeeIn(look) && !heatherGreyWaffleIn(look) && look.outerId !== oliveRibbedShacketId && !poloProductFor(look.topId)
       && ![look.topId, look.shortSleeveColor?.replace(/^owned-/, '')].some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
     const looks = earlierNonGraphic.filter(look => !collaredShirtIds.includes(look.topId));
     expect(wardrobe.filter(garment => garment.id === deepBlackJeansId)).toHaveLength(1);
@@ -57,10 +58,11 @@ describe('deep-black plain relaxed straight jeans', () => {
     ]).filter(key => key.split('--')[1] === deepBlackJeansId);
     const ribbedKeys = [...shackets.innerIds, konohaLeafId].map(topId => `${topId}--${bottomId}--outer-${oliveRibbedShacketId}`);
     const poloKeys = poloItems.flatMap(({ garment }) => [`${garment.id}--${bottomId}`, `${garment.id}--${bottomId}--untucked`]);
-    expect(allLooks.map(outfitKey).sort()).toEqual([...earlierKeys, ...graphicKeys, ...solidTeeKeys, ...ribbedKeys, ...poloKeys].sort());
+    const heatherKeys = Object.keys(heatherGreyWaffleEntry.compositions).filter(key => key.split('--')[1] === bottomId);
+    expect(allLooks.map(outfitKey).sort()).toEqual([...earlierKeys, ...graphicKeys, ...solidTeeKeys, ...ribbedKeys, ...poloKeys, ...heatherKeys].sort());
     const groups = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(deepBlackJeansId) && !collaredShirtIds.includes(group.variants[0].garmentIds[0])
       && !group.variants[0].garmentIds.some(id => id === oliveRibbedShacketId || poloProductFor(id)
-        || solidOversizedTee(id) || wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
+        || id === heatherGreyWaffleId || solidOversizedTee(id) || wardrobe.some(g => g.id === id && g.model === 'graphic-tee')));
     expect(groups).toHaveLength(208);
     expect(groups.flatMap(group => group.variants)).toHaveLength(234);
     expect(groups.flatMap(group => group.variants).filter(recipe => recipe.supportedByApp)).toHaveLength(202);
@@ -120,6 +122,7 @@ describe('deep-black plain relaxed straight jeans', () => {
         titles.add(title);
         const assessment = fashionReviewIfAvailable(recipe.outfit, false);
         if (graphic) expect(assessment).toMatchObject({ edition: composition?.assessment.version });
+        else if (heatherGreyWaffleIn(recipe.outfit)) expect(assessment, recipe.key).toMatchObject({ edition: heatherGreyScoreVersion });
         else expect(assessment, recipe.key).toBeNull();
         if (photographicPreviewPending(recipe)) {
           expect(outfitTemplate(recipe)).not.toContain('<canvas');

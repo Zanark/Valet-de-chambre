@@ -14,7 +14,7 @@ function stylingDescription(look: Outfit): string {
     : standaloneCosplayFor(look.topId)?.description
     ?? (isCosplayOutfit(look) ? `Named Cosplay. Full-sleeve inner beneath the half sleeve. ${outfitTuck(look) === 'tucked' ? 'Tucked' : 'Untucked'}.`
       : look.outerId ? solidOversizedTee(look.topId)
-        ? 'Smooth short-sleeve crew tucked under an open, untucked shacket.'
+        ? 'Short-sleeve crew tucked under an open, untucked shacket.'
         : 'Smooth crew tucked. Outer open and untucked.'
       : mode === 'hoodie' ? 'Oversized pullover hoodie, untucked. Baggy cargo joggers. No layers.'
       : mode === 'mandarin' ? 'Mandarin collar full sleeve shirt, standalone untucked only. Selected denim or Pleated Joggers; no cargo joggers or layers.'

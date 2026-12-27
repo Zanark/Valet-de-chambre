@@ -1,5 +1,11 @@
 # Source and claim register
 
+S315 records TODO230 and TODO240. Heather grey waffle is two copies on
+one selectable product card. Black Acid Wash is one separately supplied
+plain oversized tee, not FAAAAAAH without lettering. The assessed choices
+use their existing owned styling scopes; photographic templates disclose
+the base texture rather than inventing the actual wash or waffle weave.
+
 S313 records the four distinct additions in TODO232-234 and TODO242.
 `src/graphic-tees-data.ts` and the four authored ledgers preserve every
 old ordered key and supply 175 exact choices per tee. The reference-only

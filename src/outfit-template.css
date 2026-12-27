@@ -2,6 +2,9 @@
 .outfit-template canvas{display:block;width:100%;max-width:240px;height:auto;object-fit:contain}
 .style-family:is([data-style-family="autumn-shacket"],[data-style-family="oversized-polo-shirts"],[data-style-family="indian-traditional-wear"]) .style-overview .style-art img{object-fit:contain}
 .outfit-template canvas[hidden]{display:none}
+.outfit-template:has(>.template-texture-note){position:relative}
+.template-texture-note{display:none;position:absolute;inset:8px 8px auto auto;max-width:calc(100% - 16px);padding:3px 6px;border-radius:4px;background:var(--page);color:var(--ink);font:11px/1.3 var(--font-body);pointer-events:none}
+.outfit-template[data-template-ready="true"]>.template-texture-note{display:block}
 .template-error{font:12px/1.7 var(--font-body);padding:16px;text-align:center}
 .template-error[hidden]{display:none}
 .outfit-quick-look{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;width:100%;padding:20px;background:var(--glass-card);border-radius:10px}

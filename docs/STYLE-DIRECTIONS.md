@@ -22,6 +22,13 @@ Any supported hem or sleeve presentation is in **Styling details**. Styling
 details also explains approximation or unavailable imagery. The change does
 not add shoes, change a catalogue recipe, or combine private outfit keys.
 
+Heather grey oversized waffle appears in **Oversized Half Sleeve** (tucked
+or untucked) and as a separate **Skater fashion** outer over supported
+tucked full sleeves. Its V is stitching below a round crew collar, not a
+V-neck. Both copies share one Tops card. The ordinary cargo jeans, straight
+denim, carpenter jeans and pleated joggers keep their existing construction
+rules: carpenter accepts only crew inners, and cargo joggers are excluded.
+
 ## Indian Traditional Wear
 
 The pink vest and long pink kurta remain one upper selection. The two

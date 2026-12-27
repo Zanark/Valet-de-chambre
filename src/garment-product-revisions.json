@@ -2151,6 +2151,30 @@
     "garments/outlined/unreal-engine-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/unreal-engine-graphic-tee-sticker-v1.webp",
       "sha256": "952231ee6e5b550932760aaeb6ebf5d58e634f8137fb8b3278f62d31a770e0e3"
+    },
+    "garments/heather-grey-half-sleeve": {
+      "path": "editorial/garments/heather-grey-half-sleeve.webp",
+      "sha256": "27b9f637ca21efeffaf511f235d22ca1f9a377b71b1742eca429b073998deae7"
+    },
+    "garments/transparent/heather-grey-half-sleeve": {
+      "path": "editorial/garments/transparent/heather-grey-half-sleeve.webp",
+      "sha256": "7c8d66c92b33d5915de33bcf2b9fc2f910f86457a2348d4e51847e52820c4ef5"
+    },
+    "garments/outlined/heather-grey-half-sleeve": {
+      "path": "editorial/garments/outlined/heather-grey-half-sleeve.webp",
+      "sha256": "e1fea00fc2aa1cd7f49338836051846d17647719cc463045fdc2813192ed34d7"
+    },
+    "garments/black-acid-wash-oversized-tee": {
+      "path": "editorial/garments/black-acid-wash-v1/black-acid-wash-oversized-tee-opaque.webp",
+      "sha256": "88a2b7b6826837a877078bdde1c39068837505de441f5668fb33a6b2b9ce1fa1"
+    },
+    "garments/transparent/black-acid-wash-oversized-tee": {
+      "path": "editorial/garments/black-acid-wash-v1/black-acid-wash-oversized-tee-transparent.webp",
+      "sha256": "f954c8f79b6f950f52b9bc1fe3defb3db76f6032adecd2b64e586290ed3d2abc"
+    },
+    "garments/outlined/black-acid-wash-oversized-tee": {
+      "path": "editorial/garments/black-acid-wash-v1/black-acid-wash-oversized-tee-outlined.webp",
+      "sha256": "d2cf90bde1eb108800da1f0b830def5169c4f7a33af1ad6cf2d6c3334a196795"
     }
   },
   "receipts": [
@@ -2181,6 +2205,7 @@
     "src/polo-items/ivory-cyan-polo.json",
     "src/traditional-wear-products.json",
     "src/polo-sticker-products.json",
-    "src/inventory-only-products.json"
+    "src/inventory-only-products.json",
+    "public/editorial/garments/black-acid-wash-v1/provenance.json"
   ]
 }

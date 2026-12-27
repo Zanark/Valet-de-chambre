@@ -1,9 +1,9 @@
 import { wardrobeCounts } from '../wardrobe-counts';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test, type Locator } from '@playwright/test';
 import registeredTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import { wardrobe } from '../../src/wardrobe';
-import { boardCard, click, enter, expectedOutlinedProduct, explorePiece, openStyle, setTheme } from './viewport-helpers';
+import { boardCard, click, enter, expectedOutlinedProduct, explorePiece, openPanel, openStyle, setTheme } from './viewport-helpers';
 
 async function expectDuskyBlue(template: Locator): Promise<void> {
   const photo = await template.getAttribute('data-template-photo');
@@ -305,5 +305,156 @@ for (const garmentId of ['sand-half-sleeve', 'navy-half-sleeve']) for (const vie
     expect(request.selection.pieces[1].reference.repositoryPath).toBe(`public/editorial/garments/outlined/${garmentId}.webp`);
     expect(request.template.generatedImageFiles).toBe(0);
     expect(request.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
+  });
+}
+
+const heatherGrey = 'heather-grey-half-sleeve';
+
+test(`${heatherGrey} onboarding shows two copies on one keyboard-selectable card and exports an exact layered board on narrow Edge`, async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  await click(page, page.locator('#selection-clear'));
+  await openPanel(page, 'wardrobe');
+  await page.locator('#search').fill('stitched V below the collar');
+  const card = page.locator(`#garments [data-garment="${heatherGrey}"]`);
+  const product = expectedOutlinedProduct(heatherGrey, page.url());
+  await expect(card).toHaveCount(1);
+  await expect(card).toHaveAttribute('aria-description', '2 owned copies');
+  await expect(card.locator('.garment-quantity')).toHaveText('2');
+  await expect(card.locator('.garment-info')).toHaveText('Heather grey oversized waffle half sleeve');
+  for (const theme of ['light', 'dark'] as const) {
+    await setTheme(page, theme);
+    const ref = await card.locator('img').evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return { src: image.src, width: image.naturalWidth };
+    });
+    expect(ref).toEqual({ src: product.url, width: 600 });
+  }
+  await card.press('Space');
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await openPanel(page, 'preview');
+  await expect(page.locator(`#selected-look [data-selected-piece="${heatherGrey}"]`)).toHaveCount(1);
+  await page.getByRole('button', { name: 'Styles', exact: true }).click();
+  const style = await openStyle(page, 'oversized-half-sleeve');
+  await style.locator('[data-gallery-top="oversized-half-sleeve"]').selectOption(heatherGrey);
+  await expect(page.locator(`#selected-look [data-selected-piece="${heatherGrey}"]`)).toHaveCount(1);
+  await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+  await page.locator('#board-garment').selectOption(heatherGrey);
+  const manualSweatpants = wardrobeCounts.sweatpantGroupsWith(heatherGrey);
+  await expect(page.locator('#boards-count')).toContainText(
+    `${wardrobeCounts.unrestrictedOuterGroups + manualSweatpants} of ${wardrobeCounts.groups} combinations`,
+  );
+  await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+  await page.locator('#board-mode').selectOption('layered');
+  const opener = await boardCard(page, `lilac-tee--${heatherGrey}--black-cargos--layered`);
+  await click(page, opener);
+  const template = page.locator('#board-detail [data-template-key]');
+  await expect(template).toHaveAttribute('data-template-ready', 'true');
+  await expect(template.locator('canvas')).toHaveAttribute('aria-description', /does not reconstruct this tee’s exact heather grain/);
+  expect(await page.locator('#board-detail [data-board-piece]').evaluateAll(pieces =>
+    pieces.map(piece => piece.getAttribute('data-board-piece')))).toEqual(['lilac-tee', heatherGrey, 'black-cargos']);
+  const pending = page.waitForEvent('download');
+  await page.locator('#board-export').click();
+  const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+  expect(request.selection).toMatchObject({
+    garmentIds: ['lilac-tee', heatherGrey, 'black-cargos'],
+    layerOrder: ['lilac-tee', heatherGrey],
+    matchedOutfitKey: `lilac-tee--black-cargos--owned-${heatherGrey}`,
+  });
+  expect(request.selection.pieces[1].reference).toMatchObject({ url: product.url, revision: product.image.sha256.slice(0, 12) });
+  expect(request.template).toMatchObject({ style: 'skater', generatedImageFiles: 0, approximate: true });
+  expect(request.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#board-dialog')).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+async function heatherGreyCanvas(template: Locator, layered: boolean, smoothHenley: boolean) {
+  await expect(template).toHaveAttribute('data-template-ready', 'true');
+  const photo = await template.getAttribute('data-template-photo');
+  const base = Object.values(registeredTemplates).find(candidate => candidate.photo === photo);
+  if (!base) throw new Error('No registered photographic base for this outfit.');
+  const masks = [...Object.values(base.masks), ...(smoothHenley && 'smoothHenleyTopMask' in base ? [base.smoothHenleyTopMask] : [])];
+  const tee = layered ? ('outer' in base.masks ? base.masks.outer : undefined)
+    : ('top' in base.masks ? base.masks.top : undefined);
+  if (!tee) throw new Error('The rendered Heather grey tee has no photographic garment mask.');
+  const evidence = await template.locator('canvas').evaluate(async (canvas: HTMLCanvasElement, { photo, masks, tee }) => {
+    const { width, height } = canvas;
+    const read = async (path: string) => {
+      const img = new Image(); img.src = new URL(path, location.href).href; await img.decode();
+      const copy = document.createElement('canvas'); copy.width = width; copy.height = height;
+      const pixels = copy.getContext('2d')!; pixels.drawImage(img, 0, 0);
+      return pixels.getImageData(0, 0, width, height).data;
+    };
+    const [before, shirtMask, ...allMasks] = await Promise.all([photo, tee, ...masks].map(read));
+    const final = canvas.getContext('2d')!.getImageData(0, 0, width, height).data;
+    const lightness: number[] = [];
+    const chroma: number[] = [];
+    let unchanged = 0, outsideChanged = 0;
+    for (let i = 0; i < final.length; i += 4) {
+      if (allMasks.every(mask => mask[i] === 0)) {
+        if ([0, 1, 2, 3].every(channel => before[i + channel] === final[i + channel])) unchanged++;
+        else outsideChanged++;
+      }
+      if (shirtMask[i] < 250) continue;
+      const rgb = [final[i], final[i + 1], final[i + 2]];
+      lightness.push(Math.max(...rgb));
+      chroma.push(Math.max(...rgb) - Math.min(...rgb));
+    }
+    const middle = (items: number[]) => items.sort((a, b) => a - b)[Math.floor(items.length / 2)];
+    return { outsideChanged, unchanged, count: lightness.length, median: middle(lightness), chroma: middle(chroma),
+      shades: new Set(lightness).size, png: canvas.toDataURL('image/png').split(',')[1] };
+  }, { photo: base.photo, masks, tee });
+  expect(evidence.outsideChanged).toBe(0);
+  expect(evidence.unchanged).toBeGreaterThan(10_000);
+  expect(evidence.count).toBeGreaterThan(1_000);
+  expect(evidence.median).toBeGreaterThan(130);
+  expect(evidence.median).toBeLessThan(205);
+  expect(evidence.chroma).toBeLessThan(9);
+  expect(evidence.shades).toBeGreaterThan(18);
+  return evidence;
+}
+
+for (const { label, standalone, layers } of [
+  { label: 'cargo and straight denim', standalone: ['black-cargos', 'blue-jeans'],
+    layers: ['white-tee', 'black-henley'] },
+  { label: 'pintuck jogger and both carpenter constructions', standalone: ['beige-pleated-joggers', 'reddish-brown-carpenter-jeans', 'olive-green-carpenter-jeans'],
+    layers: ['white-tee'] },
+]) {
+  test(`${heatherGrey} onboarding renders and compares the ${label} photographic routes`, async ({ page }, testInfo) => {
+    await page.goto('./'); await enter(page);
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    const choice = page.locator('#compare-left');
+    const template = page.locator('#compare-left-result [data-template-key]');
+    const samples = [];
+    for (const bottom of standalone) {
+      const group = `${heatherGrey}--${bottom}`;
+      const option = (await choice.locator(`option[value^="${group}--"]`).getAttribute('value'))!;
+      await choice.selectOption(option);
+      const photographs = new Set<string>();
+      for (const hem of ['untucked', 'tucked']) {
+        const key = `${group}--${hem}`;
+        await page.locator('#compare-left-hem').selectOption(key);
+        const { png, ...evidence } = await heatherGreyCanvas(template, false, false);
+        const photo = (await template.getAttribute('data-template-photo'))!;
+        photographs.add(photo);
+        await writeFile(testInfo.outputPath(`${bottom}-${hem}.png`), Buffer.from(png, 'base64'));
+        samples.push({ key, photo, ...evidence });
+      }
+      expect(photographs.size).toBe(2);
+      for (const inner of layers) {
+        const key = `${inner}--${heatherGrey}--${bottom}--layered`;
+        await choice.selectOption(key);
+        const { png, ...evidence } = await heatherGreyCanvas(template, true, inner === 'black-henley');
+        const photo = await template.getAttribute('data-template-photo');
+        await writeFile(testInfo.outputPath(`${bottom}-${inner}.png`), Buffer.from(png, 'base64'));
+        samples.push({ key, photo, ...evidence });
+      }
+    }
+    await expect(page.locator('#compare-left-copy')).toContainText('Recoloured model preview');
+    await page.locator('#compare-display').selectOption('board');
+    await expect(page.locator(`#compare-left-result [data-board-piece="${heatherGrey}"] img`)).toHaveAttribute('src', /heather-grey-half-sleeve\.webp\?v=/);
+    await testInfo.attach('exact-rendered-mask-evidence', { body: JSON.stringify(samples), contentType: 'application/json' });
   });
 }

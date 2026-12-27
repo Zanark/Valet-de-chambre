@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "black-acid-wash-oversized-tee",
+  "revision": "black-acid-wash-v1",
+  "inputReference": {
+    "kind": "Owner-supplied front garment reference PNG",
+    "sha256": "e21a3860b4022e2914c2a5cf460fb52117f1ceee7c5ba73b378721140dd81ae5",
+    "width": 1254,
+    "height": 1254,
+    "cropBox": [
+      178,
+      128,
+      1076,
+      1070
+    ],
+    "contentBoundsWithinCrop": [
+      24,
+      18,
+      874,
+      891
+    ]
+  },
+  "method": "Local crop and luminance matte of the exact supplied front-only reference. The light background, floor shadow and caption are excluded; only the narrow alpha edge is decontaminated, retaining the mottled wash and seams. Proportional downsample to 600 x 800; all three WebP editions are lossless.",
+  "limits": "Front only. Surface, wash and original seams are retained from the supplied image. No hidden or rear construction, fibre, sizing or worn fit is established.",
+  "editions": {
+    "opaque": {
+      "path": "editorial/garments/black-acid-wash-v1/black-acid-wash-oversized-tee-opaque.webp",
+      "sha256": "88a2b7b6826837a877078bdde1c39068837505de441f5668fb33a6b2b9ce1fa1",
+      "width": 600,
+      "height": 800
+    },
+    "transparent": {
+      "path": "editorial/garments/black-acid-wash-v1/black-acid-wash-oversized-tee-transparent.webp",
+      "sha256": "f954c8f79b6f950f52b9bc1fe3defb3db76f6032adecd2b64e586290ed3d2abc",
+      "width": 600,
+      "height": 800
+    },
+    "outlined": {
+      "path": "editorial/garments/black-acid-wash-v1/black-acid-wash-oversized-tee-outlined.webp",
+      "sha256": "d2cf90bde1eb108800da1f0b830def5169c4f7a33af1ad6cf2d6c3334a196795",
+      "width": 600,
+      "height": 800
+    }
+  }
+}

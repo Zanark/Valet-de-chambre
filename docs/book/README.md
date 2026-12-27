@@ -2,6 +2,10 @@
 
 **A small engineering book about a photographic wardrobe on a static foundation.**
 
+Living **S310** uses the two-copy waffle tee to distinguish
+stock, ordered pieces, exact hem keys and retained photographic geometry.
+Earlier frozen editions do not include this change.
+
 Living **S280** adds exact supplied photos for the named accessory and
 bottom choices. Neither Black Kurta preview can substitute for the other.
 

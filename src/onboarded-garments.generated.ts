@@ -24,9 +24,11 @@ import { poloEntries } from './polo-data';
 import { traditionalEntries } from './traditional-wear-data';
 import { businessCasualBracesEntries } from './business-casual-braces-data';
 import { sweatpantEntries } from './sweatpants-data';
+import { heatherGreyWaffleEntry } from './heather-grey-waffle';
 
 export const onboardedEntries: OnboardedEntry[] = [
   ...sweatpantEntries,
+  heatherGreyWaffleEntry,
   ...graphicTeeEntries,
   ...solidOversizedEntries,
   ...poloEntries,

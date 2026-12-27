@@ -20,7 +20,7 @@ import { brownStraightJeansId, brownStraightJeansPreviewLimits } from './brown-s
 import { collaredPreviewLimit, fullButtonCollaredPreviewPending } from './collared-shirts-preview';
 import { graphicTeeArtwork, graphicTeePreviewIssue, graphicTeePreviewPending, graphicTeePreviewLimits, graphicTeeTemplateRoute } from './graphic-tees-preview';
 import { compositeGraphicPrint } from './graphic-print-composite';
-import { plainBrownOrBlackTee, solidOversizedTee } from './solid-oversized-tees';
+import { blackAcidWashTeeId, plainBrownOrBlackTee, solidOversizedTee } from './solid-oversized-tees';
 import ringerMasks from './solid-ringer-masks.json' with { type: 'json' };
 import { oliveRibbedPreviewLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import ribbedShacketMasks from './olive-ribbed-shacket-masks.json' with { type: 'json' };
@@ -28,6 +28,7 @@ import { suppliedWornReferenceFor } from './supplied-worn-photos';
 import { traditionalPhotoTemplateFor } from './traditional-wear-templates';
 import { registeredShirtPhotoTemplateFor } from './registered-shirt-construction';
 import { isSweatpant, sweatpantPreviewLimits } from './sweatpants-data';
+import { heatherGreyWaffleId } from './heather-grey-waffle';
 
 type ContrastTrim = { role: 'top' | 'outer'; path: string; sha256: string; color: string };
 export type PhotoBase = { family: string; photo: string; sha256: string; masks: { top?: string; outer?: string; bottom?: string }; colourScale?: number; preserveTopPattern?: boolean; retainTopPhotograph?: boolean; fixedPhotograph?: boolean; smoothHenleyTopMask?: string; limits: string;
@@ -77,6 +78,16 @@ export function photoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | '
   const base = recipe.garmentIds.includes(brownStraightJeansId)
     ? { ...resolved, limits: `${resolved.limits} ${brownStraightJeansPreviewLimits}` }
     : resolved;
+  if (recipe.garmentIds.includes(heatherGreyWaffleId)) {
+    const retained = base.photo.includes('short-tucked--charcoal-half-sleeve--')
+      ? 'This tucked preview keeps the photographed charcoal tee’s waffle and seams.'
+      : base.photo.endsWith('/layered--brown-waffle--blue-jeans.webp')
+      ? 'This Henley-layer photograph retains a visible outer button placket that the owned crew tee does not have.'
+      : base.photo.includes('short--smooth--')
+      ? 'This untucked preview keeps the photographed smooth tee surface.'
+      : 'This preview keeps the photographed base’s fabric, collar, seams and volume.';
+    return { ...base, limits: `${base.limits} ${retained} Recolouring does not reconstruct this tee’s exact heather grain, waffle or stitched V below the crew neck. See the garment board for the cutout.` };
+  }
   if (recipe.outfit?.outerId !== oliveRibbedShacketId) return base;
   if (!base.masks.outer) throw new Error('The olive ribbed shacket needs an outer recolouring mask.');
   const bottom = getGarment(recipe.outfit.bottomId);
@@ -98,10 +109,13 @@ function resolvedPhotoTemplateFor(recipe: OutfitVariant, sleeves?: 'straight' | 
   const tee = solidOversizedTee(recipe.garmentIds[0]) ?? solidOversizedTee(recipe.garmentIds[1]);
   if (!tee?.trim) {
     const base = stylePhotoTemplateFor(recipe, sleeves);
-    if (!tee || !plainBrownOrBlackTee(tee.garment.id)) return base;
     const retained = base.photo.includes('short-tucked--charcoal-half-sleeve--')
       ? 'This tucked preview retains the charcoal base’s waffle texture and seam details.'
       : 'The model preview changes colour only and retains the base’s fabric and seams.';
+    if (tee?.finish === 'acid-wash') {
+      return { ...base, limits: `The colour preview does not reproduce the mottled acid-wash finish. ${retained} See the garment reference for the actual pictured wash. ${base.limits}` };
+    }
+    if (!tee || !plainBrownOrBlackTee(tee.garment.id)) return base;
     return { ...base, limits: `The product reference shows a plain smooth tee without contrast trim. ${retained} ${base.limits}` };
   }
   if (!recipe.outfit || !recipe.supportedByApp) throw new Error('Ringer previews require a supported owned outfit.');
@@ -343,6 +357,7 @@ export function outfitTemplate(recipe: OutfitVariant, sleeves?: 'straight' | 'ro
   const { width = 600, height = 800 } = base.crop ?? base;
   return `<span class="outfit-template" data-template-key="${recipe.key}" data-template-family="${base.family}" data-template-photo="${base.photo}"${base.sleeves ? ` data-template-sleeves="${base.sleeves}"` : ''}>
     <canvas width="${width}" height="${height}" role="img" aria-label="${base.fixedPhotograph ? 'Unchanged shared photograph' : graphicTeeTemplateRoute(recipe) ? 'Print-preserving photographic template' : 'Recoloured photographic template'}: ${recipe.garments.map(garment => garment.name).join(' + ')}. Reused fictional model, approximate colours and base fabric, not exact fit." aria-description="${base.limits.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">Photographic outfit preview.</canvas>
+    ${recipe.garmentIds.includes(blackAcidWashTeeId) ? '<span class="template-texture-note" aria-hidden="true">Acid wash not shown</span>' : ''}
     <span class="template-error" role="status" hidden>Photographic preview unavailable. The garment photographs and names remain available.</span>
   </span>`;
 }

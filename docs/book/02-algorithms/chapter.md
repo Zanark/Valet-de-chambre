@@ -510,6 +510,17 @@ existing straight-leg product construction and the worn templates retain
 the photographed base's seams and pockets. A new picture option is not a
 new score or approval of fit. [S284]
 
+The Heather grey waffle tee combines these rules. The two owned copies share
+one design and one `heather-grey-half-sleeve` product. Standalone untucked
+uses the base top–bottom key; tucked appends `--tucked`. In Skater, the
+full-sleeve inner still leads the order and `owned-heather-grey-half-sleeve`
+identifies the outer. The historical illustrated `grey` token retains its
+original meaning. Eighteen bottoms yield thirty-six standalone hems;
+fourteen accept the usual seventeen inners, and four carpenters accept
+twelve crews only. That gives 286 layered variants and 322 assessments in
+all, but only 304 garment sets. Increasing the quantity never changes the
+size of any outfit set. [S310]
+
 ## A selection is not necessarily an outfit
 
 An owned item is not necessarily available for styling. Others and Athletic

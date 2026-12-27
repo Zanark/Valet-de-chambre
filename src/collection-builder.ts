@@ -14,12 +14,13 @@ import { collaredShirtIds } from './collared-shirts-data';
 import { collaredShirtProductReferenceKind } from './collared-shirts-preview';
 import { isGraphicTeeSelection, graphicTeeIds } from './graphic-tees-data';
 import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
-import { solidOversizedTee, solidOversizedTeeIn } from './solid-oversized-tees';
+import { blackAcidWashProductLimits, blackAcidWashTeeId, solidOversizedTee, solidOversizedTeeIn } from './solid-oversized-tees';
 import { oliveRibbedProductLimits, oliveRibbedShacketId } from './olive-ribbed-shacket-data';
 import { poloProductFor } from './polo-data';
 import { isLegacyAquaPair, isSuppliedTraditionalReference, isTraditionalTop, silverGreyLinenTrousersId, traditionalAccessory } from './traditional-wear-data';
 import { businessCasualBracesRole } from './business-casual-braces-data';
 import { isSweatpant } from './sweatpants-data';
+import { heatherGreyProductLimits, heatherGreyWaffleId, heatherGreyWaffleIn } from './heather-grey-waffle';
 
 const ownedLooks = outfitCombinations().filter(outfit => !outfitUsesReference(outfit));
 const recipesByPrivateKey = new Map(outfitCatalogue().flatMap(group => group.variants.flatMap(variant =>
@@ -31,7 +32,7 @@ for (const outfit of ownedLooks) {
     || outfit.topId === oliveCheckStyle.garment.id || outfit.topId === konohaLeafId || outfit.bottomId === cargoDenim.id
     || outfit.bottomId === deepBlackJeansId || outfit.bottomId === brownStraightJeansId
     || wardrobe.some(g => g.id === outfit.bottomId && (g.model === 'pleated-jogger' || g.model === 'carpenter-jeans'))
-    || solidOversizedTeeIn(outfit) || poloProductFor(outfit.topId) || isTraditionalTop(outfit.topId) || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
+    || solidOversizedTeeIn(outfit) || heatherGreyWaffleIn(outfit) || poloProductFor(outfit.topId) || isTraditionalTop(outfit.topId) || wardrobe.some(g => g.id === outfit.topId && (g.model === 'hoodie' || g.model === 'sweatshirt' || g.model === 'mandarin-shirt' || g.model === 'collared-popover-shirt' || g.model === 'collared-shirt')))) continue;
   const key = outfitGarmentIds(outfit).sort().join('|');
   const group = matchableSets.get(key) ?? [];
   group.push(outfit);
@@ -153,9 +154,11 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
               : garment.id === 'gold-accents-kurta' ? goldAccentsProductLimits
               : garment.id === silverGreyLinenTrousersId ? silverGreyLinenProductLimits
               : garment.id === brownStraightJeansId ? brownStraightJeansProductLimits
+              : garment.id === heatherGreyWaffleId ? heatherGreyProductLimits
               : businessCasualBracesRole(garment.id) ? 'Garment-only reference based on the supplied Business Casual product sheet. Not a worn image or proof of fit.'
               : poloProductFor(garment.id) ? 'Standalone product reference derived from the supplied polo photograph. Size and fit are unknown.'
               : isSuppliedTraditionalReference(garment.id) ? 'Standalone traditional garment reference based on the supplied product, not proof of fabric, sizing or worn fit.'
+              : garment.id === blackAcidWashTeeId ? blackAcidWashProductLimits
               : solidOversizedTee(garment.id) ? 'Recoloured, realistic garment-only product approximation from the prepared photo, not an actual garment photograph.'
               : collaredShirtIds.includes(garment.id) ? collaredShirtProductReferenceKind(garment.id) : 'AI-generated realistic garment-only product image; approximate, not an actual garment photograph.',
           },

@@ -3,6 +3,8 @@ import type { OnboardedEntry } from './garment-onboarding';
 
 export const plainBrownTeeId = 'warm-brown-solid-oversized-tee';
 export const plainBlackTeeId = 'black-solid-oversized-tee';
+export const blackAcidWashTeeId = 'black-acid-wash-oversized-tee';
+export const blackAcidWashProductLimits = 'Garment-only front reference cut from the supplied image. The visible mottled acid-wash finish, crew collar and dropped sleeves are retained; size, fibre and worn fit are unknown.';
 
 const facts = [
   ['blush-beige-solid-oversized-tee', 'Blush beige', '#c7aea8', 'pink'],
@@ -19,7 +21,8 @@ const facts = [
   [plainBlackTeeId, 'Black', '#1a1b1b', 'black'],
 ] as const satisfies readonly (readonly [string, string, string, Garment['family'], string?])[];
 
-const records = facts.map(([id, label, color, family, trim]) => ({
+type OversizedTee = { label: string; garment: Garment; trim?: string; finish?: 'acid-wash' };
+const records: OversizedTee[] = facts.map(([id, label, color, family, trim]) => ({
   label, trim,
   garment: {
     id, name: `${label} oversized half sleeve`, color, family, category: 'top',
@@ -29,6 +32,15 @@ const records = facts.map(([id, label, color, family, trim]) => ({
     }Colour approximate; size, fibre, dimensions and personal fit unknown.`,
   } satisfies Garment,
 }));
+
+records.push({
+  label: 'Black acid wash', finish: 'acid-wash',
+  garment: {
+    id: blackAcidWashTeeId, name: 'Black Acid Wash Oversized T Shirt', color: '#323231',
+    family: 'black', category: 'top', model: 'short-sleeve', neckline: 'crew', size: null,
+    detail: 'Oversized plain half-sleeve tee · Dropped shoulders · Round ribbed crew collar · Straight stitched hem · Mottled black acid-wash appearance, not a print, waffle or uniform solid black · Front reference only; size, fibre, dimensions and personal fit unknown',
+  },
+});
 
 const byId = new Map<string, typeof records[number]>(records.map(record => [record.garment.id, record]));
 export const solidOversizedEntries: OnboardedEntry[] = records.map(({ garment }) => ({ garment, compositions: {} }));
@@ -43,10 +55,13 @@ export function solidOversizedRecommendation(tee: typeof records[number], outfit
   const styling = outfit.outerId ? `${top.name} tucked under open ${outer!.name}`
     : outer ? `${outer.name} over tucked ${top.name}` : `${top.name}, ${hem}`;
   const trim = tee.trim ? ' with ivory collar and sleeve bands' : '';
+  const acidWash = tee.finish === 'acid-wash';
   return {
     title: `${styling} / ${bottom.name}`, status: 'held', score: 0, mood: 'everyday',
-    reason: `${styling} with the selected ${bottom.name}. ${tee.label} has a smooth fabric surface${trim}.`,
-    focalPoint: tee.trim ? 'The contrasting ivory trim' : `The ${tee.label.toLowerCase()} colour field`,
+    reason: `${styling} with the selected ${bottom.name}. ${acidWash
+      ? 'The garment reference shows mottled black acid wash; the model preview retains the base fabric.'
+      : `${tee.label} has a smooth fabric surface${trim}.`}`,
+    focalPoint: acidWash ? 'The visible mottled black finish' : tee.trim ? 'The contrasting ivory trim' : `The ${tee.label.toLowerCase()} colour field`,
     principle: 'Keep the actual ordered pieces and hem; the independent fashion review is separate from this styling description.',
   };
 }

@@ -263,6 +263,56 @@ export const ownedSweatpantEntries: SweatpantEntry[] = [
           "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
         }
       },
+      "heather-grey-half-sleeve--navy-wide-leg-sweatpants": {
+        "recommendation": {
+          "title": "Heather grey oversized waffle half sleeve / Navy wide-leg sweatpants / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "The pale heather waffle tee gives dark navy room to read as blue, with the stitched crew front as a quiet focal point. The free hem suits the open wide legs, but it can hide the gathered waist and drawstring that would otherwise break up the two loose shapes.",
+          "focalPoint": "Heather grey oversized waffle half sleeve",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            28,
+            17,
+            16,
+            12,
+            14
+          ],
+          "note": "The pale heather waffle tee gives dark navy room to read as blue, with the stitched crew front as a quiet focal point. The free hem suits the open wide legs, but it can hide the gathered waist and drawstring that would otherwise break up the two loose shapes.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "heather-grey-half-sleeve--navy-wide-leg-sweatpants--tucked": {
+        "recommendation": {
+          "title": "Heather grey oversized waffle half sleeve / Navy wide-leg sweatpants / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Tucking the cool grey tee makes a clear line above the navy legs and lets the gathered waist mark where their width begins. The waffle and round collar hold the upper focus, but the exposed drawstring adds a second detail to an otherwise restrained pairing.",
+          "focalPoint": "Heather grey oversized waffle half sleeve",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            28,
+            18,
+            17,
+            12,
+            14
+          ],
+          "note": "Tucking the cool grey tee makes a clear line above the navy legs and lets the gathered waist mark where their width begins. The waffle and round collar hold the upper focus, but the exposed drawstring adds a second detail to an otherwise restrained pairing.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
       "berserk-red-graphic-tee--navy-wide-leg-sweatpants": {
         "recommendation": {
           "title": "Black / red Berserk graphic tee / Navy wide-leg sweatpants / untucked",
@@ -1188,6 +1238,56 @@ export const ownedSweatpantEntries: SweatpantEntry[] = [
           "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
         }
       },
+      "black-acid-wash-oversized-tee--navy-wide-leg-sweatpants": {
+        "recommendation": {
+          "title": "Black Acid Wash Oversized T Shirt / Navy wide-leg sweatpants / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "The subtle blue of dark navy makes a quiet change from mottled black. An untucked dropped-sleeve tee suits the broad open legs, but the free hem hides the gathered waist and gives two dark, roomy masses little separation.",
+          "focalPoint": "Black Acid Wash Oversized T Shirt",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            24,
+            12,
+            16,
+            12,
+            13
+          ],
+          "note": "The subtle blue of dark navy makes a quiet change from mottled black. An untucked dropped-sleeve tee suits the broad open legs, but the free hem hides the gathered waist and gives two dark, roomy masses little separation.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "black-acid-wash-oversized-tee--navy-wide-leg-sweatpants--tucked": {
+        "recommendation": {
+          "title": "Black Acid Wash Oversized T Shirt / Navy wide-leg sweatpants / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "The tuck marks a waist between mottled black and dark navy, letting the wide open-hem leg read as its own block. The gathered drawstring can make that line busier, and the two values remain close.",
+          "focalPoint": "Black Acid Wash Oversized T Shirt",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            24,
+            14,
+            16,
+            12,
+            13
+          ],
+          "note": "The tuck marks a waist between mottled black and dark navy, letting the wide open-hem leg read as its own block. The gathered drawstring can make that line busier, and the two values remain close.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
       "deep-black-oversized-tee--navy-wide-leg-sweatpants": {
         "recommendation": {
           "title": "Deep black oversized waffle T-shirt / Navy wide-leg sweatpants / untucked",
@@ -1549,6 +1649,56 @@ export const ownedSweatpantEntries: SweatpantEntry[] = [
           "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
           "reviewed": "2026-12-27",
           "reviewer": "GitHub Copilot (model not verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "heather-grey-half-sleeve--black-wide-leg-sweatpants": {
+        "recommendation": {
+          "title": "Heather grey oversized waffle half sleeve / Black wide-leg sweatpants / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale heather over black gives the strongest value contrast of the four bottoms, and the waffle grid supplies detail without another colour. The untucked hem keeps the upper block simple but can cover the gathers and leave the dropped shoulders and wide open legs with little waist definition.",
+          "focalPoint": "Heather grey oversized waffle half sleeve",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            16,
+            13,
+            14
+          ],
+          "note": "Pale heather over black gives the strongest value contrast of the four bottoms, and the waffle grid supplies detail without another colour. The untucked hem keeps the upper block simple but can cover the gathers and leave the dropped shoulders and wide open legs with little waist definition.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "heather-grey-half-sleeve--black-wide-leg-sweatpants--tucked": {
+        "recommendation": {
+          "title": "Heather grey oversized waffle half sleeve / Black wide-leg sweatpants / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "The pale tucked tee ends sharply at the black gathered waist, giving the wide legs a clear starting line. The stitched V stays a small detail up top, though visible gathers and a drawstring make the waist busier than in the free-hem version.",
+          "focalPoint": "Heather grey oversized waffle half sleeve",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            28,
+            19,
+            17,
+            12,
+            14
+          ],
+          "note": "The pale tucked tee ends sharply at the black gathered waist, giving the wide legs a clear starting line. The stitched V stays a small detail up top, though visible gathers and a drawstring make the waist busier than in the free-hem version.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
           "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
         }
       },
@@ -2477,6 +2627,56 @@ export const ownedSweatpantEntries: SweatpantEntry[] = [
           "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
         }
       },
+      "black-acid-wash-oversized-tee--black-wide-leg-sweatpants": {
+        "recommendation": {
+          "title": "Black Acid Wash Oversized T Shirt / Black wide-leg sweatpants / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Black open-hem legs provide a quiet background for the tee’s charcoal mottling. Both shapes are generous; with the crew tee untucked and the waistband concealed, the dark transition can read as one block.",
+          "focalPoint": "Black Acid Wash Oversized T Shirt",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            25,
+            12,
+            16,
+            13,
+            13
+          ],
+          "note": "Black open-hem legs provide a quiet background for the tee’s charcoal mottling. Both shapes are generous; with the crew tee untucked and the waistband concealed, the dark transition can read as one block.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "black-acid-wash-oversized-tee--black-wide-leg-sweatpants--tucked": {
+        "recommendation": {
+          "title": "Black Acid Wash Oversized T Shirt / Black wide-leg sweatpants / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "The visible gathered waist breaks a black-on-black column while the chest wash remains the main surface detail. A full tuck risks bunching the oversized tee near the drawstring, where value alone cannot clarify the join.",
+          "focalPoint": "Black Acid Wash Oversized T Shirt",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            25,
+            14,
+            16,
+            13,
+            13
+          ],
+          "note": "The visible gathered waist breaks a black-on-black column while the chest wash remains the main surface detail. A full tuck risks bunching the oversized tee near the drawstring, where value alone cannot clarify the join.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
       "deep-black-oversized-tee--black-wide-leg-sweatpants": {
         "recommendation": {
           "title": "Deep black oversized waffle T-shirt / Black wide-leg sweatpants / untucked",
@@ -2838,6 +3038,56 @@ export const ownedSweatpantEntries: SweatpantEntry[] = [
           "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
           "reviewed": "2026-12-27",
           "reviewer": "GitHub Copilot (model not verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "heather-grey-half-sleeve--light-grey-wide-leg-sweatpants": {
+        "recommendation": {
+          "title": "Heather grey oversized waffle half sleeve / Light grey wide-leg sweatpants / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Two pale heather greys make a deliberate tonal pairing, with the tee's waffle grid and the trousers' open leg line providing different cues. The free hem can conceal the drawstring, and the close values offer little help in distinguishing the oversized top from the wide bottom.",
+          "focalPoint": "Heather grey oversized waffle half sleeve",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            25,
+            12,
+            15,
+            12,
+            12
+          ],
+          "note": "Two pale heather greys make a deliberate tonal pairing, with the tee's waffle grid and the trousers' open leg line providing different cues. The free hem can conceal the drawstring, and the close values offer little help in distinguishing the oversized top from the wide bottom.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "heather-grey-half-sleeve--light-grey-wide-leg-sweatpants--tucked": {
+        "recommendation": {
+          "title": "Heather grey oversized waffle half sleeve / Light grey wide-leg sweatpants / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "A tucked hem uses the gathered waistband and drawstring to separate two similarly pale heather fields without forcing a colour contrast. It defines the starting line of the wide legs, but the palette remains low-contrast and the waistband can draw attention away from the crew stitching.",
+          "focalPoint": "Heather grey oversized waffle half sleeve",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            26,
+            14,
+            17,
+            12,
+            13
+          ],
+          "note": "A tucked hem uses the gathered waistband and drawstring to separate two similarly pale heather fields without forcing a colour contrast. It defines the starting line of the wide legs, but the palette remains low-contrast and the waistband can draw attention away from the crew stitching.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
           "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
         }
       },
@@ -3766,6 +4016,56 @@ export const ownedSweatpantEntries: SweatpantEntry[] = [
           "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
         }
       },
+      "black-acid-wash-oversized-tee--light-grey-wide-leg-sweatpants": {
+        "recommendation": {
+          "title": "Black Acid Wash Oversized T Shirt / Light grey wide-leg sweatpants / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Pale heather grey makes a clear lower block against the untucked washed-black crew, with the two mottled surfaces operating at different values. The straight free hem creates a strong hip-level break and can visually shorten the broad leg.",
+          "focalPoint": "Black Acid Wash Oversized T Shirt",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            26,
+            18,
+            17,
+            12,
+            14
+          ],
+          "note": "Pale heather grey makes a clear lower block against the untucked washed-black crew, with the two mottled surfaces operating at different values. The straight free hem creates a strong hip-level break and can visually shorten the broad leg.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "black-acid-wash-oversized-tee--light-grey-wide-leg-sweatpants--tucked": {
+        "recommendation": {
+          "title": "Black Acid Wash Oversized T Shirt / Light grey wide-leg sweatpants / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "A dark tuck against pale heather grey gives the wide open leg a clearly visible start. The stronger value break keeps the two mottled surfaces distinct, but the gathered waist and exposed drawstring can draw attention away from the torso.",
+          "focalPoint": "Black Acid Wash Oversized T Shirt",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            26,
+            19,
+            16,
+            12,
+            14
+          ],
+          "note": "A dark tuck against pale heather grey gives the wide open leg a clearly visible start. The stronger value break keeps the two mottled surfaces distinct, but the gathered waist and exposed drawstring can draw attention away from the torso.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
       "deep-black-oversized-tee--light-grey-wide-leg-sweatpants": {
         "recommendation": {
           "title": "Deep black oversized waffle T-shirt / Light grey wide-leg sweatpants / untucked",
@@ -4127,6 +4427,56 @@ export const ownedSweatpantEntries: SweatpantEntry[] = [
           "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
           "reviewed": "2026-12-27",
           "reviewer": "GitHub Copilot (model not verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "heather-grey-half-sleeve--olive-wide-leg-sweatpants": {
+        "recommendation": {
+          "title": "Heather grey oversized waffle half sleeve / Olive wide-leg sweatpants / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm muted olive gives the cool heather tee a distinct earthy counterpart, while the waffle grid keeps the grey upper field interesting. The free hem keeps the pairing easy but partly hides the waist transition, leaving the broad tee and wide olive legs less clearly separated than with a tuck.",
+          "focalPoint": "Heather grey oversized waffle half sleeve",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            27,
+            16,
+            16,
+            12,
+            14
+          ],
+          "note": "Warm muted olive gives the cool heather tee a distinct earthy counterpart, while the waffle grid keeps the grey upper field interesting. The free hem keeps the pairing easy but partly hides the waist transition, leaving the broad tee and wide olive legs less clearly separated than with a tuck.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "heather-grey-half-sleeve--olive-wide-leg-sweatpants--tucked": {
+        "recommendation": {
+          "title": "Heather grey oversized waffle half sleeve / Olive wide-leg sweatpants / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "The tuck puts a clear cool-grey to warm-olive boundary at the gathered waist and leaves the wide open legs readable below it. The understated V stitch and exposed drawstring give the outfit two distinct details, although the drawstring can become the stronger focal point.",
+          "focalPoint": "Heather grey oversized waffle half sleeve",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            28,
+            17,
+            17,
+            13,
+            14
+          ],
+          "note": "The tuck puts a clear cool-grey to warm-olive boundary at the gathered waist and leaves the wide open legs readable below it. The understated V stitch and exposed drawstring give the outfit two distinct details, although the drawstring can become the stronger focal point.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
           "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
         }
       },
@@ -5052,6 +5402,56 @@ export const ownedSweatpantEntries: SweatpantEntry[] = [
           "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
           "reviewed": "2026-12-27",
           "reviewer": "GitHub Copilot (model not verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "black-acid-wash-oversized-tee--olive-wide-leg-sweatpants": {
+        "recommendation": {
+          "title": "Black Acid Wash Oversized T Shirt / Olive wide-leg sweatpants / untucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "Warm muted olive gently contrasts with the smoky mottled black; the loose drop-shoulder top and open wide hems are a coherent relaxed shape. The untucked hem can hide the gathered waist and make the two roomy pieces look less defined.",
+          "focalPoint": "Black Acid Wash Oversized T Shirt",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            27,
+            16,
+            17,
+            13,
+            14
+          ],
+          "note": "Warm muted olive gently contrasts with the smoky mottled black; the loose drop-shoulder top and open wide hems are a coherent relaxed shape. The untucked hem can hide the gathered waist and make the two roomy pieces look less defined.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
+          "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
+        }
+      },
+      "black-acid-wash-oversized-tee--olive-wide-leg-sweatpants--tucked": {
+        "recommendation": {
+          "title": "Black Acid Wash Oversized T Shirt / Olive wide-leg sweatpants / tucked",
+          "mood": "everyday",
+          "score": 0,
+          "status": "held",
+          "reason": "A visible olive waistband makes the temperature shift from mottled black deliberate and gives the wide legs a clear starting line. The warm colour stays muted, but the drawstring and excess tucked volume could compete at that break.",
+          "focalPoint": "Black Acid Wash Oversized T Shirt",
+          "principle": "A manual two-piece combination. Product boards show the selected garments, not worn fit."
+        },
+        "assessment": {
+          "points": [
+            27,
+            17,
+            16,
+            13,
+            14
+          ],
+          "note": "A visible olive waistband makes the temperature shift from mottled black deliberate and gives the wide legs a clear starting line. The warm colour stays muted, but the drawstring and excess tucked volume could compete at that break.",
+          "version": "valet-fashion-2026-12-27-wide-leg-sweatpants",
+          "reviewed": "2026-12-27",
+          "reviewer": "GitHub Copilot (exact model not independently verified)",
           "evidence": "Owner-supplied front product reference for the sweatpants and the exact existing tee metadata; judged as the stated two-piece pairing. Size, fibre, actual drape and fit are unknown."
         }
       },

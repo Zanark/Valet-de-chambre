@@ -6485,6 +6485,55 @@
       "height": 1280,
       "source": "olive-wide-leg-sweatpants-v1/olive-wide-leg-sweatpants-transparent.webp",
       "sourceSHA256": "02709e8e47df6f6337b54ad504f210118bb3388a0b5919c0710fbe9958b461d2"
+    },
+    {
+      "id": "heather-grey-half-sleeve",
+      "path": "heather-grey-half-sleeve.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "27b9f637ca21efeffaf511f235d22ca1f9a377b71b1742eca429b073998deae7",
+      "sourceReference": {
+        "kind": "supplied front product image",
+        "sha256": "171347baafb55d9b22fecae18199f4b80294e17aaf782a012db0647034781c88",
+        "width": 1024,
+        "height": 1536
+      },
+      "crop": [
+        56,
+        240,
+        968,
+        1240
+      ],
+      "method": "Locally extracted from the supplied front product image; crop removes the backdrop, cast shadow and printed caption. Aspect-preserving resize, matte edge cleanup and transparent presentation; garment weave, round collar, stitched V, hem and side tag are retained. No generation, reconstruction or raw input is included. Opaque edition composites the same extracted garment over neutral grey."
+    },
+    {
+      "id": "black-acid-wash-oversized-tee",
+      "revision": "black-acid-wash-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied front garment reference PNG",
+        "sha256": "e21a3860b4022e2914c2a5cf460fb52117f1ceee7c5ba73b378721140dd81ae5",
+        "width": 1254,
+        "height": 1254,
+        "cropBox": [
+          178,
+          128,
+          1076,
+          1070
+        ],
+        "contentBoundsWithinCrop": [
+          24,
+          18,
+          874,
+          891
+        ]
+      },
+      "method": "Local crop and luminance matte of the exact supplied front-only reference. The light background, floor shadow and caption are excluded; only the narrow alpha edge is decontaminated, retaining the mottled wash and seams. Proportional downsample to 600 x 800; all three WebP editions are lossless.",
+      "limits": "Front only. Surface, wash and original seams are retained from the supplied image. No hidden or rear construction, fibre, sizing or worn fit is established.",
+      "path": "black-acid-wash-v1/black-acid-wash-oversized-tee-opaque.webp",
+      "sha256": "88a2b7b6826837a877078bdde1c39068837505de441f5668fb33a6b2b9ce1fa1",
+      "width": 600,
+      "height": 800
     }
   ],
   "visualReview": {

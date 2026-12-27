@@ -4,16 +4,18 @@ import mandarinStyle from '../src/mandarin-style.json' with { type: 'json' };
 import coloredStyle from '../src/colored-shirts-style.json' with { type: 'json' };
 import { deepBlackCarpenterEntries, deepBlackCarpenterProduct } from '../src/deep-black-carpenter-data';
 import { solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
+import { heatherGreyWaffleId, heatherGreyWaffleIn, heatherGreyWaffleOuter } from '../src/heather-grey-waffle';
 
 const id = deepBlackCarpenterProduct.id;
 const rows = deepBlackCarpenterEntries[0].compositions;
 
 describe('deep-black carpenter authored slice', () => {
   it('covers every exact supported hem/layer identity and no excluded recipe', () => {
+    const originalOuters = contract.outerIds.filter(outer => outer !== heatherGreyWaffleId);
     const expected = [
-      ...contract.outerIds.flatMap(top => [`${top}--${id}`, `${top}--${id}--tucked`]),
+      ...originalOuters.flatMap(top => [`${top}--${id}`, `${top}--${id}--tucked`]),
       ...contract.innerIds.flatMap(inner => [
-        ...contract.outerIds.map(outer => `${inner}--${id}--${contract.outerColours[outer as keyof typeof contract.outerColours]}`),
+        ...originalOuters.map(outer => `${inner}--${id}--${contract.outerColours[outer as keyof typeof contract.outerColours]}`),
         `${inner}--${id}--reference`,
       ]),
       ...contract.recipes.sweatshirt.topIds.map(top => `${top}--${id}`),
@@ -90,7 +92,11 @@ describe('deep-black carpenter authored slice', () => {
         ...contract.innerIds.map(inner => `${inner}--${id}--owned-${top.id}`),
       ]);
       expect(newKeys.sort()).toEqual(expectedNew.sort());
-      const keys = looks.filter(look => !solidOversizedTeeIn(look)).map(domain.outfitKey);
+      expect(looks.filter(heatherGreyWaffleIn).map(domain.outfitKey).sort()).toEqual([
+        `${heatherGreyWaffleId}--${id}`, `${heatherGreyWaffleId}--${id}--tucked`,
+        ...contract.innerIds.map(inner => `${inner}--${id}--${heatherGreyWaffleOuter}`),
+      ].sort());
+      const keys = looks.filter(look => !solidOversizedTeeIn(look) && !heatherGreyWaffleIn(look)).map(domain.outfitKey);
       expect(keys.sort()).toEqual(Object.keys(rows).sort());
       expect(looks.every(domain.validOutfit)).toBe(true);
       const canonical = keys.map(key => key.replace(/--reference$/, '--charcoal'));

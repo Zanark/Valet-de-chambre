@@ -37,6 +37,7 @@ const ownerImages = new Set([
   'beige-leaf-green-mid-top-sneakers',
   'black-high-top-sneakers',
   'navy-wide-leg-sweatpants', 'black-wide-leg-sweatpants', 'light-grey-wide-leg-sweatpants', 'olive-wide-leg-sweatpants',
+  'heather-grey-half-sleeve', 'black-acid-wash-oversized-tee',
   blackSwordsmanGraphicTeeId,
   'microsoft-hackathon-graphic-tee', 'faaaaaah-graphic-tee', 'lavender-chill-out-graphic-tee', 'unreal-engine-graphic-tee',
 ]);

@@ -918,6 +918,11 @@ export function describeOutfit(outfit: Outfit): Recommendation {
     const pending = entry.pendingRecommendations?.[key];
     if (pending?.status === 'held' && pending.score === 0) return { ...outfit, ...pending };
   }
+  const plainTee = solidOversizedTeeIn(outfit);
+  if (plainTee?.finish === 'acid-wash') {
+    return { ...outfit, ...solidOversizedRecommendation(plainTee, outfit, getGarment(outfit.topId), outfitOuter(outfit),
+      getGarment(outfit.bottomId), outfitTuck(outfit)) };
+  }
   if (outfit.bottomId === brownStraightJeansId) {
     const top = getGarment(outfit.topId), bottom = getGarment(outfit.bottomId);
     const outer = outfitOuter(outfit), hem = outfitTuck(outfit);
@@ -943,7 +948,6 @@ export function describeOutfit(outfit: Outfit): Recommendation {
   if (poloProductFor(outfit.topId)) {
     return { ...outfit, ...poloRecommendation(getGarment(outfit.topId), getGarment(outfit.bottomId), outfit.tuck ?? 'tucked') };
   }
-  const plainTee = solidOversizedTeeIn(outfit);
   if (plainTee) {
     return { ...outfit, ...solidOversizedRecommendation(plainTee, outfit, getGarment(outfit.topId), outfitOuter(outfit),
       getGarment(outfit.bottomId), outfitTuck(outfit)) };

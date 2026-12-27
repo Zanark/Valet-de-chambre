@@ -1,8 +1,10 @@
 import { readFile } from 'node:fs/promises';
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type TestInfo } from '@playwright/test';
 import prepared from '../../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
+import acidWashProducts from '../../public/editorial/garments/black-acid-wash-v1/provenance.json' with { type: 'json' };
 import templates from '../../src/outfit-photo-templates.json' with { type: 'json' };
-import { boardCard, chooseShacket, click, enter, openStyle, select, tool } from './viewport-helpers';
+import { boardCard, chooseShacket, click, enter, expectPreviewNotes, openStyle, select, tool } from './viewport-helpers';
+import { wardrobeCounts } from '../wardrobe-counts';
 
 const standaloneStyle = 'oversized-half-sleeve';
 const standaloneBottom = 'blue-jeans';
@@ -10,6 +12,8 @@ const shacketStyle = 'autumn-shacket';
 const shacket = 'navy-corduroy-shacket';
 const shacketBottom = 'black-cargos';
 const productPath = (path: string) => `editorial/garments/solid-oversized-v1/${path}`;
+const acidWash = acidWashProducts.id;
+const acidWashName = 'Black Acid Wash Oversized T Shirt';
 
 async function expectPlainRenderedColour(preview: Locator, photo: string, masks: { top?: string; outer?: string; bottom?: string }, role: 'top' | 'outer', brown: boolean) {
   await expect(preview).toHaveAttribute('data-template-photo', photo);
@@ -53,6 +57,111 @@ async function expectPlainRenderedColour(preview: Locator, photo: string, masks:
     expect(Math.max(red, green, blue)).toBeLessThan(75);
   }
 }
+
+async function captureAcidWash(preview: Locator, name: string, info: TestInfo) {
+  await expect(preview).toHaveAttribute('data-template-ready', 'true');
+  await expect(preview.getByText('Acid wash not shown', { exact: true })).toBeVisible();
+  await expect(preview.locator('canvas')).toHaveAttribute('aria-description', /does not reproduce the mottled acid-wash finish/);
+  const data = await preview.locator('canvas').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL('image/png').split(',')[1]);
+  await info.attach(name, { contentType: 'image/png', body: Buffer.from(data, 'base64') });
+}
+
+test(`${acidWash} onboarding shows the reviewed Collection raster and both distinct standalone hems`, async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.locator('#search').fill('mottled');
+  const card = page.locator(`#garments [data-garment="${acidWash}"]`);
+  const image = card.locator('img');
+  await image.scrollIntoViewIfNeeded();
+  const product = acidWashProducts.editions.outlined;
+  const url = new URL(`${product.path}?v=${product.sha256.slice(0, 12)}`, page.url());
+  expect(await image.evaluate(async (img: HTMLImageElement) => {
+    await img.decode();
+    return [img.currentSrc, img.naturalWidth, img.naturalHeight];
+  })).toEqual([url.href, product.width, product.height]);
+  expect((await card.innerText()).trim()).toBe(acidWashName);
+  await card.focus();
+  await page.keyboard.press('Enter');
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator(`#selected-look [data-selected-piece="${acidWash}"] img`)).toHaveAttribute('src', `${url.pathname}${url.search}`);
+
+  const oldTitle = await page.locator('#current-title').textContent();
+  await page.locator('.panel-tabs [data-panel=combinations]').click();
+  const half = await openStyle(page, standaloneStyle);
+  await half.getByRole('combobox', { name: 'Top', exact: true }).selectOption(acidWash);
+  await half.getByRole('combobox', { name: 'Bottom', exact: true }).selectOption('blue-jeans');
+  const look = half.locator(`[data-use-style="${standaloneStyle}"]`);
+  for (const hem of ['untucked', 'tucked'] as const) {
+    await select(page, half.locator(`[data-gallery-hem="${standaloneStyle}"]`), hem);
+    await look.scrollIntoViewIfNeeded();
+    const key = `${acidWash}--blue-jeans`;
+    await expect(look).toHaveAttribute('data-outfit-key', hem === 'tucked' ? `${key}--tucked` : key);
+    const preview = look.locator(`[data-template-key="${key}--${hem}"]`);
+    await captureAcidWash(preview, `blue-jeans-${hem}`, info);
+    const base = templates[`half-${hem}-jeans`];
+    await expectPlainRenderedColour(preview, base.photo, base.masks, 'top', false);
+    if (hem === 'tucked') await expect(preview.locator('canvas')).toHaveAttribute('aria-description', /retains the charcoal base’s waffle texture/);
+    await expect(page.locator('#current-title')).toHaveText(oldTitle!);
+  }
+});
+
+test(`${acidWash} onboarding reaches crew and Henley Skater layers and the open-shacket inner`, async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
+  const skater = await openStyle(page, 'grunge');
+  await skater.getByRole('combobox', { name: 'Outer', exact: true }).selectOption(acidWash);
+  const inner = skater.getByRole('combobox', { name: 'Inner', exact: true });
+  const bottom = skater.getByRole('combobox', { name: 'Bottom', exact: true });
+  const card = skater.locator('[data-use-style="grunge"]');
+  for (const [top, family, trouser, base] of [
+    ['white-tee', 'skater', 'blue-jeans', templates['skater-jeans']],
+    ['brown-waffle', 'skater-henley', 'black-cargos', templates['skater-henley-cargo']],
+  ] as const) {
+    await bottom.selectOption(trouser);
+    await inner.selectOption(top);
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toHaveAttribute('data-outfit-key', `${top}--${trouser}--owned-${acidWash}`);
+    const preview = card.locator(`[data-template-family="${family}"]`);
+    await captureAcidWash(preview, family, info);
+    await expectPlainRenderedColour(preview, base.photo, base.masks, 'outer', false);
+  }
+  await chooseShacket(page, shacket, acidWash);
+  const preview = page.locator(`#look-photo [data-template-key="${acidWash}--${shacket}--black-cargos--layered"]`);
+  await captureAcidWash(preview, 'navy-open-shacket', info);
+  await expectPreviewNotes(page, page.locator('#look-rating button[data-fashion-score]'), /does not reproduce the mottled acid-wash finish/);
+});
+
+test(`${acidWash} onboarding compares wide carpenter and pleated layers and exports the exact board on a phone`, async ({ page }, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./', { waitUntil: 'domcontentloaded' }); await enter(page);
+  await page.getByRole('button', { name: 'Compare', exact: true }).click();
+  const leftKey = `${acidWash}--olive-green-carpenter-jeans`, rightKey = `grey-ribbed--${acidWash}--grey-pleated-joggers--layered`;
+  await page.locator('#compare-left').selectOption(`${leftKey}--untucked`);
+  await page.locator('#compare-left-hem').selectOption(`${leftKey}--tucked`);
+  await page.locator('#compare-right').selectOption(rightKey);
+  await captureAcidWash(page.locator(`#compare-left-result [data-template-key="${leftKey}--tucked"]`), 'carpenter-wide-tucked', info);
+  await captureAcidWash(page.locator(`#compare-right-result [data-template-key="${rightKey}"]`), 'pleated-skater', info);
+  await page.locator('#compare-display').selectOption('board');
+  await expect(page.locator(`#compare-left-result [data-board-piece="${acidWash}"] img`)).toHaveAttribute('src', new RegExp(`${acidWash}-outlined\\.webp\\?v=`));
+
+  await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+  await page.locator('#board-garment').selectOption(acidWash);
+  await expect(page.locator('#boards-count')).toContainText(`${388 + wardrobeCounts.sweatpantGroupsWith(acidWash)} of`);
+  await page.locator('#board-mode').selectOption('short');
+  await page.locator('#board-hem').selectOption('untucked');
+  await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+  await click(page, await boardCard(page, `${acidWash}--black-cargos--untucked`));
+  const download = page.waitForEvent('download');
+  await click(page, page.locator('#board-export'));
+  const request = JSON.parse(await readFile((await (await download).path())!, 'utf8'));
+  expect(request.selection).toMatchObject({ matchedOutfitKey: `${acidWash}--black-cargos`, garmentIds: [acidWash, 'black-cargos'], requestedHem: 'untucked' });
+  expect(request.selection.pieces[0].reference.revision).toBe(acidWashProducts.editions.outlined.sha256.slice(0, 12));
+  expect(request.assessment.total).toBeGreaterThan(0);
+  expect(request.template.limits).toContain('does not reproduce the mottled acid-wash finish');
+  expect(request.imageGeneration).toMatchObject({ eligible: false, personalRating: null, automaticGeneration: false });
+});
 
 for (const [index, product] of prepared.garments.entries()) {
   const phone = index % 2 === 1;

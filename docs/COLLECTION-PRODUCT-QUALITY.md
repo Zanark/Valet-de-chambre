@@ -1,5 +1,10 @@
 # Collection product publication gate
 
+For the Heather grey waffle and Black Acid Wash oversized tees, distinguish
+source garment finish from photographic template texture. The reviewed
+cutouts retain the actual waffle or mottled finish from the supplied front;
+a reused model photograph can disclose but cannot reproduce that detail.
+
 Every new or changed owned Collection product must show only the garment,
 with transparent surroundings and a smooth white sticker edge. Garments must
 be well pressed except for the exact owner-authorized Aqua-Mint edition below.

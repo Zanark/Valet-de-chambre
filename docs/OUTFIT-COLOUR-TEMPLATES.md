@@ -76,6 +76,22 @@ previewed sleeve choice without creating a separate rating. The canvas retains
 its accessible limits, image failures stay in the preview, and export
 provenance is unchanged.
 
+### Heather grey waffle half sleeve
+
+The supplied front cutout, worn colour templates and fashion assessments
+describe different things. The tee adds 36 standalone variants (both hems
+with 18 bottoms) and 286 ordered layers with a tucked full sleeve and
+untucked half sleeve. Carpenter layers use crew inners only. Existing
+standalone tucked, untucked, crew and Henley Skater, carpenter and pleated
+jogger photographs are reused. The corresponding tucked charcoal base
+retains its photographed waffle and seams; recolouring cannot add the
+Heather grey product's own heather grain or V stitching to another base.
+Standalone untucked denim/cargo previews retain the smooth surface, and the
+straight-denim Henley layer retains a visible button placket on the outer.
+These are details of the existing photographs, not of the owned crew tee.
+Check the garment board for the cutout. The two owned copies share all
+choices; no dedicated editorial has been created.
+
 ### Owner corrections: product edges and display names
 
 The [pressed checked and

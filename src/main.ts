@@ -425,7 +425,7 @@ function renderGarments(resetScroll = false): void {
     const body = `<span class="garment-art">${garmentPhoto(item.id)}${badge}</span><span class="garment-info"><strong>${item.name}</strong></span>`;
     if (!isOutfitGarment(item)) return `<article class="garment-card" data-garment-record="${item.id}">${body}</article>`;
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
-    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}">${body}</button>`;
+    return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"${quantity > 1 ? ` aria-description="${quantity} owned ${unit}"` : ''}>${body}</button>`;
   }).join('') : '<p class="empty-state">No pieces match. Try another search or filter.</p>';
   renderedGarments = next;
   gallery.scrollTop = scrollTop;

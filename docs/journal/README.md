@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Two finishes, two separate products
+
+The Heather grey waffle tee counts two on one card, and the plain Black
+Acid Wash tee is separate from the printed FAAAAAAH design. Their
+product images retain what the reused model templates cannot render.
+
 ## 27 December 2026 - Wide legs, but not a new Style
 
 The four new sweatpants admit only the declared two-piece tee combinations.

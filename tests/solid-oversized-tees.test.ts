@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import products from '../public/editorial/garments/solid-oversized-v1/manifest.json' with { type: 'json' };
 import { combinationRequest } from '../src/collection-builder';
 import { editorialPath, editorialRevision } from '../src/editorial-assets';
-import { fashionReviewIfAvailable } from '../src/fashion-score';
+import { fashionReviewIfAvailable, scoreRubric } from '../src/fashion-score';
 import { garmentImageName } from '../src/garment-art';
 import { initialLife, rateOutfit, validateLife } from '../src/life';
 import { boardForOutfit } from '../src/outfit-boards';
@@ -13,7 +13,10 @@ import { photographicPreviewPending, photoTemplateFor } from '../src/outfit-temp
 import { preferenceExport } from '../src/preferences-export';
 import { publishedSpending, spendingWithPublishedDefaults } from '../src/published-spending';
 import { initialPreferences } from '../src/storage';
-import { getGarment, outfitCombinations, outfitGarmentIds, outfitHasSweatpants, outfitKey, outfitTuck, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
+import { getGarment, outfitCombinations, outfitEditorialTitle, outfitGarmentIds, outfitHasSweatpants, outfitKey, outfitTuck, recommendations, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
+import { blackAcidWashTeeId } from '../src/solid-oversized-tees';
+import { blackAcidWashAssessments, blackAcidWashReviewEdition } from '../src/black-acid-wash-assessments';
+import acidWashProducts from '../public/editorial/garments/black-acid-wash-v1/provenance.json' with { type: 'json' };
 
 const midBlue = 'mid-blue-solid-oversized-tee';
 const skyBlue = 'sky-blue-solid-oversized-tee';
@@ -46,7 +49,7 @@ const shackets = [
 const excludedShackets = ['blue-ivory-checked-shacket', 'olive-black-checked-shacket'];
 
 const identity = (ids: string[], hem: ReturnType<typeof outfitTuck>, key: string) => `${ids.join('--')}--${hem ?? 'layered'}: ${key}`;
-const expected = teeIds.flatMap(tee => [
+const expectedFor = (tee: string) => [
   ...[...ordinaryBottoms, ...carpenterBottoms].flatMap(bottom => [
     identity([tee, bottom], 'untucked', `${tee}--${bottom}`),
     identity([tee, bottom], 'tucked', `${tee}--${bottom}--tucked`),
@@ -57,7 +60,8 @@ const expected = teeIds.flatMap(tee => [
     identity([inner, tee, bottom], null, `${inner}--${bottom}--owned-${tee}`))),
   ...shackets.flatMap(outer => ordinaryBottoms.map(bottom =>
     identity([tee, outer, bottom], null, `${tee}--${bottom}--outer-${outer}`))),
-]);
+];
+const expected = teeIds.flatMap(expectedFor);
 
 const looks = outfitCombinations().filter(look => !outfitHasSweatpants(look)
   && (isBatchTee(look.topId) || isBatchTee(look.outerId) || teeTokens.has(look.shortSleeveColor ?? '')));
@@ -93,6 +97,95 @@ describe('solid oversized tees', () => {
       { topId, outerId: 'navy-corduroy-shacket', bottomId: 'deep-black-carpenter-jeans' },
     ]);
     expect(invalid.filter(validOutfit)).toEqual([]);
+  });
+
+  describe('black acid wash oversized tee', () => {
+    const tee = blackAcidWashTeeId;
+    const isExact = (look: Outfit) => !outfitHasSweatpants(look)
+      && (look.topId === tee || look.shortSleeveColor === `owned-${tee}`);
+
+    it('joins all exact owned choices and their independent notes without borrowing an editorial or a legacy score', () => {
+      const looks = outfitCombinations().filter(isExact);
+      const groups = outfitCatalogue().filter(group => group.variants.some(variant => variant.garmentIds.includes(tee)
+        && !variant.garmentIds.some(piece => getGarment(piece).model === 'sweatpants')));
+      const variants = groups.flatMap(group => group.variants);
+      expect(looks.map(look => identity(outfitGarmentIds(look), outfitTuck(look), outfitKey(look))).sort()).toEqual(expectedFor(tee).sort());
+      expect(variants.flatMap(variant => variant.privateOutfitKeys.map(key => `${variant.key}: ${key}`)).sort()).toEqual(expectedFor(tee).sort());
+      expect(groups).toHaveLength(388);
+      expect([...blackAcidWashAssessments.keys()].sort()).toEqual(looks.map(outfitKey).sort());
+      expect(new Set(looks.map(outfitEditorialTitle)).size).toBe(looks.length);
+      const notes = new Set<string>();
+      for (const variant of variants) {
+        expect(variant.supportedByApp && !variant.images && !photographicPreviewPending(variant)).toBe(true);
+        const base = photoTemplateFor(variant);
+        const teeMask = variant.garmentIds[0] === tee ? base.masks.top : base.masks.outer;
+        expect(Boolean(teeMask && base.masks.bottom && !base.fixedPhotograph && !base.contrastTrim), variant.key).toBe(true);
+        expect(base.limits).toContain('does not reproduce the mottled acid-wash finish');
+      }
+      for (const look of looks) {
+        const review = fashionReviewIfAvailable(look, false)!;
+        expect(review, outfitKey(look)).toMatchObject({ edition: blackAcidWashReviewEdition, reference: false });
+        expect(review.points.every((points, i) => Number.isInteger(points) && points >= 0 && points <= scoreRubric[i].maximum)).toBe(true);
+        expect(review.points.reduce((sum, points) => sum + points, 0)).toBe(review.total);
+        notes.add(review.note);
+      }
+      expect(notes.size).toBe(looks.length);
+      expect(recommendations('all', { category: 'top', id: tee })).toEqual([]);
+      expect([
+        { topId: tee, bottomId: 'black-cargo-joggers' },
+        { topId: tee, bottomId: 'black-cargos', outerId: 'blue-ivory-checked-shacket' },
+        { topId: tee, bottomId: 'black-cargos', outerId: 'olive-black-checked-shacket' },
+        { topId: tee, bottomId: 'deep-black-carpenter-jeans', outerId: 'navy-corduroy-shacket' },
+        { topId: 'black-henley', bottomId: 'deep-black-carpenter-jeans', layered: true, shortSleeveColor: `owned-${tee}` },
+        { topId: tee, bottomId: 'black-cargos', layered: true },
+      ].filter(validOutfit)).toEqual([]);
+    });
+
+    it('retains exact hem and layer ratings and exports the reviewed reference in both data formats', () => {
+      const bottomId = 'black-cargos';
+      const outfit = { topId: tee, bottomId };
+      const tucked = { ...outfit, tuck: 'tucked' } as const;
+      const layered = { ...outfit, outerId: 'olive-ribbed-shacket' };
+      const ids = outfitGarmentIds(layered);
+      const { opaque, transparent, outlined } = acidWashProducts.editions;
+      for (const [asset, edition] of [[`garments/${tee}`, opaque],
+        [`garments/transparent/${tee}`, transparent], [garmentImageName(tee), outlined]] as const) {
+        expect(editorialPath(asset)).toBe(edition.path);
+        expect(editorialRevision(asset)).toBe(edition.sha256.slice(0, 12));
+        expect(hash(edition.path)).toBe(edition.sha256);
+      }
+      const state = initialLife();
+      const fixture = [[outfit, 1], [tucked, 4], [layered, 2], [{ ...outfit, topId: 'black-solid-oversized-tee' }, 5]] as const;
+      for (const [look, rating] of fixture) rateOutfit(state, look, rating);
+      const restored = validateLife(JSON.parse(JSON.stringify(state)));
+      expect(restored.ratings).toEqual(Object.fromEntries(fixture.map(([look, rating]) => [outfitKey(look), rating])));
+
+      const request = combinationRequest(ids, 'https://example.com/Valet-de-chambre/', undefined, layered);
+      expect(request.selection).toMatchObject({
+        garmentIds: ids, layerOrder: ids.slice(0, 2), matchedOutfitKey: outfitKey(layered), outerId: layered.outerId,
+      });
+      expect(request.selection.pieces[0].reference).toMatchObject({
+        repositoryPath: `public/${outlined.path}`, revision: outlined.sha256.slice(0, 12), kind: expect.stringContaining('cut from the supplied image'),
+      });
+      expect(request.template).toMatchObject({ garmentIds: ids, generatedImageFiles: 0, limits: expect.stringContaining('does not reproduce') });
+      expect(request.assessment?.edition).toBe(blackAcidWashReviewEdition);
+
+      const handoff = preferenceExport({ preferences: initialPreferences(), privateData: restored, session: {}, storageWarnings: [] });
+      const choices = handoff.outfitChoices.filter(choice => choice.garmentIds.includes(tee));
+      expect(choices.filter(choice => !outfitHasSweatpants(choice.outfit)).map(choice => choice.key).sort())
+        .toEqual([...blackAcidWashAssessments.keys()].sort());
+      expect(choices.filter(choice => outfitHasSweatpants(choice.outfit)).map(choice => choice.key).sort())
+        .toEqual(wardrobe.filter(g => g.model === 'sweatpants').flatMap(g => [`${tee}--${g.id}`, `${tee}--${g.id}--tucked`]).sort());
+      expect(choices.find(choice => choice.key === outfitKey(layered))).toMatchObject({
+        personalRating: 2, artworkAvailable: false, template: { limits: request.template!.limits },
+      });
+      const references = handoff.imageCoverage.combinations.filter(variant => variant.garmentIds.includes(tee));
+      expect(references).toHaveLength(406 + 2 * wardrobe.filter(g => g.model === 'sweatpants').length);
+      expect(references.every(variant => {
+        const image = variant.board.pieces.find(piece => piece.garmentId === tee)?.image;
+        return image?.repositoryPath === `public/${outlined.path}` && image.revision === outlined.sha256.slice(0, 12);
+      })).toBe(true);
+    });
   });
 
   it('uses the existing hash-bound product rasters and keeps older similar colors separate', () => {

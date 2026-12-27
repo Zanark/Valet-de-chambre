@@ -6,6 +6,8 @@ import { microsoftHackathonEdition } from './microsoft-hackathon-graphic-tee';
 import { faaaaaahGraphicTeeEdition } from './faaaaaah-graphic-tee-data';
 import { chillOutGraphicTeeEdition } from './graphic-tees-chill-out';
 import { unrealEngineReviewEdition } from './unreal-engine-graphic-tee-assessments';
+import { blackAcidWashAssessments, blackAcidWashReviewEdition } from './black-acid-wash-assessments';
+import { heatherGreyScoreVersion } from './heather-grey-waffle';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { isRaimonOutfit } from './raimon-data';
 import naruto from './naruto-style.json' with { type: 'json' };
@@ -70,8 +72,10 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean, required: boolean) 
     ?? onboardedEntries.find(entry => entry.garment.id === outfit.bottomId || entry.garment.id === outfit.outerId || entry.garment.id === outfit.topId || `owned-${entry.garment.id}` === outfit.shortSleeveColor);
   const correctedReviews: Record<string, { points: number[]; note: string }> = oliveMandarinColourReview.reviews;
   const corrected = outfit.topId === oliveMandarinColourReview.garmentId && ![deepBlackJeansId, 'deep-black-carpenter-jeans'].includes(outfit.bottomId) ? correctedReviews[outfit.bottomId] : undefined;
-  const authored = corrected ? { ...oliveMandarinColourReview.edition, ...corrected } : onboarded?.compositions[key]?.assessment;
-  if ((onboarded || getGarment(outfit.bottomId).model === 'sweatpants' || outfit.outerId !== undefined
+  const manualSweatpants = getGarment(outfit.bottomId).model === 'sweatpants';
+  const authored = blackAcidWashAssessments.get(key)
+    ?? (corrected ? { ...oliveMandarinColourReview.edition, ...corrected } : onboarded?.compositions[key]?.assessment);
+  if ((onboarded || manualSweatpants || outfit.outerId !== undefined
     || mode === 'hoodie' || mode === 'mandarin' || mode === 'colored-shirts') && !authored) {
     if (required) throw new Error('The onboarded garment needs an exact authored assessment.');
     return null;
@@ -90,11 +94,14 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean, required: boolean) 
   const reference = outfitUsesReference(outfit);
   const edition = authored ?? scoreReviewAdditions.find(addition => addition.rows.some(key => key === rowKey)) ?? scoreEdition;
   const recentGraphicReview = authored !== undefined && referenceOnlyGraphicReviews.has(authored.version);
-  const cutCorrection = !recentGraphicReview
+  const acidWash = authored?.version === blackAcidWashReviewEdition;
+  const heatherGreyReviewed = authored?.version === heatherGreyScoreVersion;
+  const currentTeeReview = recentGraphicReview || acidWash || heatherGreyReviewed;
+  const cutCorrection = !currentTeeReview
     && outfit.bottomId !== deepBlackJeansId && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(outfit.bottomId).model) && !outfit.outerId && ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'light-blue-long-sleeve'].includes(outfit.topId)
     ? ` Owner correction, 22 December 2026: this smooth full-sleeve crew has an oversized cut. The existing component points and reasoning are the pre-correction snapshot, not recalibrated scores.${mode === 'layered' ? ' Oversized inner bulk and clearance beneath the half-sleeve outer need reassessment; the outer still conceals most inner fabric.' : outfitTuck(outfit) === 'untucked' ? ' The loose straight hem and its actual length need reassessment against the selected trousers.' : ' Tucked oversized fabric can add waist bulk; actual tuck clearance needs reassessment.'} Exact dimensions and personal fit remain unknown; older regular-fit wording is not the current garment fact.`
     : '';
-  const denimCorrection = !recentGraphicReview && cargoDenim.ownerCorrectedIds.includes(outfit.bottomId)
+  const denimCorrection = !currentTeeReview && cargoDenim.ownerCorrectedIds.includes(outfit.bottomId)
     && authored?.version !== 'valet-fashion-v39-olive-check'
     && authored?.version !== 'valet-fashion-v27-cargo-denim-correction'
     && authored?.version !== 'valet-fashion-v30-cosplay'
@@ -128,11 +135,17 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean, required: boolean) 
     basis: withdrawn ? 'Historical reference / ownership withdrawn' : reference ? 'Provisional / pictured reference'
       : cutCorrection ? 'Owned pairing / cut reassessment pending'
       : denimCorrection ? 'Owned pairing / denim reassessment pending'
-      : recentGraphicReview ? `Owned ${mode === 'layered' ? 'layering' : 'pairing'} / authored assessment`
+      : currentTeeReview || manualSweatpants ? `Owned ${mode === 'layered' ? 'layering' : 'pairing'} / authored assessment`
       : outfit.outerId ? 'Owned layering / authored assessment' : 'Owned pairing / AI editorial',
     ...(awaitingUpdate ? { updatePending: true } : {}),
-    scope: (recentGraphicReview
+    scope: (manualSweatpants
+      ? 'Scores the exact two owned garment references and selected hem. No construction-matched worn image or fit is inferred.'
+      : recentGraphicReview
       ? 'Scores the exact owned graphic tee, bottom and optional tucked crew inner from the available garment references. The graphic tee stays untucked; this score is neither a worn preview nor a fit claim.'
+      : acidWash
+      ? `Scores the pictured acid-wash finish, dropped sleeves and crew collar with the selected owned bottoms${outfit.outerId
+        ? ' and open shacket over the tucked tee' : mode === 'layered'
+          ? ' and the tucked full-sleeve inner under the untucked acid-wash tee' : ` and ${outfitTuck(outfit)} hem`}. Not personal fit, fibre, footwear, pose, lighting or a personal rating.`
       : outfit.topId === oliveCheckStyle.garment.id || outfit.outerId === oliveCheckStyle.garment.id
       ? `${oliveCheckStyle.limits} Scores this ${outfit.outerId ? 'exact plain crew inner beneath the open checked outer' : `closed full-button shirt with its ${outfitTuck(outfit)} hem`} and owner-authorized black cargo denim, not model, footwear, pose, skin, lighting or photographic polish. Component points are metadata-led authored judgments; no personal stars are inferred.`
       : outfit.topId === konohaLeafId

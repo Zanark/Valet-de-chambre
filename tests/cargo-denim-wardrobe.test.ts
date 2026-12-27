@@ -23,6 +23,7 @@ import { graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
 import { oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
 import shackets from '../src/shacket-style.json' with { type: 'json' };
+import { heatherGreyWaffleEntry, heatherGreyWaffleId } from '../src/heather-grey-waffle';
 
 const entry = onboardedEntries.find(entry => entry.garment.id === 'indigo-cargo-jeans');
 describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
@@ -41,7 +42,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     ...cosplayKeys, ...konohaKeys, ...shirtKeys, ...checkedKeys];
   const legacyKeySet = new Set(legacyKeys);
   const legacyIds = new Set(legacyKeys.flatMap(key => key.split('--').map(id => id.replace(/^(outer-|owned-)/, ''))));
-  const currentEntries = [...collaredShirtEntries, ...graphicTeeEntries];
+  const currentEntries = [...collaredShirtEntries, ...graphicTeeEntries, heatherGreyWaffleEntry];
   const currentAuthored = new Map(currentEntries.flatMap(entry => Object.entries(entry.compositions))
     .filter(([key]) => key.split('--')[1] === bottomId));
   const currentPending = new Map(currentEntries.flatMap(entry => Object.entries(entry.pendingRecommendations ?? {}))
@@ -136,7 +137,13 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
           limits: expect.stringContaining('rib spacing') });
         continue;
       }
-      if (variant.garmentIds.some(id => graphicTeeIds.has(id))) {
+      if (variant.garmentIds.includes(heatherGreyWaffleId)) {
+        const family = variant.hem === null
+          ? (getGarment(variant.garmentIds[0]).neckline === 'henley' ? 'skater-henley' : 'skater')
+          : `half-${variant.hem}`;
+        expect(request.template).toMatchObject({ style: family, garmentIds: variant.garmentIds, generatedImageFiles: 0,
+          limits: expect.stringContaining('does not reconstruct this tee’s exact heather grain') });
+      } else if (variant.garmentIds.some(id => graphicTeeIds.has(id))) {
         const family = variant.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
         if (variant.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
           expect(request).toMatchObject({ template: null, modelPreview: { templateRoute: family, artwork: [] } });
@@ -170,7 +177,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
             sourcePhoto: null, garmentIds: variant.garmentIds, hem: variant.hem, generatedImageFiles: 0 });
         }
       }
-      expect(variant.garmentIds.some(id => graphicTeeIds.has(id) || collaredShirtIds.includes(id))).toBe(true);
+      expect(variant.garmentIds.some(id => id === heatherGreyWaffleId || graphicTeeIds.has(id) || collaredShirtIds.includes(id))).toBe(true);
     }
     for (const variant of variants) {
       if (variant.mode === 'mandarin') {
