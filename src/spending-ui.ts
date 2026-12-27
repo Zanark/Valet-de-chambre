@@ -36,7 +36,7 @@ export function spendingView(spending: Spending, selected: string, category: str
     <div class="tool-actions"><button type="button" class="secondary-button" data-open-backup="spending">Import from a Valet export</button></div>
     <form id="spending-form" class="spending-editor" aria-label="Tag garment spending">
       <h4>Tag ${escape(garment.name)}</h4><input type="hidden" name="garment" value="${escape(garment.id)}">
-      <label>${multiple ? 'Amount per item' : 'Amount paid'} (INR, optional)<input id="spending-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Unknown — leave blank" value="${entry.amountInr ?? ''}" ${readable ? '' : 'disabled'}></label>
+      <label>${garment.category === 'footwear' ? 'Amount per pair' : multiple ? 'Amount per item' : 'Amount paid'} (INR, optional)<input id="spending-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="Unknown — leave blank" value="${entry.amountInr ?? ''}" ${readable ? '' : 'disabled'}></label>
       <label>Shopping URL (optional)<input id="spending-url" name="url" type="url" maxlength="8192" placeholder="https://any-shop.example/item" value="${escape(entry.shoppingUrl ?? '')}" ${readable ? '' : 'disabled'}></label>
       <button id="spending-save" class="primary-button" ${readable ? '' : 'disabled'}>Keep garment tag</button>
       <p>Clear either field and save to remove your local override. An available published value will show again. Your edits are private to this browser.</p>

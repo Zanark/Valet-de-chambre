@@ -606,7 +606,7 @@
   #app.editorial-ui .workspace > .wardrobe { padding-block-start: 20px; }
   #app.editorial-ui .wardrobe .filters {
     display: grid;
-    grid-template-columns: repeat(3, minmax(44px, 1fr));
+    grid-template-columns: repeat(4, minmax(44px, 1fr));
     gap: 4px;
   }
   #app.editorial-ui .wardrobe .filters button { padding: 5px 0; }

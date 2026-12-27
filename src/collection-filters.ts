@@ -8,8 +8,9 @@ export const collectionCategories = [
   { id: 'top', label: 'Tops' },
   { id: 'bottom', label: 'Bottoms' },
   { id: 'accessory', label: 'Accessories' },
-  { id: 'other', label: 'Others' },
   { id: 'athletic', label: 'Athletic' },
+  { id: 'footwear', label: 'Footwear' },
+  { id: 'other', label: 'Others' },
 ] as const;
 export type CollectionCategory = typeof collectionCategories[number]['id'];
 export const collectionTypes = [
@@ -62,6 +63,8 @@ export const collectionTypes = [
   { id: 'quarter-zip-jerseys', label: 'Quarter-zip jerseys', category: 'athletic' },
   { id: 'athletic-short-sleeves', label: 'Short-sleeve tops', category: 'athletic' },
   { id: 'athletic-joggers', label: 'Joggers', category: 'athletic' },
+  { id: 'sneakers', label: 'Sneakers', category: 'footwear' },
+  { id: 'mojari', label: 'Mojari', category: 'footwear' },
 ] as const;
 export type CollectionType = typeof collectionTypes[number]['id'];
 
@@ -103,6 +106,8 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'quarter-zip-jersey': return 'quarter-zip-jerseys';
     case 'athletic-short-sleeve': return 'athletic-short-sleeves';
     case 'athletic-joggers': return 'athletic-joggers';
+    case 'sneakers': return 'sneakers';
+    case 'mojari': return 'mojari';
     case 'shacket': return 'shackets';
     case 'jacket': return 'jackets';
     case 'short-sleeve': return 'oversized-half-sleeves';

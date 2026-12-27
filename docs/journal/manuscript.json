@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v281-approved-layout-and-athletic-stock",
+  "edition": "v283-footwear-own-shelf",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T10:27:10.912+05:30",
+  "cutoff": "2026-12-27T10:48:37.540+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-footwear-stock",
+      "path": "TODO/218_FOOTWEAR_INVENTORY_SECTION.todo",
+      "description": "Owner's Footwear-only category, separate product tasks and one-pair unit."
+    },
+    {
+      "id": "missing-white-mid-top-reference",
+      "path": "TODO/226_WHITE_MID_TOP_SNEAKERS.todo",
+      "description": "The named White mid-top and the verified duplicate Beige chunky attachment."
+    },
     {
       "id": "collection-preview-layout-local",
       "path": "TODO/197_COLLECTION_PREVIEW_DENSITY.todo",
@@ -1401,6 +1411,16 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "owned-footwear-stock",
+      "locator": "Verified pair identity, inventory-only tab and unchanged outfit census",
+      "entryIds": ["vdc-footwear-own-shelf"]
+    },
+    {
+      "sourceId": "missing-white-mid-top-reference",
+      "locator": "Exact duplicate bytes, with no substitute image",
+      "entryIds": ["vdc-footwear-own-shelf"]
+    },
     {
       "sourceId": "owned-white-crocodile-crew-socks",
       "locator": "One white striped pair, separate from the plain White crew badge",
@@ -3655,6 +3675,23 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-footwear-own-shelf",
+      "when": "2026-12-27T10:48:37.540+05:30",
+      "heading": "A shelf for shoes, not a new outfit ingredient",
+      "paragraphs": [
+        "The owner asked for a separate Footwear section and eleven separate product tasks, then moved Others to the end of the Collection tabs. Sneakers and mojari could now be counted and found without being proposed by the stylist. That distinction mattered for old pictures too: the shoes on a model are still props, even though the catalogue can now hold shoes the owner actually has.",
+        "The White Mid Top attachment was not a second view to reuse. Its bytes and decoded pixels matched the Beige Chunky attachment exactly. Rather than producing a plausible white shoe or silently doubling the beige design, the matching pair stayed on its own card and the named white pair stayed pending.",
+        "One black and one beige mojari each arrived as a single shoe in the picture. That is a product view, not a change from pair to single-shoe counting. The cutouts kept what the sources showed. The same discipline kept hidden collar sections out of the worn black chunky reference after its socks and background had been excluded."
+      ],
+      "evidence": [
+        {"sourceId": "owned-footwear-stock", "locator": "Ten review-bound designs and exact outfit exclusion"},
+        {"sourceId": "missing-white-mid-top-reference", "locator": "The White mid-top attachment is the Beige chunky image"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Ten candidate footwear cards pass the compiled product and browser gates without changing any of the 10,560 active outfit keys."}
+      ]
+    },
     {
       "id": "vdc-two-socks-and-a-bat",
       "when": "2026-12-27T10:27:10.912+05:30",

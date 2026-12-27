@@ -1,0 +1,20 @@
+# Add an inventory-only Footwear section
+
+Status: DONE
+Milestone: A dedicated Footwear collection for owned pairs, separate from styling.
+Dependencies: The shared inventory-only category guard, paired quantities and reviewed garment-only rasters.
+Purpose: Let the owner browse footwear and track its count or spending without using it in any outfit.
+Tasks:
+- [x] Add the separate Footwear category, with Sneakers and Mojari filters.
+- [x] Keep footwear products out of outfit selection, boards, model previews, ratings, scores and recommendations.
+- [x] Qualify the actual products, accessible controls and responsive layout on localhost.
+- [x] Put Others last after Footwear without changing any product category.
+Acceptance criteria:
+- Footwear behaves like Others and Athletic. One pair of a design is one card without a quantity badge.
+- No outfit key or existing historical artwork is changed by putting a shoe on the shelf.
+- Catalogue ownership claims and the availability of a matching source reference remain distinct.
+Completion evidence: Desktop and phone checks verified all ten correctly referenced pairs. The white mid-top record remains pending under TODO226 because its attachment duplicates the Beige chunky reference.
+Completion log:
+- 2026-12-27 - The owner explicitly requested a Footwear section that never participates in previews or combinations, and eleven separate product tasks.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/215

@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - A shelf for shoes, not a new outfit ingredient
+
+Footwear counts pairs on its own shelf. The duplicate attachment belongs
+to Beige chunky; the named White mid-top has no matching image.
+See `vdc-footwear-own-shelf`.
+
 ## 27 December 2026 - The wider rail got its own release
 
 The owner approved the separately hosted layout. It could move to current

@@ -1476,6 +1476,126 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "brown-sneakers",
+      "path": "public/editorial/garments/brown-sneakers-v1/brown-sneakers-outlined.webp",
+      "sha256": "c42c30367e46beb696fc913d93b73cf515e0b048b0601222960456c3d5ec23f6",
+      "reviewer": "GitHub Copilot (native and card-scale footwear review)",
+      "reviewedAt": "2026-12-27T10:18:06.166+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-sneakers",
+      "path": "public/editorial/garments/black-sneakers-v1/black-sneakers-outlined.webp",
+      "sha256": "0b68b8791437dc4d65a45956c22e8b3a95e321ddae6b0d50ab66ab3a3db51831",
+      "reviewer": "GitHub Copilot (black sneakers raster review)",
+      "reviewedAt": "2026-12-27T04:56:33Z",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "dark-grey-sneakers",
+      "path": "public/editorial/garments/dark-grey-sneakers-v1/dark-grey-sneakers-outlined.webp",
+      "sha256": "1fb0056f809a9b14f6bbcb91f774a76e2cb367a8d4187ab7109d03c2d2beb7a8",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T10:24:26.060+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "white-sneakers",
+      "path": "public/editorial/garments/white-sneakers-v1/white-sneakers-outlined.webp",
+      "sha256": "112f6a7c8e9d0f26b78412a185185b125962542a78035d4a74d78f52aceaa85f",
+      "reviewer": "GitHub Copilot (native and card-scale footwear review)",
+      "reviewedAt": "2026-12-27T10:26:25+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "white-grey-mid-top-sneakers",
+      "path": "public/editorial/garments/white-grey-mid-top-sneakers-v1/white-grey-mid-top-sneakers-outlined.webp",
+      "sha256": "cbd8e5138113db5759dbe8e372a6f4a88db97a73e4316bfcedf9d34381d4ff19",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T10:26:08+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-chunky-sneakers",
+      "path": "public/editorial/garments/black-chunky-sneakers-v1/black-chunky-sneakers-outlined.webp",
+      "sha256": "42217994805acdcaa6b45c579ab1db96160c7da58468e9129d776cff68ca74b8",
+      "reviewer": "GitHub Copilot (native and card-scale footwear review)",
+      "reviewedAt": "2026-12-27T10:28:04.432+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "beige-chunky-sneakers",
+      "path": "public/editorial/garments/beige-chunky-sneakers-v1/beige-chunky-sneakers-outlined.webp",
+      "sha256": "fd3f130e4a0baf56d9976228c53eb17f2d4e2768e3ab18b403ed094a022cae04",
+      "reviewer": "GitHub Copilot (asset review)",
+      "reviewedAt": "2026-12-27T10:32:39+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-glitter-mojari",
+      "path": "public/editorial/garments/black-glitter-mojari-v1/black-glitter-mojari-outlined.webp",
+      "sha256": "727bd60280f8d0ffdcf5c9eb03331731b315a6f1758ee985057907c21faa8c16",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T10:20:22.619+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "beige-glitter-mojari",
+      "path": "public/editorial/garments/beige-glitter-mojari-v1/beige-glitter-mojari-outlined.webp",
+      "sha256": "d79267667317c682dd94bc56c8d013dfed6825aa7900f8e3a19f769b4d449a0e",
+      "reviewer": "GitHub Copilot (local visual raster review)",
+      "reviewedAt": "2026-12-27T04:55:55Z",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "beige-leaf-green-mid-top-sneakers",
+      "path": "public/editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-outlined.webp",
+      "sha256": "cd3e5f11cf5920272459c14b8ebe7f43969818e56e14a06f1a8caa35c7460fbb",
+      "reviewer": "GitHub Copilot",
+      "reviewedAt": "2026-12-27T04:54:54.542Z",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

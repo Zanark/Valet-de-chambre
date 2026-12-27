@@ -47,7 +47,8 @@ export type Garment = {
   family: 'charcoal' | 'white' | 'sand' | 'lilac' | 'red' | 'pink' | 'brown' | 'olive' | 'grey' | 'navy' | 'blue' | 'denim' | 'black' | 'maroon' | 'green' | 'yellow' | 'orange';
   detail: string;
   size: string | null;
-  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest' | 'boxer-shorts' | 'casual-shorts' | 'ankle-socks' | 'crew-socks' | 'headwear' | 'belt' | 'swimming-trunks' | 'swimming-cap' | 'swimming-goggles' | 'cycling-shorts' | 'bandana' | 'arm-sleeves' | 'back-support' | 'knee-sleeves' | 'fitness-gloves' | 'wrist-support' | 'quarter-zip-jersey' | 'athletic-short-sleeve' | 'athletic-joggers';
+  model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest' | 'boxer-shorts' | 'casual-shorts' | 'ankle-socks' | 'crew-socks' | 'headwear' | 'belt' | 'swimming-trunks' | 'swimming-cap' | 'swimming-goggles' | 'cycling-shorts' | 'bandana' | 'arm-sleeves' | 'back-support' | 'knee-sleeves' | 'fitness-gloves' | 'wrist-support' | 'quarter-zip-jersey' | 'athletic-short-sleeve' | 'athletic-joggers'
+    | 'sneakers' | 'mojari';
   texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim' | 'slub' | 'grouped-stripes' | 'basketweave';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread' | 'mandarin';
 };
@@ -162,6 +163,16 @@ export const wardrobe: Garment[] = [
   { id: 'black-lounge-joggers', name: 'Black lounge joggers', category: 'athletic', color: '#242424', family: 'black', detail: 'Plain black joggers with open hems, rounded pocket openings and a tied drawcord · Size and fibre unknown', size: null, model: 'athletic-joggers' },
   { id: 'black-paisley-athletic-joggers', name: 'Black paisley-stripe joggers', category: 'athletic', color: '#242328', family: 'black', detail: 'Black wide-leg joggers with paisley-patterned side stripes and a tipped drawcord · Size and fibre unknown', size: null, model: 'athletic-joggers' },
   { id: 'black-side-stripe-athletic-joggers', name: 'Black side-stripe joggers', category: 'athletic', color: '#2c2926', family: 'black', detail: 'Black open-hem track joggers with wide white side panels, dark outer piping and a white drawcord · Size and fibre unknown', size: null, model: 'athletic-joggers' },
+  { id: 'brown-sneakers', name: 'Brown sneakers', category: 'footwear', color: '#6b5144', family: 'brown', detail: 'Brown lace-up low tops with dark blue-green panels, perforated toes and layered brown soles · One pair · Size and materials unknown', size: null, model: 'sneakers' },
+  { id: 'black-sneakers', name: 'Black sneakers', category: 'footwear', color: '#29292a', family: 'black', detail: 'Black lace-up low tops with perforated toes, tonal soles and small pale side marks · One pair · Size and materials unknown', size: null, model: 'sneakers' },
+  { id: 'dark-grey-sneakers', name: 'Dark grey sneakers', category: 'footwear', color: '#4d5053', family: 'grey', detail: 'Dark grey lace-up low tops with grey laces, perforated toes and layered grey soles · One pair · Size and materials unknown', size: null, model: 'sneakers' },
+  { id: 'white-sneakers', name: 'White sneakers', category: 'footwear', color: '#e7e6e3', family: 'white', detail: 'White lace-up low tops with stitched panels, perforated toe boxes and layered pale soles · One pair · Size and materials unknown', size: null, model: 'sneakers' },
+  { id: 'white-grey-mid-top-sneakers', name: 'White and grey mid-top sneakers', category: 'footwear', color: '#e3e5e5', family: 'white', detail: 'White lace-up mid tops with grey side accents and thick sculpted soles · One pair · Size and materials unknown', size: null, model: 'sneakers' },
+  { id: 'black-chunky-sneakers', name: 'Black chunky sneakers', category: 'footwear', color: '#242427', family: 'black', detail: 'Black lace-up sneakers with mesh panels and thick sculpted soles · One pair · Visible shoe cutouts from a worn reference; hidden collars, size and materials unknown', size: null, model: 'sneakers' },
+  { id: 'beige-chunky-sneakers', name: 'Beige chunky sneakers', category: 'footwear', color: '#d8c8b3', family: 'sand', detail: 'Beige lace-up sneakers with pull loops, curved overlays and deeply sculpted soles · One pair · Size and materials unknown', size: null, model: 'sneakers' },
+  { id: 'black-glitter-mojari', name: 'Black glitter mojari', category: 'footwear', color: '#29272a', family: 'black', detail: 'Traditional black slip-ons with tonal glitter stitching, tan lining and a dark heel · One pair shown by one source shoe · Size and materials unknown', size: null, model: 'mojari' },
+  { id: 'beige-glitter-mojari', name: 'Beige glitter mojari', category: 'footwear', color: '#dec5a6', family: 'sand', detail: 'Traditional beige slip-ons with glitter accents, patterned stitching, tan lining and a dark sole · One pair shown by one source shoe · Size and materials unknown', size: null, model: 'mojari' },
+  { id: 'beige-leaf-green-mid-top-sneakers', name: 'Beige and leaf green mid-top sneakers', category: 'footwear', color: '#b5aa89', family: 'sand', detail: 'Beige and leaf green lace-up mid tops with brown side panels and cream laces and soles · One pair · Size and materials unknown', size: null, model: 'sneakers' },
 ];
 
 export type OutfitGarment = Garment & { category: Exclude<Category, InventoryOnlyCategory> };
@@ -169,6 +180,12 @@ export const isOutfitGarment = (item: Garment): item is OutfitGarment => !isInve
 export const outfitWardrobe = wardrobe.filter(isOutfitGarment);
 const inventoryOnlyIds = new Set(wardrobe.filter(item => !isOutfitGarment(item)).map(item => item.id));
 const isInventoryOnlyId = (id: unknown) => typeof id === 'string' && inventoryOnlyIds.has(id);
+export function outfitUsesInventoryOnlyPiece(outfit: Record<string, unknown>): boolean {
+  return isInventoryOnlyId(outfit.topId) || isInventoryOnlyId(outfit.bottomId)
+    || isInventoryOnlyId(outfit.outerId) || isInventoryOnlyId(outfit.accessoryId)
+    || typeof outfit.shortSleeveColor === 'string' && outfit.shortSleeveColor.startsWith('owned-')
+    && isInventoryOnlyId(outfit.shortSleeveColor.slice('owned-'.length));
+}
 
 // Decode old private records without continuing to assert withdrawn ownership.
 export const historicalGarments: Garment[] = [
@@ -177,7 +194,7 @@ export const historicalGarments: Garment[] = [
 
 export const layeredStyling = {
   description: 'Long-sleeve inner tucked in; oversized charcoal short-sleeve outer untucked.',
-  ownership: 'Charcoal, muted khaki-olive, white and warm sand waffle half sleeves and a smooth navy half sleeve are owned. White-over-lilac denim, warm sand and navy layers use their own owned keys; historical white, sand and other outer colours remain references. Shoes and set furnishings are not inventory.',
+  ownership: 'Charcoal, muted khaki-olive, white and warm sand waffle half sleeves and a smooth navy half sleeve are owned. White-over-lilac denim, warm sand and navy layers use their own owned keys; historical white, sand and other outer colours remain references. Shoes and furnishings pictured with the references are display props, not inventory records.',
 };
 
 export const shortSleeveReference: Garment = {
@@ -480,10 +497,7 @@ export function isCosplayOutfit(outfit: Outfit): boolean {
 export function validOutfit(value: unknown): value is Outfit {
   if (!value || typeof value !== 'object') return false;
   const outfit = value as Record<string, unknown>;
-  if (isInventoryOnlyId(outfit.topId) || isInventoryOnlyId(outfit.bottomId)
-    || isInventoryOnlyId(outfit.outerId) || isInventoryOnlyId(outfit.accessoryId)
-    || typeof outfit.shortSleeveColor === 'string' && outfit.shortSleeveColor.startsWith('owned-')
-    && isInventoryOnlyId(outfit.shortSleeveColor.slice('owned-'.length))) return false;
+  if (outfitUsesInventoryOnlyPiece(outfit)) return false;
   const top = typeof outfit.topId === 'string' ? ownedGarmentsById.get(outfit.topId) : undefined;
   const bottom = typeof outfit.bottomId === 'string' ? ownedGarmentsById.get(outfit.bottomId) : undefined;
   if (outfit.accessoryId !== undefined && (top?.model !== 'kurta'
@@ -745,6 +759,7 @@ export function reviewedTrouser(bottomId: string): 'black' | 'denim' | undefined
 }
 
 export function hasOutfitArtwork(outfit: Outfit): boolean {
+  if (outfitUsesInventoryOnlyPiece(outfit)) return false;
   return outfitUsesReference(outfit) ? reviewedTrouser(outfit.bottomId) !== undefined : Boolean(coverTitles[outfitImage(outfit)]);
 }
 

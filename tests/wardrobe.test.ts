@@ -1815,7 +1815,7 @@ describe('preference handoff', () => {
     expect(result.storageWarnings).toEqual(['Visit-only fixture']);
     expect(result.imageCoverage).toEqual(outfitImageCoverage());
     expect(result.imageCoverage.inventory).toMatchObject({
-      garments: wardrobeCounts.garments, others: wardrobeCounts.others, athletic: wardrobeCounts.athletic,
+      garments: wardrobeCounts.garments, others: wardrobeCounts.others, athletic: wardrobeCounts.athletic, footwear: wardrobeCounts.footwear,
     });
     expect(result.inventory).toEqual(expect.arrayContaining([
       expect.objectContaining({ id: 'checked-boxer-shorts', category: 'other', quantity: 10 }),

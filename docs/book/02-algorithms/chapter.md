@@ -586,6 +586,16 @@ leaves the plain White crew badge at two. A Batman print similarly does
 not make the owner's Athletic tee a styling top, and a wide white side
 panel is not a recolour of the paisley joggers. [S306, S307, S308, S309]
 
+Footwear follows the same inventory-only contract but introduces a separate
+top-level tab. The owner puts Others at the end, after Athletic and Footwear;
+the tab order does not change any product category. Eight matched sneaker
+designs and two mojari designs count
+by pairs, not individual shoes or how many shoes are visible in a reference.
+The White mid-top was named separately, but its attachment is byte-identical
+to Beige chunky. The request remains tracked without a misleading card.
+The same predicate excludes the published Footwear IDs from both the
+active outfit catalogue and older combination decoding. [S310]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

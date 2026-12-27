@@ -30,7 +30,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
       && filter.left >= bounds.x - 1 && filter.right <= bounds.x + bounds.width + 1)).toBe(true);
     const rows = [...new Set(filters.map(filter => filter.top))];
     if (viewport.width <= 600) {
-      expect(rows.map(y => filters.filter(filter => filter.top === y).length)).toEqual([3, 3]);
+      expect(rows.map(y => filters.filter(filter => filter.top === y).length)).toEqual([4, 3]);
     } else {
       expect(rows).toHaveLength(1);
     }
@@ -142,6 +142,16 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
     await page.locator('[data-collection-type=indian-traditional-wear]').click();
     expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-garment')).sort()))
       .toEqual(['black-kurta', 'cyan-silver-dupatta-kurta', 'full-size-sherwani', 'gold-accents-kurta', 'mehendi-kurta', 'vest-jacket-sherwani', 'yellow-kurta']);
+    const footwear = filterGroup.getByRole('button', { name: /^Footwear\b/ });
+    await footwear.focus(); await page.keyboard.press('Enter');
+    await expect(footwear).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.outfit-desk')).toBeHidden();
+    await expect(page.locator('#collection-status')).toBeHidden();
+    await expect(cards).toHaveCount(0);
+    const footwearCards = page.locator('#garments [data-garment-record]');
+    await expect(footwearCards).toHaveCount(wardrobe.filter(item => item.category === 'footwear').length);
+    expect(await buttons.evaluateAll(nodes => nodes.map(node => (node as HTMLButtonElement).dataset.collectionType)))
+      .toEqual(['all', 'sneakers', 'mojari']);
     await page.locator('[data-category=all]').click();
     await expect(buttons).toHaveCount(outfitTypes.length + 1);
     await expect(cards).toHaveCount(outfitWardrobe.length);

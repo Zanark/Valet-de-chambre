@@ -30,13 +30,16 @@ const ownerImages = new Set([
   'neon-green-athletic-jersey', 'red-adidas-cotton-athletic-jersey',
   'red-adidas-three-stripe-athletic-jersey', 'orange-adidas-training-jersey', 'black-batman-athletic-tee',
   'black-cuffed-athletic-joggers', 'black-active-joggers', 'black-lounge-joggers', 'black-side-stripe-athletic-joggers',
+  'brown-sneakers', 'black-sneakers', 'dark-grey-sneakers', 'white-sneakers',
+  'white-grey-mid-top-sneakers', 'beige-chunky-sneakers', 'black-glitter-mojari', 'beige-glitter-mojari',
+  'beige-leaf-green-mid-top-sneakers',
 ]);
 
 export function garmentPhotoDescription(id: string): string {
   if (id === oliveRibbedShacketId) return 'Garment cutout from the supplied product image';
   if (id === 'yellow-floral-bandana') return 'Floral material preview on the black bandana drape';
   if (id === 'shirt-tucker-belt' || id === 'back-support-belt') return 'Garment-only product approximation';
-  if (['bewakoof-brown-athletic-joggers', 'bewakoof-blue-athletic-joggers', 'black-paisley-athletic-joggers'].includes(id))
+  if (['bewakoof-brown-athletic-joggers', 'bewakoof-blue-athletic-joggers', 'black-paisley-athletic-joggers', 'black-chunky-sneakers'].includes(id))
     return 'Garment-only product reference derived from the supplied image';
   if (id === 'gold-accents-kurta') return 'Pressed Gold Accents garment approximation; floral detail may differ';
   if (id === silverGreyLinenTrousersId) return 'Pressed relaxed-fit linen trouser approximation';

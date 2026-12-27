@@ -3479,6 +3479,516 @@
         "width": 1024,
         "height": 1536
       }
+    },
+    {
+      "id": "brown-sneakers",
+      "name": "Brown sneakers",
+      "revision": "brown-sneakers-v1",
+      "layout": "front-three-quarter",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Supplied photograph of the actual pair, processed offline; original not included.",
+        "sha256": "345a1311bcd373f930d6ba49f50018a15a8af787b5599992fe5fd070d65006a1",
+        "width": 695,
+        "height": 579
+      },
+      "sourceToOutputOffset": [
+        -131,
+        -2
+      ],
+      "sourceEdition": {
+        "path": "editorial/garments/brown-sneakers-v1/brown-sneakers-transparent.webp",
+        "sha256": "ae2075b9130b91b6845dfe508cf05483e1de2daa98999a6a3eb93c96bf2099b9",
+        "width": 432,
+        "height": 576,
+        "method": "Native-scale photographic cutout with a traced outsole/contact edge and edge-only matte cleanup."
+      },
+      "observedDetails": "One pair in overlapping three-quarter view: brown uppers and soles, dark blue-green panels, textured laces, visible stitching, perforated toe boxes and visible outsole tread.",
+      "method": "Local 1:1 isolation of both photographed shoes. Removed the gray backdrop and cast shadow without resampling or recolouring the opaque shoe pixels. Flat warm-neutral backing for opaque, true alpha for transparent, and a feathered white contour with no drop shadow for outlined. All three are lossless WebP.",
+      "limits": "The exact boundary where the soles meet the cast shadow is approximate. Both shoes retain the original overlap; hidden portions are not reconstructed. Apparent colours depend on the source lighting and display. The white rim and opaque backing are presentation only. Price, fibre, size and fit are not established.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/brown-sneakers-v1/brown-sneakers-opaque.webp",
+          "sha256": "7730ecd65cb3129d04bd018385cc40aadc3b59e4f2885b6d3609a3ae7b7776a9",
+          "width": 432,
+          "height": 576
+        },
+        "transparent": {
+          "path": "editorial/garments/brown-sneakers-v1/brown-sneakers-transparent.webp",
+          "sha256": "ae2075b9130b91b6845dfe508cf05483e1de2daa98999a6a3eb93c96bf2099b9",
+          "width": 432,
+          "height": 576
+        },
+        "outlined": {
+          "path": "editorial/garments/brown-sneakers-v1/brown-sneakers-outlined.webp",
+          "sha256": "c42c30367e46beb696fc913d93b73cf515e0b048b0601222960456c3d5ec23f6",
+          "width": 432,
+          "height": 576
+        }
+      }
+    },
+    {
+      "id": "black-sneakers",
+      "revision": "black-sneakers-v1",
+      "layout": "front-only",
+      "crop": {
+        "left": 127,
+        "top": 125,
+        "right": 567,
+        "bottom": 455
+      },
+      "method": "Native crop of the supplied photograph, locally matted along the visible shoes and sole edges. The studio backdrop and cast shadow were removed; the opaque edition uses a flat matte and the outlined edition adds a smooth white contour. No generated or enlarged imagery.",
+      "limits": "One three-quarter product view of both black lace-up low tops, retaining the pale markings and visible soles. The white border is display treatment only. The review assesses clean footwear presentation, not literal pressing or owner approval. Size, material and price were not inferred.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/black-sneakers-v1/black-sneakers-opaque.webp",
+          "sha256": "1c3e886347bedf7c173cae61ece12e37e5084578f0cf6b74b4de8cb56ec4f5d2",
+          "width": 440,
+          "height": 330
+        },
+        "transparent": {
+          "path": "editorial/garments/black-sneakers-v1/black-sneakers-transparent.webp",
+          "sha256": "2f5762a753f732807b39c5c4eb5aa18fa54836d928f97910d437274088b206d3",
+          "width": 440,
+          "height": 330
+        },
+        "outlined": {
+          "path": "editorial/garments/black-sneakers-v1/black-sneakers-outlined.webp",
+          "sha256": "0b68b8791437dc4d65a45956c22e8b3a95e321ddae6b0d50ab66ab3a3db51831",
+          "width": 440,
+          "height": 330
+        }
+      },
+      "inputReference": {
+        "kind": "Owner-supplied footwear reference, processed locally",
+        "sha256": "fb7171b5635918887f89be0d204c024a3ec5bbf3dc3c3ffe0108b3f38d1516aa",
+        "width": 695,
+        "height": 579
+      }
+    },
+    {
+      "id": "dark-grey-sneakers",
+      "name": "Dark grey sneakers",
+      "revision": "dark-grey-sneakers-v1",
+      "layout": "pair in three-quarter view",
+      "picturedQuantity": 2,
+      "inputReference": {
+        "kind": "Exact owner-supplied photograph; local extraction only, original not included.",
+        "sha256": "8a4b5689121264394929bf89854ba76d707dd1d89f8f598eb63544daeb60222c",
+        "width": 695,
+        "height": 579
+      },
+      "crop": {
+        "left": 135,
+        "top": 150,
+        "right": 559,
+        "bottom": 430
+      },
+      "method": "Native-pixel cutout of the supplied pair. The two outsole edges were traced independently of the cast shadows. Only fractional matte-edge pixels were decontaminated; fully opaque shoe RGB is unchanged. The opaque edition is composited on a flat neutral field; transparent and sticker editions use true alpha with no cast shadow.",
+      "observed": "Both dark-grey low tops, their grey laces, toe perforations, original overlap and visible outsole edges are preserved.",
+      "limits": "Only the photographed view is supplied; obscured surfaces were not reconstructed. The white contour is presentation, not shoe trim.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/dark-grey-sneakers-v1/dark-grey-sneakers-opaque.webp",
+          "sha256": "9533a45e150dfb8c31acc4988c8f0e6a1907348a4eca458c91ffeddb0a9b98da",
+          "width": 424,
+          "height": 280
+        },
+        "transparent": {
+          "path": "editorial/garments/dark-grey-sneakers-v1/dark-grey-sneakers-transparent.webp",
+          "sha256": "deec11067bae05f666ec14cbac37a5462518cf013dd1b6d48d0ae0787c7eba3b",
+          "width": 424,
+          "height": 280
+        },
+        "outlined": {
+          "path": "editorial/garments/dark-grey-sneakers-v1/dark-grey-sneakers-outlined.webp",
+          "sha256": "1fb0056f809a9b14f6bbcb91f774a76e2cb367a8d4187ab7109d03c2d2beb7a8",
+          "width": 424,
+          "height": 280
+        }
+      }
+    },
+    {
+      "id": "white-sneakers",
+      "revision": "white-sneakers-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "sha256": "a784d0d2f817830ed2c21b5591203bd5c7e08e845a89b0cd09ea8db93d6e3d86",
+        "width": 695,
+        "height": 579
+      },
+      "method": "Manual silhouette trace from the exact attachment, cropped at (119, 133, 575, 447) without resampling. The antialiased mask excludes the backdrop and cast shadow and preserves the source shoe RGB in all fully opaque pixels. The opaque edition adds a neutral matte; the outlined edition places a smooth white contour beneath the cutout. All three are lossless WebP.",
+      "limits": "Footwear reference: one front three-quarter view of the white low-top pair. Occluded surfaces and the undersides are not reconstructed. Size, materials and fit are unknown; the white sticker edge is presentation, not part of the shoes.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/white-sneakers-v1/white-sneakers-opaque.webp",
+          "sha256": "36b1559f7289660c86081765ef093b409815482a96794fb5151ba52b297602de",
+          "width": 456,
+          "height": 314
+        },
+        "transparent": {
+          "path": "editorial/garments/white-sneakers-v1/white-sneakers-transparent.webp",
+          "sha256": "8a350b324df0c48193d8429ccfe1a78abc0cbbe64312235d35bddbb3b526fc20",
+          "width": 456,
+          "height": 314
+        },
+        "outlined": {
+          "path": "editorial/garments/white-sneakers-v1/white-sneakers-outlined.webp",
+          "sha256": "112f6a7c8e9d0f26b78412a185185b125962542a78035d4a74d78f52aceaa85f",
+          "width": 456,
+          "height": 314
+        }
+      }
+    },
+    {
+      "id": "white-grey-mid-top-sneakers",
+      "name": "White and grey mid-top sneakers",
+      "revision": "white-grey-mid-top-sneakers-v1",
+      "layout": "paired",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied photograph of the full sneaker pair; local extraction only.",
+        "sha256": "bc30e381a2820720b29a1999ed3f7fae069ce3d2abcc79f65cdeaa56b15e1143",
+        "width": 695,
+        "height": 579
+      },
+      "observedDetails": "Two white lace-up mid tops with grey panels, small original lettered patches, padded collars and thick grooved soles.",
+      "method": "Native-pixel photographic extraction using a hand-guided, antialiased contour separating the pale uppers and both soles from the studio background and cast shadows. Source RGB is unchanged inside the matte; only fractional edge pixels are colour-cleaned. The opaque edition uses a flat warm-neutral backing and the outlined edition adds a soft-edged white exterior sticker rim. Lossless encodes; no generation, repainting, resampling, or reconstructed shoe parts.",
+      "limits": "One pair in the original overlapping view; hidden parts are not reconstructed. Reference colour and construction are illustrative and do not establish size, material, fit or authenticity.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/white-grey-mid-top-sneakers-v1/white-grey-mid-top-sneakers-opaque.webp",
+          "sha256": "c0b8c35ac2f302d730e0ad60cc3b0127b15190293d697716437ada37a1e42234",
+          "width": 432,
+          "height": 576
+        },
+        "transparent": {
+          "path": "editorial/garments/white-grey-mid-top-sneakers-v1/white-grey-mid-top-sneakers-transparent.webp",
+          "sha256": "5775ec9594ee8389146df1936ceef0aab04b938a4cb441db586edde6e4ce2f03",
+          "width": 432,
+          "height": 576
+        },
+        "outlined": {
+          "path": "editorial/garments/white-grey-mid-top-sneakers-v1/white-grey-mid-top-sneakers-outlined.webp",
+          "sha256": "cbd8e5138113db5759dbe8e372a6f4a88db97a73e4316bfcedf9d34381d4ff19",
+          "width": 432,
+          "height": 576
+        }
+      }
+    },
+    {
+      "id": "black-chunky-sneakers",
+      "name": "Black Chunky Sneakers",
+      "revision": "black-chunky-sneakers-v1",
+      "layout": "angled-left-frontal-right",
+      "sourceGeometry": [
+        579,
+        579
+      ],
+      "canvasOffset": [
+        10,
+        81
+      ],
+      "method": "Local, hand-traced alpha mattes from the supplied worn photograph, with eightfold mask supersampling only. Both sneakers stay in their original positions relative to each other at 1:1 source scale. The opaque edition uses a neutral studio backing; the transparent edition has no backing; the outlined edition adds a separate round anti-aliased white contour and keeps the enclosed lace openings transparent. All WebPs are lossless.",
+      "limits": "A cutout of the visible shoes, not a fully unobstructed product photograph. Original laces, visible tongue markings, mesh, seam highlights and sculpted outsoles are retained. The rear and inside collar areas hidden by socks are absent; no collar closures, fill, alternate views, material, size or fit were inferred. At soft contacts the matte follows the visible side of the boundary. The sticker contour is presentation, not shoe construction. This is a local visual and draft raster pass, not owner approval or verified site registration.",
+      "edgeFinish": {
+        "method": "Only visible matte-fringe RGB is eligible for nearest retained same-shoe pixels. For the sole edge in the spill window, warm mixed pixels are excluded as donors; the replacement uses another intact nearby sole pixel within the same distance cap. No finishing extends the shoe matte into hidden areas.",
+        "coordinates": "Zero-based source image pixels in [left, top, right, bottom) order. Donor offsets are Euclidean distances at native source scale. Contact windows overlap and are not additive.",
+        "maximumDonorDistanceSourcePixels": 2.2361,
+        "visibleAlphaBounds": {
+          "angled": [
+            30,
+            94,
+            338,
+            500
+          ],
+          "frontal": [
+            351,
+            143,
+            550,
+            543
+          ]
+        },
+        "rgbChanges": {
+          "angled": {
+            "bounds": [
+              30,
+              94,
+              338,
+              500
+            ],
+            "pixels": 3114
+          },
+          "frontal": {
+            "bounds": [
+              351,
+              146,
+              550,
+              543
+            ],
+            "pixels": 2680
+          },
+          "angledTongueAndSock": {
+            "window": [
+              63,
+              115,
+              182,
+              188
+            ],
+            "bounds": [
+              63,
+              115,
+              181,
+              185
+            ],
+            "pixels": 377
+          },
+          "frontalTongueAndSock": {
+            "window": [
+              363,
+              141,
+              501,
+              201
+            ],
+            "bounds": [
+              363,
+              146,
+              501,
+              201
+            ],
+            "pixels": 579
+          },
+          "frontalSoleAndMagazine": {
+            "window": [
+              380,
+              353,
+              552,
+              545
+            ],
+            "bounds": [
+              380,
+              353,
+              550,
+              543
+            ],
+            "pixels": 839
+          },
+          "frontalSoleSpillWindow": {
+            "window": [
+              430,
+              515,
+              522,
+              545
+            ],
+            "bounds": [
+              430,
+              515,
+              521,
+              543
+            ],
+            "pixels": 208
+          }
+        }
+      },
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/black-chunky-sneakers-v1/black-chunky-sneakers-opaque.webp",
+          "sha256": "2af8ccd48ef830df8db79021408cac5d3b813d8f74c507efeb866b42f9076bfb",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/black-chunky-sneakers-v1/black-chunky-sneakers-transparent.webp",
+          "sha256": "d97f51a55988e4d13e730f2f95363c72e08f56c6c76aaab87275390a59ccfbcd",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/black-chunky-sneakers-v1/black-chunky-sneakers-outlined.webp",
+          "sha256": "42217994805acdcaa6b45c579ab1db96160c7da58468e9129d776cff68ca74b8",
+          "width": 600,
+          "height": 800
+        }
+      },
+      "inputReference": {
+        "kind": "Owner-supplied footwear reference, processed locally",
+        "sha256": "72c7ec8e39c492a4a98c3921b6f4fc8e6755f60a9eba31f405ed25b4d7d9204b",
+        "width": 579,
+        "height": 579
+      }
+    },
+    {
+      "id": "beige-chunky-sneakers",
+      "revision": "beige-chunky-sneakers-v1",
+      "layout": "pair-as-photographed",
+      "ownerSupplied": true,
+      "crop": {
+        "left": 0,
+        "top": 0,
+        "right": 579,
+        "bottom": 579
+      },
+      "method": "Manual subpixel matte from the supplied picture with the original pair and relative positions intact, centered unscaled on a 600x800 canvas. Cardboard, studio background and cast shadows were removed. The opaque edition uses a flat warm-neutral matte; the outlined edition adds a rounded white contour with no drop shadow. Fully opaque shoe pixels are unchanged.",
+      "limits": "One supplied product view only. Both beige lace-up sneakers retain the original lacing, pulls, stitching and embossed soles, including the foreground tongue and pull in front of the rear sole. Hidden areas are not reconstructed. Exact colour, fibre, size and fit are not established.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/beige-chunky-sneakers-v1/beige-chunky-sneakers-opaque.webp",
+          "sha256": "982dcd489bfe6c63d320605a9f6ca164c3d81219a8b371bf181f512778a56803",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "editorial/garments/beige-chunky-sneakers-v1/beige-chunky-sneakers-transparent.webp",
+          "sha256": "183e361eb7e71c2b9de99d59e57f9370f24522239f68db9cf957a8a53039ba97",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "editorial/garments/beige-chunky-sneakers-v1/beige-chunky-sneakers-outlined.webp",
+          "sha256": "fd3f130e4a0baf56d9976228c53eb17f2d4e2768e3ab18b403ed094a022cae04",
+          "width": 600,
+          "height": 800
+        }
+      },
+      "inputReference": {
+        "kind": "Owner-supplied footwear reference, processed locally",
+        "sha256": "6c2d8cc07e345e0073e1dc2a3d6635928e81dbdc550ba043f5d5ae64a991ec52",
+        "width": 579,
+        "height": 579
+      }
+    },
+    {
+      "id": "black-glitter-mojari",
+      "name": "Black Glitter Mojari",
+      "revision": "black-glitter-mojari-v1",
+      "layout": "single three-quarter view",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied PNG showing one shoe",
+        "sha256": "1a1f8a4798de0fdb0c8d663aaa39c998cc1160ab1d675011bf02daafd6001330",
+        "width": 695,
+        "height": 580
+      },
+      "sourceToOutputOffset": [
+        -122,
+        10
+      ],
+      "observedDetails": "One black traditional slip-on with tonal sequin patterns, bright reflected glints, tan lining with visible stitching, dark sole, and a distinct low heel.",
+      "sourceEdition": {
+        "path": "editorial/garments/black-glitter-mojari-v1/black-glitter-mojari-transparent.webp",
+        "sha256": "e44db04374df3b9e5632adad05c3b7e11887a63465c961c0e8d56b4176f1fdad",
+        "width": 450,
+        "height": 600,
+        "method": "Owner-supplied shoe isolated at 1:1 pixel scale and centered without resampling."
+      },
+      "method": "Removed the original backdrop and cast shadow. Every fully opaque shoe pixel is unchanged; only the silhouette fringe was matted. No denoising, grain smoothing or relighting. Flat warm-neutral backing for opaque, true alpha for transparent, and a white antialiased edge with no drop shadow for outlined. Three lossless still WebPs.",
+      "limits": "One owned pair, represented by the single shoe in the supplied view. No duplication, mirroring, second view, or invented shoe. Material composition and size are not established. The review concerns the clean pictured shoe as supplied, not any pressing or reshaping treatment.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/black-glitter-mojari-v1/black-glitter-mojari-opaque.webp",
+          "sha256": "abf31d91c8034ae09e4a7fa2bf00c825fb38075274b8834e14ea66776865d61a",
+          "width": 450,
+          "height": 600
+        },
+        "transparent": {
+          "path": "editorial/garments/black-glitter-mojari-v1/black-glitter-mojari-transparent.webp",
+          "sha256": "e44db04374df3b9e5632adad05c3b7e11887a63465c961c0e8d56b4176f1fdad",
+          "width": 450,
+          "height": 600
+        },
+        "outlined": {
+          "path": "editorial/garments/black-glitter-mojari-v1/black-glitter-mojari-outlined.webp",
+          "sha256": "727bd60280f8d0ffdcf5c9eb03331731b315a6f1758ee985057907c21faa8c16",
+          "width": 450,
+          "height": 600
+        }
+      }
+    },
+    {
+      "id": "beige-glitter-mojari",
+      "name": "Beige glitter mojari",
+      "revision": "beige-glitter-mojari-v1",
+      "layout": "single-three-quarter-view",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied single-shoe image",
+        "sha256": "fb552a2f089bd37b010ea2f50511ede6eca108165099b07cbe8c72d160434d18",
+        "width": 694,
+        "height": 579,
+        "workingCropBox": [
+          137,
+          10,
+          557,
+          570
+        ]
+      },
+      "sourceToOutputOffset": [
+        -137,
+        -10
+      ],
+      "observedDetails": "Beige stitched upper with reflective sequins, contrasting tan lining, and a dark sole and low heel.",
+      "method": "Traced the silhouette locally at 1:1 source scale and cleaned only its matte fringe, excluding the beige backdrop and cast shadow. Lossless WebP editions use a flat neutral backing, true transparency, or true transparency with a smooth white contour. No generative edits, resampling of shoe details, or duplicated shoe.",
+      "limits": "One shoe view represents one owner-confirmed pair. The white edge is presentation, not piping. No alternate view, exact material, measurements or fit is established.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/beige-glitter-mojari-v1/beige-glitter-mojari-opaque.webp",
+          "sha256": "369393f6d368ccff8e2c48879203d51e88a48c57f5d5a72ed93f3ea5b51f5d2b",
+          "width": 420,
+          "height": 560
+        },
+        "transparent": {
+          "path": "editorial/garments/beige-glitter-mojari-v1/beige-glitter-mojari-transparent.webp",
+          "sha256": "e48cb5a3012fda2e74da85d5b12e069c86f80cfcdee86dda2d5d0bd8743fa616",
+          "width": 420,
+          "height": 560
+        },
+        "outlined": {
+          "path": "editorial/garments/beige-glitter-mojari-v1/beige-glitter-mojari-outlined.webp",
+          "sha256": "d79267667317c682dd94bc56c8d013dfed6825aa7900f8e3a19f769b4d449a0e",
+          "width": 420,
+          "height": 560
+        }
+      }
+    },
+    {
+      "id": "beige-leaf-green-mid-top-sneakers",
+      "revision": "beige-leaf-green-mid-top-sneakers-v1",
+      "layout": "One pair in an overlapping front three-quarter view",
+      "depiction": "Two beige and leaf-green mid-top lace-up sneakers. Cream laces, stitched brown side panels, perforated toe boxes, visible tongue and side markings, heel pull loops and pale soles with the pictured brown tread accents.",
+      "inputReference": {
+        "kind": "Owner-supplied footwear product reference PNG",
+        "sha256": "44bd51e334a5eedba9d8ef6c6f50d56e962282a27468bfe5be1e792296d7faba",
+        "width": 695,
+        "height": 579,
+        "cropBox": [
+          146,
+          142,
+          546,
+          438
+        ]
+      },
+      "method": "Manual source-aligned silhouette with a feathered boundary, placed without resampling in a 450x600 frame. Retained foreground RGB matches the supplied raster. Removed the original backdrop and cast shadow. Opaque uses a flat neutral matte; transparent uses true alpha; outlined adds a smooth white exterior rim without a new shadow. All three are still lossless WebPs. Reviewed the exact outlined decode at native and card scale against light and dark backings.",
+      "limits": "One pair. The original overlap and the visible markings are retained as pictured, not reconstructed or interpreted as a verified brand. Size, materials and fit are unknown. The visual attestation is for clean structured footwear presentation, not physical pressing or owner approval.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-opaque.webp",
+          "sha256": "80d43cbc980f8c6b3059b9dfa4ef365e7493f1574f3bac14b1cf1731a2a13bb7",
+          "width": 450,
+          "height": 600
+        },
+        "transparent": {
+          "path": "editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-transparent.webp",
+          "sha256": "52dbe5215c8cddcf74b8752704c177a6aeab0d5028c13e2ee78f753b598e274c",
+          "width": 450,
+          "height": 600
+        },
+        "outlined": {
+          "path": "editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-outlined.webp",
+          "sha256": "cd3e5f11cf5920272459c14b8ebe7f43969818e56e14a06f1a8caa35c7460fbb",
+          "width": 450,
+          "height": 600
+        }
+      }
     }
   ]
 }

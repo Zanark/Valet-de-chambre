@@ -5,6 +5,19 @@ Milestone:147 completes exact6fa136c/Website51679500674/actual Pages8831842191 w
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 229_BEIGE_LEAF_GREEN_MID_TOP_SNEAKERS.todo - DONE: one independently reviewed Footwear pair.
+- 228_BEIGE_GLITTER_MOJARI.todo - DONE: one independently reviewed Footwear pair.
+- 227_BLACK_GLITTER_MOJARI.todo - DONE: one independently reviewed Footwear pair.
+- 226_WHITE_MID_TOP_SNEAKERS.todo - NOT_STARTED: The supplied attachment is byte-identical to the Beige chunky sneakers attachment and does not show the named design.
+- 225_BEIGE_CHUNKY_SNEAKERS.todo - DONE: one independently reviewed Footwear pair.
+- 224_BLACK_CHUNKY_SNEAKERS.todo - DONE: one independently reviewed Footwear pair.
+- 223_WHITE_GREY_MID_TOP_SNEAKERS.todo - DONE: one independently reviewed Footwear pair.
+- 222_WHITE_SNEAKERS.todo - DONE: one independently reviewed Footwear pair.
+- 221_DARK_GREY_SNEAKERS.todo - DONE: one independently reviewed Footwear pair.
+- 220_BLACK_SNEAKERS.todo - DONE: one independently reviewed Footwear pair.
+- 219_BROWN_SNEAKERS.todo - DONE: one independently reviewed Footwear pair.
+- 218_FOOTWEAR_INVENTORY_SECTION.todo - DONE: separate Footwear inventory, excluded from every outfit role.
+- 197_COLLECTION_PREVIEW_DENSITY.todo - DONE: owner-approved wider Pieces rail and compact preview controls, qualified on current inventory in a separate source-only release.
 - 217_BLACK_RIBBED_CREW_SOCKS.todo - DONE: one plain black ribbed pair verified in Others.
 - 215_BLACK_SIDE_STRIPE_ATHLETIC_JOGGERS.todo - DONE: one separate white-panel jogger verified in Athletic.
 - 214_BLACK_BATMAN_ATHLETIC_TEE.todo - DONE: the Batman tee stays inventory-only in Athletic.
@@ -24,7 +37,6 @@ Tasks:
 - 200_INVENTORY_BELTS_AND_SUPPORT.todo - DONE: six Others belts and one Athletic back support, with owner-supplied prices and verified local images.
 - 199_FULL_LENGTH_SOCKS_IN_OTHERS.todo - DONE: the original fourteen full-length designs account for seventeen pairs; plain White crew and black and grey Jockey have two each.
 - 198_ANKLE_SOCKS_IN_OTHERS.todo - DONE: eight ankle-sock designs and ten pairs; Black Adidas has three. Regular localhost verified separately from the layout review.
-- 197_COLLECTION_PREVIEW_DENSITY.todo - DONE: owner-approved wider Pieces rail and compact preview controls, qualified on current inventory in a separate source-only release.
 - 196_YELLOW_FLORAL_BANDANA.todo - DONE: one separate yellow floral card with quantity three; the black card has five and keeps its original image.
 - 195_OTHERS_CASUAL_SHORTS.todo - DONE: one each of Navy Adidas, Lilac relaxed and White waffle texture shorts in Others, verified on localhost.
 - 194_MAROON_COTTON_VEST.todo - DONE: one qualified maroon sleeveless vest under Others; no outfit eligibility or new price.

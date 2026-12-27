@@ -194,6 +194,17 @@ panels on the joggers in TODO215 are fabric bounded by dark outer piping,
 not holes for the background. Their opaque companion composites the
 same cutout over a neutral ground rather than keeping the studio shadow.
 
+Footwear follows the same raster and exact visual-review gate. For a shoe,
+the pressed-presentation criterion means clean product-only presentation with
+the pictured construction and surface intact, not that footwear was ironed.
+Remove studio shadows at the visible outsole edge without erasing seams,
+lace openings or dark portions of the sole. The black chunky cutout keeps
+what can be seen in the worn photo rather than inventing the concealed
+collar; the beige chunky shoes retain their original overlap without the
+display box. Each glitter mojari uses the one supplied shoe to depict an
+owned pair without drawing or duplicating the other shoe. The unmatched
+White mid-top reference is recorded in TODO226, not reused from Beige chunky.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

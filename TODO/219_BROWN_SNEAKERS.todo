@@ -1,0 +1,19 @@
+# Add Brown sneakers to Footwear
+
+Status: DONE
+Milestone: One separate owned pair of Brown sneakers in the Footwear section.
+Dependencies: TODO218 and a matching product reference with reviewed raster editions.
+Purpose: Record this owner-named design without creating any styling combinations.
+Tasks:
+- [x] Record the owner's named Footwear design and evaluate its supplied reference.
+- [x] Bind a reviewed garment-only cutout to the exact design and source.
+- [x] Verify the actual card in Footwear on localhost.
+Acceptance criteria:
+- One owned pair, one card, no multiple-quantity badge and no inferred size, price, materials or shopping link.
+- Verify the actual matching source before registering images; never substitute a different design.
+- Keep the product out of All pieces, outfit selection, previews, boards, ratings, Fashion Scoring and recommendations.
+Completion evidence: The exact reviewed outline hash matched the desktop and phone localhost card. Both associated companion editions remain traceable to the supplied source.
+Completion log:
+- 2026-12-27 - The owner listed this as a separate Footwear design.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/216

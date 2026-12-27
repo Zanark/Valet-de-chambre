@@ -1,5 +1,23 @@
 # Source and claim register
 
+S289 is the Collection desk layout review in TODO197. `src/main.ts` reads the
+active photo or canvas ratio, and the desktop Collection rules in
+`src/editorial-ui.css` share the remaining width with The pieces.
+`tests/browser/collection-preview-layout.spec.ts` verifies the actual media
+and its controls in disposable Edge. The sampled wide template uses the
+black half sleeve, Olive ribbed shacket and Brown straight-fit jeans.
+Measurements are from the separate local review. The owner's later explicit
+approval applies to this layout; neither measurement nor approval verifies
+a deployment.
+
+S310 records the owner's inventory-only Footwear section in TODO218-229.
+`src/inventory-category.ts`, `src/wardrobe.ts` and `src/collection-filters.ts`
+separate owned pairs, product categories and styling eligibility. The
+independent source/outline matches cover eight sneakers and two mojari.
+The White mid-top attachment duplicates the Beige chunky pixels; TODO226
+does not reuse that raster. The one pictured shoe in each mojari reference
+does not change the unit of ownership.
+
 S309 ties the plain Black ribbed crew pair to TODO217. Two actual socks
 were extracted from a dark background with their folded cuffs and knit
 left intact. The dark source does not establish fibre, size or brand.
@@ -103,16 +121,6 @@ S290 records the ankle-sock pair counts in Others. `src/wardrobe.ts`,
 ten physical pairs and one visible badge distinct. The sock cards and their
 prices are inventory data, not an outfit input. See TODO198 and the
 inventory-only tests.
-
-S289 is the Collection desk layout review in TODO197. `src/main.ts` reads the
-active photo or canvas ratio, and the desktop Collection rules in
-`src/editorial-ui.css` share the remaining width with The pieces.
-`tests/browser/collection-preview-layout.spec.ts` verifies the actual media
-and its controls in disposable Edge. The sampled wide template uses the
-black half sleeve, Olive ribbed shacket and Brown straight-fit jeans.
-Measurements are from the separate local review. The owner's later explicit
-approval applies to this layout; neither measurement nor approval verifies
-a deployment.
 
 S288 records the three one-copy Others shorts and the separate Yellow floral
 bandana in Athletic. `src/wardrobe.ts` and `src/collection-filters.ts` classify

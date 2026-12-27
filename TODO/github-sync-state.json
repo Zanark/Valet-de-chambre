@@ -1491,6 +1491,90 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVcwkE",
       "bodyHash": "60ad4d9a6a740a1895fd1bf79c39b803c3d11b68e29dae44b17dbb6e3a4058ae",
       "status": "Done"
+    },
+    "218_FOOTWEAR_INVENTORY_SECTION.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/215",
+      "number": 215,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1Uo",
+      "bodyHash": "08b83dbd8f121c89e92eec900c7e21fbf7eb24e90400460f09a63002d5e815cc",
+      "status": "Done"
+    },
+    "219_BROWN_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/216",
+      "number": 216,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1Xs",
+      "bodyHash": "ad7c363200056f941a0c0da23a7468d8388602efd0c4319efaae1e1c902880b1",
+      "status": "Done"
+    },
+    "220_BLACK_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/217",
+      "number": 217,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1aE",
+      "bodyHash": "d636b9cedc1e8f70403e3ea9c226e32c3fee5aa271d4517d2ca39fadd80b26a6",
+      "status": "Done"
+    },
+    "221_DARK_GREY_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/218",
+      "number": 218,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1dw",
+      "bodyHash": "e21f70b4631d655d4e0004e24fc1b7c4eaef9235c0aa80f7c0a4394d99e0278a",
+      "status": "Done"
+    },
+    "222_WHITE_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/219",
+      "number": 219,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1gQ",
+      "bodyHash": "8291e043d709eb8acca8f77b52ff14452f240f082757d21b9f620dfde4fc7e9e",
+      "status": "Done"
+    },
+    "223_WHITE_GREY_MID_TOP_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/220",
+      "number": 220,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1jA",
+      "bodyHash": "79c119c494660a283b7ec2e8c3fcc70759ce5a2251ac8e9b7a51c91db68c99a5",
+      "status": "Done"
+    },
+    "224_BLACK_CHUNKY_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/221",
+      "number": 221,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1m4",
+      "bodyHash": "e62afa289bd9541ca20cef728dc150dcc7f412338d4a2262a0b3f2b72811cf7e",
+      "status": "Done"
+    },
+    "225_BEIGE_CHUNKY_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/222",
+      "number": 222,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1qk",
+      "bodyHash": "2db6c7ee3907da14e732e5407f1021160552881ba9b3fcba4e436706d8b2243f",
+      "status": "Done"
+    },
+    "226_WHITE_MID_TOP_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/223",
+      "number": 223,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1tA",
+      "bodyHash": "037f9dee74ee687772ba211c4d86c6750e2d029ec984dcdb589bc46026d65910",
+      "status": "Todo"
+    },
+    "227_BLACK_GLITTER_MOJARI.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/224",
+      "number": 224,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1vA",
+      "bodyHash": "456fbaaf8983404cf0850a1e8fc5a66f114ce162f0bf2d0603bac4f6cdcef072",
+      "status": "Done"
+    },
+    "228_BEIGE_GLITTER_MOJARI.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/225",
+      "number": 225,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1xA",
+      "bodyHash": "ade0cc95859b76aeb74ec9a737dd9f944b3e9aff0938f42e38c832b6da8faefe",
+      "status": "Done"
+    },
+    "229_BEIGE_LEAF_GREEN_MID_TOP_SNEAKERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/226",
+      "number": 226,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1zc",
+      "bodyHash": "a4e0daad73338e8e0681943299d5434b7e390ff9458c33ef9fbd674a6976067a",
+      "status": "Done"
     }
   },
   "project": {

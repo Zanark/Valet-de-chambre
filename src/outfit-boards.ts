@@ -1,7 +1,7 @@
 import { editorialAsset } from './editorial-assets';
 import { garmentImageName, garmentPhotoDescription } from './garment-art';
 import { outfitImageCoverage } from './outfit-image-coverage';
-import { getGarment, outfitGarmentIds, outfitTuck, validOutfit, type Outfit } from './wardrobe';
+import { getGarment, outfitGarmentIds, outfitTuck, outfitUsesInventoryOnlyPiece, validOutfit, type Outfit } from './wardrobe';
 import { catalogueImageCoverage, garmentOnlyPreview, outfitCatalogue, outfitComposition, suppliedWornPreview } from './outfit-catalogue';
 import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 import { businessCasualBracesRole } from './business-casual-braces-data';
@@ -15,6 +15,7 @@ let historicalRecipesByKey: Map<string, OutfitBoardRecipe> | undefined;
 export function outfitBoardRecipes(): OutfitBoardRecipe[] { return recipes; }
 
 export function boardForOutfit(outfit: Outfit): OutfitBoardRecipe | undefined {
+  if (outfitUsesInventoryOnlyPiece(outfit)) return undefined;
   const ids = outfitGarmentIds(outfit);
   const key = `${ids.join('--')}--${outfitTuck(outfit) ?? 'layered'}`;
   const recipe = recipesByKey.get(key) ?? (historicalRecipesByKey ??=

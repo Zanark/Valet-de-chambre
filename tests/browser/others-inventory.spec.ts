@@ -76,7 +76,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
     await openPanel(page, 'wardrobe');
     const filters = page.getByRole('group', { name: 'Filter garments' }).getByRole('button');
     expect(await filters.evaluateAll(items => items.map(item => (item as HTMLButtonElement).dataset.category)))
-      .toEqual(['all', 'top', 'bottom', 'accessory', 'other', 'athletic']);
+      .toEqual(['all', 'top', 'bottom', 'accessory', 'athletic', 'footwear', 'other']);
     await expect(page.locator('#garments [data-garment-record]')).toHaveCount(0);
     const othersTab = page.getByRole('button', { name: /^Others\b/ });
     await othersTab.focus(); await page.keyboard.press('Enter');

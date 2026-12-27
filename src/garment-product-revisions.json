@@ -1907,6 +1907,126 @@
     "garments/outlined/black-side-stripe-athletic-joggers": {
       "path": "editorial/garments/black-side-stripe-athletic-joggers-v1/black-side-stripe-athletic-joggers-outlined.webp",
       "sha256": "be04632be1b1c06a71abb9803e7b46974e78041fc31b111b4b14bd26579b4cb1"
+    },
+    "garments/brown-sneakers": {
+      "path": "editorial/garments/brown-sneakers-v1/brown-sneakers-opaque.webp",
+      "sha256": "7730ecd65cb3129d04bd018385cc40aadc3b59e4f2885b6d3609a3ae7b7776a9"
+    },
+    "garments/transparent/brown-sneakers": {
+      "path": "editorial/garments/brown-sneakers-v1/brown-sneakers-transparent.webp",
+      "sha256": "ae2075b9130b91b6845dfe508cf05483e1de2daa98999a6a3eb93c96bf2099b9"
+    },
+    "garments/outlined/brown-sneakers": {
+      "path": "editorial/garments/brown-sneakers-v1/brown-sneakers-outlined.webp",
+      "sha256": "c42c30367e46beb696fc913d93b73cf515e0b048b0601222960456c3d5ec23f6"
+    },
+    "garments/black-sneakers": {
+      "path": "editorial/garments/black-sneakers-v1/black-sneakers-opaque.webp",
+      "sha256": "1c3e886347bedf7c173cae61ece12e37e5084578f0cf6b74b4de8cb56ec4f5d2"
+    },
+    "garments/transparent/black-sneakers": {
+      "path": "editorial/garments/black-sneakers-v1/black-sneakers-transparent.webp",
+      "sha256": "2f5762a753f732807b39c5c4eb5aa18fa54836d928f97910d437274088b206d3"
+    },
+    "garments/outlined/black-sneakers": {
+      "path": "editorial/garments/black-sneakers-v1/black-sneakers-outlined.webp",
+      "sha256": "0b68b8791437dc4d65a45956c22e8b3a95e321ddae6b0d50ab66ab3a3db51831"
+    },
+    "garments/dark-grey-sneakers": {
+      "path": "editorial/garments/dark-grey-sneakers-v1/dark-grey-sneakers-opaque.webp",
+      "sha256": "9533a45e150dfb8c31acc4988c8f0e6a1907348a4eca458c91ffeddb0a9b98da"
+    },
+    "garments/transparent/dark-grey-sneakers": {
+      "path": "editorial/garments/dark-grey-sneakers-v1/dark-grey-sneakers-transparent.webp",
+      "sha256": "deec11067bae05f666ec14cbac37a5462518cf013dd1b6d48d0ae0787c7eba3b"
+    },
+    "garments/outlined/dark-grey-sneakers": {
+      "path": "editorial/garments/dark-grey-sneakers-v1/dark-grey-sneakers-outlined.webp",
+      "sha256": "1fb0056f809a9b14f6bbcb91f774a76e2cb367a8d4187ab7109d03c2d2beb7a8"
+    },
+    "garments/white-sneakers": {
+      "path": "editorial/garments/white-sneakers-v1/white-sneakers-opaque.webp",
+      "sha256": "36b1559f7289660c86081765ef093b409815482a96794fb5151ba52b297602de"
+    },
+    "garments/transparent/white-sneakers": {
+      "path": "editorial/garments/white-sneakers-v1/white-sneakers-transparent.webp",
+      "sha256": "8a350b324df0c48193d8429ccfe1a78abc0cbbe64312235d35bddbb3b526fc20"
+    },
+    "garments/outlined/white-sneakers": {
+      "path": "editorial/garments/white-sneakers-v1/white-sneakers-outlined.webp",
+      "sha256": "112f6a7c8e9d0f26b78412a185185b125962542a78035d4a74d78f52aceaa85f"
+    },
+    "garments/white-grey-mid-top-sneakers": {
+      "path": "editorial/garments/white-grey-mid-top-sneakers-v1/white-grey-mid-top-sneakers-opaque.webp",
+      "sha256": "c0b8c35ac2f302d730e0ad60cc3b0127b15190293d697716437ada37a1e42234"
+    },
+    "garments/transparent/white-grey-mid-top-sneakers": {
+      "path": "editorial/garments/white-grey-mid-top-sneakers-v1/white-grey-mid-top-sneakers-transparent.webp",
+      "sha256": "5775ec9594ee8389146df1936ceef0aab04b938a4cb441db586edde6e4ce2f03"
+    },
+    "garments/outlined/white-grey-mid-top-sneakers": {
+      "path": "editorial/garments/white-grey-mid-top-sneakers-v1/white-grey-mid-top-sneakers-outlined.webp",
+      "sha256": "cbd8e5138113db5759dbe8e372a6f4a88db97a73e4316bfcedf9d34381d4ff19"
+    },
+    "garments/black-chunky-sneakers": {
+      "path": "editorial/garments/black-chunky-sneakers-v1/black-chunky-sneakers-opaque.webp",
+      "sha256": "2af8ccd48ef830df8db79021408cac5d3b813d8f74c507efeb866b42f9076bfb"
+    },
+    "garments/transparent/black-chunky-sneakers": {
+      "path": "editorial/garments/black-chunky-sneakers-v1/black-chunky-sneakers-transparent.webp",
+      "sha256": "d97f51a55988e4d13e730f2f95363c72e08f56c6c76aaab87275390a59ccfbcd"
+    },
+    "garments/outlined/black-chunky-sneakers": {
+      "path": "editorial/garments/black-chunky-sneakers-v1/black-chunky-sneakers-outlined.webp",
+      "sha256": "42217994805acdcaa6b45c579ab1db96160c7da58468e9129d776cff68ca74b8"
+    },
+    "garments/beige-chunky-sneakers": {
+      "path": "editorial/garments/beige-chunky-sneakers-v1/beige-chunky-sneakers-opaque.webp",
+      "sha256": "982dcd489bfe6c63d320605a9f6ca164c3d81219a8b371bf181f512778a56803"
+    },
+    "garments/transparent/beige-chunky-sneakers": {
+      "path": "editorial/garments/beige-chunky-sneakers-v1/beige-chunky-sneakers-transparent.webp",
+      "sha256": "183e361eb7e71c2b9de99d59e57f9370f24522239f68db9cf957a8a53039ba97"
+    },
+    "garments/outlined/beige-chunky-sneakers": {
+      "path": "editorial/garments/beige-chunky-sneakers-v1/beige-chunky-sneakers-outlined.webp",
+      "sha256": "fd3f130e4a0baf56d9976228c53eb17f2d4e2768e3ab18b403ed094a022cae04"
+    },
+    "garments/black-glitter-mojari": {
+      "path": "editorial/garments/black-glitter-mojari-v1/black-glitter-mojari-opaque.webp",
+      "sha256": "abf31d91c8034ae09e4a7fa2bf00c825fb38075274b8834e14ea66776865d61a"
+    },
+    "garments/transparent/black-glitter-mojari": {
+      "path": "editorial/garments/black-glitter-mojari-v1/black-glitter-mojari-transparent.webp",
+      "sha256": "e44db04374df3b9e5632adad05c3b7e11887a63465c961c0e8d56b4176f1fdad"
+    },
+    "garments/outlined/black-glitter-mojari": {
+      "path": "editorial/garments/black-glitter-mojari-v1/black-glitter-mojari-outlined.webp",
+      "sha256": "727bd60280f8d0ffdcf5c9eb03331731b315a6f1758ee985057907c21faa8c16"
+    },
+    "garments/beige-glitter-mojari": {
+      "path": "editorial/garments/beige-glitter-mojari-v1/beige-glitter-mojari-opaque.webp",
+      "sha256": "369393f6d368ccff8e2c48879203d51e88a48c57f5d5a72ed93f3ea5b51f5d2b"
+    },
+    "garments/transparent/beige-glitter-mojari": {
+      "path": "editorial/garments/beige-glitter-mojari-v1/beige-glitter-mojari-transparent.webp",
+      "sha256": "e48cb5a3012fda2e74da85d5b12e069c86f80cfcdee86dda2d5d0bd8743fa616"
+    },
+    "garments/outlined/beige-glitter-mojari": {
+      "path": "editorial/garments/beige-glitter-mojari-v1/beige-glitter-mojari-outlined.webp",
+      "sha256": "d79267667317c682dd94bc56c8d013dfed6825aa7900f8e3a19f769b4d449a0e"
+    },
+    "garments/beige-leaf-green-mid-top-sneakers": {
+      "path": "editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-opaque.webp",
+      "sha256": "80d43cbc980f8c6b3059b9dfa4ef365e7493f1574f3bac14b1cf1731a2a13bb7"
+    },
+    "garments/transparent/beige-leaf-green-mid-top-sneakers": {
+      "path": "editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-transparent.webp",
+      "sha256": "52dbe5215c8cddcf74b8752704c177a6aeab0d5028c13e2ee78f753b598e274c"
+    },
+    "garments/outlined/beige-leaf-green-mid-top-sneakers": {
+      "path": "editorial/garments/beige-leaf-green-mid-top-sneakers-v1/beige-leaf-green-mid-top-sneakers-outlined.webp",
+      "sha256": "cd3e5f11cf5920272459c14b8ebe7f43969818e56e14a06f1a8caa35c7460fbb"
     }
   },
   "receipts": [
