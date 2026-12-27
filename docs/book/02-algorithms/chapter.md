@@ -543,8 +543,9 @@ None of those counts adds a layer, model preview or score. [S290]
 The full-length set adds another distinction: when the supplied photo shows
 only one sock, the card repeats it to show a pair. The owner records one
 pair of black crew socks separately from three pairs of black ankle socks.
-The same olive ribbed crew design in two references adds to its count, not
-the number of cards. [S291]
+The number of reference images does not establish how many pairs are
+owned: olive appeared in two references, but the owner confirmed one
+pair. Black and grey Jockey each have two pairs on their own card. [S291]
 
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?

@@ -28,7 +28,7 @@ const socks = [
 ] as const;
 const crewSocks = [
   ['grey-striped-crew-socks', 1], ['white-crew-socks', 1], ['navy-ribbed-crew-socks', 1], ['cream-ribbed-crew-socks', 1],
-  ['olive-ribbed-crew-socks', 2], ['black-jockey-crew-socks', 1], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 1],
+  ['olive-ribbed-crew-socks', 1], ['black-jockey-crew-socks', 2], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 2],
   ['navy-adidas-crew-socks', 1], ['off-white-adidas-crew-socks', 1], ['black-adidas-crew-socks', 1], ['brown-adidas-crew-socks', 1],
   ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
 ] as const;
@@ -140,6 +140,6 @@ describe('Inventory-only Collection', () => {
     expect(summary.groups.find(group => group.id === 'ankle-socks'))
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'full-length-socks'))
-      .toMatchObject({ owned: 15, recorded: 0, unknown: 15, totalPaise: 0 });
+      .toMatchObject({ owned: 16, recorded: 0, unknown: 16, totalPaise: 0 });
   });
 });

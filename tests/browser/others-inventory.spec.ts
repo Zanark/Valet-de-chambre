@@ -14,7 +14,7 @@ const socks = [
 ] as const;
 const crewSocks = [
   ['grey-striped-crew-socks', 1], ['white-crew-socks', 1], ['navy-ribbed-crew-socks', 1], ['cream-ribbed-crew-socks', 1],
-  ['olive-ribbed-crew-socks', 2], ['black-jockey-crew-socks', 1], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 1],
+  ['olive-ribbed-crew-socks', 1], ['black-jockey-crew-socks', 2], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 2],
   ['navy-adidas-crew-socks', 1], ['off-white-adidas-crew-socks', 1], ['black-adidas-crew-socks', 1], ['brown-adidas-crew-socks', 1],
   ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
 ] as const;
@@ -59,7 +59,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
     });
     expect(firstRow).toBe(viewport.width === 1440 ? 6 : 2);
     await expect(page.locator('#garments button')).toHaveCount(0);
-    await expect(page.locator('#garments .garment-quantity')).toHaveCount(9);
+    await expect(page.locator('#garments .garment-quantity')).toHaveCount(10);
     for (const [id, quantity] of others) {
       const card = page.locator(`[data-garment-record="${id}"]`);
       const image = card.locator('img');
@@ -129,10 +129,13 @@ for (const [id, type, tab, quantity, unit] of [
     }
     await click(page, page.locator(`[data-collection-type="${type}"]`));
     await expect(page.locator('#garments .garment-card')).toHaveCount(typeSizes.get(type) ?? 1);
-    if (id === 'black-adidas-ankle-socks' || id === 'olive-ribbed-crew-socks') {
+    if (id === 'black-adidas-ankle-socks' || id === 'black-jockey-crew-socks') {
       await page.locator('#collection-sort-label').click();
       await page.getByRole('button', { name: 'Number of pieces', exact: true }).click();
       await expect(page.locator('#garments .garment-card').first()).toHaveAttribute('data-garment-record', id);
+      if (id === 'black-jockey-crew-socks') {
+        await expect(page.locator('#garments .garment-card').nth(1)).toHaveAttribute('data-garment-record', 'grey-jockey-crew-socks');
+      }
     }
     if (id === 'yellow-floral-bandana') {
       await expect(page.locator('[data-garment-record=black-bandana] .garment-quantity')).toHaveText('5');
@@ -184,7 +187,7 @@ test('Inventory-only records cannot be chosen for boards or ratings and Spending
   await expect(page.locator('[data-spending-category=sleeveless-vests]')).toContainText(`14 owned · ${currency.format(3029)} recorded`);
   await expect(page.locator('[data-spending-category=boxer-shorts]')).toContainText('10 unknown');
   await expect(page.locator('[data-spending-category=ankle-socks]')).toContainText('10 unknown');
-  await expect(page.locator('[data-spending-category=full-length-socks]')).toContainText('15 unknown');
+  await expect(page.locator('[data-spending-category=full-length-socks]')).toContainText('16 unknown');
   await expect(page.locator('[data-spending-category=jersey-vests]')).toContainText(`6 owned · ${currency.format(1002)} recorded`);
   expect(shoppingRequests).toEqual([]);
 });

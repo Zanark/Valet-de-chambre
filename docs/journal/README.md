@@ -1,5 +1,10 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Two pictures were still one pair
+
+The owner corrected olive to one pair and black and grey Jockey to two
+each. The badges moved, not the pictures. See `vdc-counts-beat-photo-counts`.
+
 ## 27 December 2026 - The other sock was in the drawer
 
 One supplied photograph did not mean one owned sock. Three thumbnails
