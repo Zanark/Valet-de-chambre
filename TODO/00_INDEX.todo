@@ -15,6 +15,7 @@ Tasks:
 - 200_INVENTORY_BELTS_AND_SUPPORT.todo - DONE: six Others belts and one Athletic back support, with owner-supplied prices and verified local images.
 - 199_FULL_LENGTH_SOCKS_IN_OTHERS.todo - DONE: fourteen paired full-length thumbnails and sixteen owned pairs; olive has one, black and grey Jockey have two pairs each.
 - 198_ANKLE_SOCKS_IN_OTHERS.todo - DONE: eight ankle-sock designs and ten pairs; Black Adidas has three. Regular localhost verified separately from the layout review.
+- 197_COLLECTION_PREVIEW_DENSITY.todo - DONE: owner-approved wider Pieces rail and compact preview controls, qualified on current inventory in a separate source-only release.
 - 196_YELLOW_FLORAL_BANDANA.todo - DONE: one separate yellow floral card with quantity three; the black card has five and keeps its original image.
 - 195_OTHERS_CASUAL_SHORTS.todo - DONE: one each of Navy Adidas, Lilac relaxed and White waffle texture shorts in Others, verified on localhost.
 - 194_MAROON_COTTON_VEST.todo - DONE: one qualified maroon sleeveless vest under Others; no outfit eligibility or new price.

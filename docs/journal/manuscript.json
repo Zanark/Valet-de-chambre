@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v278-athletic-sportswear-inventory",
+  "edition": "v279-collection-layout-release",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T09:03:41.021+05:30",
+  "cutoff": "2026-12-27T10:18:11.067+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -58,6 +58,11 @@
       "id": "owned-ankle-sock-pairs",
       "path": "TODO/198_ANKLE_SOCKS_IN_OTHERS.todo",
       "description": "Eight exact sock panels, the owner's three-pair Adidas count and inventory-only preview checks."
+    },
+    {
+      "id": "collection-preview-layout-local",
+      "path": "TODO/197_COLLECTION_PREVIEW_DENSITY.todo",
+      "description": "Portrait and rail measurements, local preview evidence and the owner's explicit one-design approval."
     },
     {
       "id": "owned-others-casual-shorts",
@@ -3414,6 +3419,21 @@
   ],
   "entries": [
     {
+      "id": "vdc-collection-layout-approved",
+      "when": "2026-12-27T10:18:11.067+05:30",
+      "heading": "The wider rail got its own release",
+      "paragraphs": [
+        "The separate preview had done its job. The owner approved the layout from port 5191 and asked for it to be committed and pushed on its own, while the next batch of inventory waited.",
+        "That meant carrying the approved layout forward onto the current inventory, rather than publishing the older preview checkout. Keeping the review servers in place also meant the two versions could remain available without touching the owner's browser."
+      ],
+      "evidence": [
+        {"sourceId": "collection-preview-layout-local", "locator": "Owner approval and the independent source release boundary"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The owner approved the reviewed Collection preview only. Publication and hosted delivery are separate from that approval."}
+      ]
+    },
+    {
       "id": "vdc-sportswear-not-styling",
       "when": "2026-12-27T09:03:41.021+05:30",
       "heading": "The labels on the sheet did not choose the shelf",
@@ -3506,6 +3526,23 @@
       ],
       "capabilities": [
         {"state": "verified", "text": "The regular preview shows eight ankle-sock designs in Others and the distinct Black Adidas quantity of three pairs."}
+      ]
+    },
+    {
+      "id": "vdc-use-the-gutters",
+      "when": "2026-12-27T07:43:39.3973254+05:30",
+      "heading": "The empty space was not part of the picture",
+      "paragraphs": [
+        "The owner sent a screenshot with a narrow portrait floating in a wide preview column, then roughly moved the divider to show how much more room The pieces might have. The mockup showed the direction, not a request to stretch the shirt or compress the person.",
+        "The same outfit made the distinction clear. Its photo box looked wide, but the actual portrait inside it was narrower. The candidate gives part of that gutter to the rail, and after the divider moves the face and both shoes still fit. The title and rating controls stay together beneath the photograph instead of spreading beneath the old empty area.",
+        "This time a passing test was not permission to ship. The original localhost stayed in place and the new layout opened at a different local address so the owner could compare before deciding."
+      ],
+      "evidence": [
+        {"sourceId": "collection-preview-layout-local", "locator": "Matched template measurements, existing and separate localhost addresses, and four Edge cases"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The candidate is reachable on the separate local preview and passes the focused layout and controls tests."},
+        {"state": "planned", "text": "At this point, publication waits for the owner's decision about this layout."}
       ]
     },
     {

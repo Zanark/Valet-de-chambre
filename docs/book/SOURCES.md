@@ -52,6 +52,16 @@ ten physical pairs and one visible badge distinct. The sock cards and their
 prices are inventory data, not an outfit input. See TODO198 and the
 inventory-only tests.
 
+S289 is the Collection desk layout review in TODO197. `src/main.ts` reads the
+active photo or canvas ratio, and the desktop Collection rules in
+`src/editorial-ui.css` share the remaining width with The pieces.
+`tests/browser/collection-preview-layout.spec.ts` verifies the actual media
+and its controls in disposable Edge. The sampled wide template uses the
+black half sleeve, Olive ribbed shacket and Brown straight-fit jeans.
+Measurements are from the separate local review. The owner's later explicit
+approval applies to this layout; neither measurement nor approval verifies
+a deployment.
+
 S288 records the three one-copy Others shorts and the separate Yellow floral
 bandana in Athletic. `src/wardrobe.ts` and `src/collection-filters.ts` classify
 each item by the owner's requested role, not by whether it looks athletic.

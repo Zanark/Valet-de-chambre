@@ -1,0 +1,26 @@
+# Rebalance the Collection preview desk
+
+Status: DONE
+Milestone: The Pieces rail reclaims space around the desktop portrait while the outfit and its controls remain readable.
+Dependencies: The exact `089ec55` Collection review, the current `f56678974dc968d7e7de5036648f55cf56b583b9` release base and their existing photographic preview routes.
+Purpose: Use more of the desktop Collection workspace without stretching the image. Deliver the exact owner-approved layout independently of inventory changes.
+Tasks:
+- [x] Measure the original layout at representative sizes, including the pictured black half sleeve, Olive ribbed shacket and Brown straight-fit jeans.
+- [x] Reclaim space for The pieces and tighten the title, rating, score and Save footer without squeezing narrow layouts.
+- [x] Verify the original review build in disposable Edge and host it separately on localhost.
+- [x] Obtain explicit approval to commit and push this exact design. The approval is not a precedent for unrelated changes.
+- [x] Requalify the reviewed patch on current main in an isolated worktree and prepare a normal source push.
+Acceptance criteria:
+- On a wide viewport, The pieces is meaningfully wider without stretching or clipping garment or model images. The photo keeps its natural proportions and visible face and shoes.
+- The footer uses the available width beneath the portrait, with readable title text and compact, distinct rating, Fashion score and Save controls.
+- Controls, keyboard focus, native scrolling, private choices and unrelated panels retain their behavior. The outfit desk stays hidden for Others and Athletic.
+- Qualify only the reviewed layout and focused evidence. Preserve both owner listeners and all inventory. The source push is the Snapshot trigger; no deployment result is implied.
+Completion evidence: The separately hosted review at `http://127.0.0.1:5191/Valet-de-chambre/` passed the production build and four Edge tests. At 2560 x 1440 the Pieces rail grows from 400 to 660 pixels for the pictured template and from 400 to 562 for the normal editorial. Neither contained photo gets smaller at that viewport. The broader search assertion reproduced its mismatch on the unchanged review base, and the sweatshirt-export domain case hit its original deadline; neither test was changed for this layout.
+- The release worktree matched the reviewed runtime patch and focused test. `npm run build` and all four unchanged `collection-preview-layout.spec.ts` cases passed in disposable Edge against the compiled build. At 2560 x 1440 the contained template is 750 px wide with a 660 px rail; the editorial is 865 px wide with a 562 px rail.
+- Both unchanged photo and visible-failure cases passed. The existing narrow/short case hit its original deadline in the broader run and passed on its own with no test changes. Direct 320 x 568, 390 x 844 and 844 x 390 probes kept photos contained with no horizontal page overflow. At both phone widths the score opens, rating saves and keyboard Save works.
+- `npm test` passed 272 of 284 cases, including all 14 Collection filter and inventory-only checks. The other 12 exceeded their existing five-second domain test deadlines. The tests, deadlines and wardrobe data were unchanged; this is not a clean full-suite result.
+Completion log:
+- 2026-12-27 - Qualified the approved layout on exact `f56678974dc968d7e7de5036648f55cf56b583b9` without changing the existing preview worktrees, listeners, inventory or images. Scope is source delivery; Snapshot and Pages results are not part of this verification.
+- 2026-12-27 - The owner explicitly approved the port-5191 layout and asked for an independent commit and push. The original listeners are not the release qualification targets.
+- 2026-12-27 - Hosted and verified the review-only candidate while keeping the regular preview separate; no UI source was published at that point.
+- 2026-12-27 - The owner supplied a rough wider-Pieces mockup and explicitly asked to review this design on localhost before deciding whether to publish. The mockup's scaling was not part of the desired behavior.

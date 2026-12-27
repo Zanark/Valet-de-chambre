@@ -735,6 +735,21 @@
     height: 100cqh;
     align-self: start;
   }
+
+  .editorial-ui .workspace[data-panel=wardrobe] .outfit-desk:has(
+    #look-photo > .image-frame:not(.image-failed) img,
+    #look-photo > .outfit-template > canvas:not([hidden]),
+    #look-photo > .supplied-worn-preview > .image-frame:not(.image-failed) > img
+  ) {
+    /* Reserve width for the portrait at desk height, allowing room for the caption and controls. */
+    --collection-portrait-lane: calc((100cqh - 6rem) * var(--collection-photo-ratio, .75) + 1.5rem);
+    grid-template-columns: minmax(0, 1fr)
+      min(calc(100% - clamp(240px, 20vw, 400px)), max(50%, var(--collection-portrait-lane)));
+  }
+
+  .editorial-ui .workspace[data-panel=wardrobe] .cover-sheet > .studio-scene[data-subject=true] {
+    aspect-ratio: var(--collection-photo-ratio, 3 / 4);
+  }
 }
 .editorial-ui .preview-hem-control {
   display: grid;
@@ -833,6 +848,17 @@
 .editorial-ui .save-heart[aria-pressed=true] svg { fill: currentColor; }
 .editorial-ui .save-heart:hover { background: var(--glass-selected); }
 .editorial-ui .cover-caption h2 { line-height: 1.4; }
+@media (min-width: 1051px) and (min-height: 501px) {
+  .editorial-ui .workspace[data-panel=wardrobe] .cover-caption h2 {
+    font-size: clamp(18px, 4cqw, 24px);
+    line-height: 1.25;
+  }
+
+  .editorial-ui .workspace[data-panel=wardrobe] .outfit-caption :is(.fashion-score, .personal-rating) {
+    gap: 2px;
+    padding-block: 4px;
+  }
+}
 .editorial-ui .personal-rating[data-rating="1"] { background: #ffe4e8; color: #861b36; }
 .editorial-ui .personal-rating[data-rating="2"] { background: #ffead8; color: #7b350e; }
 .editorial-ui .personal-rating[data-rating="3"] { background: #fff3c4; color: #665000; }

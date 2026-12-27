@@ -2194,6 +2194,31 @@ Keep every exact piece visible and contained, not just the outer card; a
 complete outer rectangle can still conceal cropped inner images. Preserve
 private photo overrides and explicit unavailable-editorial errors.
 
+### Measure the visible portrait, not its box
+
+The Collection desk has a different constraint: one column lists the
+selected garments and the other holds a complete portrait and its controls.
+In the original wide layout, the pictured narrow template sits in an
+833 x 1111 pixel element. Its actual content is about 741 x 1111 because the
+intrinsic canvas is 534 x 800 and the photo is contained without stretching.
+The cover lane is 1083 pixels wide. Its spare space is therefore larger
+than the gap between the cover lane and the canvas element. [S289]
+
+Before moving the divider, work out which dimension limits the photograph.
+If the height is the limit, extra cover width is a gutter, not another part
+of the image. If the width is the limit, moving the divider costs real
+image area. This is why a good wide-window change is not automatically
+the right fixed split for a narrower desktop or a different photo ratio.
+
+The reviewed layout reads the active media's intrinsic ratio and reserves
+a portrait lane using the available desk height, with room for its footer
+and a minimum width for the Pieces rail. On the pictured 2560 x 1440 template,
+The pieces grows from 400 to 660 pixels while the visible portrait grows from
+about 741 to 750 pixels wide. The editorial has a wider ratio and gives up
+less of its lane. At 1440 x 900 its rail moves only a few pixels. The desktop
+Collection rule does not change the phone layout, the separate Look panel or
+the hidden outfit desk in inventory-only tabs. [S289]
+
 **Predict:** should keyboard focus outline only the search input inside its
 larger rounded label? No: that creates an inset, apparently misaligned box.
 Use the whole field's `:focus-within` outline, remove only the nested duplicate,

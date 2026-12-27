@@ -286,6 +286,23 @@ function updateWallpaper(): void {
     : view === 'random' ? document.querySelector('#random-photo img') : null);
 }
 
+function updateCollectionPhotoRatio(desk: HTMLElement, preview: HTMLElement): void {
+  const photo = preview.querySelector<HTMLImageElement | HTMLCanvasElement>(
+    ':scope > .image-frame img, .supplied-worn-preview img, .outfit-template > canvas');
+  desk.style.removeProperty('--collection-photo-ratio');
+  const setRatio = (width: number, height: number) => {
+    if (width > 0 && height > 0) desk.style.setProperty('--collection-photo-ratio', String(width / height));
+  };
+  if (photo instanceof HTMLCanvasElement) setRatio(photo.width, photo.height);
+  if (photo instanceof HTMLImageElement) {
+    setRatio(photo.naturalWidth || Number(photo.getAttribute('width')),
+      photo.naturalHeight || Number(photo.getAttribute('height')));
+    photo.addEventListener('load', () => {
+      if (photo.isConnected) setRatio(photo.naturalWidth, photo.naturalHeight);
+    }, { once: true });
+  }
+}
+
 app.addEventListener('error', (event) => {
   if (!(event.target instanceof HTMLImageElement)) return;
   const frame = event.target.closest('.image-frame');
@@ -618,22 +635,25 @@ function renderOutfit(): void {
   document.querySelector<HTMLInputElement>('#lock-piece')!.disabled = look.topId === shortSleeveReference.id;
   document.querySelector('#current-title')!.textContent = outfitEditorialTitle(look);
   document.querySelector('#look-rating')!.innerHTML = scores(look);
-  document.querySelector<HTMLElement>('.outfit-desk')!.dataset.bottom = look.bottomId;
-  document.querySelector<HTMLElement>('.outfit-desk')!.dataset.mode = mode;
-  document.querySelector<HTMLElement>('.outfit-desk')!.dataset.stylingStatus = look.status;
+  const desk = document.querySelector<HTMLElement>('.outfit-desk')!;
+  desk.dataset.bottom = look.bottomId;
+  desk.dataset.mode = mode;
+  desk.dataset.stylingStatus = look.status;
   const preview = outfitPreviewFor(look);
   const recipe = 'recipe' in preview ? preview.recipe : undefined;
   const product = garmentOnlyPreview(recipe);
-  document.querySelector('#look-photo')!.innerHTML = product && recipe ? `${outfitBoard(recipe, id => tools?.photoFor(id), true)}<span class="preview-status" role="status">Model preview unavailable</span>`
+  const photo = document.querySelector<HTMLElement>('#look-photo')!;
+  photo.innerHTML = product && recipe ? `${outfitBoard(recipe, id => tools?.photoFor(id), true)}<span class="preview-status" role="status">Model preview unavailable</span>`
     : recipe ? outfitQuickLook(recipe)
     : preview.kind === 'editorial' ? photograph(preview.image,
       `Fictional ${mode === 'layered' ? 'layered' : 'single-top'} palette study: ${outfitLabel(look)}. Not your exact garments or fit.`, 'width="600" height="800"')
     : '<span class="image-failure" role="status">No registered photographic preview for this selection. The selected garment references remain available.</span>';
+  updateCollectionPhotoRatio(desk, photo);
   updateWallpaper();
   updateStudio(document.querySelector<HTMLElement>('#look-scene')!, look);
   if (recipe) {
     document.querySelector<HTMLElement>('#look-scene')!.style.removeProperty('--studio-subject');
-    renderOutfitTemplates(document.querySelector('#look-photo')!);
+    renderOutfitTemplates(photo);
   }
   const saved = preferences.saved.some((item) => outfitKey(item) === outfitKey(look));
   const saveButton = document.querySelector<HTMLButtonElement>('#save-look')!;

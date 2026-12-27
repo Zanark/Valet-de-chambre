@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The wider rail got its own release
+
+The owner approved the separately hosted layout. It could move to current
+main on its own, without moving the next inventory batch or either review
+server. See `vdc-collection-layout-approved`.
+
 ## 27 December 2026 - The labels on the sheet did not choose the shelf
 
 Four shorts went in Others. The quarter-zips, Bewakoof joggers and neon
@@ -34,6 +40,12 @@ gets its own shelf record. See `vdc-two-socks-on-every-card`.
 The sock sheet gave each design a photograph; the owner gave Black Adidas
 its count. Eight cards show ten pairs without adding outfits. See
 `vdc-count-sock-pairs`.
+
+## 27 December 2026 - The empty space was not part of the picture
+
+The rough mockup asked for a wider Pieces rail, not a stretched photograph.
+The same outfit makes the difference visible in a separate localhost
+preview while the original stays available. See `vdc-use-the-gutters`.
 
 ## 27 December 2026 - One more black bandana
 
