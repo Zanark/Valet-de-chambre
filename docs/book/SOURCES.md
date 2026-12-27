@@ -1,5 +1,18 @@
 # Source and claim register
 
+S293 records the standalone Konoha Head Band in TODO201. `src/wardrobe.ts`
+and `src/collection-filters.ts` place the physical headwear in Others rather
+than introducing a costume accessory. The exact product receipt binds the
+supplied plate and cloth to the reviewed garment-only sticker.
+
+S291 records the full-length sock designs and fourteen distinct product
+identities in TODO199. `src/wardrobe.ts`, `src/collection-filters.ts` and
+`src/owned-garment-quantities.json` distinguish crew lengths, ankle lengths
+and identical pairs. The olive ribbed crew design is shown in two references
+and uses one two-pair record. The owner requires two socks pictured on each
+card. With a single-sock reference, the thumbnail repeats the same source
+view; the pair unit and the actual number of photographs do not change.
+
 S290 records the ankle-sock pair counts in Others. `src/wardrobe.ts`,
 `src/owned-garment-quantities.json` and `src/main.ts` keep eight design IDs,
 ten physical pairs and one visible badge distinct. The sock cards and their

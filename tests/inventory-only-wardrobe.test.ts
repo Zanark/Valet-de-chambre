@@ -26,6 +26,12 @@ const socks = [
   ['black-striped-ankle-socks', 1], ['dark-grey-artengo-ankle-socks', 1], ['heather-grey-ankle-socks', 1],
   ['white-grey-ankle-socks', 1], ['orange-grip-ankle-socks', 1],
 ] as const;
+const crewSocks = [
+  ['grey-striped-crew-socks', 1], ['white-crew-socks', 1], ['navy-ribbed-crew-socks', 1], ['cream-ribbed-crew-socks', 1],
+  ['olive-ribbed-crew-socks', 2], ['black-jockey-crew-socks', 1], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 1],
+  ['navy-adidas-crew-socks', 1], ['off-white-adidas-crew-socks', 1], ['black-adidas-crew-socks', 1], ['brown-adidas-crew-socks', 1],
+  ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
+] as const;
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
@@ -35,7 +41,8 @@ const athletic = [
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2],
 ] as const;
-const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks];
+const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks, ...crewSocks,
+  ['konoha-head-band', 1] as const];
 const inventoryIds = [...expected, ...athletic].map(([id]) => id);
 const ids = new Set<string>(inventoryIds);
 
@@ -57,6 +64,10 @@ describe('Inventory-only Collection', () => {
       .toEqual(shorts.map(([id]) => id));
     expect(others.filter(item => matchesCollection(item, 'other', 'ankle-socks')).map(item => item.id))
       .toEqual(socks.map(([id]) => id));
+    expect(others.filter(item => matchesCollection(item, 'other', 'full-length-socks')).map(item => item.id))
+      .toEqual(crewSocks.map(([id]) => id));
+    expect(others.filter(item => matchesCollection(item, 'other', 'headwear')).map(item => item.id))
+      .toEqual(['konoha-head-band']);
   });
 
   it('records swim and cycling gear only in Athletic and counts each pair of sleeves as one unit', () => {
@@ -128,5 +139,7 @@ describe('Inventory-only Collection', () => {
       .toMatchObject({ owned: 3, recorded: 0, unknown: 3, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'ankle-socks'))
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
+    expect(summary.groups.find(group => group.id === 'full-length-socks'))
+      .toMatchObject({ owned: 15, recorded: 0, unknown: 15, totalPaise: 0 });
   });
 });

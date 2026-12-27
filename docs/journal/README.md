@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The other sock was in the drawer
+
+One supplied photograph did not mean one owned sock. Three thumbnails
+repeat the visible sock so every card shows a pair. The Konoha head band
+gets its own shelf record. See `vdc-two-socks-on-every-card`.
+
 ## 27 December 2026 - Eight pictures, ten pairs
 
 The sock sheet gave each design a photograph; the owner gave Black Adidas

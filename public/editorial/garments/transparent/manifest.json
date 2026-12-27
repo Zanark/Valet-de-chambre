@@ -920,6 +920,111 @@
       "width": 300,
       "height": 400,
       "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../full-length-socks-extra-v1/charcoal-ribbed-crew-socks-transparent.webp",
+      "sha256": "9ef21f6662fc014976528b4daf09db1a7dccb7e92f0ebc806d29369ed661b9ab",
+      "width": 228,
+      "height": 304,
+      "method": "True-alpha garment-only source cutout, encoded as lossless WebP with identical decoded RGBA and alpha."
+    },
+    {
+      "path": "../full-length-socks-v1/grey-striped-crew-socks-transparent.webp",
+      "sha256": "7d737cea1873109d08dba0d5886f54d05ae2840d2f69391bae0bf4ba6e0128d9",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/white-crew-socks-transparent.webp",
+      "sha256": "2555fb6548b933cc48923410b60ecb85ff5a84ed761be17dad12b1e474c3c4ca",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/navy-ribbed-crew-socks-transparent.webp",
+      "sha256": "6c1df84c3dd3ab7d604c30f77d40dddc165041f4f1f7f9c752a5417f6c772b4d",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/cream-ribbed-crew-socks-transparent.webp",
+      "sha256": "5213b9796a425db92deec362aa399a2c28689e1981888a0d52964d24985788ce",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/olive-ribbed-crew-socks-transparent.webp",
+      "sha256": "54b41c9ea132ddc06e7ebfae6d765802f4e65f95e3f895de9ab09efc5ca136a2",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/black-jockey-crew-socks-transparent.webp",
+      "sha256": "acf401b3edaed2c047b6a46b68919664fff161bba7c817b627014d11f5148e86",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/navy-jockey-crew-socks-transparent.webp",
+      "sha256": "e25d82cb3d4ba9e2f253c04200f56cee2212bbd3745be5565dec07992d75e516",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/grey-jockey-crew-socks-transparent.webp",
+      "sha256": "d1a9f1bb0fb881c1206e8f4e093667063ceb21ea6e89e630d08c02ac4d78741a",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/navy-adidas-crew-socks-transparent.webp",
+      "sha256": "25ef16f429c351c7c1018846af36808ab90326c2a942ff92ab0a05885d7ebc8d",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../full-length-socks-v1/off-white-adidas-crew-socks-transparent.webp",
+      "sha256": "48fcec43970bfc4525e2291a6525302599fef01ab6110f984afaa055c9637ac3",
+      "width": 252,
+      "height": 336,
+      "method": "Lossless, native-scale owner-sheet cutout, centered without resampling."
+    },
+    {
+      "path": "../konoha-head-band-v1/konoha-head-band-opaque.webp",
+      "sha256": "4a24bfb23b7da9eb4fd32f94ab47c27f44032975fd14c6a7008ad9adfdd59a92",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../full-length-socks-extra-v1/black-adidas-crew-socks-pair-v1-transparent.webp",
+      "sha256": "b0a0e7774075852af2bfb195a522cf7b80aae0165576d6f2a4243fe3f7e7db02",
+      "width": 228,
+      "height": 304,
+      "method": "True-alpha side-by-side repeat of one photographed sock, with exact source pixels for each copy."
+    },
+    {
+      "path": "../full-length-socks-extra-v1/brown-adidas-crew-socks-pair-v1-transparent.webp",
+      "sha256": "674319522caa49fe6616207b9dd20be5fdc921aa90683c863991111cd7dbe47d",
+      "width": 228,
+      "height": 304,
+      "method": "True-alpha side-by-side repeat of one photographed sock, with exact source pixels for each copy."
+    },
+    {
+      "path": "../full-length-socks-extra-v1/beige-ribbed-crew-socks-pair-v1-transparent.webp",
+      "sha256": "adfd1105b826a7ecdcc5b953c67a559f5f0f7e6e6fd8845b686fcb908d3ee0c6",
+      "width": 228,
+      "height": 304,
+      "method": "True-alpha side-by-side repeat of one photographed sock, with exact source pixels for each copy."
     }
   ],
   "garments": [
@@ -3813,6 +3918,475 @@
       "height": 400,
       "source": "../ankle-socks-v1/orange-grip-ankle-socks-opaque.webp",
       "sourceSHA256": "dc90978c684bd65de4b849de7692a750991e54b7ab42f6bc075dacf047c1d074"
+    },
+    {
+      "id": "charcoal-ribbed-crew-socks",
+      "name": "Charcoal Ribbed Crew Socks",
+      "revision": "full-length-socks-extra-v1",
+      "picturedSockCount": 2,
+      "layout": "two-sock-pair",
+      "inputReference": {
+        "kind": "Owner-supplied source image; original kept private",
+        "sha256": "a92f4c3c1a4db49ae375cd407a68ac151b95dafc2e7466598925754dc25d8ca7",
+        "width": 211,
+        "height": 346,
+        "panel": "pair above caption",
+        "workingCropPx": {
+          "left": 0,
+          "top": 24,
+          "rightExclusive": 199,
+          "bottomExclusive": 300
+        }
+      },
+      "method": "Locally isolated from the specified owner-supplied panel at 1:1 source scale. Removed source backdrop, captions, cast shadows and decorative marks. Preserved cuff, ribs, heel, toe and any pictured Adidas marks. The opaque WebP uses a new solid ivory backdrop; the two alpha WebPs have no backdrop, and the outlined WebP adds a smooth white contour. The format handoff preserves every decoded RGBA and alpha byte of the reviewed PNG editions.",
+      "limits": "Both pictured socks are retained as one owned pair.",
+      "path": "../full-length-socks-extra-v1/charcoal-ribbed-crew-socks-transparent.webp",
+      "sha256": "9ef21f6662fc014976528b4daf09db1a7dccb7e92f0ebc806d29369ed661b9ab",
+      "width": 228,
+      "height": 304,
+      "source": "../full-length-socks-extra-v1/charcoal-ribbed-crew-socks-transparent.webp",
+      "sourceSHA256": "9ef21f6662fc014976528b4daf09db1a7dccb7e92f0ebc806d29369ed661b9ab"
+    },
+    {
+      "id": "grey-striped-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 1,
+          "caption": "Grey Striped Crew",
+          "box": [
+            73,
+            59,
+            300,
+            343
+          ],
+          "rgbaPixelsSha256": "7acf07760fc0a3a332021f987e028f983c353641d711c1a96cbf529dba3fb28b"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/grey-striped-crew-socks-transparent.webp",
+      "sha256": "7d737cea1873109d08dba0d5886f54d05ae2840d2f69391bae0bf4ba6e0128d9",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/grey-striped-crew-socks-transparent.webp",
+      "sourceSHA256": "7d737cea1873109d08dba0d5886f54d05ae2840d2f69391bae0bf4ba6e0128d9"
+    },
+    {
+      "id": "white-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 2,
+          "caption": "White Crew",
+          "box": [
+            317,
+            59,
+            544,
+            343
+          ],
+          "rgbaPixelsSha256": "b4d4a6cb16a465236c47e6a5f47cc361f80cebe8592fc7ce7a876f258368b7b1"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/white-crew-socks-transparent.webp",
+      "sha256": "2555fb6548b933cc48923410b60ecb85ff5a84ed761be17dad12b1e474c3c4ca",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/white-crew-socks-transparent.webp",
+      "sourceSHA256": "2555fb6548b933cc48923410b60ecb85ff5a84ed761be17dad12b1e474c3c4ca"
+    },
+    {
+      "id": "navy-ribbed-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 3,
+          "caption": "Navy Blue Ribbed Crew",
+          "box": [
+            561,
+            59,
+            788,
+            343
+          ],
+          "rgbaPixelsSha256": "d75a788b86dcd33867cf57787a1a842e2f7da6006789e5e3ea9296bae01fb5a9"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/navy-ribbed-crew-socks-transparent.webp",
+      "sha256": "6c1df84c3dd3ab7d604c30f77d40dddc165041f4f1f7f9c752a5417f6c772b4d",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/navy-ribbed-crew-socks-transparent.webp",
+      "sourceSHA256": "6c1df84c3dd3ab7d604c30f77d40dddc165041f4f1f7f9c752a5417f6c772b4d"
+    },
+    {
+      "id": "cream-ribbed-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 4,
+          "caption": "Cream Ribbed Crew",
+          "box": [
+            805,
+            59,
+            1032,
+            343
+          ],
+          "rgbaPixelsSha256": "77c13240359bf1a1eda4106ebf2a20b63a4a871014e3c9eb1a060b29f304f3b5"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/cream-ribbed-crew-socks-transparent.webp",
+      "sha256": "5213b9796a425db92deec362aa399a2c28689e1981888a0d52964d24985788ce",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/cream-ribbed-crew-socks-transparent.webp",
+      "sourceSHA256": "5213b9796a425db92deec362aa399a2c28689e1981888a0d52964d24985788ce"
+    },
+    {
+      "id": "olive-ribbed-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 1,
+          "column": 5,
+          "caption": "Olive Green Ribbed Crew",
+          "box": [
+            1049,
+            59,
+            1276,
+            343
+          ],
+          "rgbaPixelsSha256": "c5b132ee08a2a280605a111c53b30a140bb550d28309bed684e6349de2caa47c"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing. Owner reports two matching olive pairs; the later sheet is not used as image input.",
+      "path": "../full-length-socks-v1/olive-ribbed-crew-socks-transparent.webp",
+      "sha256": "54b41c9ea132ddc06e7ebfae6d765802f4e65f95e3f895de9ab09efc5ca136a2",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/olive-ribbed-crew-socks-transparent.webp",
+      "sourceSHA256": "54b41c9ea132ddc06e7ebfae6d765802f4e65f95e3f895de9ab09efc5ca136a2"
+    },
+    {
+      "id": "black-jockey-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 1,
+          "caption": "Black Jockey Crew",
+          "box": [
+            73,
+            407,
+            300,
+            691
+          ],
+          "rgbaPixelsSha256": "5d308e2200a758144de240a302ad5f5a47642b3d4e972b8413450ff43a9da6d5"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/black-jockey-crew-socks-transparent.webp",
+      "sha256": "acf401b3edaed2c047b6a46b68919664fff161bba7c817b627014d11f5148e86",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/black-jockey-crew-socks-transparent.webp",
+      "sourceSHA256": "acf401b3edaed2c047b6a46b68919664fff161bba7c817b627014d11f5148e86"
+    },
+    {
+      "id": "navy-jockey-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 2,
+          "caption": "Navy Blue Jockey Crew",
+          "box": [
+            317,
+            407,
+            544,
+            691
+          ],
+          "rgbaPixelsSha256": "5c5fa62baa591e7b9c81345e1657ada17d1c06ccf4c6fe123872ab35f4d1b3d7"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/navy-jockey-crew-socks-transparent.webp",
+      "sha256": "e25d82cb3d4ba9e2f253c04200f56cee2212bbd3745be5565dec07992d75e516",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/navy-jockey-crew-socks-transparent.webp",
+      "sourceSHA256": "e25d82cb3d4ba9e2f253c04200f56cee2212bbd3745be5565dec07992d75e516"
+    },
+    {
+      "id": "grey-jockey-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 3,
+          "caption": "Grey Jockey Crew",
+          "box": [
+            561,
+            407,
+            788,
+            691
+          ],
+          "rgbaPixelsSha256": "488bd851b737f06a57f096ba21ec8feb498dba2b9319d8726297294c31c7fc7c"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/grey-jockey-crew-socks-transparent.webp",
+      "sha256": "d1a9f1bb0fb881c1206e8f4e093667063ceb21ea6e89e630d08c02ac4d78741a",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/grey-jockey-crew-socks-transparent.webp",
+      "sourceSHA256": "d1a9f1bb0fb881c1206e8f4e093667063ceb21ea6e89e630d08c02ac4d78741a"
+    },
+    {
+      "id": "navy-adidas-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 4,
+          "caption": "Navy Adidas Crew",
+          "box": [
+            805,
+            407,
+            1032,
+            691
+          ],
+          "rgbaPixelsSha256": "e4ee4564f660132d230e8e8819fdf79383b35fd4bf8556e297ba1e62f3ba53cb"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Original fabric, construction, colors and any markings are retained; source backdrop, captions, and cast shadows are excluded.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/navy-adidas-crew-socks-transparent.webp",
+      "sha256": "25ef16f429c351c7c1018846af36808ab90326c2a942ff92ab0a05885d7ebc8d",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/navy-adidas-crew-socks-transparent.webp",
+      "sourceSHA256": "25ef16f429c351c7c1018846af36808ab90326c2a942ff92ab0a05885d7ebc8d"
+    },
+    {
+      "id": "off-white-adidas-crew-socks",
+      "revision": "full-length-socks-v1",
+      "layout": "pair-side-by-side",
+      "picturedPairs": 1,
+      "inputReference": {
+        "kind": "Exact owner-supplied 5-by-2 crew-socks product sheet.",
+        "sha256": "72278309e698ba11ad92b724f17aca4a7e728064cf5bef05017628e54c08c499",
+        "width": 1344,
+        "height": 756,
+        "panel": {
+          "row": 2,
+          "column": 5,
+          "caption": "Off-White Adidas Crew",
+          "box": [
+            1049,
+            407,
+            1276,
+            691
+          ],
+          "rgbaPixelsSha256": "ed531d62d59a7abe86815c41b3a4356fdc0c7be6429b991af96cb4ea5b9fd691"
+        }
+      },
+      "method": "Local contour extraction, boundary color decontamination, and a smooth anti-aliased white border. The opaque edition uses a flat warm-neutral ground. Removed the page sparkle. Its small overlap with the second toe edge was repaired with unoccluded knit sampled locally from the other sock in this same panel; the source logos are untouched.",
+      "limits": "One pictured pair of this design, not a photograph of every owned pair. No new garment or logo art, inferred material, or sizing.",
+      "path": "../full-length-socks-v1/off-white-adidas-crew-socks-transparent.webp",
+      "sha256": "48fcec43970bfc4525e2291a6525302599fef01ab6110f984afaa055c9637ac3",
+      "width": 252,
+      "height": 336,
+      "source": "../full-length-socks-v1/off-white-adidas-crew-socks-transparent.webp",
+      "sourceSHA256": "48fcec43970bfc4525e2291a6525302599fef01ab6110f984afaa055c9637ac3"
+    },
+    {
+      "id": "konoha-head-band",
+      "revision": "konoha-head-band-v1",
+      "layout": "folded front",
+      "inputReference": {
+        "kind": "Owner-supplied standalone product cutout",
+        "sha256": "ad01636f546b11ee123322cb597fc44dd8b48cdec1aef28f6c4f40bf3ac8c9e0",
+        "width": 1480,
+        "height": 1511
+      },
+      "method": "Locally cropped the existing alpha to its main silhouette and resized proportionally; kept the photographed cloth, plate, rivets and existing emblem. A separate edition adds the feathered white product contour. Lossless WebP; no redrawn logo or generated imagery.",
+      "limits": "The folded head band is shown as supplied. Brand, fibre, size and fit are not established. The sticker rim is presentation.",
+      "path": "../konoha-head-band-v1/konoha-head-band-transparent.webp",
+      "sha256": "3469359ec885c022c1b76ab79c69e4b521af54ed85e7204486ec9fc5bf99071c",
+      "width": 600,
+      "height": 800,
+      "source": "../konoha-head-band-v1/konoha-head-band-opaque.webp",
+      "sourceSHA256": "4a24bfb23b7da9eb4fd32f94ab47c27f44032975fd14c6a7008ad9adfdd59a92"
+    },
+    {
+      "id": "black-adidas-crew-socks",
+      "name": "Black Adidas Crew Socks",
+      "revision": "full-length-socks-extra-pair-v1",
+      "picturedSockCount": 2,
+      "layout": "repeated-source-pair",
+      "inputReference": {
+        "kind": "Owner-supplied source image; original kept private",
+        "sha256": "addcf71bf57bae6da6efe215fd102d7fbb48bce508a016630f3420eb848bf08b",
+        "width": 266,
+        "height": 357,
+        "panel": "left",
+        "workingCropPx": {
+          "left": 4,
+          "top": 25,
+          "rightExclusive": 131,
+          "bottomExclusive": 301
+        }
+      },
+      "method": "Locally isolated from the specified owner-supplied panel at 1:1 source scale. Removed source backdrop, captions, cast shadows and decorative marks. Preserved cuff, ribs, heel, toe and any pictured Adidas marks. The opaque WebP uses a new solid ivory backdrop; the two alpha WebPs have no backdrop, and the outlined WebP adds a smooth white contour. Each displayed sock is an exact, unmirrored copy of the isolated source at integer placement, without rotation or scaling. The alpha editions have a true transparent gap.",
+      "limits": "The source shows one photographed sock. The two displayed socks repeat that same view; no second sock or reverse view was photographed.",
+      "composition": {
+        "photographedSockCount": 1,
+        "displayedSockCount": 2,
+        "mirrored": false,
+        "method": "Repeat the same isolated photographed sock side by side in its original orientation. No second photographed sock, alternate view or new detail is represented."
+      },
+      "path": "../full-length-socks-extra-v1/black-adidas-crew-socks-pair-v1-transparent.webp",
+      "sha256": "b0a0e7774075852af2bfb195a522cf7b80aae0165576d6f2a4243fe3f7e7db02",
+      "width": 228,
+      "height": 304,
+      "source": "../full-length-socks-extra-v1/black-adidas-crew-socks-pair-v1-transparent.webp",
+      "sourceSHA256": "b0a0e7774075852af2bfb195a522cf7b80aae0165576d6f2a4243fe3f7e7db02"
+    },
+    {
+      "id": "brown-adidas-crew-socks",
+      "name": "Brown Adidas Crew Socks",
+      "revision": "full-length-socks-extra-pair-v1",
+      "picturedSockCount": 2,
+      "layout": "repeated-source-pair",
+      "inputReference": {
+        "kind": "Owner-supplied source image; original kept private",
+        "sha256": "addcf71bf57bae6da6efe215fd102d7fbb48bce508a016630f3420eb848bf08b",
+        "width": 266,
+        "height": 357,
+        "panel": "right",
+        "workingCropPx": {
+          "left": 89,
+          "top": 25,
+          "rightExclusive": 219,
+          "bottomExclusive": 301
+        }
+      },
+      "method": "Locally isolated from the specified owner-supplied panel at 1:1 source scale. Removed source backdrop, captions, cast shadows and decorative marks. Preserved cuff, ribs, heel, toe and any pictured Adidas marks. The opaque WebP uses a new solid ivory backdrop; the two alpha WebPs have no backdrop, and the outlined WebP adds a smooth white contour. The decorative sparkle crossed the brown foot edge; a small affected area was repaired using adjacent knit pixels and the intact contour above and below, not generated. Each displayed sock is an exact, unmirrored copy of the isolated source at integer placement, without rotation or scaling. The alpha editions have a true transparent gap.",
+      "limits": "The source shows one photographed sock. The two displayed socks repeat that same view; no second sock or reverse view was photographed.",
+      "composition": {
+        "photographedSockCount": 1,
+        "displayedSockCount": 2,
+        "mirrored": false,
+        "method": "Repeat the same isolated photographed sock side by side in its original orientation. No second photographed sock, alternate view or new detail is represented."
+      },
+      "path": "../full-length-socks-extra-v1/brown-adidas-crew-socks-pair-v1-transparent.webp",
+      "sha256": "674319522caa49fe6616207b9dd20be5fdc921aa90683c863991111cd7dbe47d",
+      "width": 228,
+      "height": 304,
+      "source": "../full-length-socks-extra-v1/brown-adidas-crew-socks-pair-v1-transparent.webp",
+      "sourceSHA256": "674319522caa49fe6616207b9dd20be5fdc921aa90683c863991111cd7dbe47d"
+    },
+    {
+      "id": "beige-ribbed-crew-socks",
+      "name": "Beige Ribbed Crew Socks",
+      "revision": "full-length-socks-extra-pair-v1",
+      "picturedSockCount": 2,
+      "layout": "repeated-source-pair",
+      "inputReference": {
+        "kind": "Owner-supplied source image; original kept private",
+        "sha256": "118e5430a1259056f5074618970f92cfc7cb6cffcea21f6e62543dbeebfb2b1a",
+        "width": 270,
+        "height": 352,
+        "panel": "right only; left olive excluded",
+        "workingCropPx": {
+          "left": 103,
+          "top": 27,
+          "rightExclusive": 232,
+          "bottomExclusive": 300
+        }
+      },
+      "method": "Locally isolated from the specified owner-supplied panel at 1:1 source scale. Removed source backdrop, captions, cast shadows and decorative marks. Preserved cuff, ribs, heel, toe and any pictured Adidas marks. The opaque WebP uses a new solid ivory backdrop; the two alpha WebPs have no backdrop, and the outlined WebP adds a smooth white contour. Each displayed sock is an exact, unmirrored copy of the isolated source at integer placement, without rotation or scaling. The alpha editions have a true transparent gap.",
+      "limits": "The source shows one photographed sock. The two displayed socks repeat that same view; no second sock or reverse view was photographed. The matching left-panel olive sock is excluded.",
+      "composition": {
+        "photographedSockCount": 1,
+        "displayedSockCount": 2,
+        "mirrored": false,
+        "method": "Repeat the same isolated photographed sock side by side in its original orientation. No second photographed sock, alternate view or new detail is represented."
+      },
+      "path": "../full-length-socks-extra-v1/beige-ribbed-crew-socks-pair-v1-transparent.webp",
+      "sha256": "adfd1105b826a7ecdcc5b953c67a559f5f0f7e6e6fd8845b686fcb908d3ee0c6",
+      "width": 228,
+      "height": 304,
+      "source": "../full-length-socks-extra-v1/beige-ribbed-crew-socks-pair-v1-transparent.webp",
+      "sourceSHA256": "adfd1105b826a7ecdcc5b953c67a559f5f0f7e6e6fd8845b686fcb908d3ee0c6"
     }
   ],
   "visualReview": {

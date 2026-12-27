@@ -117,6 +117,18 @@ sock silhouettes. The sheet, captions and backdrop are private; the
 presentation rims do not join the two socks. One photographed pair is
 enough to represent the three owned pairs of the Black Adidas design.
 
+For TODO199, all full-length sock thumbnails show two separate socks.
+Eleven reuse actual two-sock reference views. For black and brown Adidas
+crew and beige ribbed crew, repeat the one supplied view twice without
+mirroring it or inventing a reverse. The source-pixel cores of the two
+copies match exactly. Their unserved single-sock drafts are not public
+editions. The olive count does not duplicate its product.
+
+For TODO201, the Konoha Head Band already had a true-alpha source. The
+new proportional crop retains its plate, rivets and emblem, and adds a
+separate presentation contour without redrawing the emblem. It remains
+an inventory-only headwear item, not an outfit accessory.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

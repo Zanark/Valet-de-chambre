@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v273-ankle-sock-inventory",
+  "edition": "v274-crew-pairs-and-headwear",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T07:49:39.4368070+05:30",
+  "cutoff": "2026-12-27T08:07:30.5181961+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-crew-sock-pairs",
+      "path": "TODO/199_FULL_LENGTH_SOCKS_IN_OTHERS.todo",
+      "description": "Fourteen crew designs, fifteen owned pairs, and the owner's rule that each sock thumbnail shows a pair."
+    },
+    {
+      "id": "owned-konoha-head-band",
+      "path": "TODO/201_KONOHA_HEAD_BAND.todo",
+      "description": "The standalone product cutout and the independent owned headwear record."
+    },
     {
       "id": "owned-ankle-sock-pairs",
       "path": "TODO/198_ANKLE_SOCKS_IN_OTHERS.todo",
@@ -3368,6 +3378,22 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-two-socks-on-every-card",
+      "when": "2026-12-27T08:07:30.5181961+05:30",
+      "heading": "The other sock was in the drawer",
+      "paragraphs": [
+        "Several of the crew-sock references showed only one sock. The owner explained that the mate existed, just not in the photograph, and asked for a pair in every thumbnail. The black and brown Adidas and beige cards now repeat their supplied sock without flipping its marks. The charcoal pair and the ten pairs in the grid keep both photographed socks.",
+        "Olive appears in two references but belongs on one card with a two-pair badge. The Konoha head band is the opposite case: it is a separate thing the owner has, not a way to extend the existing Konoha outfits. The original plate and leaf mark stay on its own garment-only card."
+      ],
+      "evidence": [
+        {"sourceId": "owned-crew-sock-pairs", "locator": "Owner's pair-image correction, exact source-pixel repetition and local qualification"},
+        {"sourceId": "owned-konoha-head-band", "locator": "Supplied folded product and same-address inventory-only route"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "Fourteen paired crew cards and the separate folded head band decode on the regular desktop and phone localhost."}
+      ]
+    },
     {
       "id": "vdc-count-sock-pairs",
       "when": "2026-12-27T07:49:39.4368070+05:30",

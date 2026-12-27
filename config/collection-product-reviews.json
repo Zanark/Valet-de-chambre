@@ -876,6 +876,186 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "black-adidas-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-extra-v1/black-adidas-crew-socks-pair-v1-outlined.webp",
+      "sha256": "15faf96a5907567244dfe2d8000f14a790233710f272cdc692accc7a76211e0a",
+      "reviewer": "GitHub Copilot (local paired WebP review)",
+      "reviewedAt": "2026-12-27T08:02:29+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "brown-adidas-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-extra-v1/brown-adidas-crew-socks-pair-v1-outlined.webp",
+      "sha256": "4fe2b2bbdeb6cc19cb1611c4acb25df2ee738522f924bffbeb8d04bbd1c30bc7",
+      "reviewer": "GitHub Copilot (local paired WebP review)",
+      "reviewedAt": "2026-12-27T08:02:29+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "charcoal-ribbed-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-extra-v1/charcoal-ribbed-crew-socks-outlined.webp",
+      "sha256": "62678454e43225d249df3c0042086b7fd60e07168e070eb8461d9403ec58ba8d",
+      "reviewer": "GitHub Copilot (local WebP visual review)",
+      "reviewedAt": "2026-12-27T07:51:59+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "beige-ribbed-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-extra-v1/beige-ribbed-crew-socks-pair-v1-outlined.webp",
+      "sha256": "7c89c8709f86fbc04d871d541a41a8616e1f3a8012e42c0a7666ce2ae34d38cf",
+      "reviewer": "GitHub Copilot (local paired WebP review)",
+      "reviewedAt": "2026-12-27T08:02:29+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "grey-striped-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/grey-striped-crew-socks-outlined.webp",
+      "sha256": "9747147f9a92188e043c3c77895bc7de2778576bf24487b6d42f4cd9d575128e",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "white-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/white-crew-socks-outlined.webp",
+      "sha256": "1297eb5864b98cfa6a7acfa737612a4cee8a41ade8b8972db3c5fe81838344f5",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "navy-ribbed-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/navy-ribbed-crew-socks-outlined.webp",
+      "sha256": "2cee195b7b6f779e50b7c132f73cc564d655fb5db3c5db3211c00ad5ea5f0502",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "cream-ribbed-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/cream-ribbed-crew-socks-outlined.webp",
+      "sha256": "f11f55688cd73c2800cc0ac633e1e5f448981ec1c7971e07ebbb3db564db905b",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "olive-ribbed-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/olive-ribbed-crew-socks-outlined.webp",
+      "sha256": "bf063448184cf6b4dc576377c8ee70a8d7508f033882b07c07e4310b04fa2ea5",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "black-jockey-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/black-jockey-crew-socks-outlined.webp",
+      "sha256": "4ee3256de5dc6070df8cc1699d5f918e1cbc369627e0479a21d84d80effaf14a",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "navy-jockey-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/navy-jockey-crew-socks-outlined.webp",
+      "sha256": "12b09735c83065820a93b8ebd037e18f66e4dc1347bbb036476aeb9649fa7054",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "grey-jockey-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/grey-jockey-crew-socks-outlined.webp",
+      "sha256": "421f841bdf2996d07e57563ac902343d99229588187bb136677ce78d0eb5cc29",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "navy-adidas-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/navy-adidas-crew-socks-outlined.webp",
+      "sha256": "9c49d2a81c83820d66e54a7ebeb3b4f2237bdd1fc81f751b344e4a408ef4e259",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "off-white-adidas-crew-socks",
+      "path": "public/editorial/garments/full-length-socks-v1/off-white-adidas-crew-socks-outlined.webp",
+      "sha256": "731f2a01f32559207de283abf7e2df7d46a9b6c8c7228108d0ae152ca779584b",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T07:57:58.883+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "konoha-head-band",
+      "path": "public/editorial/garments/konoha-head-band-v1/konoha-head-band-outlined.webp",
+      "sha256": "2f619f850b993930fd4f66ae9c1c93d518d2b5bb5585ae75246742e0ffcb9487",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T08:02:55.888+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

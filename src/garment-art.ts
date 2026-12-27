@@ -17,6 +17,10 @@ const ownerImages = new Set([
   'navy-adidas-shorts', 'lilac-relaxed-shorts', 'white-waffle-texture-shorts',
   'grey-striped-ankle-socks', 'navy-blue-ankle-socks', 'black-adidas-ankle-socks', 'black-striped-ankle-socks',
   'dark-grey-artengo-ankle-socks', 'heather-grey-ankle-socks', 'white-grey-ankle-socks', 'orange-grip-ankle-socks',
+  'grey-striped-crew-socks', 'white-crew-socks', 'navy-ribbed-crew-socks', 'cream-ribbed-crew-socks', 'olive-ribbed-crew-socks',
+  'black-jockey-crew-socks', 'navy-jockey-crew-socks', 'grey-jockey-crew-socks', 'navy-adidas-crew-socks', 'off-white-adidas-crew-socks',
+  'black-adidas-crew-socks', 'brown-adidas-crew-socks', 'charcoal-ribbed-crew-socks', 'beige-ribbed-crew-socks',
+  'konoha-head-band',
 ]);
 
 export function garmentPhotoDescription(id: string): string {

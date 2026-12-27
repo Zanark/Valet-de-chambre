@@ -540,6 +540,12 @@ Adidas design, so its single card has a badge of three, not six. One pair
 of each of seven other designs gives eight cards and ten pairs in total.
 None of those counts adds a layer, model preview or score. [S290]
 
+The full-length set adds another distinction: when the supplied photo shows
+only one sock, the card repeats it to show a pair. The owner records one
+pair of black crew socks separately from three pairs of black ankle socks.
+The same olive ribbed crew design in two references adds to its count, not
+the number of cards. [S291]
+
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?
 A draft is an ordered collection of unique owned IDs. It is not stored in

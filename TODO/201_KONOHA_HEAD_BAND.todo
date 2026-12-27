@@ -1,0 +1,19 @@
+# Add the Konoha Head Band to Others
+
+Status: DONE
+Milestone: One inventory-only Konoha Head Band card.
+Dependencies: The supplied standalone cutout and the Collection product image gate.
+Purpose: Record the owned head band independently of the Konoha shirt and all cosplay outfits.
+Tasks:
+- [x] Add one Others > Headwear record; keep it out of outfit selectors and ratings.
+- [x] Retain the supplied cloth, plate and leaf emblem, with true transparency and a smooth white contour.
+- [x] Verify the exact card on the existing localhost and prepare the trigger-only source push.
+Acceptance criteria:
+- One product-only card appears under Others with no duplicate badge or inferred price/link.
+- The plate, rivets and emblem remain the supplied pixels, not redrawn art.
+- The head band adds no outfit, outfit accessory, model preview, rating or Fashion Score.
+Completion evidence: The 600 x 800 outline passed native and card review on both themes and the exact raster gate. The original source remains private. The existing localhost decoded the exact reviewed artwork at desktop and phone width and showed one unbadged Headwear card.
+Completion log:
+- 2026-12-27 - The owner supplied a transparent folded head band photo and explicitly placed it in Others.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/198

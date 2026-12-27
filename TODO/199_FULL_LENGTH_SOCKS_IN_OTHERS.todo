@@ -1,0 +1,22 @@
+# Add the full-length socks to Others
+
+Status: DONE
+Milestone: Four supplied references account for fourteen designs and fifteen owned pairs in Others > Full-length socks.
+Dependencies: The paired ownership and thumbnail rules established for ankle socks, and exact product review for each supplied design.
+Purpose: Record the full-length socks without adding any of them to styling or merging them into the ankle-sock records.
+Tasks:
+- [x] Record the ten designs from the grid and the four additional distinct designs.
+- [x] Count the olive crew design pictured twice as two pairs on one record; the other thirteen designs are one pair each.
+- [x] Integrate and verify all fourteen garment-only product routes.
+- [x] Verify the regular localhost and prepare the trigger-only source push, without including the pending layout review.
+Acceptance criteria:
+- Fourteen cards appear under Full-length socks. Only olive green ribbed crew socks show the 2 badge, announced as 2 owned pairs.
+- The black Adidas crew card is distinct from the black Adidas ankle card with three pairs. Navy and off-white Adidas crew socks are also distinct records.
+- Every thumbnail visibly shows two socks. Where the source shows only one, repeat that exact visible sock without mirroring its text or implying a second original photograph.
+- All products stay out of All pieces, outfit selection, model previews, ratings and Fashion Scoring. No cost or link is inferred.
+Completion evidence: Both tested localhost widths decoded the fourteen exact crew product routes, with fifteen owned pairs and a separate two-pair olive record. All thumbnails show a pair; the three repeated views are explicitly identified in their source receipts. Production build, built product gate, 168 affected domain tests and 22 compiled Edge journeys passed.
+Completion log:
+- 2026-12-27 - The owner clarified that every sock thumbnail should visibly show a pair. Repeated source-sock presentations are confined to the three designs with only one sock in their input.
+- 2026-12-27 - The owner supplied a ten-design grid and three follow-up pictures, including one pair of each colour in both two-colour references.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/197

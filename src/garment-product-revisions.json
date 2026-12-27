@@ -1307,6 +1307,186 @@
     "garments/outlined/orange-grip-ankle-socks": {
       "path": "editorial/garments/ankle-socks-v1/orange-grip-ankle-socks-outlined.webp",
       "sha256": "94c158db26803eb835e265eb70559da45de0a1fc7401ccbf0b06ab442294f860"
+    },
+    "garments/black-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/black-adidas-crew-socks-pair-v1.webp",
+      "sha256": "709dee53d16859dcb8f30510eaa2389a3fd88eb8da1a1314d8ff8afc4fce417f"
+    },
+    "garments/transparent/black-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/black-adidas-crew-socks-pair-v1-transparent.webp",
+      "sha256": "b0a0e7774075852af2bfb195a522cf7b80aae0165576d6f2a4243fe3f7e7db02"
+    },
+    "garments/outlined/black-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/black-adidas-crew-socks-pair-v1-outlined.webp",
+      "sha256": "15faf96a5907567244dfe2d8000f14a790233710f272cdc692accc7a76211e0a"
+    },
+    "garments/brown-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/brown-adidas-crew-socks-pair-v1.webp",
+      "sha256": "6bf35c67b3c4af41d98be32fba3727de5160cf605483dc318b1c164e043ae9f2"
+    },
+    "garments/transparent/brown-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/brown-adidas-crew-socks-pair-v1-transparent.webp",
+      "sha256": "674319522caa49fe6616207b9dd20be5fdc921aa90683c863991111cd7dbe47d"
+    },
+    "garments/outlined/brown-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/brown-adidas-crew-socks-pair-v1-outlined.webp",
+      "sha256": "4fe2b2bbdeb6cc19cb1611c4acb25df2ee738522f924bffbeb8d04bbd1c30bc7"
+    },
+    "garments/charcoal-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/charcoal-ribbed-crew-socks.webp",
+      "sha256": "d49d341417b0cbcf264cefde977efe23ee1a3efdd6ef0533ad0bfb96fb398ab1"
+    },
+    "garments/transparent/charcoal-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/charcoal-ribbed-crew-socks-transparent.webp",
+      "sha256": "9ef21f6662fc014976528b4daf09db1a7dccb7e92f0ebc806d29369ed661b9ab"
+    },
+    "garments/outlined/charcoal-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/charcoal-ribbed-crew-socks-outlined.webp",
+      "sha256": "62678454e43225d249df3c0042086b7fd60e07168e070eb8461d9403ec58ba8d"
+    },
+    "garments/beige-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/beige-ribbed-crew-socks-pair-v1.webp",
+      "sha256": "a97bb2f351cc1f55894e88bed286cac89d194d99a4b55d75897b9fc20f8266dd"
+    },
+    "garments/transparent/beige-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/beige-ribbed-crew-socks-pair-v1-transparent.webp",
+      "sha256": "adfd1105b826a7ecdcc5b953c67a559f5f0f7e6e6fd8845b686fcb908d3ee0c6"
+    },
+    "garments/outlined/beige-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-extra-v1/beige-ribbed-crew-socks-pair-v1-outlined.webp",
+      "sha256": "7c89c8709f86fbc04d871d541a41a8616e1f3a8012e42c0a7666ce2ae34d38cf"
+    },
+    "garments/grey-striped-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/grey-striped-crew-socks-opaque.webp",
+      "sha256": "c43de2312b527975d8c7190783a3962d83621c5851fd29cde11bbd2da84deace"
+    },
+    "garments/transparent/grey-striped-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/grey-striped-crew-socks-transparent.webp",
+      "sha256": "7d737cea1873109d08dba0d5886f54d05ae2840d2f69391bae0bf4ba6e0128d9"
+    },
+    "garments/outlined/grey-striped-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/grey-striped-crew-socks-outlined.webp",
+      "sha256": "9747147f9a92188e043c3c77895bc7de2778576bf24487b6d42f4cd9d575128e"
+    },
+    "garments/white-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/white-crew-socks-opaque.webp",
+      "sha256": "20465c987916cd23f3418069444e9748e68a61b6d7ec914b6f1588a5fcf8c78b"
+    },
+    "garments/transparent/white-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/white-crew-socks-transparent.webp",
+      "sha256": "2555fb6548b933cc48923410b60ecb85ff5a84ed761be17dad12b1e474c3c4ca"
+    },
+    "garments/outlined/white-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/white-crew-socks-outlined.webp",
+      "sha256": "1297eb5864b98cfa6a7acfa737612a4cee8a41ade8b8972db3c5fe81838344f5"
+    },
+    "garments/navy-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-ribbed-crew-socks-opaque.webp",
+      "sha256": "22428dd1b1253435658db2d02cd99ada29a9c5b64ba1d59e3ba5c18087ae9d0a"
+    },
+    "garments/transparent/navy-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-ribbed-crew-socks-transparent.webp",
+      "sha256": "6c1df84c3dd3ab7d604c30f77d40dddc165041f4f1f7f9c752a5417f6c772b4d"
+    },
+    "garments/outlined/navy-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-ribbed-crew-socks-outlined.webp",
+      "sha256": "2cee195b7b6f779e50b7c132f73cc564d655fb5db3c5db3211c00ad5ea5f0502"
+    },
+    "garments/cream-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/cream-ribbed-crew-socks-opaque.webp",
+      "sha256": "1777aaabc42a1cce30df6907d41157b7c248e36442c93e91ae1d3c7caa22984d"
+    },
+    "garments/transparent/cream-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/cream-ribbed-crew-socks-transparent.webp",
+      "sha256": "5213b9796a425db92deec362aa399a2c28689e1981888a0d52964d24985788ce"
+    },
+    "garments/outlined/cream-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/cream-ribbed-crew-socks-outlined.webp",
+      "sha256": "f11f55688cd73c2800cc0ac633e1e5f448981ec1c7971e07ebbb3db564db905b"
+    },
+    "garments/olive-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/olive-ribbed-crew-socks-opaque.webp",
+      "sha256": "29c19ef50612aa0c4eb1941ba1ec2c8e9563137ccfb944f0c056b2f370488ca6"
+    },
+    "garments/transparent/olive-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/olive-ribbed-crew-socks-transparent.webp",
+      "sha256": "54b41c9ea132ddc06e7ebfae6d765802f4e65f95e3f895de9ab09efc5ca136a2"
+    },
+    "garments/outlined/olive-ribbed-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/olive-ribbed-crew-socks-outlined.webp",
+      "sha256": "bf063448184cf6b4dc576377c8ee70a8d7508f033882b07c07e4310b04fa2ea5"
+    },
+    "garments/black-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/black-jockey-crew-socks-opaque.webp",
+      "sha256": "3633861bd2e2a5be6c032901a73cf6dcdc85d0ca3d51fadf5d2ccee62765cd57"
+    },
+    "garments/transparent/black-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/black-jockey-crew-socks-transparent.webp",
+      "sha256": "acf401b3edaed2c047b6a46b68919664fff161bba7c817b627014d11f5148e86"
+    },
+    "garments/outlined/black-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/black-jockey-crew-socks-outlined.webp",
+      "sha256": "4ee3256de5dc6070df8cc1699d5f918e1cbc369627e0479a21d84d80effaf14a"
+    },
+    "garments/navy-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-jockey-crew-socks-opaque.webp",
+      "sha256": "ba19c45bf43e5656ccf824b0375e0b749efcdffe6e1e0f0c81133fb03921452d"
+    },
+    "garments/transparent/navy-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-jockey-crew-socks-transparent.webp",
+      "sha256": "e25d82cb3d4ba9e2f253c04200f56cee2212bbd3745be5565dec07992d75e516"
+    },
+    "garments/outlined/navy-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-jockey-crew-socks-outlined.webp",
+      "sha256": "12b09735c83065820a93b8ebd037e18f66e4dc1347bbb036476aeb9649fa7054"
+    },
+    "garments/grey-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/grey-jockey-crew-socks-opaque.webp",
+      "sha256": "2d1c3305b97bead237b72dbc1212fc6c1282246c3c533e9bf59066aba0721ce5"
+    },
+    "garments/transparent/grey-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/grey-jockey-crew-socks-transparent.webp",
+      "sha256": "d1a9f1bb0fb881c1206e8f4e093667063ceb21ea6e89e630d08c02ac4d78741a"
+    },
+    "garments/outlined/grey-jockey-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/grey-jockey-crew-socks-outlined.webp",
+      "sha256": "421f841bdf2996d07e57563ac902343d99229588187bb136677ce78d0eb5cc29"
+    },
+    "garments/navy-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-adidas-crew-socks-opaque.webp",
+      "sha256": "7ea30c40ff97af7afac778b76b362eccbb0250c3e1000c01067d403dbeec5fc5"
+    },
+    "garments/transparent/navy-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-adidas-crew-socks-transparent.webp",
+      "sha256": "25ef16f429c351c7c1018846af36808ab90326c2a942ff92ab0a05885d7ebc8d"
+    },
+    "garments/outlined/navy-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/navy-adidas-crew-socks-outlined.webp",
+      "sha256": "9c49d2a81c83820d66e54a7ebeb3b4f2237bdd1fc81f751b344e4a408ef4e259"
+    },
+    "garments/off-white-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/off-white-adidas-crew-socks-opaque.webp",
+      "sha256": "818cc871efe5874aca73dbbab873a5ba05a8015c4008d404d20b8102f594b2d3"
+    },
+    "garments/transparent/off-white-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/off-white-adidas-crew-socks-transparent.webp",
+      "sha256": "48fcec43970bfc4525e2291a6525302599fef01ab6110f984afaa055c9637ac3"
+    },
+    "garments/outlined/off-white-adidas-crew-socks": {
+      "path": "editorial/garments/full-length-socks-v1/off-white-adidas-crew-socks-outlined.webp",
+      "sha256": "731f2a01f32559207de283abf7e2df7d46a9b6c8c7228108d0ae152ca779584b"
+    },
+    "garments/konoha-head-band": {
+      "path": "editorial/garments/konoha-head-band-v1/konoha-head-band-opaque.webp",
+      "sha256": "4a24bfb23b7da9eb4fd32f94ab47c27f44032975fd14c6a7008ad9adfdd59a92"
+    },
+    "garments/outlined/konoha-head-band": {
+      "path": "editorial/garments/konoha-head-band-v1/konoha-head-band-outlined.webp",
+      "sha256": "2f619f850b993930fd4f66ae9c1c93d518d2b5bb5585ae75246742e0ffcb9487"
+    },
+    "garments/transparent/konoha-head-band": {
+      "path": "editorial/garments/konoha-head-band-v1/konoha-head-band-transparent.webp",
+      "sha256": "3469359ec885c022c1b76ab79c69e4b521af54ed85e7204486ec9fc5bf99071c"
     }
   },
   "receipts": [

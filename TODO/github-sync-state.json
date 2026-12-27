@@ -1365,6 +1365,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVbSog",
       "bodyHash": "9049f87c8f141d06b4353cc5565e2eadeab56e032333b340545e5e613c6e0885",
       "status": "Done"
+    },
+    "199_FULL_LENGTH_SOCKS_IN_OTHERS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/197",
+      "number": 197,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVbeKU",
+      "bodyHash": "da6a4ba8898e39aba187445ca9722be730c0f8296289fdbc68119d33fb3cc9dd",
+      "status": "Done"
+    },
+    "201_KONOHA_HEAD_BAND.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/198",
+      "number": 198,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVbePM",
+      "bodyHash": "7cd4cfe96128812a3cd4110cbc50da25ef36f77c18704c04c4514611146c175f",
+      "status": "Done"
     }
   },
   "project": {
