@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v290-exact-oversized-score-qualification",
+  "edition": "v292-website-checks-catch-up",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T13:27:23+05:30",
+  "cutoff": "2026-12-27T14:11:39+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -1463,6 +1463,16 @@
       "id": "oversized-release-qualification",
       "path": "TODO/04_DEVELOPMENT_LEDGER.todo",
       "description": "Final joined garment, exact assessment and domain qualification evidence."
+    },
+    {
+      "id": "spending-copy-count-verification",
+      "path": "tests/browser/spending.spec.ts",
+      "description": "Stored unit price, ten-copy category subtotal and independently weighted overall total."
+    },
+    {
+      "id": "website-wardrobe-qualification",
+      "path": "TODO/183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo",
+      "description": "Exact Website failures, test repairs and the distinction between local qualification and hosted delivery."
     }
   ],
   "coverage": [
@@ -3808,9 +3818,65 @@
       "entryIds": [
         "vdc-oversized-exact-score-qualification"
       ]
+    },
+    {
+      "sourceId": "spending-copy-count-verification",
+      "locator": "Import prices and shopping links without replacing other private data",
+      "entryIds": [
+        "vdc-spending-counts-each-owned-unit"
+      ]
+    },
+    {
+      "sourceId": "website-wardrobe-qualification",
+      "locator": "Current wardrobe, narrow layout and formerly excluded sweatshirt cases",
+      "entryIds": [
+        "vdc-website-checks-catch-up"
+      ]
     }
   ],
   "entries": [
+    {
+      "id": "vdc-website-checks-catch-up",
+      "when": "2026-12-27T14:11:39+05:30",
+      "heading": "The full release had to catch up with the wardrobe",
+      "paragraphs": [
+        "Adding a shoe shelf did not mean shoes should enter outfit search. The browser correctly kept them out, but some tests still counted the whole inventory. Another test was right to complain: on a 320-pixel screen, the word Accessories did not fit. Reducing the number of columns there let the controls keep their names and touch targets. The title below the preview needed a little more line height, not a smaller photograph.",
+        "The five sweatshirt checks left out of an earlier Website run had expected the sweatshirt's review even when the bottom brought its own exact carpenter assessment. Once the tests asked for the right edition, all ten desktop cases passed locally. The growing handoff and long browser journeys also needed to be checked independently. None of that yet meant the full GitHub Pages deployment had succeeded."
+      ],
+      "evidence": [
+        {
+          "sourceId": "website-wardrobe-qualification",
+          "locator": "Hosted predecessor failures, locally verified layout and sweatshirt checks, and separate remaining release gates"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The compiled build fits the narrow Collection controls and preview titles while preserving the full sweatshirt assessment coverage."
+        }
+      ]
+    },
+    {
+      "id": "vdc-spending-counts-each-owned-unit",
+      "when": "2026-12-27T13:42:24+05:30",
+      "heading": "The card was one; the wardrobe held ten",
+      "paragraphs": [
+        "The owner asked whether one garment card might contribute its price only once, even when it represented ten items. The Spending overview was already counting the copies. Its old browser check was doing something else: it added one price per published record. The test disagreed with the overview by the extra copies' costs, not by an invented price or a missing garment.",
+        "In a disposable browser, the ten checked boxer shorts kept a single test price of INR 123.45 each. The category showed ten recorded costs and INR 1,234.50, and the same subtotal reached the grand total. The check now protects the distinction between storing one unit price and counting every unit. No real price was entered or changed."
+      ],
+      "evidence": [
+        {
+          "sourceId": "spending-copy-count-verification",
+          "locator": "Local import stores the unit amount, then checks the ten-copy breakdown and quantity-weighted grand total"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The running Spending overview counts all copies at the unit price; blank prices remain outside Recorded INR."
+        }
+      ]
+    },
     {
       "id": "vdc-oversized-exact-score-qualification",
       "when": "2026-12-27T13:27:23+05:30",

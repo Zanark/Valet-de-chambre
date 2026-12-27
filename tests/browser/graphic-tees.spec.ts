@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator } from '@playwright/test';
 import contract from '../../src/graphic-tees-contract.json' with { type: 'json' };
-import { eepyGraphicTeeId, garudaGraphicTeeId, graphicTeeGarmentIds, graphicTeeProducts, graphicTeesEdition } from '../../src/graphic-tees-data';
+import { eepyGraphicTeeId, garudaGraphicTeeId, graphicTeeGarmentIds, graphicTeeProducts, graphicTeeReferenceOnlyIds, graphicTeesEdition } from '../../src/graphic-tees-data';
 import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import photoTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import artwork from '../../src/graphic-tees-templates.json' with { type: 'json' };
@@ -9,11 +9,14 @@ import type { preferenceExport } from '../../src/preferences-export';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
 import { blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../../src/black-swordsman-graphic-tee-assessments';
-import { graphicTeeReferenceOnlyIds } from '../../src/graphic-tees-data';
+import { sweatpantEntries } from '../../src/sweatpants-data';
 import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openStyle } from './viewport-helpers';
 
 const teeIds = graphicTeeProducts.map(garment => garment.id).filter(id => !graphicTeeReferenceOnlyIds.has(id));
+const sweatpants = new Map(sweatpantEntries.map(entry => [entry.garment.id, entry.compositions]));
 const usesAction = (id: string) => !contract.garmentIds.includes(id);
+const teeRecipes = (id: string) => outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(id))
+  .map(group => group.variants[0].key);
 
 async function expectGraphicPreview(host: Locator) {
   await expect(host.locator('[data-template-key]')).toHaveAttribute('data-template-ready', 'true');
@@ -155,12 +158,10 @@ test(`${blackSwordsmanGraphicTeeId} onboarding exports the exact layered board a
     await page.goto('./'); await enter(page);
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(id);
-    await expect(page.locator('#boards-count')).toContainText('175 of');
+    await expect(page.locator('#boards-count')).toContainText(`${175 + sweatpants.size} of`);
     await expect(page.locator('#board-grid canvas')).toHaveCount(0);
     const boardKey = `white-tee--${id}--brown-straight-fit-jeans--tucked`;
-    const pager = page.locator('#boards-page');
-    await pager.selectOption((await pager.locator('option').last().getAttribute('value'))!);
-    await click(page, page.locator(`[data-open-board="${boardKey}"]`));
+    await click(page, await boardCard(page, boardKey));
     await expect(page.locator('#board-detail')).toContainText('for garment references only');
     const pending = page.waitForEvent('download');
     await click(page, page.locator('#board-export'));
@@ -266,8 +267,7 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     await page.locator('.panel-tabs [data-panel=preview]').click();
     await expect(page.locator('#look-rating button.personal-rating')).toContainText('4/5');
     await page.getByRole('button', { name: 'Compare', exact: true }).click();
-    const expected = outfitCatalogue().filter(group => group.variants[0].garmentIds.includes(topId))
-      .map(group => group.variants[0].key);
+    const expected = teeRecipes(topId);
     const keys = await page.locator('#compare-left option').evaluateAll((options, id) =>
       options.map(option => (option as HTMLOptionElement).value)
         .filter(key => key.split('--').includes(id)), topId);
@@ -316,6 +316,13 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
       expect(request.modelPreview.graphicTeeHem).toBe('untucked');
       await click(page, page.locator('#board-close'));
     }
+  });
+
+  test(`${topId} onboarding Graphic Tees private handoff preserves exact preview and assessment metadata at ${width}`, async ({ page }) => {
+    const frontOnly = topId === eepyGraphicTeeId;
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
     await openOptions(page); await page.locator('#export-data').click();
     const pending = page.waitForEvent('download');
     await page.locator('#download-preferences').click();
@@ -323,24 +330,37 @@ for (const topId of teeIds) for (const width of [1440, 390]) {
     expect(handoff.inventory.find(garment => garment.id === topId)?.model).toBe('graphic-tee');
     const choices = handoff.outfitChoices.filter(choice =>
       choice.outfit.topId === topId || choice.outfit.shortSleeveColor === `owned-${topId}`);
-    expect(choices).toHaveLength(expected.length);
+    const expectedCount = teeRecipes(topId).length;
+    expect(choices).toHaveLength(expectedCount);
+    expect(choices.filter(choice => sweatpants.has(choice.outfit.bottomId)).map(choice => choice.key).sort())
+      .toEqual([...sweatpants.keys()].map(bottomId => `${topId}--${bottomId}`).sort());
     for (const choice of choices) {
+      const manual = sweatpants.get(choice.outfit.bottomId);
+      if (manual) {
+        const assessment = manual[choice.key].assessment;
+        expect(choice, choice.key).toMatchObject({
+          artworkAvailable: false, template: null, garmentIds: [topId, choice.outfit.bottomId],
+          modelPreview: { status: 'sweatpants-board-only', hem: 'untucked', generatedImageFiles: 0 },
+          fashionAssessment: { edition: assessment.version, points: assessment.points },
+        });
+        continue;
+      }
       if (choice.outfit.bottomId === brownStraightJeansId) expect(choice.fashionAssessment, choice.key).toBeNull();
       else if (usesAction(topId)) {
         expect(choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric, choice.key).toBe(true);
       } else expect(choice.fashionAssessment?.edition, choice.key).toBe(graphicTeesEdition);
-    }
-    if (frontOnly) for (const choice of choices) {
-      const family = choice.outfit.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
-      expect(choice, choice.key).toMatchObject({
-        artworkAvailable: false,
-        template: { style: family, generatedImageFiles: 0 },
-        modelPreview: { status: 'ready-masked-photographic-template', family,
-          artworkSide: 'front', artwork: artwork.garments[eepyGraphicTeeId] },
-      });
+      if (frontOnly) {
+        const family = choice.outfit.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+        expect(choice, choice.key).toMatchObject({
+          artworkAvailable: false,
+          template: { style: family, generatedImageFiles: 0 },
+          modelPreview: { status: 'ready-masked-photographic-template', family,
+            artworkSide: 'front', artwork: artwork.garments[eepyGraphicTeeId] },
+        });
+      }
     }
     expect(handoff.imageCoverage.combinations.filter(entry => entry.garmentIds.includes(topId)))
-      .toHaveLength(expected.length);
+      .toHaveLength(expectedCount);
   });
 }
     test('Graphic Tees transfer supplied front ink only inside native photographic masks', async ({ page }) => {

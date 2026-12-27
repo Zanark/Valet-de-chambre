@@ -310,7 +310,7 @@ test('the enlarged masthead keeps a fixed navbar and balanced breathing room wit
         return [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(parseFloat);
       });
       if (view === 'studio') {
-        expect(padding[0]).toBe(30);
+        expect(padding[0]).toBe(viewport.width <= 600 ? 20 : 30);
         expect(padding[2]).toBe(4);
         expect(padding[1]).toBeGreaterThanOrEqual(19);
         expect(padding[3]).toBe(padding[1]);

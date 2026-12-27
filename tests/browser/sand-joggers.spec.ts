@@ -22,6 +22,11 @@ const originalTopIds = [...hoodie.garmentIds, ...sweatshirt.garmentIds, 'raimon-
 const graphicIds = graphicTeeProducts.map(garment => garment.id);
 const graphicLooks = graphicTeeCombinations().filter(outfit => outfit.bottomId === sandJoggerId);
 const graphicKeys = graphicLooks.map(graphicTeeKey);
+const expectedGraphicKeys = graphicIds.flatMap(topId => [
+  `${topId}--${sandJoggerId}`,
+  ...graphicContract.innerIdsAtReview.map(innerId => `${innerId}--${sandJoggerId}--owned-${topId}`),
+]);
+const reviewedGraphicLooks = graphicLooks.filter(outfit => !outfit.layered || outfit.topId === 'white-tee');
 const productRoute = /outlined\/sand-cargo-joggers\.webp\?v=ee29a5a01505$/;
 const graphicRecipes = graphicLooks.map(outfit => {
   const recipe = boardForOutfit(outfit);
@@ -235,38 +240,23 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await bounds(page);
   });
 
-  test(`sand-cargo-joggers onboarding ${viewport.width}px all Graphic identities preserve boards, exports and printed template metadata`, async ({ page }) => {
-    const expectedKeys = graphicIds.flatMap(topId => [
-      `${topId}--${sandJoggerId}`,
-      ...graphicContract.innerIdsAtReview.map(innerId => `${innerId}--${sandJoggerId}--owned-${topId}`),
-    ]);
-    expect(graphicKeys.sort()).toEqual(expectedKeys.sort());
+  test(`sand-cargo-joggers onboarding ${viewport.width}px all Graphic identities have exact garment boards`, async ({ page }) => {
+    expect([...graphicKeys].sort()).toEqual([...expectedGraphicKeys].sort());
     expect(graphicLooks.filter(outfit => !outfit.layered)).toHaveLength(graphicIds.length);
     expect(graphicLooks.filter(outfit => outfit.layered)).toHaveLength(graphicIds.length * graphicContract.innerIdsAtReview.length);
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
-    await page.getByRole('button', { name: 'Compare', exact: true }).click();
-    const options = await page.locator('#compare-left option').evaluateAll(elements => elements
-      .map(element => (element as HTMLOptionElement).value).filter(value => value.includes('--sand-cargo-joggers')));
-    const graphicOptions = options.filter(option => option.split('--').some(id => graphicIds.includes(id)));
-    expect(graphicOptions.sort()).toEqual(graphicRecipes.map(recipe => recipe.key).sort());
-    expect(options).toHaveLength(keys.length + expectedKeys.length);
-    const exportLooks = graphicLooks.filter(outfit => !outfit.layered || outfit.topId === 'white-tee');
-    expect(exportLooks).toHaveLength(graphicIds.length * 2);
-    for (const outfit of exportLooks) {
-      await page.locator('#compare-left').selectOption(boardForOutfit(outfit)!.key);
-      await expectGraphicPreview(page.locator('#compare-left-result'), outfit);
-    }
     await page.getByRole('button', { name: 'All outfits', exact: true }).click();
     await page.locator('#board-garment').selectOption(sandJoggerId);
     const found: string[] = [];
     const pages = await page.locator('#boards-page option').evaluateAll(elements =>
       elements.map(element => (element as HTMLOptionElement).value));
-    expect(pages).toEqual(Array.from({ length: Math.ceil((keys.length + expectedKeys.length) / 12) }, (_, index) => String(index)));
+    const total = keys.length + expectedGraphicKeys.length;
+    expect(pages).toEqual(Array.from({ length: Math.ceil(total / 12) }, (_, index) => String(index)));
     for (const [index, value] of pages.entries()) {
       await page.locator('#boards-page').selectOption(value);
-      await expect(page.locator('#board-grid .board-card')).toHaveCount(Math.min(12, keys.length + expectedKeys.length - index * 12));
+      await expect(page.locator('#board-grid .board-card')).toHaveCount(Math.min(12, total - index * 12));
       found.push(...await page.locator('#board-grid [data-open-board]').evaluateAll(cards =>
         cards.map(card => card.getAttribute('data-open-board')!)));
       await expect(page.locator('#board-grid canvas,#board-grid [data-template-key],#board-grid .outfit-editorial-frame')).toHaveCount(0);
@@ -274,55 +264,93 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     const graphicBoards = found.filter(key => key.split('--').some(id => graphicIds.includes(id)));
     expect(graphicBoards.sort()).toEqual(graphicRecipes.map(recipe => recipe.key).sort());
     expect(found.filter(key => !graphicBoards.includes(key)).sort()).toEqual(keys.map(key => `${key}--untucked`).sort());
-    expect(new Set(found).size).toBe(keys.length + expectedKeys.length);
+    expect(new Set(found).size).toBe(total);
     await bounds(page);
   });
 
-  test(`sand-cargo-joggers onboarding ${viewport.width}px requests and preference exports retain every Graphic option`, async ({ page }) => {
-    const expectedKeys = graphicIds.flatMap(topId => [
-      `${topId}--${sandJoggerId}`,
-      ...graphicContract.innerIdsAtReview.map(innerId => `${innerId}--${sandJoggerId}--owned-${topId}`),
-    ]);
-    const exportLooks = graphicLooks.filter(outfit => !outfit.layered || outfit.topId === 'white-tee');
+  for (const layered of [false, true]) {
+    const role = layered ? 'layered' : 'standalone';
+    const looks = reviewedGraphicLooks.filter(outfit => Boolean(outfit.layered) === layered);
+
+    test(`sand-cargo-joggers onboarding ${viewport.width}px Compare preserves every ${role} Graphic preview`, async ({ page }) => {
+      expect(looks).toHaveLength(graphicIds.length);
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('./'); await enter(page);
+      await page.getByRole('button', { name: 'Compare', exact: true }).click();
+      if (!layered) {
+        const options = await page.locator('#compare-left option').evaluateAll(elements => elements
+          .map(element => (element as HTMLOptionElement).value).filter(value => value.includes('--sand-cargo-joggers')));
+        expect(options.filter(option => option.split('--').some(id => graphicIds.includes(id))).sort())
+          .toEqual(graphicRecipes.map(recipe => recipe.key).sort());
+        expect(options).toHaveLength(keys.length + expectedGraphicKeys.length);
+      }
+      for (const outfit of looks) {
+        await page.locator('#compare-left').selectOption(boardForOutfit(outfit)!.key);
+        await expectGraphicPreview(page.locator('#compare-left-result'), outfit);
+      }
+    });
+
+    test(`sand-cargo-joggers onboarding ${viewport.width}px ${role} Graphic requests retain exact pieces and preview limits`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto('./'); await enter(page);
+      await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+      await page.locator('#board-garment').selectOption(sandJoggerId);
+      await page.locator('#board-hem').selectOption(layered ? graphicContract.innerHem : 'untucked');
+      const pager = page.locator('#boards-page');
+      const wanted = new Map(looks.map(outfit => [boardForOutfit(outfit)!.key, outfit]));
+      for (const value of await pager.locator('option').evaluateAll(options => options.map(option => (option as HTMLOptionElement).value))) {
+        await pager.selectOption(value);
+        const visible = await page.locator('#board-grid [data-open-board]').evaluateAll(cards =>
+          cards.map(card => card.getAttribute('data-open-board')!));
+        for (const boardKey of visible) {
+          const outfit = wanted.get(boardKey);
+          if (!outfit) continue;
+          const key = graphicTeeKey(outfit);
+          const garmentIds = graphicTeeGarmentIds(outfit);
+          const hem = outfit.layered ? graphicContract.innerHem : 'untucked';
+          await page.locator(`[data-open-board="${boardKey}"]`).click();
+          await expectGraphicPreview(page.locator('#board-detail'), outfit);
+          const pending = page.waitForEvent('download');
+          await click(page, page.locator('#board-export'));
+          const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+          expect(request.selection).toMatchObject({
+            garmentIds, matchedOutfitKey: key, requestedHem: hem, layerOrder: garmentIds.slice(0, -1),
+          });
+          expect(request.selection.pieces.map((piece: { id: string }) => piece.id)).toEqual(garmentIds);
+          expect(request.selection.pieces.find((piece: { id: string }) => piece.id === sandJoggerId).reference.url).toMatch(productRoute);
+          const referenceOnly = garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id));
+          const authored = graphicTeeEntries.find(entry => garmentIds.includes(entry.garment.id))?.compositions[key]?.assessment;
+          if (referenceOnly) expect(request.assessment.edition).toBe(authored?.version);
+          else if (!garmentIds.some(id => graphicContract.garmentIds.includes(id))) {
+            expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
+          } else expect(request.assessment.edition).toBe(graphicTeesEdition);
+          expectGraphicMetadata(request, outfit);
+          expect(request.preview).toMatchObject({
+            kind: referenceOnly ? 'photographic-preview-unavailable' : 'masked-photographic-colour-preview', garmentIds, hem,
+          });
+          expect(request.imageGeneration).toMatchObject({ automaticGeneration: false, eligible: false, personalRating: null, status: 'rate-first' });
+          await click(page, page.locator('#board-close'));
+          wanted.delete(boardKey);
+        }
+        if (!wanted.size) break;
+      }
+      expect([...wanted.keys()]).toEqual([]);
+    });
+  }
+
+  test(`sand-cargo-joggers onboarding ${viewport.width}px preference export retains every Graphic option`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
-    await page.getByRole('button', { name: 'All outfits', exact: true }).click();
-    await page.locator('#board-garment').selectOption(sandJoggerId);
-    for (const outfit of exportLooks) {
-      const key = graphicTeeKey(outfit);
-      const garmentIds = graphicTeeGarmentIds(outfit);
-      const hem = outfit.layered ? graphicContract.innerHem : 'untucked';
-      await click(page, await boardCard(page, boardForOutfit(outfit)!.key));
-      await expectGraphicPreview(page.locator('#board-detail'), outfit);
-      const pending = page.waitForEvent('download');
-      await click(page, page.locator('#board-export'));
-      const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
-      expect(request.selection).toMatchObject({
-        garmentIds, matchedOutfitKey: key, requestedHem: hem, layerOrder: garmentIds.slice(0, -1),
-      });
-      expect(request.selection.pieces.map((piece: { id: string }) => piece.id)).toEqual(garmentIds);
-      expect(request.selection.pieces.find((piece: { id: string }) => piece.id === sandJoggerId).reference.url).toMatch(productRoute);
-      const referenceOnly = garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id));
-      const authored = graphicTeeEntries.find(entry => garmentIds.includes(entry.garment.id))?.compositions[key]?.assessment;
-      if (referenceOnly) expect(request.assessment.edition).toBe(authored?.version);
-      else if (!garmentIds.some(id => graphicContract.garmentIds.includes(id))) {
-        expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
-      } else expect(request.assessment.edition).toBe(graphicTeesEdition);
-      expectGraphicMetadata(request, outfit);
-      expect(request.preview).toMatchObject({
-        kind: referenceOnly ? 'photographic-preview-unavailable' : 'masked-photographic-colour-preview', garmentIds, hem,
-      });
-      expect(request.imageGeneration).toMatchObject({ automaticGeneration: false, eligible: false, personalRating: null, status: 'rate-first' });
-      await click(page, page.locator('#board-close'));
-    }
     await openOptions(page); await page.locator('#export-data').click();
     const pending = page.waitForEvent('download');
     await page.locator('#download-preferences').click();
     const handoff = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
     const choices = handoff.outfitChoices.filter((choice: { outfit: { bottomId: string }; garmentIds: string[] }) =>
       choice.outfit.bottomId === sandJoggerId && choice.garmentIds.some(id => graphicIds.includes(id)));
-    expect(choices.map((choice: { key: string }) => choice.key).sort()).toEqual([...expectedKeys].sort());
+    expect(choices.map((choice: { key: string }) => choice.key).sort()).toEqual([...expectedGraphicKeys].sort());
     for (const choice of choices) {
       const outfit = graphicLooks.find(outfit => graphicTeeKey(outfit) === choice.key)!;
       const garmentIds = graphicTeeGarmentIds(outfit);
@@ -338,7 +366,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     }
     const coverage = handoff.imageCoverage.combinations.filter((entry: { garmentIds: string[] }) =>
       entry.garmentIds.includes(sandJoggerId) && entry.garmentIds.some(id => graphicIds.includes(id)));
-    expect(coverage).toHaveLength(expectedKeys.length);
+    expect(coverage).toHaveLength(expectedGraphicKeys.length);
     await page.keyboard.press('Escape');
     await bounds(page);
   });

@@ -2624,18 +2624,25 @@ describe('Copilot-authored fashion reviews', () => {
     expect(outfitGarmentIds(historic)).toEqual(['white-tee', 'reference-short-tee', 'black-cargos']);
     expect(wardrobe.some(g => g.id === 'light-olive' || g.id === 'olive-ribbed')).toBe(false);
   });
-  it('covers every supported identity with a bounded assessment or an explicit independent-scoring deferral', () => {
-    const looks = outfitCombinations();
-    const actionPending = new Set(onboardedEntries.flatMap(entry => Object.keys(entry.pendingRecommendations ?? {})));
-    expect(looks).toHaveLength(wardrobeCounts.privateKeys);
-    expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
-    expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
+  const scoredCatalogue = outfitCombinations();
+  const historicTrouserLooks = scoredCatalogue.filter(look => reviewedTrouser(look.bottomId));
+  const actionPending = new Set(onboardedEntries.flatMap(entry => Object.keys(entry.pendingRecommendations ?? {})));
+  const scoredBatches = Array.from({ length: Math.ceil(scoredCatalogue.length / 2000) }, (_, index) => ({
+    batch: index + 1, looks: scoredCatalogue.slice(index * 2000, (index + 1) * 2000),
+  }));
+  it('keeps the complete supported and historical-assessment catalogue counts', () => {
+    expect(scoredCatalogue).toHaveLength(wardrobeCounts.privateKeys);
+    expect(historicTrouserLooks).toHaveLength(wardrobeCounts.legacyTrouserKeys);
+    expect(new Set(historicTrouserLooks.map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
+  });
+  it.each(scoredBatches)('covers every supported identity with a bounded assessment or exact deferral (batch $batch)', ({ looks }) => {
     for (const look of looks) {
-      const currentTee = heatherGreyWaffleIn(look) || blackAcidWashAssessments.has(outfitKey(look));
+      const key = outfitKey(look);
+      const currentTee = heatherGreyWaffleIn(look) || blackAcidWashAssessments.has(key);
       const deferred = outfitHasSweatpants(look)
-        ? !onboardedEntries.some(entry => Object.hasOwn(entry.compositions, outfitKey(look)))
+        ? !onboardedEntries.some(entry => Object.hasOwn(entry.compositions, key))
         : (look.bottomId === brownStraightJeansId && !currentTee && !outfitGarmentIds(look).some(id => graphicTeeReferenceOnlyIds.has(id)))
-          || actionPending.has(outfitKey(look))
+          || actionPending.has(key)
           || (!currentTee && (Boolean(solidOversizedTeeIn(look)) || look.outerId === oliveRibbedShacketId))
           || Boolean(poloProductFor(look.topId)) || isTraditionalTop(look.topId);
       const review = deferred ? fashionReviewIfAvailable(look) : fashionReview(look);

@@ -611,6 +611,10 @@
   }
   #app.editorial-ui .wardrobe .filters button { padding: 5px 0; }
 }
+@media (max-width: 360px) {
+  #app.editorial-ui .wardrobe .filters { grid-template-columns: repeat(3, minmax(44px, 1fr)); }
+  #app.editorial-ui .wardrobe .filters button { overflow-wrap: anywhere; }
+}
 #app.editorial-ui .collection-type-picker { flex: 0 0 auto; min-width: 0; }
 #app.editorial-ui .wardrobe .collection-type-picker > summary {
   display: flex;
@@ -851,7 +855,6 @@
 @media (min-width: 1051px) and (min-height: 501px) {
   .editorial-ui .workspace[data-panel=wardrobe] .cover-caption h2 {
     font-size: clamp(18px, 4cqw, 24px);
-    line-height: 1.25;
   }
 
   .editorial-ui .workspace[data-panel=wardrobe] .outfit-caption :is(.fashion-score, .personal-rating) {

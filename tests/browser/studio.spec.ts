@@ -446,7 +446,8 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
   });
 }
 
-test('Pairings never fills an empty curated lock with held pairs and cycles only explained approved looks', async ({ page }) => {
+test('Pairings never fills an empty curated lock with held pairs', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./'); await enter(page);
   await choosePieces(page, 'charcoal-tee', 'black-cargos');
   await openPanel(page, 'stylist');
@@ -454,17 +455,26 @@ test('Pairings never fills an empty curated lock with held pairs and cycles only
   await expect(page.locator('#try-look')).toBeDisabled();
   await expect(page.locator('#recommendation')).toContainText('No matching curated pairings');
   await page.locator('#lock-piece').uncheck();
+  await expect(page.locator('#try-look')).toBeEnabled();
+});
+
+test('Pairings cycles only explained approved looks', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./'); await enter(page);
+  await openPanel(page, 'stylist');
+  const tryLook = page.locator('#try-look');
+  const nextLook = page.locator('#next-look');
+  const recommendation = page.locator('#recommendation');
   const seen = new Set<string>();
   for (let i = 0; i < 10; i++) {
-    await click(page, page.locator('#try-look'));
+    await tryLook.click();
     await expect(page.locator('.outfit-desk')).toHaveAttribute('data-styling-status', 'recommended');
-    const recommendation = page.locator('#recommendation');
     await expect(recommendation).not.toContainText('Focal point:');
-    await click(page, recommendation.locator('button.fashion-score'));
+    await recommendation.locator('button.fashion-score').click();
     await expect(page.locator('#fashion-styling-reason')).toContainText('Focal point:');
     await page.keyboard.press('Escape');
     seen.add(await page.locator('#selected-look').evaluate(e => `${(e as HTMLElement).dataset.top}--${(e as HTMLElement).dataset.bottom}`));
-    await click(page, page.locator('#next-look'));
+    await nextLook.click();
   }
   expect(seen.size).toBe(10);
   expect([...seen].some(key => key.startsWith('olive-ribbed'))).toBe(false);
@@ -887,7 +897,8 @@ for (const [index, viewport] of [
     await page.locator('#garments .garment-card').last().scrollIntoViewIfNeeded();
     expect(await page.locator('#garments').evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     const filters = page.getByRole('group', { name: 'Filter garments' }).getByRole('button');
-    await expect(filters).toHaveCount(6);
+    expect(await filters.evaluateAll(buttons => buttons.map(button => button.getAttribute('data-category'))))
+      .toEqual(['all', 'top', 'bottom', 'accessory', 'athletic', 'footwear', 'other']);
     for (const filter of await filters.all()) {
       await expect(filter).toHaveCSS('font-size', '12px');
       expect((await filter.boundingBox())!.height).toBeGreaterThanOrEqual(44);

@@ -8,17 +8,22 @@ it was not a compilation failure and is not relabelled as a pass.
 
 Website updates still runs runner guards, the production build, domain tests
 and every browser case **except** those explicitly tagged
-`@local-visual-audit`. Currently that tag selects exactly three cases:
+`@local-visual-audit`. Currently that tag selects exactly four cases:
 
 - Painted wallpaper continuity in dark.
 - Painted wallpaper continuity in light.
 - Uniform transparent material without extra opaque card/control frames.
+- Clear garment corners revealing the wallpaper without changing cloth or labels.
 
-The additional material case is cosmetic styling. Keyboard access, readable
+The material audits cover cosmetic styling. Keyboard access, readable
 contrast, layouts, image/mask integrity, reduced motion/transparency, visible
 storage failures, ratings and exports stay release-blocking. Do not tag an
 essential workflow just to obtain a green release. The deployment's exact-main
 guard and publication permissions are unchanged.
+
+The five previously excluded desktop sweatshirt journeys are release-blocking
+again. They use the exact carpenter assessment when one is authored for that
+ordered look.
 
 Run the retained local audit with `npm run test:visual`. Its original strict
 native timestamps, raster dimensions, sample count and12-unit pixel limit are

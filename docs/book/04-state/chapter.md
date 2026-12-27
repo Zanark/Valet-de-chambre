@@ -244,14 +244,20 @@ a valuation nor a complete spending history.
 ### Worked example CH04-W02: three prices, two observations
 
 Leave one garment's amount blank, enter `0.10` for another and `0.20` for a
-third. The overview reports two recorded costs and one unknown among those
-three pieces, not three purchases costing thirty paise. `spendingSummary`
-converts each recorded INR amount to integer paise before summing: ten plus
-twenty equals thirty. The display formats that result as INR 0.30. The
-unknown garment remains unknown, even when its shopping link is present.
+third, assuming one copy of each. The overview reports two recorded costs and
+one unknown among those three pieces, not three purchases costing thirty
+paise. `spendingSummary` converts each unit price to integer paise, multiplies
+it by the owned quantity, then sums the subtotals. Ten plus twenty equals
+thirty here, so the display reads INR 0.30. The unknown garment remains
+unknown, even when its shopping link is present.
+
+For ten copies at INR 123.45 each, store just the unit price of INR 123.45.
+The subtotal is 12,345 paise times ten, or INR 1,234.50, and the breakdown
+counts ten recorded costs. The grand total adds that subtotal, not the price
+of one copy. A footwear pair is one owned unit, priced per pair.
 
 `spendingEntry` accepts ordinary nonnegative decimal input with at most two
-decimal places, up to INR 1,000,000,000 per garment. The private-data validator
+decimal places, up to INR 1,000,000,000 per unit. The private-data validator
 enforces the same monetary precision on imported JSON. Complete HTTP(S)
 shopping URLs up to 8,192 characters are accepted without a retailer list.
 They are stored and escaped for display, not fetched, scraped or embedded.

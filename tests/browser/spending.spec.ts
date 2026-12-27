@@ -309,11 +309,15 @@ test('import prices and shopping links without replacing other private data', as
   const input = page.getByLabel('Valet export file');
   await expect(input).toBeFocused();
   const shoppingUrl = 'https://import-shop.example/p?colour=black&size=L#details';
+  const boxers = 'checked-boxer-shorts';
+  const boxerUnitPrice = 123.45;
   const file = (link: string) => ({
     name: 'preferences.json',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ format: 'valet-preference-handoff', version: 1, privateTools: {
-      version: 1, ratings: {}, garmentSpending: { 'sand-tee': { shoppingUrl: link }, 'black-cargos': { amountInr: 0 } },
+      version: 1, ratings: {}, garmentSpending: {
+        'sand-tee': { shoppingUrl: link }, 'black-cargos': { amountInr: 0 }, [boxers]: { amountInr: boxerUnitPrice },
+      },
     } })),
   });
   await input.setInputFiles(file('javascript:alert(1)'));
@@ -336,9 +340,10 @@ test('import prices and shopping links without replacing other private data', as
   await tool(page, 'backup');
   await input.setInputFiles(file(shoppingUrl));
   await click(page, page.locator('#spending-import-submit'));
-  await expect(page.locator('.tool-message')).toContainText('Updated spending details for 2 garments');
-  const after = { ...before, revision: before.revision + 1, garmentSpending: {
+  await expect(page.locator('.tool-message')).toContainText('Updated spending details for 3 garments');
+  const after: typeof before = { ...before, revision: before.revision + 1, garmentSpending: {
     ...before.garmentSpending, 'sand-tee': { amountInr: 9, shoppingUrl }, 'black-cargos': { amountInr: 0 },
+    [boxers]: { amountInr: boxerUnitPrice },
   } };
   expect(await privateState(page)).toEqual(after);
   await input.setInputFiles(file(shoppingUrl));
@@ -348,10 +353,16 @@ test('import prices and shopping links without replacing other private data', as
   await openTools(page);
   await tool(page, 'spending');
   await expect(page.locator('[data-spending-piece="sand-tee"] a')).toHaveAttribute('href', shoppingUrl);
-  const untouchedDefaults = Object.entries(publishedSpending)
-    .filter(([id]) => !Object.hasOwn(after.garmentSpending, id))
-    .reduce((paise, [, tag]) => paise + toPaise(tag.amountInr ?? 0), 0);
-  await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText(formatCurrency(untouchedDefaults + 2500));
+  await expect(page.locator(`[data-spending-piece="${boxers}"]`)).toContainText(`${formatCurrency(toPaise(boxerUnitPrice))} each`);
+  const expectedTotal = wardrobe.reduce((paise, { id }) => {
+    const unitPrice = after.garmentSpending[id]?.amountInr ?? publishedSpending[id]?.amountInr ?? 0;
+    return paise + toPaise(unitPrice) * garmentQuantity(id);
+  }, 0);
+  await expect(page.locator('#spending-overview .spending-metric-value')).toHaveText(formatCurrency(expectedTotal));
+  await click(page, page.locator('#spending-overview'));
+  const boxerBreakdown = page.locator('#spending-breakdown [data-spending-category="boxer-shorts"]');
+  await expect(boxerBreakdown).toContainText(`10 owned · ${formatCurrency(123450)} recorded`);
+  await expect(boxerBreakdown).toContainText('10 costs recorded · 0 unknown');
   expect(await page.evaluate(() => localStorage.getItem('valet-wardrobe-v1'))).toEqual(preferences);
   expect(requests).toEqual([]);
 });

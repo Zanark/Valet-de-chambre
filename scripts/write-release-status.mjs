@@ -13,7 +13,7 @@ export function releaseStatus(env, now = new Date()) {
     verification: env.RELEASE_VERIFICATION === 'minimal' ? 'minimal-tests' : 'full-suite',
     qualification: env.RELEASE_VERIFICATION === 'minimal'
       ? 'Build, Collection thumbnail gate and non-garment checks; full garment and browser tests are not a publication gate.'
-      : 'Published after the Website build, Collection thumbnail gate, domain tests and all enabled browser cases pass. Local visual audits and five documented sweatshirt cases are excluded; see TODO/167_ACTIONS_GREEN_RECOVERY.todo.',
+      : 'Published after Website validation, build, the Collection thumbnail gate, domain tests and all release browser cases pass. Only the explicitly local visual audits are excluded; see docs/RELEASE-GATES.md.',
     builtAt: now.toISOString(),
     workflowUrl: `https://github.com/Zanark/Valet-de-chambre/actions/runs/${env.GITHUB_RUN_ID}`,
   };

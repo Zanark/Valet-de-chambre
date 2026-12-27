@@ -292,18 +292,18 @@ Website updates and Add clothing are separately qualified workflows. Clothing
 pushes, explicit publishing dispatches and recovery share `wardrobe-pages` with
 Website deployment. Manual Clothing runs with `publish=false` use their own
 run-ID groups.
-Website releases now exclude `@local-visual-audit`: two native wallpaper
-captures and one uniform-material styling check. Run `npm run test:visual`
+Website releases exclude `@local-visual-audit`: two native wallpaper
+captures and two cosmetic material checks. Run `npm run test:visual`
 locally; default `npm run test:e2e` still includes them. This is the owner's explicit priority change after run
 50894212677 lacked sufficient closely spaced captured frames, not a claim that
 the old optical failure passed.
 
-For the Actions recovery, Website also excludes `@website-repair-limit`.
-That tag covers only the five exhausted desktop sweatshirt qualification
-cases listed in `TODO/167_ACTIONS_GREEN_RECOVERY.todo`; their phone cases
-and other browser checks remain. The tests are still runnable locally.
-They were not counted as passed, and the Website release receipt discloses
-the exclusions.
+The five desktop sweatshirt journeys temporarily excluded during the earlier
+Actions recovery are once again release-blocking. Their export checks now
+require the exact independently authored deep-black carpenter assessment
+when that bottom is selected, not the earlier sweatshirt-colour edition.
+The historical run and exclusions remain documented in
+`TODO/167_ACTIONS_GREEN_RECOVERY.todo`.
 
 Website's single-worker domain job runs independently of the release build.
 The eight browser shards still test one exact build artifact, and deployment

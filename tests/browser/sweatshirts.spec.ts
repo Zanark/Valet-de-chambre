@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { mauveJoggerEdition, mauveJoggerId } from '../../src/mauve-jogger-data';
 import { sandJoggerEdition, sandJoggerId } from '../../src/sand-jogger-data';
+import { deepBlackCarpenterEntries } from '../../src/deep-black-carpenter-data';
 import style from '../../src/sweatshirt-style.json' with { type: 'json' };
 import cargoDenim from '../../src/cargo-denim-style.json' with { type: 'json' };
 import colours from '../../src/sweatshirt-colours.json' with { type: 'json' };
@@ -12,16 +13,10 @@ import { wardrobeCounts } from '../wardrobe-counts';
 import { bounds, choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle } from './viewport-helpers';
 
 const lightGreenProductImage = /garments\/revisions\/light-green-sweatshirt-reference-v2-outlined\.webp\?v=[a-f0-9]{12}$/;
-
-// Website recovery 51910216016: only these cases exceeded the allowed failure count.
-const websiteRepairLimit = new Set([
-  'burgundy-sweatshirt', 'light-green-sweatshirt', 'navy-blue-sweatshirt', 'brown-sweatshirt', 'dark-brown-sweatshirt',
-]);
+const [deepBlackCarpenter] = deepBlackCarpenterEntries;
 
 for (const id of style.garmentIds) {
-  test(`${id} onboarding qualifies every original cargo bottom, masked photographic construction and exact export`, {
-    tag: websiteRepairLimit.has(id) ? ['@website-repair-limit'] : [],
-  }, async ({ page }) => {
+  test(`${id} onboarding qualifies every original cargo bottom, masked photographic construction and exact export`, async ({ page }) => {
     test.setTimeout(90000);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
@@ -138,6 +133,7 @@ for (const id of style.garmentIds) {
       const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
       expect(request.selection).toMatchObject({ garmentIds: [id, bottom], requestedHem: 'untucked', layerOrder: [id] });
       expect(request.assessment.edition).toBe(bottom === sandJoggerId ? sandJoggerEdition : bottom === mauveJoggerId ? mauveJoggerEdition
+        : bottom === deepBlackCarpenter.garment.id ? deepBlackCarpenter.compositions[key].assessment.version
         : newColour ? colours.version : id === 'pink-clay-sweatshirt' ? 'valet-fashion-v29-light-pink' : cargoDenim.ownerCorrectedIds.includes(bottom)
         ? 'valet-fashion-v27-cargo-denim-correction' : 'valet-fashion-v26-sweatshirts');
       expect(request.template).toMatchObject({ garmentIds: [id, bottom], hem: 'untucked', approximate: true, generatedImageFiles: 0 });

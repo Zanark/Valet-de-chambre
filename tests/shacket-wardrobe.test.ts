@@ -240,7 +240,7 @@ describe('owned full-sleeve outerwear domain', () => {
     }
   });
 
-  it('carries the same exact outfit through catalogue boards, ratings, storage, private backup and both exports', () => {
+  it('assembles the exact open-shacket board and complete catalogue image coverage', () => {
     const ids = outfitGarmentIds(look), group = outfitCatalogue().find(candidate => candidate.key === ids.join('--'))!;
     const recipe = boardForOutfit(look)!;
     expect(group.variants).toEqual([recipe]);
@@ -256,6 +256,11 @@ describe('owned full-sleeve outerwear domain', () => {
       garmentCombinations: wardrobeCounts.groups, styledPhotoTarget: wardrobeCounts.variants,
       supportedStyledCombinations: wardrobeCounts.supported, requiresAppSupport: wardrobeCounts.prospective,
     });
+  });
+
+  it('carries the same exact outfit through ratings, storage, private backup and both exports', () => {
+    const ids = outfitGarmentIds(look);
+    const group = outfitCatalogue().find(candidate => candidate.key === ids.join('--'))!;
     const preferences = { ...initialPreferences(), outfit: look, saved: [{ ...look, id: outfitKey(look) }] };
     let raw = '';
     savePreferences({ setItem: (_key, value) => { raw = value; } }, preferences);

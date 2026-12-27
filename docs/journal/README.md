@@ -1,5 +1,19 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The full release had to catch up with the wardrobe
+
+The Website checks found an actual phone layout problem as well as outdated
+expectations about the new shelves and garment boards. The old sweatshirt
+exclusions could come back once the test read each exact carpenter review.
+See `vdc-website-checks-catch-up`.
+
+## 27 December 2026 - The card was one; the wardrobe held ten
+
+The Spending total already counted every owned copy. A browser check caught
+an old expectation that counted each design only once. The replacement
+check stores one unit price and verifies the ten-copy subtotal.
+See `vdc-spending-counts-each-owned-unit`.
+
 ## 27 December 2026 - The score did not belong to every black tee
 
 The new Acid Wash scores exposed old tests that treated all solid-tee

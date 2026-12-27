@@ -8,6 +8,9 @@ import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
 import { poloProductFor } from '../../src/polo-data';
 import { isSuppliedTraditionalReference, silverGreyLinenTrousersId } from '../../src/traditional-wear-data';
 import { businessCasualBracesRole } from '../../src/business-casual-braces-data';
+import { eepyGraphicTeeId } from '../../src/graphic-tees-data';
+import { heatherGreyWaffleId } from '../../src/heather-grey-waffle';
+import { blackAcidWashTeeId } from '../../src/solid-oversized-tees';
 import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
 import stickerProducts from '../../src/graphic-tees-sticker-products.json' with { type: 'json' };
 import { fashionDirections } from '../../src/fashion';
@@ -344,7 +347,7 @@ test('Collection shows garments without models while outfit editorials keep thei
   const garments = page.locator('#garments .garment-card img');
   await expect(garments).toHaveCount(wardrobeCounts.outfitPieces);
   await garments.evaluateAll(images => images.forEach(image => { (image as HTMLImageElement).loading = 'eager'; }));
-  for (const { id, name } of wardrobe.filter(isOutfitGarment)) {
+  for (const { id, name, model } of wardrobe.filter(isOutfitGarment)) {
     const image = page.locator(`#garments [data-garment="${id}"] img`);
     const collared = collaredProducts.garments.find(product => product.id === id);
     const graphic = stickerProducts.garments.find(product => product.id === id);
@@ -352,12 +355,15 @@ test('Collection shows garments without models while outfit editorials keep thei
     const reference = new URL(url);
     await expect(image).toHaveAttribute('src', `${reference.pathname}${reference.search}`);
     await expect(image).toHaveAttribute('alt', graphic
-      ? graphic.layout === 'front-only' ? /front-only garment reference.*No back print/
+      ? graphic.layout === 'front-only'
+        ? graphic.editions.back ? /front-only garment reference.*separate back reference/
+          : id === eepyGraphicTeeId ? /front-only garment reference.*No back print/ : /front-only garment reference/
         : /realistic garment-only (?:front left and back right|front above back), showing both distinct prints on one tee/
       : id === 'mint-dress-shirt' ? /^Pressed garment approximation based on the supplied product: /
         : id === 'gold-accents-kurta' ? /^Pressed Gold Accents garment approximation; floral detail may differ: /
         : id === silverGreyLinenTrousersId ? /^Pressed relaxed-fit linen trouser approximation: /
-        : businessCasualBracesRole(id) || poloProductFor(id) || id === oliveRibbedShacketId ? `Garment cutout from the supplied product image: ${name}`
+        : businessCasualBracesRole(id) || poloProductFor(id) || id === oliveRibbedShacketId
+          || id === heatherGreyWaffleId || id === blackAcidWashTeeId || model === 'sweatpants' ? `Garment cutout from the supplied product image: ${name}`
           : collared && 'ownerSupplied' in collared && collared.ownerSupplied ? `Garment cutout from the supplied product image: ${name}`
             : isSuppliedTraditionalReference(id) ? /^Supplied traditional garment reference: /
               : id === brownStraightJeansId ? `Recoloured plain straight-leg denim product approximation: ${name}`
