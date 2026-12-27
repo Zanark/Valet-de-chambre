@@ -13,7 +13,7 @@ const athletic = [
   ['black-swimming-cap', 'swimming-caps', 1],
   ['green-accent-swimming-goggles', 'swimming-goggles', 1],
   ['black-padded-cycling-shorts', 'cycling-shorts', 2],
-  ['black-bandana', 'bandanas', 4],
+  ['black-bandana', 'bandanas', 5],
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2, 'pairs'],
 ] as const;
@@ -114,7 +114,7 @@ for (const [id, type, tab, quantity, unit] of [
     await click(page, page.locator(`[data-collection-type="${type}"]`));
     await expect(page.locator('#garments .garment-card')).toHaveCount(typeSizes.get(type) ?? 1);
     if (id === 'yellow-floral-bandana') {
-      await expect(page.locator('[data-garment-record=black-bandana] .garment-quantity')).toHaveText('4');
+      await expect(page.locator('[data-garment-record=black-bandana] .garment-quantity')).toHaveText('5');
     }
     const image = card.locator('img');
     const product = expectedOutlinedProduct(id, page.url());

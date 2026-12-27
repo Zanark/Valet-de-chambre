@@ -1,7 +1,7 @@
 # Record the separate yellow floral bandana
 
 Status: DONE
-Milestone: One yellow floral bandana card represents three copies; the existing black bandana still represents four.
+Milestone: One yellow floral bandana card represents three copies; the existing black bandana now represents five after a separate increment.
 Dependencies: TODO192 Athletic, its reviewed black bandana cutout and the supplied yellow floral cloth reference.
 Purpose: Reuse the requested draped presentation without merging two distinct designs or implying a new photographed drape.
 Tasks:
@@ -9,12 +9,13 @@ Tasks:
 - [x] Transfer the supplied yellow floral material to the black thumbnail's drape and preserve the original black product.
 - [x] Verify both independent cards on the existing localhost and prepare the trigger-only push.
 Acceptance criteria:
-- The yellow card shows 3 and the black card still shows 4. Both remain inventory-only.
+- The yellow card shows 3 and the black card shows 5. Both remain inventory-only.
 - The floral pattern and drape are recognizable at card scale. The thumbnail is a material approximation, not a photograph of the yellow garment worn or draped this way.
 - The reviewed yellow sticker has the same alpha as the black presentation and a distinct immutable product hash.
 - No price, link, outfit choice, model preview, rating or Fashion Score is introduced.
-Completion evidence: Light and dark native/card review and the raster gate passed. The yellow transparent and outlined alpha masks match their black counterparts exactly; existing black asset bytes are unchanged. Disposable Edge verified the exact yellow and black product routes and the independent 3 and 4 badges on the existing localhost, including their descending order.
+Completion evidence: Light and dark native/card review and the raster gate passed. The yellow transparent and outlined alpha masks match their black counterparts exactly; existing black asset bytes are unchanged. Disposable Edge verified the separate yellow and black cards, and the count follow-up on the existing localhost verified yellow 3 and black 5, with black still sorting first.
 Completion log:
+- 2026-12-27 - The owner incremented the black bandana to five after the initial yellow release. Yellow remains three, and both thumbnails are unchanged.
 - 2026-12-27 - The owner specified three separate yellow floral bandanas and requested the current black bandana's thumbnail shape with the supplied yellow pattern.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/195

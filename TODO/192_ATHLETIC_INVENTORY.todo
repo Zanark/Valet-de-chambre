@@ -17,6 +17,7 @@ Acceptance criteria:
 - All pieces, outfit selection, suggestions, models, ratings and Fashion Scoring remain unchanged.
 Completion evidence: All six reviewed outlines decoded on the existing localhost at 1440 and 320 pixels and returned the exact reviewed bytes. The bandana sorts first by quantity and the sleeves expose the pair count. Build, 283 domain cases and 41 compiled Edge cases passed after the Collection layout repair. Snapshot is trigger-only.
 Completion log:
+- 2026-12-27 - Follow-up to the original six-card release: the owner increased the black bandana from four to five. Its image and identity are unchanged; Yellow floral still has three.
 - 2026-12-27 - The compiled Collection regression caught Athletic wrapping at desktop width and stale four-tab fixtures. The compact layout keeps all six on one desktop row and puts three on each phone row, without shrinking the 44-pixel targets or relaxing the header-height limit.
 - 2026-12-27 - On the original preview, verified all six cards, clear goggles, the exact supplied shorts and the two garment-only panel cutouts, with no mannequin or hands. The bandana is four and the two sleeve pairs stay separate.
 - 2026-12-27 - The owner supplied a new two-panel reference for the bandana and sleeves and amended the bandana total to four. Sleeves stayed at two pairs.

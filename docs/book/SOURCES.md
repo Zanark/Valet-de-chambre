@@ -5,8 +5,8 @@ bandana in Athletic. `src/wardrobe.ts` and `src/collection-filters.ts` classify
 each item by the owner's requested role, not by whether it looks athletic.
 `src/inventory-only-products.json` binds the three individual source panels
 and the floral material transfer to their exact product editions. The black
-bandana appearance and four-copy count remain separate. See TODO195-196 and
-the inventory-only tests for the active routes, their counts and limits.
+bandana appearance and independently editable count remain separate. See
+TODO195-196 and the inventory-only tests for their active routes and limits.
 
 S287 records Athletic and checked boxer shorts. `src/inventory-category.ts`
 and `src/collection-filters.ts` share the read-only tab boundary with

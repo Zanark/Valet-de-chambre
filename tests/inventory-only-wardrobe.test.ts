@@ -26,7 +26,7 @@ const athletic = [
   ['black-swimming-cap', 'swimming-caps', 1],
   ['green-accent-swimming-goggles', 'swimming-goggles', 1],
   ['black-padded-cycling-shorts', 'cycling-shorts', 2],
-  ['black-bandana', 'bandanas', 4],
+  ['black-bandana', 'bandanas', 5],
   ['yellow-floral-bandana', 'bandanas', 3],
   ['black-arm-sleeves', 'arm-sleeves', 2],
 ] as const;
@@ -63,7 +63,7 @@ describe('Inventory-only Collection', () => {
     }
     const groups = spendingSummary(publishedSpending).groups.filter(group => ['bandanas', 'arm-sleeves'].includes(group.id));
     expect(groups).toMatchObject([
-      { id: 'bandanas', owned: 7, recorded: 0, unknown: 7, totalPaise: 0 },
+      { id: 'bandanas', owned: 8, recorded: 0, unknown: 8, totalPaise: 0 },
       { id: 'arm-sleeves', owned: 2, recorded: 0, unknown: 2, totalPaise: 0 },
     ]);
   });

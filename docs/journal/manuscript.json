@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v270-inventory-only-shorts-and-floral",
+  "edition": "v271-bandana-count-followup",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T07:10:21.7161983+05:30",
+  "cutoff": "2026-12-27T07:19:42.3514025+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -3363,6 +3363,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-one-more-black-bandana",
+      "when": "2026-12-27T07:19:42.3514025+05:30",
+      "heading": "One more black bandana",
+      "paragraphs": [
+        "After the floral version was on its own card, the owner counted one more black bandana. The black badge went to five. Yellow stayed at three, and the black thumbnail stayed exactly the same. The shelf could absorb a corrected count without treating it as a new design."
+      ],
+      "evidence": [
+        {"sourceId": "owned-athletic-gear", "locator": "Owner's black-only count increment and same-address badge, sort and image checks"},
+        {"sourceId": "owned-yellow-floral-bandana", "locator": "Unchanged yellow count and independent card"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The existing localhost shows five black and three yellow floral bandanas with the same product thumbnails."}
+      ]
+    },
     {
       "id": "vdc-shorts-and-floral-bandana",
       "when": "2026-12-27T07:10:21.7161983+05:30",

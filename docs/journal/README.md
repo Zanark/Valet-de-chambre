@@ -1,5 +1,10 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - One more black bandana
+
+The black card went to five. Yellow stayed at three, and neither picture
+changed. See `vdc-one-more-black-bandana`.
+
 ## 27 December 2026 - Same shape, different bandana
 
 The three shorts each kept their own panel. The separate yellow bandana

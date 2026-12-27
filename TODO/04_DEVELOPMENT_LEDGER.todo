@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-27 - Count follow-up: black bandana increased from four to five; Yellow floral remains three. The existing localhost shows separate cards, black first by quantity, and the same reviewed black outline bytes.
+
 - 2026-12-27 - Final shorts/bandana source: production build, exact built Collection checks (65 current attestations, 92 unchanged legacy editions), 23 Edge cases and both existing localhost sizes passed. The parallel domain run passed 282 cases with one Mandarin export timeout. A cold single-case rerun also timed out; the unchanged Mandarin file passed all nine cases serially, with the original five-second limit. No checks were removed or weakened.
 
 - 2026-12-27 - TODO195-196: Three supplied shorts panels yield three distinct records in Others; the Yellow floral bandana borrows only the black thumbnail drape and has its own quantity of three. No original private sheet is a public asset. The prior qualified inventory milestone was verified at remote main `c0aa3d4` after 283 domain and 41 compiled browser cases; Snapshot remained trigger-only.
