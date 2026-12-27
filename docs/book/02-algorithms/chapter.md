@@ -518,7 +518,9 @@ outfit matcher. For example, three navy cotton vests share one record and one
 thumbnail with a quantity of three. At INR 233 per item they contribute INR
 699 to Spending, but create no outfit or rating identities. Keeping the stock
 count separate from the recipe set avoids treating identical copies as
-different looks. [S286]
+different looks. Number of pieces sorts numerically by that same count,
+descending when you want the largest stacks first. Equal stacks retain
+Collection order. [S286]
 
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?

@@ -1,4 +1,4 @@
-import type { Garment } from './wardrobe';
+import { garmentQuantity, type Garment } from './wardrobe';
 import { collectionTypes, garmentCollectionType } from './collection-filters';
 import publications from './collection-added.json' with { type: 'json' };
 
@@ -7,6 +7,7 @@ export const collectionSortMethods = [
   { id: 'added', label: 'Date added online' },
   { id: 'name', label: 'Name' },
   { id: 'type', label: 'Garment type' },
+  { id: 'quantity', label: 'Number of pieces' },
 ] as const;
 export type CollectionSort = typeof collectionSortMethods[number]['id'];
 export type CollectionSortDirection = 'asc' | 'desc';
@@ -39,6 +40,7 @@ export function sortCollection(items: readonly Garment[], method: CollectionSort
     else if (method === 'name') order = compareText(a.item.name, b.item.name);
     else if (method === 'type') order = compareText(typeNames.get(garmentCollectionType(a.item)) ?? '',
       typeNames.get(garmentCollectionType(b.item)) ?? '');
+    else if (method === 'quantity') order = garmentQuantity(a.item.id) - garmentQuantity(b.item.id);
     else if (a.date && b.date) {
       if (a.date.state !== b.date.state) {
         if (a.date.state === 'unknown' || b.date.state === 'unknown') return a.date.state === 'unknown' ? 1 : -1;

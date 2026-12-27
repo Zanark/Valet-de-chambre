@@ -2,12 +2,20 @@ import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import published from './scripts/published-images.json' with { type: 'json' };
 
 const expectedSpending = process.env.VALET_SPENDING_SHA256;
 if (expectedSpending && createHash('sha256')
   .update(readFileSync(new URL('./config/garment-spending.json', import.meta.url))).digest('hex') !== expectedSpending) {
   throw new Error('The spending data differs from the verified Config input.');
+}
+
+// A rehearsal checkout can itself live under a parent .local directory.
+const stagingPath = fileURLToPath(new URL('./.local', import.meta.url));
+function isLocalStaging(filename: string): boolean {
+  const relative = path.relative(stagingPath, path.resolve(filename));
+  return relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
 }
 
 function publishedImages(): Plugin {
@@ -42,5 +50,5 @@ export default defineConfig({
   base: '/Valet-de-chambre/',
   plugins: [publishedImages()],
   build: { outDir: process.env.VALET_BUILD_OUT_DIR || 'dist' },
-  server: { watch: { ignored: ['**/.local/**'] } },
+  server: { watch: { ignored: isLocalStaging } },
 });

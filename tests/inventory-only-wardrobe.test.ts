@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { combinationRequest, garmentLooks, matchCollection, selectedGarments } from '../src/collection-builder';
 import { collectionCategories, garmentCollectionType, matchesCollection } from '../src/collection-filters';
+import { sortCollection } from '../src/collection-sort';
 import { fashionReviewIfAvailable } from '../src/fashion-score';
 import { initialLife, rateOutfit } from '../src/life';
 import { outfitCatalogue } from '../src/outfit-catalogue';
@@ -53,6 +54,17 @@ describe('Inventory-only Others', () => {
     ]) expect(validOutfit(outfit)).toBe(false);
     expect(() => rateOutfit(initialLife(), { ...ordinary, topId: id }, 4)).toThrow('supported outfit');
     expect(() => fashionReviewIfAvailable({ ...ordinary, outerId: id })).toThrow('valid wardrobe composition');
+  });
+
+  it('sorts by physical copies in both directions and keeps equal quantities in collection order', () => {
+    const items = ['white-sleeveless-vest', 'navy-sleeveless-vest', 'pink-sleeveless-vest',
+      'mint-sleeveless-vest', 'olive-jersey-vest', 'black-sleeveless-vest'].map(getGarment);
+    expect(sortCollection(items, 'quantity', 'desc').map(item => item.id))
+      .toEqual(['navy-sleeveless-vest', 'mint-sleeveless-vest', 'black-sleeveless-vest',
+        'pink-sleeveless-vest', 'white-sleeveless-vest', 'olive-jersey-vest']);
+    expect(sortCollection(items, 'quantity', 'asc').map(item => item.id))
+      .toEqual(['white-sleeveless-vest', 'olive-jersey-vest', 'pink-sleeveless-vest',
+        'navy-sleeveless-vest', 'mint-sleeveless-vest', 'black-sleeveless-vest']);
   });
 
   it('keeps the approved unit prices and counts all eighteen copies in Spending', () => {

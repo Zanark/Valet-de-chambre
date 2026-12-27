@@ -9,6 +9,10 @@ copies separate from outfit keys, ratings, scores and model coverage.
 approved local garment-only approximations; they do not prove physical fit
 or owner acceptance. `tests/inventory-only-wardrobe.test.ts` and
 `tests/browser/others-inventory.spec.ts` exercise the two boundaries.
+Its live preview also verifies six columns on wide screens and independent
+ascending and descending quantity order. `vite.config.ts` ignores staging
+relative to the active checkout so a rehearsal under a parent `.local`
+directory still watches its own source files.
 
 S285 records the new supplied Olive ribbed shacket product in
 `public/editorial/garments/sources/olive-ribbed-shacket-supplied-20261227-v1.json`

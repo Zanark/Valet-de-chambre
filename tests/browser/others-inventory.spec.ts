@@ -27,6 +27,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
     await expect(others).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.outfit-desk')).toBeHidden();
     await expect(page.locator('#garments .garment-card')).toHaveCount(9);
+    const firstRow = await page.locator('#garments .garment-card').evaluateAll(cards => {
+      const top = cards[0].getBoundingClientRect().top;
+      return cards.filter(card => Math.abs(card.getBoundingClientRect().top - top) < 1).length;
+    });
+    expect(firstRow).toBe(viewport.width === 1440 ? 6 : 2);
     await expect(page.locator('#garments button')).toHaveCount(0);
     await expect(page.locator('#garments .garment-quantity')).toHaveCount(6);
     for (const [id, quantity] of vests) {
@@ -52,6 +57,19 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
     await expect.poll(() => lightBlue.locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBe(600);
     await label.click();
     expect(await selected()).toEqual(before);
+    if (viewport.width === 1440) {
+      await page.locator('#collection-sort-label').click();
+      await page.getByRole('button', { name: 'Number of pieces', exact: true }).click();
+      const cardIds = () => page.locator('[data-garment-record]').evaluateAll(cards =>
+        cards.map(card => card.getAttribute('data-garment-record')));
+      expect((await cardIds()).slice(0, 3)).toEqual([
+        'mint-sleeveless-vest', 'navy-sleeveless-vest', 'black-sleeveless-vest',
+      ]);
+      await page.getByRole('button', { name: 'Sort ascending', exact: true }).click();
+      expect((await cardIds()).slice(0, 3)).toEqual([
+        'white-sleeveless-vest', 'red-striped-jersey-vest', 'olive-jersey-vest',
+      ]);
+    }
     await page.getByRole('button', { name: /^All pieces\b/ }).click();
     await expect(page.locator('#garments [data-garment-record]')).toHaveCount(0);
     await page.locator('#search').fill('Light blue sleeveless vest');
