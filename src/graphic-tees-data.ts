@@ -6,6 +6,10 @@ import ironedProducts from './graphic-tees-ironed-products.json' with { type: 'j
 import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
 import { brownStraightJeansId } from './brown-straight-fit-jeans';
 import { blackSwordsmanCompositions, blackSwordsmanGraphicTeeId } from './black-swordsman-graphic-tee-assessments';
+import { microsoftHackathonGraphicTee, microsoftHackathonTeeId } from './microsoft-hackathon-graphic-tee';
+import { faaaaaahGraphicTee, faaaaaahGraphicTeeEntry, faaaaaahGraphicTeeId } from './faaaaaah-graphic-tee-data';
+import { chillOutGraphicTeeCompositions, chillOutGraphicTeeId } from './graphic-tees-chill-out';
+import { unrealEngineCompositions, unrealEngineGraphicTeeId } from './unreal-engine-graphic-tee-assessments';
 
 const reviewedCompositions = assessments as OnboardedEntry['compositions'];
 export const graphicTeeBottomIds: readonly string[] = [...contract.bottomIdsAtReview, brownStraightJeansId];
@@ -49,7 +53,21 @@ const blackSwordsman: GraphicTeeGarment = {
   category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
   detail: 'Owned washed black graphic tee · Oversized-looking cut, drop shoulders, short sleeves, ribbed crew neck and straight stitched hem · Ivory-grey eye panel, quote and red title accents on front · Tall black-and-white face panel, red vertical lettering and red symbol on back · Always untucked, alone or over a tucked qualified crew full sleeve · Size, fibre and actual fit unknown',
 };
-export const graphicTeeProducts = [...reviewedProducts, gojo, garuda, eepy, blackSwordsman];
+const chillOut: GraphicTeeGarment = {
+  id: chillOutGraphicTeeId, name: 'Lavender Chill Out graphic tee', color: '#ac98c7', family: 'lilac',
+  category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
+  detail: 'Owned lavender graphic tee · Dropped shoulders and short sleeves · Ribbed crew collar · White CHILL OUT chest print with a burgundy-like shadow and small LEOTUDE mark · Always untucked, alone or over a tucked qualified crew full sleeve · No back view supplied; size and fibre unknown',
+};
+const unrealEngine: GraphicTeeGarment = {
+  id: unrealEngineGraphicTeeId, name: 'Unreal Engine Graphic Tee Merch', color: '#ebe2d3', family: 'white',
+  category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
+  detail: 'Owned cream graphic tee · Short sleeves · Ribbed crew neckline · Circular sepia-brown chest graphic · Dark sleeve tab · Straight stitched hem · Front reference only; reverse, size, fibre and fit unknown · Always untucked, alone or over a tucked qualified crew full sleeve',
+};
+export const graphicTeeReferenceOnlyIds: ReadonlySet<string> = new Set([
+  blackSwordsmanGraphicTeeId, microsoftHackathonTeeId, faaaaaahGraphicTeeId, chillOutGraphicTeeId, unrealEngineGraphicTeeId,
+]);
+export const graphicTeeProducts = [...reviewedProducts, gojo, garuda, eepy, blackSwordsman,
+  microsoftHackathonGraphicTee.garment, faaaaaahGraphicTee, chillOut, unrealEngine];
 export const graphicTeeIds: ReadonlySet<string> = new Set(graphicTeeProducts.map(garment => garment.id));
 
 export function graphicTeeImageAlt(id: string): string {
@@ -148,4 +166,8 @@ export const graphicTeeEntries: OnboardedEntry[] = [
     standalone: 'The black tee stays untucked. The square sleeping-cat photo makes a single clear focal point on the front.',
   }, 'Sleeping-cat chest print with eepy lettering'),
   { garment: blackSwordsman, compositions: blackSwordsmanCompositions },
+  microsoftHackathonGraphicTee,
+  faaaaaahGraphicTeeEntry,
+  { garment: chillOut, compositions: chillOutGraphicTeeCompositions(graphicTeeKey) },
+  { garment: unrealEngine, compositions: unrealEngineCompositions },
 ];

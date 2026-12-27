@@ -1,5 +1,11 @@
 # Photographic previews without an AI image for every outfit
 
+The Microsoft Hackathon, FAAAAAAH, Lavender Chill Out and Unreal Engine
+tees keep their original supplied print on the garment-only product cards.
+Their exact standalone and crew-layer arrangements can be browsed and
+rated. The model preview gives the explicit garment-reference limitation
+instead of substituting a plain tee or inventing a print.
+
 ## Light-blue / pale ivory checks: closed and open are not the same base
 
 The dual-role checked garment has separate closed-untucked and open-outer

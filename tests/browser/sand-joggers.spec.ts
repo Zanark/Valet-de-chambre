@@ -4,8 +4,7 @@ import hoodie from '../../src/hoodie-style.json' with { type: 'json' };
 import sweatshirt from '../../src/sweatshirt-style.json' with { type: 'json' };
 import graphicContract from '../../src/graphic-tees-contract.json' with { type: 'json' };
 import graphicArtwork from '../../src/graphic-tees-templates.json' with { type: 'json' };
-import { graphicTeeCombinations, graphicTeeGarmentIds, graphicTeeKey, graphicTeeProducts, graphicTeesEdition } from '../../src/graphic-tees-data';
-import { blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../../src/black-swordsman-graphic-tee-assessments';
+import { graphicTeeCombinations, graphicTeeEntries, graphicTeeGarmentIds, graphicTeeKey, graphicTeeProducts, graphicTeesEdition, graphicTeeReferenceOnlyIds } from '../../src/graphic-tees-data';
 import { fashionAutomationRubric } from '../../src/fashion-evidence';
 import { sandJoggerColour, sandJoggerEdition, sandJoggerEntries, sandJoggerId } from '../../src/sand-jogger-data';
 import { boardForOutfit } from '../../src/outfit-boards';
@@ -32,7 +31,7 @@ const graphicRecipes = graphicLooks.map(outfit => {
 
 async function expectGraphicPreview(preview: Locator, outfit: typeof graphicLooks[number]): Promise<void> {
   const recipe = boardForOutfit(outfit)!;
-  if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+  if (recipe.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
     await expect(preview).toContainText('for garment references only');
     await expect(preview.locator('canvas')).toHaveCount(0);
     return;
@@ -50,7 +49,7 @@ function expectGraphicMetadata(value: { template: unknown; modelPreview: unknown
   const recipe = boardForOutfit(outfit)!;
   const garmentIds = graphicTeeGarmentIds(outfit);
   const graphicId = garmentIds[outfit.layered ? 1 : 0];
-  if (graphicId === blackSwordsmanGraphicTeeId) {
+  if (graphicTeeReferenceOnlyIds.has(graphicId)) {
     expect(value).toMatchObject({ template: null, modelPreview: {
       status: 'graphic-template-artwork-unavailable', templateRoute: outfit.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone',
       artwork: [], garmentIds, hem: recipe.hem, generatedImageFiles: 0,
@@ -304,8 +303,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       });
       expect(request.selection.pieces.map((piece: { id: string }) => piece.id)).toEqual(garmentIds);
       expect(request.selection.pieces.find((piece: { id: string }) => piece.id === sandJoggerId).reference.url).toMatch(productRoute);
-      const referenceOnly = garmentIds.includes(blackSwordsmanGraphicTeeId);
-      if (referenceOnly) expect(request.assessment.edition).toBe(blackSwordsmanReviewEdition);
+      const referenceOnly = garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id));
+      const authored = graphicTeeEntries.find(entry => garmentIds.includes(entry.garment.id))?.compositions[key]?.assessment;
+      if (referenceOnly) expect(request.assessment.edition).toBe(authored?.version);
       else if (!garmentIds.some(id => graphicContract.garmentIds.includes(id))) {
         expect(request.assessment === null || request.assessment.edition === fashionAutomationRubric).toBe(true);
       } else expect(request.assessment.edition).toBe(graphicTeesEdition);
@@ -327,8 +327,10 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
       const outfit = graphicLooks.find(outfit => graphicTeeKey(outfit) === choice.key)!;
       const garmentIds = graphicTeeGarmentIds(outfit);
       expect(choice.garmentIds).toEqual(garmentIds);
-      if (garmentIds.includes(blackSwordsmanGraphicTeeId)) expect(choice.fashionAssessment.edition).toBe(blackSwordsmanReviewEdition);
-      else if (!garmentIds.some(id => graphicContract.garmentIds.includes(id))) {
+      if (garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
+        const authored = graphicTeeEntries.find(entry => garmentIds.includes(entry.garment.id))?.compositions[choice.key]?.assessment;
+        expect(choice.fashionAssessment.edition).toBe(authored?.version);
+      } else if (!garmentIds.some(id => graphicContract.garmentIds.includes(id))) {
         expect(choice.fashionAssessment === null || choice.fashionAssessment.edition === fashionAutomationRubric).toBe(true);
       } else expect(choice.fashionAssessment.edition).toBe(graphicTeesEdition);
       expect(choice.artworkAvailable).toBe(false);

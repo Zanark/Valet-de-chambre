@@ -12,7 +12,7 @@ import { initialLife, todayPickCandidates, validateLife } from '../src/life';
 import { boardForOutfit } from '../src/outfit-boards';
 import { wardrobeInsights } from '../src/wardrobe-insights';
 import { graphicTeeEntries, graphicTeeProducts } from '../src/graphic-tees-data';
-import { blackSwordsmanGraphicTeeId } from '../src/black-swordsman-graphic-tee-assessments';
+import { graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
 import graphicTeeContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import { solidOversizedTees } from '../src/solid-oversized-tees';
 
@@ -154,7 +154,7 @@ describe('carpenter sweatshirt extension', () => {
         expect(recipe.supportedByApp).toBe(true);
         expect(recipe.images).toBeNull();
         if (photographicPreviewPending(recipe)) {
-          if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+          if (recipe.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
             expect(recipe.modelPreview).toMatchObject({ status: 'graphic-template-artwork-unavailable', artwork: [] });
             expect(() => photoTemplateFor(recipe)).toThrow(/garment references only/);
             continue;

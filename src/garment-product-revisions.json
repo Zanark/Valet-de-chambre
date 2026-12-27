@@ -2055,6 +2055,54 @@
     "garments/outlined/black-high-top-sneakers": {
       "path": "editorial/garments/black-high-top-sneakers-v1/black-high-top-sneakers-outlined.webp",
       "sha256": "e8658dfb6b26d20037fe64891ff0f00e04868b253a371c4e46bbf4ff977844e6"
+    },
+    "garments/microsoft-hackathon-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/microsoft-hackathon-graphic-tee-studio.webp",
+      "sha256": "d2cd93f38580f0aea7e87a143537a297f720c9d8d07e3dfde11134b54934c7d7"
+    },
+    "garments/transparent/microsoft-hackathon-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/microsoft-hackathon-graphic-tee-transparent.webp",
+      "sha256": "091b490bdc20a1cfd9fbc5af18a143e661bc1397514f6a2bb045e770fd2cad74"
+    },
+    "garments/outlined/microsoft-hackathon-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/microsoft-hackathon-graphic-tee-sticker.webp",
+      "sha256": "501caa742cebf3992650965965f735d0702288dc06e370e99bdf19908737b7c6"
+    },
+    "garments/faaaaaah-graphic-tee": {
+      "path": "editorial/garments/faaaaaah-graphic-tee-v1/faaaaaah-graphic-tee-opaque.webp",
+      "sha256": "6212f00abeb38c31cce6d7c3b207d067a45caac7ff4938ebf1e5994e5053cd6a"
+    },
+    "garments/transparent/faaaaaah-graphic-tee": {
+      "path": "editorial/garments/faaaaaah-graphic-tee-v1/faaaaaah-graphic-tee-transparent.webp",
+      "sha256": "ba401ee9e53b709d38926bbbc363b8569b295a03b3d755ca58cf9c8f89c90322"
+    },
+    "garments/outlined/faaaaaah-graphic-tee": {
+      "path": "editorial/garments/faaaaaah-graphic-tee-v1/faaaaaah-graphic-tee-outlined.webp",
+      "sha256": "b57fee5a839fc4e552f19c17a5cd7c9b65832b0dc5ecaa4057889bb26e9448f7"
+    },
+    "garments/lavender-chill-out-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/lavender-chill-out-graphic-tee-studio.webp",
+      "sha256": "57469427febd8cf9e7c4c71df80a647da5a6054ab5ede71ce1bb52f104540e71"
+    },
+    "garments/transparent/lavender-chill-out-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/lavender-chill-out-graphic-tee-transparent.webp",
+      "sha256": "6ca559c2755bc5ffaddd2ede860603ce77575cf11683f6c8df2d805d6756b948"
+    },
+    "garments/outlined/lavender-chill-out-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/lavender-chill-out-graphic-tee-sticker.webp",
+      "sha256": "007a590a348f551a00a1725c8b9c5804afbadd4755884f31387cb5202a858d52"
+    },
+    "garments/unreal-engine-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/unreal-engine-graphic-tee-studio-v1.webp",
+      "sha256": "2083ebeb1dfd51a8ea4ec6d9d2cf416329a6907ace07fe34a26329cee772532f"
+    },
+    "garments/transparent/unreal-engine-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/unreal-engine-graphic-tee-transparent-v1.webp",
+      "sha256": "cc6eb953dc9c9241e6f855edf0843677268e999aed7f48948457196b0df3e062"
+    },
+    "garments/outlined/unreal-engine-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/unreal-engine-graphic-tee-sticker-v1.webp",
+      "sha256": "952231ee6e5b550932760aaeb6ebf5d58e634f8137fb8b3278f62d31a770e0e3"
     }
   },
   "receipts": [

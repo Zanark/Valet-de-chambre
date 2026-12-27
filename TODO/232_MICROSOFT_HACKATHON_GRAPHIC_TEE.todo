@@ -1,0 +1,23 @@
+# Add the Microsoft Hackathon T-Shirt to Graphic Tees
+
+Status: DONE
+Milestone: One locally reviewed front-only product and exact Graphic Tees integration at base 622a9428f748c7410ba7896fe3ba7178c6ee8b01.
+Dependencies: Existing untucked Graphic Tees contract, supplied cyan front product image, exact Collection raster gate.
+Purpose: Keep the chest print on the garment while making the tee a selectable, independently rated standard Graphic Tees item.
+Tasks:
+- [x] Check for a duplicate and register one owned cyan short-sleeve crew tee, with size, fibre and back unknown.
+- [x] Extract and review opaque, transparent and outlined lossless garment-only derivatives, without redrawing or transferring the print.
+- [x] Enumerate and author five rubric components for all 25 standalone and 150 crew-layer choices.
+- [x] Preserve exact IDs, saved ratings, Collection, Styles, Compare, garment boards and both export routes without a model substitute.
+- [x] Qualify the exact build, disposable browser flows and built/source product gate; retain a reversible local patch.
+- [x] Verify the integrated card and exact outline bytes on the regular desktop and phone preview.
+Acceptance criteria:
+- The matte excludes the caption and setting while keeping the collar, cuffs, hem and source chest graphic. The hash-bound white contour is reviewed at native and card scale on light and dark.
+- The graphic tee is always untucked; only one of six allowed crew inners can be tucked. The 25 partner trousers include brown straight-fit jeans. No extra hem, outer, reference or cosplay palette is created.
+- All 175 exact owned groups have one variant and one authored assessment; zero worn previews, standalone print files or dedicated editorials are introduced.
+- Browser qualification uses an isolated strict port and disposable storage. No existing server, owner browser, context, commit, push or release is changed.
+Completion evidence: Exact native/card visual review, production build, source and built Collection gates (124 reviewed, 92 retained), and 32 isolated Edge cases passed. The full domain run passed 284 of 286, including the Hackathon and exact-score catalogue cases. The older Mandarin and Business Casual export cases exceeded their unchanged five-second deadlines; no assertion mismatch was reported. The earlier isolated lane had no publication authority. The current combined build, product gate, six exact Edge cases and exact localhost image hashes at 1440 and 390 px passed. The integrated census verified 175 new keys for this tee with all 10,735 previous active keys unchanged. The combined full-domain run hit seven fixed deadlines and a source-chain expectation; that expectation was corrected and the complete product-reference case passed at its original deadline. Full-suite timing remains separately unresolved.
+Completion log:
+- 2026-12-27 - Owner supplied one cyan Hackathon front reference and requested local extraction, standard Graphic Tees coverage and no print transfer or new editorial.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/230

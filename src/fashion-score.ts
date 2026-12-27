@@ -2,6 +2,10 @@ import { getGarment, historicalGarments, isCosplayOutfit, outfitCombinations, ou
 import { currentReviewRows, oliveMandarinColourReview, reviewBottomNotes, reviewBottomOrder, scoreEdition, scoreReviewAdditions, scoreRubric } from './fashion-score-data';
 import { onboardedEntries } from './onboarded-garments.generated';
 import { blackSwordsmanReviewEdition } from './black-swordsman-graphic-tee-assessments';
+import { microsoftHackathonEdition } from './microsoft-hackathon-graphic-tee';
+import { faaaaaahGraphicTeeEdition } from './faaaaaah-graphic-tee-data';
+import { chillOutGraphicTeeEdition } from './graphic-tees-chill-out';
+import { unrealEngineReviewEdition } from './unreal-engine-graphic-tee-assessments';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { isRaimonOutfit } from './raimon-data';
 import naruto from './naruto-style.json' with { type: 'json' };
@@ -23,6 +27,9 @@ export type AutomatedReview = {
 };
 const automated: Readonly<Record<string, AutomatedReview>> = generated.reviews;
 const baseline: Readonly<Record<string, string>> = generated.baseline;
+const referenceOnlyGraphicReviews: ReadonlySet<string> = new Set([
+  blackSwordsmanReviewEdition, microsoftHackathonEdition, faaaaaahGraphicTeeEdition, chillOutGraphicTeeEdition, unrealEngineReviewEdition,
+]);
 const escape = (value: string): string => value.replace(/[&<>"']/g, character =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
 const bandFor = (total: number) => total >= 90 ? 'Exceptional in this edit' : total >= 80 ? 'Strong pairing'
@@ -81,12 +88,12 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean, required: boolean) 
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const reference = outfitUsesReference(outfit);
   const edition = authored ?? scoreReviewAdditions.find(addition => addition.rows.some(key => key === rowKey)) ?? scoreEdition;
-  const cutCorrection = authored?.version !== blackSwordsmanReviewEdition
+  const recentGraphicReview = authored !== undefined && referenceOnlyGraphicReviews.has(authored.version);
+  const cutCorrection = !recentGraphicReview
     && outfit.bottomId !== deepBlackJeansId && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(outfit.bottomId).model) && !outfit.outerId && ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'light-blue-long-sleeve'].includes(outfit.topId)
     ? ` Owner correction, 22 December 2026: this smooth full-sleeve crew has an oversized cut. The existing component points and reasoning are the pre-correction snapshot, not recalibrated scores.${mode === 'layered' ? ' Oversized inner bulk and clearance beneath the half-sleeve outer need reassessment; the outer still conceals most inner fabric.' : outfitTuck(outfit) === 'untucked' ? ' The loose straight hem and its actual length need reassessment against the selected trousers.' : ' Tucked oversized fabric can add waist bulk; actual tuck clearance needs reassessment.'} Exact dimensions and personal fit remain unknown; older regular-fit wording is not the current garment fact.`
     : '';
-  const denimCorrection = cargoDenim.ownerCorrectedIds.includes(outfit.bottomId)
-    && authored?.version !== blackSwordsmanReviewEdition
+  const denimCorrection = !recentGraphicReview && cargoDenim.ownerCorrectedIds.includes(outfit.bottomId)
     && authored?.version !== 'valet-fashion-v39-olive-check'
     && authored?.version !== 'valet-fashion-v27-cargo-denim-correction'
     && authored?.version !== 'valet-fashion-v30-cosplay'
@@ -120,9 +127,12 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean, required: boolean) 
     basis: withdrawn ? 'Historical reference / ownership withdrawn' : reference ? 'Provisional / pictured reference'
       : cutCorrection ? 'Owned pairing / cut reassessment pending'
       : denimCorrection ? 'Owned pairing / denim reassessment pending'
+      : recentGraphicReview ? `Owned ${mode === 'layered' ? 'layering' : 'pairing'} / authored assessment`
       : outfit.outerId ? 'Owned layering / authored assessment' : 'Owned pairing / AI editorial',
     ...(awaitingUpdate ? { updatePending: true } : {}),
-    scope: (outfit.topId === oliveCheckStyle.garment.id || outfit.outerId === oliveCheckStyle.garment.id
+    scope: (recentGraphicReview
+      ? 'Scores the exact owned graphic tee, bottom and optional tucked crew inner from the available garment references. The graphic tee stays untucked; this score is neither a worn preview nor a fit claim.'
+      : outfit.topId === oliveCheckStyle.garment.id || outfit.outerId === oliveCheckStyle.garment.id
       ? `${oliveCheckStyle.limits} Scores this ${outfit.outerId ? 'exact plain crew inner beneath the open checked outer' : `closed full-button shirt with its ${outfitTuck(outfit)} hem`} and owner-authorized black cargo denim, not model, footwear, pose, skin, lighting or photographic polish. Component points are metadata-led authored judgments; no personal stars are inferred.`
       : outfit.topId === konohaLeafId
       ? 'Scores the owned oversized Konoha Leaf full-sleeve crew tee with cream/off-white curved front, beige/taupe panels and back, forest-green sleeves, collar and cuffs, dark contrast seams and embroidered chest emblem, with the exact selected bottom and optional compatible open shacket. Both standalone hems; shacket inner tucked and outer open. No ordinary half-over-full or closed costume layers. Size, fibre, weight, dimensions and personal fit unknown. Retained photographic cut, texture, seams and pockets remain approximate; top panels and emblem are not recoloured. Not footwear, model, pose, skin, lighting or a worn-fit photograph.'

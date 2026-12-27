@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v286-black-high-tops",
+  "edition": "v287-four-graphic-tee-fronts",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T12:06:49.801+05:30",
+  "cutoff": "2026-12-27T12:09:44.512+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -1423,6 +1423,26 @@
       "id": "layered",
       "path": "docs/LAYERED-COLLECTION.md",
       "description": "Three owned textured tops, layered styling, actual source/mask attempts, capacity fixes, future casting and bounded qualification."
+    },
+    {
+      "id": "owned-hackathon-graphic-tee",
+      "path": "TODO/232_MICROSOFT_HACKATHON_GRAPHIC_TEE.todo",
+      "description": "Owned front garment reference, the exact Graphic Tees choices and the isolated handoff."
+    },
+    {
+      "id": "owned-faaaaaah-graphic-tee",
+      "path": "TODO/233_FAAAAAAH_GRAPHIC_TEE.todo",
+      "description": "Original supplied front, exact display name, approved style rules and separate qualifications."
+    },
+    {
+      "id": "owned-chill-out-front",
+      "path": "TODO/234_LAVENDER_CHILL_OUT_GRAPHIC_TEE.todo",
+      "description": "Independent source-pinned addition, one owned lavender tee and the no-transfer boundary."
+    },
+    {
+      "id": "owned-unreal-engine-graphic-tee",
+      "path": "TODO/242_UNREAL_ENGINE_GRAPHIC_TEE.todo",
+      "description": "Front-only local product, exact Graphic Tees routes and scope of the isolated candidate."
     }
   ],
   "coverage": [
@@ -3712,9 +3732,58 @@
         "vdc-layered-collection"
       ],
       "note": "Include unknown new sizes, inner/outer ownership distinction, four actual generation calls, lost brown sleeves, dark chroma holes, corrected fixtures, enlarged private capacities, new model preference, local qualification and later exact-source publication. Preserve the earlier entry's uncertainty and distinguish owner acceptance."
+    },
+    {
+      "sourceId": "owned-hackathon-graphic-tee",
+      "locator": "One supplied front, 175 ordered choices, no transferred print",
+      "entryIds": [
+        "vdc-hackathon-print-stays-on-tee"
+      ]
+    },
+    {
+      "sourceId": "owned-faaaaaah-graphic-tee",
+      "locator": "One retained cloth front and 175 authored keys with no worn preview",
+      "entryIds": [
+        "vdc-faaaaaah-front-and-name"
+      ]
+    },
+    {
+      "sourceId": "owned-chill-out-front",
+      "locator": "One supplied front with a hash-bound sticker and 175 exact styling choices",
+      "entryIds": [
+        "vdc-chill-out-exact-front"
+      ]
+    },
+    {
+      "sourceId": "owned-unreal-engine-graphic-tee",
+      "locator": "One supplied front, native-pixel cutout and separate standalone and layered identities",
+      "entryIds": [
+        "vdc-unreal-engine-front-reference"
+      ]
     }
   ],
   "entries": [
+    {
+      "id": "vdc-unreal-engine-front-reference",
+      "when": "2026-12-27T12:09:44.512+05:30",
+      "heading": "Keep the print on the tee",
+      "paragraphs": [
+        "The owner asked for the cream Unreal Engine tee as a normal Graphic Tees choice. The reference already held the sepia circle and a dark sleeve tab. Rather than taking the emblem out and laying it over a blank, the cutout kept the front intact. The backdrop and caption went away; the surface texture and stitches stayed.",
+        "The first white rim had squarer corners than the fabric edge. Rounding the rim made the cream shape easier to read on dark without changing the chest print. The new tee could go untucked on its own or over the usual tucked crew inners. The product and its ratings could be useful without letting a plain model tee impersonate it."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-unreal-engine-graphic-tee",
+          "locator": "Native and card review, scoped before/after key comparison, no model graphic"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The local catalogue adds 175 exact reviewed choices, leaves the model preview explicitly unavailable and preserves the 10,735 earlier active keys."
+        }
+      ]
+    },
     {
       "id": "vdc-not-the-other-black-sneaker",
       "when": "2026-12-27T12:06:49.801+05:30",
@@ -3733,6 +3802,74 @@
         {
           "state": "verified",
           "text": "The exact stock census preserves all 10,735 previous active outfit choices while adding one Footwear pair."
+        }
+      ]
+    },
+    {
+      "id": "vdc-chill-out-exact-front",
+      "when": "2026-12-27T11:24:59.016+05:30",
+      "heading": "The lettering stayed on its own tee",
+      "paragraphs": [
+        "The owner asked for a separate, standard Graphic Tee, not a new shade of Lavender Gojo. The supplied front had the white CHILL OUT print, a burgundy-like offset and the small LEOTUDE mark. No back, fibre or size was established.",
+        "The matte kept the lettering inside the silhouette while removing the caption and ground outside it. A native review caught dark pinholes at the sleeve junctions after contour smoothing. Cleaning the edge RGB before smoothing fixed the fringe without changing the opaque cloth or print.",
+        "The existing style makes 25 standalone combinations and 150 crew layers. Each was assessed at its exact key, but no rating was invented and no artwork was moved onto a model. Boards and exports remain useful when the worn preview is explicitly unavailable."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-chill-out-front",
+          "locator": "Front extraction and exact outlined edition; styling and preview limits"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The isolated source joins 175 selectable keys to separate assessments and a hash-bound product image; existing exact keys and scores are preserved."
+        },
+        {
+          "state": "limited",
+          "text": "No print transfer, dedicated editorial, owner visual approval or publication is part of this local task."
+        }
+      ]
+    },
+    {
+      "id": "vdc-faaaaaah-front-and-name",
+      "when": "2026-12-27T11:14:53.356+05:30",
+      "heading": "The lettering did not need correcting",
+      "paragraphs": [
+        "The owner gave the tee its Collection name in text. The pale-lime letters in the supplied front already belonged to the garment. Using the typed name to repaint them would have turned a cutout into a different design. The first native view showed an irregular white edge along the hem, so the contour was smoothed separately rather than flattening the wash or redrawing the letters.",
+        "One front was enough for the product, and not enough to claim a model preview. The tee could still join all twenty-five bottoms and all six permitted crew inners. Each choice gets its own clothing assessment and leaves the tee untucked; adding an inner changes the order and saved key, not the product image. The wardrobe can show the exact pieces without pretending to have photographed them together."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-faaaaaah-graphic-tee",
+          "locator": "Completion evidence and the exact supported standalone and crew-layer styling"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "implemented",
+          "text": "The isolated source adds the native front and 175 exact authored choices without a model image or an invented back."
+        }
+      ]
+    },
+    {
+      "id": "vdc-hackathon-print-stays-on-tee",
+      "when": "2026-12-27T10:55:04.035+05:30",
+      "heading": "The Hackathon print stayed on the tee",
+      "paragraphs": [
+        "The cyan T-shirt belonged in Graphic Tees, but its single front view did not give the app a worn photograph. The cutout discarded the studio shadow and caption, leaving the short sleeves, crew neck and printed chest where they were. A slim white edge made the same product legible against either theme.",
+        "The outfit choices did not need the print moved onto another shirt. Brown straight jeans joined 24 other permitted trousers, and each could take the tee alone or over one of six tucked crew inners. That produced 175 independent choices and assessments. The assembled garment boards show exactly which pieces go together without claiming to show how the owner wears them."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-hackathon-graphic-tee",
+          "locator": "One supplied front, 175 ordered choices, no transferred print"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "implemented",
+          "text": "The new exact outfit keys share one reviewed front product, but keep separate ratings and assessments. No worn image or public release is asserted."
         }
       ]
     },

@@ -1,8 +1,7 @@
 import contract from './graphic-tees-contract.json' with { type: 'json' };
 import artwork from './graphic-tees-templates.json' with { type: 'json' };
 import photoTemplates from './outfit-photo-templates.json' with { type: 'json' };
-import { graphicTeeBottomIds, graphicTeeIds } from './graphic-tees-data';
-import { blackSwordsmanGraphicTeeId } from './black-swordsman-graphic-tee-assessments';
+import { graphicTeeBottomIds, graphicTeeIds, graphicTeeReferenceOnlyIds } from './graphic-tees-data';
 
 type GraphicRecipe = { garmentIds: string[]; images?: unknown; hem?: string | null };
 const printArtwork: Readonly<Partial<Record<string, (typeof artwork.garments)[keyof typeof artwork.garments]>>> = artwork.garments;
@@ -25,7 +24,7 @@ export function graphicTeeArtwork(recipe: GraphicRecipe) {
 }
 export function graphicTeePreviewIssue(recipe: GraphicRecipe) {
   if (!graphicTeeTemplateRoute(recipe)) return 'No qualified Graphic Tees route for this hem or ordered selection.';
-  if (graphicTeeIn(recipe) === blackSwordsmanGraphicTeeId) {
+  if (graphicTeeReferenceOnlyIds.has(graphicTeeIn(recipe))) {
     return 'The supplied print is for garment references only. No on-model print or plain tee is substituted.';
   }
   if (!graphicTeeArtwork(recipe).length) return 'Exact front print artwork is unavailable. A plain tee is not substituted.';
@@ -40,7 +39,7 @@ export function graphicTeePreviewMetadata(recipe: GraphicRecipe) {
   const route = graphicTeeTemplateRoute(recipe);
   const issue = graphicTeePreviewIssue(recipe);
   const base = route && !issue ? photoTemplates[route] : null;
-  const referenceOnly = graphicTeeIn(recipe) === blackSwordsmanGraphicTeeId;
+  const referenceOnly = graphicTeeReferenceOnlyIds.has(graphicTeeIn(recipe));
   return {
     status: base ? 'ready-masked-photographic-template' : !route ? 'unsupported-graphic-template-route'
       : 'graphic-template-artwork-unavailable',

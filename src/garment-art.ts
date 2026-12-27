@@ -37,6 +37,7 @@ const ownerImages = new Set([
   'beige-leaf-green-mid-top-sneakers',
   'black-high-top-sneakers',
   blackSwordsmanGraphicTeeId,
+  'microsoft-hackathon-graphic-tee', 'faaaaaah-graphic-tee', 'lavender-chill-out-graphic-tee', 'unreal-engine-graphic-tee',
 ]);
 
 export function garmentPhotoDescription(id: string): string {

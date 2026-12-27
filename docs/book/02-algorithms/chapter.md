@@ -580,6 +580,13 @@ the badge and the unknown-price total, not the image or design count.
 The plain white card and both Jockey cards now share a count of two;
 the quantity sort keeps their Collection order inside that tie. [S305]
 
+Four owner-supplied printed tees share the same Graphic Tees pairing rules.
+The bright cyan Hackathon front, the lime letters on FAAAAAAH's charcoal
+wash, the lavender Chill Out front and the cream Unreal Engine emblem
+remain separate garment IDs. Each gets the same admissible 25 bottoms and
+six crew inners, but scores use the actual palette, print and ordered
+pieces. A print visible on a garment-only board is not a model image. [S313]
+
 Quantity also works for a styling item. Three Warm sand oversized half
 sleeves share the same selectable card, photograph and ID. Selecting it
 chooses that garment once; at INR 499 each, the three physical copies

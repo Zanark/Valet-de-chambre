@@ -20,6 +20,7 @@ import { initialLife, rateOutfit, validateLife } from '../src/life';
 import { initialPreferences, loadPreferences } from '../src/storage';
 import { brownStraightJeansId } from '../src/brown-straight-fit-jeans';
 import { blackSwordsmanCompositions, blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../src/black-swordsman-graphic-tee-assessments';
+import { graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
 
 const reviewedIds = new Set(contract.garmentIds);
 const isReviewed = (look: Outfit) => contract.bottomIdsAtReview.includes(look.bottomId)
@@ -380,7 +381,7 @@ describe('Graphic Tees shared integration', () => {
       expect(firstChoice.template?.sleeves).toBe('straight');
       expect(second.outfitChoices.filter(choice => isReviewed(choice.outfit))).toHaveLength(840);
       for (const choice of second.outfitChoices.filter(choice => isGraphicTeeSelection(choice.outfit))) {
-        if (choice.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+        if (choice.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
           expect(choice).toMatchObject({ template: null, modelPreview: { status: 'graphic-template-artwork-unavailable', artwork: [] } });
           continue;
         }

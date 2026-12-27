@@ -1,5 +1,12 @@
 # Source and claim register
 
+S313 records the four distinct additions in TODO232-234 and TODO242.
+`src/graphic-tees-data.ts` and the four authored ledgers preserve every
+old ordered key and supply 175 exact choices per tee. The reference-only
+preview status is explicit in `src/graphic-tees-preview.ts`. The private
+input hashes, active Collection review and companion product rasters
+do not imply a documented back, fabric weight or worn fit.
+
 S312 records the black high-tops in TODO241. `src/wardrobe.ts` records one
 distinct Footwear pair and the three hash-bound product editions retain the
 supplied contrasting cuffs, laces, toe caps and structure. The outfit

@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The four prints stayed on their own shirts
+
+The Unreal Engine, Lavender Chill Out, FAAAAAAH and Microsoft Hackathon
+fronts get their own regular Graphic Tees records and garment boards.
+Their dated manuscript scenes explain each source decision.
+
 ## 27 December 2026 - Black did not make it the same pair
 
 The black high-tops got their own Footwear card. The pale toe caps and

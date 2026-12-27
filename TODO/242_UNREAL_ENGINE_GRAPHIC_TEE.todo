@@ -1,0 +1,18 @@
+# Add Unreal Engine Graphic Tee Merch
+
+Status: DONE
+Milestone: Locally qualified TODO242 patch against a1f26a0d1f5416b0bf4925be502bc69aaf928fee; not published.
+Dependencies: Existing Graphic Tees standalone and crew-layer compatibility; supplied front reference.
+Purpose: Add one owned cream graphic tee without inferring size, fibre, cut or worn fit.
+Tasks:
+- [x] Isolate the garment itself, retaining the supplied print, sleeve tab and seams at native scale.
+- [x] Add an untucked standalone with 25 existing bottoms, and the same bottoms with six tucked crew inners under the untucked graphic outer.
+- [x] Author five-component reviews for all 175 exact choices, without changing old keys or generating model art.
+- [x] Record focused domain, disposable Edge and source/built Collection gate outcomes.
+- [x] Verify the integrated card and exact outline bytes on the regular desktop and phone preview.
+Acceptance criteria: The exact front can be found, selected and exported at one shared revision; no unprovided reverse, replacement graphic, plain tee model fallback or pending inventory is included. Ratings and exports use the exact ordered identities.
+Completion evidence: The isolated before/after comparison preserves 10,735 active identities, their recommendations and authored reviews, and 207 existing pictured outfits. Source and built Collection gates pass (135 reviewed, 92 unchanged legacy); the reviewed 1200×1600 outlined front is SHA-256 952231ee6e5b550932760aaeb6ebf5d58e634f8137fb8b3278f62d31a770e0e3. The build, focused domain and six disposable Edge cases pass without extending deadlines. No broad suite, owner approval or public verification is claimed. The current combined build, product gate, six exact Edge cases and exact localhost image hashes at 1440 and 390 px passed. The integrated census verified 175 new keys for this tee and preserved all 10,735 previous active keys. The combined full-domain run hit seven fixed deadlines and a source-chain expectation; that expectation was corrected and the complete product-reference case passed at its original deadline. Full-suite timing remains separately unresolved.
+Completion log:
+- 2026-12-27 - Traced the front garment's outline from the supplied image. Reviewed a second, smoother white rim at native and card scale against light and dark. No public raw input or model graphic was created. Publication, tracking sync and localhost promotion are not authorized.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/233

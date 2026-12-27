@@ -8,7 +8,7 @@ import kakashi from '../../src/kakashi-style.json' with { type: 'json' };
 import { standaloneCostumeLooks } from '../../src/standalone-cosplay';
 import { cosplayHems } from '../../src/cosplay-hems';
 import { graphicTeeEntries } from '../../src/graphic-tees-data';
-import { blackSwordsmanGraphicTeeId } from '../../src/black-swordsman-graphic-tee-assessments';
+import { graphicTeeReferenceOnlyIds } from '../../src/graphic-tees-data';
 import { outfitGarmentIds, outfitKey, validOutfit, type Outfit } from '../../src/wardrobe';
 import { bounds, choosePieces, click, enter, expectPreviewNotes, openOptions, openStyle, setTheme } from './viewport-helpers';
 
@@ -400,7 +400,7 @@ test('green-cargo-joggers onboarding preserves phone Classic rating, Saved and t
     const styling = { graphicTeeHem: 'untucked', innerHem: choice.outfit.layered ? 'tucked' : null,
       generatedImageFiles: 0 };
     const family = choice.outfit.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
-    if (choice.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+    if (choice.garmentIds.some((id: string) => graphicTeeReferenceOnlyIds.has(id))) {
       expect(choice).toMatchObject({ template: null, modelPreview: { ...styling, templateRoute: family, artwork: [] } });
       continue;
     }

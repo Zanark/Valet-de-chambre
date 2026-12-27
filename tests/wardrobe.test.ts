@@ -48,7 +48,7 @@ import { mauveJoggerEdition, mauveJoggerEntries, mauveJoggerId } from '../src/ma
 import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
 import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-straight-jeans-data';
 import { brownStraightJeansId, brownStraightJeansProductLimits } from '../src/brown-straight-fit-jeans';
-import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
+import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts, graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
 import { blackSwordsmanGraphicTeeId } from '../src/black-swordsman-graphic-tee-assessments';
 import { solidOversizedTeeIn } from '../src/solid-oversized-tees';
 import { poloProductFor, poloStyleName } from '../src/polo-data';
@@ -70,7 +70,7 @@ function expectGraphicPreview(recipe: ReturnType<typeof outfitBoardRecipes>[numb
   const family = layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
   expect(recipe.images).toBeNull();
   expect(recipe.hem).toBe(layered ? 'tucked' : 'untucked');
-  if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+  if (recipe.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
     expect(photographicPreviewPending(recipe)).toBe(true);
     expect(recipe.modelPreview).toMatchObject({ status: 'graphic-template-artwork-unavailable', templateRoute: family, artwork: [] });
     expect(outfitTemplate(recipe)).toContain('for garment references only');
@@ -175,7 +175,7 @@ describe('same-fit mauve cargo joggers', () => {
     for (const choice of choices.filter(choice => graphicKeys.includes(choice.key))) {
       expect(choice).toMatchObject({ personalRating: null, artworkAvailable: false });
       const family = choice.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
-      if (choice.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+      if (choice.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
         expect(choice).toMatchObject({ template: null, modelPreview: { templateRoute: family, artwork: [] } });
         continue;
       }
@@ -1059,7 +1059,7 @@ describe('one garment combination with hem variants', () => {
         continue;
       }
       if (photographicPreviewPending(recipe)) {
-        if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+        if (recipe.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
           expectGraphicPreview(recipe);
           continue;
         }
@@ -1560,9 +1560,15 @@ describe('realistic garment-only product assets', () => {
           if ('sourceReference' in edition && edition.sourceReference) {
             expect(record.sourceReference).toEqual(edition.sourceReference);
             expect(record.source).toBeUndefined();
+          } else if (piece.id === 'microsoft-hackathon-graphic-tee' && kind === 'transparent') {
+            expect(record).toMatchObject({ inputReference: { sha256: graphic?.sourceSHA256 } });
+            expect(record.source).toBeUndefined();
           } else {
-            const source = piece.id === blackSwordsmanGraphicTeeId && kind === 'outlined'
-              ? product.editions.transparent : collared?.editions.native ?? product.editions.opaque;
+            const fromCutout = piece.id === 'microsoft-hackathon-graphic-tee' || kind === 'outlined'
+              && [blackSwordsmanGraphicTeeId, 'lavender-chill-out-graphic-tee', 'unreal-engine-graphic-tee'].includes(piece.id);
+            const source = fromCutout
+              ? product.editions.transparent : collared?.editions.native
+                ?? ('sourceEdition' in product ? product.sourceEdition : undefined) ?? product.editions.opaque;
             expectMappedSource(record, source, manifests[index].sources, directory);
           }
           expect(editorialPath(alias)).toBe(product.editions[kind].path);
@@ -1596,7 +1602,7 @@ describe('realistic garment-only product assets', () => {
         });
         expect(cutout).toMatchObject({ source: greyCutout.path, sourceSHA256: greyCutout.sha256 });
         expect(new URL(outline.source!, directories[2]).href).toBe(new URL(cutout.path, directories[1]).href);
-      } else if (piece.id === blackSwordsmanGraphicTeeId) {
+      } else if ([blackSwordsmanGraphicTeeId, 'unreal-engine-graphic-tee'].includes(piece.id)) {
         expect(entry.sourceReference).toMatchObject({ sha256: graphic?.sourceSHA256, panel: 'front' });
         expect(entry.source).toBeUndefined();
       } else {
@@ -2472,7 +2478,7 @@ describe('Copilot-authored fashion reviews', () => {
     expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
     expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
     for (const look of looks) {
-      const deferred = (look.bottomId === brownStraightJeansId && !outfitGarmentIds(look).includes(blackSwordsmanGraphicTeeId))
+      const deferred = (look.bottomId === brownStraightJeansId && !outfitGarmentIds(look).some(id => graphicTeeReferenceOnlyIds.has(id)))
         || actionPending.has(outfitKey(look))
         || Boolean(solidOversizedTeeIn(look)) || look.outerId === oliveRibbedShacketId
         || Boolean(poloProductFor(look.topId)) || isTraditionalTop(look.topId);

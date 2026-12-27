@@ -1,0 +1,21 @@
+# Add the FAAAAAAH T-Shirt to Graphic Tees
+
+Status: DONE
+Milestone: The exact local candidate on `622a9428f748c7410ba7896fe3ba7178c6ee8b01` is verified; the full domain deadline gate is not green.
+Dependencies: Existing Graphic Tees style contract and the owner-supplied front garment reference.
+Purpose: Preserve the original pale-lime print independently of the exact catalogue display name. Make the owned tee selectable and assess all of its legal ordered pairings.
+Tasks:
+- [x] Add one owned charcoal acid-wash graphic tee; back, size and fibre remain unknown.
+- [x] Extract the supplied front at native scale and bind the actual product reviews to the final sticker.
+- [x] Author 25 standalone and 150 crew-layer assessments; keep the outer untucked and the inner tucked.
+- [x] Verify the build, source/built Collection gate and exact desktop/phone browser journeys without promoting the candidate.
+- [x] Verify the integrated card and exact outline bytes on the regular desktop and phone preview.
+Acceptance criteria:
+- Exactly 175 supported board, rating and export keys for 25 owned bottoms and six qualified optional inners.
+- Neither tucked graphic tee, Henley inner, costume/shacket pairing nor historical reference ownership is invented.
+- The garment-only sticker keeps the supplied print. No dedicated editorial, plain-tee substitution, on-model artwork or inferred back print.
+Completion evidence: The lossless 1080 x 1440 outline was inspected at native size and 260 x 347 card scale against light and dark. Its SHA-256 is `b57fee5a839fc4e552f19c17a5cd7c9b65832b0dc5ecaa4057889bb26e9448f7`; the original print and cloth RGB were unchanged at native scale. Build, source/built product gate, all 145 directly affected domain cases and five exact Edge cases passed. The full domain run passed 276/286; ten unchanged deadlines expired, with no assertion failures reported. No publication or appearance approval. The current combined build, product gate, six exact Edge cases and exact localhost image hashes at 1440 and 390 px passed. The integrated census verified 175 new keys for this tee with all 10,735 previous active keys unchanged. The combined full-domain run hit seven fixed deadlines and a source-chain expectation; that expectation was corrected and the complete product-reference case passed at its original deadline. Full-suite timing remains separately unresolved.
+Completion log:
+- 2026-12-27 - Added the owner’s exact display name and used the original lettering without spelling repair. The first rim was mechanically valid but was smoothed further after native dark-background inspection. The garment reference, style support and authored reviews are independent of absent worn artwork.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/231

@@ -1620,6 +1620,54 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "microsoft-hackathon-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/microsoft-hackathon-graphic-tee-sticker.webp",
+      "sha256": "501caa742cebf3992650965965f735d0702288dc06e370e99bdf19908737b7c6",
+      "reviewer": "GitHub Copilot (native and card visual review)",
+      "reviewedAt": "2026-12-27T11:15:52.473+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "faaaaaah-graphic-tee",
+      "path": "public/editorial/garments/faaaaaah-graphic-tee-v1/faaaaaah-graphic-tee-outlined.webp",
+      "sha256": "b57fee5a839fc4e552f19c17a5cd7c9b65832b0dc5ecaa4057889bb26e9448f7",
+      "reviewer": "GitHub Copilot (native and card-scale light/dark product review)",
+      "reviewedAt": "2026-12-27T11:14:53.356+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "lavender-chill-out-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/lavender-chill-out-graphic-tee-sticker.webp",
+      "sha256": "007a590a348f551a00a1725c8b9c5804afbadd4755884f31387cb5202a858d52",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T11:24:59.016+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "unreal-engine-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/unreal-engine-graphic-tee-sticker-v1.webp",
+      "sha256": "952231ee6e5b550932760aaeb6ebf5d58e634f8137fb8b3278f62d31a770e0e3",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T12:05:44.517+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

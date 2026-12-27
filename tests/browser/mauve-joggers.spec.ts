@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import hoodie from '../../src/hoodie-style.json' with { type: 'json' };
 import sweatshirt from '../../src/sweatshirt-style.json' with { type: 'json' };
 import { graphicTeeEntries } from '../../src/graphic-tees-data';
-import { blackSwordsmanGraphicTeeId } from '../../src/black-swordsman-graphic-tee-assessments';
+import { graphicTeeReferenceOnlyIds } from '../../src/graphic-tees-data';
 import { mauveJoggerEdition, mauveJoggerId } from '../../src/mauve-jogger-data';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
@@ -118,7 +118,7 @@ test('mauve-cargo-joggers onboarding preserves original previews, current exact 
       fashionAssessment: { edition: mauveJoggerEdition }, template: { hem: 'untucked' } });
   }
   for (const { key, id, family } of graphicChoices) {
-    if (id === blackSwordsmanGraphicTeeId) {
+    if (graphicTeeReferenceOnlyIds.has(id)) {
       expect(byKey.get(key)).toMatchObject({ artworkAvailable: false, template: null,
         modelPreview: { templateRoute: family, artwork: [] } });
       continue;

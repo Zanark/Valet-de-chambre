@@ -13,7 +13,7 @@ import { garmentCollectionType } from '../src/collection-filters';
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { registeredShirtBases } from '../src/registered-shirt-construction';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
-import { blackSwordsmanGraphicTeeId } from '../src/black-swordsman-graphic-tee-assessments';
+import { graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
 import { solidOversizedTee, solidOversizedTees } from '../src/solid-oversized-tees';
 import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
 
@@ -129,7 +129,7 @@ describe('owned carpenter jeans bounded construction integration', () => {
         if (registeredShirtBases[family]) expect(photoTemplateFor(recipe).family).toBe(family);
       } else if (recipe.garmentIds.some(id => graphicTeeIds.has(id))) {
         const family = recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
-        if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+        if (recipe.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
           expect(recipe.modelPreview).toMatchObject({ templateRoute: family, artwork: [] });
           expect(() => photoTemplateFor(recipe)).toThrow(/garment references only/);
         } else expect(photoTemplateFor(recipe).family).toBe(family);
@@ -213,7 +213,7 @@ describe('owned carpenter jeans bounded construction integration', () => {
       expect(choice.artworkAvailable).toBe(false);
       if (choice.garmentIds.some(id => graphicTeeIds.has(id))) {
         const family = choice.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
-        if (choice.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+        if (choice.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
           expect(choice).toMatchObject({ template: null, modelPreview: { templateRoute: family, artwork: [] } });
         } else {
           expect(choice.template).toMatchObject({ style: family, garmentIds: choice.garmentIds, generatedImageFiles: 0 });

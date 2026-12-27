@@ -4375,6 +4375,67 @@
       "height": 1320,
       "source": "../black-high-top-sneakers-v1/black-high-top-sneakers-opaque.webp",
       "sourceSHA256": "c4e9c1bbf75a34dc867168ea814999f03a0b09baac07b28890a3c68f1b3a16d7"
+    },
+    {
+      "id": "microsoft-hackathon-graphic-tee",
+      "revision": "microsoft-hackathon-front-v1",
+      "layout": "front-only",
+      "path": "../graphic-stickers-v1/microsoft-hackathon-graphic-tee-sticker.webp",
+      "sha256": "501caa742cebf3992650965965f735d0702288dc06e370e99bdf19908737b7c6",
+      "width": 600,
+      "height": 800,
+      "source": "../graphic-stickers-v1/microsoft-hackathon-graphic-tee-transparent.webp",
+      "sourceSHA256": "091b490bdc20a1cfd9fbc5af18a143e661bc1397514f6a2bb045e770fd2cad74",
+      "method": "Standard render-garment-outlines.py lossless smoothed white contour under the source cutout."
+    },
+    {
+      "id": "faaaaaah-graphic-tee",
+      "revision": "faaaaaah-graphic-tee-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied front garment reference",
+        "sha256": "2b433b6cce0534b52a055163c1aeff1794d2c52dea3aa06ca46d94fe9512b286",
+        "width": 1024,
+        "height": 1536
+      },
+      "sideCrops": {
+        "front": [
+          23,
+          205,
+          1001,
+          1285
+        ]
+      },
+      "method": "Native 1:1 lossless cutout. The garment front keeps its source RGB, including the print, visible seams and charcoal wash. Background, caption and cast shadow are removed; only the silhouette fringe is matted and the white contour is added. The opaque companion uses a uniform neutral ground.",
+      "limits": "Supplied pale-lime print on charcoal acid-wash fabric. No back reference was supplied; size, fibre and personal fit are unknown.",
+      "path": "../faaaaaah-graphic-tee-v1/faaaaaah-graphic-tee-outlined.webp",
+      "sha256": "b57fee5a839fc4e552f19c17a5cd7c9b65832b0dc5ecaa4057889bb26e9448f7",
+      "width": 1080,
+      "height": 1440,
+      "source": "../faaaaaah-graphic-tee-v1/faaaaaah-graphic-tee-opaque.webp",
+      "sourceSHA256": "6212f00abeb38c31cce6d7c3b207d067a45caac7ff4938ebf1e5994e5053cd6a"
+    },
+    {
+      "id": "lavender-chill-out-graphic-tee",
+      "revision": "chill-out-front-v1",
+      "layout": "front-only",
+      "source": "../graphic-stickers-v1/lavender-chill-out-graphic-tee-transparent.webp",
+      "sourceSHA256": "6ca559c2755bc5ffaddd2ede860603ce77575cf11683f6c8df2d805d6756b948",
+      "method": "Standard smoothed white silhouette contour over the exact transparent product at native 600×800.",
+      "path": "../graphic-stickers-v1/lavender-chill-out-graphic-tee-sticker.webp",
+      "sha256": "007a590a348f551a00a1725c8b9c5804afbadd4755884f31387cb5202a858d52",
+      "width": 600,
+      "height": 800
+    },
+    {
+      "id": "unreal-engine-graphic-tee",
+      "path": "../graphic-stickers-v1/unreal-engine-graphic-tee-sticker-v1.webp",
+      "sha256": "952231ee6e5b550932760aaeb6ebf5d58e634f8137fb8b3278f62d31a770e0e3",
+      "width": 1200,
+      "height": 1600,
+      "revision": "unreal-engine-reference-v1",
+      "source": "../graphic-stickers-v1/unreal-engine-graphic-tee-transparent-v1.webp",
+      "sourceSHA256": "cc6eb953dc9c9241e6f855edf0843677268e999aed7f48948457196b0df3e062"
     }
   ],
   "review": {
@@ -5318,6 +5379,31 @@
       "width": 1920,
       "height": 1320,
       "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../graphic-stickers-v1/microsoft-hackathon-graphic-tee-transparent.webp",
+      "sha256": "091b490bdc20a1cfd9fbc5af18a143e661bc1397514f6a2bb045e770fd2cad74",
+      "width": 600,
+      "height": 800
+    },
+    {
+      "path": "../faaaaaah-graphic-tee-v1/faaaaaah-graphic-tee-opaque.webp",
+      "sha256": "6212f00abeb38c31cce6d7c3b207d067a45caac7ff4938ebf1e5994e5053cd6a",
+      "width": 1080,
+      "height": 1440,
+      "method": "Native-scale product derived solely from the supplied front; no generated blank or print transfer."
+    },
+    {
+      "path": "../graphic-stickers-v1/lavender-chill-out-graphic-tee-transparent.webp",
+      "width": 600,
+      "height": 800,
+      "sha256": "6ca559c2755bc5ffaddd2ede860603ce77575cf11683f6c8df2d805d6756b948"
+    },
+    {
+      "path": "../graphic-stickers-v1/unreal-engine-graphic-tee-transparent-v1.webp",
+      "sha256": "cc6eb953dc9c9241e6f855edf0843677268e999aed7f48948457196b0df3e062",
+      "width": 1200,
+      "height": 1600
     }
   ],
   "historicalEditions": [

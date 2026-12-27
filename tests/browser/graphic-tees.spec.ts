@@ -9,9 +9,10 @@ import type { preferenceExport } from '../../src/preferences-export';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
 import { blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../../src/black-swordsman-graphic-tee-assessments';
+import { graphicTeeReferenceOnlyIds } from '../../src/graphic-tees-data';
 import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openStyle } from './viewport-helpers';
 
-const teeIds = graphicTeeProducts.map(garment => garment.id).filter(id => id !== blackSwordsmanGraphicTeeId);
+const teeIds = graphicTeeProducts.map(garment => garment.id).filter(id => !graphicTeeReferenceOnlyIds.has(id));
 const usesAction = (id: string) => !contract.garmentIds.includes(id);
 
 async function expectGraphicPreview(host: Locator) {
@@ -87,18 +88,24 @@ async function expectExactEepyCrop(host: Locator) {
   expect(audit).toEqual({ samePixels: true, opaque: true });
 }
 
-for (const width of [1440, 390]) {
-  test(`${blackSwordsmanGraphicTeeId} onboarding keeps the print on garment references at ${width}px`, async ({ page }) => {
-    const id = blackSwordsmanGraphicTeeId;
+for (const { id, name, width } of [
+  ...[1440, 390].map(width => ({ id: blackSwordsmanGraphicTeeId, name: 'Black Swordsman', width })),
+  { id: 'microsoft-hackathon-graphic-tee', name: 'Hackathon', width: 1440 },
+  { id: 'faaaaaah-graphic-tee', name: 'FAAAAAAH', width: 390 },
+  { id: 'lavender-chill-out-graphic-tee', name: 'Lavender Chill Out', width: 1440 },
+  { id: 'unreal-engine-graphic-tee', name: 'Unreal Engine', width: 390 },
+]) {
+  test(`${id} onboarding keeps the print on garment references at ${width}px`, async ({ page }) => {
     await page.route(url => url.protocol.startsWith('http') && url.hostname !== '127.0.0.1', route => route.abort());
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./'); await enter(page);
     await page.locator('.panel-tabs [data-panel=wardrobe]').click();
-    await page.locator('#search').fill('Black Swordsman');
+    await page.locator('#search').fill(name);
     const card = page.locator(`#garments [data-garment="${id}"]`);
     await expect(card).toHaveCount(1);
-    await expect(card.locator('img')).toHaveAttribute('alt', /front-only garment reference.*separate back reference/);
+    await expect(card.locator('img')).toHaveAttribute('alt', id === blackSwordsmanGraphicTeeId
+      ? /front-only garment reference.*separate back reference/ : /front-only garment reference/);
     const { url, image } = expectedOutlinedProduct(id, page.url());
     const decoded = await card.locator('img').evaluate(async (img: HTMLImageElement) => {
       await img.decode();

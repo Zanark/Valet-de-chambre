@@ -12,8 +12,7 @@ import { garmentImageName } from '../src/garment-art';
 import { trouserColours } from '../src/fashion';
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { photographicPreviewPending } from '../src/outfit-template';
-import { graphicTeeEntries } from '../src/graphic-tees-data';
-import { blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../src/black-swordsman-graphic-tee-assessments';
+import { graphicTeeEntries, graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
 import { blueIvoryCheckId } from '../src/blue-ivory-check';
 import { konohaLeafId } from '../src/konoha-leaf-data';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
@@ -111,12 +110,16 @@ describe('deep-black plain relaxed straight jeans', () => {
         expect(recipe.images).toBeNull();
         if (!recipe.outfit) continue;
         const title = outfitEditorialTitle(recipe.outfit);
-        const blackSwordsman = recipe.garmentIds.includes(blackSwordsmanGraphicTeeId);
-        expect(title).toContain(blackSwordsman ? 'Brown straight denim' : 'Brown straight-fit jeans');
+        const graphic = recipe.garmentIds.find(id => graphicTeeReferenceOnlyIds.has(id));
+        const composition = graphicTeeEntries.find(entry => entry.garment.id === graphic)?.compositions[outfitKey(recipe.outfit)];
+        if (graphic) {
+          expect(composition).toBeDefined();
+          expect(title).toBe(composition?.recommendation.title);
+        } else expect(title).toContain('Brown straight-fit jeans');
         expect(titles.has(title), title).toBe(false);
         titles.add(title);
         const assessment = fashionReviewIfAvailable(recipe.outfit, false);
-        if (blackSwordsman) expect(assessment).toMatchObject({ edition: blackSwordsmanReviewEdition });
+        if (graphic) expect(assessment).toMatchObject({ edition: composition?.assessment.version });
         else expect(assessment, recipe.key).toBeNull();
         if (photographicPreviewPending(recipe)) {
           expect(outfitTemplate(recipe)).not.toContain('<canvas');
@@ -192,7 +195,7 @@ describe('deep-black plain relaxed straight jeans', () => {
       }
       if (recipe.garmentIds.some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee'))) {
         const family = recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
-        if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+        if (recipe.garmentIds.some(id => graphicTeeReferenceOnlyIds.has(id))) {
           expect(recipe.modelPreview).toMatchObject({ templateRoute: family, artwork: [] });
           expect(outfitTemplate(recipe)).toContain('for garment references only');
           continue;

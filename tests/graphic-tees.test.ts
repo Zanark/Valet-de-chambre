@@ -38,6 +38,7 @@ describe('Graphic Tees independent untucked contract', () => {
     expect(new Set(looks.map(look => graphicTeeGarmentIds(look).join('|'))).size).toBe(840);
     expect(graphicTeeProducts.map(product => product.id)).toEqual([
       ...contract.garmentIds, gojoGraphicTeeId, garudaGraphicTeeId, eepyGraphicTeeId, blackSwordsmanGraphicTeeId,
+      'microsoft-hackathon-graphic-tee', 'faaaaaah-graphic-tee', 'lavender-chill-out-graphic-tee', 'unreal-engine-graphic-tee',
     ]);
     for (const product of graphicTeeProducts.filter(garment => reviewedIds.has(garment.id))) {
       expect(product.size).toBeNull(); expect(product.model).toBe('graphic-tee');
