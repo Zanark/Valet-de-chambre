@@ -580,6 +580,11 @@ the badge and the unknown-price total, not the image or design count.
 The plain white card and both Jockey cards now share a count of two;
 the quantity sort keeps their Collection order inside that tie. [S305]
 
+Quantity also works for a styling item. Three Warm sand oversized half
+sleeves share the same selectable card, photograph and ID. Selecting it
+chooses that garment once; at INR 499 each, the three physical copies
+contribute INR 1,497 without creating an alternate look. [S311]
+
 The White Crocodile and plain Black ribbed pairs are new sock designs.
 Each card uses both actual pictured socks and represents one pair. This
 leaves the plain White crew badge at two. A Batman print similarly does

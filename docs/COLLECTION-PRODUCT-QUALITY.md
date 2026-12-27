@@ -205,6 +205,14 @@ display box. Each glitter mojari uses the one supplied shoe to depict an
 owned pair without drawing or duplicating the other shoe. The unmatched
 White mid-top reference is recorded in TODO226, not reused from Beige chunky.
 
+For TODO216, the front of the supplied Black Swordsman sheet is the
+reviewed Collection sticker. Local cutout and proportional resizing retain
+the chest print, washed surface, neckline and seams. The source front
+overlaps the back's left sleeve; the supplementary back cutout retains that
+occlusion, is not a Collection thumbnail and does not invent hidden cloth.
+Tools Inventory and both exports point to its own revisioned path. The
+exact front-only review and source hashes do not apply to the back cutout.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

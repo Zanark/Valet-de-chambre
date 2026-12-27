@@ -49,6 +49,7 @@ import { sandJoggerEdition, sandJoggerId } from '../src/sand-jogger-data';
 import { deepBlackJeansEdition, deepBlackJeansId } from '../src/deep-black-straight-jeans-data';
 import { brownStraightJeansId, brownStraightJeansProductLimits } from '../src/brown-straight-fit-jeans';
 import { graphicTeeEntries, graphicTeeIds, graphicTeeProducts } from '../src/graphic-tees-data';
+import { blackSwordsmanGraphicTeeId } from '../src/black-swordsman-graphic-tee-assessments';
 import { solidOversizedTeeIn } from '../src/solid-oversized-tees';
 import { poloProductFor, poloStyleName } from '../src/polo-data';
 import poloStickers from '../src/polo-sticker-products.json' with { type: 'json' };
@@ -69,6 +70,13 @@ function expectGraphicPreview(recipe: ReturnType<typeof outfitBoardRecipes>[numb
   const family = layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
   expect(recipe.images).toBeNull();
   expect(recipe.hem).toBe(layered ? 'tucked' : 'untucked');
+  if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+    expect(photographicPreviewPending(recipe)).toBe(true);
+    expect(recipe.modelPreview).toMatchObject({ status: 'graphic-template-artwork-unavailable', templateRoute: family, artwork: [] });
+    expect(outfitTemplate(recipe)).toContain('for garment references only');
+    expect(outfitTemplate(recipe)).not.toContain('<canvas');
+    return;
+  }
   expect(photographicPreviewPending(recipe)).toBe(false);
   expect(recipe.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template', family,
     graphicTeeHem: 'untucked', innerHem: layered ? 'tucked' : null, printPreserving: true,
@@ -167,6 +175,10 @@ describe('same-fit mauve cargo joggers', () => {
     for (const choice of choices.filter(choice => graphicKeys.includes(choice.key))) {
       expect(choice).toMatchObject({ personalRating: null, artworkAvailable: false });
       const family = choice.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+      if (choice.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+        expect(choice).toMatchObject({ template: null, modelPreview: { templateRoute: family, artwork: [] } });
+        continue;
+      }
       expect(choice.template).toMatchObject({ style: family, garmentIds: choice.garmentIds, generatedImageFiles: 0 });
       expect(choice.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
         family, graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
@@ -1047,6 +1059,10 @@ describe('one garment combination with hem variants', () => {
         continue;
       }
       if (photographicPreviewPending(recipe)) {
+        if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+          expectGraphicPreview(recipe);
+          continue;
+        }
         if (collaredShirtIds.includes(recipe.garmentIds[0])) {
           expect(recipe.supportedByApp).toBe(true);
           expect(recipe.images).toBeNull();
@@ -1539,9 +1555,16 @@ describe('realistic garment-only product assets', () => {
         } else if (product) {
           const aliasDirectory = kind === 'opaque' ? '' : `${kind}/`;
           const alias = `garments/${aliasDirectory}${piece.id}`;
-          const source = collared?.editions.native ?? product.editions.opaque;
-          expectMappedEdition(record, product.editions[kind], directory);
-          expectMappedSource(record, source, manifests[index].sources, directory);
+          const edition = product.editions[kind];
+          expectMappedEdition(record, edition, directory);
+          if ('sourceReference' in edition && edition.sourceReference) {
+            expect(record.sourceReference).toEqual(edition.sourceReference);
+            expect(record.source).toBeUndefined();
+          } else {
+            const source = piece.id === blackSwordsmanGraphicTeeId && kind === 'outlined'
+              ? product.editions.transparent : collared?.editions.native ?? product.editions.opaque;
+            expectMappedSource(record, source, manifests[index].sources, directory);
+          }
           expect(editorialPath(alias)).toBe(product.editions[kind].path);
           expect(editorialRevision(alias)).toBe(record.sha256.slice(0, 12));
         }
@@ -1573,6 +1596,9 @@ describe('realistic garment-only product assets', () => {
         });
         expect(cutout).toMatchObject({ source: greyCutout.path, sourceSHA256: greyCutout.sha256 });
         expect(new URL(outline.source!, directories[2]).href).toBe(new URL(cutout.path, directories[1]).href);
+      } else if (piece.id === blackSwordsmanGraphicTeeId) {
+        expect(entry.sourceReference).toMatchObject({ sha256: graphic?.sourceSHA256, panel: 'front' });
+        expect(entry.source).toBeUndefined();
       } else {
         expect(manifest.sources.some(source => source.path === entry.source)).toBe(true);
       }
@@ -1712,11 +1738,11 @@ describe('trouser type and exact colour', () => {
       && !outfitGarmentIds(look).some(id => graphicTeeIds.has(id))).every(hasOutfitArtwork)).toBe(true);
     const graphics = candidates.filter(look => outfitGarmentIds(look).some(id => graphicTeeIds.has(id)));
     expect(graphics.map(outfitKey).sort())
-      .toEqual(graphicTeeEntries.flatMap(({ garment, compositions, pendingRecommendations }) => [
+      .toEqual([...new Set(graphicTeeEntries.flatMap(({ garment, compositions, pendingRecommendations }) => [
         ...Object.keys(compositions), ...Object.keys(pendingRecommendations ?? {}),
         `${garment.id}--${brownStraightJeansId}`,
         ...graphicTeesContract.innerIdsAtReview.map(inner => `${inner}--${brownStraightJeansId}--owned-${garment.id}`),
-      ]).sort());
+      ]))].sort());
     for (const look of graphics) {
       expect(validOutfit(look)).toBe(true);
       expect(hasOutfitArtwork(look)).toBe(false);
@@ -1878,9 +1904,9 @@ describe('owned inventory and pairings', () => {
       .toHaveLength((wardrobeCounts.tops - graphicTeeIds.size - wardrobeCounts.restrictedTops - wardrobeCounts.hoodies - wardrobeCounts.sweatshirts - wardrobeCounts.standaloneHoodies - wardrobeCounts.stitchedTops - wardrobeCounts.coloredShirts - wardrobeCounts.mandarinShirts - wardrobeCounts.poloShirts - wardrobeCounts.traditionalTops - wardrobeCounts.bracesSet) * wardrobeCounts.ordinaryBottoms
       + wardrobeCounts.hoodieLooks + wardrobeCounts.sweatshirtLooks + wardrobeCounts.carpenters * carpenterOuters().length + wardrobeCounts.coloredShirtGroups + wardrobeCounts.mandarinLooks + wardrobeCounts.poloGroups + wardrobeCounts.traditionalPairs + wardrobeCounts.bracesSet + standaloneCosplayLooks.reduce((sum, look) => sum + look.bottomIds.length, 0));
     expect(owned.filter(look => outfitGarmentIds(look).some(id => graphicTeeIds.has(id))).map(outfitKey).sort())
-      .toEqual(graphicTeeEntries.flatMap(({ garment, compositions, pendingRecommendations }) => [
+      .toEqual([...new Set(graphicTeeEntries.flatMap(({ garment, compositions, pendingRecommendations }) => [
         ...Object.keys(compositions), ...Object.keys(pendingRecommendations ?? {}), `${garment.id}--${brownStraightJeansId}`,
-      ])
+      ]))]
         .filter(key => key.split('--').length === 2).sort());
   });
   it('preserves the original owned-short free hem and adds a real, independent tucked composition for each bottom', () => {
@@ -2446,7 +2472,8 @@ describe('Copilot-authored fashion reviews', () => {
     expect(looks.filter(look => reviewedTrouser(look.bottomId))).toHaveLength(wardrobeCounts.legacyTrouserKeys);
     expect(new Set(looks.filter(look => reviewedTrouser(look.bottomId)).map(outfitImage)).size).toBe(wardrobeCounts.legacyTrouserImages);
     for (const look of looks) {
-      const deferred = look.bottomId === brownStraightJeansId || actionPending.has(outfitKey(look))
+      const deferred = (look.bottomId === brownStraightJeansId && !outfitGarmentIds(look).includes(blackSwordsmanGraphicTeeId))
+        || actionPending.has(outfitKey(look))
         || Boolean(solidOversizedTeeIn(look)) || look.outerId === oliveRibbedShacketId
         || Boolean(poloProductFor(look.topId)) || isTraditionalTop(look.topId);
       const review = deferred ? fashionReviewIfAvailable(look) : fashionReview(look);

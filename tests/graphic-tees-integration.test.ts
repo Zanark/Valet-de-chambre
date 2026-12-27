@@ -19,6 +19,7 @@ import { preferenceExport } from '../src/preferences-export';
 import { initialLife, rateOutfit, validateLife } from '../src/life';
 import { initialPreferences, loadPreferences } from '../src/storage';
 import { brownStraightJeansId } from '../src/brown-straight-fit-jeans';
+import { blackSwordsmanCompositions, blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../src/black-swordsman-graphic-tee-assessments';
 
 const reviewedIds = new Set(contract.garmentIds);
 const isReviewed = (look: Outfit) => contract.bottomIdsAtReview.includes(look.bottomId)
@@ -32,7 +33,7 @@ const expectedGojoKeys = graphicKeysFor(gojoGraphicTeeId);
 describe('Graphic Tees shared integration', () => {
   it('preserves every authored exact identity and forbids tucking the printed outer', () => {
     const looks = outfitCombinations().filter(isReviewed);
-    const authored = graphicTeeEntries.flatMap(entry => Object.keys(entry.compositions));
+    const authored = graphicTeeEntries.filter(entry => reviewedIds.has(entry.garment.id)).flatMap(entry => Object.keys(entry.compositions));
     expect(looks).toHaveLength(840);
     expect(new Set(looks.map(outfitKey)).size).toBe(840);
     expect(looks.map(outfitKey).sort()).toEqual(authored.sort());
@@ -45,6 +46,81 @@ describe('Graphic Tees shared integration', () => {
       expect(validOutfit({ topId: 'brown-waffle', bottomId: 'black-cargos', layered: true, shortSleeveColor: `owned-${id}` })).toBe(false);
     }
     expect(outfitCatalogue().filter(group => group.variants[0].outfit && isReviewed(group.variants[0].outfit))).toHaveLength(840);
+  });
+
+  it('joins Black Swordsman to every legal ordered Graphic Tees pairing, with independent assessments and no print transfer', () => {
+    const id = blackSwordsmanGraphicTeeId;
+    const looks = outfitCombinations().filter(look => outfitGarmentIds(look).includes(id));
+    const expected = graphicKeysFor(id);
+    expect(wardrobe.filter(garment => garment.id === id)).toEqual([expect.objectContaining({
+      model: 'graphic-tee', category: 'top', size: null,
+    })]);
+    expect(looks.filter(look => !look.layered)).toHaveLength(25);
+    expect(looks.filter(look => look.layered)).toHaveLength(150);
+    expect(looks.map(outfitKey).sort()).toEqual(expected);
+    expect(Object.keys(blackSwordsmanCompositions).sort()).toEqual(expected);
+    const recipes = new Map(outfitCatalogue().flatMap(group => group.variants)
+      .filter(recipe => recipe.garmentIds.includes(id)).map(recipe => [recipe.privateOutfitKeys[0], recipe]));
+    expect([...recipes.keys()].sort()).toEqual(expected);
+    expect(new Set(looks.map(look => describeOutfit(look).title)).size).toBe(expected.length);
+    for (const look of looks) {
+      const key = outfitKey(look);
+      const recipe = recipes.get(key)!;
+      const route = look.layered ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+      expect(validOutfit(look)).toBe(true);
+      expect(validOutfit({ ...look, tuck: 'tucked' })).toBe(false);
+      expect(outfitTuck(look)).toBe(look.layered ? 'tucked' : 'untucked');
+      expect(matchCollection(outfitGarmentIds(look), look)).toEqual(look);
+      expect(outfitUsesReference(look) || hasOutfitArtwork(look)).toBe(false);
+      const review = fashionReviewIfAvailable(look, false)!;
+      expect(review).toMatchObject({ edition: blackSwordsmanReviewEdition, reference: false,
+        points: blackSwordsmanCompositions[key].assessment.points });
+      expect(review.total).toBe(review.points.reduce((sum, point) => sum + point, 0));
+      expect(review.scope).not.toContain('pre-correction');
+      expect(describeOutfit(look)).toMatchObject({ status: 'held', score: 0 });
+      expect(graphicTeeTemplateRoute(recipe)).toBe(route);
+      expect(photoTemplateFor.bind(null, recipe)).toThrow(/garment references only/);
+      expect(recipe).toMatchObject({ supportedByApp: true, images: null, modelPreview: {
+        status: 'graphic-template-artwork-unavailable', templateRoute: route, artwork: [], printPreserving: false,
+      } });
+    }
+    expect(validOutfit({ topId: 'black-henley', bottomId: 'black-cargos', layered: true, shortSleeveColor: `owned-${id}` })).toBe(false);
+    expect(validOutfit({ topId: id, bottomId: 'black-cargos', outerId: 'navy-corduroy-shacket' })).toBe(false);
+  });
+
+  it('preserves independent Berserk ratings and exports both source-bound garment views without claiming a model image', () => {
+    const id = blackSwordsmanGraphicTeeId;
+    const old: Outfit = { topId: 'berserk-red-graphic-tee', bottomId: 'black-cargos' };
+    const monochrome: Outfit = { ...old, topId: 'berserk-monochrome-graphic-tee' };
+    const standalone: Outfit = { ...old, topId: id };
+    const layered: Outfit = { topId: 'white-tee', bottomId: old.bottomId, layered: true, shortSleeveColor: `owned-${id}` };
+    const looks = [old, monochrome, standalone, layered];
+    const privateData = initialLife();
+    looks.forEach((look, index) => rateOutfit(privateData, look, index + 1));
+    const preferences = { ...initialPreferences(), outfit: layered, saved: looks.map(look => ({ ...look, id: outfitKey(look) })) };
+    const restored = validateLife(JSON.parse(JSON.stringify(privateData)));
+    const restoredPreferences = loadPreferences({ getItem: () => JSON.stringify(preferences) });
+    const outline = stickers.garments.find(garment => garment.id === id)!.editions;
+    const front = { side: 'front', repositoryPath: `public/${outline.outlined.path}`, revision: outline.outlined.sha256.slice(0, 12) };
+    const back = { side: 'back', repositoryPath: `public/${outline.back!.path}`, revision: outline.back!.sha256.slice(0, 12) };
+    for (const edition of [outline.outlined, outline.back!]) {
+      expect(createHash('sha256').update(readFileSync(new URL(`../public/${edition.path}`, import.meta.url))).digest('hex')).toBe(edition.sha256);
+    }
+    for (const [index, look] of looks.entries()) {
+      expect(restored.ratings[outfitKey(look)]).toBe(index + 1);
+      expect(restoredPreferences.saved.map(outfitKey)).toContain(outfitKey(look));
+    }
+    for (const look of [standalone, layered]) {
+      const ids = outfitGarmentIds(look);
+      const request = combinationRequest(ids, 'https://example.test/Valet-de-chambre/', undefined, look);
+      expect(request.selection).toMatchObject({ matchedOutfitKey: outfitKey(look), layerOrder: ids.slice(0, -1), requestedHem: outfitTuck(look) });
+      expect(request.selection.pieces.find(piece => piece.id === id)?.reference).toMatchObject({
+        repositoryPath: front.repositoryPath, revision: front.revision,
+        additionalViews: [{ ...back, url: `https://example.test/Valet-de-chambre/${outline.back!.path}?v=${back.revision}` }],
+      });
+      expect(request).toMatchObject({ template: null, assessment: { edition: blackSwordsmanReviewEdition },
+        modelPreview: { generatedImageFiles: 0, artwork: [], printPreserving: false } });
+    }
   });
 
   it('installs Gojo exactly once with all 175 independently unscored identities and the original six crew inners', () => {
@@ -304,6 +380,10 @@ describe('Graphic Tees shared integration', () => {
       expect(firstChoice.template?.sleeves).toBe('straight');
       expect(second.outfitChoices.filter(choice => isReviewed(choice.outfit))).toHaveLength(840);
       for (const choice of second.outfitChoices.filter(choice => isGraphicTeeSelection(choice.outfit))) {
+        if (choice.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+          expect(choice).toMatchObject({ template: null, modelPreview: { status: 'graphic-template-artwork-unavailable', artwork: [] } });
+          continue;
+        }
         expect(choice).toMatchObject({
           template: { generatedImageFiles: 0 }, modelPreview: { status: 'ready-masked-photographic-template' },
         });

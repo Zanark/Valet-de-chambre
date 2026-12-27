@@ -13,6 +13,7 @@ import { trouserColours } from '../src/fashion';
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { photographicPreviewPending } from '../src/outfit-template';
 import { graphicTeeEntries } from '../src/graphic-tees-data';
+import { blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../src/black-swordsman-graphic-tee-assessments';
 import { blueIvoryCheckId } from '../src/blue-ivory-check';
 import { konohaLeafId } from '../src/konoha-leaf-data';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
@@ -104,16 +105,19 @@ describe('deep-black plain relaxed straight jeans', () => {
       expect(validOutfit({ topId: 'reference-short-tee', bottomId })).toBe(false);
     });
 
-    it('keeps new previews approximate and unscored rather than borrowing an old outfit’s art or points', () => {
+    it('keeps previews approximate and unreviewed choices unscored rather than borrowing another outfit’s art or points', () => {
       const titles = new Set<string>();
       for (const recipe of brownRecipes) {
         expect(recipe.images).toBeNull();
         if (!recipe.outfit) continue;
         const title = outfitEditorialTitle(recipe.outfit);
-        expect(title).toContain('Brown straight-fit jeans');
+        const blackSwordsman = recipe.garmentIds.includes(blackSwordsmanGraphicTeeId);
+        expect(title).toContain(blackSwordsman ? 'Brown straight denim' : 'Brown straight-fit jeans');
         expect(titles.has(title), title).toBe(false);
         titles.add(title);
-        expect(fashionReviewIfAvailable(recipe.outfit, false), recipe.key).toBeNull();
+        const assessment = fashionReviewIfAvailable(recipe.outfit, false);
+        if (blackSwordsman) expect(assessment).toMatchObject({ edition: blackSwordsmanReviewEdition });
+        else expect(assessment, recipe.key).toBeNull();
         if (photographicPreviewPending(recipe)) {
           expect(outfitTemplate(recipe)).not.toContain('<canvas');
         } else {
@@ -187,8 +191,13 @@ describe('deep-black plain relaxed straight jeans', () => {
         continue;
       }
       if (recipe.garmentIds.some(id => wardrobe.some(g => g.id === id && g.model === 'graphic-tee'))) {
-        expect(photographicPreviewPending(recipe)).toBe(false);
         const family = recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+        if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+          expect(recipe.modelPreview).toMatchObject({ templateRoute: family, artwork: [] });
+          expect(outfitTemplate(recipe)).toContain('for garment references only');
+          continue;
+        }
+        expect(photographicPreviewPending(recipe)).toBe(false);
         const template = photoTemplateFor(recipe);
         expect(template.family).toBe(family);
         expect(template.fixedPhotograph ?? false).toBe(false);

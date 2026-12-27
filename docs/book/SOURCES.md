@@ -1,5 +1,20 @@
 # Source and claim register
 
+S311 records the explicit Warm sand count of three (TODO231).
+`src/owned-garment-quantities.json` changes the stock quantity for
+`sand-half-sleeve`. The collection badge, exact garment selection and
+integer-paise spending use the existing behavior and product image.
+
+S289 is the Collection desk layout review in TODO197. `src/main.ts` reads the
+active photo or canvas ratio, and the desktop Collection rules in
+`src/editorial-ui.css` share the remaining width with The pieces.
+`tests/browser/collection-preview-layout.spec.ts` verifies the actual media
+and its controls in disposable Edge. The sampled wide template uses the
+black half sleeve, Olive ribbed shacket and Brown straight-fit jeans.
+Measurements are from the separate local review. The owner's later explicit
+approval applies to this layout; neither measurement nor approval verifies
+a deployment.
+
 S289 is the Collection desk layout review in TODO197. `src/main.ts` reads the
 active photo or canvas ratio, and the desktop Collection rules in
 `src/editorial-ui.css` share the remaining width with The pieces.
@@ -1398,3 +1413,16 @@ runtime cases passed. At that earlier checkpoint these changes were unpublished
 and the screenshot repair was still assigned, not qualified. Later S207-S214
 record actual repairs, qualification and support publication; this historical
 note does not supersede them. Earlier frozen editions remain unchanged.
+
+## TODO216: Black Swordsman (27 December 2026)
+
+`src/graphic-tees-data.ts`, `src/graphic-tees-preview.ts` and
+`src/black-swordsman-graphic-tee-assessments.ts` join one new owned record to
+25 standalone and 150 crew-layer choices and distinct authored score rows.
+`src/graphic-tees-sticker-products.json` binds the front and supplementary
+back garment-only derivatives to the supplied source hash; the exact front
+Collection edition is attested in `config/collection-product-reviews.json`.
+The original front/back references of both existing Berserk tees and their
+current product masters were compared. No artwork was moved onto a model.
+`TODO/216_BLACK_SWORDSMAN_GRAPHIC_TEE.todo` keeps the exact local checks,
+publication boundary and appearance acceptance separate from frozen editions.

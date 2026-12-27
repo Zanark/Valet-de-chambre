@@ -13,6 +13,7 @@ import { garmentCollectionType } from '../src/collection-filters';
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { registeredShirtBases } from '../src/registered-shirt-construction';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
+import { blackSwordsmanGraphicTeeId } from '../src/black-swordsman-graphic-tee-assessments';
 import { solidOversizedTee, solidOversizedTees } from '../src/solid-oversized-tees';
 import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
 
@@ -127,7 +128,11 @@ describe('owned carpenter jeans bounded construction integration', () => {
         expect(photographicPreviewPending(recipe)).toBe(!registeredShirtBases[family]);
         if (registeredShirtBases[family]) expect(photoTemplateFor(recipe).family).toBe(family);
       } else if (recipe.garmentIds.some(id => graphicTeeIds.has(id))) {
-        expect(photoTemplateFor(recipe).family).toBe(recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone');
+        const family = recipe.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+        if (recipe.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+          expect(recipe.modelPreview).toMatchObject({ templateRoute: family, artwork: [] });
+          expect(() => photoTemplateFor(recipe)).toThrow(/garment references only/);
+        } else expect(photoTemplateFor(recipe).family).toBe(family);
       } else if (['short', 'layered'].includes(recipe.mode)) {
         expect(photoTemplateFor(recipe).family).toBe(`carpenter-regular-${recipe.mode === 'layered' ? 'skater' : `half-${recipe.hem}`}`);
       }
@@ -208,9 +213,13 @@ describe('owned carpenter jeans bounded construction integration', () => {
       expect(choice.artworkAvailable).toBe(false);
       if (choice.garmentIds.some(id => graphicTeeIds.has(id))) {
         const family = choice.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
-        expect(choice.template).toMatchObject({ style: family, garmentIds: choice.garmentIds, generatedImageFiles: 0 });
-        expect(choice.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
-          family, graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
+        if (choice.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+          expect(choice).toMatchObject({ template: null, modelPreview: { templateRoute: family, artwork: [] } });
+        } else {
+          expect(choice.template).toMatchObject({ style: family, garmentIds: choice.garmentIds, generatedImageFiles: 0 });
+          expect(choice.modelPreview).toMatchObject({ status: 'ready-masked-photographic-template',
+            family, graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
+        }
       } else {
         const family = `${choice.garmentIds[0]}-${outfitTuck(choice.outfit)}`;
         const row = registeredShirtBases[family];

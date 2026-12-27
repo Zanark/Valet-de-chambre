@@ -5,6 +5,7 @@ import assessments from './graphic-tees-assessments.json' with { type: 'json' };
 import ironedProducts from './graphic-tees-ironed-products.json' with { type: 'json' };
 import stickerProducts from './graphic-tees-sticker-products.json' with { type: 'json' };
 import { brownStraightJeansId } from './brown-straight-fit-jeans';
+import { blackSwordsmanCompositions, blackSwordsmanGraphicTeeId } from './black-swordsman-graphic-tee-assessments';
 
 const reviewedCompositions = assessments as OnboardedEntry['compositions'];
 export const graphicTeeBottomIds: readonly string[] = [...contract.bottomIdsAtReview, brownStraightJeansId];
@@ -43,7 +44,12 @@ const eepy: GraphicTeeGarment = {
   category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
   detail: 'Owned black graphic tee · Short sleeves and crew neck · Square sleeping-cat chest print with eepy lettering · No back print, confirmed by the owner · Always untucked, alone or over a tucked qualified crew full sleeve · Size and fibre unknown',
 };
-export const graphicTeeProducts = [...reviewedProducts, gojo, garuda, eepy];
+const blackSwordsman: GraphicTeeGarment = {
+  id: blackSwordsmanGraphicTeeId, name: 'Berserk Black Swordsman graphic tee', color: '#252423', family: 'black',
+  category: 'top', model: 'graphic-tee', neckline: 'crew', size: null,
+  detail: 'Owned washed black graphic tee · Oversized-looking cut, drop shoulders, short sleeves, ribbed crew neck and straight stitched hem · Ivory-grey eye panel, quote and red title accents on front · Tall black-and-white face panel, red vertical lettering and red symbol on back · Always untucked, alone or over a tucked qualified crew full sleeve · Size, fibre and actual fit unknown',
+};
+export const graphicTeeProducts = [...reviewedProducts, gojo, garuda, eepy, blackSwordsman];
 export const graphicTeeIds: ReadonlySet<string> = new Set(graphicTeeProducts.map(garment => garment.id));
 
 export function graphicTeeImageAlt(id: string): string {
@@ -51,9 +57,15 @@ export function graphicTeeImageAlt(id: string): string {
   if (!product) throw new Error('Unknown Graphic Tees product.');
   const edition = stickerProducts.garments.find(garment => garment.id === id);
   if (!edition) throw new Error(`Missing current Graphic Tees product: ${id}`);
-  if (edition.layout === 'front-only') return `${product.name}: front-only garment reference showing the sleeping-cat chest print. No back print.`;
+  if (id === eepyGraphicTeeId) return `${product.name}: front-only garment reference showing the sleeping-cat chest print. No back print.`;
+  if (edition.layout === 'front-only') return `${product.name}: front-only garment reference. ${edition.limits}`;
   const arrangement = edition.layout === 'front-left-back-right' ? 'front left and back right' : 'front above back';
   return `${product.name}: realistic garment-only ${arrangement}, showing both distinct prints on one tee. ${edition.limits}`;
+}
+
+export function graphicTeeSupplementaryBack(id: string) {
+  const product = stickerProducts.garments.find(garment => garment.id === id);
+  return product?.layout === 'front-only' ? product.editions.back ?? null : null;
 }
 
 export function graphicTeeBottomAllowed(garment: Pick<Garment, 'id' | 'category' | 'model'>): boolean {
@@ -135,4 +147,5 @@ export const graphicTeeEntries: OnboardedEntry[] = [
     layered: 'The black tee stays untucked over the tucked crew inner. The square sleeping-cat chest print is the only graphic.',
     standalone: 'The black tee stays untucked. The square sleeping-cat photo makes a single clear focal point on the front.',
   }, 'Sleeping-cat chest print with eepy lettering'),
+  { garment: blackSwordsman, compositions: blackSwordsmanCompositions },
 ];

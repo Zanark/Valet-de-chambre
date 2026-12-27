@@ -11,6 +11,12 @@ is supported. The preview updates first; **Use this outfit** applies it.
 Graphic Tees start with Top and Bottom when worn alone. **Styling details →
 Add inner layer** opens the Inner and Outer controls; **No inner** takes the
 preview back to a single Top.
+
+The [Black Swordsman tee](../TODO/216_BLACK_SWORDSMAN_GRAPHIC_TEE.todo) follows
+those same selectors: 25 ordinary bottoms and six qualified tucked crew
+inners, always an untucked graphic tee. Its separate back garment reference
+is linked in Tools Inventory. The supplied print is not used on a model.
+
 Autumn shackets share the same controls, including both checked shackets.
 Any supported hem or sleeve presentation is in **Styling details**. Styling
 details also explains approximation or unavailable imagery. The change does

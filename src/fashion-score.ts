@@ -1,6 +1,7 @@
 import { getGarment, historicalGarments, isCosplayOutfit, outfitCombinations, outfitImage, outfitKey, outfitMode, outfitTuck, outfitUsesReference, shortSleeveColors, validOutfit, type Outfit, type ShortSleeveColor } from './wardrobe';
 import { currentReviewRows, oliveMandarinColourReview, reviewBottomNotes, reviewBottomOrder, scoreEdition, scoreReviewAdditions, scoreRubric } from './fashion-score-data';
 import { onboardedEntries } from './onboarded-garments.generated';
+import { blackSwordsmanReviewEdition } from './black-swordsman-graphic-tee-assessments';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { isRaimonOutfit } from './raimon-data';
 import naruto from './naruto-style.json' with { type: 'json' };
@@ -80,10 +81,12 @@ function reviewOutfit(outfit: Outfit, useAutomated: boolean, required: boolean) 
   const withdrawn = historicalGarments.some(g => g.id === outfit.topId);
   const reference = outfitUsesReference(outfit);
   const edition = authored ?? scoreReviewAdditions.find(addition => addition.rows.some(key => key === rowKey)) ?? scoreEdition;
-  const cutCorrection = outfit.bottomId !== deepBlackJeansId && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(outfit.bottomId).model) && !outfit.outerId && ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'light-blue-long-sleeve'].includes(outfit.topId)
+  const cutCorrection = authored?.version !== blackSwordsmanReviewEdition
+    && outfit.bottomId !== deepBlackJeansId && !['pleated-jogger', 'carpenter-jeans'].includes(getGarment(outfit.bottomId).model) && !outfit.outerId && ['charcoal-tee', 'white-tee', 'sand-tee', 'lilac-tee', 'red-tee', 'light-blue-long-sleeve'].includes(outfit.topId)
     ? ` Owner correction, 22 December 2026: this smooth full-sleeve crew has an oversized cut. The existing component points and reasoning are the pre-correction snapshot, not recalibrated scores.${mode === 'layered' ? ' Oversized inner bulk and clearance beneath the half-sleeve outer need reassessment; the outer still conceals most inner fabric.' : outfitTuck(outfit) === 'untucked' ? ' The loose straight hem and its actual length need reassessment against the selected trousers.' : ' Tucked oversized fabric can add waist bulk; actual tuck clearance needs reassessment.'} Exact dimensions and personal fit remain unknown; older regular-fit wording is not the current garment fact.`
     : '';
   const denimCorrection = cargoDenim.ownerCorrectedIds.includes(outfit.bottomId)
+    && authored?.version !== blackSwordsmanReviewEdition
     && authored?.version !== 'valet-fashion-v39-olive-check'
     && authored?.version !== 'valet-fashion-v27-cargo-denim-correction'
     && authored?.version !== 'valet-fashion-v30-cosplay'

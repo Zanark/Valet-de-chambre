@@ -34,6 +34,11 @@ describe('optional private garment spending', () => {
     }
   });
 
+  it('counts exactly three Warm sand half sleeves at the unit price on one garment tag', () => {
+    const summary = spendingSummary({ 'sand-half-sleeve': spendingEntry('12.34', '') });
+    expect(summary).toMatchObject({ recorded: 3, totalPaise: 3702 });
+  });
+
   it('accepts arbitrary HTTP(S) hosts and rejects unsafe protocols, invalid money and malformed backups', () => {
     for (const url of ['https://independent-shop.example/path?q=a&x=1#size', 'http://shop.example:8080/a']) {
       expect(validShoppingUrl(url)).toBe(true);

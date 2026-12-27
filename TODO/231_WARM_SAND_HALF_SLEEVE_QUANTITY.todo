@@ -1,0 +1,21 @@
+# Set the Warm sand oversized half sleeve quantity to three
+
+Status: DONE
+Milestone: Three total copies on the existing Warm sand card and per-item Spending.
+Dependencies: The existing `sand-half-sleeve` wardrobe record and shared owned-quantity map.
+Purpose: Count three owned copies without adding a garment, outfit, or rating identity.
+Tasks:
+- [x] Confirm the stable ID in `src/wardrobe.ts` and set its total quantity to exactly three.
+- [x] Trace the existing styled Collection badge and the Spending unit-price calculation; neither needed a renderer change.
+- [x] Compare the ordered outfit keys, product bytes, garment details, and published Spending against the pinned base.
+- [x] Check the styled badge, keyboard selection, Spending and inventory-only behavior in disposable Edge on port 5231.
+- [x] Verify the integrated count on the regular preview.
+Acceptance criteria:
+- One selectable Warm sand card with a `3` badge labelled `3 owned copies`; selection still adds a single garment.
+- Keep the product image, unknown size, published price/link, rating identities, and White crew quantity intact.
+- At INR 499 per copy, Spending counts three costs and INR 1,497 for this ID.
+Completion evidence: Build and six scoped Edge cases passed in isolation. The focused domain test failed at one copy on the base and passed at three. The existing active/retired keys and exact outlined photo bytes did not change. A compiled Footwear-lane case and the regular preview verified the three-copy badge, preserved selection, and unchanged unit price. The separately tracked White crew stayed at two pairs. The isolated full-domain run recorded 255 passes and 30 five-second timeouts, not a full-suite pass.
+Completion log:
+- 2026-12-27 - The owner requested three total, not three additional copies.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/228

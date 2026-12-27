@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import hoodie from '../../src/hoodie-style.json' with { type: 'json' };
 import sweatshirt from '../../src/sweatshirt-style.json' with { type: 'json' };
 import { graphicTeeEntries } from '../../src/graphic-tees-data';
+import { blackSwordsmanGraphicTeeId } from '../../src/black-swordsman-graphic-tee-assessments';
 import { mauveJoggerEdition, mauveJoggerId } from '../../src/mauve-jogger-data';
 import { boardForOutfit } from '../../src/outfit-boards';
 import { photoTemplateFor } from '../../src/outfit-template';
@@ -15,7 +16,7 @@ const graphicChoices = graphicTeeEntries.flatMap(({ garment, compositions, pendi
   [...Object.keys(compositions), ...Object.keys(pendingRecommendations ?? {})].filter(key => key.split('--')[1] === mauveJoggerId)
     .map(key => {
       const [top, bottom, outer] = key.split('--');
-      return { key, boardKey: outer ? `${top}--${garment.id}--${bottom}--tucked` : `${key}--untucked`,
+      return { key, id: garment.id, boardKey: outer ? `${top}--${garment.id}--${bottom}--tucked` : `${key}--untucked`,
         family: outer ? 'graphic-tees-skater' : 'graphic-tees-standalone' };
     }));
 const boardKeys = [...keys.map(key => `${key}--untucked`), ...graphicChoices.map(choice => choice.boardKey)].sort();
@@ -116,7 +117,12 @@ test('mauve-cargo-joggers onboarding preserves original previews, current exact 
     expect(byKey.get(key)).toMatchObject({ artworkAvailable: false,
       fashionAssessment: { edition: mauveJoggerEdition }, template: { hem: 'untucked' } });
   }
-  for (const { key, family } of graphicChoices) {
+  for (const { key, id, family } of graphicChoices) {
+    if (id === blackSwordsmanGraphicTeeId) {
+      expect(byKey.get(key)).toMatchObject({ artworkAvailable: false, template: null,
+        modelPreview: { templateRoute: family, artwork: [] } });
+      continue;
+    }
     expect(byKey.get(key)).toMatchObject({
       artworkAvailable: false, template: { style: family }, modelPreview: { status: 'ready-masked-photographic-template', family },
     });

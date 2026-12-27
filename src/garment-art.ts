@@ -5,6 +5,8 @@ import { poloProductFor } from './polo-data';
 import { isSuppliedTraditionalReference, silverGreyLinenTrousersId } from './traditional-wear-data';
 import { businessCasualBracesRole } from './business-casual-braces-data';
 import { brownStraightJeansId } from './brown-straight-fit-jeans';
+import { blackSwordsmanGraphicTeeId } from './black-swordsman-graphic-tee-assessments';
+import { graphicTeeSupplementaryBack } from './graphic-tees-data';
 
 export const goldAccentsProductLimits = 'Pressed garment approximation based on the supplied ivory-and-gold reference. Individual floral placement and details differ; not a photograph of the actual garment or evidence of fit.';
 export const silverGreyLinenProductLimits = 'Pressed garment-only approximation derived from the supplied silver-grey trouser reference, with fuller legs to represent the owner-confirmed relaxed linen cut. Not an actual garment photograph or evidence of linen weave, size or personal fit.';
@@ -33,6 +35,7 @@ const ownerImages = new Set([
   'brown-sneakers', 'black-sneakers', 'dark-grey-sneakers', 'white-sneakers',
   'white-grey-mid-top-sneakers', 'beige-chunky-sneakers', 'black-glitter-mojari', 'beige-glitter-mojari',
   'beige-leaf-green-mid-top-sneakers',
+  blackSwordsmanGraphicTeeId,
 ]);
 
 export function garmentPhotoDescription(id: string): string {
@@ -52,4 +55,8 @@ export function garmentPhotoDescription(id: string): string {
 
 export function garmentImageName(id: string): string {
   return wardrobe.some(garment => garment.id === id) ? `garments/outlined/${id}` : id;
+}
+
+export function garmentBackReferenceName(id: string): string | undefined {
+  if (graphicTeeSupplementaryBack(id)) return `garments/back/${id}`;
 }

@@ -6,6 +6,8 @@ import { catalogueImageCoverage, combinationRating, combinationRatingKey, explic
 import { describeOutfit, garmentQuantity, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, outfitKey, outfitLabel, outfitMode, wardrobe } from './wardrobe';
 import { missingOliveCheckTemplate, nativePhotoTemplateMetadata, photographicPreviewPending, photoTemplateFor } from './outfit-template';
 import { onboardedEntries } from './onboarded-garments.generated';
+import { editorialAsset, editorialPath, editorialRevision } from './editorial-assets';
+import { garmentBackReferenceName, garmentImageName } from './garment-art';
 
 export type PreferenceExportInput = {
   preferences: Preferences;
@@ -128,7 +130,17 @@ export function preferenceExport(input: PreferenceExportInput, includePhotos = f
     session: structuredClone(input.session),
     inventory: structuredClone(wardrobe).map(garment => {
       const quantity = garmentQuantity(garment.id);
-      return quantity > 1 ? { ...garment, quantity } : garment;
+      const back = garmentBackReferenceName(garment.id);
+      if (!back) return quantity > 1 ? { ...garment, quantity } : garment;
+      return {
+        ...garment, ...(quantity > 1 ? { quantity } : {}),
+        productReferences: [
+          ['front', garmentImageName(garment.id)], ['back', back],
+        ].map(([side, asset]) => ({
+          side, repositoryPath: `public/${editorialPath(asset)}`, url: editorialAsset(asset),
+          revision: editorialRevision(asset),
+        })),
+      };
     }),
     assessmentEdition: structuredClone(scoreEdition),
     assessmentRubric: structuredClone(scoreRubric),

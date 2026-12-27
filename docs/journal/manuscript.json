@@ -3,12 +3,22 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v283-footwear-own-shelf",
+  "edition": "v285-black-swordsman-and-warm-sand",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T10:48:37.540+05:30",
+  "cutoff": "2026-12-27T11:16:38.5300832+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "owned-warm-sand-quantity",
+      "path": "TODO/231_WARM_SAND_HALF_SLEEVE_QUANTITY.todo",
+      "description": "Absolute count for the existing Warm sand half sleeve, with stable product and outfit identities."
+    },
+    {
+      "id": "owned-black-swordsman-graphic-tee",
+      "path": "TODO/216_BLACK_SWORDSMAN_GRAPHIC_TEE.todo",
+      "description": "Original-input and product-master duplicate comparison, local garment cutouts and the exact Graphic Tees pairing and validation boundary."
+    },
     {
       "id": "owned-footwear-stock",
       "path": "TODO/218_FOOTWEAR_INVENTORY_SECTION.todo",
@@ -1412,14 +1422,32 @@
   ],
   "coverage": [
     {
+      "sourceId": "owned-warm-sand-quantity",
+      "locator": "One garment record, three styled copies and their effect on Spending",
+      "entryIds": [
+        "vdc-warm-sand-three-copies"
+      ]
+    },
+    {
+      "sourceId": "owned-black-swordsman-graphic-tee",
+      "locator": "Compared originals and current masters; front sticker, separate back reference and 175 authored choices",
+      "entryIds": [
+        "vdc-black-swordsman-not-a-duplicate"
+      ]
+    },
+    {
       "sourceId": "owned-footwear-stock",
       "locator": "Verified pair identity, inventory-only tab and unchanged outfit census",
-      "entryIds": ["vdc-footwear-own-shelf"]
+      "entryIds": [
+        "vdc-footwear-own-shelf"
+      ]
     },
     {
       "sourceId": "missing-white-mid-top-reference",
       "locator": "Exact duplicate bytes, with no substitute image",
-      "entryIds": ["vdc-footwear-own-shelf"]
+      "entryIds": [
+        "vdc-footwear-own-shelf"
+      ]
     },
     {
       "sourceId": "owned-white-crocodile-crew-socks",
@@ -3676,6 +3704,27 @@
   ],
   "entries": [
     {
+      "id": "vdc-warm-sand-three-copies",
+      "when": "2026-12-27T10:50:01.457+05:30",
+      "heading": "Three in the drawer, one card on screen",
+      "paragraphs": [
+        "Warm sand was already in the wardrobe. The owner wanted three copies in total, not three more. The existing card kept its photograph and its place in the outfit builder. Only the stock count changed, so the copy badge could do its job without creating a second selection or a new outfit to rate.",
+        "The extra copies matter in Spending: the same INR 499 unit tag now accounts for three copies, or INR 1,497. The separately tracked White crew count stayed where it was. This remained a local patch, not an update to the live site."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-warm-sand-quantity",
+          "locator": "Owner's exact total and local comparison of price, image and outfit keys"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The local change records three copies under one existing styled garment ID and applies the published unit price to each."
+        }
+      ]
+    },
+    {
       "id": "vdc-footwear-own-shelf",
       "when": "2026-12-27T10:48:37.540+05:30",
       "heading": "A shelf for shoes, not a new outfit ingredient",
@@ -3685,11 +3734,20 @@
         "One black and one beige mojari each arrived as a single shoe in the picture. That is a product view, not a change from pair to single-shoe counting. The cutouts kept what the sources showed. The same discipline kept hidden collar sections out of the worn black chunky reference after its socks and background had been excluded."
       ],
       "evidence": [
-        {"sourceId": "owned-footwear-stock", "locator": "Ten review-bound designs and exact outfit exclusion"},
-        {"sourceId": "missing-white-mid-top-reference", "locator": "The White mid-top attachment is the Beige chunky image"}
+        {
+          "sourceId": "owned-footwear-stock",
+          "locator": "Ten review-bound designs and exact outfit exclusion"
+        },
+        {
+          "sourceId": "missing-white-mid-top-reference",
+          "locator": "The White mid-top attachment is the Beige chunky image"
+        }
       ],
       "capabilities": [
-        {"state": "verified", "text": "Ten candidate footwear cards pass the compiled product and browser gates without changing any of the 10,560 active outfit keys."}
+        {
+          "state": "verified",
+          "text": "Ten candidate footwear cards pass the compiled product and browser gates without changing any of the 10,560 active outfit keys."
+        }
       ]
     },
     {
@@ -3743,6 +3801,31 @@
         {
           "state": "verified",
           "text": "The owner approved the reviewed Collection preview only. Publication and hosted delivery are separate from that approval."
+        }
+      ]
+    },
+    {
+      "id": "vdc-black-swordsman-not-a-duplicate",
+      "when": "2026-12-27T10:16:33.944+05:30",
+      "heading": "Same series, different prints",
+      "paragraphs": [
+        "The owner asked for a normal graphic tee, not another Athletic item. Comparing the supplied front and back with both existing Berserk designs kept the new item from being mistaken for a repeat. Black Swordsman's eye panel, quote and red title accents were not the red eclipse scene or the white front emblem. Its vertical red back title and tall face panel did not match the armoured figure or monochrome collage either.",
+        "The full front became the Collection sticker. The reverse shows distinct printing, but the overlap in the source hides part of its left sleeve. That side stays a separate garment reference, without painting in the missing cloth or placing the artwork on a model. The ordered outfits and five-part assessments can still be browsed and rated."
+      ],
+      "evidence": [
+        {
+          "sourceId": "owned-black-swordsman-graphic-tee",
+          "locator": "Compared originals and current masters; front sticker, separate back reference and 175 authored choices"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The pinned candidate adds one owned Graphic Tees ID with 175 ordered choices and retains all 10,560 preceding active private keys."
+        },
+        {
+          "state": "limited",
+          "text": "The print is garment-reference-only. The current construction template is not rendered; no dedicated editorial has been authorized."
         }
       ]
     },

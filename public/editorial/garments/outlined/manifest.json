@@ -8,6 +8,16 @@
   ],
   "garments": [
     {
+      "id": "berserk-black-swordsman-graphic-tee",
+      "path": "../graphic-stickers-v1/berserk-black-swordsman-graphic-tee-sticker-v1.webp",
+      "sha256": "cee7a582c09f284df90e838266e98aee4b5f0b8f3ac74c09fcbfa1ee16775dc1",
+      "width": 600,
+      "height": 800,
+      "revision": "black-swordsman-reference-v1",
+      "source": "../graphic-stickers-v1/berserk-black-swordsman-graphic-tee-transparent-v1.webp",
+      "sourceSHA256": "db3a4e17718709f1276a32443c0982b6f6d44c57f47126febe8a48cad8e69014"
+    },
+    {
       "id": "charcoal-tee",
       "path": "charcoal-tee.webp",
       "width": 600,
@@ -4352,6 +4362,12 @@
     }
   ],
   "sources": [
+    {
+      "path": "../graphic-stickers-v1/berserk-black-swordsman-graphic-tee-transparent-v1.webp",
+      "sha256": "db3a4e17718709f1276a32443c0982b6f6d44c57f47126febe8a48cad8e69014",
+      "width": 600,
+      "height": 800
+    },
     {
       "path": "../revisions/olive-green-mandarin-collar-shirt-greener-v2-transparent.webp",
       "sha256": "c6b338ee4e7a7f38918998fcbed653348fb620ebc94808f38f12241526b07f7d",

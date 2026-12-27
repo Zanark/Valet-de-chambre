@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Three in the drawer, one card on screen
+
+The Warm sand half sleeve now counts three physical copies at one unit
+price. Its photograph and styling identity stay unchanged.
+See `vdc-warm-sand-three-copies`.
+
 ## 27 December 2026 - A shelf for shoes, not a new outfit ingredient
 
 Footwear counts pairs on its own shelf. The duplicate attachment belongs
@@ -17,6 +23,12 @@ server. See `vdc-collection-layout-approved`.
 The rough mockup asked for a wider Pieces rail, not a stretched photograph.
 The same outfit makes the difference visible in a separate localhost
 preview while the original stays available. See `vdc-use-the-gutters`.
+
+## 27 December 2026 - Same series, different prints
+
+The Black Swordsman tee was distinct from both previous Berserk designs.
+Its front sticker and visibly partial back stay separate references for
+one selectable tee. See `vdc-black-swordsman-not-a-duplicate`.
 
 ## 27 December 2026 - The bat went on the Athletic shelf
 

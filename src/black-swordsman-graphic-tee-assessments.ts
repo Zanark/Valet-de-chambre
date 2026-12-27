@@ -1,0 +1,257 @@
+import type { OnboardedEntry } from './garment-onboarding';
+
+export const blackSwordsmanGraphicTeeId = 'berserk-black-swordsman-graphic-tee';
+export const blackSwordsmanReviewEdition = 'valet-fashion-2026-12-27-black-swordsman';
+
+type Inner = '' | 'charcoal-tee' | 'white-tee' | 'sand-tee' | 'lilac-tee' | 'red-tee' | 'grey-ribbed';
+// Colour / value / silhouette / detail / character. Each tuple is an authored exact review.
+type Study = readonly [Inner, string, readonly [number, number, number, number, number], string];
+const studies = {
+  'blue-jeans': [
+    ['', 'Washed blue / open frame', [23, 16, 17, 13, 12], 'The cool wash lifts the lower half and the plain straight leg lets the chest panel speak. This is a deliberately dark-top denim look rather than the lighter top direction preferred for blue jeans.'],
+    ['charcoal-tee', 'Washed blue / smoke cuffs', [22, 14, 16, 12, 12], 'The charcoal sleeves link the washed black tee to the cool straight denim without adding a hue. Their low contrast softens the sleeve break, and the lighter jean wash still carries the largest colour block.'],
+    ['white-tee', 'Washed blue / paper cuffs', [24, 16, 16, 12, 13], 'White sleeves repeat the chest whites and divide the boxy tee cleanly above the straight denim. On a light blue leg the white at the wrists is quite prominent beside the print.'],
+    ['sand-tee', 'Washed blue / ochre cuffs', [21, 14, 15, 11, 11], 'The matte warm sleeves lend a workwear note to the clean denim shape, but blue below and red ink above make the warm cuffs a separate accent instead of a frame.'],
+    ['lilac-tee', 'Washed blue / violet haze', [23, 15, 15, 11, 12], 'Soft lilac shares the cool direction of washed blue; the white panel remains brighter than the sleeves. The saturated red stamp reads less integrated against the two pastel-leaning fields.'],
+    ['red-tee', 'Washed blue / racing red', [21, 13, 16, 11, 12], 'Brick-red sleeves pick up the stamp but spread red across both arms, while mid-blue denim supplies a second large hue. The straight leg keeps the skater line readable even when the colour is loud.'],
+    ['grey-ribbed', 'Washed blue / silver grain', [24, 16, 16, 12, 13], 'Cool silver ribs bridge the white ink and the blue wash without turning the ends of the sleeves stark white. The small rib lines add detail against plain denim; the dark upper still leads.'],
+  ],
+  'light-grey-jeans': [
+    ['', 'Light denim / gallery wall', [27, 18, 18, 13, 14], 'Light neutral straight denim makes a broad matte field below the hem; the ivory image and red lettering remain the only graphic accents. High contrast emphasizes the horizontal hem.'],
+    ['charcoal-tee', 'Light denim / graphite sleeves', [26, 17, 16, 12, 13], 'Charcoal makes a restrained gradient from washed black to light denim, and leaves almost all brightness in the chest and lower half. At the shoulders the two top layers can merge.'],
+    ['white-tee', 'Light denim / white margins', [26, 16, 16, 12, 13], 'The white sleeves tie the paper-coloured print to the pale leg, defining the layering edge. The print has less exclusive claim to the highlights than it does on a single dark top.'],
+    ['sand-tee', 'Light denim / parchment mix', [22, 15, 16, 11, 11], 'Both sleeves and jeans are light enough to offset the dark tee without rival pockets. The tan cuff warmth sits apart from the cool grey leg and the red ink.'],
+    ['lilac-tee', 'Light denim / lilac margin', [25, 16, 16, 12, 12], 'Muted lilac is soft enough to act like a coloured margin against grey straight denim. The black tee remains the anchor, although the sweet sleeve hue changes the harder graphic tone.'],
+    ['red-tee', 'Light denim / red margins', [25, 16, 16, 11, 13], 'Neutral denim leaves room for brick sleeves to pick up the red type. That repeated colour becomes a deliberate arm-level statement rather than a small accent; the black-and-white panel is less singular.'],
+    ['grey-ribbed', 'Light denim / silver fade', [26, 17, 17, 13, 13], 'Fine silver ribs and light grey denim share a value without exact matching; the plain leg keeps their repeat quiet. The sleeve boundary reads well, but the pale field and sleeves divide attention.'],
+  ],
+  'deep-black-straight-jeans': [
+    ['', 'Black denim / one bright panel', [28, 18, 18, 14, 14], 'The almost-black plain jeans let the ivory and red carry the whole palette. The tee wash separates the hem slightly; the relaxed straight denim supplies shape without utility details fighting the reverse print.'],
+    ['charcoal-tee', 'Black denim / soft graphite', [27, 16, 16, 13, 13], 'Black jeans, washed black jersey and charcoal sleeves read as one smoky field, leaving the print very clear. Close upper values and relaxed volumes make the actual sleeve and hem boundaries less certain.'],
+    ['white-tee', 'Black denim / white pacing', [28, 18, 17, 13, 14], 'With no extra pockets on the black straight legs, white sleeves make a clean three-part upper rhythm with the chest image. Near-white cuffs and print share attention instead of adding a new colour.'],
+    ['sand-tee', 'Black denim / warm breaks', [24, 16, 17, 12, 12], 'Sand sleeves warm the two dark blocks and show where the layers split. The tan makes a second framing colour against a print that already works largely in black, white and red.'],
+    ['lilac-tee', 'Black denim / ultraviolet trim', [25, 16, 16, 12, 12], 'Small cool lilac fields are legible against black denim and the dark body; the ivory still leads at the chest. The lilac feels more like a counterpoint than part of the harder red graphic palette.'],
+    ['red-tee', 'Black denim / red extension', [27, 16, 17, 12, 14], 'The black plain jeans reserve chroma for the top, so red sleeves can extend the small red print convincingly. The bolder sleeves approach headline territory even from the front.'],
+    ['grey-ribbed', 'Black denim / steel sleeves', [28, 18, 17, 14, 14], 'Silver-grey ribs echo the grey shading within the print while keeping the pure whites central. Plain denim gives the textured sleeves room, and a slight wash shift marks the dark untucked edge.'],
+  ],
+  'black-cargos': [
+    ['', 'Black cargo denim / hard type', [28, 17, 17, 12, 14], 'Tonal straight cargo denim gives the high-contrast ink a dark base. Utility seams break up the black lower block, although the pocket flaps reintroduce detail below an already dense reverse print.'],
+    ['charcoal-tee', 'Black cargo denim / low light', [26, 15, 16, 12, 13], 'Charcoal does not detract from the red and white on black, but sleeves and cargo legs are all close to the tee body. Its wash and the pocket flaps have to do most of the outline work.'],
+    ['white-tee', 'Black cargo denim / crisp sleeves', [28, 18, 16, 12, 14], 'White sleeves make separate clear edges against the washed tee and black utility denim. The pockets stay mostly tonal; with white repeated at the wrists the central white panel is not the only highlight.'],
+    ['sand-tee', 'Black cargo denim / dust trim', [24, 16, 16, 12, 12], 'Sand gives the layered top a subdued utility warmth and makes the arm break readable. The cool white ink is a separate tone, and the flap pockets still add visual weight at the thigh.'],
+    ['lilac-tee', 'Black cargo denim / lavender detail', [24, 16, 16, 11, 12], 'Lilac softens the black denim utility look while staying less bright than the print. With layered sleeves and pocket flaps already present, the unexpected colour makes the outfit less direct.'],
+    ['red-tee', 'Black cargo denim / signal sleeves', [27, 16, 16, 11, 13], 'Brick red extends the stamp over a charcoal-black denim base. Full sleeves and cargo flaps make the light print share a now-busy upper and lower outline.'],
+    ['grey-ribbed', 'Black cargo denim / engraved sleeve', [27, 17, 16, 13, 14], 'Silver ribs pick up the greys of the image; black cargo flaps are less competitive than bright pockets. The vertical sleeve grain works with the denim seams, though there is still detail in both zones.'],
+  ],
+  'deep-charcoal-cargos': [
+    ['', 'Charcoal cargo denim / graphite grade', [27, 17, 17, 13, 14], 'The slightly lighter straight cargo denim sets up a graphite gradient without giving up the red accent. Pocket definition helps separate the lower silhouette, but adds a second busy area beside the large reverse.'],
+    ['charcoal-tee', 'Charcoal cargo denim / charcoal bookends', [26, 15, 16, 12, 13], 'Charcoal repeats in the sleeves and the cargo jeans around the deeper washed tee. Close values mostly leave the graphic alone, but reduce the visible contrast that makes the skater layer read.'],
+    ['white-tee', 'Charcoal cargo denim / paper and graphite', [27, 18, 17, 12, 14], 'White sleeves lift the black-to-charcoal gradient and repeat the chest whites. The medium-dark cargo pockets retain more outline than on black and slightly divide the lower field.'],
+    ['sand-tee', 'Charcoal cargo denim / khaki trace', [24, 16, 16, 12, 12], 'Sand warms the sleeve ends of an otherwise graphite outfit; deeper charcoal keeps it from also warming the legs. The cuffs and flap pockets produce two separate utility cues.'],
+    ['lilac-tee', 'Charcoal cargo denim / violet shadings', [25, 16, 16, 12, 13], 'Cool lilac works more fluently against charcoal than against an equally saturated trouser. The dusty softness is interesting against the red print, but not a direct echo.'],
+    ['red-tee', 'Charcoal cargo denim / ember cuffs', [26, 16, 16, 11, 13], 'Red sleeves give the subdued denim and washed tee a brighter joint. It reads as a stronger skater statement than the plain pairing, with visible thigh pockets and both arms competing for focus.'],
+    ['grey-ribbed', 'Charcoal cargo denim / tonal rib', [27, 17, 16, 13, 14], 'Ribbed silver sleeves continue the charcoal value ladder while keeping texture narrow at the arms. Pocket flaps remain visible without introducing another colour; the ink still has the sharpest contrast.'],
+  ],
+  'olive-cargos': [
+    ['', 'Olive cargo denim / olive ground', [24, 16, 17, 12, 13], 'Muted olive cargo denim makes the red accents look sharper without demanding a red trouser. Denim utility stitching suits the tee, but olive pockets below and the large reverse above are both assertive.'],
+    ['charcoal-tee', 'Olive cargo denim / smoky upper', [24, 15, 16, 12, 12], 'The charcoal arms allow olive denim to be the one non-print hue. The near-black top shapes blur together, and the flap pockets give the olive leg much more definition than the sleeve joint.'],
+    ['white-tee', 'Olive cargo denim / white register', [25, 17, 16, 12, 13], 'White sleeves echo the print and keep the warm-green leg separate from the top. Olive still reads clearly as a colour field; the sharp white on both arms keeps the layering more graphic than quiet utility.'],
+    ['sand-tee', 'Olive cargo denim / field tones', [26, 16, 16, 12, 13], 'Warm sand and subdued olive share a field palette under the black graphic. It suits the visible cargo construction, though brighter sleeves and utility pockets add more structure than the print needs.'],
+    ['lilac-tee', 'Olive cargo denim / violet counterpoint', [21, 15, 15, 11, 11], 'Dusty lilac and warm olive are distinct soft hues against red and ivory ink. The colour conversation is understandable, but both sleeve and denim panels compete instead of framing the print.'],
+    ['red-tee', 'Olive cargo denim / sharp signal', [20, 13, 16, 11, 11], 'Brick sleeves amplify the stamp against olive legs. Green and red then become the largest colour areas, tipping a good small ink accent toward a competing pair, with visible pockets reinforcing the split.'],
+    ['grey-ribbed', 'Olive cargo denim / silver field', [25, 17, 16, 13, 13], 'Cool pale ribs make a useful neutral seam between olive denim and white ink. They balance the warmer trouser without repeating its colour; the flap pockets remain a secondary texture.'],
+  ],
+  'indigo-cargo-jeans': [
+    ['', 'Indigo cargo denim / midnight wash', [26, 16, 17, 12, 13], 'Deep indigo supplies cooling colour without the visual jump of light-blue denim. Gold-brown stitching helps define the wide cuffless leg, but the dark-on-dark hem separation is still gentle.'],
+    ['charcoal-tee', 'Indigo cargo denim / night smoke', [25, 14, 16, 12, 12], 'Charcoal keeps the dark-indigo, washed-black combination low in saturation. The print and gold-brown seams stand out; the arm transition nearly disappears and both major shapes are relaxed.'],
+    ['white-tee', 'Indigo cargo denim / white night', [27, 17, 16, 12, 14], 'Bright cuffs set off the cool dark indigo and repeat the ivory on black. This creates a strong skater frame, with the contrast stitching a quieter competing detail at the lower half.'],
+    ['sand-tee', 'Indigo cargo denim / warm stitch echo', [26, 16, 16, 13, 13], 'Sand sleeves relate to the gold-brown cargo stitching across the cool indigo. The warmth feels purposeful, although the contrast seams, sleeve ends and print all draw the eye at different heights.'],
+    ['lilac-tee', 'Indigo cargo denim / lilac dusk', [25, 16, 16, 12, 12], 'Lilac picks up the cool side of indigo without demanding a perfect match. The red in the print still contrasts, but the soft arms and utility seams give the edition a less unified character.'],
+    ['red-tee', 'Indigo cargo denim / signal at dusk', [24, 15, 16, 11, 13], 'Brick sleeves take the red beyond its small printed area while indigo remains deep and quiet. Stitch contrast and broad top volumes begin to compete with the two red sleeve bands.'],
+    ['grey-ribbed', 'Indigo cargo denim / silver midnight', [27, 17, 16, 13, 14], 'Silver sleeves clarify where the top layer ends and lead into the dark indigo field. Rib grain and narrow cargo stitch can coexist, but the utility seams still carry more detail than plain denim.'],
+  ],
+  'beige-cargo-joggers': [
+    ['', 'Beige cargo / high-contrast utility', [25, 17, 16, 11, 12], 'Light beige separates the full tee from the leg and lets the red stamp remain localized. Baggy legs and stacked pockets give the lower half substantial weight even with gathered cuffs.'],
+    ['charcoal-tee', 'Beige cargo / shadow sleeves', [24, 16, 15, 11, 12], 'Charcoal keeps the attention on the pale cargo lower and red-and-white print. It does little to separate the two sleeves, and soft upper and baggy lower share a lot of volume.'],
+    ['white-tee', 'Beige cargo / bleach and sand', [25, 16, 15, 11, 12], 'White arms echo the artwork and give the very dark body good boundaries. Pale cuffs above and a large pale pocketed panel below bracket it so strongly that the chest is no longer the only light focus.'],
+    ['sand-tee', 'Beige cargo / dune repeats', [26, 16, 16, 12, 13], 'Warm sand sleeves and beige legs repeat the same utility temperature at slightly different values. They give order to the gathered leg and layered tee, though the pale pocket shapes remain prominent.'],
+    ['lilac-tee', 'Beige cargo / pastel divide', [21, 14, 15, 10, 11], 'Cool lilac cuffs and light warm beige joggers split attention around the red-lettered tee. The sleeves read clearly but the chunky pocket pattern leaves little room for another pastel point of interest.'],
+    ['red-tee', 'Beige cargo / warning stripe', [23, 14, 15, 10, 11], 'Brick red repeats the print but now has two large sleeve blocks opposite the pale beige jogger. The cargo flaps and end cuffs add breaks to an already strongly divided outfit.'],
+    ['grey-ribbed', 'Beige cargo / ash at the wrist', [24, 16, 15, 12, 12], 'Grey ribs pull toward the monochrome ink and temper the warm beige cargo legs. Pale sleeve texture and layered cargo flaps are both legible, with a little too much detail against the packed back print.'],
+  ],
+  'black-cargo-joggers': [
+    ['', 'Black cargo joggers / ink cut', [28, 17, 16, 12, 14], 'Near-black cargo joggers keep chrome and red visually on the tee. The ankle gathers finish the big streetwear shape; stacked pockets and a generous free hem can still crowd the hips.'],
+    ['charcoal-tee', 'Black cargo joggers / coal shadow', [26, 14, 15, 12, 13], 'Near-tonal layers focus attention on the print, with baggy legs ending at gathered cuffs. Very little separation between charcoal arms, tee and pocketed joggers can make the silhouette look heavier.'],
+    ['white-tee', 'Black cargo joggers / screen light', [28, 18, 16, 12, 14], 'White arms make an unmistakable contrast with black utility joggers and repeat the front panel. The strong sleeve edges organize the large volumes, but red and white now occupy several visual sites.'],
+    ['sand-tee', 'Black cargo joggers / sandbar sleeves', [24, 16, 15, 11, 12], 'Warm sand gives the black-over-black layering needed outlines. The arms then read as a separate skein of colour, while jogger hardware-free utility pockets and cuffs already make the shape active.'],
+    ['lilac-tee', 'Black cargo joggers / smoky lilac', [25, 16, 15, 11, 12], 'Soft lilac makes the high-contrast black graphics feel less severe without adding colour at the legs. The light cuffs help the layer but compete a little with the much stronger white art.'],
+    ['red-tee', 'Black cargo joggers / scarlet bracket', [27, 16, 16, 11, 14], 'Red at the arms amplifies the printed accents over a quiet black leg palette. This assertive streetwear edit is less controlled than a plain-bottom outfit because of the stacked pockets and red arm masses.'],
+    ['grey-ribbed', 'Black cargo joggers / grey mechanical', [27, 17, 16, 13, 13], 'Light ribbed sleeves pull attention to the grey scales in the print without a new hue. The arms stand clear of black layers, while jogger pockets keep a practical second texture.'],
+  ],
+  'brown-cargo-joggers': [
+    ['', 'Brown cargo / dark earth', [25, 15, 16, 12, 13], 'Dark brown joggers warm the black wash and supply quiet depth below the red details. The dark hem break is subtle, and the stacked pockets add weight to a relaxed upper and lower.'],
+    ['charcoal-tee', 'Brown cargo / soot and earth', [24, 14, 15, 11, 12], 'The sleeve charcoal keeps the print as the only saturated detail against the dark brown legs. Near-dark value in all three garments can hide the intended sleeve boundary and soften the hem break.'],
+    ['white-tee', 'Brown cargo / white over umber', [25, 17, 16, 12, 13], 'White cuffs provide a strong repeat of the artwork over the brown-on-black ground. They clarify sleeves, though the baggy pocketed leg remains visually substantial beneath them.'],
+    ['sand-tee', 'Brown cargo / earth gradient', [27, 17, 16, 12, 14], 'Sand-to-brown gives the utility joggers a readable warm relationship, while black frames the ivory-red print. The gathered ankles keep the generous silhouette directional, if still fairly full through the thigh.'],
+    ['lilac-tee', 'Brown cargo / faded violet and earth', [22, 15, 15, 11, 11], 'Lilac cuffs offer cool relief from brown without tying directly to the red ink. With warm pocketed legs and pastel sleeve tips, it reads as mixed accents rather than a strong edit.'],
+    ['red-tee', 'Brown cargo / deep ember', [26, 15, 15, 11, 13], 'Brick red sleeves and brown joggers sit in a warm range against the washed-black body. The ledge of cargo pockets and added red field dilute the clean dominance of the white chest image.'],
+    ['grey-ribbed', 'Brown cargo / grey against umber', [25, 17, 15, 12, 12], 'Ribbed grey gives the eye a cool break before the dark brown utility build. It frames the printed greys convincingly, but arms, flap pockets and graphic are all distinct details.'],
+  ],
+  'grey-cargo-joggers': [
+    ['', 'Grey cargo / storm utility', [26, 17, 16, 12, 13], 'Cool mid-grey translates the halftone print into the lower half without another bright accent. Stacked flap pockets read clearly, so the baggy leg has more visual activity than matching plain grey.'],
+    ['charcoal-tee', 'Grey cargo / descending smoke', [26, 16, 15, 12, 13], 'Charcoal sleeves, washed black and cooler grey cargo create a neutral gradient below the red sign. The leg keeps its value break while the closely matched layered sleeves do not.'],
+    ['white-tee', 'Grey cargo / high-key cuffs', [27, 17, 16, 11, 13], 'White sleeves repeat the print, and grey joggers moderate the transition from black. Bright arm contrast sharpens the skater line, but visible flap edges keep the lower half equally active.'],
+    ['sand-tee', 'Grey cargo / stone and dust', [22, 15, 15, 11, 11], 'Tan sleeves supply warmth to blue-grey utility legs, with red accents still central. The warm wrists and cool block below do not quite agree, especially around the pocket and cuff details.'],
+    ['lilac-tee', 'Grey cargo / ash violet', [25, 16, 15, 11, 12], 'Soft lilac extends the cool grey cargo colour rather than adding a second saturated accent. It does not echo the red stamp; the jogger pockets still compete slightly with the arm contrast.'],
+    ['red-tee', 'Grey cargo / steel and red', [26, 15, 15, 11, 13], 'Grey joggers take chroma out of the largest lower field, leaving red sleeves room to reinforce the lettering. The stronger arm colour plus lighter pocket relief still makes the outfit busy.'],
+    ['grey-ribbed', 'Grey cargo / grouped grey', [27, 17, 16, 13, 14], 'Pale grey ribs and darker storm joggers stagger grey in clear increments. Their repeated texture can read deliberate; keeping both below the ivory print in brightness maintains the centre.'],
+  ],
+  'green-cargo-joggers': [
+    ['', 'Green cargo / moss base', [24, 15, 16, 11, 12], 'Muted green gives impact to the small red type and keeps the upper wash distinct. The illustrative baggy gathered-cuff shape reinforces utility, but exact green pocket construction is unverified.'],
+    ['charcoal-tee', 'Green cargo / smoke over moss', [23, 14, 15, 11, 12], 'Charcoal lets the green base take only one chromatic lower role. Arms and body separate weakly against that clearer hem; the described relaxed jogger adds weight without known pocket placement.'],
+    ['white-tee', 'Green cargo / bright print frame', [25, 16, 15, 11, 13], 'White draws a crisp sleeve boundary and links the print without adding another hue to green cargo. The bracketing is strong enough that the light cuffs can draw attention away from the face panel.'],
+    ['sand-tee', 'Green cargo / field canvas', [26, 16, 15, 12, 13], 'Sand sleeves and green utility joggers make a muted warm field around the dark shirt. It gives the red mark clear contrast, although the military-leaning palette makes the graphic look less purely monochrome.'],
+    ['lilac-tee', 'Green cargo / moss and violet', [20, 14, 15, 10, 11], 'The lilac sleeves and green legs are opposing quiet colour fields with a third red accent already printed. That spread weakens the singular print hierarchy on a large layered, gathered silhouette.'],
+    ['red-tee', 'Green cargo / red over moss', [19, 13, 15, 10, 10], 'Reds work as little marks against muted green but dominate at full sleeve length. They make the green leg a competing block; the cuffed volume reinforces the streetwear idea without resolving that split.'],
+    ['grey-ribbed', 'Green cargo / pale graphite', [24, 16, 15, 12, 13], 'Neutral grey ribs set the green off without enlarging the red accent and give the top clear edges. The faint ribs work with the approximate gathered leg, rather than inventing matching pocket detail.'],
+  ],
+  'mauve-cargo-joggers': [
+    ['', 'Mauve cargo / dust-red echo', [25, 16, 16, 12, 13], 'Muted purple-grey legs share enough warmth with red ink to feel related without matching it. The lighter jogger value separates the tee; stacked pockets and baggy volume make a textured second subject.'],
+    ['charcoal-tee', 'Mauve cargo / graphite over mauve', [25, 15, 15, 12, 12], 'Smoky arms leave the dusty mauve as a single low-key colour field. There is a clearer break at the hem than at either sleeve, so layering adds some outline without much palette benefit.'],
+    ['white-tee', 'Mauve cargo / paper over mauve', [26, 17, 15, 11, 13], 'White frames both the black print field and the low-key mauve below it. The legs and stacked pockets can feel soft against the sharper black and white at the top.'],
+    ['sand-tee', 'Mauve cargo / dune and mauve', [22, 15, 15, 11, 11], 'The muted colours are quiet, but the sand sleeves and mauve joggers form unrelated warm accents beneath a red-stamped tee. Pocket layers increase the amount of information at the bottom.'],
+    ['lilac-tee', 'Mauve cargo / violet scale', [27, 16, 16, 12, 13], 'Cool lilac and deeper dusty mauve make a readable low-saturation colour family; black separates them from the sharper red ink. Large lower pockets keep this a soft-coloured utility look, not a clean neutral study.'],
+    ['red-tee', 'Mauve cargo / red and dusty purple', [23, 14, 15, 10, 12], 'Brick sleeves find a distant echo in mauve but make the upper much redder than the print alone. Large colour patches and pocket edges can pull attention from the black-and-white visual.'],
+    ['grey-ribbed', 'Mauve cargo / grey bridge', [26, 17, 16, 13, 13], 'Silver ribs link to the grey component of dusty mauve and to the shaded print. This gives the cuffs purpose without relying on dye matching, even with pockets interrupting the lower colour.'],
+  ],
+  'sand-cargo-joggers': [
+    ['', 'Sand cargo / tooled dust', [25, 16, 16, 12, 13], 'Mid-value sand gives the washed tee a distinct edge and warms the high-contrast screen print. Its asymmetrical pocket stack has visible shape, while gather at the ankle limits the wide silhouette.'],
+    ['charcoal-tee', 'Sand cargo / dusk over sand', [25, 15, 15, 12, 12], 'Charcoal leaves sand as the only full coloured panel and the ink clear above it. Dark sleeve overlap has little definition; pockets and gathers remain the most obvious outline change below.'],
+    ['white-tee', 'Sand cargo / chalk and dust', [25, 17, 15, 11, 13], 'White gives the outer defined sleeve edges and repeats the art over a warm sand leg. The contrast is good, although the added bright arm ends and light pocket faces can split attention.'],
+    ['sand-tee', 'Sand cargo / sand bookends', [27, 17, 16, 12, 14], 'Sand sleeves and warm sand joggers frame the black panel without requiring a dye match. Repeating colour makes the asymmetric cargo details more coherent, though the skater upper and jogger thigh both retain volume.'],
+    ['lilac-tee', 'Sand cargo / cool cuffs on sand', [22, 15, 15, 11, 11], 'The pastel cuffs stay light enough to sit over sand, but cooler lilac clashes in mood with the utility warmth. Red ink and stacked flaps make the soft contrast only conditional.'],
+    ['red-tee', 'Sand cargo / brick on sand', [25, 15, 15, 11, 12], 'Sand and brick suggest a warmer workwear palette, with black separating the two. The red lettering no longer has a monopoly on red; visible jogger pockets give the lower shape another point of emphasis.'],
+    ['grey-ribbed', 'Sand cargo / slate and dust', [25, 16, 15, 12, 13], 'Grey sleeves echo the print while sand stays a warmer supporting leg. Two kinds of detail, fine ribs and cargo flaps, fit the utility idea but make this less clean than plain denim.'],
+  ],
+  'beige-pleated-joggers': [
+    ['', 'Beige pintuck / parchment legs', [26, 18, 17, 13, 13], 'Pale warm beige separates the black tee clearly, and front pintucks give the relaxed open hems a clean line without extra pockets. The contrast is strong enough to emphasize the horizontal untucked edge.'],
+    ['charcoal-tee', 'Beige pintuck / soft ink', [25, 16, 16, 12, 13], 'Charcoal quietly extends the black graphic and reserves the big value change for pale pintucks. The less distinct sleeve break makes the extra layer subtler than the strong hem contrast.'],
+    ['white-tee', 'Beige pintuck / two paper tones', [26, 16, 16, 12, 13], 'Bright white arms and warm beige legs frame the black field in two light tones. The long pintucks keep the silhouette clean, though so much light area can outshine the panel that gave the outfit its idea.'],
+    ['sand-tee', 'Beige pintuck / wheat gradients', [27, 17, 17, 13, 14], 'Sand and pale beige make a gentle warm value transition, leaving the red and ivory print sharper than both. The straight pintuck line counters the broad shoulders without utility pockets competing.'],
+    ['lilac-tee', 'Beige pintuck / pale counterpoint', [22, 15, 16, 12, 11], 'Cool lilac cuffs and warm pale beige legs make a soft pastel surround, while the black and red print is much harder. Those two soft fields provide shape but not a particularly unified tone.'],
+    ['red-tee', 'Beige pintuck / brick and chalk', [24, 15, 16, 12, 12], 'Warm white-beige calms the brick sleeves and the pintuck keeps the leg relatively spare. The arm-level red still pulls away from the small print marks, making the focus less singular.'],
+    ['grey-ribbed', 'Beige pintuck / pale parallel lines', [25, 17, 16, 14, 13], 'Fine grey ribs and long beige pintucks rhyme at different scales without pocket clutter. The cooler upper trim and warmer lower field stay visibly distinct instead of reading as matching fabric.'],
+  ],
+  'black-pleated-joggers': [
+    ['', 'Black pintuck / single headline', [28, 18, 17, 14, 14], 'Tonal black leaves the chalk and red entirely to the print; the raised leg lines keep the loose open hems from becoming an undifferentiated dark block. The free waist edge relies on texture rather than colour.'],
+    ['charcoal-tee', 'Black pintuck / soot relief', [26, 15, 16, 13, 13], 'Charcoal sleeves and close black joggers let the printed whites dominate. Raised folds give the lower silhouette structure, but the layered seam and untucked hem have minimal value separation.'],
+    ['white-tee', 'Black pintuck / ink and paper', [28, 18, 17, 13, 14], 'White cuffs echo the face panel and give definition to an otherwise dark layered silhouette. Black pintucks avoid cargo clutter; both arms are as bright as the print, which widens the focal area.'],
+    ['sand-tee', 'Black pintuck / warm margins', [24, 16, 16, 13, 13], 'Sand sleeve warmth breaks the tonal field without another large trouser hue. The linear leg keeps it neat, but tan is a new accent against the more graphic ivory and red.'],
+    ['lilac-tee', 'Black pintuck / violet margins', [25, 16, 16, 13, 13], 'Soft lilac gives the dark column a clearly framed layer. It stays peripheral against the more saturated print, though the gentle cuffs shift the look toward a softer character.'],
+    ['red-tee', 'Black pintuck / red underline', [27, 16, 17, 13, 14], 'Black pintucks provide a spare ground for brick sleeves to echo the upper lettering. The graphic edition holds a coherent colour palette, at the cost of making red much larger than the original stamp.'],
+    ['grey-ribbed', 'Black pintuck / engraved lines', [28, 18, 17, 14, 14], 'The fine grey sleeves and raised dark leg lines give the ink a precise supporting rhythm. Grey at the wrists leaves the white panels brightest; the pairing is still full through both tee and jogger.'],
+  ],
+  'navy-blue-pleated-joggers': [
+    ['', 'Navy pintuck / midnight column', [26, 16, 17, 13, 13], 'Very deep navy cools the black tee without interrupting the printed red. The raised leg folds give shape to the dark open-hem column where colour alone barely marks its beginning.'],
+    ['charcoal-tee', 'Navy pintuck / eclipse tones', [25, 14, 16, 12, 12], 'Charcoal, washed black and navy keep a quiet tonal range, with red and white isolated at the chest. The two sleeve shapes nearly merge, even though the navy leg retains a vertical fold.'],
+    ['white-tee', 'Navy pintuck / moonlight cuffs', [27, 17, 16, 13, 14], 'White sleeves make the structure read against both dark black and navy. They echo the graphic, but their brightness pulls beyond the face panel even against the simple lower construction.'],
+    ['sand-tee', 'Navy pintuck / brass warmth', [25, 16, 16, 12, 13], 'Muted sand cuffs warm the very cool, very dark trouser and remain easy to see. With no warm trouser hardware in evidence the warmth stays independent of the sharp ink palette.'],
+    ['lilac-tee', 'Navy pintuck / blue-hour sleeves', [27, 17, 16, 13, 13], 'Pale lilac works as a lighter cool note against the dark navy. Black spaces the sleeve and leg hues; the red printing supplies a warm accent without the pin lines demanding attention.'],
+    ['red-tee', 'Navy pintuck / night signal', [25, 15, 16, 12, 13], 'Brick reads clear on navy and black and makes an energetic repeat of the small printed accents. The sleeve bands approach headline weight even though the trouser is orderly.'],
+    ['grey-ribbed', 'Navy pintuck / pewter folds', [27, 17, 17, 14, 14], 'Grey sleeve ribs and navy pintucks give two clear vertical textures against the rectangular image. Cool grey sits between the white art and deep navy, with only a subtle colour break at the free hem.'],
+  ],
+  'olive-green-pleated-joggers': [
+    ['', 'Olive pintuck / dark field', [25, 16, 17, 13, 13], 'Deep olive picks up the warmth of the red print without a bright green opposition. The clean open hems and visible pintucks keep the otherwise dark lower field dimensional.'],
+    ['charcoal-tee', 'Olive pintuck / field smoke', [25, 14, 16, 12, 12], 'Charcoal keeps hue in the deep olive alone and the printed sign. The outline at the elbow is quiet and the hem has little value change, although raised pintucks help separate the leg.'],
+    ['white-tee', 'Olive pintuck / field chalk', [26, 17, 16, 12, 13], 'White cuffs sharpen the skater outline and repeat the print over dark olive. White risks dominating a very dark trio, but the simple pintuck leaves the leg quiet.'],
+    ['sand-tee', 'Olive pintuck / mineral field', [27, 17, 17, 13, 14], 'Sand and dark olive make a consistent natural palette around the black-and-red graphic. The relaxed open hem gives the layered top a straight counterline; the graphic still reads as a distinct, brighter accent.'],
+    ['lilac-tee', 'Olive pintuck / olive and lilac', [21, 15, 16, 12, 11], 'Lilac makes a clean light outline but has little affinity with dark olive and red type together. Pintucks at least keep the competing colour fields simple in texture.'],
+    ['red-tee', 'Olive pintuck / contested red', [22, 14, 16, 12, 11], 'Brick ends extend an accent that originally complemented muted olive in small doses. The dark leg and straight folds remain orderly, while the red-green balance reads more like two statements.'],
+    ['grey-ribbed', 'Olive pintuck / grey field ribs', [26, 17, 16, 14, 13], 'Silver-grey sleeves cool the dark olive and relate to the print grey, helping the arms separate. A raised leg line mirrors the rib direction without needing to match the fabric.'],
+  ],
+  'brown-pleated-joggers': [
+    ['', 'Brown pintuck / warm crease', [26, 17, 17, 13, 13], 'Mid-dark brown adds warmth and a distinct hem value below the black wash. Raised front folds do enough below the busy reverse print without utility details, though the brown broadens the core neutral palette.'],
+    ['charcoal-tee', 'Brown pintuck / smoke over umber', [25, 15, 16, 13, 12], 'Charcoal arms keep the upper tonal and leave the brown leg as the warmer field. The sleeve divide is muted; the compact raised fold gives the relaxed leg definition below it.'],
+    ['white-tee', 'Brown pintuck / bright cuffs on earth', [26, 17, 16, 12, 13], 'White cuffs tie to the print and counter the warm brown. The brown pintuck ground is quieter than the cargo variant, though strong arms and white ink compete at the ends.'],
+    ['sand-tee', 'Brown pintuck / terracotta lead-in', [28, 17, 17, 13, 14], 'Sand sleeves and brown folds make a clean light-to-dark warm path on either side of the tee. This gives the red stamp context without making it a third large field; layering still adds bulk at the arms.'],
+    ['lilac-tee', 'Brown pintuck / soft cool trim', [23, 15, 16, 12, 12], 'Cool lilac sleeves and muted brown legs keep saturation below the ink; their hue contrast nevertheless reads as a deliberate contrast, not a quiet repeat. The plain pintuck construction keeps the result wearable.'],
+    ['red-tee', 'Brown pintuck / warm ink repeat', [26, 16, 16, 12, 13], 'Brick sleeves and brown pintucks give the black tee a cohesive warm support. Repeating red in two larger areas reduces the impact of its small lettering, although the legs add no competing pocket detail.'],
+    ['grey-ribbed', 'Brown pintuck / cool parallel', [25, 17, 16, 14, 13], 'Cool grey sleeves draw the greys out of the print and sit apart from warm brown. The rib and raised leg line form a joint texture story even with different cuff and trouser colours.'],
+  ],
+  'grey-pleated-joggers': [
+    ['', 'Grey pintuck / half-tone legs', [27, 18, 18, 14, 14], 'Moderate grey extends the halftone artwork into the open-hem trousers without adding a new hue. Raised front lines provide enough structure without cargo bulk; the exact untreated grey shade remains approximate.'],
+    ['charcoal-tee', 'Grey pintuck / charcoal to silver', [26, 16, 17, 13, 13], 'The legs step up from charcoal sleeves, putting a deliberate grey ramp around the ink. The black shirt edge reads at the waist even though the dark charcoal sleeve break does less.'],
+    ['white-tee', 'Grey pintuck / white at either side', [27, 17, 17, 13, 14], 'White arm ends echo the graphic, while grey pintucks occupy a lower value than both. The crisp ends make the layered shape readable while taking some emphasis away from the panel centre.'],
+    ['sand-tee', 'Grey pintuck / warm grey contrast', [23, 16, 16, 12, 12], 'Sand sleeves distinguish themselves clearly against the washed body. They feel like a warm aside in a grey straight-line composition that otherwise lets the red remain the sole hue.'],
+    ['lilac-tee', 'Grey pintuck / pale lilac sketch', [26, 16, 16, 13, 13], 'Subdued lilac can be a soft chromatic version of the grey lower value, separating the sleeves without a strong rival. It changes the character more than the careful near-neutral mix.'],
+    ['red-tee', 'Grey pintuck / red ink strokes', [27, 16, 17, 13, 14], 'Red sleeves have room to build a headline because the straight grey legs have only vertical folds. The restrained leg lets the red repeat look intentional, but the arms draw almost as much focus as the chest.'],
+    ['grey-ribbed', 'Grey pintuck / greys in relief', [28, 18, 17, 14, 14], 'Fine pale ribs and mid-grey folds separate both the sleeves and hem with related greys. The linework ties the garment details to the print, though its precise tonal sequence depends on the unverified grey colour.'],
+  ],
+  'reddish-brown-carpenter-jeans': [
+    ['', 'Brown carpenter / red earth', [26, 16, 17, 12, 14], 'Reddish-brown washed denim relates to the stamp more subtly than red trousers. The broad patch pockets and tool loop give the relaxed silhouette a second story behind the big print.'],
+    ['charcoal-tee', 'Brown carpenter / smoky red earth', [25, 15, 16, 12, 13], 'Charcoal sleeves quiet the upper before the brown takes over, with red mostly contained in the shirt and trouser undertone. The upper seam scarcely separates and tool details are still visible.'],
+    ['white-tee', 'Brown carpenter / white and red earth', [26, 17, 17, 12, 14], 'White arms make the black shirt outline sharp and link it to the face print against the warmer carpenter denim. Large patch pockets bring another block shape below the rectangular front.'],
+    ['sand-tee', 'Brown carpenter / warm workbench', [27, 17, 16, 12, 14], 'Sand sleeves sit naturally with washed reddish brown and lightweight-looking ink accents. The combination feels like warm workwear, though tool patches and wide sleeves already give it plenty of visual information.'],
+    ['lilac-tee', 'Brown carpenter / violet over rust', [22, 15, 16, 11, 12], 'Lilac offers a softer cool note next to red-brown denim and red print. With body, sleeves and patch pockets all punctuated, the lilac weakens the otherwise direct utility/graphics relationship.'],
+    ['red-tee', 'Brown carpenter / red on red earth', [25, 15, 16, 11, 13], 'Brick sleeves echo the red-brown ground and lettering, but increase the footprint of red in the outfit. The statement coheres while tool seams and the shirt image share less clear hierarchy.'],
+    ['grey-ribbed', 'Brown carpenter / steel and rust', [25, 17, 16, 13, 14], 'Cool grey ribs pull attention back to the ink while red-brown denim shares its warm accent. Distinct tool seams and ribs suit the utilitarian mood, with more texture than a quiet neutral pair.'],
+  ],
+  'olive-green-carpenter-jeans': [
+    ['', 'Olive carpenter / panelled field', [25, 16, 16, 12, 13], 'Dark olive denim adds utility warmth without taking most of the chroma from the red ink. The wide legs and long front panels have substance, and can visually compete with the wide upper.'],
+    ['charcoal-tee', 'Olive carpenter / blackout panels', [24, 14, 15, 11, 12], 'The muted charcoal arms keep an understated field above dark olive and printed red. With wide panelled denim and a nearly merged dark sleeve line, the silhouette reads substantial before it reads layered.'],
+    ['white-tee', 'Olive carpenter / white shoulders', [26, 17, 16, 12, 13], 'White arms define the overlay well against olive and the charcoal-black body. Horizontal knee seams and broad cuffs retain their own emphasis beneath the sharper print surround.'],
+    ['sand-tee', 'Olive carpenter / canvas and field', [27, 17, 16, 12, 14], 'Sand links naturally to dark olive workwear and gives the printed black ground room. Its relative simplicity helps, although broad leg panels already take some of the visual weight away from the print.'],
+    ['lilac-tee', 'Olive carpenter / muted violet interruption', [21, 15, 15, 10, 11], 'Lilac clearly separates the arms but brings another cool hue against deep olive and sharp red. That contrast plus the heavy panel build makes this feel more pieced together than intentionally spare.'],
+    ['red-tee', 'Olive carpenter / signal on field green', [21, 14, 15, 11, 11], 'The amount of red in long sleeves competes with the wide, dark green carpenter legs and their strong seams. Keeping red just in the print would better preserve the hierarchy of these two garments.'],
+    ['grey-ribbed', 'Olive carpenter / light ribs and panels', [26, 17, 16, 13, 13], 'The sleeve greys remain in the art palette and cool the wide warm-olive leg. Linear ribs echo panels, but between red ink, seams and texture this remains a busy take on the silhouette.'],
+  ],
+  'blue-grey-carpenter-jeans': [
+    ['', 'Slate carpenter / cool ground', [26, 17, 17, 13, 14], 'Muted slate gives a small temperature shift from the washed black and leaves red as an accent. Relaxed straight denim and its tool-pocket geometry are visually solid without the jump of brighter blue.'],
+    ['charcoal-tee', 'Slate carpenter / shade ladder', [26, 16, 16, 12, 13], 'Charcoal at the sleeve connects the black shirt to the slate utility leg. Less contrast at the elbow makes the layer quiet while the slightly lighter legs retain visible panel separation.'],
+    ['white-tee', 'Slate carpenter / chalk on slate', [27, 18, 17, 13, 14], 'Bright sleeve edges and dark slate support the white face panel like chalk on a dark field. Tool pocket details are present but stay cooler and less contrasty than the graphic.'],
+    ['sand-tee', 'Slate carpenter / warm cuff contrast', [24, 16, 16, 12, 13], 'Sand cuffs and cool slate provide an industrial warm-cool contrast with the print in between. The warm arms become their own detail instead of a neutral continuation of the slate.'],
+    ['lilac-tee', 'Slate carpenter / violet slate', [26, 16, 16, 12, 13], 'Lilac cuffs relate to the cool slate at a much lighter value. That produces a clear layer without big contrast at the waist, but the softness is unexpected beside the red type and tool pockets.'],
+    ['red-tee', 'Slate carpenter / rusty signal', [25, 15, 16, 12, 13], 'Brick red arms play off slate and repeat the print accents. Cool-grey seams keep the legs grounded, yet the stronger reds at the arms and linework at the hips both ask for attention.'],
+    ['grey-ribbed', 'Slate carpenter / grey metalwork', [28, 18, 17, 14, 14], 'The sleeve ribs are a pale value of the same cool greys visible in slate and printed shading. Tool pockets and ribs supply fine detail while the white print remains the dominant high-contrast shape.'],
+  ],
+  'deep-black-carpenter-jeans': [
+    ['', 'Black carpenter / grey on black', [28, 17, 17, 13, 14], 'Deep-black carpenter denim gives the eye just the ivory and red ink at first; pockets and the hammer loop emerge through seams. The near-tonal broad silhouette is clear mainly through its material boundaries.'],
+    ['charcoal-tee', 'Black carpenter / hidden framework', [26, 15, 16, 12, 13], 'Charcoal sleeves, faded black tee and deep black carpenter are close in value, so the art stays sharp and the tool pockets subtle. The untucked hem and sleeve layering can both read very softly.'],
+    ['white-tee', 'Black carpenter / sharp stencil', [28, 18, 17, 12, 14], 'White arms improve silhouette separation against the dark carpenter and mirror the print. The loops and large patches remain understated, though the light graphic now occupies multiple upper points.'],
+    ['sand-tee', 'Black carpenter / canvas trim', [25, 16, 16, 12, 13], 'Sand adds a recognizable workwear warmth to the dark denim and breaks the sleeve field. The original clean monochrome print acquires another accent, and the broad utility leg remains quite full.'],
+    ['lilac-tee', 'Black carpenter / violet tool edge', [24, 16, 16, 12, 12], 'A pale violet sleeve is a clear boundary over deep-black carpenter denim. It softens the graphic but has little affinity with the red ink or the tool-pocket construction.'],
+    ['red-tee', 'Black carpenter / red stitch mood', [27, 16, 17, 12, 14], 'Black pockets stay visually low enough to make red sleeves a strong intentional extension of the print. The big sleeve blocks and relaxed tool-jean shape make this bolder than its plain-denim neighbour.'],
+    ['grey-ribbed', 'Black carpenter / charcoal tooling', [28, 18, 17, 14, 14], 'Grey ribs bridge bright ink and deep denim while giving the sleeves a separate shape. The carpenter seam structure supports the dark utility character without introducing a competing hue.'],
+  ],
+  'brown-straight-fit-jeans': [
+    ['', 'Brown straight denim / ground tone', [26, 17, 18, 13, 13], 'Warm plain brown denim supports the red accents at a lower saturation. An uninterrupted straight leg gives the washed tee and dense reverse a quieter base than either brown pocketed alternative.'],
+    ['charcoal-tee', 'Brown straight denim / ink over cocoa', [25, 15, 17, 13, 13], 'Charcoal sleeves keep the ivory and red easy to read against warm lower colour. The relaxed plain leg maintains clarity despite the soft boundary between dark sleeves and dark body.'],
+    ['white-tee', 'Brown straight denim / chalk over cocoa', [26, 18, 17, 13, 14], 'White cuffs give the black tee a distinct shape and repeat the print above the plain brown leg. The graphic looks clear without pockets, though white appears in three highly visible areas.'],
+    ['sand-tee', 'Brown straight denim / warm tonal rails', [28, 18, 17, 13, 14], 'Sand sleeves and brown plain denim frame black with related warm values; the ivory-red panel remains the most complex detail. There is enough space at the leg for the layered upper to lead.'],
+    ['lilac-tee', 'Brown straight denim / violet and cocoa', [23, 16, 16, 12, 12], 'Lilac and warm brown contrast gently where plain denim avoids another detailed field. That cooler cuff reads like its own accent, not part of the red-print family.'],
+    ['red-tee', 'Brown straight denim / brick over brown', [27, 16, 17, 12, 14], 'Red arms and brown denim share warmth beneath black and ivory; the simple jeans leave scope for the red repeat. Red takes more space than the source chest design alone so the look becomes expressly bold.'],
+    ['grey-ribbed', 'Brown straight denim / grey scale and warmth', [26, 17, 17, 14, 13], 'Silver ribs echo the shaded white print and give the warm brown a cool counterweight. The uncluttered straight denim supports a slightly busier sleeve texture, without implying matching fabric.'],
+  ],
+} as const satisfies Record<string, readonly Study[]>;
+
+const focalPoint = 'Ivory-grey eye panel and red title accents on washed black; the reverse shifts to a tall, high-contrast face panel and red vertical lettering.';
+const evidence = 'Bounded visual review of the owner-supplied front/back product reference, compared to the earlier Berserk references and current product masters; exact owned bottom and crew-inner construction metadata. No on-model images or private ratings used. Size, fibre, actual drape and personal fit are unknown.';
+
+export const blackSwordsmanCompositions: OnboardedEntry['compositions'] = Object.fromEntries(
+  Object.entries(studies).flatMap(([bottom, rows]) => rows.map(([inner, title, points, observation]) => {
+    const key = inner ? `${inner}--${bottom}--owned-${blackSwordsmanGraphicTeeId}` : `${blackSwordsmanGraphicTeeId}--${bottom}`;
+    const styling = inner ? 'The graphic tee stays UNTUCKED over the tucked crew full-sleeve inner; actual layer clearance is unknown.'
+      : 'The standalone graphic tee stays UNTUCKED.';
+    const note = `${observation} ${styling} Size, fibre and personal fit are not inferred.`;
+    return [key, {
+      assessment: {
+        points: [...points], note: `${focalPoint} ${note}`, version: blackSwordsmanReviewEdition,
+        reviewed: '2026-12-27', reviewer: 'Copilot / exact model identity not exposed', evidence,
+      },
+      recommendation: {
+        title: `Black Swordsman / ${title}`, mood: 'statement', score: 0, status: 'held',
+        reason: `${focalPoint} ${note}`, focalPoint, principle: 'Reviewed manual Graphic Tees pairing; editorial score is separate from curated rank and personal rating.',
+      },
+    }];
+  })),
+);

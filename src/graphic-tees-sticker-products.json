@@ -7,6 +7,44 @@
   ],
   "garments": [
     {
+      "id": "berserk-black-swordsman-graphic-tee",
+      "revision": "black-swordsman-reference-v1",
+      "layout": "front-only",
+      "sourceSHA256": "fac30977f15f6e4e3a06f2e70cd997ee9911e7963f7741a6d8302d7623ea7b25",
+      "sourceGeometry": [1448, 1086],
+      "sideCrops": { "front": [74, 139, 795, 952], "back": [715, 143, 1378, 951] },
+      "method": "Local garment-only mattes of the owner-supplied reference, proportional front resize and smoothed white sticker contour. Lossless WebP. No print redraw, isolated artwork or reconstruction of hidden fabric.",
+      "limits": "Supplied washed-black garment appearance and front print. The separate back reference retains the visible print only; part of its left sleeve is hidden by the front in the source. Neither view establishes fibre, sizing or worn fit.",
+      "editions": {
+        "opaque": {
+          "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-studio-v1.webp",
+          "sha256": "6c07a0ab4c51338140c653828e7c219e4f008c6dd0874971c19156705492f4e0",
+          "width": 600,
+          "height": 800,
+          "sourceReference": { "sha256": "fac30977f15f6e4e3a06f2e70cd997ee9911e7963f7741a6d8302d7623ea7b25", "panel": "front" }
+        },
+        "transparent": {
+          "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-transparent-v1.webp",
+          "sha256": "db3a4e17718709f1276a32443c0982b6f6d44c57f47126febe8a48cad8e69014",
+          "width": 600,
+          "height": 800,
+          "sourceReference": { "sha256": "fac30977f15f6e4e3a06f2e70cd997ee9911e7963f7741a6d8302d7623ea7b25", "panel": "front" }
+        },
+        "outlined": {
+          "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-sticker-v1.webp",
+          "sha256": "cee7a582c09f284df90e838266e98aee4b5f0b8f3ac74c09fcbfa1ee16775dc1",
+          "width": 600,
+          "height": 800
+        },
+        "back": {
+          "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-back-reference-v1.webp",
+          "sha256": "cc1b21c89cef5826b74ff97708da2290ac8a7ab1df5b633be685bfdf8a995956",
+          "width": 663,
+          "height": 808
+        }
+      }
+    },
+    {
       "id": "berserk-red-graphic-tee",
       "revision": "graphic-stickers-v1",
       "layout": "front-left-back-right",

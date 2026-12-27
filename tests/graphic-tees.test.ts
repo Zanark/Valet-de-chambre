@@ -7,6 +7,7 @@ import {
 import contract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import { graphicTeePreviewMetadata, graphicTeeTemplateRoute } from '../src/graphic-tees-preview';
 import { compositeGraphicPrint } from '../src/graphic-print-composite';
+import { blackSwordsmanGraphicTeeId } from '../src/black-swordsman-graphic-tee-assessments';
 import { photoTemplateFor, outfitQuickLook, outfitTemplate } from '../src/outfit-template';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 
@@ -35,7 +36,9 @@ describe('Graphic Tees independent untucked contract', () => {
     expect(looks.map(graphicTeeKey).sort()).toEqual(expected.sort());
     expect(new Set(looks.map(graphicTeeKey)).size).toBe(840);
     expect(new Set(looks.map(look => graphicTeeGarmentIds(look).join('|'))).size).toBe(840);
-    expect(graphicTeeProducts.map(product => product.id)).toEqual([...contract.garmentIds, gojoGraphicTeeId, garudaGraphicTeeId, eepyGraphicTeeId]);
+    expect(graphicTeeProducts.map(product => product.id)).toEqual([
+      ...contract.garmentIds, gojoGraphicTeeId, garudaGraphicTeeId, eepyGraphicTeeId, blackSwordsmanGraphicTeeId,
+    ]);
     for (const product of graphicTeeProducts.filter(garment => reviewedIds.has(garment.id))) {
       expect(product.size).toBeNull(); expect(product.model).toBe('graphic-tee');
       expect(isGraphicTeeSelection({ topId: product.id, bottomId: 'sand-cargo-joggers' })).toBe(true);
@@ -46,7 +49,7 @@ describe('Graphic Tees independent untucked contract', () => {
     }
   });
   it('joins all exact rows to complete authored assessments without borrowing old ledgers', () => {
-    const rows = Object.assign({}, ...graphicTeeEntries.map(entry => entry.compositions));
+    const rows = Object.assign({}, ...graphicTeeEntries.filter(entry => reviewedIds.has(entry.garment.id)).map(entry => entry.compositions));
     expect(Object.keys(rows).sort()).toEqual(reviewedLooks.map(graphicTeeKey).sort());
     for (const [key, row] of Object.entries(rows) as [string, typeof graphicTeeEntries[number]['compositions'][string]][]) {
       expect(row.assessment.points).toHaveLength(5);

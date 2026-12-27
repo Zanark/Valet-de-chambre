@@ -8,9 +8,10 @@ import artwork from '../../src/graphic-tees-templates.json' with { type: 'json' 
 import type { preferenceExport } from '../../src/preferences-export';
 import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
+import { blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../../src/black-swordsman-graphic-tee-assessments';
 import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openStyle } from './viewport-helpers';
 
-const teeIds = graphicTeeProducts.map(garment => garment.id);
+const teeIds = graphicTeeProducts.map(garment => garment.id).filter(id => id !== blackSwordsmanGraphicTeeId);
 const usesAction = (id: string) => !contract.garmentIds.includes(id);
 
 async function expectGraphicPreview(host: Locator) {
@@ -85,6 +86,97 @@ async function expectExactEepyCrop(host: Locator) {
   }, fragment);
   expect(audit).toEqual({ samePixels: true, opaque: true });
 }
+
+for (const width of [1440, 390]) {
+  test(`${blackSwordsmanGraphicTeeId} onboarding keeps the print on garment references at ${width}px`, async ({ page }) => {
+    const id = blackSwordsmanGraphicTeeId;
+    await page.route(url => url.protocol.startsWith('http') && url.hostname !== '127.0.0.1', route => route.abort());
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
+    await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+    await page.locator('#search').fill('Black Swordsman');
+    const card = page.locator(`#garments [data-garment="${id}"]`);
+    await expect(card).toHaveCount(1);
+    await expect(card.locator('img')).toHaveAttribute('alt', /front-only garment reference.*separate back reference/);
+    const { url, image } = expectedOutlinedProduct(id, page.url());
+    const decoded = await card.locator('img').evaluate(async (img: HTMLImageElement) => {
+      await img.decode();
+      return [img.currentSrc, img.naturalWidth, img.naturalHeight];
+    });
+    expect(decoded).toEqual([url, image.width, image.height]);
+
+    const style = await openStyle(page, 'graphic-tees');
+    const top = style.locator('select[data-gallery-outer="graphic-tees"]');
+    const bottom = style.locator('select[data-gallery-bottom="graphic-tees"]');
+    const preview = style.locator('button.style-card[data-use-style="graphic-tees"]');
+    const options = style.locator('details[data-style-options]');
+    await top.selectOption(id);
+    await bottom.selectOption('brown-straight-fit-jeans');
+    await expect(preview).toHaveAttribute('data-outfit-key', `${id}--brown-straight-fit-jeans`);
+    await expect(preview).toContainText('for garment references only');
+    await expect(preview.locator('canvas')).toHaveCount(0);
+    await click(page, options.locator('summary'));
+    await expect(style.locator('[data-gallery-hem="graphic-tees"]')).toBeHidden();
+    await click(page, options.getByRole('button', { name: 'Add inner layer', exact: true }));
+    const inner = style.locator('select[data-gallery-top="graphic-tees"]');
+    await expect(inner).toBeFocused();
+    await expect(top).toHaveAccessibleName('Outer');
+    await inner.selectOption('white-tee');
+    const layeredKey = `white-tee--brown-straight-fit-jeans--owned-${id}`;
+    await expect(preview).toHaveAttribute('data-outfit-key', layeredKey);
+    await click(page, preview);
+    await page.locator('.panel-tabs [data-panel=preview]').click();
+    await expect(page.locator('#look-photo')).toContainText('for garment references only');
+    await expect(page.locator('#look-photo canvas')).toHaveCount(0);
+    await click(page, page.locator('#look-rating button.personal-rating'));
+    await page.locator('#personal-rating-dialog input[value="4"]').check();
+    await page.locator('#personal-rating-dialog').getByRole('button', { name: 'Save my rating', exact: true }).click();
+
+    await page.getByRole('button', { name: 'Compare', exact: true }).click();
+    await page.locator('#compare-left').selectOption(`${id}--brown-straight-fit-jeans--untucked`);
+    await expect(page.locator('#compare-left-result')).toContainText('for garment references only');
+    await expect(page.locator('#compare-left-result canvas')).toHaveCount(0);
+  });
+}
+
+test(`${blackSwordsmanGraphicTeeId} onboarding exports the exact layered board and both garment views`, async ({ page }) => {
+    const id = blackSwordsmanGraphicTeeId;
+    const layeredKey = `white-tee--brown-straight-fit-jeans--owned-${id}`;
+    await page.route(url => url.protocol.startsWith('http') && url.hostname !== '127.0.0.1', route => route.abort());
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./'); await enter(page);
+    await page.getByRole('button', { name: 'All outfits', exact: true }).click();
+    await page.locator('#board-garment').selectOption(id);
+    await expect(page.locator('#boards-count')).toContainText('175 of');
+    await expect(page.locator('#board-grid canvas')).toHaveCount(0);
+    const boardKey = `white-tee--${id}--brown-straight-fit-jeans--tucked`;
+    const pager = page.locator('#boards-page');
+    await pager.selectOption((await pager.locator('option').last().getAttribute('value'))!);
+    await click(page, page.locator(`[data-open-board="${boardKey}"]`));
+    await expect(page.locator('#board-detail')).toContainText('for garment references only');
+    const pending = page.waitForEvent('download');
+    await click(page, page.locator('#board-export'));
+    const request = JSON.parse(await readFile((await (await pending).path())!, 'utf8'));
+    expect(request.selection).toMatchObject({ matchedOutfitKey: layeredKey, layerOrder: ['white-tee', id], requestedHem: 'tucked' });
+    const reference = request.selection.pieces.find((piece: { id: string }) => piece.id === id).reference;
+    const { url, image } = expectedOutlinedProduct(id, page.url());
+    expect(reference).toMatchObject({ url, additionalViews: [{ side: 'back' }] });
+    expect((await page.request.get(reference.additionalViews[0].url)).ok()).toBe(true);
+    expect(request).toMatchObject({ assessment: { edition: blackSwordsmanReviewEdition }, template: null,
+      modelPreview: { templateRoute: 'graphic-tees-skater', generatedImageFiles: 0, artwork: [] } });
+    await click(page, page.locator('#board-close'));
+    await openOptions(page); await page.locator('#export-data').click();
+    const privateDownload = page.waitForEvent('download');
+    await page.locator('#download-preferences').click();
+    const handoff = JSON.parse(await readFile((await (await privateDownload).path())!, 'utf8')) as ReturnType<typeof preferenceExport>;
+    expect(handoff.outfitChoices.find(choice => choice.key === layeredKey)).toMatchObject({
+      personalRating: null, artworkAvailable: false, fashionAssessment: { edition: blackSwordsmanReviewEdition },
+    });
+    expect(handoff.inventory.find(garment => garment.id === id)).toMatchObject({
+      productReferences: [{ side: 'front', revision: image.sha256.slice(0, 12) }, { side: 'back', revision: reference.additionalViews[0].revision }],
+    });
+});
 
 for (const topId of teeIds) for (const width of [1440, 390]) {
   test(`${topId} onboarding Graphic Tees untucked print-safe boards and exact exports at ${width}`, async ({ page }) => {

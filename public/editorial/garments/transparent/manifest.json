@@ -1344,6 +1344,15 @@
   ],
   "garments": [
     {
+      "id": "berserk-black-swordsman-graphic-tee",
+      "path": "../graphic-stickers-v1/berserk-black-swordsman-graphic-tee-transparent-v1.webp",
+      "sha256": "db3a4e17718709f1276a32443c0982b6f6d44c57f47126febe8a48cad8e69014",
+      "width": 600,
+      "height": 800,
+      "revision": "black-swordsman-reference-v1",
+      "sourceReference": { "sha256": "fac30977f15f6e4e3a06f2e70cd997ee9911e7963f7741a6d8302d7623ea7b25", "panel": "front" }
+    },
+    {
       "id": "charcoal-tee",
       "path": "charcoal-tee.webp",
       "width": 600,

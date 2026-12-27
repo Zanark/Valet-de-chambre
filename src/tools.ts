@@ -12,6 +12,8 @@ import { automaticCapsule, compositionIdentity, suggestedRotation, wardrobeInsig
 import './tools.css';
 import { mergeSpending, spendingEntry, spendingFromExport, tagSpending } from './spending';
 import { spendingView } from './spending-ui';
+import { garmentBackReferenceName } from './garment-art';
+import { editorialAsset } from './editorial-assets';
 import { publishedSpending, spendingWithPublishedDefaults } from './published-spending';
 import checkedOvershirts from './checked-overshirts.json' with { type: 'json' };
 import navigation from './navigation.json' with { type: 'json' };
@@ -318,12 +320,13 @@ export class WardrobeTools {
     if (this.tab === 'inventory') return `${this.intro('Your garment inventory.', 'Construction, fabric and size notes for the clothes you own. Collection stays focused on garment images and names; these descriptions are not measured fit or calibrated colour.')}
       <section class="tool-card-grid" aria-label="Owned garment inventory">${wardrobe.map(item => {
         const checked = checkedFacts[item.id];
+        const back = garmentBackReferenceName(item.id);
         const notes = checked ? `${checked.fit} fit / 100% cotton, owner-reported. ${checked.feel}. Single-pocket description; listing photos differ.`
           : item.category === 'outerwear' && item.texture === 'denim'
             ? 'Oversized fit and 60% polyester / 40% cotton per listing; actual feel unknown. One chest pocket and an opposite lower patch pocket with a small stitched slit.'
             : item.id === 'black-corduroy-shacket'
               ? 'Deep-black oversized corduroy, owner-confirmed. Colour-variant reference; collar, pockets and other construction unconfirmed.' : '';
-        return `<article class="tool-card" data-inventory-garment="${item.id}"><h4>${escape(item.name)}</h4><p>${escape(item.detail)}</p><p>Size ${escape(item.size ?? 'unknown')}</p>${notes ? `<p>${escape(notes)}</p>` : ''}</article>`;
+        return `<article class="tool-card" data-inventory-garment="${item.id}"><h4>${escape(item.name)}</h4><p>${escape(item.detail)}</p><p>Size ${escape(item.size ?? 'unknown')}</p>${notes ? `<p>${escape(notes)}</p>` : ''}${back ? `<p><a href="${escape(editorialAsset(back))}" target="_blank" rel="noopener">Back garment reference</a> (part of the left sleeve is hidden in the source)</p>` : ''}</article>`;
       }).join('')}</section>`;
     if (this.tab === 'spending') return spendingView(spendingWithPublishedDefaults(this.state.garmentSpending), this.spendingGarment,
       this.spendingCategory, this.spendingFilter, id => this.photoFor(id), this.ratingsReadable,

@@ -400,3 +400,32 @@ test('a stale spending editor cannot overwrite another tab’s committed price',
   expect(await privateState(second)).toEqual(committed);
   await second.close();
 });
+
+test('three Warm sand copies share one selectable Collection card and one per-item price', async ({ page }) => {
+  const id = 'sand-half-sleeve';
+  const name = 'Warm sand oversized half sleeve';
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.locator('#search').fill(name);
+  const card = page.getByRole('button', { name: `Select ${name}`, exact: true });
+  await expect(card).toHaveAttribute('data-garment', id);
+  const badge = card.getByRole('img', { name: '3 owned copies', exact: true });
+  await expect(badge).toBeVisible();
+  await expect(badge).toHaveText('3');
+  const photo = card.locator('.garment-art picture img');
+  await expect(photo).toHaveAttribute('src', /\/garments\/outlined\/sand-half-sleeve\.webp(?:\?|$)/);
+  await expect.poll(() => photo.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(card).toHaveAttribute('aria-pressed', 'false');
+  await card.press('Enter');
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator(`[data-selected-piece="${id}"]`)).toHaveCount(1);
+
+  await page.locator('.topbar [data-nav=tools]').click();
+  await expect(page.locator('#tools-view')).toHaveAttribute('aria-busy', 'false');
+  await tool(page, 'spending');
+  const record = page.locator(`[data-spending-piece="${id}"]`);
+  await click(page, record.getByRole('button'));
+  const amount = publishedSpending[id].amountInr!;
+  await expect(page.getByLabel('Amount per item (INR, optional)')).toHaveValue(String(amount));
+  await expect(record).toContainText(`${formatCurrency(toPaise(amount))} each`);
+});

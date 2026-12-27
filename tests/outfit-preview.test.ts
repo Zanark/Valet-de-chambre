@@ -57,6 +57,9 @@ describe('main photographic preview selection', () => {
         if (recipe.garmentIds[0] === 'spider-man-stitched-top') {
           expect(recipe.hem).toBe('tucked');
           expect(outfitQuickLook(recipe)).toContain('Tucked model preview not available');
+        } else if (recipe.modelPreview?.status === 'graphic-template-artwork-unavailable') {
+          expect(outfitQuickLook(recipe)).toContain('for garment references only');
+          expect(() => photoTemplateFor(recipe)).toThrow(/garment references only/);
         } else {
           expect(recipe.modelPreview?.status).toMatch(/^blocked-no-qualified-(full-button|print-preserving)-base$/);
           expect(outfitQuickLook(recipe)).toContain('Model preview unavailable.');

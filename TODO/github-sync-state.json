@@ -1575,6 +1575,20 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc1zc",
       "bodyHash": "a4e0daad73338e8e0681943299d5434b7e390ff9458c33ef9fbd674a6976067a",
       "status": "Done"
+    },
+    "216_BLACK_SWORDSMAN_GRAPHIC_TEE.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/227",
+      "number": 227,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVc48Y",
+      "bodyHash": "002e2112e889a6def43446bf2de181a6c0a5f954bb78b778e30282d55afbbff5",
+      "status": "Done"
+    },
+    "231_WARM_SAND_HALF_SLEEVE_QUANTITY.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/228",
+      "number": 228,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVdNhc",
+      "bodyHash": "83fd8b83ae9fe00ddc6816f23b60370b72cb946655a95632bd3ba6a6716b62ee",
+      "status": "Done"
     }
   },
   "project": {

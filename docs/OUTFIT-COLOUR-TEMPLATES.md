@@ -36,6 +36,14 @@ is requested. See [the six named recipes](COSPLAY.md).
 
 ## Default outfit presentation
 
+For Black Swordsman, the registered construction routes are
+`graphic-tees-standalone` (untucked) and `graphic-tees-skater` (tucked
+inner, untucked graphic outer). The supplied print is restricted to
+garment references. This tee has no on-model fragment: the app shows an
+explicit unavailable preview, and both exports trace the construction
+route with no rendered template or generated file. Boards and existing
+Graphic Tees photographs are unchanged.
+
 Compare defaults to **Model photos and colour previews**: the exact existing
 editorial first, otherwise the registered recoloured photograph for that
 recipe. Its Display menu retains **Model editorial when available** (a board

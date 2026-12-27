@@ -1,0 +1,19 @@
+# Add the Black Swordsman graphic tee
+
+Status: DONE
+Milestone: One verified standard Graphic Tees record, independent of the two existing Berserk tees.
+Dependencies: 153 Graphic Tees; existing crew-layer and product routing. The isolated candidate was reconciled onto main after the approved Collection layout and stock releases.
+Purpose: Keep the supplied front and back as two views of one owned tee, not another image edition of an existing Berserk ID.
+Tasks:
+- [x] Compare exact earlier front/back references and active product masters before changing outfit identities.
+- [x] Route an outlined front cutout and separate, visibly partial back reference without redraw or reconstruction.
+- [x] Author exact assessments for 25 untucked standalone looks and 150 tucked-crew looks; the graphic outer itself stays untucked.
+- [x] Keep on-model print unavailable; retain the standalone/skater routes, exact outfit keys, cards, ratings and downloads.
+- [x] Record the isolated Edge checks and bounded worktree handoff, separate from owner acceptance and any release.
+- [x] Qualify the current integrated source and regular preview.
+Acceptance criteria: One distinct owned ID, both garment reference paths, no print transfer to a model and no new dedicated editorial. Every existing private key and artwork route remains valid.
+Completion evidence: The supplied eye-panel front and red-title back differ from both previous Berserk designs. The final candidate retains all 10,560 previous active keys and 207 existing editorials, and adds 175 exact owned looks with authored assessments. The integrated gate checks 134 reviewed products plus 92 legacy editions; seven compiled Edge cases and two exact domain cases passed. The regular preview showed the front at desktop and phone widths and returned both exact front/back hashes. Initial full runs hit fixed deadlines and a legacy assertion that expected a public input original. The corrected test requires the private-source hash and no raw source path, and passed on the final integrated source. This does not claim a green full suite or owner appearance approval.
+Completion log:
+- 2026-12-27 - The owner requested this as a normal graphic tee. The initial detached qualification and its setbacks remain recorded. No publication, fit, likeness or new on-model artwork is claimed.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/227

@@ -74,6 +74,16 @@ generated images. A plain tee recolour would erase identity rather than fill
 that gap. No dedicated editorial was produced. Shared source integration is
 implemented, but compiled/hosted/browser qualification remains pending.
 
+The Black Swordsman addition is a separate, later case: an eye-panel-and-quote
+front and vertical-lettered reverse did not match the two earlier Berserk
+designs in the originals or the active product masters. One complete front
+supplies the Collection sticker; the reverse print is available as a separate
+garment reference because its sleeve is occluded. The 175 valid choices and
+assessments do not need a worn image to exist. The two existing construction
+routes are recorded but show a visible unavailable state instead of moving
+the supplied artwork onto a model. See [TODO216](../../../TODO/216_BLACK_SWORDSMAN_GRAPHIC_TEE.todo)
+for the exact local boundary.
+
 ### A missing picture is not a failed picture
 
 The main preview now distinguishes registered artwork from an unpictured

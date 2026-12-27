@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "reviews": [
     {
+      "garmentId": "berserk-black-swordsman-graphic-tee",
+      "path": "public/editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-sticker-v1.webp",
+      "sha256": "cee7a582c09f284df90e838266e98aee4b5f0b8f3ac74c09fcbfa1ee16775dc1",
+      "reviewer": "GitHub Copilot (native and card scale, light and dark)",
+      "reviewedAt": "2026-12-27T10:03:46.330+05:30",
+      "criteria": {
+        "garmentOnly": true,
+        "wellPressed": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
       "garmentId": "brown-straight-fit-jeans",
       "path": "public/editorial/garments/outlined/brown-straight-fit-jeans.webp",
       "sha256": "f971610a3d0f7ca50d108984458d84873a55d4b0497f8436630fce277b9fc84f",

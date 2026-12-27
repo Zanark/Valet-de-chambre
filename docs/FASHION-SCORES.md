@@ -1,5 +1,17 @@
 # The Copilot fashion edit
 
+## Black Swordsman: a separate graphic tee review
+
+`valet-fashion-2026-12-27-black-swordsman` is the scoped Copilot review for
+175 exact compositions (25 standalone and 150 crew layers). The five
+individual component points and the concrete tradeoff for each choice are
+authored in `src/black-swordsman-graphic-tee-assessments.ts`, then summed
+by the existing rubric. Evidence is the supplied front/back garment
+reference and exact owned construction descriptions, not an on-model
+preview, inferred fit or private rating. Neither earlier Berserk tee
+inherits these assessments, and the new scores do not unlock curated rank
+or editorial production.
+
 ## Current review: context and all exact trouser colours
 
 `valet-fashion-v9-context-and-colour`,19 December2026, is the current

@@ -1,6 +1,6 @@
 import { hasOutfitArtwork, isCosplayOutfit, isOutfitGarment, outfitCombinations, outfitGarmentIds, outfitImage, outfitKey, outfitTuck, outfitUsesReference, outfitWardrobe, retiredCheckedOutfit, validOutfit, wardrobe, type Garment, type Outfit, type OutfitGarment } from './wardrobe';
 import { editorialPath, editorialRevision } from './editorial-assets';
-import { garmentImageName, goldAccentsProductLimits, silverGreyLinenProductLimits } from './garment-art';
+import { garmentBackReferenceName, garmentImageName, goldAccentsProductLimits, silverGreyLinenProductLimits } from './garment-art';
 import { fashionReviewIfAvailable } from './fashion-score';
 import cargoDenim from './cargo-denim-style.json' with { type: 'json' };
 import { konohaLeafId } from './konoha-leaf-data';
@@ -127,6 +127,9 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
         const name = garmentImageName(garment.id), revision = editorialRevision(name);
         const url = new URL(editorialPath(name), sourceSite);
         if (revision) url.searchParams.set('v', revision);
+        const back = garmentBackReferenceName(garment.id);
+        const backReference = back ? new URL(editorialPath(back), sourceSite) : null;
+        if (back && backReference) backReference.searchParams.set('v', editorialRevision(back)!);
         return {
           ...garment,
           ownership: 'confirmed',
@@ -134,6 +137,10 @@ export function combinationRequest(ids: readonly string[], sourceSite: string, e
             repositoryPath: `public/${editorialPath(name)}`,
             url: url.href,
             revision: revision ?? null,
+            ...(back && backReference ? {
+              additionalViews: [{ side: 'back', repositoryPath: `public/${editorialPath(back)}`,
+                revision: editorialRevision(back), url: backReference.href }],
+            } : {}),
             kind: graphicTeeIds.has(garment.id)
               ? stickerProducts.garments.find(product => product.id === garment.id)!.limits
               : garment.id === oliveRibbedShacketId ? oliveRibbedProductLimits

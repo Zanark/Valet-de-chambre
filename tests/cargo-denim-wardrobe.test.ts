@@ -19,6 +19,7 @@ import oliveMandarin from '../src/olive-mandarin-colour.json' with { type: 'json
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { registeredShirtBases } from '../src/registered-shirt-construction';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
+import { blackSwordsmanGraphicTeeId } from '../src/black-swordsman-graphic-tee-assessments';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
 import { oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
 import shackets from '../src/shacket-style.json' with { type: 'json' };
@@ -137,6 +138,11 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
       }
       if (variant.garmentIds.some(id => graphicTeeIds.has(id))) {
         const family = variant.garmentIds.length === 3 ? 'graphic-tees-skater' : 'graphic-tees-standalone';
+        if (variant.garmentIds.includes(blackSwordsmanGraphicTeeId)) {
+          expect(request).toMatchObject({ template: null, modelPreview: { templateRoute: family, artwork: [] } });
+          expect(outfitTemplate(variant)).toContain('for garment references only');
+          continue;
+        }
         const base = photoTemplateFor(variant);
         expect(photographicPreviewPending(variant)).toBe(false);
         expect(base.family).toBe(family);
