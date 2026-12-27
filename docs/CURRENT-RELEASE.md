@@ -1,5 +1,29 @@
 # Current release and historical README qualification
 
+## 27 December: the expanded wardrobe passed Website and deployed
+
+**https://zanark.github.io/Valet-de-chambre/** serves the `full-suite`
+artifact for `05ea4ee11b149dee88542205698234cf5af922ed`.
+[Website 52091278277](https://github.com/Zanark/Valet-de-chambre/actions/runs/52091278277)
+passed validation, build, 306 domain tests and all 624 functional Chromium
+cases (78 per shard, no skips, failures or retries).
+[The deploy job](https://github.com/Zanark/Valet-de-chambre/actions/runs/52091278277/job/161082964034)
+confirmed Pages deployment 8879294930 succeeded at 10:30:31 UTC.
+
+The public release receipt, index, JavaScript and CSS match the exact
+uploaded artifact. A disposable Edge context at 1440px and another at
+320px checked the updated Collection, Footwear, Sweatpants and Spending.
+Ten synthetic items at INR 123.45 each contributed INR 1,234.50; no
+real prices were changed. All 1,843 public rasters matched Git and CORS.
+The isolated release checkout re-pruned those exact copies, verified their
+physical absence and checked the root and Pages-prefixed redirect chains.
+The existing localhost listeners and protected build output were not replaced.
+
+All five previously excluded desktop sweatshirt cases now pass as release
+gates. The four explicitly local visual audits remain separate: two
+material cases passed and two native wallpaper captures exceeded their
+unchanged 12-unit bound. No Snapshot status was inspected.
+
 ## 25 December04:37: the renewed whole-site release is qualified
 
 **https://zanark.github.io/Valet-de-chambre/** serves deployed source

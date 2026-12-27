@@ -1,7 +1,7 @@
 # Complete full qualification of the current website release
 
-Status: IN_PROGRESS
-Milestone: Full Website validation and the Pages receipt agree on the source that is live.
+Status: DONE
+Milestone: Website 52091278277 and the live Pages receipt agree on `05ea4ee11b149dee88542205698234cf5af922ed`.
 Dependencies: TODO180, the exact production build, and the trusted-main deployment guard.
 Purpose: Distinguish a live fast Snapshot from a full browser, domain and validation pass.
 Tasks:
@@ -12,11 +12,15 @@ Tasks:
 - [x] Diagnose Website `52075356735` and `52078502751` against the current inventory and recipe scope.
 - [x] Correct the narrow Collection labels, preview title clearance and exact Clothing, Spending and outfit test expectations.
 - [x] Requalify the five previously excluded desktop sweatshirt journeys locally and restore them to the Website selector.
-- [ ] Verify the repaired source passes validation, domain and every release browser shard on Website.
-- [ ] Verify the public release receipt after any successful full deployment.
+- [x] Verify the repaired source passes validation, domain and every release browser shard on Website.
+- [x] Verify the actual Pages deployment, public release receipt, entry point and exact runtime bundles.
 Acceptance criteria: Do not treat the minimal-tests receipt, queued jobs or old source as full qualification. Record actual failures without weakening any test or source guard.
 Completion evidence: [Website run 52008005964](https://github.com/Zanark/Valet-de-chambre/actions/runs/52008005964) on `26ab582d60013dea265d0b44a483a6faeb11f7d2` passed build, domain, validation and six browser shards. The other two shards reported three failures, and the full deploy job was skipped. The replacement [Website run 52017716675](https://github.com/Zanark/Valet-de-chambre/actions/runs/52017716675) was triggered by `b918277bbb246f35751f9f9d5cefaec370337390`. The owner asked to leave it running online and check later; no full deployment is claimed.
+- Final [Website run 52091278277](https://github.com/Zanark/Valet-de-chambre/actions/runs/52091278277) passed all 13 required jobs, 306 domain tests and all 624 functional Chromium tests (78 per shard, no skips, retries or failures). Pages deployment 8879294930 reported success at 2026-12-27T10:30:31Z. The public full-suite receipt, index and JS/CSS bytes match the uploaded artifact.
+- Disposable public Edge verified both desktop and 320px phone layouts, 12 exact raster responses, the inventory-only Footwear shelf, four Sweatpants and a synthetic ten-copy Spending subtotal. All 1,843 public rasters match Git and CORS. The verified image files were re-pruned only in the isolated release checkout, with exact redirect readback and intact `dist`.
+- Four visual audits are explicitly local, not counted among the 624 passes. Both material audits passed; the two native wallpaper captures exceeded the unchanged pixel bound. This does not alter the owner's existing release boundary.
 Completion log:
+- 2026-12-27 - Verified the live full-suite release and all eight exact hosted browser reports, including the five restored desktop sweatshirt journeys. The prior failed Website runs remain historical evidence, not superseding the verified deployment.
 - 2026-12-27 - Website `52086996176` passed seven browser shards, but a single Compare journey timed out after 90 seconds. Its seven viewport cases retain all original checks in both themes and all seven passed locally. The next Website run must verify every functional case and the live full-suite receipt.
 - 2026-12-27 - Website `52083464630` exposed a real 320px height regression and a revised Pairings test that tried to act on a hidden screen. The two-row responsive fix and paged keyboard/mouse helper passed locally, together with both complete 320px theme censuses. The browseable garment order, exact assessments and recorded unit-price rule are unchanged.
 - 2026-12-27 - The owner reopened full validation and deployment. Website `52075356735` could not deploy after onboarding, Mandarin export timing and six browser-shard failures. Its successor `52078502751` failed onboarding and the full-catalogue scoring deadline. The repair keeps the new domain suites in the gate, verifies every score in bounded batches, and separates the heavier independent browser journeys without increasing their deadlines.

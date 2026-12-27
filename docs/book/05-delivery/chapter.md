@@ -99,6 +99,16 @@ for Sweatpants. Its exported assessment must follow the exact ordered
 pair. The tests inspect both paths rather than requiring one preview or
 score edition for every outfit that contains the tee.
 
+The final Website run, [52091278277](https://github.com/Zanark/Valet-de-chambre/actions/runs/52091278277),
+adds a useful release distinction. One long Compare journey could exhaust
+its deadline even though the product was correct. Seven independently
+measured viewport cases still verify both themes and the same pictures,
+scroll behaviour and garment boards without extending the limit. The eight hosted
+shards each passed 78 cases. Deployment success was confirmed separately
+by matching the public receipt and both bundles to the uploaded artifact.
+See [the release record](../../CURRENT-RELEASE.md) for the independent
+public and optical checks.
+
 ## A loaded garment photograph can still fail its job
 
 A PNG that decodes is not necessarily a usable sticker. A cream rectangle can

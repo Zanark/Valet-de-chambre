@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v292-website-checks-catch-up",
+  "edition": "v293-website-proves-live-source",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T14:11:39+05:30",
+  "cutoff": "2026-12-27T16:10:16+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -1473,6 +1473,11 @@
       "id": "website-wardrobe-qualification",
       "path": "TODO/183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo",
       "description": "Exact Website failures, test repairs and the distinction between local qualification and hosted delivery."
+    },
+    {
+      "id": "website-full-suite-public-source",
+      "path": "docs/CURRENT-RELEASE.md",
+      "description": "The exact Website and Pages result, public artifact readback and separate optical limits."
     }
   ],
   "coverage": [
@@ -3832,9 +3837,37 @@
       "entryIds": [
         "vdc-website-checks-catch-up"
       ]
+    },
+    {
+      "sourceId": "website-full-suite-public-source",
+      "locator": "27 December: the expanded wardrobe passed Website and deployed",
+      "entryIds": [
+        "vdc-website-proves-live-source"
+      ]
     }
   ],
   "entries": [
+    {
+      "id": "vdc-website-proves-live-source",
+      "when": "2026-12-27T16:10:16+05:30",
+      "heading": "The last browser shard was not the last check",
+      "paragraphs": [
+        "One release stopped at the narrow Collection header, another at a Compare test that tried seven screens and both themes under a single clock. Keeping the two-row Collection and giving each Compare screen its own case preserved what those tests were meant to catch. The next run counted 624 passing browser cases, including the five sweatshirt checks that had once been left outside the gate.",
+        "The green job still was not the site. Its public receipt, entry point and bundles matched the artifact only after an independent readback. A phone-sized browser could browse the new shelves and count all ten synthetic boxer shorts at their unit price. The two native wallpaper captures still failed their local bound. Those measurements stayed in the record, separate from what Website actually passed."
+      ],
+      "evidence": [
+        {
+          "sourceId": "website-full-suite-public-source",
+          "locator": "All eight browser shards, exact Pages deployment and public desktop and phone readback"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The public website serves the fully tested source; Spending multiplies each unit price by the owned quantity."
+        }
+      ]
+    },
     {
       "id": "vdc-website-checks-catch-up",
       "when": "2026-12-27T14:11:39+05:30",

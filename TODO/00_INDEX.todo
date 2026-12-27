@@ -64,7 +64,7 @@ Tasks:
 - 186_SUSPENDERS_TERMINOLOGY.todo - IN_PROGRESS: reconciled and qualified locally; public delivery is pending and saved IDs are unchanged.
 - 185_PRIVATE_OUTFIT_RECOVERY_VALIDATION.todo - DONE: Eight synthetic disposable Edge checks passed, including missing/matching/conflicting entries, repeated imports, a rejected localStorage write, an aborted IndexedDB transaction and invalid existing data. The local-only instructions explain backing up and using the exact loopback origin before previewing and applying each store separately. The owner browser, actual private records and hosted storage were not imported, tested or modified.
 - 184_GARUDA_NAVY_STRAIGHT_JEANS_COMBINATION.todo - PARKED: owner deferred this exact requested crew layer.
-- 183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo - IN_PROGRESS: validate the current wardrobe, restore the five sweatshirt checks and verify the exact full Website deployment.
+- 183_QUALIFY_CURRENT_WEBSITE_RELEASE.todo - DONE: Website 52091278277 passed 306 domain and 624 functional browser cases; exact Pages source verified.
 - 182_PUBLISH_ADDITIONAL_SPENDING_DEFAULTS.todo - DONE: 25 prices and 12 links added; `26ab582` verified live.
 - 181_BROWN_STRAIGHT_FIT_JEANS.todo - IN_PROGRESS: both Brown browser journeys and the local preview, product and domain gates passed; trusted-main promotion and public readback remain.
 - 180_WEBSITE_SHARD_REPAIR.todo - DONE: both reported Styles checks passed one repair; none deleted.

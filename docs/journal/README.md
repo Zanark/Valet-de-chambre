@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The last browser shard was not the last check
+
+When Website finally passed, the same source still had to turn up on Pages.
+The public build, desktop and phone checks, and image readback established
+that it did. See `vdc-website-proves-live-source`.
+
 ## 27 December 2026 - The full release had to catch up with the wardrobe
 
 The Website checks found an actual phone layout problem as well as outdated
