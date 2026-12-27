@@ -151,20 +151,19 @@ test('two comparison columns and all controls remain reachable on narrow and sho
   }
 });
 
-test('comparison uses the workspace width and keeps both complete pictures fixed in view while controls scroll', async ({ page }, testInfo) => {
+for (const viewport of [
+  { width: 2457, height: 1200 }, { width: 1440, height: 1100 },
+  { width: 1024, height: 768 }, { width: 768, height: 1024 },
+  { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 },
+]) test(`comparison uses the workspace width and keeps both complete pictures fixed while controls scroll at ${viewport.width}x${viewport.height}`, async ({ page }, testInfo) => {
   test.setTimeout(90_000);
+  await page.setViewportSize(viewport);
   await page.goto('./'); await enter(page);
   await page.locator('button[data-panel=compare]').click();
   await page.locator('#compare-left').selectOption('white-tee--black-cargos--tucked');
   await page.locator('#compare-right').selectOption('pink-clay-sweatshirt--brown-cargo-joggers--untucked');
   await expect(page.locator('#compare-right-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
-  for (const viewport of [
-    { width: 2457, height: 1200 }, { width: 1440, height: 1100 },
-    { width: 1024, height: 768 }, { width: 768, height: 1024 },
-    { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 },
-  ]) {
-    await page.setViewportSize(viewport);
-    for (const theme of ['light', 'dark'] as const) {
+  for (const theme of ['light', 'dark'] as const) await test.step(theme, async () => {
       await setTheme(page, theme);
       const photos = page.locator('.compare-art .image-frame>img,.compare-art .outfit-template>canvas');
       await photos.evaluateAll(async images => Promise.all(images.filter(image => image instanceof HTMLImageElement).map(image => (image as HTMLImageElement).decode())));
@@ -237,6 +236,5 @@ test('comparison uses the workspace width and keeps both complete pictures fixed
       await page.locator('#compare-right').selectOption('pink-clay-sweatshirt--brown-cargo-joggers--untucked');
       await page.locator('#compare-display').selectOption('preview');
       await expect(page.locator('#compare-right-result [data-template-key]')).toHaveAttribute('data-template-ready', 'true');
-    }
-  }
+  });
 });
