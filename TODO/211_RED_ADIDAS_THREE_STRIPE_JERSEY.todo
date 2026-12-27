@@ -1,0 +1,20 @@
+# Add the red Adidas three-stripe jersey to Athletic
+
+Status: DONE
+Milestone: One red Adidas three-stripe card under Athletic > Short-sleeve tops.
+Dependencies: The separately supplied red three-stripe reference and the inventory-only Athletic product gate.
+Purpose: Keep the striped Adidas jersey distinct from the existing red Adidas cotton jersey with a large chest wordmark.
+Tasks:
+- [x] Confirm the reference is a separate design, with white shoulder and sleeve stripes and a small chest mark.
+- [x] Review the garment-only product on light and dark at native and card scale.
+- [x] Register the exact raster.
+- [x] Verify its Athletic-only card on localhost.
+Acceptance criteria:
+- One new Athletic short-sleeve card with no count badge, inferred size, fibre, price or shopping link.
+- The sticker retains the red fabric, both sets of white stripes, chest mark and crew collar. No source caption or backdrop remains.
+- The existing red cotton jersey keeps its own ID, thumbnail and owner-confirmed cotton description. Neither jersey becomes an outfit choice.
+Completion evidence: The lossless 960 x 1280 outlined raster passed the pixel gate and native/card light/dark review. Compiled Edge and both regular localhost widths loaded its exact outline as a separate Athletic card with no count badge. The original cotton jersey remains separate.
+Completion log:
+- 2026-12-27 - The owner supplied a new red Adidas design and placed it in Athletic. The visible stripe layout distinguishes it from the previously requested red cotton jersey.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/209

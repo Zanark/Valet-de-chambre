@@ -1739,6 +1739,126 @@
     "garments/outlined/neon-green-athletic-jersey": {
       "path": "editorial/garments/neon-athletic-jersey-v1/neon-green-athletic-jersey-outlined.webp",
       "sha256": "6eb71500cce33c8b90cf6eef65da30ade6f6b5cd53955dbae07a4c654bddff23"
+    },
+    "garments/red-adidas-cotton-athletic-jersey": {
+      "path": "editorial/garments/red-cotton-athletic-jersey-v1/red-adidas-cotton-athletic-jersey-opaque.webp",
+      "sha256": "812273632d0301f98038f7c07a953c3f0e60b29fa2dc4cde7cb2e96bd470aad5"
+    },
+    "garments/transparent/red-adidas-cotton-athletic-jersey": {
+      "path": "editorial/garments/red-cotton-athletic-jersey-v1/red-adidas-cotton-athletic-jersey-transparent.webp",
+      "sha256": "4f6f7fceea94765b6e227b2faf1d25fb36baaae87ff4f3fe5e6d06065969f0de"
+    },
+    "garments/outlined/red-adidas-cotton-athletic-jersey": {
+      "path": "editorial/garments/red-cotton-athletic-jersey-v1/red-adidas-cotton-athletic-jersey-outlined.webp",
+      "sha256": "3bc85ac7328d5267b2a3a39e6caf680a21d70f29bc503f8adcc2d288a5da9eba"
+    },
+    "garments/black-performance-tee": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-performance-tee-opaque.webp",
+      "sha256": "d7ebc75146be8a67274d8366a24b3d008cbb7338f3f52d562002c028a2e94b1a"
+    },
+    "garments/transparent/black-performance-tee": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-performance-tee-transparent.webp",
+      "sha256": "004a0bf2287f34e433631d3b980191775f3bd3150614cdd8366f0863d866c61d"
+    },
+    "garments/outlined/black-performance-tee": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-performance-tee-outlined.webp",
+      "sha256": "61230fcf4f4d21e5ed183a6134ea109caa4b5fe43d50a762e8bb1d8376dcae3e"
+    },
+    "garments/navy-blue-panel-jersey": {
+      "path": "editorial/garments/athletic-catalogue-v1/navy-blue-panel-jersey-opaque.webp",
+      "sha256": "35ba5610f3b5b08be6ab2fcda3c0ca3a3427db6a9c053252b8fe80b2b10d54c3"
+    },
+    "garments/transparent/navy-blue-panel-jersey": {
+      "path": "editorial/garments/athletic-catalogue-v1/navy-blue-panel-jersey-transparent.webp",
+      "sha256": "9fd7cea57aaaa38b3e52d65aed7707b9cedc66718539f9fc628e53785f4f9449"
+    },
+    "garments/outlined/navy-blue-panel-jersey": {
+      "path": "editorial/garments/athletic-catalogue-v1/navy-blue-panel-jersey-outlined.webp",
+      "sha256": "42401684dfcb5365857f35295400395673d535a4468b37cd6d318aac5e772d65"
+    },
+    "garments/turquoise-navy-jersey": {
+      "path": "editorial/garments/athletic-catalogue-v1/turquoise-navy-jersey-opaque.webp",
+      "sha256": "d93131e6175fdb050cf362ff3dcd4a0540de52e38389b74c102458d564d08a07"
+    },
+    "garments/transparent/turquoise-navy-jersey": {
+      "path": "editorial/garments/athletic-catalogue-v1/turquoise-navy-jersey-transparent.webp",
+      "sha256": "0692cc96fb727a7359d8275af87bd353a69402d1f0882eee69bb537efb51b163"
+    },
+    "garments/outlined/turquoise-navy-jersey": {
+      "path": "editorial/garments/athletic-catalogue-v1/turquoise-navy-jersey-outlined.webp",
+      "sha256": "1f6f3da27a05a6c601d8fe171830a6ff7c8f720245a4bd235bb43f2588ee74c8"
+    },
+    "garments/black-cuffed-athletic-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-cuffed-athletic-joggers-opaque.webp",
+      "sha256": "a8dc51c0e21191bf9ff44b2241521fdb1e51a7abb6fec9fe9b79ab3ec7d3d007"
+    },
+    "garments/transparent/black-cuffed-athletic-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-cuffed-athletic-joggers-transparent.webp",
+      "sha256": "71ee22a550691af8fa543b061a8e06a4a78e8598eeb874dbb3a9929882378263"
+    },
+    "garments/outlined/black-cuffed-athletic-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-cuffed-athletic-joggers-outlined.webp",
+      "sha256": "dc70ba6035213a8305bfda871d0b1d553d358bedcd8f4b0b61a945728249ba5c"
+    },
+    "garments/black-active-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-active-joggers-opaque.webp",
+      "sha256": "236ca417e15fbcd08641074e8bef870cde4825f8d1d392b72df0baabf2120221"
+    },
+    "garments/transparent/black-active-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-active-joggers-transparent.webp",
+      "sha256": "4c510a00927ffc6787334e891dc99ce1c1ab653e36c27d3a33413ab565a52ce6"
+    },
+    "garments/outlined/black-active-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-active-joggers-outlined.webp",
+      "sha256": "6a53fd3cfade3796b70761b779c8161cc0c98d443eae736107a5b57626eb72d2"
+    },
+    "garments/black-lounge-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-lounge-joggers-opaque.webp",
+      "sha256": "9989b87c037af61648eb04eb57807fcb5326f1557b4d10494427879a06793f2d"
+    },
+    "garments/transparent/black-lounge-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-lounge-joggers-transparent.webp",
+      "sha256": "cd395e22640d3b9065a3b25373e65a254e0ec9f76ece7a7393baee5508514dbb"
+    },
+    "garments/outlined/black-lounge-joggers": {
+      "path": "editorial/garments/athletic-catalogue-v1/black-lounge-joggers-outlined.webp",
+      "sha256": "1c147f96229af5ec5d6a8e313908b53d54f2ae398f3f2872bc71082c08feb5b7"
+    },
+    "garments/black-paisley-athletic-joggers": {
+      "path": "editorial/garments/paisley-athletic-joggers-v1/black-paisley-athletic-joggers-opaque.webp",
+      "sha256": "1eb304530465b0b00962dbd6c01948f27d567bf886796b6ff202406932bc4bc2"
+    },
+    "garments/transparent/black-paisley-athletic-joggers": {
+      "path": "editorial/garments/paisley-athletic-joggers-v1/black-paisley-athletic-joggers-transparent.webp",
+      "sha256": "51df6a000ab5c08e480088f43f57e65097a67f8f13b68c86f11eb2bf78e50d52"
+    },
+    "garments/outlined/black-paisley-athletic-joggers": {
+      "path": "editorial/garments/paisley-athletic-joggers-v1/black-paisley-athletic-joggers-outlined.webp",
+      "sha256": "86eb718348ae7474210eceb421f751204f9c2e9ea55a915bfd97e1969bb58ba7"
+    },
+    "garments/red-adidas-three-stripe-athletic-jersey": {
+      "path": "editorial/garments/red-adidas-three-stripe-jersey-v1/red-adidas-three-stripe-athletic-jersey-opaque.webp",
+      "sha256": "7b9f139f6f941201660a154bceabf6daca061c7e3426d7219c70b19525708161"
+    },
+    "garments/transparent/red-adidas-three-stripe-athletic-jersey": {
+      "path": "editorial/garments/red-adidas-three-stripe-jersey-v1/red-adidas-three-stripe-athletic-jersey-transparent.webp",
+      "sha256": "2f100380c3a7276512051244919b6fdf5059930c75746bb35d74191d1a05ebb3"
+    },
+    "garments/outlined/red-adidas-three-stripe-athletic-jersey": {
+      "path": "editorial/garments/red-adidas-three-stripe-jersey-v1/red-adidas-three-stripe-athletic-jersey-outlined.webp",
+      "sha256": "152d997a84f59581752c8baed74503a45dea3fe141f7628a778aed42e8a73a4d"
+    },
+    "garments/orange-adidas-training-jersey": {
+      "path": "editorial/garments/orange-adidas-training-jersey-v1/orange-adidas-training-jersey-opaque.webp",
+      "sha256": "3f268a6f7db50108519d04e427d3a1762a9d1a2562e0eaf5a1938eb08f0372dc"
+    },
+    "garments/transparent/orange-adidas-training-jersey": {
+      "path": "editorial/garments/orange-adidas-training-jersey-v1/orange-adidas-training-jersey-transparent.webp",
+      "sha256": "f075c35e11a502441036d3e7f36ca27e1dd7517d511632129fd217538aebc9d0"
+    },
+    "garments/outlined/orange-adidas-training-jersey": {
+      "path": "editorial/garments/orange-adidas-training-jersey-v1/orange-adidas-training-jersey-outlined.webp",
+      "sha256": "d23f4ea1af1e865a4c0b3bd705d32920c76087c23158a8e3a6a2af75d57976c6"
     }
   },
   "receipts": [

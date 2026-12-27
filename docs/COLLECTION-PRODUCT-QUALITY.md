@@ -159,6 +159,30 @@ or recolouring its markings. The clean matte leaves both underarm notches
 open, even where the sleeve prints reach the silhouette. The cutout keeps
 the pictured neck label as image detail, not as confirmed inventory sizing.
 
+For TODO209, the separate red cotton jersey uses the supplied front. The
+white chest print and fabric inside the matte are unchanged. Only the
+fractional edge is cleaned; the background, captions and underarm shadows
+are excluded.
+
+For TODO207, the first catalogue cutouts passed the pixel gate but failed
+visual review for distracting incidental creases. The revised products
+reduce local wrinkle contrast in the same source fabric while leaving
+panel and print geometry, marks, seams, cuffs and open leg gaps intact.
+Shadows along sewn joins and gathers are retained when they show the
+construction. The larger second sheet supplies the same three joggers.
+
+For TODO210, the paisley-stripe joggers keep the visible fabric, drawcord
+and both side stripes. Same-photo fabric completes only the shirt-hidden
+top edge. The traced visible hems do not imply that shoe-covered fabric
+or a different view was recovered.
+
+For TODO211 and TODO212, use the three-stripe and training tees' distinct
+front references. The red silhouette closes around both sets of pale sleeve
+stripes. The orange reference has short bars on one sleeve only. In both
+products the interiors remain native-scale; only the edges are matted.
+Neither the blank neck label nor the training-tee caption supplies size
+or fibre evidence.
+
 The gate resolves the app's actual public Collection URLs and checks the
 current manifest, cache token, local source bytes and (during publication)
 built bytes. Newly reviewed assets must be single PNG/WebP rasters with true

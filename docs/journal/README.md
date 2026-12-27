@@ -1,10 +1,16 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - Another red tee was not another copy
+
+The red three-stripe and orange training tees became distinct from the
+first red Adidas jersey. An extra plain White crew pair changed only the
+count and its badge. See `vdc-three-adidas-jerseys`.
+
 ## 27 December 2026 - The labels on the sheet did not choose the shelf
 
-Four shorts went in Others. The quarter-zips, Bewakoof joggers and neon
-jersey went in Athletic without becoming outfit choices. See
-`vdc-sportswear-not-styling`.
+The owner assigned the shorts to Others and the jerseys and joggers to
+Athletic. The larger jogger sheet improved the product reference, not the
+quantity. See `vdc-sportswear-not-styling`.
 
 ## 27 December 2026 - Four photos, one wrist wrap
 

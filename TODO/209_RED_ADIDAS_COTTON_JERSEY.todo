@@ -1,0 +1,19 @@
+# Add the red Adidas cotton jersey to Athletic
+
+Status: DONE
+Milestone: One red Adidas cotton jersey card in Athletic > Short-sleeve tops.
+Dependencies: The supplied front reference and the inventory-only Athletic product gate.
+Purpose: Record the owner's cotton jersey without adding mix-and-match styling or inferring its size or price.
+Tasks:
+- [x] Add one owned record under Athletic and attribute cotton to the owner.
+- [x] Integrate the reviewed garment-only sticker and its exact source receipt.
+- [x] Verify the regular localhost card and its exact asset.
+Acceptance criteria:
+- One card appears under Athletic > Short-sleeve tops, with no count badge, outfit preview or styling option.
+- The sticker retains the bright red fabric and the existing white chest print. The background, underarm shadows and caption stay out.
+- No price, link, size or exact fibre blend is inferred.
+Completion evidence: Three exact 1080 x 1440 editions match the reviewed product and unchanged supplied reference. The raster gate and native/card review confirm the original print; compiled Edge and regular localhost checks verified the card at both widths with its exact outline bytes.
+Completion log:
+- 2026-12-27 - The owner supplied a red short-sleeve Adidas reference, described the garment as cotton, and placed it in Athletic.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/207

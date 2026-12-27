@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v278-athletic-sportswear-inventory",
+  "edition": "v279-athletic-jerseys-and-white-crew",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T09:03:41.021+05:30",
+  "cutoff": "2026-12-27T09:56:26.585+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -25,9 +25,34 @@
       "description": "Independent brown and blue jogger records and their place in Athletic rather than styling Bottoms."
     },
     {
+      "id": "owned-athletic-six-piece-sheet",
+      "path": "TODO/207_SIX_ATHLETIC_GARMENTS.todo",
+      "description": "Three tops and three joggers, with the larger repeat sheet used for detail rather than quantity."
+    },
+    {
       "id": "owned-neon-athletic-jersey",
       "path": "TODO/208_NEON_GREEN_ATHLETIC_JERSEY.todo",
       "description": "The separately supplied neon green jersey and its unknown owned size."
+    },
+    {
+      "id": "owned-red-adidas-cotton-jersey",
+      "path": "TODO/209_RED_ADIDAS_COTTON_JERSEY.todo",
+      "description": "The separately requested red Adidas cotton jersey and the owner's Athletic category choice."
+    },
+    {
+      "id": "owned-paisley-athletic-joggers",
+      "path": "TODO/210_BLACK_PAISLEY_ATHLETIC_JOGGERS.todo",
+      "description": "One separate black jogger design with patterned stripes, explicitly assigned to Athletic."
+    },
+    {
+      "id": "owned-red-adidas-three-stripe-jersey",
+      "path": "TODO/211_RED_ADIDAS_THREE_STRIPE_JERSEY.todo",
+      "description": "The separate red Adidas tee with stripes on both sleeves and a small chest mark."
+    },
+    {
+      "id": "owned-orange-adidas-training-jersey",
+      "path": "TODO/212_ORANGE_ADIDAS_TRAINING_JERSEY.todo",
+      "description": "The orange raglan training tee, its one-sided sleeve marks and reviewed product edges."
     },
     {
       "id": "owned-athletic-training-gear",
@@ -1351,6 +1376,21 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "owned-red-adidas-three-stripe-jersey",
+      "locator": "Distinct red design and preserved white shoulder stripes",
+      "entryIds": ["vdc-three-adidas-jerseys"]
+    },
+    {
+      "sourceId": "owned-orange-adidas-training-jersey",
+      "locator": "Distinct orange design and one-sided sleeve marks",
+      "entryIds": ["vdc-three-adidas-jerseys"]
+    },
+    {
+      "sourceId": "owned-crew-sock-pairs",
+      "locator": "Owner's extra plain White crew pair, keeping its existing thumbnail",
+      "entryIds": ["vdc-three-adidas-jerseys"]
+    },
     {
       "sourceId": "kurta-panel-products",
       "locator": "TODO188 local paired reference and exact Collection product review",
@@ -3414,21 +3454,43 @@
   ],
   "entries": [
     {
-      "id": "vdc-sportswear-not-styling",
-      "when": "2026-12-27T09:03:41.021+05:30",
-      "heading": "The labels on the sheet did not choose the shelf",
+      "id": "vdc-three-adidas-jerseys",
+      "when": "2026-12-27T09:56:26.585+05:30",
+      "heading": "Another red tee was not another copy",
       "paragraphs": [
-        "One of the four new shorts was labelled athletic, but the owner filed all four in Others. The quarter-zips and Bewakoof joggers really did go in Athletic. Those joggers were still not substitutes for the brown cargo joggers already used in outfits. Parts hidden by hands or footwear in the references needed small same-photo repairs before the standalone silhouettes could be reviewed.",
-        "The neon green jersey brought a different edge problem. The black and multicolour sleeve ink reached the outline, so the background could not be separated using the lime fabric alone. The finished cutout keeps the source print and clear underarms. The pictured neck label is image detail, not evidence that the owner's garment has that size."
+        "The first red Adidas jersey had a large chest print, and the owner described it as cotton. The next red tee had a small chest mark and white stripes that ran all the way from the shoulders to the sleeve hems. The orange training tee had short bars on one sleeve only. Treating them as colour swaps would have erased those differences and transferred a fabric claim the owner had made about only one garment.",
+        "For the striped red tee, a mask that followed red cloth but opened holes in the white areas would have lost the very feature that made it a separate record. The cutout follows the closed silhouette and keeps the white material inside it. The review also checked what did not belong: the source caption, background and shadow. The orange shirt kept its asymmetry rather than gaining stripes on the other sleeve.",
+        "The plain White crew socks went the other way. The owner counted another pair of the same design, so the existing card kept its two-sock photograph and gained a badge of two. This difference between a new design and a new copy is what lets the shelf grow without polluting the outfit catalogue."
       ],
       "evidence": [
-        {"sourceId": "owned-additional-others-shorts", "locator": "Owner's clarification that all four designs are in Others"},
-        {"sourceId": "owned-athletic-quarter-zips", "locator": "Separate product panels and Athletic subtype"},
-        {"sourceId": "owned-bewakoof-athletic-joggers", "locator": "Distinct cargo-pocket constructions and provenance of reconstructed edges"},
-        {"sourceId": "owned-neon-athletic-jersey", "locator": "Exact printed cutout with owned size left unknown"}
+        {"sourceId": "owned-red-adidas-cotton-jersey", "locator": "Original chest print and owner-supplied cotton description"},
+        {"sourceId": "owned-red-adidas-three-stripe-jersey", "locator": "Native and card review of both sets of sleeve stripes"},
+        {"sourceId": "owned-orange-adidas-training-jersey", "locator": "Native and card review of the orange raglan and its one-sided marks"},
+        {"sourceId": "owned-crew-sock-pairs", "locator": "One extra plain White crew pair, not a new design"}
       ],
       "capabilities": [
-        {"state": "verified", "text": "The exact garment-only product editions passed their light and dark visual reviews and were registered independently of the unreviewed drafts."}
+        {"state": "verified", "text": "The scoped census preserves 10,560 ordered active outfits and 10,570 including retired variants while recognizing the new Athletic products and the plain sock count change."}
+      ]
+    },
+    {
+      "id": "vdc-sportswear-not-styling",
+      "when": "2026-12-27T09:00:39.265+05:30",
+      "heading": "The labels on the sheet did not choose the shelf",
+      "paragraphs": [
+        "One of the four new shorts was labelled athletic, but the owner filed all four in Others. The quarter-zips, Bewakoof joggers, and the later sportswear sheets really did go in Athletic. Even then, those joggers were not substitutes for the brown cargo joggers already used in outfits.",
+        "The second sheet of black joggers mattered because it showed their cuffs and pockets at a larger scale, not because it proved any extra copies. The single wide-leg pair with paisley side stripes was instead a genuinely separate design. The neon green and red Adidas jerseys brought their own front references. Their pictured neck labels could not set the size of the garment in the drawer; cotton came directly from the owner's description."
+      ],
+      "evidence": [
+        {"sourceId": "owned-additional-others-shorts", "locator": "Owner's clarification to place all four designs in Others"},
+        {"sourceId": "owned-athletic-quarter-zips", "locator": "Separate product panels and Athletic subtype"},
+        {"sourceId": "owned-bewakoof-athletic-joggers", "locator": "Distinct cargo-pocket constructions and existing styled trouser boundary"},
+        {"sourceId": "owned-athletic-six-piece-sheet", "locator": "Larger repeated jogger reference and six independent product records"},
+        {"sourceId": "owned-neon-athletic-jersey", "locator": "Separate owner request and unknown owned size"},
+        {"sourceId": "owned-red-adidas-cotton-jersey", "locator": "Owner's cotton description and Athletic placement"},
+        {"sourceId": "owned-paisley-athletic-joggers", "locator": "Separate owner request for the wide-leg patterned pair"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The staged inventory keeps all prior owned records and the exact ordered outfit keys unchanged."}
       ]
     },
     {

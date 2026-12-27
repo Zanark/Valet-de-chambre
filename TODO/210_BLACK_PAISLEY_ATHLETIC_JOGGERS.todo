@@ -1,0 +1,19 @@
+# Add the black paisley-stripe joggers to Athletic
+
+Status: DONE
+Milestone: One new black paisley-stripe jogger card under Athletic > Joggers.
+Dependencies: The supplied worn reference and the inventory-only Athletic product gate.
+Purpose: Record the separately owned joggers without bringing the reference model, shoes or other clothing into the inventory.
+Tasks:
+- [x] Add one new Athletic record, separate from the other black joggers.
+- [x] Integrate the reviewed garment-only sticker with precise source and repair provenance.
+- [x] Verify the exact card on the regular localhost.
+Acceptance criteria:
+- One product-only card under Athletic > Joggers, with no count badge, price or shopping link.
+- The sticker retains wide black legs, paisley side stripes, tipped drawcord and the visible hem construction, without the model or scenery.
+- No outfit choice, model preview, rating or Fashion Score is added. No size, material or hidden construction is inferred.
+Completion evidence: Three exact 600 x 800 editions and the outline review were registered. Only the shirt-obscured top edge was completed with adjacent source fabric; shoe-covered hems were not reconstructed. Built product, compiled Edge and localhost readback verified the separate Joggers card and outline bytes at desktop and phone widths.
+Completion log:
+- 2026-12-27 - The owner supplied a separate black wide-leg pair with patterned side stripes and explicitly placed it in Athletic.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/208

@@ -1,0 +1,20 @@
+# Add six short-sleeve tops and joggers to Athletic
+
+Status: DONE
+Milestone: Three short-sleeve tops and three joggers become six separate one-copy Athletic records.
+Dependencies: The two supplied reference sheets and the inventory-only Athletic product gate.
+Purpose: Record the six owned sportswear designs without adding new combinations or treating the larger jogger reference as three additional purchases.
+Tasks:
+- [x] Record the Black performance T-shirt, Navy & blue panel jersey, Turquoise & navy jersey, Black cuffed joggers, Black active joggers and Black lounge joggers once each.
+- [x] Integrate six reviewed cutouts, using the larger sheet for the three repeated jogger designs.
+- [x] Verify image routes, filters and inventory-only behavior on the regular preview.
+Acceptance criteria:
+- Three new cards appear in Athletic > Short-sleeve tops and three in Athletic > Joggers. The reference sheets do not create duplicate cards or quantity badges.
+- Each product keeps its distinguishing construction or trim without captions, backdrop or cast shadow. The raw reference sheets stay private.
+- No price, link, outfit choice, model preview, rating or Fashion Score is added.
+Completion evidence: The first cutouts passed pixel checks but not the visual pressing review. The revised 18 lossless editions with bounded same-photo wrinkle-contrast reduction passed native/card light/dark review, built-product checks, exact compiled Edge routes and localhost hash readback at desktop and phone widths. Raw references and failed drafts remain private.
+Completion log:
+- 2026-12-27 - Rejected the first set for distracting incidental wrinkles. The revisions preserved printed panel edges, original marks, seams, elastic gathers and open leg gaps.
+- 2026-12-27 - The owner supplied a six-product sheet and a larger view of the same three black joggers and explicitly placed the six designs in Athletic.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/205

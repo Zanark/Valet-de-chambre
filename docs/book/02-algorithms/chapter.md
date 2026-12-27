@@ -558,12 +558,27 @@ wrap are views of one item, not three or four new purchases. The product
 receipt explains what was visible, while the inventory records the count
 and does not guess any price. [S295]
 
-Garment descriptions do not choose the tab. The four additional shorts are
-in Others, even the design labelled athletic; the two Bewakoof joggers are
-in Athletic, not among styled cargo joggers. The quarter-zips and neon tee
-also stay in Athletic. Their type controls help you find them without
-introducing a recipe. A label shown in the neon jersey photo remains image
-detail unless the owner confirms the actual size. [S296, S297, S298, S300]
+The six-piece Athletic sheet came with a larger view of the same three
+black joggers. Choosing the clearer reference changes the pixels used for
+the product, not the number of records. The three joggers stay distinct
+through their cuffs, pocket trim and visible marks, while the short-sleeve
+tops share a browsing filter without becoming styling Tops. [S299]
+
+The neon and red Adidas jerseys use that same short-sleeve filter. In the
+product image a neck label is part of the photographed garment; in the
+inventory, a size stays unknown until confirmed. The red jersey's cotton
+description is recorded because the owner supplied it. [S300, S301]
+
+Not every red Adidas tee is that cotton jersey. The second red design has
+white stripes from both shoulders to the sleeve hems and a small chest
+mark. The orange training jersey has raglan seams and short bars on one
+sleeve only. Each is one separately owned card in the same Athletic filter.
+Neither borrows the cotton description or adds any styled keys. [S303, S304]
+
+Raising the plain White crew socks count from one pair to two changes
+the badge and the unknown-price total, not the image or design count.
+The plain white card and both Jockey cards now share a count of two;
+the quantity sort keeps their Collection order inside that tie. [S305]
 
 The Collection builder introduces a different question: can **all** the
 chosen garments be represented by an existing owned catalogue composition?

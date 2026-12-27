@@ -3688,6 +3688,208 @@
       "height": 1440,
       "source": "../neon-athletic-jersey-v1/neon-green-athletic-jersey-opaque.webp",
       "sourceSHA256": "2f34c81c227d313832900ec169189eb65b7ab9caba81d179921e590074b23ea5"
+    },
+    {
+      "id": "red-adidas-cotton-athletic-jersey",
+      "revision": "red-cotton-athletic-jersey-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied front garment reference",
+        "sha256": "a9ca6fe3fe48fee5e918be7a1495090e106df7d2ca8939cc5cd29f9ec5ec5a2f",
+        "width": 1145,
+        "height": 1374
+      },
+      "method": "Local native-scale extraction with edge-only decontamination. Bright red cotton appearance, crew collar, sleeves, hems and original white chest print are retained; the jersey interior is not recoloured, resampled, repainted or redrawn. Lossless WebP in neutral opaque, true-alpha and shadow-free white sticker editions.",
+      "limits": "Cotton and Athletic are owner-described. This reference does not establish owned size, fit, exact dye, fibre verification or a back view. The white rim is a display treatment, not piping.",
+      "path": "../red-cotton-athletic-jersey-v1/red-adidas-cotton-athletic-jersey-outlined.webp",
+      "sha256": "3bc85ac7328d5267b2a3a39e6caf680a21d70f29bc503f8adcc2d288a5da9eba",
+      "width": 1080,
+      "height": 1440,
+      "source": "../red-cotton-athletic-jersey-v1/red-adidas-cotton-athletic-jersey-opaque.webp",
+      "sourceSHA256": "812273632d0301f98038f7c07a953c3f0e60b29fa2dc4cde7cb2e96bd470aad5"
+    },
+    {
+      "id": "black-performance-tee",
+      "revision": "athletic-catalogue-v1",
+      "layout": "single front flat lay",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied private product sheet",
+        "sha256": "0abb216ea72b94842bd60923871b19649c40c23bf1babe5b7acac449732a5673",
+        "width": 1344,
+        "height": 756,
+        "panel": "top row, left"
+      },
+      "method": "Same-photo cutout with a controlled local wrinkle-contrast reduction. Adjustments were confined to the intact garment pixels within selected fabric fields; silhouettes, panel and print geometry, stitched details and marks were not redrawn. Reduced the free diagonal torso creases and lower front wrinkles.",
+      "limits": "Faint fabric shading remains at native scale; the small inner label is limited by the source resolution. Single supplied front view; no missing feature or new detail reconstructed.",
+      "path": "../athletic-catalogue-v1/black-performance-tee-outlined.webp",
+      "sha256": "61230fcf4f4d21e5ed183a6134ea109caa4b5fe43d50a762e8bb1d8376dcae3e",
+      "width": 600,
+      "height": 800,
+      "source": "../athletic-catalogue-v1/black-performance-tee-opaque.webp",
+      "sourceSHA256": "d7ebc75146be8a67274d8366a24b3d008cbb7338f3f52d562002c028a2e94b1a"
+    },
+    {
+      "id": "navy-blue-panel-jersey",
+      "revision": "athletic-catalogue-v1",
+      "layout": "single front flat lay",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied private product sheet",
+        "sha256": "0abb216ea72b94842bd60923871b19649c40c23bf1babe5b7acac449732a5673",
+        "width": 1344,
+        "height": 756,
+        "panel": "top row, center"
+      },
+      "method": "Same-photo cutout with a controlled local wrinkle-contrast reduction. Adjustments were confined to the intact garment pixels within selected fabric fields; silhouettes, panel and print geometry, stitched details and marks were not redrawn. Reduced isolated wrinkles in the navy torso and light-blue side/sleeve fabric, with separate panel masks.",
+      "limits": "Faint lower-panel tone variation and the original low-resolution collar edge remain; print boundaries and mark were not reconstructed. Single supplied front view; no missing feature or new detail reconstructed.",
+      "path": "../athletic-catalogue-v1/navy-blue-panel-jersey-outlined.webp",
+      "sha256": "42401684dfcb5365857f35295400395673d535a4468b37cd6d318aac5e772d65",
+      "width": 600,
+      "height": 800,
+      "source": "../athletic-catalogue-v1/navy-blue-panel-jersey-opaque.webp",
+      "sourceSHA256": "35ba5610f3b5b08be6ab2fcda3c0ca3a3427db6a9c053252b8fe80b2b10d54c3"
+    },
+    {
+      "id": "turquoise-navy-jersey",
+      "revision": "athletic-catalogue-v1",
+      "layout": "single front flat lay",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied private product sheet",
+        "sha256": "0abb216ea72b94842bd60923871b19649c40c23bf1babe5b7acac449732a5673",
+        "width": 1344,
+        "height": 756,
+        "panel": "top row, right"
+      },
+      "method": "Same-photo cutout with a controlled local wrinkle-contrast reduction. Adjustments were confined to the intact garment pixels within selected fabric fields; silhouettes, panel and print geometry, stitched details and marks were not redrawn. Reduced the center and lower-left crease shadows and their localized blue colour cast using the surrounding turquoise fabric in the same image.",
+      "limits": "A soft trace of the original lower-left tone remains at 1:1; no new fabric detail or missing view was inferred. Single supplied front view; no missing feature or new detail reconstructed.",
+      "path": "../athletic-catalogue-v1/turquoise-navy-jersey-outlined.webp",
+      "sha256": "1f6f3da27a05a6c601d8fe171830a6ff7c8f720245a4bd235bb43f2588ee74c8",
+      "width": 600,
+      "height": 800,
+      "source": "../athletic-catalogue-v1/turquoise-navy-jersey-opaque.webp",
+      "sourceSHA256": "d93131e6175fdb050cf362ff3dcd4a0540de52e38389b74c102458d564d08a07"
+    },
+    {
+      "id": "black-cuffed-athletic-joggers",
+      "revision": "athletic-catalogue-v1",
+      "layout": "single front flat lay",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied private product sheet",
+        "sha256": "03f92f3ce00dbc417b34df1692d89b96b9c64781f1586f0a10211c02d09b0c85",
+        "width": 1344,
+        "height": 756,
+        "panel": "dedicated sheet, left"
+      },
+      "method": "Same-photo cutout with a controlled local wrinkle-contrast reduction. Adjustments were confined to the intact garment pixels within selected fabric fields; silhouettes, panel and print geometry, stitched details and marks were not redrawn. Reduced freestanding thigh and lower-leg wrinkles.",
+      "limits": "The very top of the original leg gap is shadowed, so its original edge remains an approximation; the pressing pass did not change it. Single supplied front view; no missing feature or new detail reconstructed.",
+      "path": "../athletic-catalogue-v1/black-cuffed-athletic-joggers-outlined.webp",
+      "sha256": "dc70ba6035213a8305bfda871d0b1d553d358bedcd8f4b0b61a945728249ba5c",
+      "width": 600,
+      "height": 800,
+      "source": "../athletic-catalogue-v1/black-cuffed-athletic-joggers-opaque.webp",
+      "sourceSHA256": "a8dc51c0e21191bf9ff44b2241521fdb1e51a7abb6fec9fe9b79ab3ec7d3d007"
+    },
+    {
+      "id": "black-active-joggers",
+      "revision": "athletic-catalogue-v1",
+      "layout": "single front flat lay",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied private product sheet",
+        "sha256": "03f92f3ce00dbc417b34df1692d89b96b9c64781f1586f0a10211c02d09b0c85",
+        "width": 1344,
+        "height": 756,
+        "panel": "dedicated sheet, center"
+      },
+      "method": "Same-photo cutout with a controlled local wrinkle-contrast reduction. Adjustments were confined to the intact garment pixels within selected fabric fields; silhouettes, panel and print geometry, stitched details and marks were not redrawn. Reduced scattered thigh and knee wrinkles and small free ripples near the upper legs.",
+      "limits": "Black fabric still shows shallow tonal variation at 1:1. The source script was not recreated or typeset. Single supplied front view; no missing feature or new detail reconstructed.",
+      "path": "../athletic-catalogue-v1/black-active-joggers-outlined.webp",
+      "sha256": "6a53fd3cfade3796b70761b779c8161cc0c98d443eae736107a5b57626eb72d2",
+      "width": 600,
+      "height": 800,
+      "source": "../athletic-catalogue-v1/black-active-joggers-opaque.webp",
+      "sourceSHA256": "236ca417e15fbcd08641074e8bef870cde4825f8d1d392b72df0baabf2120221"
+    },
+    {
+      "id": "black-lounge-joggers",
+      "revision": "athletic-catalogue-v1",
+      "layout": "single front flat lay",
+      "picturedQuantity": 1,
+      "inputReference": {
+        "kind": "Owner-supplied private product sheet",
+        "sha256": "03f92f3ce00dbc417b34df1692d89b96b9c64781f1586f0a10211c02d09b0c85",
+        "width": 1344,
+        "height": 756,
+        "panel": "dedicated sheet, right"
+      },
+      "method": "Same-photo cutout with a controlled local wrinkle-contrast reduction. Adjustments were confined to the intact garment pixels within selected fabric fields; silhouettes, panel and print geometry, stitched details and marks were not redrawn. Reduced the noticeable thigh and knee wrinkles without altering the low-contrast cloth surface elsewhere.",
+      "limits": "The source lighting compresses some black thread detail; faint residual knee shading remains but no large free-standing crease dominates the card or native flat lay. Single supplied front view; no missing feature or new detail reconstructed.",
+      "path": "../athletic-catalogue-v1/black-lounge-joggers-outlined.webp",
+      "sha256": "1c147f96229af5ec5d6a8e313908b53d54f2ae398f3f2872bc71082c08feb5b7",
+      "width": 600,
+      "height": 800,
+      "source": "../athletic-catalogue-v1/black-lounge-joggers-opaque.webp",
+      "sourceSHA256": "9989b87c037af61648eb04eb57807fcb5326f1557b4d10494427879a06793f2d"
+    },
+    {
+      "id": "black-paisley-athletic-joggers",
+      "revision": "paisley-athletic-joggers-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Supplied worn front photograph, kept private; processed locally without generation",
+        "sha256": "86d38a7b42136c1616c28616cb59d24c847dad20a2fd0d5c0989f3c4d21c4724",
+        "width": 204,
+        "height": 566
+      },
+      "method": "One local photographic cutout, uniform resampling, restrained tonal cleanup on the plain leg fronts, and rounded white contour beneath the unchanged opaque fabric pixels. All three editions are lossless WebP.",
+      "limits": "Retains the visible wide black legs, tonal paisley side stripes, tipped drawcord and worn open hems. Only the shirt-obscured top edge is extended with adjacent cloth, by at most 9.9 source pixels; wrist and shoe contact edges are traced conservatively. No hidden waistband construction, back or shoe-covered hem fabric was recovered. Resizing does not add detail, and size, fibre and fit remain unknown.",
+      "path": "../paisley-athletic-joggers-v1/black-paisley-athletic-joggers-outlined.webp",
+      "sha256": "86eb718348ae7474210eceb421f751204f9c2e9ea55a915bfd97e1969bb58ba7",
+      "width": 600,
+      "height": 800,
+      "source": "../paisley-athletic-joggers-v1/black-paisley-athletic-joggers-transparent.webp",
+      "sourceSHA256": "51df6a000ab5c08e480088f43f57e65097a67f8f13b68c86f11eb2bf78e50d52"
+    },
+    {
+      "id": "red-adidas-three-stripe-athletic-jersey",
+      "revision": "red-adidas-three-stripe-jersey-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied front garment reference",
+        "sha256": "5b181796daf79e2aa4e80bb166dfcadd3e9f946dfe0d9c2f1720b580ab3073e3",
+        "width": 1024,
+        "height": 1536
+      },
+      "method": "Local native-scale extraction with edge-only decontamination. The closed silhouette protects the white shoulder and sleeve stripes, chest mark and neck tag. The original pressed fabric, markings, seams and hem are retained with no interior recolouring or redrawing. Uniform opaque, true-alpha and shadow-free white sticker editions.",
+      "limits": "The supplied front image distinguishes this striped design from the separately owned red cotton jersey. Size, fibre, fit and back construction are unconfirmed. The white rim is a display treatment, not piping.",
+      "path": "../red-adidas-three-stripe-jersey-v1/red-adidas-three-stripe-athletic-jersey-outlined.webp",
+      "sha256": "152d997a84f59581752c8baed74503a45dea3fe141f7628a778aed42e8a73a4d",
+      "width": 960,
+      "height": 1280,
+      "source": "../red-adidas-three-stripe-jersey-v1/red-adidas-three-stripe-athletic-jersey-opaque.webp",
+      "sourceSHA256": "7b9f139f6f941201660a154bceabf6daca061c7e3426d7219c70b19525708161"
+    },
+    {
+      "id": "orange-adidas-training-jersey",
+      "revision": "orange-adidas-training-jersey-v1",
+      "layout": "front-only",
+      "inputReference": {
+        "kind": "Owner-supplied front garment reference",
+        "sha256": "8f5e217686b61a3ae96cb255558929deef5c7d5a9c823060a3a191a80123a478",
+        "width": 1024,
+        "height": 1536
+      },
+      "method": "Local 1:1 raster extraction of the supplied orange Adidas Training Tee front, with an edge-only alpha matte and decontamination. The crew neckline, raglan seams, white chest logo, three short white bars on the image-left sleeve only, original pressed fabric and stitched hem are retained. The source backdrop, printed caption and cast shadow are excluded. The opaque edition uses a uniform warm-neutral fill; the alpha and smoothed white sticker editions are shadow-free. All editions are lossless WebP.",
+      "limits": "Reference rendition, not an independently verified photograph or fit. The front identifies this distinct orange design, not either red jersey. Size, fibre, fit and back construction are unconfirmed. The white rim is a display treatment, not garment trim.",
+      "path": "../orange-adidas-training-jersey-v1/orange-adidas-training-jersey-outlined.webp",
+      "sha256": "d23f4ea1af1e865a4c0b3bd705d32920c76087c23158a8e3a6a2af75d57976c6",
+      "width": 1020,
+      "height": 1360,
+      "source": "../orange-adidas-training-jersey-v1/orange-adidas-training-jersey-opaque.webp",
+      "sourceSHA256": "3f268a6f7db50108519d04e427d3a1762a9d1a2562e0eaf5a1938eb08f0372dc"
     }
   ],
   "review": {
@@ -4449,6 +4651,76 @@
       "sha256": "2f34c81c227d313832900ec169189eb65b7ab9caba81d179921e590074b23ea5",
       "width": 1080,
       "height": 1440,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../red-cotton-athletic-jersey-v1/red-adidas-cotton-athletic-jersey-opaque.webp",
+      "sha256": "812273632d0301f98038f7c07a953c3f0e60b29fa2dc4cde7cb2e96bd470aad5",
+      "width": 1080,
+      "height": 1440,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../athletic-catalogue-v1/black-performance-tee-opaque.webp",
+      "sha256": "d7ebc75146be8a67274d8366a24b3d008cbb7338f3f52d562002c028a2e94b1a",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../athletic-catalogue-v1/navy-blue-panel-jersey-opaque.webp",
+      "sha256": "35ba5610f3b5b08be6ab2fcda3c0ca3a3427db6a9c053252b8fe80b2b10d54c3",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../athletic-catalogue-v1/turquoise-navy-jersey-opaque.webp",
+      "sha256": "d93131e6175fdb050cf362ff3dcd4a0540de52e38389b74c102458d564d08a07",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../athletic-catalogue-v1/black-cuffed-athletic-joggers-opaque.webp",
+      "sha256": "a8dc51c0e21191bf9ff44b2241521fdb1e51a7abb6fec9fe9b79ab3ec7d3d007",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../athletic-catalogue-v1/black-active-joggers-opaque.webp",
+      "sha256": "236ca417e15fbcd08641074e8bef870cde4825f8d1d392b72df0baabf2120221",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../athletic-catalogue-v1/black-lounge-joggers-opaque.webp",
+      "sha256": "9989b87c037af61648eb04eb57807fcb5326f1557b4d10494427879a06793f2d",
+      "width": 600,
+      "height": 800,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../paisley-athletic-joggers-v1/black-paisley-athletic-joggers-transparent.webp",
+      "sha256": "51df6a000ab5c08e480088f43f57e65097a67f8f13b68c86f11eb2bf78e50d52",
+      "width": 600,
+      "height": 800,
+      "method": "Traced front cutout with a conservative shirt-obscured top-edge completion from adjacent cloth in the same photo."
+    },
+    {
+      "path": "../red-adidas-three-stripe-jersey-v1/red-adidas-three-stripe-athletic-jersey-opaque.webp",
+      "sha256": "7b9f139f6f941201660a154bceabf6daca061c7e3426d7219c70b19525708161",
+      "width": 960,
+      "height": 1280,
+      "method": "Native generated garment-only photographic reference; not the actual owned garment"
+    },
+    {
+      "path": "../orange-adidas-training-jersey-v1/orange-adidas-training-jersey-opaque.webp",
+      "sha256": "3f268a6f7db50108519d04e427d3a1762a9d1a2562e0eaf5a1938eb08f0372dc",
+      "width": 1020,
+      "height": 1360,
       "method": "Native generated garment-only photographic reference; not the actual owned garment"
     }
   ],
