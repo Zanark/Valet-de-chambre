@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import style from '../src/mandarin-style.json' with { type: 'json' };
 import oliveColour from '../src/olive-mandarin-colour.json' with { type: 'json' };
 import type { Garment } from '../src/wardrobe';
@@ -229,26 +229,36 @@ describe('Action-installed mandarin construction', () => {
     expect(loadPreferences({ getItem: () => JSON.stringify(preferences) }).saved[0].id).toBe(key);
   });
 
-  it('exports the same exact outfit, saved rating, assessment and held recommendation independently', async () => {
-    await installMockEntries();
-    const domain = await import('../src/wardrobe');
-    const { fashionDirections, fashionOutfit } = await import('../src/fashion');
-    const { initialLife } = await import('../src/life');
-    const { preferenceExport } = await import('../src/preferences-export');
-    const { initialPreferences } = await import('../src/storage');
-    const selected = fashionDirections.find(direction => direction.id === style.styleId)!;
-    const variant = selected.variants.find(variant => variant.id === 'mandarin-carpenter-jeans')!;
-    const look = fashionOutfit(variant, false, 'charcoal', 'reddish-brown-carpenter-jeans', 'black-mandarin-collar-shirt');
-    const key = domain.outfitKey(look);
-    const state = initialLife();
-    state.ratings[key] = 4;
-    state.photos[key] = 'data:image/png;base64,test';
-    const preferences = { ...initialPreferences(), outfit: { ...look, tuck: 'untucked' as const }, saved: [{ ...look, id: key }] };
-    const exported = preferenceExport({ preferences, privateData: state, session: {}, storageWarnings: [] });
-    const choice = exported.outfitChoices.find(choice => choice.key === key)!;
-    expect(choice.template?.style).toBe('mandarin-button-through');
-    expect(choice.fashionAssessment?.edition).toBe('test-mandarin-only');
-    expect(choice.personalRating).toBe(4);
-    expect(choice.recommendation.rank).toBe(0);
+  describe('private handoff', () => {
+    async function loadFixture() {
+      await installMockEntries();
+      const { outfitKey } = await import('../src/wardrobe');
+      const { fashionDirections, fashionOutfit } = await import('../src/fashion');
+      const { initialLife } = await import('../src/life');
+      const { preferenceExport } = await import('../src/preferences-export');
+      const { initialPreferences } = await import('../src/storage');
+      return { outfitKey, fashionDirections, fashionOutfit, initialLife, preferenceExport, initialPreferences };
+    }
+
+    let fixture: Awaited<ReturnType<typeof loadFixture>>;
+    beforeAll(async () => { fixture = await loadFixture(); });
+
+    it('exports the same exact outfit, saved rating, assessment and held recommendation independently', () => {
+      const { outfitKey, fashionDirections, fashionOutfit, initialLife, preferenceExport, initialPreferences } = fixture;
+      const selected = fashionDirections.find(direction => direction.id === style.styleId)!;
+      const variant = selected.variants.find(variant => variant.id === 'mandarin-carpenter-jeans')!;
+      const look = fashionOutfit(variant, false, 'charcoal', 'reddish-brown-carpenter-jeans', 'black-mandarin-collar-shirt');
+      const key = outfitKey(look);
+      const state = initialLife();
+      state.ratings[key] = 4;
+      state.photos[key] = 'data:image/png;base64,test';
+      const preferences = { ...initialPreferences(), outfit: { ...look, tuck: 'untucked' as const }, saved: [{ ...look, id: key }] };
+      const exported = preferenceExport({ preferences, privateData: state, session: {}, storageWarnings: [] });
+      const choice = exported.outfitChoices.find(choice => choice.key === key)!;
+      expect(choice.template?.style).toBe('mandarin-button-through');
+      expect(choice.fashionAssessment?.edition).toBe('test-mandarin-only');
+      expect(choice.personalRating).toBe(4);
+      expect(choice.recommendation.rank).toBe(0);
+    });
   });
 });

@@ -2636,7 +2636,7 @@ describe('Copilot-authored fashion reviews', () => {
         ? !onboardedEntries.some(entry => Object.hasOwn(entry.compositions, outfitKey(look)))
         : (look.bottomId === brownStraightJeansId && !currentTee && !outfitGarmentIds(look).some(id => graphicTeeReferenceOnlyIds.has(id)))
           || actionPending.has(outfitKey(look))
-          || (!currentTee && Boolean(solidOversizedTeeIn(look))) || look.outerId === oliveRibbedShacketId
+          || (!currentTee && (Boolean(solidOversizedTeeIn(look)) || look.outerId === oliveRibbedShacketId))
           || Boolean(poloProductFor(look.topId)) || isTraditionalTop(look.topId);
       const review = deferred ? fashionReviewIfAvailable(look) : fashionReview(look);
       if (deferred) {

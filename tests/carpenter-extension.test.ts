@@ -13,6 +13,7 @@ import { boardForOutfit } from '../src/outfit-boards';
 import { wardrobeInsights } from '../src/wardrobe-insights';
 import { graphicTeeEntries, graphicTeeProducts } from '../src/graphic-tees-data';
 import { graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
+import { blackAcidWashAssessments, blackAcidWashReviewEdition } from '../src/black-acid-wash-assessments';
 import graphicTeeContract from '../src/graphic-tees-contract.json' with { type: 'json' };
 import { solidOversizedTees } from '../src/solid-oversized-tees';
 import { heatherGreyWaffleIn } from '../src/heather-grey-waffle';
@@ -174,7 +175,10 @@ describe('carpenter sweatshirt extension', () => {
             graphicTeeHem: 'untucked', printPreserving: true, generatedImageFiles: 0 });
           expect(base.limits).toContain('Retained cargo-denim pockets, cut and straight legs');
         } else if (hasSolidTee(recipe.garmentIds)) {
-          expect(fashionReviewIfAvailable(recipe.outfit!, false)).toBeNull();
+          const acid = blackAcidWashAssessments.get(recipe.privateOutfitKeys[0]);
+          const review = fashionReviewIfAvailable(recipe.outfit!, false);
+          if (acid) expect(review).toMatchObject({ edition: blackAcidWashReviewEdition, points: acid.points });
+          else expect(review).toBeNull();
           expect(base.family).toMatch(/^(?:carpenter-regular-|ringer-)/);
           expect(base.limits).toMatch(/retain\w* .*(?:cut|geometry|leg width)/i);
         } else if (domain.getGarment(recipe.garmentIds[0]).model === 'mandarin-shirt') {

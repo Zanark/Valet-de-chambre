@@ -3,10 +3,10 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v289-two-distinct-oversized-tees",
+  "edition": "v290-exact-oversized-score-qualification",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T12:23:15+05:30",
+  "cutoff": "2026-12-27T13:27:23+05:30",
   "scopeNote": "Living source records inventory-only Athletic and Others, the supplied product corrections, the restart audit and earlier wardrobe changes. Earlier scenes retain their own evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -1458,6 +1458,11 @@
       "id": "owned-black-acid-wash-tee",
       "path": "TODO/240_BLACK_ACID_WASH_OVERSIZED_TEE.todo",
       "description": "Exact product cutout, ordinary tee scope and detached qualification."
+    },
+    {
+      "id": "oversized-release-qualification",
+      "path": "TODO/04_DEVELOPMENT_LEDGER.todo",
+      "description": "Final joined garment, exact assessment and domain qualification evidence."
     }
   ],
   "coverage": [
@@ -3796,9 +3801,37 @@
       "entryIds": [
         "vdc-black-acid-wash-ordinary-tee"
       ]
+    },
+    {
+      "sourceId": "oversized-release-qualification",
+      "locator": "TODO230/240 final qualification and the preceding joined product checks",
+      "entryIds": [
+        "vdc-oversized-exact-score-qualification"
+      ]
     }
   ],
   "entries": [
+    {
+      "id": "vdc-oversized-exact-score-qualification",
+      "when": "2026-12-27T13:27:23+05:30",
+      "heading": "The score did not belong to every black tee",
+      "paragraphs": [
+        "The new Black Acid Wash could go under an open shacket, but the existence of that look did not give every similar black tee a score. Several old tests assumed the opposite extreme: all the solid-tee choices in those routes had to be pending. The repaired checks look for the reviewed Acid Wash entries by their exact ordered keys. An older solid tee in the same outfit still gets no borrowed score.",
+        "The next run left one failure. In the Mandarin export test, the clock covered both installing a simulated wardrobe and preparing the private export. Loading the simulated modules in the fixture kept the first export and all its assertions inside the original limit. The final 298 cases passed. The new products stayed the same throughout: two Heather grey copies share one card, and the washed black shirt remains a separate piece."
+      ],
+      "evidence": [
+        {
+          "sourceId": "oversized-release-qualification",
+          "locator": "Eight stale expectations, unchanged export deadline and final 298-case domain result"
+        }
+      ],
+      "capabilities": [
+        {
+          "state": "verified",
+          "text": "The integrated catalogue preserves 11,639 earlier active choices and adds 744 exact variants, without making Sweatpants a Style or transferring a print to a model."
+        }
+      ]
+    },
     {
       "id": "vdc-four-wide-legs-outside-styles",
       "when": "2026-12-27T12:23:15+05:30",

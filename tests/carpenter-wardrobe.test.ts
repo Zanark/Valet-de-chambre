@@ -14,6 +14,7 @@ import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-d
 import { registeredShirtBases } from '../src/registered-shirt-construction';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
 import { graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
+import { blackAcidWashAssessments, blackAcidWashReviewEdition } from '../src/black-acid-wash-assessments';
 import { solidOversizedTee, solidOversizedTees } from '../src/solid-oversized-tees';
 import contract from '../src/carpenter-jeans-contract.json' with { type: 'json' };
 import { heatherGreyWaffleEntry, heatherGreyWaffleId, heatherGreyWaffleIn } from '../src/heather-grey-waffle';
@@ -88,9 +89,9 @@ describe('owned carpenter jeans bounded construction integration', () => {
   });
 
   it('adds two standalone hems and only eligible crew-inner Skater recipes for each new solid tee', () => {
-    expect(solidTeeIds.size).toBe(12);
     expect(solidTeeIds).toContain('warm-brown-solid-oversized-tee');
     expect(solidTeeIds).toContain('black-solid-oversized-tee');
+    expect(solidTeeIds).toContain('black-acid-wash-oversized-tee');
     for (const bottom of wardrobe.filter(garment => garment.model === 'carpenter-jeans')) {
       const expected = solidRecipesFor(bottom.id);
       const privateKeys = expected.map(({ privateKey }) => privateKey).sort();
@@ -102,7 +103,10 @@ describe('owned carpenter jeans bounded construction integration', () => {
         const recipe = byKey.get(key)!;
         expect(recipe, key).toMatchObject({ supportedByApp: true, images: null, privateOutfitKeys: [privateKey] });
         expect(recipe.board.pieces.map(piece => piece.garmentId)).toEqual(recipe.garmentIds);
-        expect(fashionReviewIfAvailable(recipe.outfit!, false)).toBeNull();
+        const acid = blackAcidWashAssessments.get(privateKey);
+        const review = fashionReviewIfAvailable(recipe.outfit!, false);
+        if (acid) expect(review).toMatchObject({ edition: blackAcidWashReviewEdition, points: acid.points });
+        else expect(review).toBeNull();
         const teeId = recipe.garmentIds.find(id => solidTeeIds.has(id))!;
         const base = photoTemplateFor(recipe);
         const layered = recipe.mode === 'layered';

@@ -13,6 +13,7 @@ import { trouserColours } from '../src/fashion';
 import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-data';
 import { photographicPreviewPending } from '../src/outfit-template';
 import { graphicTeeEntries, graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
+import { blackAcidWashAssessments, blackAcidWashReviewEdition } from '../src/black-acid-wash-assessments';
 import { blueIvoryCheckId } from '../src/blue-ivory-check';
 import { konohaLeafId } from '../src/konoha-leaf-data';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
@@ -121,8 +122,10 @@ describe('deep-black plain relaxed straight jeans', () => {
         expect(titles.has(title), title).toBe(false);
         titles.add(title);
         const assessment = fashionReviewIfAvailable(recipe.outfit, false);
+        const acid = blackAcidWashAssessments.get(outfitKey(recipe.outfit));
         if (graphic) expect(assessment).toMatchObject({ edition: composition?.assessment.version });
         else if (heatherGreyWaffleIn(recipe.outfit)) expect(assessment, recipe.key).toMatchObject({ edition: heatherGreyScoreVersion });
+        else if (acid) expect(assessment, recipe.key).toMatchObject({ edition: blackAcidWashReviewEdition, points: acid.points });
         else expect(assessment, recipe.key).toBeNull();
         if (photographicPreviewPending(recipe)) {
           expect(outfitTemplate(recipe)).not.toContain('<canvas');
@@ -158,7 +161,7 @@ describe('deep-black plain relaxed straight jeans', () => {
     });
   });
 
-  it('catalogues new solid-tee hems, Skater and open-shacket keys with distinct titles and defers assessments to Scoring', () => {
+  it('catalogues distinct solid-tee hems and layers with only their exact authored assessments', () => {
     const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe =>
       recipe.garmentIds.at(-1) === bottomId && recipe.garmentIds.some(solidOversizedTee));
     expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(solidTeeKeys);
@@ -168,7 +171,10 @@ describe('deep-black plain relaxed straight jeans', () => {
       expect(recipe.images).toBeNull();
       const look = recipe.outfit!;
       expect(validOutfit(look) && !outfitUsesReference(look)).toBe(true);
-      expect(fashionReviewIfAvailable(look, false)).toBeNull();
+      const acid = blackAcidWashAssessments.get(outfitKey(look));
+      const review = fashionReviewIfAvailable(look, false);
+      if (acid) expect(review).toMatchObject({ edition: blackAcidWashReviewEdition, points: acid.points });
+      else expect(review).toBeNull();
       const title = outfitEditorialTitle(look);
       expect(title).toContain(solidOversizedTeeIn(look)!.garment.name);
       return title;

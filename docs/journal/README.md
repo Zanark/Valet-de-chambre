@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 27 December 2026 - The score did not belong to every black tee
+
+The new Acid Wash scores exposed old tests that treated all solid-tee
+choices as pending. The exact-key correction kept that protection for
+unassessed looks. See `vdc-oversized-exact-score-qualification`.
+
 ## 27 December 2026 - Two finishes, two separate products
 
 The Heather grey waffle tee counts two on one card, and the plain Black

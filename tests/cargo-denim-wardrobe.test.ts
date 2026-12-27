@@ -20,6 +20,7 @@ import { collaredShirtEntries, collaredShirtIds } from '../src/collared-shirts-d
 import { registeredShirtBases } from '../src/registered-shirt-construction';
 import { graphicTeeEntries, graphicTeeIds } from '../src/graphic-tees-data';
 import { graphicTeeReferenceOnlyIds } from '../src/graphic-tees-data';
+import { blackAcidWashAssessments, blackAcidWashReviewEdition } from '../src/black-acid-wash-assessments';
 import { solidOversizedTee, solidOversizedTeeIn, solidOversizedTees } from '../src/solid-oversized-tees';
 import { oliveRibbedShacketId } from '../src/olive-ribbed-shacket-data';
 import shackets from '../src/shacket-style.json' with { type: 'json' };
@@ -210,7 +211,7 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
     expect(fashionOutfit(style.variants[0], false, 'cloud-white', bottomId))
       .toEqual({ topId: 'lilac-tee', bottomId, layered: true, shortSleeveColor: 'cloud-white' });
   });
-  it('catalogues new solid-tee hems, Skater and open-shacket keys with distinct titles and defers assessments to Scoring', () => {
+  it('catalogues distinct solid-tee hems and layers with only their exact authored assessments', () => {
     const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe =>
       recipe.garmentIds.at(-1) === bottomId && recipe.garmentIds.some(solidOversizedTee));
     expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(solidTeeKeys);
@@ -220,7 +221,10 @@ describe.skipIf(!entry)('owned dark indigo cargo denim', () => {
       expect(recipe.images).toBeNull();
       const look = recipe.outfit!;
       expect(validOutfit(look) && !outfitUsesReference(look)).toBe(true);
-      expect(fashionReviewIfAvailable(look, false)).toBeNull();
+      const authoredAcidWash = blackAcidWashAssessments.get(outfitKey(look));
+      const review = fashionReviewIfAvailable(look, false);
+      if (authoredAcidWash) expect(review).toMatchObject({ edition: blackAcidWashReviewEdition, points: authoredAcidWash.points });
+      else expect(review).toBeNull();
       const title = outfitEditorialTitle(look);
       expect(title).toContain(solidOversizedTeeIn(look)!.garment.name);
       return title;

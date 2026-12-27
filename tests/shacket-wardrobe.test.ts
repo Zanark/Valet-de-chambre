@@ -56,6 +56,7 @@ import { pleatedJoggerIds } from '../src/pleated-jogger-data';
 import { konohaLeafId } from '../src/konoha-leaf-data';
 import oliveCheck from '../src/olive-check-style.json';
 import { solidOversizedTees } from '../src/solid-oversized-tees';
+import { blackAcidWashAssessments, blackAcidWashReviewEdition } from '../src/black-acid-wash-assessments';
 import { oliveRibbedShacketId, oliveRibbedProductLimits, oliveRibbedPreviewLimits } from '../src/olive-ribbed-shacket-data';
 import { photoTemplateFor } from '../src/outfit-template';
 import { editorialPath } from '../src/editorial-assets';
@@ -101,8 +102,11 @@ describe('owned full-sleeve outerwear domain', () => {
     });
     const openOutfits = shacketCombinations();
     expect(openOutfits).toEqual(expected);
-    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId !== oliveRibbedShacketId)).toHaveLength(840);
-    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId === oliveRibbedShacketId)).toHaveLength(168);
+    const solidPairsPerOuter = ordinaryBottomIds.length * solidTeeIds.length;
+    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId !== oliveRibbedShacketId))
+      .toHaveLength(5 * solidPairsPerOuter);
+    expect(openOutfits.filter(({ topId, outerId }) => solidTeeIds.includes(topId) && outerId === oliveRibbedShacketId))
+      .toHaveLength(solidPairsPerOuter);
     expect(openOutfits.every(validOutfit)).toBe(true);
     expect(outfitCombinations().filter(outfit => shacketOuters().some(outer => outer.id === outfit.outerId))).toEqual(openOutfits);
     for (const topId of ['brown-waffle', 'black-henley', 'grey-ribbed', 'white-half-sleeve', 'unowned-yellow-tee', look.outerId!]) {
@@ -116,7 +120,7 @@ describe('owned full-sleeve outerwear domain', () => {
     expect(validOutfit({ ...look, outerId: null })).toBe(false);
   });
 
-  it('joins 294 exact olive ribbed open outfits to the shared product, masks and separate private ratings', () => {
+  it('joins exact olive ribbed open outfits to the shared product, masks and separate private ratings', () => {
     const id = oliveRibbedShacketId;
     expect(getGarment(id)).toMatchObject({ name: 'Olive ribbed shacket', model: 'shacket',
       category: 'outerwear', neckline: 'spread', texture: 'vertical-rib', size: null });
@@ -126,7 +130,6 @@ describe('owned full-sleeve outerwear domain', () => {
     const expected = innerIds.flatMap(topId => bottomIds.map(bottomId => `${topId}--${bottomId}--outer-${id}`)).sort();
     const looks = outfitCombinations().filter(outfit => outfit.outerId === id);
     const recipes = outfitCatalogue().flatMap(group => group.variants).filter(recipe => recipe.outerId === id);
-    expect(expected).toHaveLength(294);
     expect(looks.map(outfitKey).sort()).toEqual(expected);
     expect(recipes.flatMap(recipe => recipe.privateOutfitKeys).sort()).toEqual(expected);
     expect(recipes.every(recipe => recipe.supportedByApp && !recipe.images
@@ -141,7 +144,12 @@ describe('owned full-sleeve outerwear domain', () => {
     }
     expect(createHash('sha256').update(readFileSync(`public/${ribbedMasks.pleated.path}`)).digest('hex')).toBe(ribbedMasks.pleated.sha256);
     expect(createHash('sha256').update(readFileSync(`public/${ribbedMasks.pleated.outer.path}`)).digest('hex')).toBe(ribbedMasks.pleated.outer.sha256);
-    expect(looks.every(outfit => fashionReviewIfAvailable(outfit, false) === null)).toBe(true);
+    for (const outfit of looks) {
+      const acid = blackAcidWashAssessments.get(outfitKey(outfit));
+      const review = fashionReviewIfAvailable(outfit, false);
+      if (acid) expect(review).toMatchObject({ edition: blackAcidWashReviewEdition, points: acid.points });
+      else expect(review).toBeNull();
+    }
     for (const outfit of [{ topId: id, bottomId: 'black-cargos' },
       { ...look, topId: 'black-henley', outerId: id }, { ...look, topId: 'eepy-graphic-tee', outerId: id },
       { ...look, outerId: id, bottomId: 'sand-cargo-joggers' }, { ...look, outerId: id, tuck: 'tucked' }]) {
