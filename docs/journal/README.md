@@ -6,11 +6,29 @@ The owner approved the separately hosted layout. It could move to current
 main on its own, without moving the next inventory batch or either review
 server. See `vdc-collection-layout-approved`.
 
+## 27 December 2026 - The empty space was not part of the picture
+
+The rough mockup asked for a wider Pieces rail, not a stretched photograph.
+The same outfit makes the difference visible in a separate localhost
+preview while the original stays available. See `vdc-use-the-gutters`.
+
+## 27 December 2026 - The bat went on the Athletic shelf
+
+The printed Batman tee and white-panel joggers went in Athletic. Both new
+sock designs kept their original pictured pair and left the plain White
+crew card alone. See `vdc-two-socks-and-a-bat`.
+
+## 27 December 2026 - Another red tee was not another copy
+
+The red three-stripe and orange training tees became distinct from the
+first red Adidas jersey. An extra plain White crew pair changed only the
+count and its badge. See `vdc-three-adidas-jerseys`.
+
 ## 27 December 2026 - The labels on the sheet did not choose the shelf
 
-Four shorts went in Others. The quarter-zips, Bewakoof joggers and neon
-jersey went in Athletic without becoming outfit choices. See
-`vdc-sportswear-not-styling`.
+The owner assigned the shorts to Others and the jerseys and joggers to
+Athletic. The larger jogger sheet improved the product reference, not the
+quantity. See `vdc-sportswear-not-styling`.
 
 ## 27 December 2026 - Four photos, one wrist wrap
 
@@ -40,12 +58,6 @@ gets its own shelf record. See `vdc-two-socks-on-every-card`.
 The sock sheet gave each design a photograph; the owner gave Black Adidas
 its count. Eight cards show ten pairs without adding outfits. See
 `vdc-count-sock-pairs`.
-
-## 27 December 2026 - The empty space was not part of the picture
-
-The rough mockup asked for a wider Pieces rail, not a stretched photograph.
-The same outfit makes the difference visible in a separate localhost
-preview while the original stays available. See `vdc-use-the-gutters`.
 
 ## 27 December 2026 - One more black bandana
 

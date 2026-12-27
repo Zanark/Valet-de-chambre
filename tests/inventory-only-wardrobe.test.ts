@@ -28,10 +28,11 @@ const socks = [
   ['white-grey-ankle-socks', 1], ['orange-grip-ankle-socks', 1],
 ] as const;
 const crewSocks = [
-  ['grey-striped-crew-socks', 1], ['white-crew-socks', 1], ['navy-ribbed-crew-socks', 1], ['cream-ribbed-crew-socks', 1],
+  ['grey-striped-crew-socks', 1], ['white-crew-socks', 2], ['navy-ribbed-crew-socks', 1], ['cream-ribbed-crew-socks', 1],
   ['olive-ribbed-crew-socks', 1], ['black-jockey-crew-socks', 2], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 2],
   ['navy-adidas-crew-socks', 1], ['off-white-adidas-crew-socks', 1], ['black-adidas-crew-socks', 1], ['brown-adidas-crew-socks', 1],
   ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
+  ['white-crocodile-crew-socks', 1], ['black-ribbed-crew-socks', 1],
 ] as const;
 const headwear = ['konoha-head-band', 'white-ediko-cap', 'black-ediko-cap'] as const;
 const belts = ['hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt',
@@ -52,7 +53,19 @@ const athletic = [
   ['ochre-yellow-quarter-zip-jersey', 'quarter-zip-jerseys', 1],
   ['bewakoof-brown-athletic-joggers', 'athletic-joggers', 1],
   ['bewakoof-blue-athletic-joggers', 'athletic-joggers', 1],
+  ['black-performance-tee', 'athletic-short-sleeves', 1],
+  ['navy-blue-panel-jersey', 'athletic-short-sleeves', 1],
+  ['turquoise-navy-jersey', 'athletic-short-sleeves', 1],
   ['neon-green-athletic-jersey', 'athletic-short-sleeves', 1],
+  ['red-adidas-cotton-athletic-jersey', 'athletic-short-sleeves', 1],
+  ['red-adidas-three-stripe-athletic-jersey', 'athletic-short-sleeves', 1],
+  ['orange-adidas-training-jersey', 'athletic-short-sleeves', 1],
+  ['black-batman-athletic-tee', 'athletic-short-sleeves', 1],
+  ['black-cuffed-athletic-joggers', 'athletic-joggers', 1],
+  ['black-active-joggers', 'athletic-joggers', 1],
+  ['black-lounge-joggers', 'athletic-joggers', 1],
+  ['black-paisley-athletic-joggers', 'athletic-joggers', 1],
+  ['black-side-stripe-athletic-joggers', 'athletic-joggers', 1],
 ] as const;
 const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks, ...crewSocks,
   ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
@@ -172,6 +185,6 @@ describe('Inventory-only Collection', () => {
     expect(summary.groups.find(group => group.id === 'ankle-socks'))
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'full-length-socks'))
-      .toMatchObject({ owned: 16, recorded: 0, unknown: 16, totalPaise: 0 });
+      .toMatchObject({ owned: 19, recorded: 0, unknown: 19, totalPaise: 0 });
   });
 });

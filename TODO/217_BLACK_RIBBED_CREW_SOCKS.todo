@@ -1,0 +1,19 @@
+# Add plain black ribbed crew socks to Others
+
+Status: DONE
+Milestone: One plain Black ribbed crew sock pair under Others > Full-length socks.
+Dependencies: The paired ownership rule and the supplied standalone two-sock photo.
+Purpose: Keep unbranded black folded-cuff knit distinct from the black Jockey and Adidas pairs and the charcoal heather design.
+Tasks:
+- [x] Record one pair as a distinct inventory-only ID.
+- [x] Review both source socks with their original ribs, folded cuffs and toe seams.
+- [x] Verify the exact Others card on desktop and phone localhost.
+Acceptance criteria:
+- One card showing both supplied socks with no quantity badge for one pair.
+- The outlines do not join the socks; the black product remains black.
+- No outfit, sizing, fibre, price or shopping link is introduced.
+Completion evidence: The lossless outline passed the raster gate and actual native and card review over light and dark; both sock silhouettes remain separate. The compiled Edge journey and regular desktop/phone preview verified one card, no badge and the exact outline bytes.
+Completion log:
+- 2026-12-27 - The owner supplied a separate plain black crew pair for Others.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/214

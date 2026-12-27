@@ -5,7 +5,16 @@ Milestone:147 completes exact6fa136c/Website51679500674/actual Pages8831842191 w
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 217_BLACK_RIBBED_CREW_SOCKS.todo - DONE: one plain black ribbed pair verified in Others.
+- 215_BLACK_SIDE_STRIPE_ATHLETIC_JOGGERS.todo - DONE: one separate white-panel jogger verified in Athletic.
+- 214_BLACK_BATMAN_ATHLETIC_TEE.todo - DONE: the Batman tee stays inventory-only in Athletic.
+- 213_WHITE_CROCODILE_CREW_SOCKS.todo - DONE: one white striped Crocodile pair verified in Others, independent of plain White crew.
+- 212_ORANGE_ADIDAS_TRAINING_JERSEY.todo - DONE: one separate orange Adidas training jersey verified in Athletic.
+- 211_RED_ADIDAS_THREE_STRIPE_JERSEY.todo - DONE: the red three-stripe and cotton jerseys have distinct verified Athletic cards.
+- 210_BLACK_PAISLEY_ATHLETIC_JOGGERS.todo - DONE: one separate black paisley-stripe jogger card verified in Athletic.
+- 209_RED_ADIDAS_COTTON_JERSEY.todo - DONE: one red Adidas cotton jersey verified in Athletic.
 - 208_NEON_GREEN_ATHLETIC_JERSEY.todo - DONE: one locally verified neon green short-sleeve jersey in Athletic.
+- 207_SIX_ATHLETIC_GARMENTS.todo - DONE: three short-sleeve tops and three black joggers verified under Athletic.
 - 206_BEWAKOOF_ATHLETIC_JOGGERS.todo - DONE: separate brown and blue Bewakoof joggers under Athletic.
 - 205_ATHLETIC_QUARTER_ZIP_JERSEYS.todo - DONE: grey melange and ochre yellow quarter-zip jerseys under Athletic.
 - 204_FOUR_ADDITIONAL_OTHERS_SHORTS.todo - DONE: White athletic, Black active, Navy jersey and Heather grey shorts under Others.
@@ -13,7 +22,7 @@ Tasks:
 - 202_EDIKO_CAPS_IN_OTHERS.todo - DONE: one white and one black Ediko cap under Others > Headwear, both verified locally.
 - 201_KONOHA_HEAD_BAND.todo - DONE: one supplied head band product in Others, separate from the Konoha shirt and cosplay.
 - 200_INVENTORY_BELTS_AND_SUPPORT.todo - DONE: six Others belts and one Athletic back support, with owner-supplied prices and verified local images.
-- 199_FULL_LENGTH_SOCKS_IN_OTHERS.todo - DONE: fourteen paired full-length thumbnails and sixteen owned pairs; olive has one, black and grey Jockey have two pairs each.
+- 199_FULL_LENGTH_SOCKS_IN_OTHERS.todo - DONE: the original fourteen full-length designs account for seventeen pairs; plain White crew and black and grey Jockey have two each.
 - 198_ANKLE_SOCKS_IN_OTHERS.todo - DONE: eight ankle-sock designs and ten pairs; Black Adidas has three. Regular localhost verified separately from the layout review.
 - 197_COLLECTION_PREVIEW_DENSITY.todo - DONE: owner-approved wider Pieces rail and compact preview controls, qualified on current inventory in a separate source-only release.
 - 196_YELLOW_FLORAL_BANDANA.todo - DONE: one separate yellow floral card with quantity three; the black card has five and keeps its original image.

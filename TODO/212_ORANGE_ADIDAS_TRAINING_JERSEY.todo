@@ -1,0 +1,19 @@
+# Add the orange Adidas training jersey to Athletic
+
+Status: DONE
+Milestone: One orange Adidas training jersey card under Athletic > Short-sleeve tops.
+Dependencies: The independently supplied Adidas training tee reference and the inventory-only Athletic product gate.
+Purpose: Record the separately owned orange raglan training jersey without merging it with either red Adidas jersey.
+Tasks:
+- [x] Identify the separate orange crew-neck design with raglan seams and three short white marks on one sleeve.
+- [x] Review and register the exact garment-only product.
+- [x] Verify the new Athletic-only card on localhost.
+Acceptance criteria:
+- One new Athletic short-sleeve card with no count badge, inferred size, fibre, price or shopping link.
+- The sticker retains the chest mark and the three short sleeve marks on only the pictured sleeve, with no caption or background.
+- Both red Adidas jerseys retain their separate identities. No new outfit, rating or Fashion Score is added.
+Completion evidence: All three exact 1020 x 1360 lossless WebPs are registered. Native and card review confirms the raglan seams and three bars only on the pictured sleeve. Raster, compiled Edge and both localhost widths verified the exact outlined card in Athletic and no outfit selector entry.
+Completion log:
+- 2026-12-27 - The owner supplied the orange Adidas training tee as a separate task and explicitly placed it in Athletic.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/210

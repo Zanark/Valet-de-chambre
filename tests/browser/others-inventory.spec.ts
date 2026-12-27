@@ -16,10 +16,11 @@ const socks = [
   ['white-grey-ankle-socks', 1], ['orange-grip-ankle-socks', 1],
 ] as const;
 const crewSocks = [
-  ['grey-striped-crew-socks', 1], ['white-crew-socks', 1], ['navy-ribbed-crew-socks', 1], ['cream-ribbed-crew-socks', 1],
+  ['grey-striped-crew-socks', 1], ['white-crew-socks', 2], ['navy-ribbed-crew-socks', 1], ['cream-ribbed-crew-socks', 1],
   ['olive-ribbed-crew-socks', 1], ['black-jockey-crew-socks', 2], ['navy-jockey-crew-socks', 1], ['grey-jockey-crew-socks', 2],
   ['navy-adidas-crew-socks', 1], ['off-white-adidas-crew-socks', 1], ['black-adidas-crew-socks', 1], ['brown-adidas-crew-socks', 1],
   ['charcoal-ribbed-crew-socks', 1], ['beige-ribbed-crew-socks', 1],
+  ['white-crocodile-crew-socks', 1], ['black-ribbed-crew-socks', 1],
 ] as const;
 const sockIds = new Set<string>([...socks, ...crewSocks].map(([id]) => id));
 const headwear = ['konoha-head-band', 'white-ediko-cap', 'black-ediko-cap'] as const;
@@ -43,11 +44,23 @@ const athletic = [
   ['ochre-yellow-quarter-zip-jersey', 'quarter-zip-jerseys', 1],
   ['bewakoof-brown-athletic-joggers', 'athletic-joggers', 1],
   ['bewakoof-blue-athletic-joggers', 'athletic-joggers', 1],
+  ['black-performance-tee', 'athletic-short-sleeves', 1],
+  ['navy-blue-panel-jersey', 'athletic-short-sleeves', 1],
+  ['turquoise-navy-jersey', 'athletic-short-sleeves', 1],
   ['neon-green-athletic-jersey', 'athletic-short-sleeves', 1],
+  ['red-adidas-cotton-athletic-jersey', 'athletic-short-sleeves', 1],
+  ['red-adidas-three-stripe-athletic-jersey', 'athletic-short-sleeves', 1],
+  ['orange-adidas-training-jersey', 'athletic-short-sleeves', 1],
+  ['black-batman-athletic-tee', 'athletic-short-sleeves', 1],
+  ['black-cuffed-athletic-joggers', 'athletic-joggers', 1],
+  ['black-active-joggers', 'athletic-joggers', 1],
+  ['black-lounge-joggers', 'athletic-joggers', 1],
+  ['black-paisley-athletic-joggers', 'athletic-joggers', 1],
+  ['black-side-stripe-athletic-joggers', 'athletic-joggers', 1],
 ] as const;
 const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', shorts.length], ['bandanas', 2], ['ankle-socks', 8],
-  ['full-length-socks', 14], ['headwear', 3], ['belts', 6], ['quarter-zip-jerseys', 2],
-  ['athletic-joggers', 2]]);
+  ['full-length-socks', crewSocks.length], ['headwear', 3], ['belts', 6], ['quarter-zip-jerseys', 2],
+  ['athletic-short-sleeves', 8], ['athletic-joggers', 7]]);
 const ids = new Set<string>([...others, ...athletic].map(([id]) => id));
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
@@ -76,7 +89,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
     });
     expect(firstRow).toBe(viewport.width === 1440 ? 6 : 2);
     await expect(page.locator('#garments button')).toHaveCount(0);
-    await expect(page.locator('#garments .garment-quantity')).toHaveCount(11);
+    await expect(page.locator('#garments .garment-quantity')).toHaveCount(12);
     for (const [id, quantity] of others) {
       const card = page.locator(`[data-garment-record="${id}"]`);
       const image = card.locator('img');
@@ -147,12 +160,13 @@ for (const [id, type, tab, quantity, unit] of [
     }
     await click(page, page.locator(`[data-collection-type="${type}"]`));
     await expect(page.locator('#garments .garment-card')).toHaveCount(typeSizes.get(type) ?? 1);
-    if (id === 'black-adidas-ankle-socks' || id === 'black-jockey-crew-socks') {
+    if (id === 'black-adidas-ankle-socks' || id === 'white-crew-socks') {
       await page.locator('#collection-sort-label').click();
       await page.getByRole('button', { name: 'Number of pieces', exact: true }).click();
       await expect(page.locator('#garments .garment-card').first()).toHaveAttribute('data-garment-record', id);
-      if (id === 'black-jockey-crew-socks') {
-        await expect(page.locator('#garments .garment-card').nth(1)).toHaveAttribute('data-garment-record', 'grey-jockey-crew-socks');
+      if (id === 'white-crew-socks') {
+        await expect(page.locator('#garments .garment-card').nth(1)).toHaveAttribute('data-garment-record', 'black-jockey-crew-socks');
+        await expect(page.locator('#garments .garment-card').nth(2)).toHaveAttribute('data-garment-record', 'grey-jockey-crew-socks');
       }
     }
     if (id === 'yellow-floral-bandana') {
@@ -206,10 +220,10 @@ test('Inventory-only records cannot be chosen for boards or ratings and Spending
   await expect(page.locator('[data-spending-category=boxer-shorts]')).toContainText('10 unknown');
   await expect(page.locator('[data-spending-category=casual-shorts]')).toContainText('7 unknown');
   await expect(page.locator('[data-spending-category=quarter-zip-jerseys]')).toContainText('2 unknown');
-  await expect(page.locator('[data-spending-category=athletic-short-sleeves]')).toContainText('1 unknown');
-  await expect(page.locator('[data-spending-category=athletic-joggers]')).toContainText('2 unknown');
+  await expect(page.locator('[data-spending-category=athletic-short-sleeves]')).toContainText('8 unknown');
+  await expect(page.locator('[data-spending-category=athletic-joggers]')).toContainText('7 unknown');
   await expect(page.locator('[data-spending-category=ankle-socks]')).toContainText('10 unknown');
-  await expect(page.locator('[data-spending-category=full-length-socks]')).toContainText('16 unknown');
+  await expect(page.locator('[data-spending-category=full-length-socks]')).toContainText('19 unknown');
   await expect(page.locator('[data-spending-category=belts]')).toContainText(`6 owned · ${currency.format(1914)} recorded`);
   await expect(page.locator('[data-spending-category=back-support]')).toContainText(`1 owned · ${currency.format(299)} recorded`);
   await page.keyboard.press('Escape');

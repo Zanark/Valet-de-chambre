@@ -21,18 +21,22 @@ const ownerImages = new Set([
   'grey-striped-crew-socks', 'white-crew-socks', 'navy-ribbed-crew-socks', 'cream-ribbed-crew-socks', 'olive-ribbed-crew-socks',
   'black-jockey-crew-socks', 'navy-jockey-crew-socks', 'grey-jockey-crew-socks', 'navy-adidas-crew-socks', 'off-white-adidas-crew-socks',
   'black-adidas-crew-socks', 'brown-adidas-crew-socks', 'charcoal-ribbed-crew-socks', 'beige-ribbed-crew-socks',
+  'white-crocodile-crew-socks', 'black-ribbed-crew-socks',
   'konoha-head-band', 'white-ediko-cap', 'black-ediko-cap',
   'hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt', 'glossy-buckle-leather-belt',
   'black-knee-sleeves', 'blue-black-fitness-gloves', 'green-emblem-wrist-support-band',
   'grey-melange-quarter-zip-jersey', 'ochre-yellow-quarter-zip-jersey',
-  'neon-green-athletic-jersey',
+  'black-performance-tee', 'navy-blue-panel-jersey', 'turquoise-navy-jersey',
+  'neon-green-athletic-jersey', 'red-adidas-cotton-athletic-jersey',
+  'red-adidas-three-stripe-athletic-jersey', 'orange-adidas-training-jersey', 'black-batman-athletic-tee',
+  'black-cuffed-athletic-joggers', 'black-active-joggers', 'black-lounge-joggers', 'black-side-stripe-athletic-joggers',
 ]);
 
 export function garmentPhotoDescription(id: string): string {
   if (id === oliveRibbedShacketId) return 'Garment cutout from the supplied product image';
   if (id === 'yellow-floral-bandana') return 'Floral material preview on the black bandana drape';
   if (id === 'shirt-tucker-belt' || id === 'back-support-belt') return 'Garment-only product approximation';
-  if (id === 'bewakoof-brown-athletic-joggers' || id === 'bewakoof-blue-athletic-joggers')
+  if (['bewakoof-brown-athletic-joggers', 'bewakoof-blue-athletic-joggers', 'black-paisley-athletic-joggers'].includes(id))
     return 'Garment-only product reference derived from the supplied image';
   if (id === 'gold-accents-kurta') return 'Pressed Gold Accents garment approximation; floral detail may differ';
   if (id === silverGreyLinenTrousersId) return 'Pressed relaxed-fit linen trouser approximation';

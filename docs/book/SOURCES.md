@@ -1,23 +1,75 @@
 # Source and claim register
 
+S309 ties the plain Black ribbed crew pair to TODO217. Two actual socks
+were extracted from a dark background with their folded cuffs and knit
+left intact. The dark source does not establish fibre, size or brand.
+
+S308 records the black side-stripe joggers in TODO215. Exact product
+editions keep the broad pale panels and dark piping as photographed.
+`src/wardrobe.ts` keeps them separate from the paisley and other black joggers.
+
+S307 records the owner's Athletic category for the black Batman tee in
+TODO214. The front artwork is preserved as supplied pixels; the record
+does not add an ordinary graphic-tee styling route.
+
+S306 records the white Crocodile pair in TODO213. Owned quantity is one
+pair. Both pictured socks carry the same printed brand and two black cuff
+stripes; they are not the plain white or grey Crocodile product.
+
+S305 records the owner's increase to two pairs of plain White crew socks
+in TODO199. `src/owned-garment-quantities.json` changes the owned unit count
+without changing `white-crew-socks`, its outlined product or its wardrobe role.
+Inventory and browser tests cover the badge, stable quantity tie and Spending.
+
+S304 records the orange Adidas training jersey in TODO212. Its cutout
+preserves the source raglan seams and the three short white bars on only
+one sleeve. It is not a colour variant of either red Adidas item.
+
+S303 records the new red Adidas three-stripe jersey in TODO211. The smaller
+chest mark and shoulder-to-cuff stripes distinguish it from the separately
+owned cotton jersey. The product registry and `src/wardrobe.ts` keep each
+an independent Athletic item; fibre is unknown for the three-stripe design.
+
+S302 records the separate black paisley-stripe joggers in TODO210.
+`src/wardrobe.ts` gives them their own Athletic identity, independent of
+the other black joggers. The supplied worn image is evidence of the visible
+clothing, not of size, fit, footwear ownership or outfit eligibility.
+
+S301 records the red Adidas cotton jersey in TODO209. `src/wardrobe.ts`
+attributes cotton to the owner, leaves the exact blend and size unknown,
+and uses the inventory-only Athletic short-sleeve filter. The source
+photograph supplies the pictured print, not any new styling route.
+
 S300 records the separate neon green jersey in TODO208. `src/wardrobe.ts`
-and `src/collection-filters.ts` place it under Athletic short-sleeve tops,
-outside outfit matching. Its product retains the supplied chest and
-sleeve prints; the pictured neck label is not a confirmed owned size.
+reuses the Athletic short-sleeve subtype without admitting it to outfit
+matching or regular Tops. The product shows the supplied chest and sleeve
+prints, but the pictured neck label is not an owner-confirmed size.
 
-S298 records the two Bewakoof joggers in TODO206. The catalogue keeps
-these separate inventory-only designs under Athletic > Joggers, without
-changing the existing styling-eligible cargo and pleated joggers. The
-product receipt distinguishes photographed fabric from restored edges.
+S299 records six Athletic designs in TODO207. The short-sleeve tee and
+jerseys get their own Athletic subtype; the three black joggers share
+the Athletic Joggers filter without becoming styled bottoms. The second
+sheet supplies a clearer product view for the same three joggers, not
+proof of more copies. See `src/wardrobe.ts`, `src/collection-filters.ts`
+and the inventory-only tests.
 
-S297 records the two full-sleeve quarter-zip jerseys in TODO205. Separate
-colour IDs share the Athletic quarter-zip filter, not regular Tops or the
-sleeveless vests in Others. The inventory and browser tests verify both.
+S298 records the two Bewakoof joggers in TODO206. `src/wardrobe.ts` and
+`src/collection-filters.ts` give them separate inventory-only identities,
+even though the Collection already has styling-eligible cargo and pleated
+joggers. The inventory-only tests retain the older Brown cargo record's
+bottom filter and keep the two Athletic designs out of outfit choices.
 
-S296 records four additional Others shorts in TODO204. Their names describe
-the pictured construction, but the owner's classification keeps them in
-Others. The inventory tests keep seven shorts records separate from styled
-bottoms and boxer shorts.
+S297 records the two full-sleeve quarter-zip jerseys in TODO205.
+`src/wardrobe.ts` gives them separate colour identities, and
+`src/collection-filters.ts` exposes them as Athletic quarter-zip jerseys,
+not styling Tops or the sleeveless jersey vests in Others. The
+inventory-only tests verify that distinction.
+
+S296 records the second set of Others shorts in TODO204. The four named
+records in `src/wardrobe.ts` reuse the existing Shorts subtype even when
+their physical design is described as athletic. Their classification
+comes from the owner's chosen inventory role, not the source labels.
+The inventory-only tests separate the seven distinct shorts records
+from styled bottoms and the independently tracked boxer shorts.
 
 S295 records the three Athletic training products in TODO203. Their
 pair or single-item identities in `src/wardrobe.ts` and subcategories
