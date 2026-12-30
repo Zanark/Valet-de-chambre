@@ -6,7 +6,7 @@
   "edition": "v296-four-solid-colours",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-30T17:59:11.052+05:30",
+  "cutoff": "2026-12-30T18:09:54.870+05:30",
   "scopeNote": "Living source records the late December solid tee update, the In Rotation README, the inventory-only shelves, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
     {
@@ -3897,13 +3897,14 @@
       "heading": "The warm grey needed its own card",
       "paragraphs": [
         "At a glance the near-white tee could have joined the existing Light grey or Sand entries. The owner described it as a different, very pale grey with just a little warmth. It got its own card for two copies, beside Russet, Purple and Indian Red. Mid blue, solid Sand, Algae green and Anthracite already had the right cards; only their counts changed.",
-        "The Russet picture was only 284 pixels square. It was enough to see the soft red hue, not enough to recover fabric details. A recoloured smooth garment photo kept the collar and seams visible without copying a person into Collection. The owner wanted the new clothes on the site first, so the new combinations could be browsed without presenting new Fashion Scores."
+        "The Russet picture was only 284 pixels square. It was enough to see the soft red hue, not enough to recover fabric details. A recoloured smooth garment photo kept the collar and seams visible without copying a person into Collection. The owner wanted the new clothes on the site first, so the new combinations could be browsed without presenting new Fashion Scores.",
+        "The new photographs decoded on the deployed site. The desktop and phone both showed that the spare copies had joined the existing cards rather than doubling them. At the same four unit prices, Spending rose by INR 1,796. The four new colours had no recorded prices."
       ],
       "evidence": [
         {"sourceId": "dec30-solid-tee-colours", "locator": "Exact stock counts, image review and deferred scoring scope"}
       ],
       "capabilities": [
-        {"state": "implemented", "text": "Four plain oversized tees reuse the legal standalone and layered routes; the matching Sweatpants combinations use garment boards."}
+        {"state": "verified", "text": "Four plain oversized tees reuse the legal standalone and layered routes; the matching Sweatpants combinations use garment boards. Public desktop and phone checks confirm the requested quantities."}
       ]
     },
     {

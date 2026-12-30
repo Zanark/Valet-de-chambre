@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "acbc3a305bcb13b2724687f64848fe5e64b032fb",
-  "verifiedAt": "2026-12-27T13:54:51.026Z",
+  "sourceCommit": "558bf4bb0d91d611d2a9583df27f9178d27fe1e1",
+  "verifiedAt": "2026-12-30T12:45:13.515Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -7163,6 +7163,12 @@
       "sha256": "08dd2daffe76a2fd884882fa643d6adb62bfd8600f2a987c07892e9832cb6fb2"
     },
     {
+      "path": "editorial/garments/solid-oversized-v1/indian-red-solid-oversized-tee.webp",
+      "blob": "890d025ebacb0bd71865b383f1acfddb56f473f0",
+      "bytes": 103474,
+      "sha256": "5f8ee5b801cbabe8d493e85a052c3c27233f3e97ddd3246537b5bc5cc1eb55c4"
+    },
+    {
       "path": "editorial/garments/solid-oversized-v1/light-grey-solid-oversized-tee.webp",
       "blob": "ae181f5a7fce65af49d90845e41fc398e8b899d1",
       "bytes": 21302,
@@ -7217,6 +7223,12 @@
       "sha256": "263877b437eef4280ad5257fbb35df08e235fb56779ea740e8ef6af6651aec78"
     },
     {
+      "path": "editorial/garments/solid-oversized-v1/outlined/indian-red-solid-oversized-tee.webp",
+      "blob": "0b15d2dda0e70375aec52b3719151f642f3a7d34",
+      "bytes": 119622,
+      "sha256": "22739a59e49ba4726848314a939e4601d2df24c1af4a34c3fce08bb33cd0a518"
+    },
+    {
       "path": "editorial/garments/solid-oversized-v1/outlined/light-grey-solid-oversized-tee.webp",
       "blob": "fce139c14c6cb48fe5d4d72097d90c5d2846d67f",
       "bytes": 101042,
@@ -7241,6 +7253,18 @@
       "sha256": "0e23605a3a750c0b7c502fecb2fd07c75956b7f9ca0d96df091aa43abfacca2b"
     },
     {
+      "path": "editorial/garments/solid-oversized-v1/outlined/purple-solid-oversized-tee.webp",
+      "blob": "9c6ac8e7c8d693e1f01b8c1a51a601dd6b8910db",
+      "bytes": 115644,
+      "sha256": "d357c364e21f0ced278cc7873c1f29c08b36e863c32e06fde9d973438f1d00b6"
+    },
+    {
+      "path": "editorial/garments/solid-oversized-v1/outlined/russet-solid-oversized-tee.webp",
+      "blob": "07e1f3001cbc0c253c7fd35ef3e3021741ee5155",
+      "bytes": 118254,
+      "sha256": "d654292e06515b556ebae6057f98897262b896093884b03646719727fa5eb205"
+    },
+    {
       "path": "editorial/garments/solid-oversized-v1/outlined/sand-solid-oversized-tee.webp",
       "blob": "109c0ef5467e2e40d2de7d190591f28fd442d21d",
       "bytes": 134098,
@@ -7257,6 +7281,24 @@
       "blob": "11e09210a179b198050e5478fdb583bfd01ca900",
       "bytes": 116446,
       "sha256": "04c119038114f8d706eabca1c1080f07f47edd13dc0d3923067424bc790a9dc5"
+    },
+    {
+      "path": "editorial/garments/solid-oversized-v1/outlined/warm-off-white-grey-solid-oversized-tee.webp",
+      "blob": "b42fefff376680e0b2295c452f3d2f175ed45eca",
+      "bytes": 95938,
+      "sha256": "131631639ef619bc942e3f27c14c5eb3dc8498a0e8438f474721b6a496912185"
+    },
+    {
+      "path": "editorial/garments/solid-oversized-v1/purple-solid-oversized-tee.webp",
+      "blob": "50b936ab07e40fef054a66575624386bcb9a870d",
+      "bytes": 99546,
+      "sha256": "352aa38ea75342f52afa14f8fa34f37bae5b10134d37c493509e741b58bc3644"
+    },
+    {
+      "path": "editorial/garments/solid-oversized-v1/russet-solid-oversized-tee.webp",
+      "blob": "a5f9e7f64f4f1652fc07f9ea6253642e17fd2a84",
+      "bytes": 100560,
+      "sha256": "f08f11bc16c4f27d2af5e9f13c0b543b00269170fef757ea829d07b45ee20526"
     },
     {
       "path": "editorial/garments/solid-oversized-v1/sand-solid-oversized-tee.webp",
@@ -7301,6 +7343,12 @@
       "sha256": "c8a21a798416239d370f783a7c93de953554d3865c9bdb68ba2eec079f2cdd6a"
     },
     {
+      "path": "editorial/garments/solid-oversized-v1/transparent/indian-red-solid-oversized-tee.webp",
+      "blob": "40dbeee3642f2d533815c587c04bddb1e26923f1",
+      "bytes": 127192,
+      "sha256": "532a4b85e9ecea8e996ea0c1842efede8cf771cb13b1ed526728bb58cb7fc769"
+    },
+    {
       "path": "editorial/garments/solid-oversized-v1/transparent/light-grey-solid-oversized-tee.webp",
       "blob": "fcfdc82b1d6f9d0958722082cbb66cd4796156c5",
       "bytes": 90674,
@@ -7325,6 +7373,18 @@
       "sha256": "063ee3f2b08d829da73400ba9b42a06b1855ebe2b024123c0a7ce23b70b69aaf"
     },
     {
+      "path": "editorial/garments/solid-oversized-v1/transparent/purple-solid-oversized-tee.webp",
+      "blob": "cb272dbbca059bd9d457ffa19978875918851b1e",
+      "bytes": 124310,
+      "sha256": "b7f7cf2c4617ee0aad3b7bf269037d4a0ad00520c67dba301414729de71870f6"
+    },
+    {
+      "path": "editorial/garments/solid-oversized-v1/transparent/russet-solid-oversized-tee.webp",
+      "blob": "bf99e482623c4b0432a91c58d878ce64b4f0eeb3",
+      "bytes": 124828,
+      "sha256": "6a8236d0180f2c13dffb544e87664129731335d757688393f9a95c1491e07137"
+    },
+    {
       "path": "editorial/garments/solid-oversized-v1/transparent/sand-solid-oversized-tee.webp",
       "blob": "c0af9203ab92603d2cb812b828f0e9e6c4a86209",
       "bytes": 127620,
@@ -7343,10 +7403,22 @@
       "sha256": "e2b27df4253385d97f365e17401a630f7d3741e64006fdd8bc0f213712879e91"
     },
     {
+      "path": "editorial/garments/solid-oversized-v1/transparent/warm-off-white-grey-solid-oversized-tee.webp",
+      "blob": "48f803b61d9dcbfff15220668309f5826277da5e",
+      "bytes": 100640,
+      "sha256": "9ba327142b13731c40f1f641cd03fcc7ba8d6da86afcfc2425dfcd04648731fa"
+    },
+    {
       "path": "editorial/garments/solid-oversized-v1/warm-brown-solid-oversized-tee.webp",
       "blob": "e3428caffd3052f88b42bc917baba14e4ccc45f8",
       "bytes": 98532,
       "sha256": "991ad291eb3262c163c9acb61c1c2a5bade743f22cb18bc904cbe7cc6e9351e4"
+    },
+    {
+      "path": "editorial/garments/solid-oversized-v1/warm-off-white-grey-solid-oversized-tee.webp",
+      "blob": "cee38dfda94a127c8e45520a60a76e23e2d8f220",
+      "bytes": 78732,
+      "sha256": "25d9253d44d3d7ffb1253d5cab11ac512019647a8ea9e26e50934e48b5e55e99"
     },
     {
       "path": "editorial/garments/sources/baby-pink-long-sleeve-product.png",

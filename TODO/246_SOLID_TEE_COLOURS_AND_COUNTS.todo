@@ -1,17 +1,18 @@
 # Add four plain oversized tee colours and correct owned quantities
 
-Status: IN_PROGRESS
-Milestone: Eight exact tee records updated, using the existing solid oversized half-sleeve styling and quantity system.
+Status: DONE
+Milestone: Eight exact tee records updated and verified on Pages.
 Dependencies: The current solid oversized tee registry and the reviewed smooth photographic source.
 Purpose: Add the owner's new colours and physical copy counts without inventing garment measurements, prices or fashion assessments.
 Tasks:
 - [x] Set Mid blue, Sand solid and Algae green to two each, and Anthracite grey to three on their existing IDs.
 - [x] Add Warm off-white grey (two), Russet, Purple and Indian Red (one each), separate from the existing Light grey and Sand.
 - [x] Review all four finished product stickers at native and card scale on light and dark backgrounds.
-- [ ] Check the product routes, Collection quantities, and the deployed release.
+- [x] Check the product routes, Collection quantities, and the deployed release.
 Acceptance criteria: Four new selectable garment cards have reviewed transparent photographic stickers; duplicate copies do not create extra cards or outfit identities. Existing product art and prices stay unchanged. No new fashion scores or dedicated editorials are produced.
-Completion evidence: The existing selectors enumerate 414 choices per new tee: 406 reusable photographic preview choices and eight manual Sweatpants board choices. Existing look identities stay unchanged. `config/collection-product-reviews.json` binds review to the four exact displayed WebP files.
+Completion evidence: Each new tee has 414 choices: 406 reusable photographic previews and eight manual Sweatpants boards. All 12,383 earlier active keys are unchanged. The production build and exact Collection image gate passed, as did six scoped browser cases and 24 focused domain tests. The broad local run passed 311 of 314; three older export cases exceeded their deadlines, then passed the targeted rerun with the original limits. The live minimal release `558bf4bb0d91d611d2a9583df27f9178d27fe1e1` showed the requested counts at 1440 and 390 pixels. The public JS/CSS and all 12 new image responses matched the build, and the new tees have no invented price.
 Completion log:
+- 2026-12-30 - Verified the site at 18:09:54.870 IST: 285 owned items, 172 recorded costs and INR 128,597. The four count increases add INR 1,796 at unchanged unit prices. No new scores or editorials were prepared.
 - 2026-12-30 - The owner supplied four colours and explicitly asked to skip Fashion Scoring and ship the minimum integration.
 
 GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/244

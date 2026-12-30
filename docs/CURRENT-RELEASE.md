@@ -1,5 +1,29 @@
 # Current release and historical README qualification
 
+## 30 December: four new plain tees and corrected copy counts
+
+The public [wardrobe](https://zanark.github.io/Valet-de-chambre/) served
+`558bf4bb0d91d611d2a9583df27f9178d27fe1e1` at `minimal-tests` during the
+18:09 IST readback. Desktop and phone verified two copies for Mid blue,
+solid Sand, Algae green and the new Warm off-white grey; three for
+Anthracite grey; and one each for Russet, Purple and Indian Red. The
+older Warm sand waffle remains three. Spending totals INR 128,597 with
+285 owned pieces and 172 recorded costs; the four new designs remain unpriced.
+
+The live JS and CSS matched the compiled candidate. All twelve new product
+editions matched their reviewed source hashes. The local build, Collection
+product gate, six scoped Edge cases and 24 focused domain cases passed. The
+broader local run recorded three old export timeouts, which passed the
+isolated rerun without changing the limits. The separate full
+[Website run](https://github.com/Zanark/Valet-de-chambre/actions/runs/52751263283)
+is not used as proof of this release. No Fashion Scoring or new outfit art
+was produced.
+
+All 1,855 published rasters matched Git and CORS. Only the isolated
+release checkout's matching files were removed. Both URL forms for the
+Russet sticker and the shared background grain then redirected to their
+immutable public bytes. The local build and Git originals remain intact.
+
 ## 27 December: the three corrected quantities reached Pages
 
 The public release receipt names `acbc3a305bcb13b2724687f64848fe5e64b032fb`
