@@ -65,6 +65,11 @@ the independently exported front and back still refer to the unchanged
 original cutouts. A layout correction does not change fit evidence, a
 saved outfit or the applicable Fashion Score. [S319]
 
+The pieces now shares that paired card with Collection. Both surfaces
+show the same shirt views, while an outfit board still receives the
+standalone reference it expects. The difference is the image's role,
+not another garment or styling choice. [S320]
+
 At the later S246 handoff, five stable graphic identities have25reviewed
 product editions: an opaque front-above-back composition, transparent and
 outlined versions, and separate front/back assets for each tee. Exact local

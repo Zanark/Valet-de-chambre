@@ -1,0 +1,17 @@
+# Match the Black Swordsman card in The pieces
+
+Status: IN_PROGRESS
+Milestone: The Black Swordsman tee shows both sides in The pieces as it does in Collection.
+Dependencies: The exact reviewed paired sticker from TODO248 and the existing selected-piece renderer.
+Purpose: Make the two garment-card surfaces consistent with the Gojo example without changing outfit references.
+Tasks:
+- [x] Reproduce the live difference: Collection loaded the pair, but The pieces still used the single front.
+- [x] Reuse the paired card route in The pieces without changing private photo precedence.
+- [x] Verify the compiled desktop and phone panels, failed-image feedback and unchanged outfit exports.
+- [ ] Check the real Pieces panel after deployment.
+Acceptance criteria: The pieces displays front left and back right on one Black Swordsman garment entry. Gojo stays unchanged. Collection and The pieces reuse the existing paired image, while the independent front/back references, wardrobe IDs and Fashion Scores remain intact.
+Completion evidence: The pre-fix live check confirmed the mismatched Black Swordsman URLs and that Gojo already used the same paired asset in both panels. The production build and four scoped Edge tests pass: both viewports select one paired card, image failures stay visible in Pieces, and the original front/back export routes are unchanged. Public image bytes and inventory data are unchanged.
+Completion log:
+- 2026-12-30 - The owner pointed to The pieces panel and asked to match Black Swordsman to the surrounding two-sided presentation.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/247

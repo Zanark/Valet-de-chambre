@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-30 - TODO249: The Black Swordsman's Collection card already had both sides, but The pieces used its independent front. The selected-piece panel now requests the same reviewed paired card as Collection. No image, outfit reference, quantity or scoring data changed.
+
 - 2026-12-30 - TODO248 live at `15a8179` (`minimal-tests`): the Black Swordsman Collection card shows both original prints at desktop and phone sizes. The paired WebP and both separate reference responses match source bytes; apps and exports keep the same garment and outfit keys. Build, all 315 domains, ten product checks and four scoped Edge cases pass.
 
 - 2026-12-30 - TODO248: The Black Swordsman screenshot showed the old front-only sticker; its separate back URL already worked. Recovered the original two-view photo by hash. The new reviewed Collection-only sticker shows its original left/front and right/back together, without reconstructing the overlap or changing the independent references used by boards and exports.

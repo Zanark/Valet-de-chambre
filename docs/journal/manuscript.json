@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v298-black-swordsman-both-sides",
+  "edition": "v299-black-swordsman-pair-in-pieces",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-30T19:39:41.162+05:30",
-  "scopeNote": "Living source records the Black Swordsman Collection correction, the Collection date repair, the late December solid tee update, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-30T22:05:39.754+05:30",
+  "scopeNote": "Living source records matching Black Swordsman cards in Collection and The pieces, the Collection date repair, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "black-swordsman-pieces-pair",
+      "path": "TODO/249_BLACK_SWORDSMAN_PIECES_PAIR.todo",
+      "description": "Reported Selected Pieces discrepancy, shared card routing and unchanged outfit references."
+    },
     {
       "id": "black-swordsman-collection-pair",
       "path": "TODO/248_BLACK_SWORDSMAN_COLLECTION_PAIR.todo",
@@ -1511,6 +1516,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "black-swordsman-pieces-pair",
+      "locator": "Matched selected card and independent outfit images",
+      "entryIds": ["vdc-black-swordsman-pair-in-pieces"],
+      "note": "The Collection repair remains dated history. This follow-up brings the selected card into line without a new image or outfit identity."
+    },
     {
       "sourceId": "black-swordsman-collection-pair",
       "locator": "Reported missing back, original source recovery and separate gallery edition",
@@ -3913,6 +3924,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-black-swordsman-pair-in-pieces",
+      "when": "2026-12-30T22:02:20.972+05:30",
+      "heading": "The same tee should not lose a side",
+      "paragraphs": [
+        "The owner put Black Swordsman next to Lavender Gojo in The pieces. Gojo still showed both designs, but Black Swordsman had returned to its plain front view after selection. The Collection fix was working; the selection panel used a different image route.",
+        "The selected card now asks for the same paired image as Collection. The two sides can stay visible while the owner chooses pieces, without replacing the separate references that an outfit board or download expects."
+      ],
+      "evidence": [
+        {"sourceId": "black-swordsman-pieces-pair", "locator": "Observed route difference and shared selected card implementation"}
+      ],
+      "capabilities": [
+        {"state": "implemented", "text": "The pieces reuses the established paired sticker for Black Swordsman."}
+      ]
+    },
     {
       "id": "vdc-black-swordsman-both-sides",
       "when": "2026-12-30T19:28:42.628+05:30",

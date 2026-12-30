@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 30 December 2026 - The same tee should not lose a side
+
+The Black Swordsman card had both views in Collection and only one in
+The pieces. The selected card now uses the same image, without changing
+what gets exported. See `vdc-black-swordsman-pair-in-pieces`.
+
 ## 30 December 2026 - The missing back was already on the site
 
 The Black Swordsman card used only the front sticker. The original source

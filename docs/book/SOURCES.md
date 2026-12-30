@@ -1,5 +1,10 @@
 # Source and claim register
 
+S320 records TODO249. `renderGarments` and `renderSelectedPieces` both use
+the product-card presentation in `src/main.ts`, preserving the same photo
+override, fit and outline. The existing outfit references and both exports
+keep their independent front/back product assets.
+
 S319 records TODO248. `garmentCollectionPhoto` supplies the paired
 Black Swordsman sticker only to Collection. The outlined product manifest
 and exact visual review bind this presentation independently of the

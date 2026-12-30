@@ -65,15 +65,15 @@ const pairingCount = recommendations().length;
 const photograph = (name: string, alt: string, options = '', sources = '', className = ''): string =>
   `<span class="image-frame${className ? ` ${className}` : ''}"><picture>${sources}<img crossorigin="anonymous" src="${asset(name)}" alt="${alt}" decoding="async" ${options}></picture><span class="image-failure" hidden>Image unavailable. ${alt || 'The garment name and outfit controls remain available.'}</span></span>`;
 const studioLayers = '<div class="studio-backdrop" aria-hidden="true"></div><div class="studio-shadow" aria-hidden="true"><span class="studio-cast"></span><span class="studio-contact"></span></div>';
-const garmentPhoto = (id: string, context: 'collection' | 'reference' = 'reference'): string => {
+const garmentPhoto = (id: string, context: 'card' | 'reference' = 'reference'): string => {
   const local = tools?.photoFor(id);
   if (local) return `<span class="image-frame"><img src="${local}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`;
   const owned = wardrobe.some(garment => garment.id === id);
-  const collection = context === 'collection' ? garmentCollectionPhoto(id) : undefined;
-  const alt = collection?.alt ?? (owned
+  const card = context === 'card' ? garmentCollectionPhoto(id) : undefined;
+  const alt = card?.alt ?? (owned
     ? graphicTeeIds.has(id) ? graphicTeeImageAlt(id) : `${garmentPhotoDescription(id)}: ${getGarment(id).name}`
     : `Historical styling reference: ${getGarment(id).name}`);
-  return photograph(collection?.name ?? garmentImageName(id), alt, 'loading="lazy" width="600" height="800"', '',
+  return photograph(card?.name ?? garmentImageName(id), alt, 'loading="lazy" width="600" height="800"', '',
     owned ? 'garment-product' : '');
 };
 let preferences: Preferences;
@@ -427,7 +427,7 @@ function renderGarments(resetScroll = false): void {
       || ['arm-sleeves', 'ankle-socks', 'crew-socks', 'knee-sleeves', 'fitness-gloves'].includes(item.model)
       ? 'pairs' : 'copies';
     const badge = quantity > 1 ? `<span class="garment-quantity" role="img" aria-label="${quantity} owned ${unit}">${quantity}</span>` : '';
-    const body = `<span class="garment-art">${garmentPhoto(item.id, 'collection')}${badge}</span><span class="garment-info"><strong>${item.name}</strong></span>`;
+    const body = `<span class="garment-art">${garmentPhoto(item.id, 'card')}${badge}</span><span class="garment-info"><strong>${item.name}</strong></span>`;
     if (!isOutfitGarment(item)) return `<article class="garment-card" data-garment-record="${item.id}">${body}</article>`;
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
     return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"${quantity > 1 ? ` aria-description="${quantity} owned ${unit}"` : ''}>${body}</button>`;
@@ -463,7 +463,7 @@ function renderSelectedPieces(): void {
     const owned = wardrobe.some(item => item.id === id);
     const olive = id === shortSleeveReference.id && look.shortSleeveColor === 'light-olive';
     const name = olive ? 'Olive half sleeve' : getGarment(id).name;
-    const image = olive ? photograph('light-olive-half-sleeve-reference', '') : garmentPhoto(id);
+    const image = olive ? photograph('light-olive-half-sleeve-reference', '') : garmentPhoto(id, 'card');
     return `<figure data-selected-piece="${id}">${owned ? `<button class="piece-browse" data-browse-garment="${id}" aria-label="See all looks with ${name}" aria-pressed="${exploredGarment === id}" aria-controls="garment-looks-list" aria-describedby="garment-looks-count">${image}</button>` : image}<figcaption><strong>${name}</strong><span>${owned ? 'Owned piece' : 'Styling reference / not inventory'}</span></figcaption>${owned ? `<button class="remove-button" data-remove-piece="${id}" aria-label="Remove ${name} from selection">Remove<span class="remove-piece-name"> ${name}</span></button>` : ''}</figure>`;
   }).join('') : '<p class="selection-empty">Your chosen pieces will appear here.</p>';
   gallery.scrollTop = scrollTop;

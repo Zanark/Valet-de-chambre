@@ -13,9 +13,10 @@ photo overrides and the decision that a garment is owned.
 
 1. Register the exact active outlined PNG or WebP in the product routing and
    current outlined manifest. Use a new immutable URL for a replacement; keep
-   historical sources and image URLs intact. A gallery-only edition belongs in
-   the manifest's `collectionEditions`, separate from the standard outline
-   used by selected garments and exports. The gate checks the actual
+   historical sources and image URLs intact. A distinct product-card edition
+   belongs in the manifest's `collectionEditions`, separate from the
+   standard outline used by outfit references and exports. The pieces may
+   reuse the reviewed Collection card edition. The gate checks the actual
    Collection route and requires that specific edition's review.
 2. Inspect the exact finished outlined raster at Collection scale and native
    size over light and dark backgrounds. Confirm garment-only presentation,

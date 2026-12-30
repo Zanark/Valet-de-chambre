@@ -122,6 +122,13 @@ for (const { id, name, width } of [
       await testInfo.attach('two-sided-collection-card', {
         body: await card.screenshot({ animations: 'disabled' }), contentType: 'image/png',
       });
+      await card.press('Enter');
+      const piece = page.locator(`#selected-look [data-selected-piece="${id}"]`);
+      await expect(piece).toHaveCount(1);
+      const paired = new URL(url);
+      await expect(piece.locator('img')).toHaveAttribute('src', paired.pathname + paired.search);
+      await expect(piece.locator('img')).toHaveAttribute('alt', /front at left and back at right/);
+      await card.press('Enter');
     }
 
     const style = await openStyle(page, 'graphic-tees');
@@ -158,7 +165,7 @@ for (const { id, name, width } of [
   });
 }
 
-test(`${blackSwordsmanGraphicTeeId} keeps one selectable card when the Collection pair fails to load`, async ({ page }) => {
+test(`${blackSwordsmanGraphicTeeId} keeps one selectable card and reports pair failures in Pieces`, async ({ page }) => {
   await page.route('**/berserk-black-swordsman-graphic-tee-pair-outlined-v2.webp*', route => route.abort());
   await page.goto('./'); await enter(page);
   await page.locator('.panel-tabs [data-panel=wardrobe]').click();
@@ -169,9 +176,13 @@ test(`${blackSwordsmanGraphicTeeId} keeps one selectable card when the Collectio
   await expect(card.locator('.image-failure')).toContainText('Image unavailable.');
   await card.press('Enter');
   await expect(card).toHaveAttribute('aria-pressed', 'true');
-  const front = new URL(expectedOutlinedProduct(blackSwordsmanGraphicTeeId, page.url()).url);
-  await expect(page.locator(`[data-selected-piece="${blackSwordsmanGraphicTeeId}"] img`))
-    .toHaveAttribute('src', front.pathname + front.search);
+  await page.locator('.panel-tabs [data-panel=preview]').click();
+  const paired = new URL(expectedCollectionProduct(blackSwordsmanGraphicTeeId, page.url()).url);
+  const piece = page.locator(`#selected-look [data-selected-piece="${blackSwordsmanGraphicTeeId}"]`);
+  await expect(piece).toHaveCount(1);
+  await expect(piece.locator('img')).toHaveAttribute('src', paired.pathname + paired.search);
+  await piece.scrollIntoViewIfNeeded();
+  await expect(piece.locator('.image-failure')).toBeVisible();
 });
 
 test(`${blackSwordsmanGraphicTeeId} onboarding exports the exact layered board and both garment views`, async ({ page }) => {
