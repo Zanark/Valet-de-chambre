@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "sourceCommit": "33f8de1630c30115199e6da4927a7524354f6747",
-  "verifiedAt": "2026-12-30T13:52:02.450Z",
+  "sourceCommit": "15a81791562af3426b83ec7adbefd4de406114f9",
+  "verifiedAt": "2026-12-30T14:13:39.776Z",
   "publicSite": "https://zanark.github.io/Valet-de-chambre/",
   "images": [
     {
@@ -4845,6 +4845,12 @@
       "blob": "d27df16a5d08fc9fb7a6f8612f85e0d110ba4971",
       "bytes": 427592,
       "sha256": "cc1b21c89cef5826b74ff97708da2290ac8a7ab1df5b633be685bfdf8a995956"
+    },
+    {
+      "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-pair-outlined-v2.webp",
+      "blob": "a41768a2af97c45988a10137019fc8c024b4aed3",
+      "bytes": 380502,
+      "sha256": "5583dc03df2da859f89425427c38c54e97aeddd9a86a4c4dd0a154734b613e36"
     },
     {
       "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-sticker-v1.webp",

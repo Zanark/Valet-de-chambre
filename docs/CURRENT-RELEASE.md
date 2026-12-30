@@ -1,5 +1,26 @@
 # Current release and historical README qualification
 
+## 30 December: both Black Swordsman prints on the Collection card
+
+The [public wardrobe](https://zanark.github.io/Valet-de-chambre/) served
+`15a81791562af3426b83ec7adbefd4de406114f9` at `minimal-tests` during
+the 19:39 IST check. The original eye-panel front appears at left and the
+portrait and red-title back appears at right on one card, preserving
+the supplied sleeve overlap. The reviewed 960 by 1280 WebP and both
+independent original views match Git bytes with CORS. Desktop dark and phone
+light checks verified the live card, keyboard selection and the original
+front used in the selected-pieces rail.
+
+All 1,856 public rasters matched Git and CORS. Only the exact matching
+working copies in the isolated release checkout were pruned; both URL
+forms for the pair and the original back redirect to the immutable bytes.
+
+The production build, full Collection asset gate, all 315 domain tests,
+ten product gate/registration cases and four scoped Edge tests passed locally.
+There is no new wardrobe ID, price, outfit image or Fashion Score.
+The separate full [Website run](https://github.com/Zanark/Valet-de-chambre/actions/runs/52766032326)
+is not claimed by this readback.
+
 ## 30 December: the newest additions are first
 
 The public [wardrobe](https://zanark.github.io/Valet-de-chambre/) served
