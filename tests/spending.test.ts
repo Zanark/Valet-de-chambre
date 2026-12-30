@@ -40,13 +40,17 @@ describe('optional private garment spending', () => {
   });
 
   it.each([
-    'anthracite-grey-solid-oversized-tee',
-    'beige-cargo-joggers',
-    'black-cargo-joggers',
-  ])('counts both owned copies of %s from one Spending tag', id => {
+    { id: 'anthracite-grey-solid-oversized-tee', count: 3 },
+    { id: 'mid-blue-solid-oversized-tee', count: 2 },
+    { id: 'sand-solid-oversized-tee', count: 2 },
+    { id: 'algae-green-solid-oversized-tee', count: 2 },
+    { id: 'warm-off-white-grey-solid-oversized-tee', count: 2 },
+    { id: 'beige-cargo-joggers', count: 2 },
+    { id: 'black-cargo-joggers', count: 2 },
+  ])('counts $count owned copies of $id from one Spending tag', ({ id, count }) => {
     const summary = spendingSummary({ [id]: spendingEntry('12.34', '') });
     expect(wardrobe.filter(garment => garment.id === id)).toHaveLength(1);
-    expect(summary).toMatchObject({ recorded: 2, totalPaise: 2468 });
+    expect(summary).toMatchObject({ recorded: count, totalPaise: count * 1234 });
   });
 
   it('accepts arbitrary HTTP(S) hosts and rejects unsafe protocols, invalid money and malformed backups', () => {

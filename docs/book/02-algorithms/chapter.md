@@ -541,6 +541,13 @@ Collection and the Spending summary read the count, while outfit matching
 still reads the garment IDs. There is no second copy of any recipe or rating.
 [S316]
 
+The next solid tee edit separates two operations: four existing card
+counts change without changing their recipes, while four new colour IDs
+inherit the established smooth tee compatibility. The warm off-white grey
+does not replace the cooler Light grey or either Sand record. Compatible
+Sweatpants pairings get exact garment boards, not borrowed model previews.
+Assessment stays pending until an exact review is made. [S317]
+
 Changing the tab does not change that boundary. Ten identical checked
 boxer shorts are one card in Others. Two pairs of arm sleeves are one card
 in Athletic, with two pairs rather than four individual sleeves as the

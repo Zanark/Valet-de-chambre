@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 30 December 2026 - The warm grey needed its own card
+
+The four new tees join the same oversized cuts without replacing similar
+colours. Four other tees simply get another copy. The small Russet picture
+guides the colour, not an invented fabric detail. See `vdc-four-solid-colours`.
+
 ## 27 December 2026 - Three screens were sharing one clock
 
 The first Website run ran out of time in Tools. The second gave each

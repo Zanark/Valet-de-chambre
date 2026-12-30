@@ -1,5 +1,11 @@
 # Source and claim register
 
+S317 records TODO246. `src/solid-oversized-tees.ts` and the solid oversized
+product manifest connect four colour IDs to existing styling routes and
+reviewed garment-only approximations. `src/owned-garment-quantities.json`
+changes physical counts separately. The owner deferred new assessments;
+reusable photographic templates are not dedicated outfit editorials.
+
 S316 records TODO244 and TODO245. `src/owned-garment-quantities.json`
 identifies the three corrected quantities. `garmentQuantity` in
 `src/wardrobe.ts` supplies Collection and `spendingSummary` in

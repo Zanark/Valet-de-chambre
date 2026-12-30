@@ -330,6 +330,114 @@
           "height": 800
         }
       }
+    },
+    {
+      "item": 13,
+      "id": "warm-off-white-grey-solid-oversized-tee",
+      "name": "Warm off-white grey oversized half sleeve",
+      "bodyColor": "#e7e5dc",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "warm-off-white-grey-solid-oversized-tee.webp",
+          "sha256": "25d9253d44d3d7ffb1253d5cab11ac512019647a8ea9e26e50934e48b5e55e99",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/warm-off-white-grey-solid-oversized-tee.webp",
+          "sha256": "9ba327142b13731c40f1f641cd03fcc7ba8d6da86afcfc2425dfcd04648731fa",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/warm-off-white-grey-solid-oversized-tee.webp",
+          "sha256": "131631639ef619bc942e3f27c14c5eb3dc8498a0e8438f474721b6a496912185",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 14,
+      "id": "russet-solid-oversized-tee",
+      "name": "Russet oversized half sleeve",
+      "bodyColor": "#dd7e76",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "russet-solid-oversized-tee.webp",
+          "sha256": "f08f11bc16c4f27d2af5e9f13c0b543b00269170fef757ea829d07b45ee20526",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/russet-solid-oversized-tee.webp",
+          "sha256": "6a8236d0180f2c13dffb544e87664129731335d757688393f9a95c1491e07137",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/russet-solid-oversized-tee.webp",
+          "sha256": "d654292e06515b556ebae6057f98897262b896093884b03646719727fa5eb205",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 15,
+      "id": "purple-solid-oversized-tee",
+      "name": "Purple oversized half sleeve",
+      "bodyColor": "#956c84",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "purple-solid-oversized-tee.webp",
+          "sha256": "352aa38ea75342f52afa14f8fa34f37bae5b10134d37c493509e741b58bc3644",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/purple-solid-oversized-tee.webp",
+          "sha256": "b7f7cf2c4617ee0aad3b7bf269037d4a0ad00520c67dba301414729de71870f6",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/purple-solid-oversized-tee.webp",
+          "sha256": "d357c364e21f0ced278cc7873c1f29c08b36e863c32e06fde9d973438f1d00b6",
+          "width": 600,
+          "height": 800
+        }
+      }
+    },
+    {
+      "item": 16,
+      "id": "indian-red-solid-oversized-tee",
+      "name": "Indian Red oversized half sleeve",
+      "bodyColor": "#92545a",
+      "contrastTrim": null,
+      "editions": {
+        "product": {
+          "path": "indian-red-solid-oversized-tee.webp",
+          "sha256": "5f8ee5b801cbabe8d493e85a052c3c27233f3e97ddd3246537b5bc5cc1eb55c4",
+          "width": 600,
+          "height": 800
+        },
+        "transparent": {
+          "path": "transparent/indian-red-solid-oversized-tee.webp",
+          "sha256": "532a4b85e9ecea8e996ea0c1842efede8cf771cb13b1ed526728bb58cb7fc769",
+          "width": 600,
+          "height": 800
+        },
+        "outlined": {
+          "path": "outlined/indian-red-solid-oversized-tee.webp",
+          "sha256": "22739a59e49ba4726848314a939e4601d2df24c1af4a34c3fce08bb33cd0a518",
+          "width": 600,
+          "height": 800
+        }
+      }
     }
   ]
 }

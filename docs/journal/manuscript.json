@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v295-in-rotation-reaches-pages",
+  "edition": "v296-four-solid-colours",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-27T19:44:48+05:30",
-  "scopeNote": "Living source records the three quantity corrections and In Rotation README, the inventory-only shelves, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-30T17:59:11.052+05:30",
+  "scopeNote": "Living source records the late December solid tee update, the In Rotation README, the inventory-only shelves, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "dec30-solid-tee-colours",
+      "path": "TODO/246_SOLID_TEE_COLOURS_AND_COUNTS.todo",
+      "description": "Four new solid colours, exact quantities and the owner's decision to defer Fashion Scoring."
+    },
     {
       "id": "in-rotation-full-website",
       "path": "docs/CURRENT-RELEASE.md",
@@ -1496,6 +1501,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "dec30-solid-tee-colours",
+      "locator": "Requested quantities, independent colours and garment review",
+      "entryIds": ["vdc-four-solid-colours"],
+      "note": "Distinguish added designs from higher physical copy counts, and approved implementation scope from new fashion reviews."
+    },
     {
       "sourceId": "in-rotation-full-website",
       "locator": "27 December: the three corrected quantities reached Pages",
@@ -3880,6 +3891,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-four-solid-colours",
+      "when": "2026-12-30T17:59:11.052+05:30",
+      "heading": "The warm grey needed its own card",
+      "paragraphs": [
+        "At a glance the near-white tee could have joined the existing Light grey or Sand entries. The owner described it as a different, very pale grey with just a little warmth. It got its own card for two copies, beside Russet, Purple and Indian Red. Mid blue, solid Sand, Algae green and Anthracite already had the right cards; only their counts changed.",
+        "The Russet picture was only 284 pixels square. It was enough to see the soft red hue, not enough to recover fabric details. A recoloured smooth garment photo kept the collar and seams visible without copying a person into Collection. The owner wanted the new clothes on the site first, so the new combinations could be browsed without presenting new Fashion Scores."
+      ],
+      "evidence": [
+        {"sourceId": "dec30-solid-tee-colours", "locator": "Exact stock counts, image review and deferred scoring scope"}
+      ],
+      "capabilities": [
+        {"state": "implemented", "text": "Four plain oversized tees reuse the legal standalone and layered routes; the matching Sweatpants combinations use garment boards."}
+      ]
+    },
     {
       "id": "vdc-in-rotation-reaches-pages",
       "when": "2026-12-27T19:44:48+05:30",

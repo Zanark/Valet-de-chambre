@@ -1687,6 +1687,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhVhp0c",
       "bodyHash": "b23e6745e092d16d53a1c67b2ed7477dcc0d5b8b7fe5cee21acd7e37db59a26b",
       "status": "Done"
+    },
+    "246_SOLID_TEE_COLOURS_AND_COUNTS.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/244",
+      "number": 244,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhWgL7Q",
+      "bodyHash": "32e3bd2133e520d90239f0d3ac21f240d5a4a09e412cbcb81efbf5137385ec2b",
+      "status": "In Progress"
     }
   },
   "project": {

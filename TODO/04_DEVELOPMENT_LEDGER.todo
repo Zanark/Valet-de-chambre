@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-30 - TODO246: Added four plain tee colours with 414 exact choices each. The two Russet/red shades remain distinct, and the faint warm tint of the near-white grey stays separate from the established Light grey and Sand. The four pressed garment-only stickers passed visual review after removing a dark remnant along the first draft's edge. Updated four existing copy counts without changing prices. The owner deferred new scores and editorials.
+
 - 2026-12-27 - TODO244/245 delivered: Website 52117431341 passed 309 domain and all 627 functional Chromium cases. Pages deployment 8882397849 and full-suite source `acbc3a3` were verified live at desktop and phone sizes. All three two-copy badges and per-item prices were visible, with INR 126,801.00 recorded. The five reviewed README images and README match GitHub. All 1,843 release-worktree image copies were re-pruned, with four immutable fallback routes confirmed and the two existing previews unchanged.
 
 - 2026-12-27 - TODO244 Website follow-up: run 52112723120 at `c1d9b03` passed build, validation, 309 domain tests and 624 of 625 hosted browser cases. The unchanged automatic Tools case grouped three viewport sizes and both themes in one 30-second deadline; the prior release finished it in 27.7 seconds, this run timed out, and the isolated retry took 26.9 seconds. Split by viewport, preserving both themes, image decodes, disclosures, keyboard checks and the existing per-case limit. The three quantity changes and reviewed README bytes are unchanged.

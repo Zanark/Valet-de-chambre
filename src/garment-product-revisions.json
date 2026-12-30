@@ -2175,6 +2175,54 @@
     "garments/outlined/black-acid-wash-oversized-tee": {
       "path": "editorial/garments/black-acid-wash-v1/black-acid-wash-oversized-tee-outlined.webp",
       "sha256": "d2cf90bde1eb108800da1f0b830def5169c4f7a33af1ad6cf2d6c3334a196795"
+    },
+    "garments/warm-off-white-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/warm-off-white-grey-solid-oversized-tee.webp",
+      "sha256": "25d9253d44d3d7ffb1253d5cab11ac512019647a8ea9e26e50934e48b5e55e99"
+    },
+    "garments/transparent/warm-off-white-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/warm-off-white-grey-solid-oversized-tee.webp",
+      "sha256": "9ba327142b13731c40f1f641cd03fcc7ba8d6da86afcfc2425dfcd04648731fa"
+    },
+    "garments/outlined/warm-off-white-grey-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/warm-off-white-grey-solid-oversized-tee.webp",
+      "sha256": "131631639ef619bc942e3f27c14c5eb3dc8498a0e8438f474721b6a496912185"
+    },
+    "garments/russet-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/russet-solid-oversized-tee.webp",
+      "sha256": "f08f11bc16c4f27d2af5e9f13c0b543b00269170fef757ea829d07b45ee20526"
+    },
+    "garments/transparent/russet-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/russet-solid-oversized-tee.webp",
+      "sha256": "6a8236d0180f2c13dffb544e87664129731335d757688393f9a95c1491e07137"
+    },
+    "garments/outlined/russet-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/russet-solid-oversized-tee.webp",
+      "sha256": "d654292e06515b556ebae6057f98897262b896093884b03646719727fa5eb205"
+    },
+    "garments/purple-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/purple-solid-oversized-tee.webp",
+      "sha256": "352aa38ea75342f52afa14f8fa34f37bae5b10134d37c493509e741b58bc3644"
+    },
+    "garments/transparent/purple-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/purple-solid-oversized-tee.webp",
+      "sha256": "b7f7cf2c4617ee0aad3b7bf269037d4a0ad00520c67dba301414729de71870f6"
+    },
+    "garments/outlined/purple-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/purple-solid-oversized-tee.webp",
+      "sha256": "d357c364e21f0ced278cc7873c1f29c08b36e863c32e06fde9d973438f1d00b6"
+    },
+    "garments/indian-red-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/indian-red-solid-oversized-tee.webp",
+      "sha256": "5f8ee5b801cbabe8d493e85a052c3c27233f3e97ddd3246537b5bc5cc1eb55c4"
+    },
+    "garments/transparent/indian-red-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/transparent/indian-red-solid-oversized-tee.webp",
+      "sha256": "532a4b85e9ecea8e996ea0c1842efede8cf771cb13b1ed526728bb58cb7fc769"
+    },
+    "garments/outlined/indian-red-solid-oversized-tee": {
+      "path": "editorial/garments/solid-oversized-v1/outlined/indian-red-solid-oversized-tee.webp",
+      "sha256": "22739a59e49ba4726848314a939e4601d2df24c1af4a34c3fce08bb33cd0a518"
     }
   },
   "receipts": [

@@ -4577,6 +4577,54 @@
       "height": 800,
       "source": "../black-acid-wash-v1/black-acid-wash-oversized-tee-transparent.webp",
       "sourceSHA256": "f954c8f79b6f950f52b9bc1fe3defb3db76f6032adecd2b64e586290ed3d2abc"
+    },
+    {
+      "id": "warm-off-white-grey-solid-oversized-tee",
+      "revision": "solid-oversized-v1",
+      "method": "Locally recoloured a smooth garment-only photographic raster using approximate colours from the supplied references; shaded ivory neckline and cuff masks on the two ringer versions only. Original reference photographs are not included. These are product approximations, not photographs of the actual garments.",
+      "limits": "Approximate garment-only reference. Colours, fabric, geometry and fit are not exact.",
+      "path": "../solid-oversized-v1/outlined/warm-off-white-grey-solid-oversized-tee.webp",
+      "sha256": "131631639ef619bc942e3f27c14c5eb3dc8498a0e8438f474721b6a496912185",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/navy-half-sleeve.webp",
+      "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+    },
+    {
+      "id": "russet-solid-oversized-tee",
+      "revision": "solid-oversized-v1",
+      "method": "Locally recoloured a smooth garment-only photographic raster using approximate colours from the supplied references; shaded ivory neckline and cuff masks on the two ringer versions only. Original reference photographs are not included. These are product approximations, not photographs of the actual garments.",
+      "limits": "Approximate garment-only reference. Colours, fabric, geometry and fit are not exact.",
+      "path": "../solid-oversized-v1/outlined/russet-solid-oversized-tee.webp",
+      "sha256": "d654292e06515b556ebae6057f98897262b896093884b03646719727fa5eb205",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/navy-half-sleeve.webp",
+      "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+    },
+    {
+      "id": "purple-solid-oversized-tee",
+      "revision": "solid-oversized-v1",
+      "method": "Locally recoloured a smooth garment-only photographic raster using approximate colours from the supplied references; shaded ivory neckline and cuff masks on the two ringer versions only. Original reference photographs are not included. These are product approximations, not photographs of the actual garments.",
+      "limits": "Approximate garment-only reference. Colours, fabric, geometry and fit are not exact.",
+      "path": "../solid-oversized-v1/outlined/purple-solid-oversized-tee.webp",
+      "sha256": "d357c364e21f0ced278cc7873c1f29c08b36e863c32e06fde9d973438f1d00b6",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/navy-half-sleeve.webp",
+      "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
+    },
+    {
+      "id": "indian-red-solid-oversized-tee",
+      "revision": "solid-oversized-v1",
+      "method": "Locally recoloured a smooth garment-only photographic raster using approximate colours from the supplied references; shaded ivory neckline and cuff masks on the two ringer versions only. Original reference photographs are not included. These are product approximations, not photographs of the actual garments.",
+      "limits": "Approximate garment-only reference. Colours, fabric, geometry and fit are not exact.",
+      "path": "../solid-oversized-v1/outlined/indian-red-solid-oversized-tee.webp",
+      "sha256": "22739a59e49ba4726848314a939e4601d2df24c1af4a34c3fce08bb33cd0a518",
+      "width": 600,
+      "height": 800,
+      "source": "../transparent/navy-half-sleeve.webp",
+      "sourceSHA256": "a8b687ba0403558bbe46d41c35a607f1e35cfc1096314b6f3a2aa431401569fa"
     }
   ],
   "review": {

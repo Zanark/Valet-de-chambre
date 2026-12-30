@@ -1,0 +1,17 @@
+# Add four plain oversized tee colours and correct owned quantities
+
+Status: IN_PROGRESS
+Milestone: Eight exact tee records updated, using the existing solid oversized half-sleeve styling and quantity system.
+Dependencies: The current solid oversized tee registry and the reviewed smooth photographic source.
+Purpose: Add the owner's new colours and physical copy counts without inventing garment measurements, prices or fashion assessments.
+Tasks:
+- [x] Set Mid blue, Sand solid and Algae green to two each, and Anthracite grey to three on their existing IDs.
+- [x] Add Warm off-white grey (two), Russet, Purple and Indian Red (one each), separate from the existing Light grey and Sand.
+- [x] Review all four finished product stickers at native and card scale on light and dark backgrounds.
+- [ ] Check the product routes, Collection quantities, and the deployed release.
+Acceptance criteria: Four new selectable garment cards have reviewed transparent photographic stickers; duplicate copies do not create extra cards or outfit identities. Existing product art and prices stay unchanged. No new fashion scores or dedicated editorials are produced.
+Completion evidence: The existing selectors enumerate 414 choices per new tee: 406 reusable photographic preview choices and eight manual Sweatpants board choices. Existing look identities stay unchanged. `config/collection-product-reviews.json` binds review to the four exact displayed WebP files.
+Completion log:
+- 2026-12-30 - The owner supplied four colours and explicitly asked to skip Fashion Scoring and ship the minimum integration.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/244

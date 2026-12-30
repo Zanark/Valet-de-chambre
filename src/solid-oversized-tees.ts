@@ -19,6 +19,10 @@ const facts = [
   ['algae-green-solid-oversized-tee', 'Algae green', '#858273', 'green'],
   [plainBrownTeeId, 'Warm brown', '#7c503f', 'brown'],
   [plainBlackTeeId, 'Black', '#1a1b1b', 'black'],
+  ['warm-off-white-grey-solid-oversized-tee', 'Warm off-white grey', '#e7e5dc', 'grey'],
+  ['russet-solid-oversized-tee', 'Russet', '#dd7e76', 'red'],
+  ['purple-solid-oversized-tee', 'Purple', '#956c84', 'lilac'],
+  ['indian-red-solid-oversized-tee', 'Indian Red', '#92545a', 'red'],
 ] as const satisfies readonly (readonly [string, string, string, Garment['family'], string?])[];
 
 type OversizedTee = { label: string; garment: Garment; trim?: string; finish?: 'acid-wash' };
