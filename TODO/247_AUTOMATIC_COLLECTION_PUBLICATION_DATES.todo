@@ -1,0 +1,16 @@
+# Keep Collection sorting current across successive releases
+
+Status: IN_PROGRESS
+Milestone: The newest designs lead All pieces, and source-based releases refresh first-online evidence automatically when it is needed.
+Dependencies: Successful GitHub Pages deployments, the existing Collection date ledger and the shared source-based release checks.
+Purpose: Stop today's new pieces from tying with older published garments merely because both lack dates in the checked-in ledger.
+Tasks:
+- [x] Reproduce the reported order on the live site and recover actual first-online evidence.
+- [x] Prepare the publication ledger before ordinary source-based builds and test the compiled ordering.
+- [ ] Verify desktop and phone against the corrected live candidate.
+Acceptance criteria: The four new tees appear first under All pieces, Date added online, descending. Existing garments are not bumped by quantity or photo edits. In future source-based builds, previously live designs get their verified dates, while newly installed designs without a successful publication stay pending and sort ahead. A failed or unbound audit must not fabricate a date.
+Completion evidence: The previous live UI placed the four tees at positions 11–14. The complete audit read 204 deployments and resolved 241 of 241 current IDs, adding 106 missing dates without changing any of the original 135 records. All four first went live at 2026-12-30T12:39:36Z, in Pages deployment 8958756396. Thirteen workflow and date tests, nine Collection domain tests and four compiled browser cases pass. The stale shallow rehearsal exercised the automatic history path. Exact release readback is separate.
+Completion log:
+- 2026-12-30 - The owner reported that the latest tees were not at the top and that the issue kept recurring. Fixed the recurring build path rather than just changing four rows.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/245

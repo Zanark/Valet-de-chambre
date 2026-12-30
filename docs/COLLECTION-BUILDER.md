@@ -33,12 +33,29 @@ commits (not the dates) for the ten-piece batch and the recovered black waffle
 tee. The latest two plain oversized tees first went live together at
 `2026-12-26T05:54:55Z` in [Pages deployment 8856921894](https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8856921894).
 
-After a new publication, use the scoped Zanark credential runner with
-`node scripts\refresh-collection-added.mjs` to audit the current inventory,
-then use `--write` to refresh the static ledger for the next release. The helper
-reads public deployment evidence, refuses to erase or advance a recorded date
-when history conflicts, and does not deploy or generate imagery. The browser
-does not call GitHub or guess a future timestamp.
+### 30 December: refresh dates in the release build
+
+The four new solid tees were 11th–14th in descending All pieces because
+older releases were still in the pending cohort. A fresh audit read 204
+deployments, dated all 241 owned designs and preserved all 135 prior
+records. The four tees first appeared together in
+[Pages deployment 8958756396](https://github.com/Zanark/Valet-de-chambre/deployments/github-pages/8958756396)
+at `2026-12-30T12:39:36Z`. A quantity-only edit did not change Anthracite's
+original date.
+
+Snapshot and Website now prepare the ledger at build time. An unchanged
+inventory with complete classifications uses the checked-in ledger without
+calling the history API. If a design is unclassified, the build resolves
+successful Pages records and dates previously live designs. Anything
+new that has never been live stays pending, so it leads on newest-first
+without a made-up publication time. Qualification uses the exact ledger
+shipped with the Website artifact. The browser does not call GitHub.
+Frozen recovery artifacts keep the evidence they were built and tested with.
+
+The scoped Zanark credential runner can still run
+`node scripts\refresh-collection-added.mjs` after publication to inspect
+the outcome, or `--write` to update the checked-in baseline. An incomplete
+audit cannot silently erase or advance a previously verified date.
 
 The combined build and180 domain cases pass at unchanged deadlines. Seven
 responsive Edge journeys cover independent targets, keyboard/dismissal,

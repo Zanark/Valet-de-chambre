@@ -29,3 +29,15 @@ test('long qualification cannot own the shared Pages lock until it is ready to d
   assert.match(full, /needs: \[build, browser, domain, validation\]/);
   assert.match(full, /RELEASE_VERIFICATION: full/);
 });
+
+test('both source-based releases prepare Collection dates before building the artifact they publish', () => {
+  const full = workflow('pages.yml'), fast = workflow('fast-pages.yml');
+  for (const value of [full, fast]) {
+    const build = value.split(/^  build:\n/m)[1].split(/^  \w+:\n/m)[0];
+    assert.match(build, /permissions:\n      actions: read\n      contents: read\n      deployments: read/);
+    assert.match(build, /run: node scripts\/refresh-collection-added\.mjs --prepare-build\n        env:\n          GH_TOKEN: \$\{\{ github\.token \}\}/);
+    assert.ok(build.indexOf('--prepare-build') < build.indexOf('npm run build'));
+    assert.ok(build.indexOf('npm run build') < build.indexOf('actions/upload-pages-artifact'));
+  }
+  assert.match(full, /Copy-Item -LiteralPath 'dist\\collection-added\.json' -Destination 'src\\collection-added\.json'/);
+});

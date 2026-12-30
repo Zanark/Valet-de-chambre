@@ -8,3 +8,4 @@ playwright-report/
 .agent-context/
 *.log
 /public/release-status.json
+/public/collection-added.json

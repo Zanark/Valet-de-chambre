@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-30 - TODO247: All pieces showed the new tees 11th–14th because earlier releases and the new tees all held the same pending rank. Reconstructed 241 real dates from 204 deployments, preserving the original 135, and moved evidence preparation into Snapshot and Website. A shallow checkout with the stale ledger exercised the actual automatic audit and produced the same 241 dates. Quantity-only Anthracite keeps its original date.
+
 - 2026-12-30 - TODO246 reached Pages as `558bf4b` (`minimal-tests`). Verified the exact JS and CSS, all twelve new raster responses, and the eight tee counts on desktop and phone. Focused Edge checks passed in four new-item and two quantity journeys. The broad local suite passed 311 cases; its three timed-out export cases passed the exact rerun among 24 focused cases without changing deadlines. The full hosted Website result is separate.
 
 - 2026-12-30 - TODO246: Added four plain tee colours with 414 exact choices each. The two Russet/red shades remain distinct, and the faint warm tint of the near-white grey stays separate from the established Light grey and Sand. The four pressed garment-only stickers passed visual review after removing a dark remnant along the first draft's edge. Updated four existing copy counts without changing prices. The owner deferred new scores and editorials.

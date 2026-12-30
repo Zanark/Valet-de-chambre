@@ -46,6 +46,21 @@ describe('Collection browsing categories', () => {
     expect(sortCollection(items, 'added', 'desc').map(item => item.id)).toEqual(newest);
     expect(sortCollection(items, 'added', 'asc').map(item => item.id)).toEqual([...newest].reverse());
   });
+  it('orders the four new solid tees above the older undated batch, without bumping the Anthracite copy edit', () => {
+    const fresh = ['warm-off-white-grey-solid-oversized-tee', 'russet-solid-oversized-tee',
+      'purple-solid-oversized-tee', 'indian-red-solid-oversized-tee'];
+    const earlier = ['navy-wide-leg-sweatpants', 'microsoft-hackathon-graphic-tee', 'anthracite-grey-solid-oversized-tee'];
+    for (const id of fresh) {
+      expect(collectionAddedDates[id]).toMatchObject({
+        addedAt: '2026-12-30T12:39:36Z',
+        sourceCommit: '558bf4bb0d91d611d2a9583df27f9178d27fe1e1',
+      });
+    }
+    expect(collectionAddedDates[earlier[2]]?.addedAt).toBe('2026-12-26T02:24:59Z');
+    const sorted = sortCollection([...earlier, ...fresh].map(getGarment), 'added', 'desc').map(item => item.id);
+    expect(sorted.slice(0, 4)).toEqual(fresh);
+    expect(sorted.slice(4)).toEqual(earlier);
+  });
   it('sorts recorded online additions in either direction and leaves unknown dates last without changing inventory', () => {
     const items = ['white-tee', 'blue-jeans', 'brown-waffle'].map(getGarment);
     const dates = { garments: { 'white-tee': { addedAt: '2026-12-15T17:55:48Z' },

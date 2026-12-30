@@ -1,5 +1,11 @@
 # Source and claim register
 
+S318 records TODO247. `scripts/refresh-collection-added.mjs` reconstructs
+first-live dates from successful Pages artifacts. The fast and full
+source-based builds run it when ownership contains unclassified IDs, retaining
+the pending/unknown distinction in `src/collection-sort.ts`. Website's
+browser jobs use the ledger from the exact published artifact candidate.
+
 S317 records TODO246. `src/solid-oversized-tees.ts` and the solid oversized
 product manifest connect four colour IDs to existing styling routes and
 reviewed garment-only approximations. `src/owned-garment-quantities.json`

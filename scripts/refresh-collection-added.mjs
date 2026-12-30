@@ -17,6 +17,8 @@ const recoveredClothingRuns = new Map([['50854523882', '50850602903']]);
 const shaPattern = /^[a-f0-9]{40}$/;
 const workflowRunUrl = new RegExp(`^https://github\\.com/${repository}/actions/runs/([1-9]\\d*)(?:/job/[1-9]\\d*)?$`);
 const compareIds = (a, b) => a.localeCompare(b, 'en');
+const evidence = 'First successful GitHub Pages deployment containing the owned inventory record; never file timestamps, purchases, requests or review dates.';
+const maxPages = 40;
 
 export function artifactSource({ runId, triggerSha }, { clothingRuns, pinnedRuns, publishers, recoveryRuns, readPin }) {
   if (!shaPattern.test(triggerSha ?? '')) throw new Error('Pages deployment has no exact trigger SHA.');
@@ -94,6 +96,22 @@ export function assertRefreshSafe(previous, result, ownedIds) {
   }
 }
 
+export function needsBuildDateRefresh(previous, ownedIds) {
+  const unknown = new Set(previous.unknownGarmentIds);
+  return ownedIds.some(id => !Object.hasOwn(previous.garments, id) && !unknown.has(id));
+}
+
+export function buildDateEvidence(previous, result, ownedIds) {
+  assertRefreshSafe(previous, result, ownedIds);
+  const previouslyUnknown = new Set(previous.unknownGarmentIds);
+  return {
+    schemaVersion: 1, evidence,
+    // Undeployed IDs stay pending. Only explicitly audited unknowns remain unknown.
+    unknownGarmentIds: result.unknownGarmentIds.filter(id => previouslyUnknown.has(id)),
+    garments: result.garments,
+  };
+}
+
 function historicalInventory(git) {
   const sourceCache = new Map();
   const snapshots = [];
@@ -153,23 +171,41 @@ function historicalInventory(git) {
 
 function main(args, root) {
   if (args.length === 1 && args[0] === '--help') {
-    console.log('Through the Zanark credential runner: node scripts\\refresh-collection-added.mjs [--write]. Reads public Pages evidence and writes a private receipt. --write also updates src\\collection-added.json.');
+    console.log('Through the Zanark credential runner: node scripts\\refresh-collection-added.mjs [--write]. --prepare-build refreshes the build checkout and publishes its exact evidence for browser qualification.');
     return;
   }
-  if (args.length > 1 || args.some(argument => argument !== '--write')) throw new Error('Only --write or --help is supported.');
+  if (args.length > 1 || args.some(argument => !['--write', '--prepare-build'].includes(argument))) {
+    throw new Error('Only --write, --prepare-build or --help is supported.');
+  }
   const write = args.includes('--write');
+  const build = args.includes('--prepare-build');
   const run = (program, ...args) => execFileSync(program, args, {
     cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, windowsHide: true, timeout: 60_000,
   }).trim();
   const git = (...args) => run('git', ...args);
-  if (git('remote', 'get-url', 'origin') !== `https://github.com/${repository}.git` || git('rev-parse', '--is-shallow-repository') !== 'false') {
-    throw new Error('Run only in a complete Zanark/Valet-de-chambre checkout.');
+  const origin = `https://github.com/${repository}`;
+  if (![origin, `${origin}.git`].includes(git('remote', 'get-url', 'origin'))) {
+    throw new Error('Run only in a Zanark/Valet-de-chambre checkout.');
   }
+  const ownedIds = readOwnedInventory(root).map(garment => garment.id);
+  const previous = JSON.parse(readFileSync('src/collection-added.json', 'utf8'));
+  const store = (path, data) => writeFileSync(path, `${JSON.stringify(data, null, 2)}\n`);
+  const snapshot = 'public/collection-added.json';
+  if (build && !needsBuildDateRefresh(previous, ownedIds)) {
+    store(snapshot, previous);
+    console.log('Collection publication evidence already classifies the owned inventory; no history query needed.');
+    return;
+  }
+  if (build && git('rev-parse', '--is-shallow-repository') === 'true') {
+    git('fetch', '--unshallow', '--no-tags', 'origin');
+  }
+  if (git('rev-parse', '--is-shallow-repository') !== 'false') throw new Error('Complete Git history is required for a date audit.');
+
   const gh = (...args) => JSON.parse(run('gh', ...args));
   function workflowRuns(path) {
     const name = path.split('/').at(-1);
     const runs = new Map();
-    for (let page = 1; page <= 5; page++) {
+    for (let page = 1; page <= maxPages; page++) {
       const feed = gh('api', `repos/${repository}/actions/workflows/${name}/runs?per_page=100&page=${page}`,
         '--jq', '{total_count,runs:[.workflow_runs[]|{id,head_sha}]}');
       for (const entry of feed.runs) {
@@ -185,8 +221,6 @@ function main(args, root) {
     }
     throw new Error(`Workflow ${name} pagination did not yield its complete bounded history.`);
   }
-  const ownedIds = readOwnedInventory(root).map(garment => garment.id);
-  const previous = JSON.parse(readFileSync('src/collection-added.json', 'utf8'));
   const publishers = new Map();
   for (const record of git('log', 'HEAD', '--format=%H%x1f%P%x1f%(trailers:key=Onboarding-Run,valueonly,separator=%x2C)', '--grep=^Onboarding-Run:').split('\n')) {
     if (!record) continue;
@@ -200,7 +234,7 @@ function main(args, root) {
   const deployments = [];
   const deploymentIds = new Set();
   let cursor;
-  for (let page = 0; page < 5; page++) {
+  for (let page = 1; page <= maxPages; page++) {
     const query = `query($cursor:String) { repository(owner:"Zanark",name:"Valet-de-chambre") {
       deployments(first:100,after:$cursor,orderBy:{field:CREATED_AT,direction:ASC},environments:["github-pages"]) {
         totalCount nodes { databaseId commit { oid } statuses(first:20) {
@@ -221,7 +255,7 @@ function main(args, root) {
       if (deployments.length !== connection.totalCount) throw new Error('Incomplete Pages deployment history.');
       break;
     }
-    if (page === 4 || !connection.pageInfo.endCursor || connection.pageInfo.endCursor === cursor) {
+    if (page === maxPages || !connection.pageInfo.endCursor || connection.pageInfo.endCursor === cursor) {
       throw new Error('Deployment pagination did not yield its complete bounded history.');
     }
     cursor = connection.pageInfo.endCursor;
@@ -232,11 +266,12 @@ function main(args, root) {
   const { garments, unknownGarmentIds, skipped } = result;
   let wroteSource = false;
   let blocked = null;
-  if (write) {
+  if (write || build) {
     try {
-      assertRefreshSafe(previous, result, ownedIds);
-      const evidence = 'First successful GitHub Pages deployment containing the owned inventory record; never file timestamps, purchases, requests or review dates.';
-      writeFileSync('src/collection-added.json', `${JSON.stringify({ schemaVersion: 1, evidence, unknownGarmentIds, garments }, null, 2)}\n`);
+      const next = build ? buildDateEvidence(previous, result, ownedIds) : { schemaVersion: 1, evidence, unknownGarmentIds, garments };
+      if (!build) assertRefreshSafe(previous, result, ownedIds);
+      store('src/collection-added.json', next);
+      if (build) store(snapshot, next);
       wroteSource = true;
     } catch (error) {
       blocked = error;

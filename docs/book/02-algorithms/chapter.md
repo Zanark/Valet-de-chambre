@@ -548,6 +548,15 @@ does not replace the cooler Light grey or either Sand record. Compatible
 Sweatpants pairings get exact garment boards, not borrowed model previews.
 Assessment stays pending until an exact review is made. [S317]
 
+Date added online uses a different input from owned quantity. When the
+ledger missed more than one release, the newest tees and older sweatpants
+became one pending group. The sorter kept inventory order within that
+group, so the sweatpants won the tie. Preparing dates before a source-based
+build breaks that false tie: already-live designs receive the first
+successful Pages timestamp, and the not-yet-live cohort stays pending
+and first on descending. An older item does not become new when its
+quantity changes. [S318]
+
 Changing the tab does not change that boundary. Ten identical checked
 boxer shorts are one card in Others. Two pairs of arm sleeves are one card
 in Athletic, with two pairs rather than four individual sleeves as the

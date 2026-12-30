@@ -25,6 +25,10 @@ jobs:
   build:
     if: github.repository == 'Zanark/Valet-de-chambre' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+      deployments: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,8 +47,12 @@ jobs:
         run: node scripts/sync-website-config.mjs sync
       - name: Minimal non-garment checks
         run: |
-          node --test tests/release-status.test.mjs tests/fast-deploy-workflow.test.mjs
+          node --test tests/release-status.test.mjs tests/fast-deploy-workflow.test.mjs tests/collection-date-refresh.test.mjs
           npx vitest run --dir tests theme-toggle.test.ts --maxWorkers=1
+      - name: Prepare Collection publication dates
+        run: node scripts/refresh-collection-added.mjs --prepare-build
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Identify this minimally tested snapshot
         run: node scripts/write-release-status.mjs
         env:

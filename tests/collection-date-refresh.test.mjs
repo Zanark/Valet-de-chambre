@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { artifactSource, assertRefreshSafe, firstLiveDates } from '../scripts/refresh-collection-added.mjs';
+import { artifactSource, assertRefreshSafe, buildDateEvidence, firstLiveDates, needsBuildDateRefresh } from '../scripts/refresh-collection-added.mjs';
 
 const sha = char => char.repeat(40);
 const status = (state, second, run, environmentUrl = 'https://zanark.github.io/Valet-de-chambre/') => ({
@@ -64,4 +64,40 @@ test('refuses a refresh that could erase or advance a recorded date when history
   assert.throws(() => assertRefreshSafe(previous, { ...result, skipped: [] }, ['legacy']), /advance.+legacy/);
   assert.throws(() => assertRefreshSafe(previous, { ...result, skipped: [], garments: {} }, ['legacy']), /erase.+legacy/);
   assert.doesNotThrow(() => assertRefreshSafe(previous, { ...result, skipped: [], garments: previous.garments }, ['legacy']));
+});
+
+test('preparing another release dates the older batch and reserves pending for new IDs', () => {
+  const previous = {
+    garments: { legacy: { addedAt: '2026-12-26T00:00:03Z' } },
+    unknownGarmentIds: ['unverified-legacy'],
+  };
+  const owned = ['legacy', 'unverified-legacy', 'already-online', 'new-in-build'];
+  assert.equal(needsBuildDateRefresh(previous, owned.slice(0, 2)), false);
+  assert.equal(needsBuildDateRefresh(previous, owned), true);
+
+  const earlyDeploy = deployment(3, sha('a'), [status('SUCCESS', '03', 10)]);
+  const firstBatch = deployment(4, sha('b'), [status('SUCCESS', '11', 11)]);
+  const notLive = deployment(5, sha('c'), [status('IN_PROGRESS', '18', 12)]);
+  const options = {
+    resolveSource: row => row.triggerSha,
+    inventoryAt: source => ({
+      [sha('a')]: ['legacy'],
+      [sha('b')]: ['legacy', 'already-online'],
+      [sha('c')]: ['legacy', 'already-online', 'new-in-build'],
+    })[source],
+  };
+  const audited = firstLiveDates(owned, [earlyDeploy, firstBatch, notLive], options);
+  const firstBuild = buildDateEvidence(previous, audited, owned);
+  assert.deepEqual(firstBuild.unknownGarmentIds, ['unverified-legacy']);
+  assert.equal(firstBuild.garments['new-in-build'], undefined);
+  assert.equal(firstBuild.garments['already-online'].addedAt, '2026-12-26T00:00:11Z');
+  assert.equal(firstBuild.garments.legacy.addedAt, previous.garments.legacy.addedAt);
+  assert.equal(needsBuildDateRefresh(firstBuild, owned), true);
+
+  const success = deployment(5, sha('c'), [status('SUCCESS', '23', 12)]);
+  const next = buildDateEvidence(firstBuild, firstLiveDates(owned, [earlyDeploy, firstBatch, success], options), owned);
+  assert.equal(next.garments['new-in-build'].addedAt, '2026-12-26T00:00:23Z');
+  assert.deepEqual(next.garments['already-online'], firstBuild.garments['already-online']);
+  assert.equal(needsBuildDateRefresh(next, owned), false);
+  assert.throws(() => buildDateEvidence(firstBuild, { ...audited, skipped: [{ deploymentId: 4 }] }, owned), /incomplete historical evidence/);
 });

@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 30 December 2026 - The newest tee was eleventh
+
+The new tees were already on the site, but several older releases still
+shared their pending date status. The release build now resolves old
+successes before it orders the next arrivals. See `vdc-newest-tee-was-eleventh`.
+
 ## 30 December 2026 - The warm grey needed its own card
 
 The four new tees join the same oversized cuts without replacing similar

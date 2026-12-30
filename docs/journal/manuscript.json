@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v296-four-solid-colours",
+  "edition": "v297-newest-tee-was-eleventh",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-30T18:09:54.870+05:30",
-  "scopeNote": "Living source records the late December solid tee update, the In Rotation README, the inventory-only shelves, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-30T19:12:23.970+05:30",
+  "scopeNote": "Living source records the Collection date repair, the late December solid tee update, the In Rotation README, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "automatic-collection-publication-dates",
+      "path": "TODO/247_AUTOMATIC_COLLECTION_PUBLICATION_DATES.todo",
+      "description": "Reported order, first-live date recovery and automatic build-time preparation."
+    },
     {
       "id": "dec30-solid-tee-colours",
       "path": "TODO/246_SOLID_TEE_COLOURS_AND_COUNTS.todo",
@@ -1501,6 +1506,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "automatic-collection-publication-dates",
+      "locator": "Reported live positions, unchanged old dates and release preparation",
+      "entryIds": ["vdc-newest-tee-was-eleventh"],
+      "note": "Include the difference between unchanged inventory order within a pending group and first-publication time."
+    },
     {
       "sourceId": "dec30-solid-tee-colours",
       "locator": "Requested quantities, independent colours and garment review",
@@ -3891,6 +3902,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-newest-tee-was-eleventh",
+      "when": "2026-12-30T18:26:50.433+05:30",
+      "heading": "The newest tee was eleventh",
+      "paragraphs": [
+        "The four tees were on the site, but the owner could not find them where a newest-first list should start. The check showed the same order: ten older items came first. All fourteen were still waiting for a date, so the sorter kept them in the order they had been entered in the catalogue.",
+        "GitHub Pages already had the missing evidence. The audit found the first successful publication for every current design without moving any recorded date. More importantly, the next build can now read the same evidence before it orders the cards. An older batch no longer gets to stay in front just because nobody ran a separate date command, and a brand-new tee does not need a guessed timestamp."
+      ],
+      "evidence": [
+        {"sourceId": "automatic-collection-publication-dates", "locator": "Reproduced positions, successful historical audit and exact dates"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The automatic preparation recovered all 241 known dates from a stale shallow checkout and keeps not-yet-live IDs pending."}
+      ]
+    },
     {
       "id": "vdc-four-solid-colours",
       "when": "2026-12-30T17:59:11.052+05:30",
