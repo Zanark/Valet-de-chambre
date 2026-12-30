@@ -35,7 +35,7 @@ function fixture(t) {
     const sha256 = hash(bytes);
     const { width = 600, height = 800, declaredPath = posix.relative(outlineDir, path), version = sha256.slice(0, 12) } = overrides;
     save('src/wardrobe.ts', `export const wardrobe = [{ id: '${id}' }];`);
-    save('src/garment-art.ts', 'export const garmentImageName = (id: string) => `garments/outlined/${id}`;');
+    save('src/garment-art.ts', 'export const garmentCollectionPhoto = (id: string) => ({ name: `garments/outlined/${id}` });');
     const routes = JSON.stringify({ [`garments/outlined/${id}`]: `${path.slice('public/'.length)}?v=${version}` });
     save('src/editorial-assets.ts', `const routes = ${routes};\nexport const editorialAsset = (key: keyof typeof routes) => import.meta.env.BASE_URL + routes[key];`);
     save(path, bytes);
@@ -146,6 +146,28 @@ test('the actual cache-busted Collection route, manifest and built asset must ag
   image(newId, replacementPath, bytes);
   save(`dist/${replacementPath.slice('public/'.length)}`, Buffer.from('not the built product'));
   assert.throws(() => validateCollectionProducts(base, dist), /built thumbnail differs/);
+});
+
+test('a Collection-only pair needs its own manifest entry and review, not the single reference attestation', t => {
+  const { base, dist, retain, save, receipt, image } = fixture(t);
+  const id = 'new-tee';
+  const pairedPath = 'public/editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-pair-outlined-v2.webp';
+  const front = image(id, replacementPath, read(legacyPath));
+  const pair = image(id, pairedPath, read(pairedPath), { width: 960, height: 1280 });
+  const row = (edition, width, height) => ({ id, path: posix.relative(outlineDir, edition.path),
+    sha256: edition.sha256, width, height });
+  const garments = [row(front, 600, 800)];
+  const paired = row(pair, 960, 1280);
+  save('src/garment-art.ts', 'export const garmentCollectionPhoto = (id: string) => ({ name: `garments/collection/${id}` });');
+  save('src/editorial-assets.ts', `export const editorialAsset = () => import.meta.env.BASE_URL + '${pairedPath.slice('public/'.length)}?v=${pair.sha256.slice(0, 12)}';`);
+  retain();
+  receipt(front);
+  save(`${outlineDir}/manifest.json`, JSON.stringify({ garments }));
+  assert.throws(() => validateCollectionProducts(base, dist), /manifest is missing or does not describe/);
+  save(`${outlineDir}/manifest.json`, JSON.stringify({ garments, collectionEditions: [paired] }));
+  assert.throws(() => validateCollectionProducts(base, dist), /missing or stale visual receipt/);
+  receipt(pair);
+  assert.deepEqual(validateCollectionProducts(base, dist), { reviewed: 1, retained: 0 });
 });
 
 test('all current product publication lanes gate their exact site before upload or recovery', () => {

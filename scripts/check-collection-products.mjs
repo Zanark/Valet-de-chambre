@@ -90,14 +90,14 @@ function retainedProducts(base) {
 function collectionRoutes(base) {
   const { load } = sourceLoader(base);
   const { wardrobe } = load('wardrobe.ts');
-  const { garmentImageName } = load('garment-art.ts');
+  const { garmentCollectionPhoto } = load('garment-art.ts');
   const { editorialAsset } = load('editorial-assets.ts');
   assert.ok(Array.isArray(wardrobe) && wardrobe.length, 'Collection has no owned inventory to verify.');
   const routes = new Map();
   for (const { id } of wardrobe) {
     assert.ok(typeof id === 'string' && idPattern.test(id) && !routes.has(id), `Invalid or duplicate owned garment: ${id}`);
     // Use the same owned-image and cache-busted public URL functions as the Collection.
-    const route = /^\/Valet-de-chambre\/(.+)\?v=([a-f0-9]{12})$/.exec(editorialAsset(garmentImageName(id)));
+    const route = /^\/Valet-de-chambre\/(.+)\?v=([a-f0-9]{12})$/.exec(editorialAsset(garmentCollectionPhoto(id).name));
     assert.ok(route && scope.test(`public/${route[1]}`), `${id}: Collection must use a revisioned repository product PNG or WebP.`);
     routes.set(id, { path: `public/${route[1]}`, revision: route[2] });
   }
@@ -119,12 +119,19 @@ export function validateCollectionProducts(checkout, distribution) {
   const reviews = reviewsFor(base);
   const retained = retainedProducts(base);
   const routes = collectionRoutes(base);
-  const { garments } = readJson(base, manifestFile);
-  assert.ok(Array.isArray(garments), 'Invalid current outlined product manifest.');
+  const { garments, collectionEditions = [] } = readJson(base, manifestFile);
+  assert.ok(Array.isArray(garments) && Array.isArray(collectionEditions), 'Invalid current outlined product manifest.');
   const registered = new Map();
   for (const entry of garments) {
     if (!routes.has(entry?.id)) continue;
     assert.ok(!registered.has(entry.id), `${entry.id}: duplicated current outlined manifest entry.`);
+    registered.set(entry.id, entry);
+  }
+  const collectionIds = new Set();
+  for (const entry of collectionEditions) {
+    assert.ok(registered.has(entry?.id) && !collectionIds.has(entry.id),
+      `${entry?.id}: unregistered or duplicated Collection-only edition.`);
+    collectionIds.add(entry.id);
     registered.set(entry.id, entry);
   }
 

@@ -6,6 +6,18 @@
     "Contour is a presentation treatment, not garment piping, construction, extra fabric or sizing.",
     "Historical opaque and transparent rasters remain unchanged; private photo overrides bypass this derivative."
   ],
+  "collectionEditions": [
+    {
+      "id": "berserk-black-swordsman-graphic-tee",
+      "path": "../graphic-stickers-v1/berserk-black-swordsman-graphic-tee-pair-outlined-v2.webp",
+      "sha256": "5583dc03df2da859f89425427c38c54e97aeddd9a86a4c4dd0a154734b613e36",
+      "width": 960,
+      "height": 1280,
+      "layout": "front-left-back-right",
+      "sourceSHA256": "fac30977f15f6e4e3a06f2e70cd997ee9911e7963f7741a6d8302d7623ea7b25",
+      "method": "The original front and back mattes are scaled together and composited in their supplied positions with a smoothed white sticker edge. The front still overlaps part of the back sleeve. No hidden fabric or artwork was reconstructed."
+    }
+  ],
   "garments": [
     {
       "id": "berserk-black-swordsman-graphic-tee",

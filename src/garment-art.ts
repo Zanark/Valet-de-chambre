@@ -61,6 +61,14 @@ export function garmentImageName(id: string): string {
   return wardrobe.some(garment => garment.id === id) ? `garments/outlined/${id}` : id;
 }
 
+export function garmentCollectionPhoto(id: string): { name: string; alt?: string } {
+  if (id === blackSwordsmanGraphicTeeId) return {
+    name: `garments/collection/${id}`,
+    alt: 'Berserk Black Swordsman graphic tee: front at left and back at right, retaining the original sleeve overlap.',
+  };
+  return { name: garmentImageName(id) };
+}
+
 export function garmentBackReferenceName(id: string): string | undefined {
   if (graphicTeeSupplementaryBack(id)) return `garments/back/${id}`;
 }

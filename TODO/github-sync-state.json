@@ -1701,6 +1701,13 @@
       "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhWhZ-4",
       "bodyHash": "106fdfb1a01a6f286772939ca561221da16e3ec3f32a5c2bc1fb1a1cad9dc4df",
       "status": "Done"
+    },
+    "248_BLACK_SWORDSMAN_COLLECTION_PAIR.todo": {
+      "issue": "https://github.com/Zanark/Valet-de-chambre/issues/246",
+      "number": 246,
+      "itemId": "PVTI_lAHOAe2wCs4Bv-E2zhWhtkg",
+      "bodyHash": "e2196007bf7ae4cd4f6e70a096b316d4b9fdd86094c1f1cabdad7fe94e6135cb",
+      "status": "In Progress"
     }
   },
   "project": {

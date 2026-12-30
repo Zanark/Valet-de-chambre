@@ -10,7 +10,7 @@ import { outfitCatalogue } from '../../src/outfit-catalogue';
 import { brownStraightJeansId } from '../../src/brown-straight-fit-jeans';
 import { blackSwordsmanGraphicTeeId, blackSwordsmanReviewEdition } from '../../src/black-swordsman-graphic-tee-assessments';
 import { sweatpantEntries } from '../../src/sweatpants-data';
-import { boardCard, click, enter, expectedOutlinedProduct, openOptions, openStyle } from './viewport-helpers';
+import { boardCard, click, enter, expectedCollectionProduct, expectedOutlinedProduct, openOptions, openStyle } from './viewport-helpers';
 
 const teeIds = graphicTeeProducts.map(garment => garment.id).filter(id => !graphicTeeReferenceOnlyIds.has(id));
 const sweatpants = new Map(sweatpantEntries.map(entry => [entry.garment.id, entry.compositions]));
@@ -98,7 +98,7 @@ for (const { id, name, width } of [
   { id: 'lavender-chill-out-graphic-tee', name: 'Lavender Chill Out', width: 1440 },
   { id: 'unreal-engine-graphic-tee', name: 'Unreal Engine', width: 390 },
 ]) {
-  test(`${id} onboarding keeps the print on garment references at ${width}px`, async ({ page }) => {
+  test(`${id} onboarding keeps the print on garment references at ${width}px`, async ({ page }, testInfo) => {
     await page.route(url => url.protocol.startsWith('http') && url.hostname !== '127.0.0.1', route => route.abort());
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -108,13 +108,21 @@ for (const { id, name, width } of [
     const card = page.locator(`#garments [data-garment="${id}"]`);
     await expect(card).toHaveCount(1);
     await expect(card.locator('img')).toHaveAttribute('alt', id === blackSwordsmanGraphicTeeId
-      ? /front-only garment reference.*separate back reference/ : /front-only garment reference/);
-    const { url, image } = expectedOutlinedProduct(id, page.url());
+      ? /front at left and back at right.*original sleeve overlap/ : /front-only garment reference/);
+    const { url, image } = expectedCollectionProduct(id, page.url());
     const decoded = await card.locator('img').evaluate(async (img: HTMLImageElement) => {
       await img.decode();
       return [img.currentSrc, img.naturalWidth, img.naturalHeight];
     });
     expect(decoded).toEqual([url, image.width, image.height]);
+    if (id === blackSwordsmanGraphicTeeId) {
+      expect(url).not.toBe(expectedOutlinedProduct(id, page.url()).url);
+      await expect(card).toHaveText('Berserk Black Swordsman graphic tee', { useInnerText: true });
+      await expect(card.locator('.image-failure')).toBeHidden();
+      await testInfo.attach('two-sided-collection-card', {
+        body: await card.screenshot({ animations: 'disabled' }), contentType: 'image/png',
+      });
+    }
 
     const style = await openStyle(page, 'graphic-tees');
     const top = style.locator('select[data-gallery-outer="graphic-tees"]');
@@ -149,6 +157,22 @@ for (const { id, name, width } of [
     await expect(page.locator('#compare-left-result canvas')).toHaveCount(0);
   });
 }
+
+test(`${blackSwordsmanGraphicTeeId} keeps one selectable card when the Collection pair fails to load`, async ({ page }) => {
+  await page.route('**/berserk-black-swordsman-graphic-tee-pair-outlined-v2.webp*', route => route.abort());
+  await page.goto('./'); await enter(page);
+  await page.locator('.panel-tabs [data-panel=wardrobe]').click();
+  await page.locator('#search').fill('Black Swordsman');
+  const card = page.locator(`#garments [data-garment="${blackSwordsmanGraphicTeeId}"]`);
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('.image-failure')).toBeVisible();
+  await expect(card.locator('.image-failure')).toContainText('Image unavailable.');
+  await card.press('Enter');
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  const front = new URL(expectedOutlinedProduct(blackSwordsmanGraphicTeeId, page.url()).url);
+  await expect(page.locator(`[data-selected-piece="${blackSwordsmanGraphicTeeId}"] img`))
+    .toHaveAttribute('src', front.pathname + front.search);
+});
 
 test(`${blackSwordsmanGraphicTeeId} onboarding exports the exact layered board and both garment views`, async ({ page }) => {
     const id = blackSwordsmanGraphicTeeId;

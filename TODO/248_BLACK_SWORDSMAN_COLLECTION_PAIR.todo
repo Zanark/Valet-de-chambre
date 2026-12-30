@@ -1,0 +1,17 @@
+# Show both Black Swordsman prints on its Collection card
+
+Status: IN_PROGRESS
+Milestone: The original front and back appear side by side as one transparent sticker on the existing Collection card.
+Dependencies: The exact owner-supplied reference, the existing independent front/back references from TODO216, and the Collection image review gate.
+Purpose: Make the back print visible while browsing without adding a garment, substituting a product, or modifying any outfit.
+Tasks:
+- [x] Reproduce the front-only card and recover the original photo by its recorded SHA-256.
+- [x] Review the paired sticker at native and card scale against light and dark.
+- [x] Confirm the compiled card, its image-failure state, and unchanged front/back exports.
+- [ ] Confirm the card on the deployed site.
+Acceptance criteria: The Black Swordsman card shows the original eye-panel front on the left and the vertical red title and portrait back on the right, with the original sleeve overlap. It keeps one name, one owned ID, one selectable control, and the existing private photo override. Original product and outfit references, personal keys and Fashion Scores remain unchanged.
+Completion evidence: The original 1448 by 1086 reference matches the earlier source hash. The Collection-only 960 by 1280 WebP passes pixel checks and exact native/card visual review; both source print layouts remain intact. The production build and Collection gate passed, along with ten product gate/registration tests and four scoped Edge cases at desktop and phone sizes. The tested board and both exports still use the original front and supplementary back.
+Completion log:
+- 2026-12-30 - The owner pointed to the paired Collection cards as the intended layout. The existing card loaded only its front product alias even though the back reference was published.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/246

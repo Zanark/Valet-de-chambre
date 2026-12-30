@@ -1,5 +1,14 @@
 # Collection: an exact selection, not an invented outfit
 
+## Black Swordsman: two views, one card
+
+The Black Swordsman Collection card uses a distinct front-left/back-right
+sticker from the original supplied photo. Its two prints and natural sleeve
+overlap are retained. The earlier front sticker and supplementary back
+reference still serve their independent preview and export routes.
+Collection's quality gate checks the actual gallery edition, not the
+front used in another view. A private photo override still takes priority.
+
 ## 24 December: a quiet ordering control, not another filter
 
 The right-hand **All types** caption is replaced by a restrained sort card.

@@ -58,6 +58,13 @@ outer. Cleaning creased references is not permission to redraw or erase
 prints, invent fibre/size, or declare a completed photographic preview. That
 task was still preparing at the earlier S244 checkpoint.
 
+Black Swordsman illustrates why a gallery image need not be the same as
+an outfit reference. Its original front and back prints belong to one
+Collection card. The paired sticker keeps the source's sleeve overlap;
+the independently exported front and back still refer to the unchanged
+original cutouts. A layout correction does not change fit evidence, a
+saved outfit or the applicable Fashion Score. [S319]
+
 At the later S246 handoff, five stable graphic identities have25reviewed
 product editions: an opaque front-above-back composition, transparent and
 outlined versions, and separate front/back assets for each tee. Exact local

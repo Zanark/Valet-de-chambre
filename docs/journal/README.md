@@ -1,5 +1,11 @@
 # A wardrobe, not a shopping list
 
+## 30 December 2026 - The missing back was already on the site
+
+The Black Swordsman card used only the front sticker. The original source
+and supplementary back were both intact, so the repair was to show the
+two views together. See `vdc-black-swordsman-both-sides`.
+
 ## 30 December 2026 - The newest tee was eleventh
 
 The new tees were already on the site, but several older releases still

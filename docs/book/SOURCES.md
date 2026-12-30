@@ -1,5 +1,10 @@
 # Source and claim register
 
+S319 records TODO248. `garmentCollectionPhoto` supplies the paired
+Black Swordsman sticker only to Collection. The outlined product manifest
+and exact visual review bind this presentation independently of the
+preserved front and supplementary back references in both exports.
+
 S318 records TODO247. `scripts/refresh-collection-added.mjs` reconstructs
 first-live dates from successful Pages artifacts. The fast and full
 source-based builds run it when ownership contains unclassified IDs, retaining

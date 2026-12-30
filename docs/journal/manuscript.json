@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v297-newest-tee-was-eleventh",
+  "edition": "v298-black-swordsman-both-sides",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-30T19:18:20.234+05:30",
-  "scopeNote": "Living source records the Collection date repair, the late December solid tee update, the In Rotation README, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2026-12-30T19:28:42.628+05:30",
+  "scopeNote": "Living source records the Black Swordsman Collection correction, the Collection date repair, the late December solid tee update, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "black-swordsman-collection-pair",
+      "path": "TODO/248_BLACK_SWORDSMAN_COLLECTION_PAIR.todo",
+      "description": "Original two-view reference, Collection-only routing and the exact reviewed pair."
+    },
     {
       "id": "automatic-collection-publication-dates",
       "path": "TODO/247_AUTOMATIC_COLLECTION_PUBLICATION_DATES.todo",
@@ -1506,6 +1511,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "black-swordsman-collection-pair",
+      "locator": "Reported missing back, original source recovery and separate gallery edition",
+      "entryIds": ["vdc-black-swordsman-both-sides"],
+      "note": "The original sleeve overlap is intentional; the layout correction does not change styling, private identities or the two export references."
+    },
     {
       "sourceId": "automatic-collection-publication-dates",
       "locator": "Reported live positions, unchanged old dates and release preparation",
@@ -3902,6 +3913,21 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-black-swordsman-both-sides",
+      "when": "2026-12-30T19:28:42.628+05:30",
+      "heading": "The missing back was already on the site",
+      "paragraphs": [
+        "The owner sent the Black Swordsman card beside other tees that already showed both sides. The back had not disappeared. It was still available as a separate reference, but Collection chose only the outlined front. The original photo showed the eye-panel front on the left and the tall red-titled back on the right.",
+        "The pair went back into one card with the same sleeve overlap as in the photo. The print needed no redraw. Keeping the gallery image separate meant the outfit boards and downloads could still use the same individual views, and the card still selected only one garment."
+      ],
+      "evidence": [
+        {"sourceId": "black-swordsman-collection-pair", "locator": "Source hash, both views, and the Collection-only review"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The exact paired raster shows both original prints and passes the outlined-product review without changing the existing front/back assets."}
+      ]
+    },
     {
       "id": "vdc-newest-tee-was-eleventh",
       "when": "2026-12-30T18:26:50.433+05:30",

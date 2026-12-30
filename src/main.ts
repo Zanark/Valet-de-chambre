@@ -28,7 +28,7 @@ import navigation from './navigation.json' with { type: 'json' };
 import { setupTutorial } from './tutorial';
 import { setupThemeToggle } from './theme-toggle';
 import { editorialAsset as asset } from './editorial-assets';
-import { garmentImageName, garmentPhotoDescription } from './garment-art';
+import { garmentCollectionPhoto, garmentImageName, garmentPhotoDescription } from './garment-art';
 import { createPreviewWallpaper } from './preview-wallpaper';
 import { outfitImageCoverage } from './outfit-image-coverage';
 import { OutfitBoards, boardForOutfit, outfitBoard, outfitBoardRecipes, type OutfitBoardRecipe } from './outfit-boards';
@@ -65,12 +65,17 @@ const pairingCount = recommendations().length;
 const photograph = (name: string, alt: string, options = '', sources = '', className = ''): string =>
   `<span class="image-frame${className ? ` ${className}` : ''}"><picture>${sources}<img crossorigin="anonymous" src="${asset(name)}" alt="${alt}" decoding="async" ${options}></picture><span class="image-failure" hidden>Image unavailable. ${alt || 'The garment name and outfit controls remain available.'}</span></span>`;
 const studioLayers = '<div class="studio-backdrop" aria-hidden="true"></div><div class="studio-shadow" aria-hidden="true"><span class="studio-cast"></span><span class="studio-contact"></span></div>';
-const garmentPhoto = (id: string): string => tools?.photoFor(id)
-  ? `<span class="image-frame"><img src="${tools.photoFor(id)}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`
-  : photograph(garmentImageName(id), wardrobe.some(garment => garment.id === id)
+const garmentPhoto = (id: string, context: 'collection' | 'reference' = 'reference'): string => {
+  const local = tools?.photoFor(id);
+  if (local) return `<span class="image-frame"><img src="${local}" alt="Your local garment photograph" loading="lazy"><span class="image-failure" hidden>Your local garment photo is unavailable.</span></span>`;
+  const owned = wardrobe.some(garment => garment.id === id);
+  const collection = context === 'collection' ? garmentCollectionPhoto(id) : undefined;
+  const alt = collection?.alt ?? (owned
     ? graphicTeeIds.has(id) ? graphicTeeImageAlt(id) : `${garmentPhotoDescription(id)}: ${getGarment(id).name}`
-    : `Historical styling reference: ${getGarment(id).name}`, 'loading="lazy" width="600" height="800"', '',
-    wardrobe.some(item => item.id === id) ? 'garment-product' : '');
+    : `Historical styling reference: ${getGarment(id).name}`);
+  return photograph(collection?.name ?? garmentImageName(id), alt, 'loading="lazy" width="600" height="800"', '',
+    owned ? 'garment-product' : '');
+};
 let preferences: Preferences;
 let storageNotice = '';
 try {
@@ -422,7 +427,7 @@ function renderGarments(resetScroll = false): void {
       || ['arm-sleeves', 'ankle-socks', 'crew-socks', 'knee-sleeves', 'fitness-gloves'].includes(item.model)
       ? 'pairs' : 'copies';
     const badge = quantity > 1 ? `<span class="garment-quantity" role="img" aria-label="${quantity} owned ${unit}">${quantity}</span>` : '';
-    const body = `<span class="garment-art">${garmentPhoto(item.id)}${badge}</span><span class="garment-info"><strong>${item.name}</strong></span>`;
+    const body = `<span class="garment-art">${garmentPhoto(item.id, 'collection')}${badge}</span><span class="garment-info"><strong>${item.name}</strong></span>`;
     if (!isOutfitGarment(item)) return `<article class="garment-card" data-garment-record="${item.id}">${body}</article>`;
     const selected = (collectionSelection ?? ownedPieces(preferences.outfit)).includes(item.id);
     return `<button class="garment-card ${selected ? 'is-wearing' : ''}" data-garment="${item.id}" aria-pressed="${selected}" aria-label="Select ${item.name}"${quantity > 1 ? ` aria-description="${quantity} owned ${unit}"` : ''}>${body}</button>`;

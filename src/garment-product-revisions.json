@@ -684,6 +684,10 @@
       "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-sticker-v1.webp",
       "sha256": "cee7a582c09f284df90e838266e98aee4b5f0b8f3ac74c09fcbfa1ee16775dc1"
     },
+    "garments/collection/berserk-black-swordsman-graphic-tee": {
+      "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-pair-outlined-v2.webp",
+      "sha256": "5583dc03df2da859f89425427c38c54e97aeddd9a86a4c4dd0a154734b613e36"
+    },
     "garments/back/berserk-black-swordsman-graphic-tee": {
       "path": "editorial/garments/graphic-stickers-v1/berserk-black-swordsman-graphic-tee-back-reference-v1.webp",
       "sha256": "cc1b21c89cef5826b74ff97708da2290ac8a7ab1df5b633be685bfdf8a995956"
