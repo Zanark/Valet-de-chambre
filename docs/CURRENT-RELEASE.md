@@ -1,5 +1,26 @@
 # Current release and historical README qualification
 
+## 30 December: the newest additions are first
+
+The public [wardrobe](https://zanark.github.io/Valet-de-chambre/) served
+`33f8de1630c30115199e6da4927a7524354f6747` at `minimal-tests` during
+the 19:18 IST check. All pieces sorted by Date added online shows Warm
+off-white grey, Russet, Purple and Indian Red first on desktop and phone.
+They appear last on ascending, and Anthracite's higher quantity does not
+supersede its original date. Live date evidence matches the 241 verified
+records, including 106 previously missing.
+
+All 1,855 published rasters still match their Git bytes. Only the matching
+copies in the isolated date-fix checkout were pruned, with exact immutable
+redirects verified for both URL forms. No running user preview changed.
+
+Snapshot and Website now prepare the build's date evidence automatically
+when the inventory includes an unclassified design. A stale shallow
+checkout exercised that path against historical Pages evidence. The build,
+all 315 domain tests, 13 workflow/date cases and four local browser cases
+passed. The separate full [Website run](https://github.com/Zanark/Valet-de-chambre/actions/runs/52762580723)
+is not claimed by this readback.
+
 ## 30 December: four new plain tees and corrected copy counts
 
 The public [wardrobe](https://zanark.github.io/Valet-de-chambre/) served

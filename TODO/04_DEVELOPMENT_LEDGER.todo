@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2026-12-30 - TODO247 live at `33f8de1` (`minimal-tests`): the four new tees lead descending All pieces and Tops on desktop and phone, and they are last when the direction is reversed. The exact deployed ledger has 241 first-live records. All 315 domains, 13 workflow/date tests and four compiled browser cases passed. No quantity, price, garment art or scoring changed.
+
 - 2026-12-30 - TODO247: All pieces showed the new tees 11th–14th because earlier releases and the new tees all held the same pending rank. Reconstructed 241 real dates from 204 deployments, preserving the original 135, and moved evidence preparation into Snapshot and Website. A shallow checkout with the stale ledger exercised the actual automatic audit and produced the same 241 dates. Quantity-only Anthracite keeps its original date.
 
 - 2026-12-30 - TODO246 reached Pages as `558bf4b` (`minimal-tests`). Verified the exact JS and CSS, all twelve new raster responses, and the eight tee counts on desktop and phone. Focused Edge checks passed in four new-item and two quantity journeys. The broad local suite passed 311 cases; its three timed-out export cases passed the exact rerun among 24 focused cases without changing deadlines. The full hosted Website result is separate.
