@@ -3,12 +3,27 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v299-black-swordsman-pair-in-pieces",
+  "edition": "v300-accessories-close-up",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2026-12-30T22:05:39.754+05:30",
-  "scopeNote": "Living source records matching Black Swordsman cards in Collection and The pieces, the Collection date repair, and earlier wardrobe changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2027-01-02T04:24:25+05:30",
+  "scopeNote": "Living source records the Accessories and Mehendi requests, the full Website qualification findings and earlier Collection changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "mehendi-photo-routing",
+      "path": "TODO/175_SUPPLIED_KURTA_PREVIEWS.todo",
+      "description": "Owner's exact photo reuse choices, lossless diptych receipt and unchanged catalogue identities."
+    },
+    {
+      "id": "accessories-close-up",
+      "path": "TODO/250_ACCESSORIES_AND_HABERDASHERY.todo",
+      "description": "Owner's separation of wearable inventory from clothing accessories, required crop and release evidence."
+    },
+    {
+      "id": "today-pick-qualification-jan",
+      "path": "TODO/29_PERSONAL_DAILY_PICKS.todo",
+      "description": "Prior full Website failures and the bounded insight work that preserves private rating behavior."
+    },
     {
       "id": "black-swordsman-pieces-pair",
       "path": "TODO/249_BLACK_SWORDSMAN_PIECES_PAIR.todo",
@@ -1516,6 +1531,24 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "mehendi-photo-routing",
+      "locator": "2027-01-02 follow-up and completion evidence",
+      "entryIds": ["vdc-mehendi-photo-routing"],
+      "note": "The two supplied panels do not create outfit identities, generated editorials or fit evidence."
+    },
+    {
+      "sourceId": "accessories-close-up",
+      "locator": "Purpose, acceptance criteria and completion log",
+      "entryIds": ["vdc-accessories-close-up"],
+      "note": "Separate generated item previews from the supplied Benyar wrist photo. Preserve the lack of new outfit combinations and separate production and release evidence."
+    },
+    {
+      "sourceId": "today-pick-qualification-jan",
+      "locator": "2 January Website failure and repair",
+      "entryIds": ["vdc-accessories-close-up"],
+      "note": "Distinguish the already live minimal release, the failed full gate and the cause measured in the dense synthetic rating fixture."
+    },
     {
       "sourceId": "black-swordsman-pieces-pair",
       "locator": "Matched selected card and independent outfit images",
@@ -3924,6 +3957,40 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-mehendi-photo-routing",
+      "when": "2027-01-02T04:13:22.460+05:30",
+      "heading": "The same photo, different trousers",
+      "paragraphs": [
+        "The owner chose the existing beige-jogger photo for plain Mehendi with silver linen. The plain beige and black appearances stayed put. When the dupatta is selected, beige and silver use the pale-trouser half of the new supplied picture and black uses the other half.",
+        "The split followed the image's existing seam. Both panels keep their complete faces, shoes and source marks. The pale trousers in the picture do not match the selected options exactly, so the preview says so. The board and exports still show the chosen outfit, and the same photo does not make two ratings one."
+      ],
+      "evidence": [
+        {"sourceId": "mehendi-photo-routing", "locator": "Four exact preview route changes and native panel receipt"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The decoded panels reconstruct the source exactly, and the local coverage comparison finds no outfit identity or unrelated preview changes."},
+        {"state": "implemented", "text": "The independently keyed Mehendi choices use the supplied photos. Integrated browser qualification remains separate."}
+      ]
+    },
+    {
+      "id": "vdc-accessories-close-up",
+      "when": "2027-01-02T03:40:31.604+05:30",
+      "heading": "A photograph of the detail, not another outfit",
+      "paragraphs": [
+        "The owner sent one ring shaped like a watch and eleven watches. They wanted to find them in the wardrobe, but not have the app combine them with clothes. A ring needed a photograph of a finger, and a watch needed a wrist: the old full-outfit frame was too much for either.",
+        "The tie, dupatta and suspenders already had relationships with specific garments. Moving their cards to Haberdashery could not break those outfits. The new Accessories cards work the other way: click to see the item worn, then return to the collection without changing the outfit.",
+        "The owner sent a separate front view and wrist view for the Benyar. The new front view supplies just the watch in the sticker; the wrist photo keeps its original pixels inside a slightly larger portrait frame.",
+        "There was still a release question underneath the new pictures. The latest Black Swordsman card was already public, but the full tests had stopped on two stale image expectations and three slow picks. The image tests needed to check the surface actually being shown. The pick needed to stop ranking thousands of discarded outfits before it could show the one that mattered."
+      ],
+      "evidence": [
+        {"sourceId": "accessories-close-up", "locator": "Exact requested 12 items and wearing crops"},
+        {"sourceId": "today-pick-qualification-jan", "locator": "Failed full release and unchanged eligibility contract"}
+      ],
+      "capabilities": [
+        {"state": "verified", "text": "The newest published source was independently identified; the full qualification failures were separated from the live minimal release."}
+      ]
+    },
     {
       "id": "vdc-black-swordsman-pair-in-pieces",
       "when": "2026-12-30T22:02:20.972+05:30",

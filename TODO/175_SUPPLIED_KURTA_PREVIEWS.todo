@@ -1,17 +1,26 @@
 # Use the supplied Yellow and Mehendi Kurta model previews
 
-Status: DONE
-Milestone: Three exact kurta and jogger outfits each use their own supplied model photograph.
+Status: IN_PROGRESS
+Milestone: Keep the original Yellow and plain Mehendi photos; route four other existing Mehendi choices to authorized supplied previews.
 Dependencies: The exact Indian Traditional Wear catalogue, the supplied-photo preview route, and the optional Dupatta choices.
-Purpose: Show the owner's supplied styling for the existing kurta and jogger selections without borrowing the images for another bottom or accessory option.
+Purpose: Show supplied styling only for the exact ordered combinations the owner named, without changing any selected garments.
 Tasks:
 - [x] Register the Yellow/Beige and the two Mehendi/Black and Mehendi/Beige worn images.
 - [x] Verify the three active routes, retained garment boards, both exports and no substitution on image failure.
+- [x] Reuse the unchanged plain Mehendi/Beige photo for plain Mehendi/Silver-Grey Linen only; preserve the plain beige and black appearances.
+- [x] Split the supplied Mehendi diptych at the authored seam and route the three existing Silver-Gray Dupatta choices.
+- [x] Qualify the integrated worktree with the production build and four focused browser cases. Public Website readback is separate.
 Acceptance criteria:
-- Each photograph is used for its exact untucked pairing without a dupatta. A changed pair or an added dupatta does not use that photograph.
+- Only the exact named untucked selections use these supplied routes. With the dupatta, Silver-Grey Linen Trousers and Beige Pleated Joggers share the left pale-trouser panel; Black Pleated Joggers use the right panel.
+- A shared image does not combine boards, ratings, ordered garment IDs or export keys. Disclose the pictured pale trousers differ from the selected pieces; no new editorial, shade, score or pose edits.
 - The Yellow Diwali style thumbnail, existing garment-only products, outfit identities and private ratings stay distinct.
-Completion evidence: Local build, browser image-byte checks and both export regressions passed. Before adding new recipe choices, all 9,879 variant keys remain unchanged and the two Sherwani and three named Kurta/Bottom routes alone switch to supplied photos. A blocked Mehendi/Black image reports a failure and leaves the separate board available.
+Completion evidence:
+- Original December delivery: Local build, browser image-byte checks and both export regressions passed. At that source, all 9,879 variant keys remained unchanged, and the two Sherwani and three named Kurta/Bottom routes alone switched to supplied photos. A blocked Mehendi/Black image reported a failure and left the separate board available.
+- The 2027-01-02 source census has 13,972 active variants: exactly four changed preview rows and 13,968 unchanged. All 13,982 current and retained rows matched for ordered pieces, hem, outfit and private keys, garment boards and existing editorial assets.
+- `public/editorial/styling/mehendi-kurta-silver-dupatta-panels-owner-92f4139b8630.json` pins the source and both 672 x 756 PNGs. Rejoining their decoded panels at x=672 reproduced all original RGBA pixels; native visual review showed both faces, complete shoes and source marks. No global pose comparison was performed.
+- Three focused domain tests passed across `tests/mehendi-preview.test.ts` and `tests/supplied-traditional-preview.test.ts`, covering shared bytes, all six distinct Mehendi board and rating identities, and both exports. All four cases in `tests/browser/mehendi-preview.spec.ts` pass in the integrated Edge run, including displayed disclosure and the unchanged selected bottom and rating key.
 Completion log:
+- 2027-01-02 - The owner authorized plain silver to reuse the beige photo and requested the exact left/right dupatta routes. No inventory or recipe keys were added, removed or migrated.
 - 2026-12-27 - The three unchanged PNGs contain no ancillary metadata. Yellow's Diwali style thumbnail stays on its separate route.
 - 2026-12-27 - The owner supplied three images and named the exact bottom for each one.
 

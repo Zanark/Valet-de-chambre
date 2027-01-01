@@ -1587,10 +1587,11 @@ describe('realistic garment-only product assets', () => {
     const ids = wardrobe.map(garment => garment.id);
     const outfitIds = wardrobe.filter(isOutfitGarment).map(garment => garment.id);
     const request = combinationRequest(outfitIds, 'https://example.com/Valet-de-chambre/');
-    const sortedIds = [...ids].sort();
-    for (const current of manifests) {
-      expect(current.garments.map(entry => entry.id).sort()).toEqual(sortedIds);
+    const garmentProductIds = wardrobe.filter(garment => garment.category !== 'accessories').map(garment => garment.id).sort();
+    for (const current of [manifest, cutouts]) {
+      expect(current.garments.map(entry => entry.id).sort()).toEqual(garmentProductIds);
     }
+    expect(outlined.garments.map(entry => entry.id).sort()).toEqual(ids.sort());
     expect(request.selection.pieces.map(piece => piece.id).sort()).toEqual(outfitIds.sort());
     for (const piece of request.selection.pieces) {
       const polo = poloProductFor(piece.id);

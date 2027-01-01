@@ -898,7 +898,7 @@ for (const [index, viewport] of [
     expect(await page.locator('#garments').evaluate(node => node.scrollTop)).toBeGreaterThan(0);
     const filters = page.getByRole('group', { name: 'Filter garments' }).getByRole('button');
     expect(await filters.evaluateAll(buttons => buttons.map(button => button.getAttribute('data-category'))))
-      .toEqual(['all', 'top', 'bottom', 'accessory', 'athletic', 'footwear', 'other']);
+      .toEqual(['all', 'top', 'bottom', 'accessory', 'accessories', 'athletic', 'footwear', 'other']);
     for (const filter of await filters.all()) {
       await expect(filter).toHaveCSS('font-size', '12px');
       expect((await filter.boundingBox())!.height).toBeGreaterThanOrEqual(44);

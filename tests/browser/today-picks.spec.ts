@@ -104,7 +104,7 @@ for (const phase of ['fresh', 'restored'] as const) for (const offset of [0, 1] 
     expect(keys).toContain(key); expect(seen.has(key!)).toBe(false); seen.add(key!);
     await expect(page.locator('#random-status')).not.toContainText('This is a repeat');
     await expect(page.locator('#random-result .personal-rating')).not.toContainText(/1\/5|2\/5/);
-    await page.reload(); await enter(page);
+    await page.reload({ waitUntil: 'domcontentloaded' }); await enter(page);
     expect((await privateState(page)).recommendationHistory).toContainEqual({ date: `2026-12-${day}`, key });
   });
   if (offset === 1) {

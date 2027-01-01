@@ -41,6 +41,15 @@ describe('inventory-and-ratings insights', () => {
     expect(related.every(entry => !entry.excluded && entry.affinity < 0 && entry.affinity > -2)).toBe(true);
   });
 
+  it('ranks a requested subset using ratings from outfits outside that subset', () => {
+    const ratings = { 'lilac-tee--blue-jeans': 1, 'white-tee--black-cargos': 5 };
+    const select = (entry: ReturnType<typeof wardrobeInsights>[number]) =>
+      !entry.excluded && entry.garmentIds.includes('blue-jeans');
+    const expected = wardrobeInsights(ratings).filter(select);
+    expect(expected.some(entry => entry.rating === undefined && entry.affinity < 0)).toBe(true);
+    expect(wardrobeInsights(ratings, select)).toEqual(expected);
+  });
+
   it('weights two-piece evidence against a negative one-piece sample without borrowing a garment ban', () => {
     const entries = wardrobeInsights({
       'grey-ribbed--black-cargos--charcoal': 5,

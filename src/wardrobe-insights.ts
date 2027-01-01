@@ -29,8 +29,8 @@ for (const look of outfitCombinations()) {
   editorialRanks.set(outfitKey(look), describeOutfit(look).score);
 }
 
-export function wardrobeInsights(ratings: Readonly<Record<string, number>>): WardrobeInsight[] {
-  const entries = [...compositions.entries()].map(([key, aliases]) => {
+export function wardrobeInsightSnapshot(ratings: Readonly<Record<string, number>>) {
+  const entries: WardrobeInsight[] = [...compositions.entries()].map(([key, aliases]) => {
     const rated = aliases.filter(look => ratings[outfitKey(look)] !== undefined)
       .sort((a, b) => ratings[outfitKey(a)] - ratings[outfitKey(b)] || outfitKey(a).localeCompare(outfitKey(b)));
     const look = rated[0] ?? aliases[0];
@@ -38,6 +38,17 @@ export function wardrobeInsights(ratings: Readonly<Record<string, number>>): War
     return { look, key, garmentIds: outfitGarmentIds(look), rating, excluded: rating !== undefined && rating <= 2,
       relatedRatings: 0, affinity: 0, editorialRank: editorialRanks.get(outfitKey(look))! };
   });
+  return { entries, rank: (select?: (entry: WardrobeInsight) => boolean) => rankInsights(entries, select) };
+}
+
+export function wardrobeInsights(ratings: Readonly<Record<string, number>>, select?: (entry: WardrobeInsight) => boolean): WardrobeInsight[] {
+  return wardrobeInsightSnapshot(ratings).rank(select);
+}
+
+function rankInsights(entries: readonly WardrobeInsight[], select?: (entry: WardrobeInsight) => boolean): WardrobeInsight[] {
+  const selected = (select ? entries.filter(select) : entries).map(entry => ({ ...entry }));
+  if (!selected.length) return selected;
+  // Ratings outside the returned subset still inform affinities within it.
   const samples = entries.filter(entry => entry.rating !== undefined);
   const sampleSizes = samples.map(sample => new Set(sample.garmentIds).size);
   const samplesByGarment = new Map<string, { index: number; count: number }[]>();
@@ -52,7 +63,7 @@ export function wardrobeInsights(ratings: Readonly<Record<string, number>>): War
   });
   const overlaps = new Uint32Array(samples.length), shared = new Uint32Array(samples.length);
   const related: number[] = [];
-  for (const entry of entries) {
+  for (const entry of selected) {
     let weighted = 0, weight = 0;
     const ids = new Set(entry.garmentIds);
     for (const id of ids) {
@@ -78,7 +89,7 @@ export function wardrobeInsights(ratings: Readonly<Record<string, number>>): War
     entry.affinity = weight ? weighted / weight * entry.relatedRatings / (entry.relatedRatings + 3) : 0;
   }
   const tier = (entry: WardrobeInsight) => entry.rating === undefined ? 0 : entry.rating - 2;
-  return entries.sort((a, b) => Number(a.excluded) - Number(b.excluded) || tier(b) - tier(a)
+  return selected.sort((a, b) => Number(a.excluded) - Number(b.excluded) || tier(b) - tier(a)
     || b.affinity - a.affinity || b.editorialRank - a.editorialRank || a.key.localeCompare(b.key));
 }
 

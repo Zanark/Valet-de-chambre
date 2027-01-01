@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { expect, test, type Locator } from '@playwright/test';
 import registeredTemplates from '../../src/outfit-photo-templates.json' with { type: 'json' };
 import { wardrobe } from '../../src/wardrobe';
-import { boardCard, click, enter, expectedOutlinedProduct, explorePiece, openPanel, openStyle, setTheme } from './viewport-helpers';
+import { boardCard, click, enter, expectedCollectionProduct, expectedOutlinedProduct, explorePiece, openPanel, openStyle, setTheme } from './viewport-helpers';
 
 async function expectDuskyBlue(template: Locator): Promise<void> {
   const photo = await template.getAttribute('data-template-photo');
@@ -95,7 +95,7 @@ test('all default outfit garment references preserve original contours and curre
       src: (image as HTMLImageElement).src })));
   expect(references).toHaveLength(wardrobeCounts.outfitPieces);
   for (const { id, src } of references) {
-    const { image: edition, url } = expectedOutlinedProduct(id, page.url());
+    const { image: edition, url } = expectedCollectionProduct(id, page.url());
     expect(src).toBe(url);
     const pixels = await page.evaluate(async path => {
       const image = new Image(); image.crossOrigin = 'anonymous'; image.src = path; await image.decode();

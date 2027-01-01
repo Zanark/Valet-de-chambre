@@ -264,10 +264,12 @@ Each permitted kurta and trouser edge now branches into two ordered choices:
 without a dupatta, or with the one owned Silver-Gray Dupatta. That produces
 18 kurta choices from nine edges. The two fixed Sherwani edges do not branch.
 The preview join uses the complete `[top, accessory, bottom]` order, so the
-old no-accessory photo can't be selected for the adorned look. There is no
-new photo for every tuple: a transparent accessory layer is composited over
-the same pinned construction base, while the board uses three independent
-product images. [S279]
+plain photo isn't used for the adorned look. A choice without a supplied
+photo composites a transparent accessory layer over a pinned construction
+base. The owner can instead register one unchanged photo or panel for two
+exact recipes, as with the pale-trouser Mehendi previews. The preview
+asset is shared, but the board still uses the selected product images and
+the ratings and exports still distinguish the ordered combinations. [S279] [S277]
 
 **Changed-condition retry:** change from Mehendi with black pleated joggers
 to Yellow Kurta. Black is not a valid bottom for Yellow, so the picker falls

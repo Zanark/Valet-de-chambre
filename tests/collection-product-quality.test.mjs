@@ -33,8 +33,8 @@ function fixture(t) {
   function receipt(...reviews) { saveJson(reviewPath, { schemaVersion: 1, reviews }); }
   function image(id, path, bytes, overrides = {}) {
     const sha256 = hash(bytes);
-    const { width = 600, height = 800, declaredPath = posix.relative(outlineDir, path), version = sha256.slice(0, 12) } = overrides;
-    save('src/wardrobe.ts', `export const wardrobe = [{ id: '${id}' }];`);
+    const { width = 600, height = 800, declaredPath = posix.relative(outlineDir, path), version = sha256.slice(0, 12), category = 'top' } = overrides;
+    save('src/wardrobe.ts', `export const wardrobe = [{ id: '${id}', category: '${category}' }];`);
     save('src/garment-art.ts', 'export const garmentCollectionPhoto = (id: string) => ({ name: `garments/outlined/${id}` });');
     const routes = JSON.stringify({ [`garments/outlined/${id}`]: `${path.slice('public/'.length)}?v=${version}` });
     save('src/editorial-assets.ts', `const routes = ${routes};\nexport const editorialAsset = (key: keyof typeof routes) => import.meta.env.BASE_URL + routes[key];`);
@@ -168,6 +168,27 @@ test('a Collection-only pair needs its own manifest entry and review, not the si
   assert.throws(() => validateCollectionProducts(base, dist), /missing or stale visual receipt/);
   receipt(pair);
   assert.deepEqual(validateCollectionProducts(base, dist), { reviewed: 1, retained: 0 });
+});
+
+test('body-accessory stickers need their own exact route and accessory-only review, not a worn portrait', t => {
+  const { base, dist, retain, receipt, image } = fixture(t);
+  const bytes = read(legacyPath);
+  const id = 'new-ring';
+  const sticker = `public/editorial/accessories/products/${id}-sticker-v1.webp`;
+  const options = { category: 'accessories' };
+  retain();
+  const row = image(id, sticker, bytes, options);
+  receipt(row);
+  assert.throws(() => validateCollectionProducts(base), /unexpected visual criteria fields/);
+  receipt({ ...row, criteria: { accessoryOnly: true, smoothWhiteStickerEdge: true } });
+  assert.deepEqual(validateCollectionProducts(base, dist), { reviewed: 1, retained: 0 });
+
+  image(id, 'public/editorial/accessories/products/different-ring-sticker-v1.webp', bytes, options);
+  assert.throws(() => validateCollectionProducts(base), /Collection must use a revisioned repository product/);
+  image(id, `public/editorial/accessories/worn/${id}-worn-v1.webp`, bytes, options);
+  assert.throws(() => validateCollectionProducts(base), /Collection must use a revisioned repository product/);
+  image(id, sticker, bytes, { category: 'top' });
+  assert.throws(() => validateCollectionProducts(base), /Collection must use a revisioned repository product/);
 });
 
 test('all current product publication lanes gate their exact site before upload or recovery', () => {

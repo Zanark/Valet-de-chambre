@@ -5,7 +5,7 @@ import { outfitWardrobe, wardrobe } from '../../src/wardrobe';
 import { collectionAddedDates, sortCollection } from '../../src/collection-sort';
 import { enter, openOptions, openPanel, setTheme } from './viewport-helpers';
 
-const outfitTypes = collectionTypes.filter(type => !isInventoryOnlyCategory(type.category));
+const outfitTypes = collectionTypes.filter(type => !isInventoryOnlyCategory(type.category) && type.id !== 'belts');
 
 for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }, { width: 320, height: 568 }, { width: 844, height: 390 }]) {
   test(`Collection types wrap and filter within the selected parent at ${viewport.width}x${viewport.height}`, { tag: '@onboarding-inventory' }, async ({ page }, testInfo) => {
@@ -30,7 +30,7 @@ for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844
       && filter.left >= bounds.x - 1 && filter.right <= bounds.x + bounds.width + 1)).toBe(true);
     const rows = [...new Set(filters.map(filter => filter.top))];
     if (viewport.width <= 600) {
-      expect(rows.map(y => filters.filter(filter => filter.top === y).length)).toEqual([4, 3]);
+      expect(rows.map(y => filters.filter(filter => filter.top === y).length)).toEqual([4, 4]);
     } else {
       expect(rows).toHaveLength(1);
     }

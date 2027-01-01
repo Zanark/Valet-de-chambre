@@ -1788,6 +1788,138 @@
         "wellPressed": true,
         "smoothWhiteStickerEdge": true
       }
+    },
+    {
+      "garmentId": "silver-watch-ring",
+      "path": "public/editorial/accessories/products/silver-watch-ring-sticker-v1.webp",
+      "sha256": "5ccfa276d2d424eb19b96eb05ad9190b0d43c510155d8f77b433a23c27e75238",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "casio-enticer-silver",
+      "path": "public/editorial/accessories/products/casio-enticer-silver-sticker-v1.webp",
+      "sha256": "8338e084971a60ccb13049eb7ed3acccad6538931c1bf25de414f3189a14c957",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "timex-analog-leather-brown-dial",
+      "path": "public/editorial/accessories/products/timex-analog-leather-brown-dial-sticker-v1.webp",
+      "sha256": "f4e43470613694343d510a95918a0cddd8e580c24a3d5cc17f2c4573183f4862",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "timex-rose-gold-leather-strap",
+      "path": "public/editorial/accessories/products/timex-rose-gold-leather-strap-sticker-v1.webp",
+      "sha256": "5231a87eb312af05bd9c6614baeae4df340a718693933493037c58feb1739144",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "carlington-black-pattern-dial",
+      "path": "public/editorial/accessories/products/carlington-black-pattern-dial-sticker-v1.webp",
+      "sha256": "c0018784bfd0b257fe13d4faf0dd2ffb0b8b98fa314fd1e0151debb786ee67cd",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "timex-green-roman-numerals",
+      "path": "public/editorial/accessories/products/timex-green-roman-numerals-sticker-v1.webp",
+      "sha256": "179d2d491aebb9242d803dbe291f61e312f9cf3b9dc6c324f1457bc30cddec87",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "novelty-watch-manga-style",
+      "path": "public/editorial/accessories/products/novelty-watch-manga-style-sticker-v1.webp",
+      "sha256": "236587f1301cdeadbac290565ced353d9b2f371b8cd555f0886c7261980eee54",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "carlington-aqua-steel",
+      "path": "public/editorial/accessories/products/carlington-aqua-steel-sticker-v1.webp",
+      "sha256": "e529194fc7a3f249629e1cf23770a00ddf83237d84135d1dac54e00e2ebcb68a",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "titan-karishma-quartz-green-dial",
+      "path": "public/editorial/accessories/products/titan-karishma-quartz-green-dial-sticker-v1.webp",
+      "sha256": "8b6fd49b2e7f8a97b5fd31581e3d6ae585afa910086a7a907690858f163003c7",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "benyar-business-casual",
+      "path": "public/editorial/accessories/products/benyar-business-casual-sticker-v1.webp",
+      "sha256": "132886739ae2ad7a58d4832259556ab5641310c8db20c0f26d51186267879fa5",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:17:17+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "sonata-digital-plastic-strap",
+      "path": "public/editorial/accessories/products/sonata-digital-plastic-strap-sticker-v1.webp",
+      "sha256": "a970b3d2ec7806d4afce4dbbbe42436b329d3e6304fcd38958ae894350d901c1",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
+    },
+    {
+      "garmentId": "amazfit-gtr-2e",
+      "path": "public/editorial/accessories/products/amazfit-gtr-2e-sticker-v1.webp",
+      "sha256": "9b54bb51e3d389396674cc46776ed1e1940f051af297a54c1831c1a24ee24146",
+      "reviewer": "GitHub Copilot (local visual and raster review; not owner approval)",
+      "reviewedAt": "2027-01-02T04:11:23+05:30",
+      "criteria": {
+        "accessoryOnly": true,
+        "smoothWhiteStickerEdge": true
+      }
     }
   ]
 }

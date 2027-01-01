@@ -7,7 +7,8 @@ export const collectionCategories = [
   { id: 'all', label: 'All pieces' },
   { id: 'top', label: 'Tops' },
   { id: 'bottom', label: 'Bottoms' },
-  { id: 'accessory', label: 'Accessories' },
+  { id: 'accessory', label: 'Haberdashery' },
+  { id: 'accessories', label: 'Accessories' },
   { id: 'athletic', label: 'Athletic' },
   { id: 'footwear', label: 'Footwear' },
   { id: 'other', label: 'Others' },
@@ -41,8 +42,12 @@ export const collectionTypes = [
   { id: 'shorts', label: 'Shorts', category: 'bottom' },
   { id: 'traditional-bottoms', label: 'Traditional bottoms', category: 'bottom' },
   { id: 'tailored-trousers', label: 'Tailored trousers', category: 'bottom' },
-  { id: 'business-casual-accessories', label: 'Business Casual accessories', category: 'accessory' },
+  { id: 'business-casual-accessories', label: 'Tie & Suspenders', category: 'accessory' },
   { id: 'dupatta', label: 'Dupatta', category: 'accessory' },
+  { id: 'belts', label: 'Belts', category: 'accessory' },
+  { id: 'rings', label: 'Rings', category: 'accessories' },
+  { id: 'watches', label: 'Watches', category: 'accessories' },
+  { id: 'necklaces', label: 'Necklaces', category: 'accessories' },
   { id: 'sleeveless-vests', label: 'Sleeveless vests', category: 'other' },
   { id: 'jersey-vests', label: 'Jersey vests', category: 'other' },
   { id: 'boxer-shorts', label: 'Boxer shorts', category: 'other' },
@@ -50,7 +55,6 @@ export const collectionTypes = [
   { id: 'ankle-socks', label: 'Ankle socks', category: 'other' },
   { id: 'full-length-socks', label: 'Full-length socks', category: 'other' },
   { id: 'headwear', label: 'Headwear', category: 'other' },
-  { id: 'belts', label: 'Belts', category: 'other' },
   { id: 'swimming-trunks', label: 'Swimming trunks', category: 'athletic' },
   { id: 'swimming-caps', label: 'Swimming caps', category: 'athletic' },
   { id: 'swimming-goggles', label: 'Swimming goggles', category: 'athletic' },
@@ -86,6 +90,9 @@ export function garmentCollectionType(garment: Garment): CollectionType {
     case 'necktie':
     case 'suspenders': return 'business-casual-accessories';
     case 'dupatta': return 'dupatta';
+    case 'ring': return 'rings';
+    case 'watch': return 'watches';
+    case 'necklace': return 'necklaces';
     case 'sleeveless-vest': return 'sleeveless-vests';
     case 'jersey-vest': return 'jersey-vests';
     case 'boxer-shorts': return 'boxer-shorts';
@@ -126,7 +133,12 @@ export function garmentCollectionType(garment: Garment): CollectionType {
 }
 
 export function matchesCollection(garment: Garment, category: CollectionCategory, type: CollectionType | 'all'): boolean {
-  const section = garment.category === 'outerwear' ? 'top' : garment.category;
-  return (section === category || category === 'all' && !isInventoryOnlyCategory(section))
+  const section = garment.model === 'belt' ? 'accessory' : garment.category === 'outerwear' ? 'top' : garment.category;
+  return (category === 'all' ? !isInventoryOnlyCategory(garment.category) : section === category)
     && (type === 'all' || garmentCollectionType(garment) === type);
+}
+
+export function collectionTypeInCategory(type: typeof collectionTypes[number], category: CollectionCategory): boolean {
+  if (category !== 'all') return type.category === category;
+  return !isInventoryOnlyCategory(type.category) && type.id !== 'belts';
 }

@@ -1,4 +1,5 @@
 import { businessCasualBraces } from './business-casual-braces-data';
+import { silverGrayDupattaId, silverGreyLinenTrousersId } from './traditional-wear-data';
 
 type SuppliedWornReference = {
   id: string;
@@ -13,6 +14,22 @@ type SuppliedWornReference = {
     alt: string;
   };
   limits: string;
+};
+
+const plainMehendiBeigePhoto = {
+  name: 'styling/mehendi-kurta-beige-pleated-joggers-v1',
+  path: 'editorial/styling/mehendi-kurta-beige-pleated-joggers-v1.png',
+  sha256: 'abd4b359c5712c15a694006a3db5bce2711dc9d7e283f28ae2f3d94ee1585fc5',
+  width: 864, height: 1152,
+  alt: 'Supplied styling photo: an untucked mehendi-olive kurta and pale trousers among yellow and orange garlands.',
+};
+
+const mehendiDupattaPalePhoto = {
+  name: 'styling/mehendi-kurta-silver-dupatta-pale-bottom-owner-5fb16e0b8807',
+  path: 'editorial/styling/mehendi-kurta-silver-dupatta-pale-bottom-owner-5fb16e0b8807.png',
+  sha256: '5fb16e0b880708cefbb07179cabdf1fffcff8250ade3410fd3f98983d9153e9c',
+  width: 672, height: 756,
+  alt: 'Supplied styling photo: an untucked mehendi-olive kurta, a silver-gray dupatta over one shoulder, and pale trousers by a courtyard railing.',
 };
 
 const suppliedWornReferences: readonly SuppliedWornReference[] = [
@@ -62,14 +79,15 @@ const suppliedWornReferences: readonly SuppliedWornReference[] = [
     id: 'mehendi-kurta-beige',
     garmentIds: ['mehendi-kurta', 'beige-pleated-joggers'],
     hem: 'untucked',
-    photo: {
-      name: 'styling/mehendi-kurta-beige-pleated-joggers-v1',
-      path: 'editorial/styling/mehendi-kurta-beige-pleated-joggers-v1.png',
-      sha256: 'abd4b359c5712c15a694006a3db5bce2711dc9d7e283f28ae2f3d94ee1585fc5',
-      width: 864, height: 1152,
-      alt: 'Supplied styling photo: an untucked mehendi-olive kurta and pale trousers among yellow and orange garlands.',
-    },
+    photo: plainMehendiBeigePhoto,
     limits: 'Unchanged owner-supplied styling photo for Mehendi Kurta and Beige Pleated Joggers without the dupatta. The photographed trousers look cream and tapered; the owned joggers’ sewn pintucks are not confirmed by this photo. Not a try-on or evidence of fit; shoes are not inventory.',
+  },
+  {
+    id: 'mehendi-kurta-silver-grey-linen',
+    garmentIds: ['mehendi-kurta', silverGreyLinenTrousersId],
+    hem: 'untucked',
+    photo: plainMehendiBeigePhoto,
+    limits: 'This plain Mehendi look reuses the unchanged Beige Pleated Joggers photo. The pictured cream, tapered trousers differ from the selected Silver-Grey Linen Trousers in colour and shape. The garment board shows the selected pieces; this photo is not evidence of fit. Shoes are not inventory.',
   },
   {
     id: 'mehendi-kurta-black',
@@ -83,6 +101,33 @@ const suppliedWornReferences: readonly SuppliedWornReference[] = [
       alt: 'Supplied styling photo: a seated model in an untucked mehendi-olive kurta and black trousers.',
     },
     limits: 'Unchanged owner-supplied styling photo for Mehendi Kurta and Black Pleated Joggers without the dupatta. The pose and kurta hide the waistband and upper pleats. Not a try-on or evidence of fit; shoes and props are not inventory.',
+  },
+  {
+    id: 'mehendi-kurta-beige-dupatta',
+    garmentIds: ['mehendi-kurta', silverGrayDupattaId, 'beige-pleated-joggers'],
+    hem: 'untucked',
+    photo: mehendiDupattaPalePhoto,
+    limits: 'Unchanged left panel of the owner-supplied Mehendi and Silver-Gray Dupatta photograph. The pictured pale trousers differ from the selected Beige Pleated Joggers in colour and shape; the joggers’ pintucks are not confirmed. See the garment board for the selected pieces, not the photo for fit. Shoes and props are not inventory.',
+  },
+  {
+    id: 'mehendi-kurta-silver-grey-linen-dupatta',
+    garmentIds: ['mehendi-kurta', silverGrayDupattaId, silverGreyLinenTrousersId],
+    hem: 'untucked',
+    photo: mehendiDupattaPalePhoto,
+    limits: 'Unchanged left panel of the owner-supplied Mehendi and Silver-Gray Dupatta photograph. The pictured pale trousers differ from the selected Silver-Grey Linen Trousers in colour and shape. See the garment board for the selected pieces, not the photo for fit. Shoes and props are not inventory.',
+  },
+  {
+    id: 'mehendi-kurta-black-dupatta',
+    garmentIds: ['mehendi-kurta', silverGrayDupattaId, 'black-pleated-joggers'],
+    hem: 'untucked',
+    photo: {
+      name: 'styling/mehendi-kurta-silver-dupatta-black-bottom-owner-41333406f212',
+      path: 'editorial/styling/mehendi-kurta-silver-dupatta-black-bottom-owner-41333406f212.png',
+      sha256: '41333406f212b3543e6634cfd62ac4a4013078560d23c6d0c175e703135aa5a7',
+      width: 672, height: 756,
+      alt: 'Supplied styling photo: an untucked mehendi-olive kurta, a silver-gray dupatta draped on both shoulders, and black trousers in a courtyard.',
+    },
+    limits: 'Unchanged right panel of the owner-supplied Mehendi and Silver-Gray Dupatta photograph. The pose and kurta obscure the upper construction of the Black Pleated Joggers. This is not a try-on or evidence of fit. Shoes and props are not inventory.',
   },
   {
     id: 'aqua-mint-linen-dupatta',
@@ -141,9 +186,14 @@ const suppliedWornReferences: readonly SuppliedWornReference[] = [
 const byVariant = new Map(suppliedWornReferences.map(reference => [
   `${reference.garmentIds.join('--')}--${reference.hem ?? 'layered'}`, reference,
 ]));
-const byName = new Map(suppliedWornReferences.map(({ photo }) => [photo.name, photo]));
-if (byVariant.size !== suppliedWornReferences.length || byName.size !== suppliedWornReferences.length) {
-  throw new Error('Duplicate supplied worn photo outfit or asset name.');
+if (byVariant.size !== suppliedWornReferences.length) {
+  throw new Error('Duplicate outfit for a supplied worn photo.');
+}
+const byName = new Map<string, SuppliedWornReference['photo']>();
+for (const { photo } of suppliedWornReferences) {
+  const registered = byName.get(photo.name);
+  if (registered && registered !== photo) throw new Error('Duplicate name for different supplied worn photos.');
+  byName.set(photo.name, photo);
 }
 
 export const suppliedWornReferenceFor = (variantKey: string) => byVariant.get(variantKey);

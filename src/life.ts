@@ -125,20 +125,31 @@ const ownedPickSupported = (look: Outfit) => !outfitUsesReference(look) && !outf
     || ['polo-shirt', 'kurta', 'sherwani'].includes(getGarment(look.topId).model)) && validOutfit(look)));
 const ownedPickAliases = new Map(outfitCombinations().filter(ownedPickSupported)
   .map(look => [outfitKey(look), pickIdentity(look)]));
+const ownedPickIdentities = new Set(ownedPickAliases.values());
 const ownedPicks = [...new Map(outfitCombinations().filter(ownedPickSupported)
   .map(look => [pickIdentity(look), look])).values()].map(describeOutfit);
 
 function candidatesFromInsights(insights: ReturnType<typeof wardrobeInsights>): Recommendation[] {
-  const order = new Map(insights.filter(entry => !entry.excluded)
-    .map((entry, index) => [entry.key, index]));
+  const order = new Map(insights.map((entry, index) => [entry.key, index]));
   return ownedPicks.map(look => ({ look, position: order.get(pickIdentity(look)) }))
     .filter(candidate => candidate.position !== undefined)
     .sort((a, b) => a.position! - b.position!)
     .map(candidate => candidate.look);
 }
 
+function todayPickInsights(state: LifeState, key?: string) {
+  return wardrobeInsights(effectiveRatings(state.ratings, state.combinationRatings),
+    entry => !entry.excluded && (key === undefined ? ownedPickIdentities.has(entry.key) : entry.key === key));
+}
+
 export function todayPickCandidates(state: LifeState): Recommendation[] {
-  return candidatesFromInsights(wardrobeInsights(effectiveRatings(state.ratings, state.combinationRatings)));
+  return candidatesFromInsights(todayPickInsights(state));
+}
+
+export function todayPickEligible(state: LifeState, look: Outfit): boolean {
+  if (!validOutfit(look)) return false;
+  const key = pickIdentity(look);
+  return ownedPickIdentities.has(key) && todayPickInsights(state, key).length > 0;
 }
 
 function recentPickHistory(state: LifeState, date: string): LifeState['recommendationHistory'] {
@@ -158,7 +169,7 @@ export function pickForToday(state: LifeState, date: string, previous?: Outfit, 
     const identity = ownedPickAliases.get(entry.key);
     if (identity && (!seen.has(identity) || seen.get(identity)! < entry.date)) seen.set(identity, entry.date);
   }
-  const insights = wardrobeInsights(effectiveRatings(state.ratings, state.combinationRatings));
+  const insights = todayPickInsights(state);
   const eligible = candidatesFromInsights(insights);
   const alternatives = eligible.filter(look => !previous || pickIdentity(look) !== pickIdentity(previous));
   const choices = alternatives.length ? alternatives : eligible;
@@ -180,7 +191,7 @@ export function pickForToday(state: LifeState, date: string, previous?: Outfit, 
 
 export function recordTodayPick(state: LifeState, date: string, look: Outfit): void {
   const history = recentPickHistory(state, date);
-  if (!validOutfit(look) || !todayPickCandidates(state).some(candidate => pickIdentity(candidate) === pickIdentity(look))) {
+  if (!todayPickEligible(state, look)) {
     throw new Error('This outfit is no longer eligible for today. Choose another pick.');
   }
   const key = outfitKey(look);

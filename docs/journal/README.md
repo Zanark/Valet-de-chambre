@@ -1,5 +1,19 @@
 # A wardrobe, not a shopping list
 
+## 2 January 2027 - The same photo, different trousers
+
+Plain Mehendi with silver linen reuses the beige photo. For the dupatta
+choices, the owner's two-panel image was split at its original seam:
+silver and beige share the pale panel, and black uses the other. The
+boards and private ratings keep their distinct choices. See `vdc-mehendi-photo-routing`.
+
+## 2 January 2027 - A photograph of the detail, not another outfit
+
+The owner asked for a shelf for watches and rings that would not change the
+outfit catalogue. The watches get wrist views, the ring gets a finger view,
+and compatible pieces such as the tie keep their outfit identities in a
+separate Haberdashery section. See `vdc-accessories-close-up`.
+
 ## 30 December 2026 - The same tee should not lose a side
 
 The Black Swordsman card had both views in Collection and only one in

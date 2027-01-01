@@ -14,10 +14,13 @@ const transitionCommit = 'ad2446b7dc632b7c25af002c0858c73dd73bcb0e';
 const transitionOriginalsHash = '6389aa03e616a17258f83029a7930b2216033f29d909bfbacd4d3913150ec134';
 const manifestFile = 'public/editorial/garments/outlined/manifest.json';
 const scope = /^public\/editorial\/garments\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:png|webp)$/;
+const accessoryScope = /^public\/editorial\/accessories\/products\/([a-z0-9]+(?:-[a-z0-9]+)*)-sticker-v[1-9][0-9]*\.webp$/;
 const idPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hashPattern = /^[a-f0-9]{64}$/;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const knownCriteria = ['garmentOnly', 'wellPressed', 'smoothWhiteStickerEdge'];
+const accessoryCriteria = ['accessoryOnly', 'smoothWhiteStickerEdge'];
+const accessorySticker = (id, path) => accessoryScope.exec(path)?.[1] === id;
 const originalWrinklesException = Object.freeze({
   garmentId: 'cyan-silver-dupatta-kurta',
   path: 'public/editorial/garments/traditional-sticker-v3/cyan-silver-dupatta-kurta-outlined.webp',
@@ -58,13 +61,15 @@ function reviewsFor(base) {
     fields(review, ['garmentId', 'path', 'sha256', 'reviewer', 'reviewedAt', 'criteria'], 'visual review');
     const { garmentId: id, path, sha256, reviewer, reviewedAt, criteria } = review;
     assert.ok(typeof id === 'string' && idPattern.test(id) && !reviews.has(id), `Invalid or duplicate Collection review garment: ${id}`);
-    assert.ok(typeof path === 'string' && scope.test(path) && typeof sha256 === 'string' && hashPattern.test(sha256),
+    assert.ok(typeof path === 'string' && (scope.test(path) || accessorySticker(id, path)) &&
+      typeof sha256 === 'string' && hashPattern.test(sha256),
       `${id}: visual receipt must name a canonical product path and full lowercase SHA-256.`);
     assert.ok(typeof reviewer === 'string' && reviewer === reviewer.trim() && reviewer.length >= 2 && reviewer.length <= 100 &&
       !/[\x00-\x1f]/.test(reviewer) && timestamp(reviewedAt), `${id}: actual reviewer and ISO review timestamp required.`);
-    fields(criteria, knownCriteria, 'visual criteria');
+    const requiredCriteria = accessorySticker(id, path) ? accessoryCriteria : knownCriteria;
+    fields(criteria, requiredCriteria, 'visual criteria');
     const keepsOriginalWrinkles = Object.entries(originalWrinklesException).every(([key, value]) => review[key] === value);
-    assert.ok(knownCriteria.every(key => criteria[key] === (key === 'wellPressed' ? !keepsOriginalWrinkles : true)),
+    assert.ok(requiredCriteria.every(key => criteria[key] === (key === 'wellPressed' ? !keepsOriginalWrinkles : true)),
       keepsOriginalWrinkles
         ? `${id}: the owner-authorized cutout requires garmentOnly and smoothWhiteStickerEdge to be true and wellPressed to be false.`
         : `${id}: all visual criteria must be explicitly attested.`);
@@ -94,11 +99,12 @@ function collectionRoutes(base) {
   const { editorialAsset } = load('editorial-assets.ts');
   assert.ok(Array.isArray(wardrobe) && wardrobe.length, 'Collection has no owned inventory to verify.');
   const routes = new Map();
-  for (const { id } of wardrobe) {
+  for (const { id, category } of wardrobe) {
     assert.ok(typeof id === 'string' && idPattern.test(id) && !routes.has(id), `Invalid or duplicate owned garment: ${id}`);
     // Use the same owned-image and cache-busted public URL functions as the Collection.
     const route = /^\/Valet-de-chambre\/(.+)\?v=([a-f0-9]{12})$/.exec(editorialAsset(garmentCollectionPhoto(id).name));
-    assert.ok(route && scope.test(`public/${route[1]}`), `${id}: Collection must use a revisioned repository product PNG or WebP.`);
+    assert.ok(route && (category === 'accessories' ? accessorySticker(id, `public/${route[1]}`) : scope.test(`public/${route[1]}`)),
+      `${id}: Collection must use a revisioned repository product PNG or WebP.`);
     routes.set(id, { path: `public/${route[1]}`, revision: route[2] });
   }
   return routes;

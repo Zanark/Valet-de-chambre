@@ -1,0 +1,21 @@
+# Accessories and Haberdashery
+
+Status: IN_PROGRESS
+Milestone: Separate body-worn inventory records from clothing accessories; qualify the exact public preview and unchanged outfit identities.
+Dependencies: Existing inventory-only categories, immutable product routes, and the Website release gate.
+Purpose: Let the owner browse a ring and eleven watches with individual worn close-ups without adding them to outfit combinations.
+Tasks:
+- [x] Record one supplied ring and eleven named watches; the two alternate product views do not create extra items.
+- [x] Group the existing dupatta, necktie, suspenders and belts in Haberdashery; retain their existing outfit or inventory-only behavior.
+- [x] Review all 12 accessory-only transparent sticker thumbnails and all 12 item-specific worn views; bind the exact displayed bytes.
+- [x] Check card and dialog interaction, image failure, keyboard and phone behavior, and preservation of outfit and private keys.
+- [ ] Qualify the exact candidate and verify public Pages separately from the publication trigger.
+Acceptance criteria: Accessories is an inventory-only section. A card opens a small-scale photographic wearing example, with a finger for the ring and a wrist for each watch. A later necklace can carry a neck preview without creating a fictitious owned record now. No full model, paired outfit, score, price, wrist sizing or garment-ownership inference. Haberdashery is a Collection grouping, not a rewrite of any saved clothing identity.
+Completion evidence: The supplied references establish 12 individual records. The native wearable views use 11 generated examples and the owner's selected Benyar reference; none establishes personal fit. The supplied Benyar center is pixel-exact within its extended preview frame. Displayed thumbnail review and source-bound qualification are separate gates.
+Completion log:
+- 2027-01-02T03:40:31.604+05:30 - Owner asks for a new Accessories section with item-specific close-ups and for clothing accessories to be grouped as Haberdashery. Body-worn items explicitly do not combine with outfits.
+- 2027-01-02 - Owner supplies separate Benyar wrist and front-facing references. The 509x722 wrist image stays pixel-exact in its 512x768 frame. The final sticker is a clean 852x1136 watch-only cutout of the later front view; its predecessor is not published.
+- 2027-01-02 - The intermediate production build and 13 focused Edge cases pass, including all five prior Website regressions. The remaining accessory check initially captured a browser-external variable before verifying the image aspect ratio. Pass the expected orientation to the browser explicitly and requalify the final media and source.
+- 2027-01-02 - The final Node 22.24 production build and nine scoped Edge cases pass. The test opens and decodes each of the 12 worn previews, checks keyboard focus and the mobile failure state, and exercises the four revised Mehendi choices and the three Today’s Pick regressions. The source comparison preserves all 13,080 ordered combinations, 13,972 styling keys and 14,049 private keys. Full Website qualification and publication are separate.
+
+GitHub issue: https://github.com/Zanark/Valet-de-chambre/issues/248

@@ -192,12 +192,22 @@ describe('Indian Traditional Wear', () => {
       const outfit = { topId, bottomId: linen.id, accessoryId: silverGrayDupattaId } as const;
       const recipe = catalogue.find(item => item.privateOutfitKeys.includes(outfitKey(outfit)))!;
       const adorned = combinationRequest(outfitGarmentIds(outfit), 'https://example.com/', undefined, outfit);
-      expect(suppliedWornPreview(recipe)).toBeUndefined();
       expect(adorned).toMatchObject({
         selection: { garmentIds: [topId, silverGrayDupattaId, linen.id], accessoryId: silverGrayDupattaId },
-        assessment: null, template: { accessoryOverlay: photoTemplateFor(recipe).accessoryOverlay, limits },
+        assessment: null,
       });
-      expect(photoTemplateFor(recipe).accessoryOverlay).toBeDefined();
+      if (topId === 'mehendi-kurta') {
+        expect(suppliedWornPreview(recipe)).toMatchObject({
+          sourcePhoto: 'editorial/styling/mehendi-kurta-silver-dupatta-pale-bottom-owner-5fb16e0b8807.png',
+          garmentIds: [topId, silverGrayDupattaId, linen.id],
+        });
+        expect(adorned).toMatchObject({ modelPreview: suppliedWornPreview(recipe), template: null });
+      } else {
+        expect(suppliedWornPreview(recipe)).toBeUndefined();
+        const { accessoryOverlay } = photoTemplateFor(recipe);
+        expect(accessoryOverlay).toBeDefined();
+        expect(adorned).toMatchObject({ template: { accessoryOverlay, limits } });
+      }
       expect(fashionEvidence(outfit)).toMatchObject({
         styling: 'Untucked kurta with the Silver-Gray Dupatta draped over it',
         garments: [{ id: topId, role: 'top' }, { id: silverGrayDupattaId, role: 'accessory' }, { id: linen.id, role: 'bottom' }],

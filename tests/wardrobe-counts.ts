@@ -88,8 +88,9 @@ const outfitPieces = sweatpants + 2 * bracesSet + accessories + traditionalTops 
 const others = wardrobe.filter(g => g.category === 'other').length;
 const athletic = wardrobe.filter(g => g.category === 'athletic').length;
 const footwear = wardrobe.filter(g => g.category === 'footwear').length;
+const bodyAccessories = wardrobe.filter(g => g.category === 'accessories').length;
 export const wardrobeCounts = {
-  garments: outfitPieces + others + athletic + footwear, outfitPieces, others, athletic, footwear, tops: bracesSet + traditionalTops + poloShirts + graphicTees + 16 + long + shacketOnlyLong + short + restricted.size + hoodies + sweatshirts + standaloneHoodies + stitchedTops + mandarinShirts + coloredShirts, longSleeves: 11 + long + shacketOnlyLong,
+  garments: outfitPieces + others + athletic + footwear + bodyAccessories, outfitPieces, others, athletic, footwear, tops: bracesSet + traditionalTops + poloShirts + graphicTees + 16 + long + shacketOnlyLong + short + restricted.size + hoodies + sweatshirts + standaloneHoodies + stitchedTops + mandarinShirts + coloredShirts, longSleeves: 11 + long + shacketOnlyLong,
   bottoms: sweatpants + bracesSet + traditionalBottoms + 5 + newPlainDenims + joggers + cargoDenim + pleated + carpenters, ordinaryBottoms: 5 + newPlainDenims + cargoDenim + pleated, carpenters, carpenterGroups, carpenterVariants, cargoDenim, standaloneHoodies, stitchedTops,
   sweatpantGroups, sweatpantVariants,
   sweatpantLooksWith: (id: string) => sweatpants * sweatpantTopHems(getGarment(id)).length,

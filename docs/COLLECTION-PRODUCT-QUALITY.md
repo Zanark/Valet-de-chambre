@@ -11,6 +11,14 @@ be well pressed except for the exact owner-authorized Aqua-Mint edition below.
 This is separate from outfit editorials, style art, historical assets, browser
 photo overrides and the decision that a garment is owned.
 
+Body-worn inventory records in Accessories use the same transparent,
+smooth-contour product check, but no cloth-pressing claim. Their exact receipt
+uses `accessoryOnly` and `smoothWhiteStickerEdge`, both true. The display
+edition is registered in the current outlined manifest. Its separate worn
+preview can show the relevant body part only after opening the item, and
+does not create an outfit asset. The bound paths and hashes for both views
+are recorded in `config/accessory-photos.json`.
+
 1. Register the exact active outlined PNG or WebP in the product routing and
    current outlined manifest. Use a new immutable URL for a replacement; keep
    historical sources and image URLs intact. A distinct product-card edition

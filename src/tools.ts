@@ -1,14 +1,14 @@
 import { getGarment, outfitLabel, outfitWardrobe, wardrobe, type Outfit, type Recommendation } from './wardrobe';
 import { scoreBadge, scoreDetailsButton } from './fashion-score';
 import { personalRatingBadge } from './personal-ratings';
-import { initialLife, outfitKey, pickForToday, rateCombination, rateOutfit, recordTodayPick, today, todayPickCandidates, validateLife, type LifeState } from './life';
+import { initialLife, outfitKey, pickForToday, rateCombination, rateOutfit, recordTodayPick, today, todayPickEligible, validateLife, type LifeState } from './life';
 import { combinationRating, effectiveRatings, explicitCombinationRating, garmentCombinationKey, outfitCatalogue, suppliedWornPreview } from './outfit-catalogue';
 import { outfitQuickLook, renderOutfitTemplates } from './outfit-template';
 import { downloadJson, preparePhoto, readLife, verifyBackupPhotos, writeLife } from './private-store';
 import { captureFormDrafts } from './preferences-export';
 import { colourContexts, colourGuideView, type ColourContext } from './colour-guide';
 import { boardForOutfit, outfitBoard } from './outfit-boards';
-import { automaticCapsule, compositionIdentity, isAutomaticSuggestion, suggestedRotation, wardrobeInsights, type WardrobeInsight } from './wardrobe-insights';
+import { automaticCapsule, compositionIdentity, isAutomaticSuggestion, suggestedRotation, wardrobeInsights, wardrobeInsightSnapshot, type WardrobeInsight } from './wardrobe-insights';
 import './tools.css';
 import { mergeSpending, spendingEntry, spendingFromExport, tagSpending } from './spending';
 import { spendingView } from './spending-ui';
@@ -172,7 +172,7 @@ export class WardrobeTools {
     this.root.querySelector<HTMLElement>(`[data-combination="${CSS.escape(key)}"] [name=rating]`)?.focus();
   }
   eligibleForToday(look: Outfit): boolean {
-    return todayPickCandidates(this.state).some(candidate => outfitKey(candidate) === outfitKey(look));
+    return todayPickEligible(this.state, look);
   }
   async pickToday(previous?: Outfit) {
     if (!this.ready || this.busy) throw new Error('Private ratings are loading or busy. Try again when they finish.');
@@ -209,7 +209,9 @@ export class WardrobeTools {
   rankRecommendations(looks: Recommendation[]): Recommendation[] {
     if (!this.ready) return looks;
     if (!this.ratingsReadable) return [];
-    const order = new Map(wardrobeInsights(this.effectiveRatings()).filter(entry => !entry.excluded).map((entry, index) => [entry.key, index]));
+    const keys = new Set(looks.map(compositionIdentity));
+    const order = new Map(wardrobeInsights(this.effectiveRatings(), entry => !entry.excluded && keys.has(entry.key))
+      .map((entry, index) => [entry.key, index]));
     return looks.filter(look => order.has(compositionIdentity(look)))
       .sort((a, b) => order.get(compositionIdentity(a))! - order.get(compositionIdentity(b))!);
   }
@@ -335,22 +337,23 @@ export class WardrobeTools {
     if (this.tab === 'combinations') return this.combinations();
     if (this.tab === 'board') return `${this.intro('Your current outfit, clearly.', 'A photographic arrangement of the selected owned pieces, including every layer. This is not an on-body try-on. Browse or rate looks; no board names or logging required.')}<section class="automatic-board">${this.look(this.current())}</section>`;
     if (!this.ratingsReadable) return `${this.intro('Your saved ratings need attention.', 'Personalised suggestions are paused because your ratings could not be read safely. Reload or use Backup & restore; existing records have not been replaced.')}`;
-    const entries = wardrobeInsights(this.effectiveRatings()), eligible = entries.filter(isAutomaticSuggestion);
+    const { entries, rank } = wardrobeInsightSnapshot(this.effectiveRatings());
     const rated = entries.filter(entry => entry.rating !== undefined);
+    if (this.tab === 'inspiration') return `${this.intro('Your taste, without a questionnaire.', `${rated.length} owned styling combinations rated. Whole-outfit ratings do not prove that you like or dislike a garment, colour, body type or skin undertone. Low-rated looks remain editable; fashion scores are unchanged. Where legacy keys describe the same pieces and hem, the lowest rating controls suggestions. Exact original ratings remain in your private data.`)}
+      ${rated.length ? `<section class="tool-results" aria-label="Your rated outfits">${this.cards(rated.sort((a, b) => b.rating! - a.rating! || a.key.localeCompare(b.key)))}</section>`
+        : '<p class="tool-callout">No outfit ratings yet. Start with any look in For you; until then the site uses its existing authored styling edit, not invented personal preferences.</p>'}`;
+    const eligible = rank(isAutomaticSuggestion);
     if (this.tab === 'daily') return `${this.intro('Good outfits. No homework.', `Ready from your owned clothes${rated.length ? ` and ${rated.length} rated styling combinations` : ', even before your first rating'}. Your 4-5-star looks lead; 3-star looks remain eligible, followed by tentative discoveries. Rate an outfit whenever you feel like it. No weather, wear or laundry forms.`)}
       <section class="tool-results" aria-label="For you results">${this.cards(eligible)}</section>`;
     if (this.tab === 'diary') {
-      const rotation = suggestedRotation(entries, today());
+      const rotation = suggestedRotation(eligible, today());
       const captions = new Map(rotation.map(day => [day.entry.key, `${day.date} / SUGGESTED${day.repeated ? ' / REPEAT' : ''}`]));
       return `${this.intro('A rotation, not a wear diary.', 'Seven suggested days, generated from your clothes and ratings. This is not a record of what you wore, a saved calendar or a cleanliness check. It refreshes with your ratings or the date.')}
         <section class="tool-results" aria-label="Suggested rotation">${rotation.length ? `<div class="tool-card-grid">${rotation.map(day => `<article class="tool-card" data-outfit="${escape(outfitKey(day.entry.look))}"><p class="eyebrow">${day.date} / SUGGESTED${day.repeated ? ' / REPEATED IDEA' : ''}</p>${this.look(day.entry.look, day.repeated ? 'The eligible pool is small, so this suggestion repeats. No actual wear is assumed.' : 'An idea for this day, not a record of what you wore.')}<h4>${escape(outfitLabel(day.entry.look))}</h4>${action('open-look', 'Put on outfit board', day.entry.key)}</article>`).join('')}</div>` : this.cards([], captions)}</section>
         <details class="tool-details"><summary>Previously issued Today&apos;s Picks (${this.state.recommendationHistory.length})</summary><p>These are only suggestions you requested, never wear records.</p>${this.state.recommendationHistory.slice().sort((a, b) => b.date.localeCompare(a.date)).map(item => `<p>${item.date} / ${escape(item.key)}</p>`).join('') || '<p>No issued suggestions have been recorded.</p>'}</details>`;
     }
-    if (this.tab === 'inspiration') return `${this.intro('Your taste, without a questionnaire.', `${rated.length} owned styling combinations rated. Whole-outfit ratings do not prove that you like or dislike a garment, colour, body type or skin undertone. Low-rated looks remain editable; fashion scores are unchanged. Where legacy keys describe the same pieces and hem, the lowest rating controls suggestions. Exact original ratings remain in your private data.`)}
-      ${rated.length ? `<section class="tool-results" aria-label="Your rated outfits">${this.cards(rated.slice().sort((a, b) => b.rating! - a.rating! || a.key.localeCompare(b.key)))}</section>`
-        : '<p class="tool-callout">No outfit ratings yet. Start with any look in For you; until then the site uses its existing authored styling edit, not invented personal preferences.</p>'}`;
     if (this.tab === 'capsule') {
-      const capsule = automaticCapsule(entries);
+      const capsule = automaticCapsule(eligible);
       return `${this.intro('A small wardrobe, already worked out.', 'An automatic mix-and-match edit of up to four owned pieces, starting with your highest-ranked eligible look. No trip dates, packing budgets or wear counts. It is not a claim about weather, trip coverage or how often clothes can be worn.')}
         <p class="tool-callout">${capsule.garmentIds.length} owned pieces / ${capsule.garmentSets} garment combinations / ${capsule.outfits.length} supported styling options, including hems.</p>
         <ul class="automatic-piece-list">${capsule.garmentIds.map(id => `<li>${escape(getGarment(id).name)}</li>`).join('')}</ul><section class="tool-results" aria-label="Automatic mini-capsule">${this.cards(capsule.outfits)}</section>`;

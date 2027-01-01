@@ -40,6 +40,27 @@ artifact all eight browser jobs need. A slow domain runner no longer
 prevents browser failures from being collected. Deployment still depends
 on the build, domain, browser and validation results together.
 
+The latest Black Swordsman correction reached Pages before its full
+Website result. Build, validation and domain passed, but two browser checks
+still expected the old single-front image on product cards. The cards use
+the new pair; outfit boards and export references still use their original
+front and back. Three Today's Pick failures revealed a different problem:
+computing affinity for the full, densely rated catalogue repeatedly before
+showing a pick. Restricting which rows are ranked need not discard the
+ratings used as evidence. Verify changed-rating, reload and quota behavior
+under the same limits rather than letting a slower suite pass for longer.
+[S321]
+
+## One inventory, two kinds of accessories
+
+Haberdashery is a Collection grouping for pieces that go with clothing.
+The existing dupatta, tie and suspenders retain their compatible outfit
+identities; an inventory-only belt does not gain outfit rules because it
+moves sections. The ring and watches are inventory-only Accessories.
+Their card action opens a dedicated wearing example, not the outfit
+builder. A photographic detail of a wrist or finger is not a full outfit
+editorial, a fit measurement or a claim about the owner's likeness. [S322]
+
 **Try a changed condition:** suppose a shard reports one failure and no
 skipped cases, and Snapshot for the same source succeeds. Is the resulting
 website fully qualified? No. The extra evidence helps isolate the repair;

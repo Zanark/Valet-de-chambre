@@ -27,7 +27,7 @@ const headwear = ['konoha-head-band', 'white-ediko-cap', 'black-ediko-cap'] as c
 const belts = ['hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt',
   'glossy-buckle-leather-belt', 'shirt-tucker-belt'] as const;
 const others = [...vests, ['checked-boxer-shorts', 10] as const, ...shorts.map(id => [id, 1] as const), ...socks,
-  ...crewSocks, ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
+  ...crewSocks, ...headwear.map(id => [id, 1] as const)];
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
@@ -61,7 +61,7 @@ const athletic = [
 const typeSizes = new Map([['sleeveless-vests', 6], ['casual-shorts', shorts.length], ['bandanas', 2], ['ankle-socks', 8],
   ['full-length-socks', crewSocks.length], ['headwear', 3], ['belts', 6], ['quarter-zip-jerseys', 2],
   ['athletic-short-sleeves', 8], ['athletic-joggers', 7]]);
-const ids = new Set<string>([...others, ...athletic].map(([id]) => id));
+const ids = new Set<string>([...[...others, ...athletic].map(([id]) => id), ...belts]);
 const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 }]) {
@@ -76,7 +76,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 320, height: 740 
     await openPanel(page, 'wardrobe');
     const filters = page.getByRole('group', { name: 'Filter garments' }).getByRole('button');
     expect(await filters.evaluateAll(items => items.map(item => (item as HTMLButtonElement).dataset.category)))
-      .toEqual(['all', 'top', 'bottom', 'accessory', 'athletic', 'footwear', 'other']);
+      .toEqual(['all', 'top', 'bottom', 'accessory', 'accessories', 'athletic', 'footwear', 'other']);
     await expect(page.locator('#garments [data-garment-record]')).toHaveCount(0);
     const othersTab = page.getByRole('button', { name: /^Others\b/ });
     await othersTab.focus(); await page.keyboard.press('Enter');
@@ -141,7 +141,7 @@ for (const [id, type, tab, quantity, unit] of [
   ...socks.map(([id, quantity]) => [id, 'ankle-socks', 'Others', quantity, 'pairs'] as const),
   ...crewSocks.map(([id, quantity]) => [id, 'full-length-socks', 'Others', quantity, 'pairs'] as const),
   ...headwear.map(id => [id, 'headwear', 'Others', 1, 'copies'] as const),
-  ...belts.map(id => [id, 'belts', 'Others', 1, 'copies'] as const),
+  ...belts.map(id => [id, 'belts', 'Haberdashery', 1, 'copies'] as const),
 ] as const) {
   test(`${id} onboarding shows the reviewed product only in ${tab}`, async ({ page }) => {
     await page.goto('./'); await enter(page);
@@ -151,8 +151,12 @@ for (const [id, type, tab, quantity, unit] of [
     const category = page.getByRole('button', { name: new RegExp(`^${tab}\\b`) });
     await category.focus(); await page.keyboard.press('Enter');
     await expect(category).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.outfit-desk')).toBeHidden();
-    await expect(page.locator('#garments [data-garment]')).toHaveCount(0);
+    if (tab === 'Haberdashery') {
+      await expect(page.locator('#garments [data-garment]')).toHaveCount(3);
+    } else {
+      await expect(page.locator('.outfit-desk')).toBeHidden();
+      await expect(page.locator('#garments [data-garment]')).toHaveCount(0);
+    }
     if (id === 'black-bandana') {
       await page.locator('#collection-sort-label').click();
       await page.getByRole('button', { name: 'Number of pieces', exact: true }).click();
@@ -160,6 +164,8 @@ for (const [id, type, tab, quantity, unit] of [
     }
     await click(page, page.locator(`[data-collection-type="${type}"]`));
     await expect(page.locator('#garments .garment-card')).toHaveCount(typeSizes.get(type) ?? 1);
+    await expect(page.locator('.outfit-desk')).toBeHidden();
+    await expect(page.locator('#garments [data-garment]')).toHaveCount(0);
     if (id === 'black-adidas-ankle-socks' || id === 'white-crew-socks') {
       await page.locator('#collection-sort-label').click();
       await page.getByRole('button', { name: 'Number of pieces', exact: true }).click();

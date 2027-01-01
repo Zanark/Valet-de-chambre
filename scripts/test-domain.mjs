@@ -8,7 +8,7 @@ export function domainArgs(workers = '2') {
   return ['run', `--maxWorkers=${workers}`, '--dir', 'tests',
     'wardrobe.test.ts', 'life.test.ts', 'wardrobe-insights.test.ts', 'spending.test.ts',
     'graphic-tees.test.ts', 'graphic-tees-integration.test.ts', 'deep-black-straight-jeans.test.ts', 'sand-jogger-data.test.ts', 'deep-black-carpenter.test.ts', 'collared-shirts-data.test.ts', 'collared-shirts.test.ts', 'carpenter-extension.test.ts', 'mandarin-style.test.ts', 'colored-shirts.test.ts', 'olive-check-style.test.ts', 'outfit-preview.test.ts', 'style-selection.test.ts', 'solid-oversized-tees.test.ts', 'polo-wardrobe.test.ts', 'traditional-wear.test.ts', 'supplied-traditional-preview.test.ts', 'business-casual-braces.test.ts', 'collection-filter-wardrobe.test.ts',
-    'inventory-only-wardrobe.test.ts', 'sweatpants.test.ts'];
+    'inventory-only-wardrobe.test.ts', 'sweatpants.test.ts', 'mehendi-preview.test.ts'];
 }
 
 if (resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)) {

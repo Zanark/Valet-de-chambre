@@ -5,6 +5,7 @@ Milestone:147 completes exact6fa136c/Website51679500674/actual Pages8831842191 w
 Dependencies: None
 Purpose: Keep delivery, evidence and unfinished work visible.
 Tasks:
+- 250_ACCESSORIES_AND_HABERDASHERY.todo - IN_PROGRESS: 12 inventory-only Accessories with finger and wrist previews; separate Haberdashery grouping with unchanged outfit identities.
 - 249_BLACK_SWORDSMAN_PIECES_PAIR.todo - IN_PROGRESS: share the existing paired sticker between Collection and The pieces.
 - 248_BLACK_SWORDSMAN_COLLECTION_PAIR.todo - DONE: one live Collection card with both exact source views.
 - 247_AUTOMATIC_COLLECTION_PUBLICATION_DATES.todo - DONE: live newest-first order and automatic date preparation in source-based releases.
@@ -78,7 +79,7 @@ Tasks:
 - 178_MATCH_OLIVE_RIBBED_SHACKET_THUMBNAIL.todo - DONE: resized product verified live.
 - 177_EQUAL_HEIGHT_SAVED_OUTFIT_CARDS.todo - DONE: equal heights with contained media and accessible names.
 - 176_SUPPLIED_ACCESSORY_AND_KURTA_PREVIEWS.todo - DONE: exact photos for Aqua with linen and dupatta, Gold with ivory, and separate Black previews with and without the dupatta.
-- 175_SUPPLIED_KURTA_PREVIEWS.todo - DONE: three exact photos for Yellow/Beige, Mehendi/Beige and Mehendi/Black.
+- 175_SUPPLIED_KURTA_PREVIEWS.todo - INPROGRESS: exact shared Mehendi photos preserve identities; integrated browser qualification pending.
 - 174_SILVER_GREY_LINEN_TROUSERS.todo - DONE: standalone relaxed-fit linen product and explicit kurta routes, including Gold Accents.
 - 173_AQUA_MINT_KURTA_AND_DUPATTA.todo - DONE: separate pieces and accessory states; Aqua-Mint keeps the original wrinkles under an exact-asset exception, with its private identity preserved.
 - 172_SUPPLIED_SHERWANI_PREVIEWS.todo - DONE: each fixed Sherwani set uses its own supplied worn photo.

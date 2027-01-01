@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "owner-supplied-worn-reference",
+  "provenance": "Owner-supplied Mehendi Kurta and Silver-Gray Dupatta diptych",
+  "source": {
+    "sha256": "92f4139b8630cefe5129d11ca2026249d75330b35e0ed3c93a956a4c3ddae827",
+    "width": 1344,
+    "height": 756,
+    "pixelEncoding": "RGBA8",
+    "verticalSeamX": 672
+  },
+  "method": "Split only at the authored seam; source boxes are half-open [left, top, right, bottom]. Rejoining the decoded PNGs in source order reproduced all 1,016,064 source pixels exactly, including their alpha and original marks. No resize, recolouring, retouching or generated artwork.",
+  "panels": [
+    {
+      "asset": "mehendi-kurta-silver-dupatta-pale-bottom-owner-5fb16e0b8807.png",
+      "sha256": "5fb16e0b880708cefbb07179cabdf1fffcff8250ade3410fd3f98983d9153e9c",
+      "byteLength": 900623,
+      "sourceBox": [0, 0, 672, 756],
+      "width": 672,
+      "height": 756,
+      "previewKeys": [
+        "mehendi-kurta--silver-gray-dupatta--cyan-silver-dupatta-trousers--untucked",
+        "mehendi-kurta--silver-gray-dupatta--beige-pleated-joggers--untucked"
+      ],
+      "visualReview": "The left panel retains the full face, both light shoes, one-shoulder dupatta drape, pale trousers and the lower-right source mark. The pictured trousers differ from both selected bottoms."
+    },
+    {
+      "asset": "mehendi-kurta-silver-dupatta-black-bottom-owner-41333406f212.png",
+      "sha256": "41333406f212b3543e6634cfd62ac4a4013078560d23c6d0c175e703135aa5a7",
+      "byteLength": 822425,
+      "sourceBox": [672, 0, 1344, 756],
+      "width": 672,
+      "height": 756,
+      "previewKeys": [
+        "mehendi-kurta--silver-gray-dupatta--black-pleated-joggers--untucked"
+      ],
+      "visualReview": "The right panel retains the full face, both dark shoes, two-shoulder dupatta drape, black trousers and both lower-right source marks."
+    }
+  ],
+  "limits": "Supplied styling previews for these exact ordered choices only. The panels do not establish construction, fabric or fit. The shoes and props are not inventory. Selected garment boards, ratings and exports have independent outfit identities."
+}

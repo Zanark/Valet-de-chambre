@@ -2227,6 +2227,102 @@
     "garments/outlined/indian-red-solid-oversized-tee": {
       "path": "editorial/garments/solid-oversized-v1/outlined/indian-red-solid-oversized-tee.webp",
       "sha256": "22739a59e49ba4726848314a939e4601d2df24c1af4a34c3fce08bb33cd0a518"
+    },
+    "accessories/products/silver-watch-ring-sticker-v1": {
+      "path": "editorial/accessories/products/silver-watch-ring-sticker-v1.webp",
+      "sha256": "5ccfa276d2d424eb19b96eb05ad9190b0d43c510155d8f77b433a23c27e75238"
+    },
+    "accessories/worn/silver-watch-ring-worn-v1": {
+      "path": "editorial/accessories/worn/silver-watch-ring-worn-v1.webp",
+      "sha256": "35c9528ffbbbda69c1d1511c61e768ead414d67e9e22a2318615d14562c38299"
+    },
+    "accessories/products/casio-enticer-silver-sticker-v1": {
+      "path": "editorial/accessories/products/casio-enticer-silver-sticker-v1.webp",
+      "sha256": "8338e084971a60ccb13049eb7ed3acccad6538931c1bf25de414f3189a14c957"
+    },
+    "accessories/worn/casio-enticer-silver-worn-v1": {
+      "path": "editorial/accessories/worn/casio-enticer-silver-worn-v1.webp",
+      "sha256": "834752c5ac4eb7105f5ad6f3279d044f8b89affc6405f8f368da6b6fd40cb77a"
+    },
+    "accessories/products/timex-analog-leather-brown-dial-sticker-v1": {
+      "path": "editorial/accessories/products/timex-analog-leather-brown-dial-sticker-v1.webp",
+      "sha256": "f4e43470613694343d510a95918a0cddd8e580c24a3d5cc17f2c4573183f4862"
+    },
+    "accessories/worn/timex-analog-leather-brown-dial-worn-v1": {
+      "path": "editorial/accessories/worn/timex-analog-leather-brown-dial-worn-v1.webp",
+      "sha256": "d8e02cd04b1321dbd880a1c63b8b89aa74978f32d141af76053fcce8a3116f80"
+    },
+    "accessories/products/timex-rose-gold-leather-strap-sticker-v1": {
+      "path": "editorial/accessories/products/timex-rose-gold-leather-strap-sticker-v1.webp",
+      "sha256": "5231a87eb312af05bd9c6614baeae4df340a718693933493037c58feb1739144"
+    },
+    "accessories/worn/timex-rose-gold-leather-strap-worn-v1": {
+      "path": "editorial/accessories/worn/timex-rose-gold-leather-strap-worn-v1.webp",
+      "sha256": "41df665537ec15fe83c030e5419bb1be3900822fb297b7222ba436a7e8f83247"
+    },
+    "accessories/products/carlington-black-pattern-dial-sticker-v1": {
+      "path": "editorial/accessories/products/carlington-black-pattern-dial-sticker-v1.webp",
+      "sha256": "c0018784bfd0b257fe13d4faf0dd2ffb0b8b98fa314fd1e0151debb786ee67cd"
+    },
+    "accessories/worn/carlington-black-pattern-dial-worn-v1": {
+      "path": "editorial/accessories/worn/carlington-black-pattern-dial-worn-v1.webp",
+      "sha256": "50894f09c65b6d9483511663762458fab7ab898e85443bd0248ea85737f78e8c"
+    },
+    "accessories/products/timex-green-roman-numerals-sticker-v1": {
+      "path": "editorial/accessories/products/timex-green-roman-numerals-sticker-v1.webp",
+      "sha256": "179d2d491aebb9242d803dbe291f61e312f9cf3b9dc6c324f1457bc30cddec87"
+    },
+    "accessories/worn/timex-green-roman-numerals-worn-v1": {
+      "path": "editorial/accessories/worn/timex-green-roman-numerals-worn-v1.webp",
+      "sha256": "f140cde121236a055cd2f735dfea0bd0a8159fc1a3610f09fa205ab39a320bb6"
+    },
+    "accessories/products/novelty-watch-manga-style-sticker-v1": {
+      "path": "editorial/accessories/products/novelty-watch-manga-style-sticker-v1.webp",
+      "sha256": "236587f1301cdeadbac290565ced353d9b2f371b8cd555f0886c7261980eee54"
+    },
+    "accessories/worn/novelty-watch-manga-style-worn-v1": {
+      "path": "editorial/accessories/worn/novelty-watch-manga-style-worn-v1.webp",
+      "sha256": "8ef19ff1f67e56dd17f92cb7166c55095099e8dcea48da2e85bd516804ae6853"
+    },
+    "accessories/products/carlington-aqua-steel-sticker-v1": {
+      "path": "editorial/accessories/products/carlington-aqua-steel-sticker-v1.webp",
+      "sha256": "e529194fc7a3f249629e1cf23770a00ddf83237d84135d1dac54e00e2ebcb68a"
+    },
+    "accessories/worn/carlington-aqua-steel-worn-v1": {
+      "path": "editorial/accessories/worn/carlington-aqua-steel-worn-v1.webp",
+      "sha256": "664bae576cfd4016c30d0a1aaa5928e42c21f1789c87d35a95e9f381749607c3"
+    },
+    "accessories/products/titan-karishma-quartz-green-dial-sticker-v1": {
+      "path": "editorial/accessories/products/titan-karishma-quartz-green-dial-sticker-v1.webp",
+      "sha256": "8b6fd49b2e7f8a97b5fd31581e3d6ae585afa910086a7a907690858f163003c7"
+    },
+    "accessories/worn/titan-karishma-quartz-green-dial-worn-v1": {
+      "path": "editorial/accessories/worn/titan-karishma-quartz-green-dial-worn-v1.webp",
+      "sha256": "9229d59da28b0a948294982be3dc499522faa6eead30afc916102bf148a0215b"
+    },
+    "accessories/products/benyar-business-casual-sticker-v1": {
+      "path": "editorial/accessories/products/benyar-business-casual-sticker-v1.webp",
+      "sha256": "132886739ae2ad7a58d4832259556ab5641310c8db20c0f26d51186267879fa5"
+    },
+    "accessories/worn/benyar-business-casual-worn-v1": {
+      "path": "editorial/accessories/worn/benyar-business-casual-worn-v1.webp",
+      "sha256": "996eedda15977344295696fbb31c997c419a922bd91e7388ef3e81bcc0165346"
+    },
+    "accessories/products/sonata-digital-plastic-strap-sticker-v1": {
+      "path": "editorial/accessories/products/sonata-digital-plastic-strap-sticker-v1.webp",
+      "sha256": "a970b3d2ec7806d4afce4dbbbe42436b329d3e6304fcd38958ae894350d901c1"
+    },
+    "accessories/worn/sonata-digital-plastic-strap-worn-v1": {
+      "path": "editorial/accessories/worn/sonata-digital-plastic-strap-worn-v1.webp",
+      "sha256": "345d3aedca59dcdc51809745be2c73b8dee22464cc0e1ba98789b185b5f706f2"
+    },
+    "accessories/products/amazfit-gtr-2e-sticker-v1": {
+      "path": "editorial/accessories/products/amazfit-gtr-2e-sticker-v1.webp",
+      "sha256": "9b54bb51e3d389396674cc46776ed1e1940f051af297a54c1831c1a24ee24146"
+    },
+    "accessories/worn/amazfit-gtr-2e-worn-v1": {
+      "path": "editorial/accessories/worn/amazfit-gtr-2e-worn-v1.webp",
+      "sha256": "0c90983218a8d30ad2425115c546d2112bedd595a9203f3bdb2ba21c205a9f50"
     }
   },
   "receipts": [

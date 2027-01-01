@@ -9,6 +9,7 @@ import { poloProductFor } from '../../src/polo-data';
 import { isSuppliedTraditionalReference, silverGreyLinenTrousersId } from '../../src/traditional-wear-data';
 import { businessCasualBracesRole } from '../../src/business-casual-braces-data';
 import { eepyGraphicTeeId } from '../../src/graphic-tees-data';
+import { blackSwordsmanGraphicTeeId } from '../../src/black-swordsman-graphic-tee-assessments';
 import { heatherGreyWaffleId } from '../../src/heather-grey-waffle';
 import { blackAcidWashTeeId } from '../../src/solid-oversized-tees';
 import collaredProducts from '../../src/collared-shirts-products.json' with { type: 'json' };
@@ -16,7 +17,7 @@ import stickerProducts from '../../src/graphic-tees-sticker-products.json' with 
 import { fashionDirections } from '../../src/fashion';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { bounds, choosePieces, click, enter, expectedOutlinedProduct, explorePiece, openStyle, screen, select, setTheme } from './viewport-helpers';
+import { bounds, choosePieces, click, enter, expectedCollectionProduct, explorePiece, openStyle, screen, select, setTheme } from './viewport-helpers';
 
 test('selection preserves existing garment images and wallpaper windows while filters still replace the inventory', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('valet-wardrobe-v1', JSON.stringify({
@@ -351,10 +352,12 @@ test('Collection shows garments without models while outfit editorials keep thei
     const image = page.locator(`#garments [data-garment="${id}"] img`);
     const collared = collaredProducts.garments.find(product => product.id === id);
     const graphic = stickerProducts.garments.find(product => product.id === id);
-    const { image: edition, url } = expectedOutlinedProduct(id, page.url());
+    const { image: edition, url } = expectedCollectionProduct(id, page.url());
     const reference = new URL(url);
     await expect(image).toHaveAttribute('src', `${reference.pathname}${reference.search}`);
-    await expect(image).toHaveAttribute('alt', graphic
+    await expect(image).toHaveAttribute('alt', id === blackSwordsmanGraphicTeeId
+      ? /front at left and back at right, retaining the original sleeve overlap/
+      : graphic
       ? graphic.layout === 'front-only'
         ? graphic.editions.back ? /front-only garment reference.*separate back reference/
           : id === eepyGraphicTeeId ? /front-only garment reference.*No back print/ : /front-only garment reference/

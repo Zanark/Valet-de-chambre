@@ -21,6 +21,8 @@ Acceptance criteria:
 - Existing private snapshots restore without the new optional field; malformed history is rejected.
 Completion evidence: docs/TODAYS-PICK.md, life.ts/tools.ts/main.ts and six unit/three browser regression sources. Application checks, browser inspection, deployment observation and renewed PDF production/review are explicitly owner-deferred. This is authored implementation, not a renewed release or human acceptance receipt.
 Completion log:
+- 2027-01-02 - The exact `b52b542` full Website run passed build, domain and validation but failed three Today’s Pick browser checks. The original live browser reproduced the slow next-day path. The repair ranks only the compositions a caller can use while retaining all rated compositions as affinity evidence; history, eligibility and browser assertions keep their original rules and deadlines. This release's final qualification is a separate receipt.
+- 2027-01-02 - The focused suite now passes both next-day reload cases and the visit-only quota case against the same production build. The reload waits for DOM readiness and the existing interaction, then verifies durable history; it does not wait for unrelated image downloads or extend the deadline.
 - 2026-12-27 - Restart audit: Personal-rating exclusions and lower priority for recent suggestions qualified independently of actual wear. Historical [Actions receipt](https://github.com/Zanark/Valet-de-chambre/actions/runs/50199651582).
 - 2026-12-18,01:20 IST - Owner explicitly chooses1–2 exclusion, inclusion of unrated/3–5 and best-effort three-day variety. Authored hard eligibility before soft recency, owned-alias resolution, bounded transactional history, fail-closed read/conflict behavior and visible quota/repeat/empty states.
 

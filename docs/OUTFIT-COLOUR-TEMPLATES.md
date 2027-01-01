@@ -141,13 +141,17 @@ universal model. Existing source photographs and garment masks are reused;
 only16 small trouser masks and a registry are added.
 
 Indian Traditional Wear resolves its supported untucked selections by
-exact ordered outfit. Nine choices use unchanged supplied photos: the two
-Sherwani sets, Yellow/Beige, Mehendi/Beige, Mehendi/Black, Gold/Matching
-Ivory, Black/Black Pajama with and without the dupatta, and Aqua-Mint with
-both Silver-Grey Linen Trousers and the dupatta. The two beige photos retain
-lighter, slimmer depicted trousers. The supplied photos do not establish
-the owned pieces' exact construction or fit. No other bottom or accessory
-option uses one of those supplied routes. For the remaining choices, the Traditional
+exact ordered outfit. Supplied photos cover the two Sherwani sets,
+Yellow/Beige, Gold/Matching Ivory, Black/Black Pajama with and without the
+dupatta, Aqua-Mint with linen and dupatta, and the six Mehendi choices.
+Plain Mehendi with Silver-Grey Linen Trousers shares the unchanged plain
+Beige Pleated Joggers photo; plain black keeps its own photo. With the
+Silver-Gray Dupatta, silver and beige share the native left pale-trouser
+panel, and black uses the native right black-trouser panel. The pictured
+pale trousers differ from the selected bottoms. These are supplied styling
+references, not exact construction or fit evidence. The garment board,
+private rating and exports retain the specific selected bottom and any
+dupatta. No other outfit borrows these photos. For the remaining choices, the Traditional
 registry binds each photographic base and the relevant garment masks. An
 unregistered choice can still be rated and exported, with garment references
 instead of a model preview. A registered file that fails to decode shows an
@@ -157,9 +161,9 @@ does not count as preview or editorial coverage.
 The original Aqua-Mint outfit now uses the supplied photo with its
 photographed rolled sleeves, silver dupatta and fringe. The former template
 stays in the repository. The bare Aqua-Mint option uses a reconstruction
-of only the area that the older dupatta hid. Other kurta choices can wear the
-separate Silver-Gray Dupatta, composited over their existing recoloured
-templates; pixels outside its overlay stay unchanged. The drape and fringe
+of only the area that the older dupatta hid. A kurta choice with the
+separate Silver-Gray Dupatta that lacks a supplied photo uses an overlay
+over its recoloured template; pixels outside its overlay stay unchanged. The drape and fringe
 are approximate. The two Sherwani sets do not offer the accessory. The
 pink vest and kurta remain one upper selection. Gold retains its
 photographed top to preserve the warm motif colours. The former Full Size
@@ -171,7 +175,7 @@ from a template to a supplied photo does not change ratings or the board.
 Silver-Grey Linen Trousers are an independent relaxed-fit bottom, not an
 obligatory part of a set. Gold Accents can use its original ivory trousers or
 the linen pair. Black and Mehendi can also choose the linen trousers. Their
-recoloured worn previews retain the photographed drape and seams; use the new
+worn previews retain the photographed drape and seams; use the separate
 garment-only reference to see the intended fuller shape. Every admitted kurta
 with linen also offers the dupatta. Neither image proves personal fit or the
 weave of the owned garment.
@@ -248,13 +252,13 @@ golf-course image shows tucked Golf Green with beige pleated joggers and
 belongs to the style overview only. It is not substituted as a worn photo
 for any of the 54 exact variants.
 
-**Indian Traditional Wear** offers eight specified untucked pairings.
-Black Kurta has its own Black Pajama; Yellow uses beige pleated joggers
-only; Mehendi uses black or beige pleated joggers. Each sherwani keeps its
-matching trousers, and the pink layered upper stays as one selection.
-Gold Accents keeps its pictured ivory trousers; Cyan with a Silver Dupatta
-keeps its pictured silver-grey trousers and the dupatta as part of the upper
-presentation. Neither set adds interchangeable bottoms or removable layers.
+**Indian Traditional Wear** offers specified untucked pairings. Yellow
+uses only Beige Pleated Joggers. Mehendi uses Beige Pleated Joggers,
+Black Pleated Joggers or Silver-Grey Linen Trousers. Black keeps its Black
+Pajama and can also use the linen trousers; Gold offers Matching Ivory or
+linen. Aqua-Mint uses the linen trousers. The separate Silver-Gray Dupatta
+is optional for kurtas, not sherwanis. Each sherwani retains its matching
+trousers and the pink layered upper stays one selection.
 The Yellow Kurta Diwali image with kaju katli and diyas is the style
 overview only. The boards and exports keep the actual product references
 and distinct footwear and hairstyle directions, without presenting the

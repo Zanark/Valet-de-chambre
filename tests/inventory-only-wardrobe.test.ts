@@ -1,14 +1,42 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { accessoryWornPreview, bodyAccessoryFor } from '../src/body-accessories';
+import { businessCasualBraces } from '../src/business-casual-braces-data';
 import { combinationRequest, garmentLooks, matchCollection, selectedGarments } from '../src/collection-builder';
-import { collectionCategories, garmentCollectionType, matchesCollection } from '../src/collection-filters';
+import { collectionCategories, collectionTypeInCategory, collectionTypes, garmentCollectionType, matchesCollection } from '../src/collection-filters';
 import { sortCollection } from '../src/collection-sort';
+import { editorialPath, editorialRevision } from '../src/editorial-assets';
 import { fashionReviewIfAvailable } from '../src/fashion-score';
+import { garmentCollectionPhoto } from '../src/garment-art';
 import { initialLife, rateOutfit } from '../src/life';
 import { outfitCatalogue } from '../src/outfit-catalogue';
 import { publishedSpending } from '../src/published-spending';
 import { spendingSummary } from '../src/spending';
 import { boardForOutfit } from '../src/outfit-boards';
-import { garmentQuantity, getGarment, hasOutfitArtwork, outfitCombinations, outfitGarmentIds, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
+import { garmentQuantity, getGarment, hasOutfitArtwork, isOutfitGarment, outfitCombinations, outfitGarmentIds, recommendations, validOutfit, wardrobe, type Outfit } from '../src/wardrobe';
+
+it('binds every accessory sticker and distinct worn close-up to reviewed published bytes', () => {
+  const file = (path: string) => new URL(`../${path}`, import.meta.url);
+  type Photo = { path: string; sha256: string };
+  const manifest = JSON.parse(readFileSync(file('config/accessory-photos.json'), 'utf8')) as {
+    accessories: { id: string; product: Photo; worn: Photo & { view: string; sourceKind: string } }[];
+  };
+  expect(manifest.accessories.map(item => item.id).sort()).toEqual(
+    wardrobe.filter(item => item.category === 'accessories').map(item => item.id).sort());
+  expect(new Set(manifest.accessories.map(item => item.worn.sha256)).size).toBe(manifest.accessories.length);
+  expect(manifest.accessories.filter(item => item.worn.sourceKind === 'supplied-reference').map(item => item.id))
+    .toEqual(['benyar-business-casual']);
+  for (const { id, product, worn } of manifest.accessories) {
+    const item = bodyAccessoryFor(id)!;
+    expect(worn.view).toBe(item.placement);
+    for (const [name, photo] of [[garmentCollectionPhoto(id).name, product], [accessoryWornPreview(item).name, worn]] as const) {
+      expect(`public/${editorialPath(name)}`).toBe(photo.path);
+      expect(editorialRevision(name)).toBe(photo.sha256.slice(0, 12));
+      expect(createHash('sha256').update(readFileSync(file(photo.path))).digest('hex')).toBe(photo.sha256);
+    }
+  }
+});
 
 const pricedSleeveless = [
   ['white-sleeveless-vest', 2], ['pink-sleeveless-vest', 3], ['mint-sleeveless-vest', 3],
@@ -38,6 +66,20 @@ const crewSocks = [
 const headwear = ['konoha-head-band', 'white-ediko-cap', 'black-ediko-cap'] as const;
 const belts = ['hook-belt', 'nylon-belt', 'matte-black-leather-belt', 'stretch-belt',
   'glossy-buckle-leather-belt', 'shirt-tucker-belt'] as const;
+const bodyAccessories = [
+  ['silver-watch-ring', 'Silver Watch Ring'],
+  ['casio-enticer-silver', 'CASIO Enticer Silver'],
+  ['timex-analog-leather-brown-dial', 'TIMEX Analog Leather Brown Dial'],
+  ['timex-rose-gold-leather-strap', 'TIMEX Rose Gold Leather Strap'],
+  ['carlington-black-pattern-dial', 'CARLINGTON BLACK Pattern Dial'],
+  ['timex-green-roman-numerals', 'TIMEX Green Roman Numerals'],
+  ['novelty-watch-manga-style', 'Novelty Watch - Manga Style'],
+  ['carlington-aqua-steel', 'CARLINGTON Aqua Steel'],
+  ['titan-karishma-quartz-green-dial', 'TITAN Karishma Quartz Green Dial'],
+  ['benyar-business-casual', 'BENYAR Business Casual'],
+  ['sonata-digital-plastic-strap', 'SONATA Digital Plastic Strap'],
+  ['amazfit-gtr-2e', 'AmazFit GTR 2e'],
+] as const;
 const athletic = [
   ['black-swimming-trunks', 'swimming-trunks', 1],
   ['black-swimming-cap', 'swimming-caps', 1],
@@ -69,12 +111,12 @@ const athletic = [
   ['black-side-stripe-athletic-joggers', 'athletic-joggers', 1],
 ] as const;
 const expected = [...sleeveless, ...jersey, ['checked-boxer-shorts', 10] as const, ...shorts, ...socks, ...crewSocks,
-  ...headwear.map(id => [id, 1] as const), ...belts.map(id => [id, 1] as const)];
+  ...headwear.map(id => [id, 1] as const)];
 const sneakers = ['brown-sneakers', 'black-sneakers', 'dark-grey-sneakers', 'white-sneakers',
   'white-grey-mid-top-sneakers', 'black-chunky-sneakers', 'beige-chunky-sneakers', 'beige-leaf-green-mid-top-sneakers',
   'black-high-top-sneakers'];
 const mojari = ['black-glitter-mojari', 'beige-glitter-mojari'];
-const inventoryIds = [...[...expected, ...athletic].map(([id]) => id), ...sneakers, ...mojari];
+const inventoryIds = [...[...expected, ...athletic, ...bodyAccessories].map(([id]) => id), ...sneakers, ...mojari, ...belts];
 const ids = new Set<string>(inventoryIds);
 
 describe('Inventory-only Collection', () => {
@@ -84,7 +126,7 @@ describe('Inventory-only Collection', () => {
     expect(collectionCategories.slice(-4).map(tab => tab.label)).toEqual(['Accessories', 'Athletic', 'Footwear', 'Others']);
     for (const [id] of expected) {
       const item = getGarment(id);
-      for (const tab of ['all', 'top', 'bottom', 'accessory', 'athletic', 'footwear'] as const) {
+      for (const tab of ['all', 'top', 'bottom', 'accessory', 'accessories', 'athletic', 'footwear'] as const) {
         expect(matchesCollection(item, tab, 'all')).toBe(false);
       }
     }
@@ -99,8 +141,44 @@ describe('Inventory-only Collection', () => {
       .toEqual(crewSocks.map(([id]) => id));
     expect(others.filter(item => matchesCollection(item, 'other', 'headwear')).map(item => item.id))
       .toEqual(headwear);
-    expect(others.filter(item => matchesCollection(item, 'other', 'belts')).map(item => item.id))
-      .toEqual(belts);
+  });
+
+  it('moves the existing tie, suspenders and dupatta to Haberdashery without treating belts as outfit pieces', () => {
+    const compatibleIds = ['silver-gray-dupatta', 'teal-checked-necktie', 'black-clip-on-braces'];
+    const shelf = wardrobe.filter(item => matchesCollection(item, 'accessory', 'all'));
+    expect(shelf.map(item => item.id).sort()).toEqual([...compatibleIds, ...belts].sort());
+    expect(shelf.filter(isOutfitGarment).map(item => item.id).sort()).toEqual(compatibleIds.sort());
+    expect(shelf.filter(item => matchesCollection(item, 'accessory', 'belts')).map(item => item.id)).toEqual(belts);
+    for (const id of belts) {
+      const item = getGarment(id);
+      expect(collectionCategories.filter(tab => matchesCollection(item, tab.id, 'all')).map(tab => tab.label))
+        .toEqual(['Haberdashery']);
+    }
+    expect(collectionTypes.filter(type => collectionTypeInCategory(type, 'all')).map(type => type.id)).not.toContain('belts');
+    expect(outfitGarmentIds(matchCollection([...businessCasualBraces.garmentIds])!)).toEqual(businessCasualBraces.garmentIds);
+    const aqua: Outfit = { topId: 'cyan-silver-dupatta-kurta', bottomId: 'cyan-silver-dupatta-trousers', accessoryId: 'silver-gray-dupatta' };
+    expect(validOutfit(aqua)).toBe(true);
+    expect(outfitGarmentIds(matchCollection(outfitGarmentIds(aqua), aqua)!)).toEqual(outfitGarmentIds(aqua));
+  });
+
+  it('lists the body accessories in the requested order and gives each a distinct product and worn preview', () => {
+    const items = wardrobe.filter(item => matchesCollection(item, 'accessories', 'all'));
+    expect(sortCollection(items, 'added', 'desc').map(item => [item.id, item.name])).toEqual(bodyAccessories);
+    for (const [index, item] of items.entries()) {
+      const ring = index === 0;
+      expect(collectionCategories.filter(tab => matchesCollection(item, tab.id, 'all')).map(tab => tab.label))
+        .toEqual(['Accessories']);
+      expect(matchesCollection(item, 'accessories', ring ? 'rings' : 'watches')).toBe(true);
+      expect(garmentQuantity(item.id)).toBe(1);
+      expect(publishedSpending[item.id]).toBeUndefined();
+      expect(editorialPath(garmentCollectionPhoto(item.id).name)).toBe(`editorial/accessories/products/${item.id}-sticker-v1.webp`);
+      const preview = accessoryWornPreview(bodyAccessoryFor(item.id)!);
+      expect(editorialPath(preview.name)).toBe(`editorial/accessories/worn/${item.id}-worn-v1.webp`);
+      expect(preview.alt).toBe(`${item.name} worn on a ${ring ? 'finger' : 'wrist'}`);
+    }
+    const preview = accessoryWornPreview({ id: 'future-necklace', name: 'Future necklace', placement: 'neck' });
+    expect(preview).toMatchObject({ label: 'Neck close-up', alt: 'Future necklace worn on the neck' });
+    expect(bodyAccessoryFor('future-necklace')).toBeUndefined();
   });
 
   it('records sport gear only in Athletic and counts each pictured pair as one unit', () => {
@@ -158,6 +236,7 @@ describe('Inventory-only Collection', () => {
     const catalogue = outfitCatalogue().flatMap(group => group.variants);
     expect(catalogue.some(variant => variant.garmentIds.some(id => ids.has(id)))).toBe(false);
     expect(outfitCombinations(true).some(outfit => outfitGarmentIds(outfit).some(id => ids.has(id)))).toBe(false);
+    expect(recommendations().some(look => outfitGarmentIds(look).some(id => ids.has(id)))).toBe(false);
     for (const id of inventoryIds) {
       const pieces = [id, 'white-tee', 'black-cargos'];
       expect(garmentLooks(id)).toEqual([]);
@@ -166,7 +245,7 @@ describe('Inventory-only Collection', () => {
       expect(() => combinationRequest(pieces, 'https://example.test/')).toThrow('Inventory-only');
     }
     const ordinary = { topId: 'white-tee', bottomId: 'black-cargos' };
-    for (const id of ['light-grey-jersey-vest', 'black-swimming-trunks', ...sneakers, ...mojari]) {
+    for (const id of ['light-grey-jersey-vest', 'black-swimming-trunks', ...sneakers, ...mojari, ...belts, ...bodyAccessories.map(([id]) => id)]) {
       for (const outfit of [
         { ...ordinary, topId: id }, { ...ordinary, bottomId: id }, { ...ordinary, outerId: id },
         { ...ordinary, accessoryId: id }, { ...ordinary, layered: true, shortSleeveColor: `owned-${id}` },

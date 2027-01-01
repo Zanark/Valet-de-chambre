@@ -7,6 +7,7 @@ import { businessCasualBracesRole } from './business-casual-braces-data';
 import { brownStraightJeansId } from './brown-straight-fit-jeans';
 import { blackSwordsmanGraphicTeeId } from './black-swordsman-graphic-tee-assessments';
 import { graphicTeeSupplementaryBack } from './graphic-tees-data';
+import { accessoryProductName, bodyAccessoryFor } from './body-accessories';
 
 export const goldAccentsProductLimits = 'Pressed garment approximation based on the supplied ivory-and-gold reference. Individual floral placement and details differ; not a photograph of the actual garment or evidence of fit.';
 export const silverGreyLinenProductLimits = 'Pressed garment-only approximation derived from the supplied silver-grey trouser reference, with fuller legs to represent the owner-confirmed relaxed linen cut. Not an actual garment photograph or evidence of linen weave, size or personal fit.';
@@ -43,6 +44,7 @@ const ownerImages = new Set([
 ]);
 
 export function garmentPhotoDescription(id: string): string {
+  if (bodyAccessoryFor(id)) return 'Accessory-only product reference';
   if (id === oliveRibbedShacketId) return 'Garment cutout from the supplied product image';
   if (id === 'yellow-floral-bandana') return 'Floral material preview on the black bandana drape';
   if (id === 'shirt-tucker-belt' || id === 'back-support-belt') return 'Garment-only product approximation';
@@ -58,6 +60,7 @@ export function garmentPhotoDescription(id: string): string {
 }
 
 export function garmentImageName(id: string): string {
+  if (bodyAccessoryFor(id)) return accessoryProductName(id);
   return wardrobe.some(garment => garment.id === id) ? `garments/outlined/${id}` : id;
 }
 

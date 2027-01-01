@@ -32,6 +32,7 @@ import { poloBottomAllowed, poloProductFor, poloRecommendation } from './polo-da
 import { isLegacyAquaPair, isTraditionalTop, silverGrayDupattaId, traditionalAccessory, traditionalRecipeFor, traditionalRecipes, traditionalRecommendation } from './traditional-wear-data';
 import { businessCasualBraces, isBusinessCasualBracesOutfit } from './business-casual-braces-data';
 import { isSweatpant, sweatpantTopHems } from './sweatpants-data';
+import { bodyAccessories } from './body-accessories';
 
 const coverTitles: Record<string, string> = publishedCoverTitles;
 const oliveMandarinReviews: Record<string, { note: string }> = oliveMandarinColour.reviews;
@@ -49,7 +50,7 @@ export type Garment = {
   detail: string;
   size: string | null;
   model: 'long-sleeve' | 'short-sleeve' | 'graphic-tee' | 'stitched-top' | 'hoodie' | 'sweatshirt' | 'mandarin-shirt' | 'collared-popover-shirt' | 'collared-shirt' | 'polo-shirt' | 'kurta' | 'sherwani' | 'jeans' | 'cargo' | 'cargo-jogger' | 'pleated-jogger' | 'carpenter-jeans' | 'traditional-bottom' | 'tailored-trousers' | 'necktie' | 'suspenders' | 'dupatta' | 'shacket' | 'jacket' | 'sleeveless-vest' | 'jersey-vest' | 'boxer-shorts' | 'casual-shorts' | 'ankle-socks' | 'crew-socks' | 'headwear' | 'belt' | 'swimming-trunks' | 'swimming-cap' | 'swimming-goggles' | 'cycling-shorts' | 'bandana' | 'arm-sleeves' | 'back-support' | 'knee-sleeves' | 'fitness-gloves' | 'wrist-support' | 'quarter-zip-jersey' | 'athletic-short-sleeve' | 'athletic-joggers'
-    | 'sneakers' | 'mojari' | 'sweatpants';
+    | 'sneakers' | 'mojari' | 'sweatpants' | 'ring' | 'watch' | 'necklace';
   texture?: 'waffle' | 'vertical-rib' | 'horizontal-rib' | 'corduroy' | 'checks' | 'denim' | 'slub' | 'grouped-stripes' | 'basketweave';
   neckline?: 'crew' | 'henley' | 'hooded' | 'spread' | 'mandarin';
   oversizedCut?: true;
@@ -176,6 +177,7 @@ export const wardrobe: Garment[] = [
   { id: 'beige-glitter-mojari', name: 'Beige glitter mojari', category: 'footwear', color: '#dec5a6', family: 'sand', detail: 'Traditional beige slip-ons with glitter accents, patterned stitching, tan lining and a dark sole · One pair shown by one source shoe · Size and materials unknown', size: null, model: 'mojari' },
   { id: 'beige-leaf-green-mid-top-sneakers', name: 'Beige and leaf green mid-top sneakers', category: 'footwear', color: '#b5aa89', family: 'sand', detail: 'Beige and leaf green lace-up mid tops with brown side panels and cream laces and soles · One pair · Size and materials unknown', size: null, model: 'sneakers' },
   { id: 'black-high-top-sneakers', name: 'Black high-top sneakers', category: 'footwear', color: '#202022', family: 'black', detail: 'Black high tops with contrast stitching, pale flat laces, metal eyelets and pale toe caps and soles · One pair · Brand, size and materials unconfirmed', size: null, model: 'sneakers' },
+  ...bodyAccessories.map(({ placement: _placement, ...item }) => item),
 ];
 
 export type OutfitGarment = Garment & { category: Exclude<Category, InventoryOnlyCategory> };

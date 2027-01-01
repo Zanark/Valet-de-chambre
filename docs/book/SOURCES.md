@@ -1,5 +1,25 @@
 # Source and claim register
 
+S323 records TODO175, the supplied Mehendi photo registry and its two
+source-bound 672 x 756 panel receipts. Only four preview routes changed:
+plain silver reuses the beige photo, silver and beige with the dupatta
+share the pale panel, and black with the dupatta uses the black panel.
+The exact outfit and rating keys, garment boards, and selection metadata
+remain independent. Native crops preserve the supplied pixels without
+claiming a new dedicated editorial or a fit review.
+
+S322 records TODO250, the accessory inventory and its revisioned product
+and worn rasters. The existing haberdashery item identities remain
+unchanged. A cropped wearing example supports recognition, not fit
+or a new outfit identity. Technical image checks do not imply owner approval.
+
+S321 cites the exact `b52b542` Website run 52793800473 and
+`src/life.ts`, `src/tools.ts`, `src/wardrobe-insights.ts` and the browser
+product tests. Build, domain and validation passed; five browser failures
+prevented full deployment. The selective affinity calculation keeps all
+rating evidence and existing eligibility and history. The old failures
+are not a pass for the revised source.
+
 S320 records TODO249. `renderGarments` and `renderSelectedPieces` both use
 the product-card presentation in `src/main.ts`, preserving the same photo
 override, fit and outline. The existing outfit references and both exports
@@ -292,6 +312,14 @@ hem for each PNG. Its adjacent `public/editorial/styling` receipts bind the
 native files; `tests/supplied-traditional-preview.test.ts` verifies the
 attachment hashes, separate product boards and both exports. The show-only
 photo doesn't change fit, garment identity, rating or editorial counts.
+
+The 2027-01-02 exact Mehendi follow-up, tracked in
+`TODO/175_SUPPLIED_KURTA_PREVIEWS.todo`, shares the original plain beige
+photo with plain silver linen and routes the existing dupatta choices to
+two lossless source panels. The `mehendi-kurta-silver-dupatta-panels-owner-92f4139b8630.json`
+receipt in `public/editorial/styling` binds the source rectangles and hashes.
+`tests/mehendi-preview.test.ts` checks that the four changed photo routes
+do not merge the six Mehendi board, rating or export identities.
 `fashion-scoring.yml` reads the commit trailer at admission for an automatic
 Website follow-up; explicit scoring dispatch remains unchanged. The workflow
 guards and local admission smoke check do not run Fashion Scoring.

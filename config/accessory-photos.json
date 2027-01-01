@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "accessories": [
+    {
+      "id": "silver-watch-ring",
+      "product": {
+        "sha256": "5ccfa276d2d424eb19b96eb05ad9190b0d43c510155d8f77b433a23c27e75238",
+        "width": 393,
+        "height": 524,
+        "path": "public/editorial/accessories/products/silver-watch-ring-sticker-v1.webp",
+        "sourceSha256": "223db002ad236f21c838c8c75e8bed8fa1820cd9e1e94f3f758271119759353b"
+      },
+      "worn": {
+        "sha256": "35c9528ffbbbda69c1d1511c61e768ead414d67e9e22a2318615d14562c38299",
+        "width": 1024,
+        "height": 1536,
+        "path": "public/editorial/accessories/worn/silver-watch-ring-worn-v1.webp",
+        "sourceSha256": "ea8d7fcef95da414fd5553dbb9d153bb82fc0a4a37661f7aee78e22806bcd9f9",
+        "view": "finger",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "casio-enticer-silver",
+      "product": {
+        "sha256": "8338e084971a60ccb13049eb7ed3acccad6538931c1bf25de414f3189a14c957",
+        "width": 720,
+        "height": 960,
+        "path": "public/editorial/accessories/products/casio-enticer-silver-sticker-v1.webp",
+        "sourceSha256": "1b17b404571e66778597981bd619154d80fc2c0ec4b7e8620ca9930e37f1c247"
+      },
+      "worn": {
+        "sha256": "834752c5ac4eb7105f5ad6f3279d044f8b89affc6405f8f368da6b6fd40cb77a",
+        "width": 1024,
+        "height": 1536,
+        "path": "public/editorial/accessories/worn/casio-enticer-silver-worn-v1.webp",
+        "sourceSha256": "9aa910d93262597198e827fcc2d8f961fbfd5cd60ee5788c78757bb17b1e2a76",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "timex-analog-leather-brown-dial",
+      "product": {
+        "sha256": "f4e43470613694343d510a95918a0cddd8e580c24a3d5cc17f2c4573183f4862",
+        "width": 759,
+        "height": 1012,
+        "path": "public/editorial/accessories/products/timex-analog-leather-brown-dial-sticker-v1.webp",
+        "sourceSha256": "ac1146a6875d6c24d23f1afed6e18b9c9299a0a5747a28b0d5284d09d86de8f7"
+      },
+      "worn": {
+        "sha256": "d8e02cd04b1321dbd880a1c63b8b89aa74978f32d141af76053fcce8a3116f80",
+        "width": 1046,
+        "height": 1504,
+        "path": "public/editorial/accessories/worn/timex-analog-leather-brown-dial-worn-v1.webp",
+        "sourceSha256": "2e93964116be19ffe45d9ce9fbe01844b4556cdc04fac3d013628477214fa146",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "timex-rose-gold-leather-strap",
+      "product": {
+        "sha256": "5231a87eb312af05bd9c6614baeae4df340a718693933493037c58feb1739144",
+        "width": 588,
+        "height": 784,
+        "path": "public/editorial/accessories/products/timex-rose-gold-leather-strap-sticker-v1.webp",
+        "sourceSha256": "ecd8800172b463926fbc1d82368496796ab37d6bc74913eba47b2e6ae46d73d8"
+      },
+      "worn": {
+        "sha256": "41df665537ec15fe83c030e5419bb1be3900822fb297b7222ba436a7e8f83247",
+        "width": 1024,
+        "height": 1536,
+        "path": "public/editorial/accessories/worn/timex-rose-gold-leather-strap-worn-v1.webp",
+        "sourceSha256": "334fcb046709a406562f1d620d2ba9f5240c2428326d7a8d63a519b4cf1d1c79",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "carlington-black-pattern-dial",
+      "product": {
+        "sha256": "c0018784bfd0b257fe13d4faf0dd2ffb0b8b98fa314fd1e0151debb786ee67cd",
+        "width": 585,
+        "height": 780,
+        "path": "public/editorial/accessories/products/carlington-black-pattern-dial-sticker-v1.webp",
+        "sourceSha256": "303a815be7fca2b66b2a1d2c9ce6a2bfb201164282d790f8d073b4256534b17b"
+      },
+      "worn": {
+        "sha256": "50894f09c65b6d9483511663762458fab7ab898e85443bd0248ea85737f78e8c",
+        "width": 1024,
+        "height": 1536,
+        "path": "public/editorial/accessories/worn/carlington-black-pattern-dial-worn-v1.webp",
+        "sourceSha256": "f3b47c96fe63b4c0ef935aaf593ce8ee4d4bb4c525c83c718c45e28cc79f4821",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "timex-green-roman-numerals",
+      "product": {
+        "sha256": "179d2d491aebb9242d803dbe291f61e312f9cf3b9dc6c324f1457bc30cddec87",
+        "width": 588,
+        "height": 784,
+        "path": "public/editorial/accessories/products/timex-green-roman-numerals-sticker-v1.webp",
+        "sourceSha256": "a68be1b5b9bef0e83d82da856c7ffc1c7c88a3a836b665f38ccbbd6de06bf677"
+      },
+      "worn": {
+        "sha256": "f140cde121236a055cd2f735dfea0bd0a8159fc1a3610f09fa205ab39a320bb6",
+        "width": 1024,
+        "height": 1536,
+        "path": "public/editorial/accessories/worn/timex-green-roman-numerals-worn-v1.webp",
+        "sourceSha256": "bc31300c4d5f9849820bde5cac3f5506a1330eccbe512d1b1cf08d2469fc9753",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "novelty-watch-manga-style",
+      "product": {
+        "sha256": "236587f1301cdeadbac290565ced353d9b2f371b8cd555f0886c7261980eee54",
+        "width": 588,
+        "height": 784,
+        "path": "public/editorial/accessories/products/novelty-watch-manga-style-sticker-v1.webp",
+        "sourceSha256": "a6200f1b76fef561704a6fe675944d5f8d47044be2cb8150a434e589c5a04295"
+      },
+      "worn": {
+        "sha256": "8ef19ff1f67e56dd17f92cb7166c55095099e8dcea48da2e85bd516804ae6853",
+        "width": 1098,
+        "height": 1433,
+        "path": "public/editorial/accessories/worn/novelty-watch-manga-style-worn-v1.webp",
+        "sourceSha256": "f2b25f8f8cd6158262491ede73b6ae7e99f6f52f2bd7d00b23584a20d04ace86",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "carlington-aqua-steel",
+      "product": {
+        "sha256": "e529194fc7a3f249629e1cf23770a00ddf83237d84135d1dac54e00e2ebcb68a",
+        "width": 447,
+        "height": 596,
+        "path": "public/editorial/accessories/products/carlington-aqua-steel-sticker-v1.webp",
+        "sourceSha256": "495f3f7a8f8caca21f86db1328f00cda19542d05ec7d9125dc40353cecb53ed9"
+      },
+      "worn": {
+        "sha256": "664bae576cfd4016c30d0a1aaa5928e42c21f1789c87d35a95e9f381749607c3",
+        "width": 1536,
+        "height": 1024,
+        "path": "public/editorial/accessories/worn/carlington-aqua-steel-worn-v1.webp",
+        "sourceSha256": "db698e4ffc866af5b3129e9d28606557ff49c28b574a371c4a1ca34e2b57e576",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "titan-karishma-quartz-green-dial",
+      "product": {
+        "sha256": "8b6fd49b2e7f8a97b5fd31581e3d6ae585afa910086a7a907690858f163003c7",
+        "width": 264,
+        "height": 352,
+        "path": "public/editorial/accessories/products/titan-karishma-quartz-green-dial-sticker-v1.webp",
+        "sourceSha256": "af30ffa9c1be17651d9862cfaf094073b8a2b3b80cf37bec87a2a0dbb680b7a2"
+      },
+      "worn": {
+        "sha256": "9229d59da28b0a948294982be3dc499522faa6eead30afc916102bf148a0215b",
+        "width": 1167,
+        "height": 1347,
+        "path": "public/editorial/accessories/worn/titan-karishma-quartz-green-dial-worn-v1.webp",
+        "sourceSha256": "1ca4155540e51302a36c56f0546f5f6891cb3a94c4092c53ac47c792bb346a42",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "benyar-business-casual",
+      "product": {
+        "sha256": "132886739ae2ad7a58d4832259556ab5641310c8db20c0f26d51186267879fa5",
+        "width": 852,
+        "height": 1136,
+        "path": "public/editorial/accessories/products/benyar-business-casual-sticker-v1.webp",
+        "sourceSha256": "d68ae9c36304be3a2c2563ba3642ec8739f4be9ffa5c4654b8ca095c87d86a2d"
+      },
+      "worn": {
+        "sha256": "996eedda15977344295696fbb31c997c419a922bd91e7388ef3e81bcc0165346",
+        "width": 512,
+        "height": 768,
+        "path": "public/editorial/accessories/worn/benyar-business-casual-worn-v1.webp",
+        "sourceSha256": "0edccae0df3e2ed29d2a3aa0f7aeccc1c81e5156c0162d9c289bab22a3f5ae48",
+        "view": "wrist",
+        "sourceKind": "supplied-reference"
+      }
+    },
+    {
+      "id": "sonata-digital-plastic-strap",
+      "product": {
+        "sha256": "a970b3d2ec7806d4afce4dbbbe42436b329d3e6304fcd38958ae894350d901c1",
+        "width": 603,
+        "height": 804,
+        "path": "public/editorial/accessories/products/sonata-digital-plastic-strap-sticker-v1.webp",
+        "sourceSha256": "121d71cfe8008eff0f823a68c05614420eaff5a6b9df736c56cc29f80649ec96"
+      },
+      "worn": {
+        "sha256": "345d3aedca59dcdc51809745be2c73b8dee22464cc0e1ba98789b185b5f706f2",
+        "width": 1145,
+        "height": 1374,
+        "path": "public/editorial/accessories/worn/sonata-digital-plastic-strap-worn-v1.webp",
+        "sourceSha256": "2069dad425beaadce7b97f3c90fca19f80959e766be521853459cb8f54475330",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    },
+    {
+      "id": "amazfit-gtr-2e",
+      "product": {
+        "sha256": "9b54bb51e3d389396674cc46776ed1e1940f051af297a54c1831c1a24ee24146",
+        "width": 972,
+        "height": 1296,
+        "path": "public/editorial/accessories/products/amazfit-gtr-2e-sticker-v1.webp",
+        "sourceSha256": "cf25d19f822c0471a3acd62b31fdd258bc270f3619a4d3cf41375af810b8d891"
+      },
+      "worn": {
+        "sha256": "0c90983218a8d30ad2425115c546d2112bedd595a9203f3bdb2ba21c205a9f50",
+        "width": 1086,
+        "height": 1448,
+        "path": "public/editorial/accessories/worn/amazfit-gtr-2e-worn-v1.webp",
+        "sourceSha256": "db7aae35adfaf7ed4330542c1d4e9584291bb473156591b8245b6e3373062aeb",
+        "view": "wrist",
+        "sourceKind": "fictional-example"
+      }
+    }
+  ]
+}
