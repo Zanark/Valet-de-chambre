@@ -10,7 +10,7 @@ import { colourContexts, colourGuideView, type ColourContext } from './colour-gu
 import { boardForOutfit, outfitBoard } from './outfit-boards';
 import { automaticCapsule, compositionIdentity, isAutomaticSuggestion, suggestedRotation, wardrobeInsights, wardrobeInsightSnapshot, type WardrobeInsight } from './wardrobe-insights';
 import './tools.css';
-import { mergeSpending, spendingEntry, spendingFromExport, tagSpending } from './spending';
+import { mergeSpending, spendingEntry, spendingExport, spendingFromExport, tagSpending } from './spending';
 import { spendingView } from './spending-ui';
 import { garmentBackReferenceName } from './garment-art';
 import { editorialAsset } from './editorial-assets';
@@ -372,7 +372,7 @@ export class WardrobeTools {
       <p>Up to 40 photos; JPEG/PNG/WebP input, 12 MB and 32 MP each, resized locally to 1,200 pixels and recompressed without original metadata. Browser quota still applies. Backups include personal images: keep them private. Existing Saved outfits have their separate export.</p>
       <div class="tool-actions">${action('backup', 'Download private tools backup')}</div>
       <form id="spending-import-form" class="tool-form" aria-label="Import garment prices and shopping links" aria-describedby="spending-import-note">
-        <p id="spending-import-note">Move prices and shopping links from a Valet private tools backup or preferences export. A price or link in the file updates that field for the same garment. Anything missing from the file stays as it is. No other data is imported and nothing is uploaded.</p>
+        <p id="spending-import-note">Move prices and shopping links from a Valet spending export, private tools backup or preferences export. A price or link in the file updates that field for the same garment. Anything missing from the file stays as it is. No other data is imported and nothing is uploaded.</p>
         <label>Valet export file<input id="spending-import-file" name="spendingFile" type="file" accept="application/json,.json" required></label>
         <button id="spending-import-submit" class="secondary-button">Import prices and shopping links</button></form>
       <form id="restore-form" class="tool-form"><label>Private tools backup file<input name="backup" type="file" accept="application/json,.json" required></label><label class="tool-check"><input name="confirm" type="checkbox" required> Replace this browser&apos;s private tools data, including ratings, with this backup (Saved outfits and theme are not replaced).</label><button class="secondary-button">Restore private tools backup</button></form></details>`;
@@ -467,6 +467,17 @@ export class WardrobeTools {
       const entry = wardrobeInsights(this.effectiveRatings()).find(entry => entry.key === id && !entry.excluded);
       if (!entry || !this.ratingsReadable) throw new Error('This suggestion is no longer available. Reload your ratings before choosing it.');
       this.choose(entry.look); this.tab = 'board'; this.page = 0; return;
+    }
+    if (name === 'export-spending') {
+      if (!this.ratingsReadable) throw new Error('Reload or restore your private wardrobe before exporting prices and links.');
+      const packet = spendingExport(this.state.garmentSpending);
+      if (!Object.keys(packet.garmentSpending).length) {
+        this.message = 'There are no locally recorded prices or links to export yet.';
+        return;
+      }
+      downloadJson('valet-spending.json', packet);
+      this.message = 'Spending download prepared. It contains only your locally recorded prices and links.';
+      return;
     }
     if (name === 'backup') {
       downloadJson('valet-private-tools.json', { format: 'valet-private-tools', version: 1, data: this.state });

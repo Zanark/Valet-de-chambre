@@ -265,6 +265,22 @@ Opening a clearly labelled link is an explicit new-tab navigation without
 opener or referrer access. Clear a field and save to remove that detail;
 clear both to remove the tag.
 
+### Export the price tags, not the whole wardrobe
+
+**Export prices and links** creates a `valet-spending.json` download from the
+local tags for current owned garments. The packet holds only garment IDs,
+unit prices and product links. Zero survives; absent amounts remain absent.
+Published defaults do not get copied into it, and neither do photos,
+ratings, saved outfits or notes. It is an optional private handoff, not a
+wardrobe backup or a publication action.
+
+The existing Spending import accepts this small packet as well as both
+older exports and merges only the fields provided. A separate compiler
+can project the same packet into the committed defaults, where ownership
+and stricter public HTTPS link rules still apply. In the January update,
+two exports agreed on the prices; only the 53 newly confirmed prices
+were committed, and the published link fields stayed unchanged. [S324]
+
 ### Changed-condition retry CH04-R02: saving the price fails
 
 Now exhaust browser storage before saving. The same private snapshot write

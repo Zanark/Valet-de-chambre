@@ -4,6 +4,7 @@ import { collectionTypes, garmentCollectionType } from './collection-filters';
 export type GarmentSpending = { amountInr?: number; shoppingUrl?: string };
 export type Spending = Record<string, GarmentSpending>;
 const maxAmount = 1_000_000_000;
+const spendingExportFormat = 'valet-spending-export';
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === 'object' && !Array.isArray(value);
 
@@ -26,15 +27,37 @@ export function validSpending(value: unknown): value is Spending {
     && (entry.shoppingUrl === undefined || validShoppingUrl(entry.shoppingUrl)));
 }
 
-export function spendingFromExport(value: unknown): Spending {
+export function spendingExport(spending: Readonly<Spending>) {
+  const garmentSpending: Spending = {};
+  for (const { id } of wardrobe) {
+    const tag = spending[id];
+    if (!tag || (tag.amountInr === undefined && tag.shoppingUrl === undefined)) continue;
+    garmentSpending[id] = {
+      ...(tag.amountInr === undefined ? {} : { amountInr: tag.amountInr }),
+      ...(tag.shoppingUrl === undefined ? {} : { shoppingUrl: tag.shoppingUrl }),
+    };
+  }
+  return { format: spendingExportFormat, version: 1, garmentSpending };
+}
+
+export function spendingTagsFromExport(value: unknown): unknown {
+  if (isRecord(value) && value.format === spendingExportFormat && value.version === 1
+      && Object.keys(value).length === 3 && Object.hasOwn(value, 'garmentSpending')) {
+    return value.garmentSpending;
+  }
   const state = isRecord(value) && value.version === 1
     ? value.format === 'valet-private-tools' ? value.data
       : value.format === 'valet-preference-handoff' ? value.privateTools : undefined
     : undefined;
-  if (!isRecord(state) || state.version !== 1) throw new Error('Choose a Valet private tools backup or a Valet preferences export.');
-  if (state.garmentSpending === undefined) throw new Error('This export does not contain any garment prices or shopping links.');
-  if (!validSpending(state.garmentSpending)) throw new Error('The export contains an unknown garment, an invalid INR price or an invalid shopping link. No spending was changed.');
-  const entries = Object.entries(state.garmentSpending).filter(([, tag]) => tag.amountInr !== undefined || tag.shoppingUrl !== undefined);
+  if (!isRecord(state) || state.version !== 1) throw new Error('Choose a Valet spending export, private tools backup or preferences export.');
+  return state.garmentSpending;
+}
+
+export function spendingFromExport(value: unknown): Spending {
+  const spending = spendingTagsFromExport(value);
+  if (spending === undefined) throw new Error('This export does not contain any garment prices or shopping links.');
+  if (!validSpending(spending)) throw new Error('The export contains an unknown garment, an invalid INR price or an invalid shopping link. No spending was changed.');
+  const entries = Object.entries(spending).filter(([, tag]) => tag.amountInr !== undefined || tag.shoppingUrl !== undefined);
   if (!entries.length) throw new Error('This export does not contain any garment prices or shopping links.');
   return Object.fromEntries(entries);
 }

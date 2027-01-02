@@ -1,5 +1,7 @@
 # Development ledger
 
+- 2027-01-02 - TODO96: Cross-checked the two private Spending exports. The config-only commit `5471bfc` records 53 confirmed unit prices, including five zero costs, without copying shop links or unrelated private data. Added a separate, local Spending download and importer support so the owner can share only the relevant fields next time. No push or deployment.
+
 - 2026-12-30 - TODO249: The Black Swordsman's Collection card already had both sides, but The pieces used its independent front. The selected-piece panel now requests the same reviewed paired card as Collection. No image, outfit reference, quantity or scoring data changed.
 
 - 2026-12-30 - TODO248 live at `15a8179` (`minimal-tests`): the Black Swordsman Collection card shows both original prints at desktop and phone sizes. The paired WebP and both separate reference responses match source bytes; apps and exports keep the same garment and outfit keys. Build, all 315 domains, ten product checks and four scoped Edge cases pass.

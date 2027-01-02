@@ -43,6 +43,10 @@ test('config projection keeps exact prices and product links without copying oth
   raw.privateTools.garmentSpending = product;
   assert.deepEqual(compiler.project(raw), product);
   assert.deepEqual(compiler.project({ format: 'valet-private-tools', version: 1, data: raw.privateTools }), product);
+  const spendingExport = { format: 'valet-spending-export', version: 1, garmentSpending: product };
+  assert.deepEqual(compiler.project(spendingExport), product);
+  assert.throws(() => compiler.verify(spendingExport), /never a browser export/);
+  assert.throws(() => compiler.project({ ...spendingExport, garmentSpending: spending }), /public HTTPS product links/);
   assert.deepEqual(compiler.verify({ format: 'valet-garment-spending', version: 1, garmentSpending: product }), product);
   assert.throws(() => compiler.verify(raw), /never a browser export/);
   assert.throws(() => compiler.project({ ...raw, privateTools: { ...raw.privateTools, garmentSpending: {

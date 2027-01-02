@@ -170,7 +170,6 @@ describe('Inventory-only Collection', () => {
         .toEqual(['Accessories']);
       expect(matchesCollection(item, 'accessories', ring ? 'rings' : 'watches')).toBe(true);
       expect(garmentQuantity(item.id)).toBe(1);
-      expect(publishedSpending[item.id]).toBeUndefined();
       expect(editorialPath(garmentCollectionPhoto(item.id).name)).toBe(`editorial/accessories/products/${item.id}-sticker-v1.webp`);
       const preview = accessoryWornPreview(bodyAccessoryFor(item.id)!);
       expect(editorialPath(preview.name)).toBe(`editorial/accessories/worn/${item.id}-worn-v1.webp`);
@@ -189,9 +188,16 @@ describe('Inventory-only Collection', () => {
       for (const tab of ['all', 'top', 'bottom', 'accessory', 'other', 'footwear'] as const) {
         expect(matchesCollection(item, tab, 'all')).toBe(false);
       }
-      if (item.id !== 'back-support-belt') expect(publishedSpending[item.id]).toBeUndefined();
     }
-    const groups = spendingSummary(publishedSpending).groups.filter(group => ['bandanas', 'arm-sleeves'].includes(group.id));
+    const spending = spendingSummary({
+      'black-padded-cycling-shorts': { amountInr: 12.34 },
+      'navy-blue-panel-jersey': { amountInr: 0 },
+    });
+    expect(spending.groups.find(group => group.id === 'cycling-shorts'))
+      .toMatchObject({ owned: 2, recorded: 2, unknown: 0, totalPaise: 2468 });
+    expect(spending.groups.find(group => group.id === 'athletic-short-sleeves'))
+      .toMatchObject({ recorded: 1, totalPaise: 0 });
+    const groups = spending.groups.filter(group => ['bandanas', 'arm-sleeves'].includes(group.id));
     expect(groups).toMatchObject([
       { id: 'bandanas', owned: 8, recorded: 0, unknown: 8, totalPaise: 0 },
       { id: 'arm-sleeves', owned: 2, recorded: 0, unknown: 2, totalPaise: 0 },
@@ -207,13 +213,17 @@ describe('Inventory-only Collection', () => {
     for (const item of items) {
       expect(garmentQuantity(item.id)).toBe(1);
       expect(item.size).toBeNull();
-      expect(publishedSpending[item.id]).toBeUndefined();
       expect(collectionCategories.filter(tab => matchesCollection(item, tab.id, 'all')).map(tab => tab.id))
         .toEqual(['footwear']);
     }
-    const spending = spendingSummary(publishedSpending);
-    expect(spending.groups.find(group => group.id === 'sneakers')).toMatchObject({ owned: 9, recorded: 0, unknown: 9 });
-    expect(spending.groups.find(group => group.id === 'mojari')).toMatchObject({ owned: 2, recorded: 0, unknown: 2 });
+    const spending = spendingSummary({
+      'brown-sneakers': { amountInr: 10.25 },
+      'black-glitter-mojari': { amountInr: 20.15 },
+    });
+    expect(spending.groups.find(group => group.id === 'sneakers'))
+      .toMatchObject({ owned: 9, recorded: 1, unknown: 8, totalPaise: 1025 });
+    expect(spending.groups.find(group => group.id === 'mojari'))
+      .toMatchObject({ owned: 2, recorded: 1, unknown: 1, totalPaise: 2015 });
   });
 
   it('records the supplied belt prices once per owned unit and leaves the nylon link empty', () => {
@@ -229,7 +239,6 @@ describe('Inventory-only Collection', () => {
         { id: 'belts', owned: 6, recorded: 6, unknown: 0, totalPaise: 191400 },
         { id: 'back-support', owned: 1, recorded: 1, unknown: 0, totalPaise: 29900 },
       ]);
-    for (const id of headwear) expect(publishedSpending[id]).toBeUndefined();
   });
 
   it('never promotes an inventory-only item to a selectable, rated, scored or prospective outfit', () => {
@@ -278,14 +287,15 @@ describe('Inventory-only Collection', () => {
     const summary = spendingSummary(publishedSpending);
     const groups = summary.groups.filter(group => ['sleeveless-vests', 'jersey-vests'].includes(group.id));
     expect(groups).toMatchObject([
-      { id: 'sleeveless-vests', owned: 15, recorded: 14, unknown: 1, totalPaise: 326200 },
+      { id: 'sleeveless-vests', owned: 15, recorded: 15, unknown: 0, totalPaise: 349500 },
       { id: 'jersey-vests', owned: 6, recorded: 6, unknown: 0, totalPaise: 100200 },
     ]);
-    expect(publishedSpending['maroon-sleeveless-vest']).toBeUndefined();
+    expect(publishedSpending['maroon-sleeveless-vest']).toEqual({ amountInr: 233 });
     expect(summary.groups.find(group => group.id === 'boxer-shorts'))
-      .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
+      .toMatchObject({ owned: 10, recorded: 10, unknown: 0, totalPaise: 399000 });
+    expect(publishedSpending['white-athletic-shorts']).toEqual({ amountInr: 0 });
     expect(summary.groups.find(group => group.id === 'casual-shorts'))
-      .toMatchObject({ owned: 7, recorded: 0, unknown: 7, totalPaise: 0 });
+      .toMatchObject({ owned: 7, recorded: 7, unknown: 0, totalPaise: 719500 });
     expect(summary.groups.find(group => group.id === 'ankle-socks'))
       .toMatchObject({ owned: 10, recorded: 0, unknown: 10, totalPaise: 0 });
     expect(summary.groups.find(group => group.id === 'full-length-socks'))

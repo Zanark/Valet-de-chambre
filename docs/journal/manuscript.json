@@ -3,12 +3,17 @@
   "title": "A wardrobe, not a shopping list",
   "subtitle": "From a fitting room to a single-screen wardrobe",
   "author": "Valet de chambre development notebook",
-  "edition": "v300-accessories-close-up",
+  "edition": "v301-spending-only-handoff",
   "audience": "private-local",
   "displayOffset": "+05:30",
-  "cutoff": "2027-01-02T04:24:25+05:30",
-  "scopeNote": "Living source records the Accessories and Mehendi requests, the full Website qualification findings and earlier Collection changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
+  "cutoff": "2027-01-02T06:29:39.3097051+05:30",
+  "scopeNote": "Living source records the price-only commit, the Spending download, and the earlier Accessories, Mehendi, release and Collection changes. Earlier scenes retain their evidence cutoffs. No new frozen PDF or owner appearance acceptance is implied.",
   "sources": [
+    {
+      "id": "spending-only-handoff",
+      "path": "TODO/96_PRIVATE_GARMENT_SPENDING.todo",
+      "description": "Cross-checked price-only commit and new private Spending export/import boundary."
+    },
     {
       "id": "mehendi-photo-routing",
       "path": "TODO/175_SUPPLIED_KURTA_PREVIEWS.todo",
@@ -1531,6 +1536,12 @@
     }
   ],
   "coverage": [
+    {
+      "sourceId": "spending-only-handoff",
+      "locator": "2 January price recording and Spending export",
+      "entryIds": ["vdc-spending-only-handoff"],
+      "note": "The two inputs agreed, but only the confirmed prices were committed. The new download avoids sharing unrelated browser records."
+    },
     {
       "sourceId": "mehendi-photo-routing",
       "locator": "2027-01-02 follow-up and completion evidence",
@@ -3957,6 +3968,20 @@
     }
   ],
   "entries": [
+    {
+      "id": "vdc-spending-only-handoff",
+      "when": "2027-01-02T06:18:39.428+05:30",
+      "heading": "A small file for the price tags",
+      "paragraphs": [
+        "The owner sent two exports to record the new prices permanently. One was about 110 MB, but the useful slice was small. The two files agreed on every supplied price. Fifty-three new amounts went into the committed defaults, while the existing links and the rest of the owner's records stayed where they were.",
+        "That made the next step obvious: a price tag should not have to travel with the whole wardrobe. The new button downloads just the local prices and product links for owned items. The smaller file can go back through the Spending importer, with the same checks, without taking notes, photos or ratings along for the ride."
+      ],
+      "evidence": [{"sourceId": "spending-only-handoff", "locator": "Price-only commit and Spending-only file contract"}],
+      "capabilities": [
+        {"state": "verified", "text": "The 53 confirmed unit prices are recorded in a local config-only commit."},
+        {"state": "verified", "text": "The production browser round trip exports and re-imports only local price and product link records, preserving other browser state."}
+      ]
+    },
     {
       "id": "vdc-mehendi-photo-routing",
       "when": "2027-01-02T04:13:22.460+05:30",

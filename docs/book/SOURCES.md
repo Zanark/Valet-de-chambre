@@ -1,5 +1,12 @@
 # Source and claim register
 
+S324 records TODO96, `src/spending.ts`, `src/spending-ui.ts`, `src/tools.ts`,
+and `scripts/sync-website-config.mjs`. The spending-only packet carries
+locally recorded prices and links, not the rest of private browser data;
+the browser import and default compiler accept it under their own rules.
+The price-only commit `5471bfc` adds 53 matched amounts and leaves links
+unchanged. A local commit is not a Pages deployment.
+
 S323 records TODO175, the supplied Mehendi photo registry and its two
 source-bound 672 x 756 panel receipts. Only four preview routes changed:
 plain silver reuses the beige photo, silver and beige with the dupatta

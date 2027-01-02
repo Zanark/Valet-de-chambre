@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { initialLife, validateLife } from '../src/life';
 import { garmentQuantity, historicalGarments, wardrobe } from '../src/wardrobe';
 import { garmentCollectionType } from '../src/collection-filters';
-import { mergeSpending, spendingEntry, spendingFromExport, spendingSummary, tagSpending, validShoppingUrl } from '../src/spending';
+import { mergeSpending, spendingEntry, spendingExport, spendingFromExport, spendingSummary, tagSpending, validShoppingUrl } from '../src/spending';
 import { preferenceExport } from '../src/preferences-export';
 import { initialPreferences } from '../src/storage';
 
@@ -92,7 +92,22 @@ describe('optional private garment spending', () => {
     expect(state.boards).toEqual(old.boards);
   });
 
-  it('imports only provided prices and full links from either export, keeping omitted details', () => {
+  it('round-trips only locally recorded prices and links for owned garments through a Spending export', () => {
+    const [first, second, third] = wardrobe.map(g => g.id);
+    const retired = historicalGarments.find(g => !wardrobe.some(owned => owned.id === g.id))!.id;
+    const fullUrl = 'http://any-shop.example/p?size=L#details';
+    const prices = { [first]: { amountInr: 0 }, [second]: { shoppingUrl: fullUrl }, [third]: {}, [retired]: { amountInr: 91 } };
+    const packet = spendingExport(prices);
+    expect(packet).toEqual({ format: 'valet-spending-export', version: 1, garmentSpending: {
+      [first]: { amountInr: 0 }, [second]: { shoppingUrl: fullUrl },
+    } });
+    expect(spendingFromExport(JSON.parse(JSON.stringify(packet)))).toEqual(packet.garmentSpending);
+    packet.garmentSpending[first].amountInr = 9;
+    expect(prices[first]).toEqual({ amountInr: 0 });
+    expect(prices[retired]).toEqual({ amountInr: 91 });
+  });
+
+  it('imports only provided prices and full links from all supported exports, keeping omitted details', () => {
     const [first, second, third] = wardrobe.map(g => g.id);
     const fullUrl = 'https://any-shop.example/p?size=L&colour=black#details';
     const current = {
@@ -107,6 +122,7 @@ describe('optional private garment spending', () => {
     for (const raw of [
       { format: 'valet-private-tools', version: 1, data: source },
       { format: 'valet-preference-handoff', version: 1, privateTools: source, preferences: { theme: 'dark' } },
+      spendingExport(source.garmentSpending),
     ]) {
       const patch = spendingFromExport(raw);
       expect(mergeSpending(current, patch)).toEqual({ spending: expected, updated: 2 });
@@ -125,5 +141,6 @@ describe('optional private garment spending', () => {
     }
     expect(() => spendingFromExport(backup({ 'not-in-this-wardrobe': { amountInr: 15 } }))).toThrow('unknown garment');
     expect(() => spendingFromExport({ ...backup({ [id]: { amountInr: 15 } }), version: 2 })).toThrow('Valet');
+    expect(() => spendingFromExport({ ...spendingExport({ [id]: { amountInr: 15 } }), photos: {} })).toThrow('Valet');
   });
 });

@@ -293,6 +293,40 @@ test('private backup and preference handoff include finance and every legacy fie
   expect(await privateState(page)).toEqual({ ...old, revision: restored.revision + 1, garmentSpending: {} });
 });
 
+test('download and re-import a Spending-only export without other private data', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  const state = initialLife();
+  state.ratings = { 'sand-tee--black-cargos': 4 };
+  state.referenceColors = ['#abcdef'];
+  const url = 'https://spending-export.example/item?size=L#details';
+  state.garmentSpending = { 'sand-tee': { amountInr: 0 }, 'white-tee': { shoppingUrl: url } };
+  const requests: string[] = [];
+  page.on('request', request => { if (request.url().includes('spending-export.example')) requests.push(request.url()); });
+  await openTools(page); await restorePrivate(page, state); await tool(page, 'spending');
+  const before = await privateState(page);
+  const button = page.getByRole('button', { name: 'Export prices and links', exact: true });
+  await button.focus();
+  const pending = page.waitForEvent('download');
+  await page.keyboard.press('Enter');
+  const download = await pending;
+  expect(download.suggestedFilename()).toBe('valet-spending.json');
+  const bytes = await readFile((await download.path())!);
+  expect(JSON.parse(bytes.toString('utf8'))).toEqual({
+    format: 'valet-spending-export', version: 1, garmentSpending: state.garmentSpending,
+  });
+  await expect(page.locator('.tool-message')).toContainText('Spending download prepared');
+  await expect(button).toBeFocused();
+  expect(await privateState(page)).toEqual(before);
+  await click(page, page.getByRole('button', { name: 'Import from a Valet export', exact: true }));
+  await page.getByLabel('Valet export file').setInputFiles({
+    name: download.suggestedFilename(), mimeType: 'application/json', buffer: bytes,
+  });
+  await click(page, page.locator('#spending-import-submit'));
+  await expect(page.locator('.tool-message')).toContainText('already matches');
+  expect(await privateState(page)).toEqual(before);
+  expect(requests).toEqual([]);
+});
+
 test('import prices and shopping links without replacing other private data', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   const requests: string[] = [];
@@ -327,7 +361,10 @@ test('import prices and shopping links without replacing other private data', as
   await page.evaluate(() => {
     const original = IDBObjectStore.prototype.put;
     IDBObjectStore.prototype.put = function (...args) {
-      if (this.name === 'private') throw new DOMException('Spending import quota fixture', 'QuotaExceededError');
+      if (this.name === 'private') {
+        IDBObjectStore.prototype.put = original;
+        throw new DOMException('Spending import quota fixture', 'QuotaExceededError');
+      }
       return original.apply(this, args);
     };
   });
@@ -336,8 +373,6 @@ test('import prices and shopping links without replacing other private data', as
   await expect(page.locator('.tool-error')).toContainText('Nothing was imported');
   expect(await privateState(page)).toEqual(before);
 
-  await openTools(page);
-  await tool(page, 'backup');
   await input.setInputFiles(file(shoppingUrl));
   await click(page, page.locator('#spending-import-submit'));
   await expect(page.locator('.tool-message')).toContainText('Updated spending details for 3 garments');
@@ -393,6 +428,7 @@ test('unreadable private storage never pretends that unknown spending is zero', 
   await expect(page.locator('#spending-overview')).toContainText('Unavailable');
   await expect(page.locator('.spending-progress')).toContainText('unavailable');
   await expect(page.locator('#spending-save')).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Export prices and links', exact: true })).toBeDisabled();
   await click(page, page.locator('#spending-overview'));
   await expect(page.locator('#spending-breakdown')).toContainText('no zero spending total is assumed');
 });

@@ -1,5 +1,12 @@
 # A wardrobe, not a shopping list
 
+## 2 January 2027 - A small file for the price tags
+
+Two private downloads agreed on the new prices, but a full preferences
+handoff was far bigger than the job. Spending now downloads only local
+prices and product links, and its importer understands the smaller file.
+See `vdc-spending-only-handoff`.
+
 ## 2 January 2027 - The same photo, different trousers
 
 Plain Mehendi with silver linen reuses the beige photo. For the dupatta

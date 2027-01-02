@@ -20,7 +20,7 @@ function publicProductLink(value) {
 export function configCompiler(base = root) {
   const { load } = sourceLoader(base);
   const { wardrobe } = load('wardrobe.ts');
-  const { validSpending, mergeSpending } = load('spending.ts');
+  const { validSpending, mergeSpending, spendingTagsFromExport } = load('spending.ts');
   const owned = new Set(wardrobe.map(item => item.id));
   const clean = spending => {
     if (!validSpending(spending) || Object.entries(spending).some(([id, entry]) => !owned.has(id)
@@ -37,12 +37,9 @@ export function configCompiler(base = root) {
     return clean(value.garmentSpending);
   };
   const project = value => {
-    const state = record(value) && value.version === 1
-      ? value.format === 'valet-private-tools' ? value.data
-        : value.format === 'valet-preference-handoff' ? value.privateTools : undefined
-      : undefined;
-    if (!record(state) || state.version !== 1 || !record(state.garmentSpending)) throw new Error('Select a Valet export with garment prices or product links.');
-    const rows = Object.entries(state.garmentSpending).filter(([id]) => owned.has(id))
+    const tags = spendingTagsFromExport(value);
+    if (!record(tags)) throw new Error('Select a Valet export with garment prices or product links.');
+    const rows = Object.entries(tags).filter(([id]) => owned.has(id))
       .filter(([, entry]) => !record(entry) || Object.keys(entry).length > 0);
     return clean(Object.fromEntries(rows));
   };
